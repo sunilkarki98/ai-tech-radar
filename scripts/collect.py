@@ -626,11 +626,54 @@ def huggingface_spaces():
     )
     return results[:12]
 
+def _agent_category_relevant(item, category):
+    """Validate a GitHub search candidate against the purpose of its agent lane."""
+    title = str(item.get("title") or "").casefold().replace("-", " ").replace("_", " ")
+    description = str(item.get("description") or "").casefold()
+    topics = " ".join(str(topic).casefold().replace("-", " ") for topic in item.get("topics") or [])
+    text = f"{title} {description} {topics}"
+
+    rules = {
+        "Agent skills": (
+            ("skill",),
+            ("agent", "claude", "codex", "cursor", "copilot", "openclaw", "llm"),
+        ),
+        "Agent frameworks": (
+            ("framework", "orchestrat", "agent runtime", "agent sdk", "multi agent", "multi-agent"),
+            ("agent", "llm"),
+        ),
+        "Agent tools & integrations": (
+            ("tool calling", "tool-calling", "function calling", "function-calling",
+             "agent tool", "tools for agents", "browser use", "computer use",
+             "agent integration", "agent action"),
+            ("agent", "llm"),
+        ),
+        "MCP servers & integrations": (
+            ("mcp server", "model context protocol", "mcp-server"),
+            ("mcp", "model context protocol"),
+        ),
+        "Agent memory & retrieval": (
+            ("memory", "retrieval", "context management", "long term context"),
+            ("agent", "llm", "language model"),
+        ),
+        "Agent evaluation & observability": (
+            ("evaluation", "evals", "benchmark", "observability", "tracing", "monitoring"),
+            ("agent", "llm", "language model"),
+        ),
+    }
+    required, context = rules[category]
+    has_purpose = any(term in text for term in required)
+    has_context = any(term in text for term in context)
+    if category == "MCP servers & integrations":
+        return has_purpose and ("server" in text or "protocol" in text or "mcp-server" in text)
+    return has_purpose and has_context
+
+
 def agent_ecosystem():
-    """Collect open-source components used to build and operate AI agents."""
-    # Search by plain GitHub keywords rather than relying on repositories to use
-    # a narrow topic taxonomy. Do not impose a recent-push cutoff: foundational
-    # agent infrastructure can remain useful even when it is not newly updated.
+    """Collect and validate open-source components used to build and operate AI agents."""
+    # Search broadly enough to find projects that do not use a specific topic,
+    # then validate each result against category-specific purpose and context.
+    # No push-date cutoff: foundational infrastructure can remain useful.
     searches = [
         ("Agent skills", '"agent skills" in:name,description,readme'),
         ("Agent frameworks", 'topic:ai-agents'),
@@ -642,6 +685,8 @@ def agent_ecosystem():
     by_url = {}
     for category, query in searches:
         for item in github_repos(query, category, "updated", limit=8):
+            if not _agent_category_relevant(item, category):
+                continue
             item["agent_ecosystem"] = True
             item["agent_type"] = category
             existing = by_url.get(item["url"])
