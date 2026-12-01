@@ -14,7 +14,12 @@ export type CategoryTone =
 export function getCategoryTone(category: string): CategoryTone {
   const value = category.toLowerCase();
 
-  if (value.includes("security") || value.includes("ethical hacking")) return "security";
+  if (
+    value.includes("security") || value.includes("ethical hacking") ||
+    value.includes("osint") || value.includes("network discovery") ||
+    value.includes("web & api") || value.includes("forensics") ||
+    value.includes("threat detection") || value.includes("vulnerability assessment")
+  ) return "security";
   if (value.includes("agent") || value.includes("mcp")) return "agent";
   if (value.includes("hacker news")) return "discussion";
   if (value.includes("hugging face")) return "demo";
