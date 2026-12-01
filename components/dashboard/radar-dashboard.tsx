@@ -11,6 +11,7 @@ import {
   Code2,
   Compass,
   Lightbulb,
+  GitCompareArrows,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -20,6 +21,7 @@ import {
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
+import { ProjectComparison } from "@/components/compare/project-comparison";
 import { SiteHeader } from "@/components/layout/site-header";
 import {
   matchesRadarInterests,
@@ -73,6 +75,8 @@ const audienceOptions: {
 
 type SortOption = "signal" | "recent" | "engagement" | "name";
 type PersonalView = "discover" | "for-you" | "new" | "updates" | "saved";
+
+const MAX_COMPARE_ITEMS = 4;
 
 const personalViews: {
   id: PersonalView;
@@ -134,6 +138,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [sort, setSort] = useState<SortOption>("signal");
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
+  const [compareUrls, setCompareUrls] = useState<string[]>([]);
+  const [isComparisonOpen, setIsComparisonOpen] = useState(false);
+  const [compareNotice, setCompareNotice] = useState("");
 
   const items = useMemo(() => initialReport?.items ?? [], [initialReport]);
   const {
@@ -163,6 +170,12 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const categories = useMemo(
     () => [...new Set(viewItems.filter((item) => !item.agent_ecosystem && !item.security_ecosystem).map((item) => item.category).filter(Boolean))].sort(),
     [viewItems],
+  );
+  const selectedCompareItems = useMemo(
+    () => compareUrls
+      .map((url) => items.find((item) => item.url === url))
+      .filter((item): item is RadarItem => Boolean(item)),
+    [compareUrls, items],
   );
   const agentItems = useMemo(() => viewItems.filter((item) => item.agent_ecosystem), [viewItems]);
   const securityItems = useMemo(() => viewItems.filter((item) => item.security_ecosystem), [viewItems]);
@@ -202,6 +215,28 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const selectedInterestLabels = RADAR_INTERESTS
     .filter((interest) => profile.interests.includes(interest.id))
     .map((interest) => interest.label);
+
+  function toggleCompare(item: RadarItem) {
+    if (compareUrls.includes(item.url)) {
+      setCompareUrls((current) => current.filter((url) => url !== item.url));
+      setCompareNotice("");
+      return;
+    }
+
+    if (compareUrls.length >= MAX_COMPARE_ITEMS) {
+      setCompareNotice(`You can compare up to ${MAX_COMPARE_ITEMS} projects at a time. Remove one to add another.`);
+      return;
+    }
+
+    setCompareUrls((current) => [...current, item.url]);
+    setCompareNotice("");
+  }
+
+  function clearComparison() {
+    setCompareUrls([]);
+    setCompareNotice("");
+    setIsComparisonOpen(false);
+  }
 
   function resetFilters() {
     setQuery("");
@@ -462,7 +497,46 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </span>
         </div>
 
-        {personalView === "new" && profile.newItems.length > 0 && (
+        {personalView !== "updates" && compareUrls.length > 0 && (
+          <div className="comparison-selection-bar">
+            <div className="comparison-selection-copy">
+              <strong>{selectedCompareItems.length} of {MAX_COMPARE_ITEMS} projects selected</strong>
+              <span>
+                {selectedCompareItems.map((item) => item.title).join(" · ")}
+              </span>
+              {compareNotice && <span className="comparison-selection-notice" role="status">{compareNotice}</span>}
+            </div>
+            <div className="comparison-selection-actions">
+              <button
+                type="button"
+                className="comparison-open-button"
+                onClick={() => setIsComparisonOpen((open) => !open)}
+                disabled={selectedCompareItems.length < 2}
+              >
+                <GitCompareArrows size={15} />
+                {isComparisonOpen ? "Hide comparison" : selectedCompareItems.length < 2 ? "Select one more" : "Compare now"}
+              </button>
+              <button type="button" className="comparison-reset-button" onClick={clearComparison}>
+                Clear
+              </button>
+            </div>
+          </div>
+        )}
+
+        {personalView !== "updates" && isComparisonOpen && selectedCompareItems.length >= 2 && (
+          <ProjectComparison
+            items={selectedCompareItems}
+            scoreMax={initialReport?.score_max ?? 65}
+            onRemove={(url) => {
+              setCompareUrls((current) => current.filter((entry) => entry !== url));
+              setCompareNotice("");
+            }}
+            onClear={clearComparison}
+            onClose={() => setIsComparisonOpen(false)}
+          />
+        )}
+
+                {personalView === "new" && profile.newItems.length > 0 && (
           <div className="new-items-review-bar">
             <span><Sparkles size={15} /> These discoveries were not in your previous collection.</span>
             <button type="button" onClick={markNewItemsReviewed}>Mark all as reviewed <Check size={14} /></button>
@@ -685,6 +759,8 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                       scoreMax={initialReport?.score_max ?? 65}
                       isSaved={profile.savedItems.some((saved) => saved.url === item.url)}
                       onToggleSaved={() => toggleSaved(item)}
+                      isCompared={compareUrls.includes(item.url)}
+                      onToggleCompared={() => toggleCompare(item)}
                     />
                   ))}
                 </div>
