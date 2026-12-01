@@ -751,47 +751,6 @@ def _security_category_relevant(item, category):
     return has_purpose and has_context
 
 
-def security_tools():
-    """Collect open-source tools for authorized security testing, defense and research."""
-    searches = [
-        ("Recon & OSINT", "topic:osint"),
-        ("Recon & OSINT", '"attack surface" in:name,description,readme'),
-        ("Network discovery & analysis", '"network discovery" in:name,description,readme'),
-        ("Network discovery & analysis", '"packet capture" in:name,description,readme'),
-        ("Web & API security", '"web application security" in:name,description,readme'),
-        ("Web & API security", '"web app scanner" in:name,description,readme'),
-        ("Vulnerability assessment", '"vulnerability scanner" in:name,description,readme'),
-        ("Vulnerability assessment", '"vulnerability assessment" in:name,description,readme'),
-        ("Code & dependency security", '"secret scanning" in:name,description,readme'),
-        ("Code & dependency security", '"static application security testing" in:name,description,readme'),
-        ("Cloud & container security", '"cloud security" in:name,description,readme'),
-        ("Cloud & container security", '"container security" in:name,description,readme'),
-        ("Digital forensics & reverse engineering", '"digital forensics" in:name,description,readme'),
-        ("Digital forensics & reverse engineering", '"reverse engineering" in:name,description,readme'),
-        ("Threat detection & monitoring", "topic:siem"),
-        ("Threat detection & monitoring", '"intrusion detection" in:name,description,readme'),
-    ]
-    by_url = {}
-    for security_type, query in searches:
-        for item in github_repos(query, "Security & Ethical Hacking", "stars", limit=10):
-            if not _security_category_relevant(item, security_type):
-                continue
-            item["security_ecosystem"] = True
-            item["security_type"] = security_type
-            existing = by_url.get(item["url"])
-            if existing:
-                categories = existing.setdefault("security_types", [existing["security_type"]])
-                if security_type not in categories:
-                    categories.append(security_type)
-                continue
-            by_url[item["url"]] = item
-    return sorted(
-        by_url.values(),
-        key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
-        reverse=True,
-    )
-
-
 def agent_ecosystem():
     """Collect agent components from a few broad searches, then classify locally."""
     categories = [
