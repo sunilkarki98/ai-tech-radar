@@ -793,42 +793,37 @@ def security_tools():
 
 
 def agent_ecosystem():
-    """Collect and validate open-source components used to build and operate AI agents."""
-    # Multiple focused searches improve recall; relevance validation limits noise.
-    # Star sorting retains established infrastructure, not just newly created repos.
+    """Collect agent components from a few broad searches, then classify locally."""
+    categories = [
+        "Agent skills",
+        "Agent frameworks",
+        "Agent tools & integrations",
+        "MCP servers & integrations",
+        "Agent memory & retrieval",
+        "Agent evaluation & observability",
+    ]
+    # Keep search API usage bounded. Each candidate is checked against every lane.
     searches = [
-        ("Agent skills", "topic:agent-skills"),
-        ("Agent skills", '"agent skills" in:name,description,readme'),
-        ("Agent frameworks", '"agent framework" in:name,description,readme'),
-        ("Agent frameworks", '"agent orchestration" in:name,description,readme'),
-        ("Agent frameworks", '"agent sdk" in:name,description,readme'),
-        ("Agent frameworks", '"agent runtime" in:name,description,readme'),
-        ("Agent tools & integrations", 'topic:agent-tools'),
-        ("Agent tools & integrations", '"agent tool" in:name,description,readme'),
-        ("Agent tools & integrations", '"tool calling" in:name,description,readme'),
-        ("Agent tools & integrations", '"function calling" in:name,description,readme'),
-        ("Agent tools & integrations", '"browser use" in:name,description,readme'),
-        ("Agent tools & integrations", '"computer use" in:name,description,readme'),
-        ("MCP servers & integrations", "topic:mcp-server"),
-        ("MCP servers & integrations", '"model context protocol" in:name,description,readme'),
-        ("Agent memory & retrieval", "topic:agent-memory"),
-        ("Agent memory & retrieval", '"agent memory" in:name,description,readme'),
-        ("Agent evaluation & observability", '"agent evaluation" in:name,description,readme'),
-        ("Agent evaluation & observability", '"agent observability" in:name,description,readme'),
+        "topic:ai-agents",
+        '"agent skills" in:name,description,readme',
+        "topic:mcp-server",
     ]
     by_url = {}
-    for category, query in searches:
-        for item in github_repos(query, category, "stars", limit=10):
-            if not _agent_category_relevant(item, category):
+    for query in searches:
+        for item in github_repos(query, "AI agent ecosystem", "stars", limit=100):
+            matches = [
+                category for category in categories
+                if _agent_category_relevant(item, category)
+            ]
+            if not matches:
                 continue
             item["agent_ecosystem"] = True
-            item["agent_type"] = category
+            item["agent_type"] = matches[0]
+            item["agent_types"] = matches
             existing = by_url.get(item["url"])
             if existing:
-                categories = existing.setdefault("categories", [existing["category"]])
-                if category not in categories:
-                    categories.append(category)
-                existing["topics"] = sorted(set(existing.get("topics") or []) | set(item.get("topics") or []))
+                merged = sorted(set(existing.get("agent_types", [existing["agent_type"]])) | set(matches))
+                existing["agent_types"] = merged
                 continue
             by_url[item["url"]] = item
     return sorted(
@@ -836,6 +831,54 @@ def agent_ecosystem():
         key=lambda item: (item.get("stars", 0), item.get("score", -1), item.get("updated", "")),
         reverse=True,
     )
+
+
+def security_tools():
+    """Collect security projects from broad topic pools, then classify by purpose."""
+    categories = [
+        "Recon & OSINT",
+        "Network discovery & analysis",
+        "Web & API security",
+        "Vulnerability assessment",
+        "Code & dependency security",
+        "Cloud & container security",
+        "Digital forensics & reverse engineering",
+        "Threat detection & monitoring",
+    ]
+    # Six broad pools cover the security landscape while staying below GitHub's
+    # search quota. Relevance checks, not topic membership, assign each lane.
+    searches = [
+        "topic:cybersecurity",
+        "topic:osint",
+        "topic:network-security",
+        "topic:web-security",
+        "topic:devsecops",
+        '"digital forensics" in:name,description,readme',
+    ]
+    by_url = {}
+    for query in searches:
+        for item in github_repos(query, "Security & Ethical Hacking", "stars", limit=100):
+            matches = [
+                category for category in categories
+                if _security_category_relevant(item, category)
+            ]
+            if not matches:
+                continue
+            item["security_ecosystem"] = True
+            item["security_type"] = matches[0]
+            item["security_types"] = matches
+            existing = by_url.get(item["url"])
+            if existing:
+                merged = sorted(set(existing.get("security_types", [existing["security_type"]])) | set(matches))
+                existing["security_types"] = merged
+                continue
+            by_url[item["url"]] = item
+    return sorted(
+        by_url.values(),
+        key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
+        reverse=True,
+    )
+
 
 SOURCES = [
     ("New AI projects (created in the last 30 days)", new_ai_repos),
