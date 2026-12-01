@@ -1,10 +1,14 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { RadarReport } from "@/types/radar";
+import type { RadarReport, RadarTrendsReport } from "@/types/radar";
 
 const REPORT_URL =
   process.env.RADAR_REPORT_URL ??
   "https://raw.githubusercontent.com/sunilkarki98/ai-tech-radar/main/reports/latest.json";
+
+const TRENDS_URL =
+  process.env.RADAR_TRENDS_URL ??
+  "https://raw.githubusercontent.com/sunilkarki98/ai-tech-radar/main/reports/trends.json";
 
 function validateReport(report: unknown): RadarReport {
   const candidate = report as Partial<RadarReport> | null;
@@ -14,12 +18,20 @@ function validateReport(report: unknown): RadarReport {
   return candidate as RadarReport;
 }
 
-/**
- * The collector remains the source of truth. The Next.js app reads its
- * published JSON report from GitHub Raw and falls back to the bundled
- * reports/latest.json snapshot when the remote fetch is unavailable.
- */
-export async function getRadarReport(): Promise<RadarReport | null> {
+function validateTrendsReport(report: unknown): RadarTrendsReport {
+  const candidate = report as Partial<RadarTrendsReport> | null;
+  if (
+    !candidate ||
+    !Array.isArray(candidate.projects) ||
+    !candidate.coverage ||
+    typeof candidate.coverage !== "object"
+  ) {
+    throw new Error("Radar trends report has an unexpected shape.");
+  }
+  return candidate as RadarTrendsReport;
+}
+
+async function loadRadarReport(): Promise<RadarReport | null> {
   try {
     const response = await fetch(REPORT_URL, {
       next: { revalidate: 300 },
@@ -33,7 +45,10 @@ export async function getRadarReport(): Promise<RadarReport | null> {
 
     return validateReport(await response.json());
   } catch (error) {
-    console.warn("Remote radar report unavailable; falling back to local reports/latest.json.", error);
+    console.warn(
+      "Remote radar report unavailable; falling back to local reports/latest.json.",
+      error,
+    );
     try {
       const localPath = path.join(process.cwd(), "reports", "latest.json");
       const raw = await readFile(localPath, "utf8");
@@ -43,4 +58,48 @@ export async function getRadarReport(): Promise<RadarReport | null> {
       return null;
     }
   }
+}
+
+async function loadTrendsReport(): Promise<RadarTrendsReport | null> {
+  try {
+    const response = await fetch(TRENDS_URL, {
+      next: { revalidate: 300 },
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Radar trends request failed: ${response.status}`);
+    }
+
+    return validateTrendsReport(await response.json());
+  } catch (error) {
+    console.warn(
+      "Remote radar trends unavailable; falling back to local reports/trends.json.",
+      error,
+    );
+    try {
+      const localPath = path.join(process.cwd(), "reports", "trends.json");
+      const raw = await readFile(localPath, "utf8");
+      return validateTrendsReport(JSON.parse(raw));
+    } catch (localError) {
+      console.error("Unable to load historical AI Tech Radar trends.", localError);
+      return null;
+    }
+  }
+}
+
+/**
+ * The collector remains the source of truth. The Next.js app reads the latest
+ * discovery and trend reports from GitHub Raw, with bundled report fallbacks
+ * so the public workspace remains usable during a temporary network failure.
+ */
+export async function getRadarReport(): Promise<RadarReport | null> {
+  const [report, trends] = await Promise.all([
+    loadRadarReport(),
+    loadTrendsReport(),
+  ]);
+
+  if (!report) return null;
+  return { ...report, trends };
 }
