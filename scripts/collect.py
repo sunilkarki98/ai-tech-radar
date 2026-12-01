@@ -107,7 +107,7 @@ def build_audience_evidence(item):
     if item.get("archived") or item.get("disabled"):
         developers.append("Repository or demo is marked archived/disabled; inspect before relying on it")
     if item.get("open_issues_count") is not None:
-        developers.append(f"Open issues: {safe_int(item.get('open_issues_count'))}")
+        developers.append(f"Open issues and pull requests: {safe_int(item.get('open_issues_count'))}")
     if item.get("latest_release_tag"):
         release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
         developers.append(
@@ -257,6 +257,8 @@ def github_repos(query, category, sort="stars", limit=8):
         language = item.get("language") or "Not listed"
         license_data = item.get("license") if isinstance(item.get("license"), dict) else {}
         license_name = license_data.get("spdx_id") or license_data.get("name")
+        if isinstance(license_name, str) and license_name.upper() in {"NOASSERTION", "NONE"}:
+            license_name = None
         raw_topics = item.get("topics")
         topics = [clean(topic, 80) for topic in raw_topics if isinstance(topic, str)] if isinstance(raw_topics, list) else []
         archived = bool(item.get("archived"))
