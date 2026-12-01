@@ -433,7 +433,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               {personalView === "new"
                 ? formatLastVisit(previousVisitAt)
                 : personalView === "updates"
-                  ? "Only published releases and newer GitHub push activity are shown. Star changes and metadata edits are ignored."
+                  ? "Shows published releases when release metadata is available, plus newer GitHub push activity. Star changes and metadata edits are ignored."
                   : personalView === "saved"
                     ? "Your saved projects stay on this browser, ready when you need them."
                   : personalView === "for-you"
@@ -516,7 +516,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                 <CheckCircle2 size={18} />
                 <div>
                   <strong>No changes to your saved projects yet.</strong>
-                  <p>We’ll show a new release when its published version changes, or repository activity when GitHub reports a newer push.</p>
+                  <p>We’ll show published release changes when that metadata is available, or repository activity when GitHub reports a newer push.</p>
                 </div>
                 <button type="button" onClick={() => changePersonalView("saved")}>View watchlist</button>
               </div>
