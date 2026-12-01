@@ -97,7 +97,7 @@ GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and 
 
 The dated JSON snapshots preserve daily stars, forks, releases, and metadata so future trend comparisons can be based on observed changes rather than a one-day ranking.
 
-The latest report currently contains unique discoveries from the configured source queries. The web application reads the published JSON; the collector remains the source of truth.
+The latest report contains unique discoveries from the configured source queries. The web application reads the published JSON; the collector remains the source of truth. For leading GitHub repositories, the collector also extracts an opening overview from the repository README. This is maintainer-written source text, not an AI-generated product summary; the GitHub description remains available as a fallback.
 
 Run the collector locally:
 
@@ -129,6 +129,33 @@ GitHub repository entries receive a **0–65 discovery sorting score**:
 | Archived/disabled penalty | -25 |
 
 The score is a bounded heuristic to prioritize inspection. It is **not** a software quality, safety, security, market-potential, or usefulness rating. Hacker News and Hugging Face entries use their available engagement metadata and are not assigned the GitHub repository score.
+
+## Search visibility and analytics
+
+The public site includes a technical SEO baseline:
+- Page titles, descriptions, canonical URLs, Open Graph and Twitter metadata
+- A generated 1200 × 630 social sharing image
+- `/robots.txt` and `/sitemap.xml` for crawlers
+- WebSite and SoftwareApplication JSON-LD structured data
+- The JSON report API is marked `noindex` so search engines focus on the public pages
+
+The canonical production origin defaults to `https://ai-tech-radar-murex.vercel.app`. When a custom domain is connected, set `NEXT_PUBLIC_SITE_URL` in Vercel to that exact origin (for example, `https://example.com`) before deploying.
+
+### Vercel Web Analytics
+
+The app includes `@vercel/analytics` in the root layout. To start collecting visits:
+1. Open the AI Tech Radar project in Vercel.
+2. Open **Analytics** and enable **Web Analytics**.
+3. Deploy the updated app.
+4. Return to Analytics to review page views, top pages and referrers.
+
+The integration automatically tracks page views in production; it does not collect analytics during local development. Analytics data will appear only after the Vercel feature is enabled and the updated deployment receives traffic.
+
+### Search engine setup
+
+After deployment, add the production domain to Google Search Console, verify ownership, and submit `https://ai-tech-radar-murex.vercel.app/sitemap.xml` (or the custom-domain sitemap). Search Console verification and submission are manual account steps; publishing a sitemap does not guarantee indexing or rankings.
+
+SEO foundations make pages understandable to crawlers and share previews. They do not guarantee traffic. The current workspace is one public discovery page; dedicated, indexable detail pages for individual projects can be added later if they provide original summaries and useful evaluation context.
 
 ## Deploy on Vercel
 
