@@ -29,37 +29,30 @@ NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
 class CollectorHelpersTests(unittest.TestCase):
 
     @patch("scripts.collect.github_repos")
-    def test_agent_ecosystem_collects_relevant_roles_and_deduplicates(self, mocked_repos):
-        def repo(name, category, description, topics):
+    def test_agent_ecosystem_classifies_broad_candidates_and_deduplicates(self, mocked_repos):
+        def repo(name, description, topics=None):
             return {
                 "title": f"owner/{name}", "url": f"https://github.com/owner/{name}",
-                "category": category, "description": description, "score": 10,
-                "updated": "2026-12-01", "stars": 10, "topics": topics,
+                "category": "AI agent ecosystem", "description": description, "score": 10,
+                "updated": "2026-12-01", "stars": 10, "topics": topics or [],
             }
 
         mocked_repos.side_effect = [
-            [repo("skills", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
-            [repo("skills", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
-            [repo("framework", "Agent frameworks", "A framework for building and orchestrating autonomous agents.", ["ai-agents"])],
-            [repo("framework", "Agent frameworks", "An orchestration framework for LLM agents.", ["ai-agents"])],
-            [repo("framework", "Agent frameworks", "An SDK and runtime for building LLM agents.", ["ai-agents"])],
-            [repo("framework", "Agent frameworks", "An SDK and runtime for building LLM agents.", ["ai-agents"])],
-            [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
-            [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
-            [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
-            [repo("tools", "Agent tools & integrations", "Function calling integrations for AI agents.", ["agent-tools"])],
-            [repo("tools", "Agent tools & integrations", "Browser use and tool calling for AI agents.", ["agent-tools"])],
-            [repo("tools", "Agent tools & integrations", "Computer use and actions for LLM agents.", ["agent-tools"])],
-            [repo("mcp", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
-            [repo("mcp", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
-            [repo("memory", "Agent memory & retrieval", "Long-term memory and retrieval for LLM agents.", ["agent-memory"])],
-            [repo("memory", "Agent memory & retrieval", "Memory for AI agents with retrieval and recall.", ["agent-memory"])],
-            [repo("evals", "Agent evaluation & observability", "Evaluation and tracing for LLM agents.", ["agent-evaluation"])],
-            [repo("internships", "Agent evaluation & observability", "A list of internships and new graduate jobs.", ["jobs"])],
+            [
+                repo("skill-library", "Reusable skills for AI agents and coding assistants."),
+                repo("framework", "A framework for building and orchestrating autonomous agents."),
+                repo("browser-toolkit", "Browser use and tool calling for LLM agents."),
+                repo("filesystem-mcp-server", "A server implementing the Model Context Protocol."),
+                repo("memory-kit", "Long-term memory and retrieval for LLM agents."),
+                repo("agent-evals", "Evaluation and tracing for LLM agents."),
+                repo("internships", "A list of internships and new graduate jobs."),
+            ],
+            [repo("memory-kit", "Long-term memory and retrieval for LLM agents.")],
+            [repo("filesystem-mcp-server", "A server implementing the Model Context Protocol.")],
         ]
         results = agent_ecosystem()
         self.assertEqual(len(results), 6)
-        self.assertEqual(mocked_repos.call_count, 18)
+        self.assertEqual(mocked_repos.call_count, 3)
         self.assertEqual({item["agent_type"] for item in results}, {
             "Agent skills", "Agent frameworks", "Agent tools & integrations",
             "MCP servers & integrations", "Agent memory & retrieval",
@@ -67,6 +60,8 @@ class CollectorHelpersTests(unittest.TestCase):
         })
         self.assertFalse(any(item["url"].endswith("/internships") for item in results))
         self.assertTrue(all(item["agent_ecosystem"] for item in results))
+        memory = next(item for item in results if item["url"].endswith("/memory-kit"))
+        self.assertEqual(memory["agent_types"], ["Agent memory & retrieval"])
 
     def test_agent_category_validation_rejects_keyword_false_positives(self):
         from scripts.collect import _agent_category_relevant
@@ -101,7 +96,7 @@ class CollectorHelpersTests(unittest.TestCase):
                 self.assertTrue(_agent_category_relevant(item, category))
 
     @patch("scripts.collect.github_repos")
-    def test_security_tools_collects_and_classifies_relevant_projects(self, mocked_repos):
+    def test_security_tools_classifies_broad_candidates_and_deduplicates(self, mocked_repos):
         from scripts.collect import _security_category_relevant
 
         categories = [
@@ -114,25 +109,20 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Digital forensics & reverse engineering", "forensics", "Digital forensics and memory analysis for incident response."),
             ("Threat detection & monitoring", "sentinel", "An open-source SIEM for security monitoring and threat detection."),
         ]
-        def repo(name, category, description):
+        def repo(name, description):
             return {
                 "title": f"owner/{name}", "url": f"https://github.com/owner/{name}",
-                "category": category, "description": description, "score": 20,
+                "category": "Security & Ethical Hacking", "description": description, "score": 20,
                 "updated": "2026-12-01", "stars": 100, "topics": [],
             }
 
         mocked_repos.side_effect = [
-            result
-            for _, name, description in categories
-            for result in (
-                [repo(name, "Security & Ethical Hacking", description)],
-                [],
-            )
+            [repo(name, description) for _, name, description in categories],
+            [], [], [], [], [],
         ]
-
         results = security_tools()
         self.assertEqual(len(results), 8)
-        self.assertEqual(mocked_repos.call_count, 16)
+        self.assertEqual(mocked_repos.call_count, 6)
         self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
         self.assertTrue(all(item["security_ecosystem"] for item in results))
 
