@@ -1,8 +1,5 @@
-import { RadarDashboard } from "@/components/dashboard/radar-dashboard";
-import { getRadarReport } from "@/lib/radar";
+import { LandingPage } from "@/components/landing/landing-page";
 
-export default async function HomePage() {
-  const report = await getRadarReport();
-
-  return <RadarDashboard initialReport={report} />;
+export default function HomePage() {
+  return <LandingPage />;
 }
