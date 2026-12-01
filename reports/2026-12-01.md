@@ -1,6 +1,6 @@
 # AI Tech Radar — 2026-12-01
 
-> Automatically collected at 08:39 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
+> Automatically collected at 08:42 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
 
 > **Radar signal score (0–65)** combines recent activity (25), star adoption (20), fork activity (10), and repository completeness (10), with a 25-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.
 
@@ -13,7 +13,7 @@ Project details: license: MIT · topics: ai, avx512, cpu-inference, edge-ai, ggu
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [XinaTian/MROffice](https://github.com/XinaTian/MROffice)
-*Signal score 46/65 · ★ 5,920 · TypeScript · updated 2026-11-26*
+*Signal score 46/65 · ★ 5,906 · TypeScript · updated 2026-11-26*
 MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor edits real Word, Excel and PowerPoint files with you; an MCP server lets Claude…
 Project details: license: AGPL-3.0 · topics: ai, ai-agent, claude-code, codex, copilot, cursor, document-editor, docx
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -25,7 +25,7 @@ Project details: license: MIT · topics: ai, desktop, download, free, gemma, gem
 Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 2/10 · repository completeness: 10/10
 
 ### [thesysdev/opendashboards](https://github.com/thesysdev/opendashboards)
-*Signal score 44/65 · ★ 536 · TypeScript · updated 2026-11-30*
+*Signal score 44/65 · ★ 536 · TypeScript · updated 2026-12-01*
 Open Source Claude Dashboards
 Project details: license: MIT · topics: ai, analytics, claude, dashboard, dashboards
 Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 7/10
@@ -56,46 +56,46 @@ Signals: activity: 14/25 · star adoption: 8/20 · fork activity: 3/10 · reposi
 
 ## Emerging AI projects (1–500 stars, active in the last 30 days)
 
-### [erectbranch/MIT-Efficient-AI](https://github.com/erectbranch/MIT-Efficient-AI)
-*Signal score 43/65 · ★ 58 · Not listed · updated 2026-12-01*
-TinyML and Efficient AI Computing | MIT 6.S965/6.5940
-Project details: license: MIT · topics: ai, deep-learning, efficient-ai, lecture-notes, mit-65940, mit-6s965, tinyml
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 10/10
+### [agentty-xyz/agentty](https://github.com/agentty-xyz/agentty)
+*Signal score 41/65 · ★ 46 · Rust · updated 2026-12-01*
+Agentic Development Environment (ADE) in your terminal
+Project details: license: Apache-2.0 · topics: ade, agent, agent-orchestration, agents, ai, claude, cli, codex
+Signals: activity: 25/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 10/10
 
-### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
-*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
-2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
-Project details: topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+### [mcpfinder/mcpfinder](https://github.com/mcpfinder/mcpfinder)
+*Signal score 40/65 · ★ 16 · JavaScript · updated 2026-12-01*
+MCP server that finds MCP servers. Search, evaluate, and install 135,000+ MCP servers from the Official MCP Registry and Glama, with trust signals and install config for Claude, Cursor, Claude Code, Cline, and Windsurf.
+Project details: license: AGPL-3.0 · topics: ai, app-store, claude, cursor, discovery, mcp, mcp-server, model-context-protocol
+Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 1/10 · repository completeness: 10/10
 
-### [SelinLee/ai-moe-atlas](https://github.com/SelinLee/ai-moe-atlas)
-*Signal score 39/65 · ★ 16 · JavaScript · updated 2026-12-01*
-AI character atlas and asset toolkit · 中文 / English / 日本語 · Collect existing artwork, preserve provenance, normalize assets
-Project details: topics: ai, asset-library, bilibili, character, wiki
-Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 0/10 · repository completeness: 10/10
+### [elixpo/crumb.elixpo](https://github.com/elixpo/crumb.elixpo)
+*Signal score 39/65 · ★ 4 · Rust · updated 2026-12-01*
+Open-source terminal with a built-in AI agent that asks before it acts. Written in Rust; models via Pollinations.
+Project details: license: MIT · topics: agent-client-protocol, agent-harness, agentic-ai, ai, ai-agents, autonomous-agent, cli, coding-agent
+Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 2/10 · repository completeness: 10/10
 
-### [Kataglyphis/OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT)
-*Signal score 38/65 · ★ 5 · Dart · updated 2026-12-01*
-Deploy your AI easily on Linux/Windows/iOS/Android/Web with ⚡blazingly⚡ fast inference times and native UI. 🔥
-Project details: license: MIT · topics: ai, android, dart, flutter, inference, rust
+### [ruruamour/ai-relay-atlas](https://github.com/ruruamour/ai-relay-atlas)
+*Signal score 38/65 · ★ 5 · Python · updated 2026-12-01*
+AI 中转站与发卡地图：中转站倍率/价格 + 发卡平台/店铺行情（公开信息聚合）
+Project details: license: MIT · topics: ai, api, awesome-list, gemini, grok, llm, mimo, new-api
 Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 1/10 · repository completeness: 10/10
 
-### [stefanocaronia/rpg-engine](https://github.com/stefanocaronia/rpg-engine)
-*Signal score 37/65 · ★ 5 · TypeScript · updated 2026-12-01*
-Play a tabletop role-playing game with an AI as your game master. RPG Engine keeps the world, rolls the dice and keeps the accounts, for any AI agent that speaks MCP.
-Project details: license: MIT · topics: 5e, ai, ai-agents, ai-game-master, antigravity, claude-code, codex, dice
-Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
+### [antgroup/SEEConf](https://github.com/antgroup/SEEConf)
+*Signal score 36/65 · ★ 104 · Not listed · updated 2026-12-01*
+SEE Conf：蚂蚁终端体验科技大会，探索极致用户体验与最佳工程实践。
+Project details: topics: ai, ant, seeconf
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 3/10
 
-### [joaoalbertocsjunior/URACE](https://github.com/joaoalbertocsjunior/URACE)
-*Signal score 37/65 · ★ 4 · Rust · updated 2026-12-01*
-Unified Runtime for Autonomous Collaborative Evolution
-Project details: license: Apache-2.0 · topics: ai, autonomous-agents, llm-ops, mcp, p2p
-Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
-
-### [ZanderH-code/promptab](https://github.com/ZanderH-code/promptab)
+### [codmir-labs/sdk](https://github.com/codmir-labs/sdk)
 *Signal score 36/65 · ★ 1 · TypeScript · updated 2026-12-01*
-Your new tab, designed by your AI. Bring your own AI — ChatGPT, Claude, Kimi, DeepSeek or Gemini. 100% local-first, zero tracking.
-Project details: license: MIT · topics: ai, chrome-extension, dashboard, edge-extension, local-first, new-tab, productivity, themes
+Official Codmir SDK — error tracking, tracing and session replay, plus the Codmir API client. Apache 2.0.
+Project details: license: Apache-2.0 · topics: ai, apache-2, error-tracking, monitoring, nextjs, nodejs, open-source, react-native
+Signals: activity: 25/25 · star adoption: 1/20 · fork activity: 0/10 · repository completeness: 10/10
+
+### [BeiAnBang/anxiaobei](https://github.com/BeiAnBang/anxiaobei)
+*Signal score 36/65 · ★ 1 · Python · updated 2026-12-01*
+案小备（An Xiaobei）：中国 AI 合规申报 skill。覆盖算法备案、大模型备案、生成式 AI 服务备案/登记、深度合成、拟人化互动评估、AI 内容标识、安全评估报告、材料清单、补正与备案后合规；附 2026 备案系统流程、模板与校验脚本。
+Project details: topics: ai, ai-compliance, ai-governance, ai-labeling, algorithm-filing, anthropomorphic-ai, beian, cac
 Signals: activity: 25/25 · star adoption: 1/20 · fork activity: 0/10 · repository completeness: 10/10
 
 ### [securezeron/cve_reports](https://github.com/securezeron/cve_reports)
@@ -107,19 +107,19 @@ Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · reposi
 ## Established AI projects (1,000+ stars)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,276 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 485,281 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,487 · TypeScript · updated 2026-12-01*
+*Signal score 60/65 · ★ 395,486 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,681 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,684 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -137,7 +137,7 @@ Project details: topics: ai, artificial-intelligence, awesome-list, chatgpt, cha
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Signal score 58/65 · ★ 214,011 · TypeScript · updated 2026-12-01*
+*Signal score 58/65 · ★ 214,013 · TypeScript · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -149,7 +149,7 @@ Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, cha
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 331,122 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 331,125 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -157,69 +157,69 @@ Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repos
 ## Recently active AI projects (updated in the last 30 days)
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,487 · TypeScript · updated 2026-12-01*
-The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
-Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
-Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
-
-### [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
-*Signal score 57/65 · ★ 85,482 · TypeScript · updated 2026-12-01*
-The best way to control Claude Code, Codex and more from any computer or phone
-Project details: license: MIT · topics: agent-orchestration, agents, ai, chatgpt, claude, claude-code, code, vibe-coding
-Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
-
-### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-*Signal score 56/65 · ★ 267,382 · Python · updated 2026-12-01*
-The agent that grows with you
-Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, chatgpt, claude, claude-code, codex
-Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
-
-### [agentgateway/agentgateway](https://github.com/agentgateway/agentgateway)
-*Signal score 52/65 · ★ 6,558 · Rust · updated 2026-12-01*
-Next Generation Agentic Proxy for AI Agents and MCP servers
-Project details: license: Apache-2.0 · topics: agents, ai, ai-gateway, api-gateway, gateway-api, kubernetes, mcp, mcp-gateway
-Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
-
-### [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox)
-*Signal score 48/65 · ★ 935 · Ruby · updated 2026-12-01*
-🤖 Automatically collected AI repos, tools, websites, papers & tutorials. 实用AI百宝箱 💎
-Project details: license: GPL-3.0 · topics: agentic, agi, ai, ai-gents, ai-prompts, ai-tools, alpaca, awesome-list
-Signals: activity: 25/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
-
-### [wecode-ai/Wegent](https://github.com/wecode-ai/Wegent)
-*Signal score 47/65 · ★ 897 · TypeScript · updated 2026-12-01*
-Plan, build, and deliver with an open-source, self-hostable AI workspace for coding, collaboration, and automation.
-Project details: license: Apache-2.0 · topics: agent, ai, chatbot, claude-code, codex, dsh-plugin, wework
-Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
-
-### [erectbranch/MIT-Efficient-AI](https://github.com/erectbranch/MIT-Efficient-AI)
-*Signal score 43/65 · ★ 58 · Not listed · updated 2026-12-01*
-TinyML and Efficient AI Computing | MIT 6.S965/6.5940
-Project details: license: MIT · topics: ai, deep-learning, efficient-ai, lecture-notes, mit-65940, mit-6s965, tinyml
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 10/10
-
-### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
-*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
-2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
-Project details: topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
-
-## Recently active watchlist (pushed in the last 7 days)
-
-### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,276 · TypeScript · updated 2026-12-01*
-Reverse engineer anything with agents, from app behavior down to native binaries.
-Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
-Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
-
-### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,487 · TypeScript · updated 2026-12-01*
+*Signal score 60/65 · ★ 395,486 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,681 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,684 · TypeScript · updated 2026-12-01*
+Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
+Project details: topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
+Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
+
+### [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+*Signal score 57/65 · ★ 93,632 · TypeScript · updated 2026-12-01*
+Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.
+Project details: license: Apache-2.0 · topics: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation, claude-code, ffmpeg
+Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
+*Signal score 57/65 · ★ 85,484 · TypeScript · updated 2026-12-01*
+The best way to control Claude Code, Codex and more from any computer or phone
+Project details: license: MIT · topics: agent-orchestration, agents, ai, chatgpt, claude, claude-code, code, vibe-coding
+Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [unslothai/unsloth](https://github.com/unslothai/unsloth)
+*Signal score 57/65 · ★ 80,584 · Python · updated 2026-12-01*
+Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen3.8, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.
+Project details: license: Apache-2.0 · topics: agent, ai, chatgpt, deepseek, fine-tuning, gemma, image-generation, llama
+Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)
+*Signal score 56/65 · ★ 47,714 · TypeScript · updated 2026-12-01*
+Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, OpenRouter, Vertex AI, Gemini, Artifacts, AI model switching, message search, Code Interpreter, langchain, DALL-E-3, OpenAPI…
+Project details: license: MIT · topics: ai, anthropic, artifacts, aws, azure, chatgpt, chatgpt-clone, claude
+Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [agentty-xyz/agentty](https://github.com/agentty-xyz/agentty)
+*Signal score 41/65 · ★ 46 · Rust · updated 2026-12-01*
+Agentic Development Environment (ADE) in your terminal
+Project details: license: Apache-2.0 · topics: ade, agent, agent-orchestration, agents, ai, claude, cli, codex
+Signals: activity: 25/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 10/10
+
+### [antgroup/SEEConf](https://github.com/antgroup/SEEConf)
+*Signal score 36/65 · ★ 104 · Not listed · updated 2026-12-01*
+SEE Conf：蚂蚁终端体验科技大会，探索极致用户体验与最佳工程实践。
+Project details: topics: ai, ant, seeconf
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 3/10
+
+## Recently active watchlist (pushed in the last 7 days)
+
+### [morluto/rea](https://github.com/morluto/rea)
+*Signal score 61/65 · ★ 485,281 · TypeScript · updated 2026-12-01*
+Reverse engineer anything with agents, from app behavior down to native binaries.
+Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
+Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
+
+### [openclaw/openclaw](https://github.com/openclaw/openclaw)
+*Signal score 60/65 · ★ 395,486 · TypeScript · updated 2026-12-01*
+The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
+Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
+Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
+
+### [n8n-io/n8n](https://github.com/n8n-io/n8n)
+*Signal score 59/65 · ★ 212,684 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -237,7 +237,7 @@ Project details: topics: ai, artificial-intelligence, awesome-list, chatgpt, cha
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Signal score 58/65 · ★ 214,011 · TypeScript · updated 2026-12-01*
+*Signal score 58/65 · ★ 214,013 · TypeScript · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -249,7 +249,7 @@ Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, cha
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 331,122 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 331,125 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -319,7 +319,7 @@ Musebound
 ## AI agent ecosystem — skills, frameworks, tools and infrastructure
 
 ### [affaan-m/ECC](https://github.com/affaan-m/ECC)
-*Signal score 60/65 · ★ 313,928 · JavaScript · updated 2026-11-30*
+*Signal score 60/65 · ★ 313,930 · JavaScript · updated 2026-11-30*
 The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.
 Project details: license: MIT · topics: ai-agents, anthropic, claude, claude-code, developer-tools, llm, mcp, productivity
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -331,25 +331,25 @@ Project details: license: Apache-2.0 · topics: agents, llms, python, rag
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)
-*Signal score 58/65 · ★ 155,591 · Python · updated 2026-11-30*
+*Signal score 58/65 · ★ 155,594 · Python · updated 2026-11-30*
 Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.
 Project details: license: Apache-2.0 · topics: ai-agents, antigravity, ast, claude-code, code-analysis, code-search, codex, cursor
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [mattpocock/skills](https://github.com/mattpocock/skills)
-*Signal score 57/65 · ★ 336,633 · Shell · updated 2026-11-30*
+*Signal score 57/65 · ★ 336,642 · Shell · updated 2026-11-30*
 Skills for Real Engineers. Straight from my .agents directory.
 Project details: license: MIT
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [browser-use/browser-use](https://github.com/browser-use/browser-use)
-*Signal score 57/65 · ★ 122,452 · Python · updated 2026-11-30*
+*Signal score 57/65 · ★ 122,455 · Python · updated 2026-11-30*
 Browser Use: open source browser agent infrastructure
 Project details: license: MIT · topics: ai-agents, ai-tools, browser-agent, browser-automation, browser-use, cdp, cloud-browser, computer-use
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [tt-a1i/archify](https://github.com/tt-a1i/archify)
-*Signal score 57/65 · ★ 101,955 · JavaScript · updated 2026-12-01*
+*Signal score 57/65 · ★ 101,956 · JavaScript · updated 2026-12-01*
 Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.
 Project details: license: Apache-2.0 · topics: agent-skills, ai-agents, architecture-diagram, claude-code, claude-skills, code-analysis, codex, coding-agents
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -367,19 +367,19 @@ Project details: license: MIT · topics: agent-memory, agent-orchestration, agen
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
-*Signal score 57/65 · ★ 78,490 · Python · updated 2026-12-01*
+*Signal score 57/65 · ★ 78,493 · Python · updated 2026-12-01*
 AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary
 Project details: license: MIT · topics: agent-skills, artificial-intelligence, automation, bot, command-line, data-science, dsh, dsh-plugin
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
-*Signal score 56/65 · ★ 150,221 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 150,223 · Python · updated 2026-12-01*
 The agent engineering platform.
 Project details: license: MIT · topics: agents, ai, ai-agents, anthropic, chatgpt, deepagents, enterprise, framework
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)
-*Signal score 56/65 · ★ 61,402 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 61,403 · Python · updated 2026-12-01*
 Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.
 Project details: license: MIT · topics: agents, ai, ai-agents, aiagentframework, llms
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -421,13 +421,13 @@ Project details: license: MIT · topics: agent-skills, agents, ai, awesome, cust
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 331,122 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 331,125 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)
-*Signal score 55/65 · ★ 59,194 · Python · updated 2026-12-01*
+*Signal score 55/65 · ★ 59,195 · Python · updated 2026-12-01*
 Academic Research Skills for Claude Code: research → write → review → revise → finalize
 Project details: topics: academic-pipeline, academic-writing, ai-research, claude, claude-code, literature-review, peer-review, prompt-engineering
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -457,7 +457,7 @@ Project details: license: MIT · topics: agent-skills, ai-agents, book-to-skill,
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [langfuse/langfuse](https://github.com/langfuse/langfuse)
-*Signal score 55/65 · ★ 38,039 · TypeScript · updated 2026-12-01*
+*Signal score 55/65 · ★ 38,041 · TypeScript · updated 2026-12-01*
 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.
 Project details: topics: ai-gateway, analytics, evaluation, gateway, langchain, large-language-models, llama-index, llm
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -487,7 +487,7 @@ Project details: license: MIT · topics: ai-agents, ai-assistant, claude-code, c
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server)
-*Signal score 55/65 · ★ 19,946 · Python · updated 2026-12-01*
+*Signal score 55/65 · ★ 19,945 · Python · updated 2026-12-01*
 RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in production.
 Project details: license: MIT · topics: agent-framework, agent-harness, agent-orchestration, agentic-ai, ai-agents, ai-observability, cpp, document-processing
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -499,7 +499,7 @@ Project details: license: MIT · topics: ai, mcp
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 7/10
 
 ### [topoteretes/cognee](https://github.com/topoteretes/cognee)
-*Signal score 54/65 · ★ 33,767 · Python · updated 2026-11-30*
+*Signal score 54/65 · ★ 33,768 · Python · updated 2026-11-30*
 Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
 Project details: license: Apache-2.0 · topics: agent-memory, agent-skills, ai, ai-agents, ai-memory, cognitive-architecture, cognitive-memory, context-engineering
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -529,7 +529,7 @@ Project details: license: Apache-2.0 · topics: agent-memory, ai-agents, bm25, c
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
-*Signal score 54/65 · ★ 20,230 · Python · updated 2026-12-01*
+*Signal score 54/65 · ★ 20,231 · Python · updated 2026-12-01*
 ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code, Codex, OpenClaw, or any LLM agent.
 Project details: license: MIT · topics: ai-research, ai-tools, aris, autonomous-agent, claude, claude-code, claude-code-skills, codex
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -565,7 +565,7 @@ Project details: topics: mcp, mcp-client, mcp-server, typescript
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)
-*Signal score 53/65 · ★ 13,168 · Python · updated 2026-12-01*
+*Signal score 53/65 · ★ 13,170 · Python · updated 2026-12-01*
 Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.
 Project details: license: MIT · topics: agent-skills, ai-agents, audio-processing, captions, claude-code, codex, coding-agent, cursor
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -577,19 +577,19 @@ Project details: license: MIT · topics: agent-plugins, agentic-framework, ai, a
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
-*Signal score 52/65 · ★ 123,811 · JavaScript · updated 2026-11-26*
+*Signal score 52/65 · ★ 123,814 · JavaScript · updated 2026-11-26*
 Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages
 Project details: license: MIT · topics: agent-skills, ai-agents, anti-slop, claude-code, codex, cursor, design-system, frontend
 Signals: activity: 20/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
-*Signal score 52/65 · ★ 121,697 · JavaScript · updated 2026-11-24*
+*Signal score 52/65 · ★ 121,698 · JavaScript · updated 2026-11-24*
 Production-grade engineering skills for AI coding agents.
 Project details: license: MIT · topics: agent-skills, antigravity, claude-code, codex, cursor, skills
 Signals: activity: 20/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [mem0ai/mem0](https://github.com/mem0ai/mem0)
-*Signal score 52/65 · ★ 69,830 · Python · updated 2026-11-27*
+*Signal score 52/65 · ★ 69,832 · Python · updated 2026-11-27*
 The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.
 Project details: license: Apache-2.0 · topics: agentic-memory, agentic-memory-system, agents, ai, ai-agents, chatgpt, genai, llm
 Signals: activity: 20/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -619,13 +619,13 @@ Project details: license: MIT · topics: claude-desktop, cryptocurrency, futures
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
-*Signal score 51/65 · ★ 63,672 · JavaScript · updated 2026-11-26*
+*Signal score 51/65 · ★ 63,675 · JavaScript · updated 2026-11-26*
 Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.
 Project details: license: MIT · topics: agent-skills, ai-agents, ai-seo, claude, claude-code, claude-code-plugin, claude-skills, codex
 Signals: activity: 20/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
-*Signal score 51/65 · ★ 27,591 · Rust · updated 2026-11-30*
+*Signal score 51/65 · ★ 27,592 · Rust · updated 2026-11-30*
 Computer use CLI for AI agents
 Project details: license: Apache-2.0 · topics: accessibility, accessibility-api, ai-agents, automation, cli, computer-use, computer-use-agent, computer-use-agents
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 7/10
@@ -673,13 +673,13 @@ Project details: license: MIT · topics: blackmagic, blackmagic-design, blackmag
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)
-*Signal score 50/65 · ★ 55,445 · Shell · updated 2026-11-26*
+*Signal score 50/65 · ★ 55,446 · Shell · updated 2026-11-26*
 Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.
 Project details: license: MIT · topics: agents, agentskills, bases, chatgpt, claude, claude-code, claude-skills, cli
 Signals: activity: 20/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp)
-*Signal score 50/65 · ★ 49,409 · C · updated 2026-11-29*
+*Signal score 50/65 · ★ 49,410 · C · updated 2026-11-29*
 Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.
 Project details: license: MIT · topics: aider, ast, claude-code, code-analysis, code-intelligence, codex, cursor, cypher
 Signals: activity: 20/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -697,7 +697,7 @@ Project details: license: Apache-2.0 · topics: aws, mcp, mcp-client, mcp-client
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 7/10
 
 ### [vercel-labs/skills](https://github.com/vercel-labs/skills)
-*Signal score 49/65 · ★ 41,534 · TypeScript · updated 2026-12-01*
+*Signal score 49/65 · ★ 41,535 · TypeScript · updated 2026-12-01*
 The open agent skills tool - npx skills
 Project details: license: MIT
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 4/10
@@ -715,7 +715,7 @@ Project details: topics: agentic-ai, agents, ai, ai-agents, autonomous-agents, g
 Signals: activity: 20/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)
-*Signal score 49/65 · ★ 23,929 · TypeScript · updated 2026-11-29*
+*Signal score 49/65 · ★ 23,930 · TypeScript · updated 2026-11-29*
 AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.
 Project details: license: Apache-2.0 · topics: agent-skills, ai-agents, ai-video, claude-code, claude-code-skills, claude-skills, codex, motion-design
 Signals: activity: 20/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -727,7 +727,7 @@ Project details: license: MIT · topics: ai-tools, ast-parser, automation, claud
 Signals: activity: 20/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)
-*Signal score 46/65 · ★ 84,721 · Python · updated 2026-11-16*
+*Signal score 46/65 · ★ 84,722 · Python · updated 2026-11-16*
 World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.
 Project details: license: AGPL-3.0 · topics: agent, agentic-ai, ai, claude, copilot, cursor, elevenlabs, ffmpeg
 Signals: activity: 14/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -739,7 +739,7 @@ Project details: license: MIT · topics: agent-skills, ai-humanizer, ai-writing,
 Signals: activity: 14/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [bethington/ghidra-mcp](https://github.com/bethington/ghidra-mcp)
-*Signal score 46/65 · ★ 6,407 · Java · updated 2026-11-28*
+*Signal score 46/65 · ★ 6,408 · Java · updated 2026-11-28*
 Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforcement, batch operations, Ghidra Server integration, and Docker deployment.
 Project details: license: Apache-2.0 · topics: ai, binary-analysis, ghidra, ghidra-extension, java, mcp, mcp-server, model-context-protocol
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -751,7 +751,7 @@ Project details: license: MIT · topics: ai-agent, chatgpt, claude, claude-code,
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
-*Signal score 45/65 · ★ 41,630 · Shell · updated 2026-11-09*
+*Signal score 45/65 · ★ 41,631 · Shell · updated 2026-11-09*
 Turn Claude Code into a full game dev studio — 49 AI agents, 75 workflow skills, and a complete coordination system mirroring real studio hierarchy.
 Project details: license: MIT · topics: ai-agents, ai-assisted-development, anthropic, claude, claude-code, game-design, game-development, gamedev
 Signals: activity: 14/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -775,13 +775,13 @@ Project details: license: MIT · topics: ai, aiagent, binary-analysis, ida-plugi
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [anthropics/skills](https://github.com/anthropics/skills)
-*Signal score 41/65 · ★ 202,951 · Python · updated 2026-11-16*
+*Signal score 41/65 · ★ 202,953 · Python · updated 2026-11-16*
 Public repository for Agent Skills
 Project details: topics: agent-skills
 Signals: activity: 14/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 3/10
 
 ### [Nutlope/hallmark](https://github.com/Nutlope/hallmark)
-*Signal score 41/65 · ★ 63,865 · CSS · updated 2026-11-11*
+*Signal score 41/65 · ★ 63,870 · CSS · updated 2026-11-11*
 Anti-AI-slop design skill for Claude Code, Cursor, and Codex.
 Project details: license: MIT
 Signals: activity: 14/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 7/10
@@ -799,7 +799,7 @@ Project details: license: Apache-2.0 · topics: browser-automation, browser-exte
 Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)
-*Signal score 37/65 · ★ 80,811 · JavaScript · updated 2026-09-14*
+*Signal score 37/65 · ★ 80,812 · JavaScript · updated 2026-09-14*
 A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings
 Project details: license: MIT
 Signals: activity: 8/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 7/10
@@ -862,6 +862,18 @@ Ghidra is a software reverse engineering (SRE) framework
 Project details: license: Apache-2.0 · topics: disassembler, reverse-engineering, software-analysis
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
+### [usestrix/strix](https://github.com/usestrix/strix)
+*Signal score 57/65 · ★ 78,493 · Python · updated 2026-12-01*
+Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.
+Project details: license: Apache-2.0 · topics: agents, ai-hacking, ai-penetration-testing, ai-pentesting, ai-security, artificial-intelligence, bug-bounty, code-quality
+Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
+*Signal score 55/65 · ★ 27,439 · Go · updated 2026-12-01*
+ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.
+Project details: license: AGPL-3.0 · topics: ai, ai-agents, artex, autonomous-agents, bug-bounty, docker, golang, linux
+Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
+
 ### [aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 *Signal score 54/65 · ★ 39,927 · Go · updated 2026-12-01*
 Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
@@ -887,7 +899,7 @@ Project details: topics: cloud-security, compliance, configuration-assessement, 
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [owasp-amass/amass](https://github.com/owasp-amass/amass)
-*Signal score 53/65 · ★ 15,581 · Go · updated 2026-12-01*
+*Signal score 53/65 · ★ 15,582 · Go · updated 2026-12-01*
 In-depth attack surface mapping and asset discovery
 Project details: topics: attack-surfaces, dns, enumeration, go, golang, information-gathering, maltego, network-security
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -904,12 +916,6 @@ Fast passive subdomain enumeration tool.
 Project details: license: MIT · topics: bugbounty, hacking, hacktoberfest, osint, reconnaissance, subdomain-enumeration, subdomains
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
-### [OWASP/mastg](https://github.com/OWASP/mastg)
-*Signal score 53/65 · ★ 13,386 · Python · updated 2026-11-30*
-The OWASP Mobile Application Security Testing Guide (MASTG) is a comprehensive manual for mobile app security testing and reverse engineering. It describes technical processes for verifying the OWASP Mobile Security Weakness Enumeration (MASWE) weaknesses, whi…
-Project details: license: CC-BY-SA-4.0 · topics: android, android-application, compliancy-checklist, dynamic-analysis, hacking, ios, ios-app, mast
-Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
-
 ### [future-architect/vuls](https://github.com/future-architect/vuls)
 *Signal score 53/65 · ★ 12,372 · Go · updated 2026-11-30*
 Agent-less vulnerability scanner for Linux, FreeBSD, Container, WordPress, Programming language libraries, Network devices
@@ -922,17 +928,17 @@ Exploit Development and Reverse Engineering with GDB & LLDB Made Easy
 Project details: license: MIT · topics: binary-ninja, capture-the-flag, ctf, debugging, disassembler, exploit-development, gdb, gef
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
-### [OWASP/wstg](https://github.com/OWASP/wstg)
-*Signal score 53/65 · ★ 10,539 · CSS · updated 2026-11-30*
-The Web Security Testing Guide is a comprehensive Open Source guide to testing the security of web applications and web services.
-Project details: license: CC-BY-SA-4.0 · topics: application-security, appsec, best-practices, bugbounty, guide, hacking, hacktoberfest, owasp
-Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
-
 ### [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)
 *Signal score 53/65 · ★ 9,963 · Python · updated 2026-12-01*
 Point Claude at any game. Skills, tools and the fal MCP that let Claude Code mod almost any PC game you own: recon, reverse engineering, fal-generated art/3D/audio, in-game testing, showcase videos.
 Project details: license: MIT · topics: age-of-empires, claude-code, claude-code-plugin, fal, game-assets, game-modding, mcp, modding
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
+
+### [Mr-xn/Penetration_Testing_POC](https://github.com/Mr-xn/Penetration_Testing_POC)
+*Signal score 52/65 · ★ 7,597 · HTML · updated 2026-12-01*
+渗透测试有关的POC、EXP、脚本、提权、小工具等---About penetration-testing python-script poc getshell csrf xss cms php-getshell domainmod-xss csrf-webshell cobub-razor cve rce sql sql-poc poc-exp bypass oa-getshell cve-cms
+Project details: license: Apache-2.0 · topics: authentication-bypass, bypass, cobalt-strike, csrf, csrf-webshell, cve, cve-cms, exploit
+Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [OISF/suricata](https://github.com/OISF/suricata)
 *Signal score 52/65 · ★ 6,962 · C · updated 2026-12-01*
@@ -953,7 +959,7 @@ Project details: license: Apache-2.0 · topics: automation, bruteforce, cve, hac
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon)
-*Signal score 51/65 · ★ 52,533 · TypeScript · updated 2026-11-25*
+*Signal score 51/65 · ★ 52,534 · TypeScript · updated 2026-11-25*
 Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.
 Project details: license: AGPL-3.0 · topics: ai-penetration-testing, ai-security, api-security, appsec, ci-cd, cybersecurity, devsecops, ethical-hacking
 Signals: activity: 20/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -970,12 +976,6 @@ Security Onion is a free and open platform for threat hunting, enterprise securi
 Project details: topics: case-management, cyber-security, endpoint-security, information-security, intrusion-detection-system, monitoring, network-security, security
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [Astrosp/Awesome-OSINT-List](https://github.com/Astrosp/Awesome-OSINT-List)
-*Signal score 51/65 · ★ 4,732 · Shell · updated 2026-11-30*
-📡 Comprehensive collection of OSINT tools for cybersecurity professionals, researchers, and bug bounty hunters. Topics: information gathering, reverse search, red team, trust & safety, AI.
-Project details: license: GPL-3.0 · topics: ai, ai-tools, awesome-list, bug-bounty, cybersecurity, information-gathering, osint, pentest
-Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
-
 ### [rizinorg/rizin](https://github.com/rizinorg/rizin)
 *Signal score 51/65 · ★ 4,266 · C · updated 2026-11-30*
 UNIX-like reverse engineering framework and command-line toolset.
@@ -988,10 +988,22 @@ OWASP Coraza WAF is a golang modsecurity compatible web application firewall lib
 Project details: license: Apache-2.0 · topics: coraza, coraza-waf, coreruleset, go, golang, hacktoberfest, http, modsecurity
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [reacher-z/Awesome-REA](https://github.com/reacher-z/Awesome-REA)
-*Signal score 50/65 · ★ 3,824 · Python · updated 2026-12-01*
-Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese.
-Project details: license: MIT · topics: agent-skills, ai-agents, android-reverse-engineering, awesome, awesome-list, awesome-resources, binary-analysis, decompilation
+### [CyberStrikeus/CyberStrike](https://github.com/CyberStrikeus/CyberStrike)
+*Signal score 50/65 · ★ 3,841 · TypeScript · updated 2026-12-01*
+Open-source AI-powered offensive security harness for automated penetration testing.
+Project details: license: AGPL-3.0 · topics: agents, ai-hacking, ai-penetration-testing, ai-pentesting, ai-security, artificial-intelligence, bug-bounty, code-quality
+Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [BlackArch/blackarch](https://github.com/BlackArch/blackarch)
+*Signal score 50/65 · ★ 3,587 · Shell · updated 2026-12-01*
+An ArchLinux based distribution for penetration testers and security researchers.
+Project details: license: BSD-3-Clause · topics: cyber-security, cybersecurity, distribution, hacker, hacking, it-security, linux, pentest
+Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [samugit83/redamon](https://github.com/samugit83/redamon)
+*Signal score 50/65 · ★ 3,558 · Python · updated 2026-11-29*
+Open-source, self-hosted AI penetration testing framework: maps your attack surface into a graph, autonomously exploits it from a Kali sandbox with human approval gates, and opens PRs that fix what it finds. MCP both ways: plug in any MCP server as a tool, or …
+Project details: license: MIT · topics: agentic-ai, ai, ai-penetration-testing, ai-pentesting, autonomous-agents, bug-bounty, cybersecurity, ethical-hacking
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [Yamato-Security/hayabusa](https://github.com/Yamato-Security/hayabusa)
@@ -1000,10 +1012,22 @@ Hayabusa (隼) is a sigma-based threat hunting and fast forensics timeline gener
 Project details: license: AGPL-3.0 · topics: attack, cybersecurity, detection, dfir, event, forensics, hayabusa, hunting
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
+### [Syslifters/sysreptor](https://github.com/Syslifters/sysreptor)
+*Signal score 50/65 · ★ 2,630 · Python · updated 2026-11-30*
+A customizable and powerful penetration testing reporting platform for offensive security professionals. Simplify, customize, and automate your pentest reports with ease.
+Project details: topics: cape, cdsa, chhb, cpts, hackthebox, infosectools, offsec, oscp
+Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
+
 ### [cisagov/Malcolm](https://github.com/cisagov/Malcolm)
 *Signal score 50/65 · ★ 2,623 · Python · updated 2026-11-30*
 Malcolm is a powerful, easily deployable network traffic analysis tool suite for full packet capture artifacts (PCAP files), Zeek logs and Suricata alerts.
 Project details: topics: arkime, cybersecurity, infosec, network-security, network-traffic-analysis, networksecurity, networktrafficanalysis, opensearch
+Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [yogsec/Hacking-Tools](https://github.com/yogsec/Hacking-Tools)
+*Signal score 50/65 · ★ 2,621 · Not listed · updated 2026-11-30*
+A curated list of 900+ penetration testing and ethical hacking tools.
+Project details: license: MIT · topics: awesome-list, blue-team, ctf, cybersecurity, ethical-hacking, hacking-tools, infosec, kali-linux
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [iBotPeaches/Apktool](https://github.com/iBotPeaches/Apktool)
@@ -1024,6 +1048,12 @@ Free and Open Source Reverse Engineering Platform powered by rizin
 Project details: license: GPL-3.0 · topics: cutter, debugger, gui, reverse-engineering, security
 Signals: activity: 20/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
+### [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)
+*Signal score 49/65 · ★ 7,013 · Python · updated 2026-11-30*
+Autonomous Hacking Agent for Red Team
+Project details: license: Apache-2.0 · topics: agent, ai, ai-penetration-testing, autonomous-exploit-testing, cybersecurity, generative-ai, hacking, langchain
+Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 7/10
+
 ### [Bearer/bearer](https://github.com/Bearer/bearer)
 *Signal score 49/65 · ★ 2,802 · Go · updated 2026-11-30*
 Code security scanning tool (SAST) to discover, filter and prioritize security and privacy risks.
@@ -1034,6 +1064,12 @@ Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 3/10 · repos
 *Signal score 49/65 · ★ 1,783 · Python · updated 2026-11-29*
 KQL Queries. Defender For Endpoint and Azure Sentinel Hunting and Detection Queries in KQL. Out of the box KQL queries for: Advanced Hunting, Custom Detection, Analytics Rules & Hunting Rules.
 Project details: license: BSD-3-Clause · topics: azure, blueteam, cybersecurity, defender-for-endpoint, dfir, infosec, kql, mde
+Signals: activity: 25/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [JoasASantos/NeuroSploit](https://github.com/JoasASantos/NeuroSploit)
+*Signal score 49/65 · ★ 1,599 · Rust · updated 2026-12-01*
+NeuroSploit is an advanced, AI-powered penetration testing framework designed to automate and augment various aspects of offensive security operations.
+Project details: license: MIT · topics: ai-agents, ai-penetration-testing, ai-security, ctf-tools, cybersecurity, ethical-hacking, ethical-hacking-tools, framework
 Signals: activity: 25/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [xalgorix/xalgorix](https://github.com/xalgorix/xalgorix)
@@ -1078,6 +1114,12 @@ Fast, developer-friendly JS/TS dependency vulnerability scanner with local lockf
 Project details: license: MIT · topics: appsec, cve, cve-scanning, cybersecurity, cyclonedx, dependency-scanner, fast, fix-command
 Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 4/10 · repository completeness: 10/10
 
+### [infobyte/faraday](https://github.com/infobyte/faraday)
+*Signal score 47/65 · ★ 7,024 · Python · updated 2026-11-27*
+Open-source and AI-powered cybersecurity tools for offensive security, vulnerability management, and autonomous pentesting. Built by hackers in Latin America, used worldwide.
+Project details: license: GPL-3.0 · topics: appsec, autonomous-agents, autonomous-pentest, collaboration, continuous-scanning, cve, cybersecurity, devops
+Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
+
 ### [praetorian-inc/titus](https://github.com/praetorian-inc/titus)
 *Signal score 47/65 · ★ 789 · Go · updated 2026-11-29*
 High-performance secrets scanner. CLI, Go library, Burp Suite extension, and Chrome extension. 487 detection rules with live credential validation.
@@ -1091,7 +1133,7 @@ Project details: license: Apache-2.0 · topics: bill-of-materials, bom, cbom, cp
 Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
 
 ### [bethington/ghidra-mcp](https://github.com/bethington/ghidra-mcp)
-*Signal score 46/65 · ★ 6,407 · Java · updated 2026-11-28*
+*Signal score 46/65 · ★ 6,408 · Java · updated 2026-11-28*
 Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforcement, batch operations, Ghidra Server integration, and Docker deployment.
 Project details: license: Apache-2.0 · topics: ai, binary-analysis, ghidra, ghidra-extension, java, mcp, mcp-server, model-context-protocol
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -1100,6 +1142,12 @@ Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repos
 *Signal score 46/65 · ★ 5,811 · Python · updated 2026-11-25*
 🕵️‍♂️ (2-in-1) Email & Username OSINT suite featuring native MCP support for deep data extraction just from a single Email/Username. Analyzes 2720+ actively maintained scan vectors (210+ email / 2510+ username) for security research, investigations, and digita…
 Project details: license: MIT · topics: cybersecurity, cybersecurity-tools, email-osint, ethical-hacking, ethical-hacking-tools, identification, infosec, osint
+Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [zan8in/afrog](https://github.com/zan8in/afrog)
+*Signal score 46/65 · ★ 4,483 · Go · updated 2026-11-24*
+A Security Tool for Bug Bounty, Pentest and Red Teaming.
+Project details: license: MIT · topics: afrog, bug-bounty, penetration-testing, pentest, poc, red-teaming, vulnerability-scanner, vulnerability-scanning-tools
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [scottsturrock/open-suite](https://github.com/scottsturrock/open-suite)
@@ -1120,6 +1168,24 @@ Creates CycloneDX Software Bill of Materials (SBOM) from Maven projects
 Project details: license: Apache-2.0 · topics: bill-of-materials, bom, cyclonedx, maven, maven-plugin, mbom, obom, owasp
 Signals: activity: 25/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [vxcontrol/pentagi](https://github.com/vxcontrol/pentagi)
+*Signal score 45/65 · ★ 35,367 · Go · updated 2026-11-13*
+Fully autonomous AI Agents system capable of performing complex penetration testing tasks
+Project details: license: MIT · topics: ai-agents, ai-security-tool, anthropic, autonomous-agents, golang, gpt, graphql, multi-agent-system
+Signals: activity: 14/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [Armur-Ai/Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI)
+*Signal score 45/65 · ★ 3,357 · Go · updated 2026-11-23*
+Open-source autonomous AI pentester (the open-source XBOW alternative). A swarm of recon, exploit and report agents tests web apps and REST/GraphQL APIs, checks findings with non-LLM verification oracles, and runs on Claude, Gemini, OpenAI-compatible or local …
+Project details: license: AGPL-3.0 · topics: agentic-ai, ai-agents, ai-pentesting, ai-security, api-security, appsec, autonomous-pentesting, bug-bounty
+Signals: activity: 20/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [SagarBiswas-MultiHAT/The-BlackHAT-roadmap](https://github.com/SagarBiswas-MultiHAT/The-BlackHAT-roadmap)
+*Signal score 45/65 · ★ 235 · C · updated 2026-11-30*
+The complete hacking & penetration testing roadmap. From beginner to elite. 44,982 lines, 150+ Diagram across the roadmap: OPSEC, web security, Active Directory, binary exploitation, EDR evasion, and 0-day research. 300+ tools, 200+ MITRE techniques, C & Rust …
+Project details: license: MIT · topics: active-directory, bug-bounty, ctf, cybersecurity, ethical-hacking, hacking, infosec, kali-linux
+Signals: activity: 25/25 · star adoption: 8/20 · fork activity: 2/10 · repository completeness: 10/10
+
 ### [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg)
 *Signal score 44/65 · ★ 50,454 · C++ · updated 2026-11-22*
 An open-source user mode debugger for Windows. Optimized for reverse engineering and malware analysis.
@@ -1137,12 +1203,6 @@ Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 6/10 · repos
 Local Area Network discovery tool with an interactive Terminal User Interface (TUI) written in Go. Discover, explore, and understand your LAN in an intuitive way. Knock Knock.. who's there? 🚪
 Project details: license: Apache-2.0 · topics: go, golang, lan, network, network-analysis, networking, scanner, tui
 Signals: activity: 20/25 · star adoption: 11/20 · fork activity: 3/10 · repository completeness: 10/10
-
-### [scadastrangelove/awesome-ai-security-tools](https://github.com/scadastrangelove/awesome-ai-security-tools)
-*Signal score 44/65 · ★ 1,785 · Python · updated 2026-11-24*
-A curated list of public-source, research, and commercial tools for AI security and AI-assisted cybersecurity — autotriage, agent security, AI/ML supply chain, pentest agents, AI SAST, LLM-driven fuzzing, threat intelligence, SOC/SIEM triage, reverse engineeri…
-Project details: topics: agentic-ai, agents, awesome, awesome-list, awesome-lists, llm, security
-Signals: activity: 20/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [chaitin/SafeLine](https://github.com/chaitin/SafeLine)
 *Signal score 43/65 · ★ 23,501 · Go · updated 2026-11-23*
@@ -1162,16 +1222,16 @@ LAN-Orangutan is a self-hosted network discovery tool. Find every device on your
 Project details: license: MIT · topics: cli, device-discovery, golang, homelab, internet-of-things, lan, network-discovery, network-monitoring
 Signals: activity: 20/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [Zyrexnn/Cybermes](https://github.com/Zyrexnn/Cybermes)
+*Signal score 43/65 · ★ 1,080 · Python · updated 2026-11-26*
+Autonomous Offensive Security, Bug Bounty & Red Teaming Agent Framework powered by Hermes Agent, specialized reasoning skills, and multi-model LLM orchestration.
+Project details: license: Apache-2.0 · topics: ai-agent, appsec, bug-bounty, cvss-v3, cybersecurity, devsecops, exploit-validation, hermes-agent
+Signals: activity: 20/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
+
 ### [mrexodia/ida-pro-mcp](https://github.com/mrexodia/ida-pro-mcp)
 *Signal score 42/65 · ★ 13,652 · Python · updated 2026-11-12*
 AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP.
 Project details: license: MIT · topics: ai, aiagent, binary-analysis, ida-plugin, ida-pro, mcp, mcp-server, modelcontextprotocol
-Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
-
-### [edoardottt/awesome-hacker-search-engines](https://github.com/edoardottt/awesome-hacker-search-engines)
-*Signal score 42/65 · ★ 11,586 · Shell · updated 2026-11-13*
-A curated list of awesome search engines useful during Penetration testing, Vulnerability assessments, Red/Blue Team operations, Bug Bounty and more
-Project details: license: MIT · topics: awesome, awesome-list, awesome-lists, bugbounty, cve, dns, exploit, hacking
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [yogeshojha/rengine](https://github.com/yogeshojha/rengine)
@@ -1192,10 +1252,28 @@ Wireshark-MCP，Give your AI assistant a packet analyzer. Drop a .pcap file, ask
 Project details: license: MIT · topics: ai-agents, mcp, network-security, packet-analysis, pcap, tshark, wireshark
 Signals: activity: 20/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [swisskyrepo/PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)
+*Signal score 40/65 · ★ 83,102 · Python · updated 2026-10-30*
+A list of useful payloads and bypass for Web Application Security and Pentest/CTF
+Project details: license: MIT · topics: bounty, bugbounty, bypass, cheatsheet, enumeration, hacking, hacktoberfest, methodology
+Signals: activity: 8/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [RhinoSecurityLabs/pacu](https://github.com/RhinoSecurityLabs/pacu)
+*Signal score 40/65 · ★ 5,407 · Python · updated 2026-11-19*
+The AWS exploitation framework, designed for testing the security of Amazon Web Services environments.
+Project details: license: BSD-3-Clause · topics: aws, aws-security, penetration-testing, python, security
+Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
+
 ### [JonathanSalwan/Triton](https://github.com/JonathanSalwan/Triton)
 *Signal score 40/65 · ★ 4,387 · C++ · updated 2026-11-11*
 Triton is a dynamic binary analysis library. Build your own program analysis tools, automate your reverse engineering, perform software verification or just emulate code.
 Project details: license: Apache-2.0 · topics: binary-analysis, binary-translation, deobfuscation, dynamic-analysis, emulator, instruction-semantics, lifter, program-analysis
+Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
+
+### [leebaird/discover](https://github.com/leebaird/discover)
+*Signal score 40/65 · ★ 3,958 · Shell · updated 2026-11-22*
+Custom Bash and Python scripts used to automate various penetration testing tasks including recon, scanning, enumeration, and malicious payload creation using Metasploit. For use with Ubuntu. Limited support for Kali Linux.
+Project details: license: MIT · topics: bash, enumeration, information-gathering, metasploit, nmap, osint, payload-generator, pentesting
 Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [clickswave/crossfyre-toolchain](https://github.com/clickswave/crossfyre-toolchain)
@@ -1203,6 +1281,12 @@ Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repos
 Recon and vulnerability scanning tools that run in your terminal. Find subdomains, scan ports, discover hidden paths, fingerprint what's running, and check it for vulns.
 Project details: license: Apache-2.0 · topics: bug-bounty, cli, content-discovery, fuzzing, nuclei, offensive-security, pentesting, port-scanner
 Signals: activity: 20/25 · star adoption: 8/20 · fork activity: 2/10 · repository completeness: 10/10
+
+### [GH05TCREW/pentestagent](https://github.com/GH05TCREW/pentestagent)
+*Signal score 39/65 · ★ 3,357 · Python · updated 2026-11-09*
+PentestAgent is an AI agent framework for black-box security testing, supporting bug bounty, red-team, and penetration testing workflows.
+Project details: license: MIT · topics: ai, ai-agents, ai-assistant, ai-cybersecurity, ai-hacking, ai-security-tool, blackbox-testing, ctf-tools
+Signals: activity: 14/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [frankwxu/digital-forensics-lab](https://github.com/frankwxu/digital-forensics-lab)
 *Signal score 39/65 · ★ 3,241 · Jupyter Notebook · updated 2026-11-05*
@@ -1216,17 +1300,23 @@ The SpotBugs plugin for security audits of Java web applications and Android app
 Project details: license: LGPL-3.0 · topics: bytecode, code-analysis, cwe, findbugs, hacktoberfest, java, owasp, security
 Signals: activity: 14/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [ARPSyndicate/awesome-intelligence](https://github.com/ARPSyndicate/awesome-intelligence)
-*Signal score 38/65 · ★ 2,446 · Not listed · updated 2026-11-23*
-A collaboratively curated list of awesome Open-Source Intelligence (OSINT) Resources
-Project details: license: CC0-1.0 · topics: awesome, awesome-intelligence, awesome-list, awesome-lists, crypto, cybersecurity, economics, geopolitics
-Signals: activity: 14/25 · star adoption: 11/20 · fork activity: 3/10 · repository completeness: 10/10
+### [0xSteph/pentest-ai](https://github.com/0xSteph/pentest-ai)
+*Signal score 38/65 · ★ 1,866 · Python · updated 2026-11-16*
+Open-source AI pentester that proves every finding. Machine oracles re-run each exploit; verified bugs ship a proof capsule you can replay yourself.
+Project details: license: MIT · topics: ai-penetration-testing, ai-pentesting, ai-security, appsec, bug-bounty, claude, ctf, cybersecurity
+Signals: activity: 14/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [cea-sec/miasm](https://github.com/cea-sec/miasm)
 *Signal score 37/65 · ★ 4,030 · Python · updated 2026-11-03*
 Reverse engineering framework in Python
 Project details: license: GPL-2.0 · topics: assembler, disassembler, emulator, hacktoberfest, intermediate-representation, python, reverse-engineering, symbolic-execution
 Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 7/10
+
+### [bountyyfi/lonkero](https://github.com/bountyyfi/lonkero)
+*Signal score 37/65 · ★ 1,099 · Rust · updated 2026-11-02*
+Lonkero - Wraps around your attack surface. Professional-grade scanner for real penetration testing. Fast. Modular. Rust.
+Project details: topics: appsec, cve-scanning, cybersecurity, hackers, offensive-security, pentesting, pentesting-tools, rust
+Signals: activity: 14/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
 
 ### [splx-ai/agentic-radar](https://github.com/splx-ai/agentic-radar)
 *Signal score 37/65 · ★ 1,077 · Python · updated 2026-11-13*
@@ -1258,10 +1348,22 @@ AI-powered Docker security scanner that explains vulnerabilities in plain Englis
 Project details: license: MIT · topics: ai-security, devsecops, docker-security, docksec, hadolint, owasp, python, trivy
 Signals: activity: 14/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [elder-plinius/T3MP3ST](https://github.com/elder-plinius/T3MP3ST)
+*Signal score 35/65 · ★ 7,181 · TypeScript · updated 2026-09-08*
+autonomous red teaming platform; multi-agent offensive-security meta-harness
+Project details: license: AGPL-3.0 · topics: agents, ai, multi-agent, offensive-security, redteam
+Signals: activity: 8/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
+
 ### [androguard/androguard](https://github.com/androguard/androguard)
 *Signal score 35/65 · ★ 6,468 · Python · updated 2026-10-25*
 Reverse engineering and pentesting for Android applications
 Project details: license: Apache-2.0 · topics: android, dalvik, dex, odex, pentesting, reverse-engineering
+Signals: activity: 8/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
+
+### [oritera/Cairn](https://github.com/oritera/Cairn)
+*Signal score 35/65 · ★ 6,304 · Python · updated 2026-09-07*
+Cairn is a general-purpose AI state-space search engine, validated first on autonomous penetration testing. Sometimes misspelled as Carin.
+Project details: license: AGPL-3.0 · topics: ai, ai-agent, ai-cybersecurity, ai-hacker, ai-hacking, blackbox-testing, ctf, ctf-tools
 Signals: activity: 8/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [alexandreborges/malwoverview](https://github.com/alexandreborges/malwoverview)
@@ -1276,29 +1378,41 @@ Local-first threat hunting for the logs you already have: Zeek, Pi-hole, syslog 
 Project details: license: MIT · topics: anomaly-detection, blue-team, cloudtrail, dfir, homelab, journald, log-analysis, network-security
 Signals: activity: 14/25 · star adoption: 8/20 · fork activity: 2/10 · repository completeness: 10/10
 
+### [NSM-Barii/framework](https://github.com/NSM-Barii/framework)
+*Signal score 34/65 · ★ 43 · Python · updated 2026-11-29*
+IoT Exploitation Framework
+Project details: topics: iot-hacking, iot-security, security-research, sub-ghz, vulnerability-research, wireless-security, z-wave
+Signals: activity: 25/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 3/10
+
 ### [TermuxHackz/X-osint](https://github.com/TermuxHackz/X-osint)
 *Signal score 33/65 · ★ 2,940 · Python · updated 2026-10-09*
 This is an Open source intelligent framework ie an osint tool which gathers valid information about a phone number, user's email address, perform VIN Osint, and reverse, perform subdomain enumeration, able to find email from a name, and so much more. Best osin…
 Project details: license: GPL-3.0 · topics: dns-lookup, dns-reverse, email-osint, google-dork, google-hacking, info-gathering, information-gathering, ip-osint
 Signals: activity: 8/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [m14r41/PentestingEverything](https://github.com/m14r41/PentestingEverything)
-*Signal score 33/65 · ★ 2,369 · TypeScript · updated 2026-10-16*
-Complete Solution for VAPT/AppSec and Pentesting Guide: Web | Mobile | API | Thick Client | Source Code Review | DevSecOps | Wireless | Network Pentesting | SAST | DAST etc...
-Project details: license: MIT · topics: active-directory, api-pentesting, appsec, cybersecurity, devsecops, mobile-penetration-testing, networking, osint-resources
+### [0xSteph/pentest-ai-agents](https://github.com/0xSteph/pentest-ai-agents)
+*Signal score 33/65 · ★ 2,501 · Shell · updated 2026-10-06*
+Turn Claude Code into your offensive security research assistant. Specialized AI subagents for authorized penetration testing plan engagements, analyze recon, research exploits, build detections, audit STIGs, and write reports.
+Project details: license: MIT · topics: ai-agents, ai-security, bug-bounty, claude-code, ctf, cybersecurity, ethical-hacking, infosec
 Signals: activity: 8/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [OWASP/www-project-web-security-testing-guide](https://github.com/OWASP/www-project-web-security-testing-guide)
-*Signal score 33/65 · ★ 638 · HTML · updated 2026-11-19*
-The Web Security Testing Guide (WSTG) Project produces the premier cybersecurity testing resource for web application developers and security professionals.
-Project details: topics: owasp, owasp-website, wstg
-Signals: activity: 14/25 · star adoption: 9/20 · fork activity: 4/10 · repository completeness: 6/10
+### [BrownFineSecurity/iothackbot](https://github.com/BrownFineSecurity/iothackbot)
+*Signal score 33/65 · ★ 894 · Python · updated 2026-11-19*
+IoT HackBot: A collection of Claude Skills and custom tooling for hybrid IoT pentesting
+Project details: license: MIT
+Signals: activity: 14/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 7/10
 
-### [infoslack/awesome-web-hacking](https://github.com/infoslack/awesome-web-hacking)
-*Signal score 32/65 · ★ 7,375 · Not listed · updated 2026-10-29*
-A list of web application security
-Project details: license: MIT · topics: appsec, hacking, hacking-tools, metasploit, owasp, penetration-testing, pentesting, scanner
-Signals: activity: 8/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 7/10
+### [DhanushNehru/Ultimate-Cybersecurity-Resources](https://github.com/DhanushNehru/Ultimate-Cybersecurity-Resources)
+*Signal score 33/65 · ★ 203 · Not listed · updated 2026-11-02*
+A collection of cybersecurity resources for hackers, pentesters and security researchers
+Project details: license: CC0-1.0 · topics: awesome-list, cybersecurity, cybersecurity-education, cybersecurity-training, ethical-hacking, hacktoberfest, hacktoberfest2025, hacktoberfest2025-accepted
+Signals: activity: 14/25 · star adoption: 7/20 · fork activity: 2/10 · repository completeness: 10/10
+
+### [GreyDGL/PentestGPT](https://github.com/GreyDGL/PentestGPT)
+*Signal score 32/65 · ★ 16,692 · Python · updated 2026-07-14*
+Automated Penetration Testing Agentic Framework Powered by Large Language Models
+Project details: license: MIT · topics: large-language-models, llm, penetration-testing, python
+Signals: activity: 3/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [wallarm/gotestwaf](https://github.com/wallarm/gotestwaf)
 *Signal score 32/65 · ★ 1,823 · Go · updated 2026-10-28*
@@ -1312,6 +1426,12 @@ OWASP Mutillidae II is a free, open-source, deliberately vulnerable web applicat
 Project details: license: GPL-3.0 · topics: 10, application, appsec, cybersecurity, owasp, owasp-top-10, penetration-testing, security
 Signals: activity: 8/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
 
+### [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai)
+*Signal score 31/65 · ★ 14,035 · Python · updated 2026-08-03*
+HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs…
+Project details: license: MIT · topics: 0x4m4, ai, ai-agents, ai-cybersecurity, ai-hacking, ai-penetration-testing, ai-security-tool, artificial-intelligence
+Signals: activity: 3/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
+
 ### [CreditTone/hooker](https://github.com/CreditTone/hooker)
 *Signal score 31/65 · ★ 5,358 · JavaScript · updated 2026-09-11*
 🔥🔥 hooker is a Frida-based reverse engineering toolkit for Android. It offers a user-friendly CLI, universal scripts, auto hook generation, memory roaming to detect activities/services, one-click SOCKS5 proxy setup, Frida JustTrustMe, and BoringSSL unpinning f…
@@ -1324,11 +1444,11 @@ open-appsec is a machine learning security engine that preemptively and automati
 Project details: license: Apache-2.0 · topics: api-security, application-security, appsec, devsecops, kong, kubernetes, nginx, nginx-proxy-manager
 Signals: activity: 8/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
 
-### [jassics/security-study-plan](https://github.com/jassics/security-study-plan)
-*Signal score 30/65 · ★ 5,180 · Not listed · updated 2026-10-10*
-Complete Practical Study Plan to become a successful cybersecurity engineer based on roles like Pentest, AppSec, Cloud Security, DevSecOps and so on...
-Project details: topics: api-security, application-security, appsec, appsec-tutorials, aws-security, azure-security, cybersecurity, cybersecurity-education
-Signals: activity: 8/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 6/10
+### [securitycipher/penetration-testing-roadmap](https://github.com/securitycipher/penetration-testing-roadmap)
+*Signal score 31/65 · ★ 351 · Not listed · updated 2026-11-22*
+Complete Roadmap for Penetration Testing
+Project details: topics: bug-bounty, bugbounty, cybersecurity, ethical-hacking, infosec, owasp, penetration-testing, pentesting
+Signals: activity: 14/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 6/10
 
 ### [CYB3RMX/Qu1cksc0pe](https://github.com/CYB3RMX/Qu1cksc0pe)
 *Signal score 30/65 · ★ 2,109 · YARA · updated 2026-09-18*
@@ -1354,6 +1474,12 @@ Skills and career roadmap for various security roles like application security, 
 Project details: license: GPL-3.0 · topics: application-security, aws-security, career-development, career-guide, career-plan, career-roadmaps, cloud-security, cybersecurity-awareness
 Signals: activity: 8/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [capture0x/AdStrike](https://github.com/capture0x/AdStrike)
+*Signal score 30/65 · ★ 506 · Python · updated 2026-10-17*
+AI-powered modular Active Directory red-team framework for authorized penetration testing, AD enumeration, attack-path analysis, Kerberos/ADCS workflows, reporting, operator automation, and MCP server integration.
+Project details: license: MIT · topics: active-directory, active-directory-exploitation, active-directory-security, ad-agent, ad-attack, ad-attack-paths, adtool, adtoolkit
+Signals: activity: 8/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
+
 ### [johnnyxmas/ScanCannon](https://github.com/johnnyxmas/ScanCannon)
 *Signal score 30/65 · ★ 484 · Shell · updated 2026-10-06*
 A script for credentials-based attack surface enumeration and general reconnaissance of massive external networks
@@ -1367,15 +1493,15 @@ Project details: topics: ai, appsec, artificial-intelligence, bug-bounty, burp-e
 Signals: activity: 8/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
 
 ### [smicallef/spiderfoot](https://github.com/smicallef/spiderfoot)
-*Signal score 29/65 · ★ 25,146 · Python · updated 2026-04-13*
+*Signal score 29/65 · ★ 25,147 · Python · updated 2026-04-13*
 SpiderFoot automates OSINT for threat intelligence and mapping your attack surface.
 Project details: license: MIT · topics: attacksurface, cti, cybersecurity, footprinting, hacking, information-gathering, information-security, infosec
 Signals: activity: 0/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
-### [rawfilejson/awesome-osint-arsenal](https://github.com/rawfilejson/awesome-osint-arsenal)
-*Signal score 29/65 · ★ 4,345 · Shell · updated 2026-08-29*
-OSINT & recon toolkit // 100+ tools, one-command installer, SOCMINT, GEOINT, network recon, dark web, forensics & more.
-Project details: license: MIT · topics: cybersecurity, data-breach, ethical-hacking, goverment-data, hacking, information-gathering, infosec, intelligence
+### [infinition/Bjorn](https://github.com/infinition/Bjorn)
+*Signal score 29/65 · ★ 6,410 · Python · updated 2026-07-20*
+Bjorn is a powerful network scanning and offensive security tool for the Raspberry Pi with a 2.13-inch e-Paper HAT. It discovers network targets, identifies open ports, exposed services, and potential vulnerabilities. Bjorn can perform brute force attacks, fil…
+Project details: license: MIT · topics: automated-pentesting, bruteforce, cybersecurity, e-paper, hacking, hardware-hacking, network-scanning, network-security
 Signals: activity: 3/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [Autumn-27/ScopeSentry](https://github.com/Autumn-27/ScopeSentry)
@@ -1383,6 +1509,24 @@ Signals: activity: 3/25 · star adoption: 12/20 · fork activity: 4/10 · reposi
 ScopeSentry-Cyberspace mapping, subdomain enumeration, port scanning, sensitive information discovery, vulnerability scanning, distributed nodes
 Project details: topics: bug-bounty, bugbounty, bugbounty-tool, crawler, dirscanner, infosec, osint, pagemonitor
 Signals: activity: 8/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 6/10
+
+### [wgpsec/AboutSecurity](https://github.com/wgpsec/AboutSecurity)
+*Signal score 29/65 · ★ 1,977 · Python · updated 2026-10-24*
+Everything for pentest. | 渗透测试知识库，以 AI Agent 可执行的格式沉淀安全方法论。
+Project details: topics: bounty, bypass, cheatsheet, ctf, dictionary, fuzz, hacking, infosec
+Signals: activity: 8/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 6/10
+
+### [LumosLab-Innovation/OpenHunterAI](https://github.com/LumosLab-Innovation/OpenHunterAI)
+*Signal score 29/65 · ★ 349 · TypeScript · updated 2026-10-23*
+Local-first AI red team for web, API, and LLM application security. Attacker-style reasoning, evidence-backed findings, and skills for AI coding agents.
+Project details: topics: ai-security, application-security, appsec, golang, owasp, pentesting, playwright, security-testing
+Signals: activity: 8/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
+
+### [samratashok/nishang](https://github.com/samratashok/nishang)
+*Signal score 28/65 · ★ 10,238 · PowerShell · updated 2024-04-25*
+Nishang - Offensive PowerShell for red team, penetration testing and offensive security.
+Project details: topics: activedirectory, hacking, infosec, nishang, penetration-testing, powershell, red-team, redteam
+Signals: activity: 0/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [HackUnderway/SearchPhone](https://github.com/HackUnderway/SearchPhone)
 *Signal score 28/65 · ★ 2,198 · Python · updated 2026-08-24*
@@ -1396,17 +1540,35 @@ Subdomain enumeration tool
 Project details: license: MIT · topics: anubis, anubis-db, dnsdumpster, hackertarget, information-gathering, information-security, kali, netcraft
 Signals: activity: 8/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 7/10
 
+### [BugTraceAI/BugTraceAI](https://github.com/BugTraceAI/BugTraceAI)
+*Signal score 28/65 · ★ 391 · Shell · updated 2026-10-19*
+Open-source, self-hosted web pentesting suite with agentic scanning, analyst tools, API testing, model checkpoints and MCP integrations.
+Project details: license: Apache-2.0 · topics: ai-agents, api-security, bug-bounty, model-context-protocol, penetration-testing, security-testing, self-hosted, web-security
+Signals: activity: 8/25 · star adoption: 8/20 · fork activity: 2/10 · repository completeness: 10/10
+
 ### [Nester420/PagerWatch](https://github.com/Nester420/PagerWatch)
 *Signal score 28/65 · ★ 13 · Python · updated 2026-11-01*
 Wifi-Bluetooth recon tool for the Wifi Pineapple Pager. device alerts, live radar, phone gps, USB adapter support, privacy mode, session reports
 Project details: license: GPL-3.0 · topics: anti-surveillance, axon, bluetooth, cybersecurity, cybersecurity-tools, flock, flock-detection, hak5
 Signals: activity: 14/25 · star adoption: 4/20 · fork activity: 0/10 · repository completeness: 10/10
 
+### [mandiant/commando-vm](https://github.com/mandiant/commando-vm)
+*Signal score 27/65 · ★ 7,856 · PowerShell · updated 2025-10-16*
+Complete Mandiant Offensive VM (Commando VM), a fully customizable Windows-based pentesting virtual machine distribution. commandovm@mandiant.com
+Project details: license: Apache-2.0 · topics: fireeye-flare, penetration-testing, red-teaming, windows
+Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
+
 ### [madhuakula/kubernetes-goat](https://github.com/madhuakula/kubernetes-goat)
 *Signal score 27/65 · ★ 5,969 · HTML · updated 2026-04-16*
 Kubernetes Goat is a "Vulnerable by Design" cluster environment to learn and practice Kubernetes security using an interactive hands-on playground 🚀
 Project details: license: MIT · topics: blueteam, cloud-native, cloud-security, cloudsecurity, container, container-security, devsecops, docker
 Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
+
+### [aw-junaid/Hacking-Tools](https://github.com/aw-junaid/Hacking-Tools)
+*Signal score 27/65 · ★ 1,155 · C · updated 2026-08-19*
+This Repository is a collection of different ethical hacking tools and malware's for penetration testing and research purpose written in python, ruby, rust, c++, go and c.
+Project details: topics: algorithms, artificial-intelligence, bugbounty, cryptography, cyber-threat-intelligence, cybersecurity-projects, ethical-hacking, hacking-tools
+Signals: activity: 3/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [albertan017/LLM4Decompile](https://github.com/albertan017/LLM4Decompile)
 *Signal score 26/65 · ★ 7,324 · Python · updated 2026-02-12*
@@ -1438,22 +1600,16 @@ AI-first security scanner. NEW in v2026.7: Claude Code compromise detection — 
 Project details: license: AGPL-3.0 · topics: agent-security, ai-security, code-analysis, cve-detection, devsecops, llm-security, mcp, nextjs
 Signals: activity: 3/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
 
-### [rshipp/awesome-malware-analysis](https://github.com/rshipp/awesome-malware-analysis)
-*Signal score 25/65 · ★ 14,479 · Not listed · updated 2024-06-07*
-Defund the Police.
-Project details: topics: analysis-framework, automated-analysis, awesome, awesome-list, chinese, chinese-translation, domain-analysis, drop-ice
-Signals: activity: 0/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 7/10
-
 ### [ax/apk.sh](https://github.com/ax/apk.sh)
 *Signal score 25/65 · ★ 3,872 · Shell · updated 2026-01-26*
 Makes reverse engineering Android apps easier, automating repetitive tasks like pulling, decoding, rebuilding and patching an APK.
 Project details: license: GPL-3.0 · topics: android, android-reverse-engineering, apk, frida, frida-gadget, objection, reverse-engineering, split-apk
 Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [redhuntlabs/Awesome-Asset-Discovery](https://github.com/redhuntlabs/Awesome-Asset-Discovery)
-*Signal score 25/65 · ★ 2,914 · Not listed · updated 2025-01-22*
-List of Awesome Asset Discovery Resources
-Project details: license: CC0-1.0 · topics: asset-discovery, awesome-list, infosec, osint, recon, reconnaissance
+### [scipag/vulscan](https://github.com/scipag/vulscan)
+*Signal score 25/65 · ★ 3,802 · Lua · updated 2026-02-06*
+Advanced vulnerability scanning with Nmap NSE
+Project details: topics: exploit, lua, lua-script, nmap, nmap-scan-script, nmap-scripts, nse, nsescript
 Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [bhavsec/reconspider](https://github.com/bhavsec/reconspider)
@@ -1462,23 +1618,34 @@ Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · reposi
 Project details: license: GPL-3.0 · topics: automated, cybersecurity, framework, hacking, information-gathering, osint, pentest, pentesting
 Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [user1342/Awesome-Android-Reverse-Engineering](https://github.com/user1342/Awesome-Android-Reverse-Engineering)
-*Signal score 25/65 · ★ 2,807 · Not listed · updated 2025-07-08*
-A curated list of awesome Android Reverse Engineering training, resources, and tools.
-Project details: license: MIT · topics: android, application-security, awesome, awesome-list, crackmes, ctfs, malware-analysis, mobsec
-Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
-
 ### [stuxnet999/MemLabs](https://github.com/stuxnet999/MemLabs)
 *Signal score 25/65 · ★ 1,944 · Shell · updated 2021-03-08*
 Educational, CTF-styled labs for individuals interested in Memory Forensics
 Project details: license: MIT · topics: ctf, ctf-challenges, cybersecurity, dfir, digital-forensics, forensics, memory-forensics, security
 Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
+### [AKCodez/hackingtool-plugin](https://github.com/AKCodez/hackingtool-plugin)
+*Signal score 25/65 · ★ 1,190 · Python · updated 2026-10-01*
+Claude Code plugin: 183+ pentesting & OSINT tools from Z4nzu/hackingtool. Auto-runs what it can, hands off the rest.
+Signals: activity: 8/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 3/10
+
+### [sgxgsx/BlueToolkit](https://github.com/sgxgsx/BlueToolkit)
+*Signal score 25/65 · ★ 753 · Jupyter Notebook · updated 2026-08-23*
+BlueToolkit is an extensible Bluetooth Classic vulnerability testing framework that helps uncover new and old vulnerabilities in Bluetooth-enabled devices. Could be used in the vulnerability research, penetration testing and bluetooth hacking. We also collecte…
+Project details: topics: awesome, awesome-list, bluetooth, bluetooth-classic, bluetooth-hacking, bluetooth-security, bluetooth-toolkit, exploit
+Signals: activity: 3/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
+
 ### [momenbasel/AutoWIFI](https://github.com/momenbasel/AutoWIFI)
 *Signal score 25/65 · ★ 81 · Python · updated 2026-10-24*
 Wireless penetration testing framework. Automates WPA/WPA2/WEP/WPS attacks - recon to exploitation in one command. aircrack-ng + hashcat + PMKID.
 Project details: license: GPL-3.0 · topics: aircrack-ng, deauth, hacking-tools, handshake, hashcat, kali-linux, penetration-testing, pentesting
 Signals: activity: 8/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+
+### [A-poc/RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools)
+*Signal score 24/65 · ★ 10,641 · Not listed · updated 2026-04-18*
+Tools and Techniques for Red Team / Penetration Testing
+Project details: topics: cheatsheet, cybersecurity, enumeration, hacking, linux, mitre-attack, payload, penetration-testing
+Signals: activity: 0/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 6/10
 
 ### [jofpin/trape](https://github.com/jofpin/trape)
 *Signal score 24/65 · ★ 9,088 · Python · updated 2024-06-20*
@@ -1503,6 +1670,12 @@ A Python based web application scanner to gather OSINT and fuzz for OWASP vulner
 Project details: topics: active, application, automated, bugbounty, csrf, fuzzer, lfi, osint
 Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
 
+### [SECFORCE/sparta](https://github.com/SECFORCE/sparta)
+*Signal score 24/65 · ★ 1,669 · Python · updated 2021-06-02*
+Network Infrastructure Penetration Testing Tool
+Project details: license: GPL-3.0 · topics: hacking, infosec, network-security, pentesting, pentesting-tools, tool
+Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 10/10
+
 ### [krol3/container-security-checklist](https://github.com/krol3/container-security-checklist)
 *Signal score 24/65 · ★ 1,627 · Not listed · updated 2025-09-15*
 Checklist for container security - devsecops practices
@@ -1520,6 +1693,24 @@ Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 4/10 · reposi
 Check Risk WAF is an all-in-one Web Application Firewall with Anti-Bot and Anti-DDoS protection at L3, L4, and L7. Available on-premises or as SaaS, it protects web apps against OWASP Top 10 attacks, CWE vulnerabilities, botnets, and DoS/DDoS. Free and unlimit…
 Project details: topics: anti-bot, anti-ddos, application-gateway, firewall, geo-blocking, http-proxy, infosec, ip-blacklist
 Signals: activity: 8/25 · star adoption: 10/20 · fork activity: 0/10 · repository completeness: 6/10
+
+### [mcnamee/huntkit](https://github.com/mcnamee/huntkit)
+*Signal score 24/65 · ★ 399 · Shell · updated 2026-07-12*
+Docker - Ubuntu with a bunch of PenTesting tools and wordlists
+Project details: license: MIT · topics: docker, penetration-testing, pentest, pentesting
+Signals: activity: 3/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
+
+### [aw-junaid/Kali-Linux](https://github.com/aw-junaid/Kali-Linux)
+*Signal score 24/65 · ★ 316 · Not listed · updated 2026-08-14*
+A guide to using Kali Linux tools for web penetration testing, ethical hacking, forensics, and bug bounty. Covers setup, key tools, methodologies, and best practices. Optimized for security professionals.
+Project details: license: MIT · topics: bugbounty, ethical-hacking, exploitation, forensics, hacking-tools, kali-linux, nmap, osint-tool
+Signals: activity: 3/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
+
+### [InfamousSYN/rogue](https://github.com/InfamousSYN/rogue)
+*Signal score 24/65 · ★ 306 · Python · updated 2026-08-09*
+An extensible toolkit providing penetration testers an easy-to-use platform to deploy Access Points during penetration testing and red team engagements.
+Project details: license: GPL-3.0 · topics: evil-twin, hostapd, penetration-testing, pentest-tool, pentesting, pentesting-tools, wireless, wireless-security
+Signals: activity: 3/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
 
 ### [onotelli/justniffer](https://github.com/onotelli/justniffer)
 *Signal score 24/65 · ★ 232 · C · updated 2026-07-21*
@@ -1557,6 +1748,12 @@ LunaSec - Dependency Security Scanner that automatically notifies you about vuln
 Project details: topics: compliance, continuous-delivery, cve-scanning, cybersecurity, dependency-analysis, devsecops, gdpr, log4shell
 Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [pushsecurity/browser-identity-attacks-matrix](https://github.com/pushsecurity/browser-identity-attacks-matrix)
+*Signal score 23/65 · ★ 1,441 · Not listed · updated 2026-04-21*
+Offensive security drives defensive security. We're sharing a collection of SaaS attack techniques to help defenders understand the threats they face. #nolockdown
+Project details: license: CC-BY-4.0 · topics: offensive-security, saas, web-security
+Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
+
 ### [yampelo/beagle](https://github.com/yampelo/beagle)
 *Signal score 23/65 · ★ 1,358 · Python · updated 2022-12-13*
 Beagle is an incident response and digital forensics tool which transforms security logs and data into graphs.
@@ -1587,11 +1784,17 @@ Kubernetes Security Training Platform - focusing on security mitigation
 Project details: license: Apache-2.0 · topics: cloud-native, ctf, devsecops, docker, kubernetes, open-source, penetration-testing, red-team
 Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10
 
-### [alphaSeclab/awesome-reverse-engineering](https://github.com/alphaSeclab/awesome-reverse-engineering)
-*Signal score 22/65 · ★ 5,236 · Not listed · updated 2021-09-01*
-Reverse Engineering Resources About All Platforms(Windows/Linux/macOS/Android/iOS/IoT) And Every Aspect! (More than 3500 open source tools and 2300 posts&videos)
-Project details: topics: android-security, angr, apk-analysis, binaryninja, binnavi, cuckoo, dynamorio, frida
-Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 6/10
+### [blaCCkHatHacEEkr/PENTESTING-BIBLE](https://github.com/blaCCkHatHacEEkr/PENTESTING-BIBLE)
+*Signal score 22/65 · ★ 14,032 · Not listed · updated 2023-04-03*
+articles
+Project details: license: MIT
+Signals: activity: 0/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 4/10
+
+### [thehackingsage/hacktronian](https://github.com/thehackingsage/hacktronian)
+*Signal score 22/65 · ★ 2,223 · Python · updated 2023-11-18*
+Tools for Pentesting
+Project details: license: MIT · topics: hacking-tools, linux, penetration-testing, python
+Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 7/10
 
 ### [ShiftLeftSecurity/sast-scan](https://github.com/ShiftLeftSecurity/sast-scan)
 *Signal score 22/65 · ★ 882 · Python · updated 2023-09-01*
@@ -1609,6 +1812,12 @@ Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 3/10 · reposit
 *Signal score 22/65 · ★ 687 · Python · updated 2026-05-22*
 Scirius is a web application for Suricata ruleset management and threat hunting.
 Project details: license: GPL-3.0 · topics: cybersecurity, detection, gui, interface, management, network-intrusion-detection, network-security, python
+Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
+
+### [aress31/wirespy](https://github.com/aress31/wirespy)
+*Signal score 22/65 · ★ 664 · Shell · updated 2022-10-15*
+Framework designed to automate various wireless networks attacks (the project was presented on Pentester Academy TV's toolbox in 2017).
+Project details: license: Apache-2.0 · topics: aircrack-ng, evil-twin, eviltwin, honeypot, hotspot, man-in-the-middle, man-in-the-middle-attack, mitm
 Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
 
 ### [Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning](https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning)
@@ -1683,6 +1892,12 @@ Bug Bounty Tricks and useful payloads and bypasses for Web Application Security.
 Project details: topics: api-pentest, api-security, bug-bounty-hunters, bugbounty, bypass, cheatsheet, enumeration, exploit
 Signals: activity: 3/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 6/10
 
+### [trmxvibs/wifi-audit-tool](https://github.com/trmxvibs/wifi-audit-tool)
+*Signal score 21/65 · ★ 94 · Python · updated 2026-08-16*
+A user-friendly command-line toolkit for WiFi network scanning, handshake capture, and vulnerability reporting—compatible with Termux (Android), Kali Linux, and WSL. For ethical hacking, learning, and authorized penetration testing only.
+Project details: license: GPL-3.0 · topics: ai-cybersecurity, ethical-hacking, termux-tools, wifi-auditing, wifi-security, wireless-security, wsl-tools
+Signals: activity: 3/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 10/10
+
 ### [hardcoreerik/NEONDRIVE](https://github.com/hardcoreerik/NEONDRIVE)
 *Signal score 21/65 · ★ 10 · C++ · updated 2026-10-05*
 Multi-target ESP32 firmware and companion workflow for authorized wireless assessment labs.
@@ -1713,6 +1928,12 @@ A Virtual Machine For Assessing Android applications, Reverse Engineering and Ma
 Project details: topics: android, application-security, malware-analyzer, mobile-security, penetration-testing, reverse-engineering
 Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 4/10 · repository completeness: 6/10
 
+### [devploit/debugHunter](https://github.com/devploit/debugHunter)
+*Signal score 20/65 · ★ 249 · JavaScript · updated 2026-02-04*
+Chrome extension that passively finds debug parameters, sensitive headers and exposed paths (.env, .git, actuator) while you browse. Built for bug bounty and pentesting.
+Project details: license: MIT · topics: browser-extension, bug-bounty, bugbounty, chrome-extension, ctf, debug, hacking-tools, javascript
+Signals: activity: 0/25 · star adoption: 8/20 · fork activity: 2/10 · repository completeness: 10/10
+
 ### [skynet0x01/tugarecon](https://github.com/skynet0x01/tugarecon)
 *Signal score 20/65 · ★ 223 · Python · updated 2026-03-24*
 TugaRecon is an advanced subdomain reconnaissance and intelligence framework built for security researchers, penetration testers and OSINT professionals. It combines OSINT enumeration, semantic analysis, temporal intelligence and automated reactions to continu…
@@ -1725,11 +1946,23 @@ Network Intrusion Detection based on various machine learning and deep learning 
 Project details: license: MIT · topics: classification, cybersecurity, decision-tree-classifier, deep-learning, iot, iot-security, keras, knn
 Signals: activity: 0/25 · star adoption: 7/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [arpitxp/Bruce-Smoochie-esp32](https://github.com/arpitxp/Bruce-Smoochie-esp32)
+*Signal score 20/65 · ★ 52 · Not listed · updated 2026-06-08*
+Standalone ESP32-S3 wireless pentesting deck built on Bruce firmware alternate to Flipper Zero, supporting Wi-Fi, BLE, Sub-GHz (CC1101), nRF24L01, IR, NFC (PN532), and GPS-based wardriving for embedded security research.
+Project details: license: MIT · topics: ble-hacking, bruce-firmware, bruce-smoochie, embedded-systems, esp32, flipper-zero, hardware-hacking, iot-security
+Signals: activity: 3/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+
 ### [vinayakumarr/Network-Intrusion-Detection](https://github.com/vinayakumarr/Network-Intrusion-Detection)
 *Signal score 19/65 · ★ 776 · Python · updated 2019-05-08*
 Network Intrusion Detection KDDCup '99', NSL-KDD and UNSW-NB15
 Project details: topics: cybersecurity, deep-learning, intrusion-detection, kdd99, machine-learning, network-intrusion-detection, network-security, nsl-kdd
 Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 4/10 · repository completeness: 6/10
+
+### [luigigubello/PayloadsAllThePDFs](https://github.com/luigigubello/PayloadsAllThePDFs)
+*Signal score 19/65 · ★ 747 · Not listed · updated 2024-10-04*
+PDF Files for Pentesting
+Project details: license: Apache-2.0 · topics: pentesting, web-pentest, web-security
+Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 7/10
 
 ### [Zeus-Labs/ZeusCloud](https://github.com/Zeus-Labs/ZeusCloud)
 *Signal score 19/65 · ★ 737 · TypeScript · updated 2023-10-26*
@@ -1755,16 +1988,21 @@ Code for intrusion detection system (IDS) development using CNN models and trans
 Project details: license: MIT · topics: autonomous-vehicles, can-bus, cnn, connected-vehicle, convolutional-neural-networks, cyber-security, deep-learning, ensemble-learning
 Signals: activity: 0/25 · star adoption: 7/20 · fork activity: 2/10 · repository completeness: 10/10
 
+### [RESETHACKER-COMMUNITY/Pentesting-Bugbounty](https://github.com/RESETHACKER-COMMUNITY/Pentesting-Bugbounty)
+*Signal score 19/65 · ★ 195 · Not listed · updated 2022-12-05*
+Bringing infosec community, group and leaders together that solve community challenges, problems, create cultural and provide value to Infosec community.
+Project details: license: CC0-1.0 · topics: blueteam, bugbounty, ctf, cyberseccurityevent, cybersecurity, hacking, hacktoberfest, infosec
+Signals: activity: 0/25 · star adoption: 7/20 · fork activity: 2/10 · repository completeness: 10/10
+
 ### [oyi77/wifi-jammer](https://github.com/oyi77/wifi-jammer)
 *Signal score 19/65 · ★ 38 · Python · updated 2026-08-26*
 Advanced WiFi security testing tool — 10 attack types (deauth, PMKID, evil twin, channel hop), CLI/TUI/GUI, cross-platform Linux/macOS/Windows
 Project details: license: MIT · topics: deauth, ethical-hacking, network-security, pentesting, python, scapy, security, wifi
 Signals: activity: 3/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 10/10
 
-### [4ndersonLin/awesome-cloud-security](https://github.com/4ndersonLin/awesome-cloud-security)
-*Signal score 18/65 · ★ 2,530 · Not listed · updated 2026-03-17*
-🛡️ Awesome Cloud Security Resources ⚔️
-Project details: topics: aws, aws-security, azure, azure-security, cloud-computing, cloud-security, cybersecurity, gcp
+### [wtsxDev/Penetration-Testing](https://github.com/wtsxDev/Penetration-Testing)
+*Signal score 18/65 · ★ 2,822 · Not listed · updated 2023-10-18*
+List of awesome penetration testing resources, tools and other shiny things
 Signals: activity: 0/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 3/10
 
 ### [r3vn/badKarma](https://github.com/r3vn/badKarma)
@@ -1779,6 +2017,12 @@ Reverse Engineering tools
 Project details: license: MIT · topics: debugger, debugging, decompiler, diassemble, disassembler, exploitation, fuzzing, fuzzing-binaries
 Signals: activity: 0/25 · star adoption: 8/20 · fork activity: 2/10 · repository completeness: 7/10
 
+### [martian56/venx](https://github.com/martian56/venx)
+*Signal score 17/65 · ★ 63 · Python · updated 2024-05-21*
+Wifi cracking, pentesting tool. Pre-connection and Post-connection attacks. Capturing handshakes and cracking existing handshakes. ssh Bruteforce and other usefull features
+Project details: license: GPL-3.0 · topics: deauthentication-attack, network-scanning, password-cracking, pentesting, wifi, wifi-hacking, wifi-security, wireless-security
+Signals: activity: 0/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+
 ### [flatmarstheory/Wi-Fi-Intrusion-Detection-System](https://github.com/flatmarstheory/Wi-Fi-Intrusion-Detection-System)
 *Signal score 17/65 · ★ 47 · Python · updated 2026-02-20*
 Raspberry Pi Pico W based Wi-Fi Intrusion Detection System (WIDS)
@@ -1789,6 +2033,24 @@ Signals: activity: 0/25 · star adoption: 5/20 · fork activity: 2/10 · reposit
 *Signal score 16/65 · ★ 601 · Java · updated 2020-04-13*
 Android network tool: Discover hosts and scan their ports, in your Wifi/3G network.
 Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 4/10 · repository completeness: 3/10
+
+### [RLabs-Inc/wifikit](https://github.com/RLabs-Inc/wifikit)
+*Signal score 16/65 · ★ 36 · Rust · updated 2026-04-14*
+WiFi pentesting toolkit for MacOS and Linux*. Pure Rust, single binary, real-time interactive CLI.
+Project details: license: MIT · topics: hacking, hacking-tool, macos, pentest, pentest-tool, pentesting, pentesting-tools, security-tools
+Signals: activity: 0/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 10/10
+
+### [GoldSkull-777/GoldMAC](https://github.com/GoldSkull-777/GoldMAC)
+*Signal score 16/65 · ★ 31 · Python · updated 2025-12-28*
+Anonymous MAC address rotation tool for pentesting & OPSEC
+Project details: license: MIT · topics: cybersecurity, ethical-hacking, kali-linux, linux, linux-security, mac-spoofing, macchanger, opsec
+Signals: activity: 0/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 10/10
+
+### [chetanngavali/EVIL_TWINS_ESP8266](https://github.com/chetanngavali/EVIL_TWINS_ESP8266)
+*Signal score 16/65 · ★ 9 · Not listed · updated 2026-08-05*
+Evil Twin ESP8266 is a state-of-the-art, feature-rich penetration testing tool designed for the ESP8266 platform. It allows security researchers to simulate an "Evil Twin" attack to audit the security awareness of wireless users.
+Project details: license: MIT · topics: arduino, arduino-ide, arduino-project, cybersecurity, cybersecurity-awareness, cybersecurity-projects, cybersecurity-tools, cybersecurity-training
+Signals: activity: 3/25 · star adoption: 3/20 · fork activity: 0/10 · repository completeness: 10/10
 
 ### [MorDavid/NetworkHound](https://github.com/MorDavid/NetworkHound)
 *Signal score 15/65 · ★ 850 · Python · updated 2026-05-16*
@@ -1812,6 +2074,12 @@ WiFi Auto-PWN v1.0 - Advanced Multi-Generation WiFi Penetration Testing Framewor
 Project details: topics: 802-11, aircrack-ng, cybersecurity, evil-twin, hacking, hashcat, kali-linux, penetration-testing
 Signals: activity: 0/25 · star adoption: 3/20 · fork activity: 1/10 · repository completeness: 10/10
 
+### [lukeswitz/Morpho](https://github.com/lukeswitz/Morpho)
+*Signal score 13/65 · ★ 30 · Python · updated 2026-04-18*
+BLE focused, multi-protocol wireless red team framework (built on WHAD)
+Project details: topics: ble, redteam, wireless-security
+Signals: activity: 0/25 · star adoption: 5/20 · fork activity: 2/10 · repository completeness: 6/10
+
 ### [MrEchoFi/EchoFi_BoX_V1-](https://github.com/MrEchoFi/EchoFi_BoX_V1-)
 *Signal score 13/65 · ★ 11 · Not listed · updated 2025-08-11*
 All in one Wireless Penetration Testing Device.
@@ -1828,6 +2096,12 @@ Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 4/10 · reposi
 *Signal score 1/65 · ★ 5,211 · Go · updated 2025-11-20*
 Detect compliance and security violations across Infrastructure as Code to mitigate risk before provisioning cloud native infrastructure.
 Project details: license: Apache-2.0 · topics: architecture, aws, aws-security, azure-security, cloud-security, cloudsecurity, devops, devsecops
+Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10 · archived/disabled penalty: -25
+
+### [Arachni/arachni](https://github.com/Arachni/arachni)
+*Signal score 1/65 · ★ 4,043 · Ruby · updated 2026-04-22*
+Web Application Security Scanner Framework
+Project details: topics: analysis, arachni, audit, crawler, detection, dom, hack, hacking
 Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10 · archived/disabled penalty: -25
 
 ### [a0rtega/pafish](https://github.com/a0rtega/pafish)
@@ -1848,6 +2122,18 @@ Maryam: Open-source Intelligence(OSINT) Framework
 Project details: license: GPL-3.0 · topics: maryam, osint, owasp, reconnaissance, search-engine, social-network
 Signals: activity: 0/25 · star adoption: 10/20 · fork activity: 3/10 · repository completeness: 10/10 · archived/disabled penalty: -25
 
+### [cyproxio/mcp-for-security](https://github.com/cyproxio/mcp-for-security)
+*Signal score 0/65 · ★ 632 · TypeScript · updated 2026-03-30*
+MCP for Security: A collection of Model Context Protocol servers for popular security tools like SQLMap, FFUF, NMAP, Masscan and more. Integrate security testing and penetration testing into AI workflows.
+Project details: license: MIT · topics: ai-assistants, ai-security, cybersecurity, hacking-tools, mcp, mcp-ai, mcp-pentest, mcp-security
+Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10 · archived/disabled penalty: -25
+
+### [zux0x3a/0xsp-Mongoose](https://github.com/zux0x3a/0xsp-Mongoose)
+*Signal score 0/65 · ★ 534 · Pascal · updated 2022-03-27*
+a unique framework for cybersecurity simulation and red teaming operations, windows auditing for newer vulnerabilities, misconfigurations and privilege escalations attacks, replicate the tactics and techniques of an advanced adversary in a network.
+Project details: license: GPL-3.0 · topics: 0xsp-mongoose, agent, backdoor-attacks, impersonation, lateral-movement, mongoose, privilege-escalation, redteam
+Signals: activity: 0/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10 · archived/disabled penalty: -25
+
 ### [cypherpunk-symposium/security-pentesting-toolkit](https://github.com/cypherpunk-symposium/security-pentesting-toolkit)
 *Signal score 0/65 · ★ 247 · C · updated 2026-03-29*
 👾 a decade of resources for security researchers: pentesting, CTF, wargames, cryptography, forensics, reverse engineering, IoCs, botnets, cloud hacking, linux hacking, steganography, vulnerabilities, etc.
@@ -1856,20 +2142,20 @@ Signals: activity: 0/25 · star adoption: 8/20 · fork activity: 2/10 · reposit
 
 ## Highest-scoring repository signals
 
-1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 485,276 stars
-2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,487 stars
-3. [affaan-m/ECC](https://github.com/affaan-m/ECC) — **60/65** · 313,928 stars
-4. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,681 stars
+1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 485,281 stars
+2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,486 stars
+3. [affaan-m/ECC](https://github.com/affaan-m/ECC) — **60/65** · 313,930 stars
+4. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,684 stars
 5. [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) — **59/65** · 188,239 stars
 6. [f/prompts.chat](https://github.com/f/prompts.chat) — **59/65** · 178,989 stars
 7. [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) — **59/65** · 146,458 stars
-8. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 214,011 stars
-9. [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) — **58/65** · 155,591 stars
-10. [mattpocock/skills](https://github.com/mattpocock/skills) — **57/65** · 336,633 stars
+8. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 214,013 stars
+9. [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) — **58/65** · 155,594 stars
+10. [mattpocock/skills](https://github.com/mattpocock/skills) — **57/65** · 336,642 stars
 
 ---
 
-**Collected:** 295 unique items · **Sources unavailable:** 0
+**Collected:** 343 unique items · **Sources unavailable:** 0
 
 ## How to evaluate a discovery
 1. Developers: inspect the documentation, license, maintenance, and integration fit.
