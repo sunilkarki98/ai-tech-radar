@@ -107,6 +107,8 @@ def build_audience_evidence(item):
         developers.append(f"Latest activity date: {last_updated}")
     if item.get("archived") or item.get("disabled"):
         developers.append("Repository or demo is marked archived/disabled; inspect before relying on it")
+    if item.get("security_ecosystem"):
+        developers.append("Authorized scope only: test systems you own or have explicit permission to assess.")
     if item.get("open_issues_count") is not None:
         developers.append(f"Open issues and pull requests: {safe_int(item.get('open_issues_count'))}")
     if item.get("latest_release_tag"):
@@ -682,6 +684,114 @@ def _agent_category_relevant(item, category):
         return has_purpose and has_context and not any(term in primary for term in security_terms)
     return has_purpose and has_context
 
+def _security_category_relevant(item, category):
+    """Keep security discoveries tied to a concrete security engineering purpose."""
+    title = str(item.get("title") or "").casefold().replace("-", " ").replace("_", " ")
+    description = str(item.get("description") or "").casefold()
+    primary = f"{title} {description}"
+
+    rules = {
+        "Recon & OSINT": (
+            ("osint", "attack surface", "subdomain enumeration", "asset discovery",
+             "reconnaissance", "recon tool", "dns enumeration", "domain discovery"),
+            ("security", "domain", "subdomain", "asset", "recon", "intelligence", "internet"),
+        ),
+        "Network discovery & analysis": (
+            ("network discovery", "network scanner", "packet capture", "packet analyzer",
+             "network protocol analyzer", "network monitoring", "network analysis",
+             "intrusion detection"),
+            ("network", "packet", "traffic", "protocol", "security"),
+        ),
+        "Web & API security": (
+            ("web application security", "web app security", "web application scanner",
+             "web app scanner", "api security", "dast", "intercepting proxy",
+             "web vulnerability", "web proxy"),
+            ("web", "application", "http", "api", "security", "scanner", "proxy"),
+        ),
+        "Vulnerability assessment": (
+            ("vulnerability scanner", "vulnerability scanning", "vulnerability assessment",
+             "security scanner", "vulnerability detection", "misconfiguration scanner"),
+            ("vulnerability", "security", "scanner", "network", "application", "template"),
+        ),
+        "Code & dependency security": (
+            ("static application security testing", "static analysis", "sast",
+             "secret scanning", "secrets detection", "dependency scanning",
+             "software composition analysis", "supply chain security", "sbom",
+             "code security"),
+            ("security", "code", "dependency", "secret", "vulnerability", "supply chain", "software"),
+        ),
+        "Cloud & container security": (
+            ("cloud security", "container security", "kubernetes security",
+             "cloud misconfiguration", "container scanner", "image scanning",
+             "infrastructure as code", "iac security"),
+            ("cloud", "container", "kubernetes", "misconfiguration", "image", "iac"),
+        ),
+        "Digital forensics & reverse engineering": (
+            ("digital forensics", "memory forensics", "reverse engineering",
+             "decompiler", "binary analysis", "malware analysis", "incident response"),
+            ("forensics", "binary", "memory", "malware", "reverse engineering",
+             "decompilation", "disassembly"),
+        ),
+        "Threat detection & monitoring": (
+            ("intrusion detection", "security monitoring", "siem", "xdr",
+             "threat hunting", "endpoint detection", "network security monitoring",
+             "detection rules", "security telemetry"),
+            ("security", "threat", "intrusion", "network", "endpoint", "log", "detection"),
+        ),
+    }
+    required, context = rules[category]
+    has_purpose = any(term in primary for term in required)
+    has_context = any(term in primary for term in context)
+
+    # Static analysis alone is not enough; require explicit security/code context.
+    if category == "Code & dependency security":
+        return has_purpose and has_context
+    if category == "Digital forensics & reverse engineering":
+        return has_purpose and has_context
+    return has_purpose and has_context
+
+
+def security_tools():
+    """Collect open-source tools for authorized security testing, defense and research."""
+    searches = [
+        ("Recon & OSINT", "topic:osint"),
+        ("Recon & OSINT", '"attack surface" in:name,description,readme'),
+        ("Network discovery & analysis", '"network discovery" in:name,description,readme'),
+        ("Network discovery & analysis", '"packet capture" in:name,description,readme'),
+        ("Web & API security", '"web application security" in:name,description,readme'),
+        ("Web & API security", '"web app scanner" in:name,description,readme'),
+        ("Vulnerability assessment", '"vulnerability scanner" in:name,description,readme'),
+        ("Vulnerability assessment", '"vulnerability assessment" in:name,description,readme'),
+        ("Code & dependency security", '"secret scanning" in:name,description,readme'),
+        ("Code & dependency security", '"static application security testing" in:name,description,readme'),
+        ("Cloud & container security", '"cloud security" in:name,description,readme'),
+        ("Cloud & container security", '"container security" in:name,description,readme'),
+        ("Digital forensics & reverse engineering", '"digital forensics" in:name,description,readme'),
+        ("Digital forensics & reverse engineering", '"reverse engineering" in:name,description,readme'),
+        ("Threat detection & monitoring", "topic:siem"),
+        ("Threat detection & monitoring", '"intrusion detection" in:name,description,readme'),
+    ]
+    by_url = {}
+    for security_type, query in searches:
+        for item in github_repos(query, "Security & Ethical Hacking", "stars", limit=10):
+            if not _security_category_relevant(item, security_type):
+                continue
+            item["security_ecosystem"] = True
+            item["security_type"] = security_type
+            existing = by_url.get(item["url"])
+            if existing:
+                categories = existing.setdefault("security_types", [existing["security_type"]])
+                if security_type not in categories:
+                    categories.append(security_type)
+                continue
+            by_url[item["url"]] = item
+    return sorted(
+        by_url.values(),
+        key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
+        reverse=True,
+    )
+
+
 def agent_ecosystem():
     """Collect and validate open-source components used to build and operate AI agents."""
     # Multiple focused searches improve recall; relevance validation limits noise.
@@ -736,6 +846,7 @@ SOURCES = [
     ("Hacker News discussions (last 7 days)", hacker_news),
     ("Hugging Face AI demos (task-tagged)", huggingface_spaces),
     ("AI agent ecosystem — skills, frameworks, tools and infrastructure", agent_ecosystem),
+    ("Security & Ethical Hacking — tools for authorized testing, defense and research", security_tools),
 ]
 
 
@@ -754,6 +865,8 @@ def main():
 
     for heading, source_collector in SOURCES:
         sections.extend([f"## {heading}", ""])
+        if "Security & Ethical Hacking" in heading:
+            sections.extend(["Use scanners and testing tools only on systems you own or have explicit permission to assess.", ""])
         category_items = []
         try:
             items = source_collector()
