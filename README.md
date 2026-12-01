@@ -1,97 +1,149 @@
 # AI Tech Radar
 
-A free, automatically updated technology discovery feed for **developers, startup founders, and technology content creators**.
+Discover technology worth paying attention to—not just what is popular.
 
-**No paid APIs, subscriptions, or user-managed API keys.**
+AI Tech Radar is a free discovery system for **developers, startup founders, and technology content creators**. One shared collection engine finds projects and discussions; each audience can inspect the same evidence from a different perspective.
 
-## Who it helps
+- No paid APIs or subscriptions
+- No account required to use the public dashboard
+- Primary-source links for every discovery
+- Automated collection through GitHub Actions
+- Next.js App Router application, designed for deployment on Vercel
 
-| Audience | Main question |
-| --- | --- |
-| Developers | Is this library, framework, model, or open-source project worth evaluating for a real application? |
-| Startup founders | Does this technology point to a new opportunity, an underserved problem, or a useful building block? |
-| Tech content creators | Is this development worth researching, testing, demonstrating, or explaining? |
+## The application
 
-The same discovery engine serves all three audiences. Repository records preserve source-backed details such as language, license, topics, maintenance timestamps, archive status, open-issue count, stars, and forks. Hacker News records include a discussion link and engagement counts; Hugging Face records include its SDK, tags, likes, and modification date.
+The Next.js app lives at the **repository root**. The home route `/` is the dashboard. There is no `dashboard/` project root or nested app.
 
-These fields support different evaluations: developers can assess maintenance and licensing, founders can investigate a technology and its ecosystem, and creators can verify a real workflow and cite both the project and its discussion. The data does not prove market demand, product quality, or whether a demo works.
+The dashboard provides:
+- One shared discovery feed with Developers, Startup Founders, and Tech Creators perspectives
+- Search across project names, descriptions, topics, and audience evidence
+- Category filtering and sorting by radar signal, recency, or community engagement
+- Source links, project metadata, and transparent scoring notes
+- A public read-only JSON endpoint at `/api/radar`
 
-## What it discovers
+Audience evidence is generated from fields returned by the collector. It is not an AI-generated claim about quality, product-market fit, or content potential.
 
-| Category | What appears |
-| --- | --- |
-| New AI projects | AI repositories created in the last 30 days |
-| Established AI projects | Mature AI repositories with 1,000+ stars |
-| Recently active projects | AI repositories pushed in the last 30 days |
-| Recently active watchlist | Repositories pushed in the last 7 days with at least 50 stars |
-| Hacker News discussions | Recent AI, LLM, agent, and open-source discussions |
-| Hugging Face demos | Recently updated interactive Spaces |
+## Repository structure
 
-**Important:** the recently active watchlist is not a verified growth ranking. To identify genuine growth, the system needs historical snapshots and star/fork change tracking. That is a later reliability milestone.
+```text
+.
+├── app/                         # Next.js App Router: pages, layouts, API routes
+│   ├── api/radar/route.ts        # Public latest-report endpoint
+│   ├── error.tsx                # Application error boundary
+│   ├── globals.css              # Global design system
+│   ├── layout.tsx                # Root document and metadata
+│   ├── loading.tsx               # Route loading state
+│   └── page.tsx                  # Main dashboard route (/)
+├── components/
+│   ├── dashboard/                # Dashboard composition and interactions
+│   ├── discoveries/              # Reusable discovery components
+│   └── layout/                   # Shared navigation and shell
+├── lib/                          # Server-side data access and utilities
+├── types/                        # Shared TypeScript data contracts
+├── scripts/                      # Python collection pipeline
+├── tests/                        # Collector unit tests
+├── reports/                      # Dated Markdown and JSON reports
+├── .github/workflows/            # Collector, tests, and Next.js checks
+├── package.json                  # Next.js application dependencies
+└── README.md
+```
 
-The collector uses Python's standard library and public source APIs. Every item links to its original source. It does not generate AI-written summaries or invent content angles.
+The folders have separate responsibilities: `app/` owns routes, `components/` owns reusable UI, `lib/` owns data access, and `types/` owns shared contracts. The Python collector remains an independent pipeline alongside the web application.
 
-## Ranking model
+## Run the app locally
 
-GitHub repository entries receive a **Radar signal score from 0 to 65**:
+Requirements:
+- Node.js 20.9 or newer
+- npm (or another compatible package manager)
+- Python 3.10 or newer for the collector only
 
-| Signal | Maximum | What it rewards |
-| --- | ---: | --- |
-| Recent activity | 25 | How recently the repository was pushed to |
-| Star adoption | 20 | Community adoption, with diminishing returns |
-| Fork activity | 10 | Practical interest, with diminishing returns |
-| Repository completeness | 10 | A license, topics, and a useful description |
-| Archived/disabled penalty | -25 | Reduces the score of archived or disabled projects |
+Install and start the Next.js app from the repository root:
 
-The score is a sorting heuristic—not a software quality, security, market-potential, or usefulness rating. It helps prioritize what to inspect; people should evaluate the original project before relying on it.
+```bash
+npm install
+npm run dev
+```
 
-The report includes a global top-10 repository shortlist as well as category-based results. Category overlap is preserved, while the overall item count deduplicates source URLs. The JSON includes score components for future dashboard explanations.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Reliability
+Validate before pushing:
 
-- Temporary network failures and retryable API responses receive bounded retries.
-- Unexpected API response shapes are recorded as source failures rather than silently treated as valid empty results.
-- Missing and malformed fields are handled defensively.
-- Unit tests run before the scheduled collector in GitHub Actions.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Dashboard
+Optional report-source override: copy `.env.example` to `.env.local` and set `RADAR_REPORT_URL`. By default, the app reads `reports/latest.json` from this repository's public `main` branch through GitHub Raw. The server caches the report for five minutes.
 
-The dashboard will be hosted on **Vercel**. GitHub Actions remains responsible for collecting and publishing the data. GitHub Pages is not part of the deployment plan.
+## Discovery pipeline
 
-## Where to read the data
+Public sources:
+- **GitHub Search API** — repositories, activity, adoption, forks, license, topics, and issue counts
+- **Hacker News Algolia API** — discussions and community engagement
+- **Hugging Face Hub API** — recently updated Spaces and their metadata
 
-- [Latest report](reports/latest.md)
-- [Structured latest data](reports/latest.json)
-- [All dated reports](reports/)
+GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and supports manual runs. Each successful collection updates:
+- `reports/YYYY-MM-DD.md`
+- `reports/latest.md`
+- `reports/latest.json`
 
-Each run creates a dated report at `reports/YYYY-MM-DD.md` and refreshes `reports/latest.md` and `reports/latest.json`.
+The latest report currently contains unique discoveries from the configured source queries. The web application reads the published JSON; the collector remains the source of truth.
 
-## Automation
-
-GitHub Actions runs daily at **02:17 UTC (08:02 Nepal time)** and can also be started manually:
-
-1. Open the repository's **Actions** tab.
-2. Select **Daily AI Tech Radar**.
-3. Click **Run workflow**.
-
-The workflow uses GitHub Actions' built-in token to commit reports. You do not need to add a personal token or paid service. If scheduled runs do not start, check that Actions are enabled for the repository.
-
-## Run locally
-
-Requires Python 3.10 or newer. No third-party packages are required.
+Run the collector locally:
 
 ```bash
 python -m unittest discover -s tests -v
 python scripts/collect.py
 ```
 
-The script writes its results into the `reports/` directory.
+## Audience perspectives
 
-## Scope and limitations
+| Audience | Evidence surfaced | Useful next step |
+| --- | --- | --- |
+| Developers | Language, license status, activity date, open issues, and project metadata | Inspect maintenance, license terms, security posture, and integration fit |
+| Startup founders | Community engagement, topics, and project homepage when available | Investigate the problem, alternatives, customers, and willingness to pay independently |
+| Tech creators | Research starting point, primary-source link, demo/homepage, and discussion link when available | Test the workflow and verify claims before publishing |
 
-- This is a discovery shortlist, not a complete index of technology.
-- Search APIs can change, rate-limit requests, or return no results.
-- GitHub stars, forks, and recent activity are imperfect proxies for value.
-- Genuine growth detection requires collecting historical snapshots.
-- Hugging Face Spaces may be sleeping, gated, or require hardware.
-- Reports preserve source links and available descriptions rather than inventing summaries.
+**Important:** stars, forks, likes, and discussion activity do not prove customer demand or willingness to pay. Creator research prompts do not establish that a tool works as described. Always verify at the source.
+
+## Radar signal score
+
+GitHub repository entries receive a **0–65 discovery sorting score**:
+
+| Signal | Maximum |
+| --- | ---: |
+| Recent activity | 25 |
+| Star adoption | 20 |
+| Fork activity | 10 |
+| Repository completeness | 10 |
+| Archived/disabled penalty | -25 |
+
+The score is a bounded heuristic to prioritize inspection. It is **not** a software quality, safety, security, market-potential, or usefulness rating. Hacker News and Hugging Face entries use their available engagement metadata and are not assigned the GitHub repository score.
+
+## Deploy on Vercel
+
+1. Import this GitHub repository into Vercel.
+2. Keep **Root Directory** set to the repository root (`./`).
+3. Confirm Vercel detects **Next.js** automatically.
+4. Use the default install and build settings (`npm install` and `npm run build`).
+5. Deploy the `main` branch.
+
+Do not set `docs/` or a `dashboard/` folder as the project root. The root-level `app/` directory and `package.json` define the Next.js application.
+
+After the repository is connected, Vercel can build the app when the collector commits a new report. The dashboard also refreshes its server-cached report periodically. GitHub Pages is not used.
+
+## Reliability and limitations
+
+- Collector tests run independently from the Next.js checks.
+- The Next.js workflow runs TypeScript, ESLint, and a production build.
+- Temporary source failures and malformed API responses are handled by the collector.
+- The feed is a discovery shortlist, not a complete index of technology.
+- Search APIs can change, rate-limit requests, or return incomplete results.
+- Genuine growth detection requires historical snapshots and change tracking; recent activity alone is not growth.
+- A Hugging Face Space may be sleeping, gated, or require hardware.
+- The app intentionally does not invent market demand, project quality, or creator angles.
+
+## Future direction
+
+The architecture keeps room for audience-specific landing pages, detailed discovery pages, saved watchlists, historical change tracking, alerting, and additional sources. Those should build on the same shared collection and typed report contract rather than creating separate discovery engines.
