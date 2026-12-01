@@ -12,9 +12,14 @@ AI Tech Radar is a free discovery system for **developers, startup founders, and
 
 ## The application
 
-The Next.js app lives at the **repository root**. The home route `/` is the dashboard. There is no `dashboard/` project root or nested app.
+The Next.js app lives at the **repository root**. It has two distinct experiences:
+- `/` — the public landing page explains what the product does, who it helps, where discoveries come from, and what the evidence can and cannot tell you.
+- `/dashboard` — the discovery workspace for searching, filtering and exploring the latest report.
+
+There is one Next.js application, not a nested `dashboard/` project.
 
 The dashboard provides:
+- A separate discovery workspace at `/dashboard`, kept distinct from the public landing page
 - One shared discovery feed with Developers, Startup Founders, and Tech Creators perspectives
 - Search across project names, descriptions, topics, and audience evidence
 - Category filtering and sorting by radar signal, recency, or community engagement
@@ -130,10 +135,10 @@ The score is a bounded heuristic to prioritize inspection. It is **not** a softw
 1. Import this GitHub repository into Vercel.
 2. Keep **Root Directory** set to the repository root (`./`).
 3. Confirm Vercel detects **Next.js** automatically.
-4. Use the default install and build settings (`npm install` and `npm run build`).
+4. Use pnpm as configured in `package.json`; Vercel should run `pnpm install` and `pnpm build`.
 5. Deploy the `main` branch.
 
-Do not set `docs/` or a `dashboard/` folder as the project root. The root-level `app/` directory and `package.json` define the Next.js application.
+Do not set `docs/` or a `dashboard/` folder as the project root. The root-level `app/` directory and `package.json` define the Next.js application. The dashboard is an App Router route at `app/dashboard/page.tsx`, not a separate project root.
 
 After the repository is connected, Vercel can build the app when the collector commits a new report. The dashboard also refreshes its server-cached report periodically. GitHub Pages is not used.
 
