@@ -54,7 +54,7 @@ def repo_signal_score(item):
 
     raw = max(0, activity + adoption + engagement + metadata - penalty)
     # Keep the displayed score on a 0–90 scale: it is a lead-ranking hint, never a quality grade.
-    score = min(90, round(raw / 73 * 90))
+    score = min(90, round(raw / 78 * 90))
     signals = [
         f"activity: {activity}/30",
         f"adoption: {adoption}/20",
