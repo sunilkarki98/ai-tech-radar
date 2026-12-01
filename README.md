@@ -6,13 +6,18 @@ A free, automatically updated discovery feed for AI tools, open-source projects,
 
 ## What it collects
 
-| Source | What appears |
+| Category | What appears |
 | --- | --- |
-| GitHub Search API | AI-topic repositories pushed in the last 7 days, ranked by stars |
-| Hacker News Algolia API | AI, LLM, agent, and open-source stories from the last 24 hours |
-| Hugging Face Hub API | Recently updated Spaces (interactive demos), ranked by likes |
+| New AI projects | AI repositories created in the last 30 days |
+| Established AI projects | Mature AI repositories with 1,000+ stars |
+| Recently active projects | AI repositories pushed in the last 30 days |
+| Rising repositories | AI repositories active in the last 7 days with meaningful adoption |
+| Hacker News discussions | Recent AI, LLM, agent, and open-source discussions |
+| Hugging Face demos | Recently updated interactive Spaces |
 
 The collector uses Python's standard library. Each item links to its original source. It does not generate AI-written summaries or claim that popularity equals quality.
+
+The goal is to discover projects using several signals — **newness, activity, adoption, and relevance** — instead of treating GitHub stars alone as a measure of quality.
 
 ## Where to read the reports
 
@@ -35,9 +40,7 @@ The workflow commits the report using the repository's built-in `GITHUB_TOKEN`. 
 
 Requires Python 3.10+; no packages to install.
 
-```bash
-python scripts/collect.py
-```
+    python scripts/collect.py
 
 ## Turn discoveries into useful content
 
