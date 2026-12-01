@@ -1513,3 +1513,62 @@ body {
   .agent-ecosystem-filters { padding: 11px; gap: 6px; }
   .agent-ecosystem-filters button { font-size: 11px; }
 }
+
+
+/* Security & ethical hacking explorer */
+.security-ecosystem-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 14px;
+  padding: 14px;
+  border: 1px solid #f3d5dc;
+  border-radius: 8px;
+  background: #fff8f8;
+}
+.security-ecosystem-filters > strong {
+  width: 100%;
+  color: #9f1239;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.security-ecosystem-filters button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #f1c5d0;
+  border-radius: 6px;
+  background: #fff;
+  color: #6f3444;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+.security-ecosystem-filters button:hover,
+.security-ecosystem-filters button.is-active,
+.security-ecosystem-filters button[aria-pressed="true"] {
+  border-color: #be123c;
+  background: #fff1f2;
+  color: #881337;
+}
+.security-ecosystem-filters button:focus-visible {
+  outline: 2px solid #be123c;
+  outline-offset: 2px;
+}
+.security-ecosystem-filters button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #be123c;
+}
+.discovery-group[data-tone="security"] .discovery-group-heading h3 {
+  color: #9f1239;
+}
+.discovery-card[data-tone="security"] .source-label {
+  color: #be123c;
+}
+@media (max-width: 600px) {
+  .security-ecosystem-filters { padding: 11px; gap: 6px; }
+  .security-ecosystem-filters button { font-size: 11px; }
+}
