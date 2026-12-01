@@ -444,7 +444,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
             </p>
           </div>
           <span className="workspace-count">
-            {filteredItems.length} {filteredItems.length === 1 ? "result" : "results"}
+            {personalView === "updates"
+              ? `${profile.savedProjectUpdates.length} ${profile.savedProjectUpdates.length === 1 ? "update" : "updates"}`
+              : `${filteredItems.length} ${filteredItems.length === 1 ? "result" : "results"}`}
           </span>
         </div>
 
