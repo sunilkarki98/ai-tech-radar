@@ -109,9 +109,12 @@ def build_audience_evidence(item):
     if item.get("open_issues_count") is not None:
         developers.append(f"Open issues and pull requests: {safe_int(item.get('open_issues_count'))}")
     if item.get("latest_release_tag"):
-        release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
+        published_at = item.get("latest_release_published_at")
+        release_date = published_at[:10] if isinstance(published_at, str) else "publication date not listed"
+        age_days = item.get("latest_release_age_days")
+        age_note = f", {age_days} days ago" if isinstance(age_days, int) else ""
         developers.append(
-            f"Latest published release: {item['latest_release_tag']} ({release_date})"
+            f"Latest published release: {item['latest_release_tag']} ({release_date}{age_note})"
         )
     elif item.get("release_lookup_status") == "no_published_release":
         developers.append("No published latest release is listed by GitHub; tags may still exist")
@@ -131,10 +134,18 @@ def build_audience_evidence(item):
     if item.get("homepage"):
         founders.append("Project homepage is available; investigate product positioning and alternatives")
     if item.get("latest_release_tag"):
-        release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
-        founders.append(
-            f"Recent shipping signal: {item['latest_release_tag']} published {release_date}; inspect what changed"
-        )
+        published_at = item.get("latest_release_published_at")
+        release_date = published_at[:10] if isinstance(published_at, str) else "publication date not listed"
+        age_days = item.get("latest_release_age_days")
+        if isinstance(age_days, int):
+            founders.append(
+                f"Latest recorded release: {item['latest_release_tag']} published {release_date} "
+                f"({age_days} days ago); inspect what changed"
+            )
+        else:
+            founders.append(
+                f"Latest recorded release: {item['latest_release_tag']} published {release_date}; inspect what changed"
+            )
     founders.append("Popularity and engagement do not establish customer demand or willingness to pay")
 
     creators = []
@@ -146,7 +157,8 @@ def build_audience_evidence(item):
     if item.get("homepage"):
         creators.append("Project/demo homepage: " + str(item["homepage"]))
     if item.get("latest_release_tag") and item.get("latest_release_url"):
-        release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
+        published_at = item.get("latest_release_published_at")
+        release_date = published_at[:10] if isinstance(published_at, str) else "publication date not listed"
         creators.append(
             f"Latest release to inspect: {item['latest_release_tag']} ({release_date}) — {item['latest_release_url']}"
         )
@@ -180,10 +192,16 @@ def github_latest_release(full_name):
     if not isinstance(data, dict) or not data.get("tag_name"):
         return {"release_lookup_status": "unavailable"}
 
+    published_at = data.get("published_at")
+    published_datetime = parse_datetime(published_at)
+    release_age_days = (
+        max(0, (NOW - published_datetime).days) if published_datetime else None
+    )
     return {
         "release_lookup_status": "found",
         "latest_release_tag": clean(data.get("tag_name"), 80),
-        "latest_release_published_at": data.get("published_at"),
+        "latest_release_published_at": published_at,
+        "latest_release_age_days": release_age_days,
         "latest_release_url": data.get("html_url"),
         "latest_release_prerelease": bool(data.get("prerelease")),
     }
@@ -554,7 +572,13 @@ def main():
     }
     (output / f"{date}.md").write_text(report, encoding="utf-8")
     (output / "latest.md").write_text(report, encoding="utf-8")
-    (output / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    snapshots = output / "snapshots"
+    snapshots.mkdir(exist_ok=True)
+    snapshot_payload = {"schema_version": 1, **payload}
+    serialized_payload = json.dumps(snapshot_payload, ensure_ascii=False, indent=2)
+    (snapshots / f"{date}.json").write_text(serialized_payload, encoding="utf-8")
+    (output / "latest.json").write_text(serialized_payload, encoding="utf-8")
     print(f"Created reports/{date}.md and reports/latest.json with {total} unique items.")
     if failures:
         print("Some sources failed:")
