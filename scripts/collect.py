@@ -670,6 +670,10 @@ def _agent_category_relevant(item, category):
     required, context = rules[category]
     has_purpose = any(term in primary for term in required)
     has_context = any(term in primary for term in context)
+    if category == "Agent skills":
+        # Use agent-related repository topics as supporting context, but keep
+        # an explicit skill marker in the title/description to avoid false positives.
+        has_context = has_context or any(term in topics for term in context)
 
     if category == "MCP servers & integrations":
         has_mcp_identity = "mcp" in title or "model context protocol" in description
@@ -824,7 +828,7 @@ def agent_ecosystem():
     # Keep search API usage bounded. Each candidate is checked against every lane.
     searches = [
         "topic:ai-agents",
-        '"agent skills" in:name,description,readme',
+        "topic:agent-skills",
         "topic:mcp-server",
     ]
     by_url = {}
