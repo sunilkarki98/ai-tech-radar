@@ -8,7 +8,7 @@ on:
       - "components/**"
       - "hooks/**"
       - "lib/**"
-      - "tests/personal-radar-updates.test.mjs"
+      - "tests/*.test.mjs"
       - "types/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -62,8 +62,8 @@ jobs:
       - name: Check TypeScript
         run: pnpm typecheck
 
-      - name: Test personal radar change detection
-        run: pnpm test:personal
+      - name: Run TypeScript utility tests
+        run: pnpm test:unit
 
       - name: Check lint
         run: pnpm lint
