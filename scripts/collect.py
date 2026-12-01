@@ -798,11 +798,11 @@ def security_tools():
         "Recon & OSINT",
         "Network discovery & analysis",
         "Web & API security",
-        "Vulnerability assessment",
-        "Code & dependency security",
         "Cloud & container security",
+        "Code & dependency security",
         "Digital forensics & reverse engineering",
         "Threat detection & monitoring",
+        "Vulnerability assessment",
     ]
     # Six broad pools cover the security landscape while staying below GitHub's
     # search quota. Relevance checks, not topic membership, assign each lane.
