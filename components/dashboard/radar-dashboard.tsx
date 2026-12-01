@@ -6,6 +6,7 @@ import Link from "next/link";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { SiteHeader } from "@/components/layout/site-header";
 import type { AudienceFilter, RadarItem, RadarReport } from "@/types/radar";
+import { getCategoryTone } from "@/lib/category-theme";
 
 interface RadarDashboardProps { initialReport: RadarReport | null; }
 
@@ -109,10 +110,10 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           {audienceOptions.map((option) => {
             const Icon = option.icon;
             const selected = audience === option.id;
-            return <button key={option.id} type="button" className={`audience-tab ${selected ? "is-active" : ""}`} aria-pressed={selected} onClick={() => setAudience(option.id)}><Icon size={16} /><span>{option.shortLabel}</span></button>;
+            return <button key={option.id} type="button" className={`audience-tab ${selected ? "is-active" : ""}`} data-audience={option.id} aria-pressed={selected} onClick={() => setAudience(option.id)}><Icon size={16} /><span>{option.shortLabel}</span></button>;
           })}
         </div>
-        <div className="selected-perspective"><strong><SelectedIcon size={15} /> {selectedAudience.label}</strong><p>{selectedAudience.description}</p></div>
+        <div className="selected-perspective" data-audience={audience}><strong><SelectedIcon size={15} /> {selectedAudience.label}</strong><p>{selectedAudience.description}</p></div>
 
         <div className="filter-bar">
           <label className="dashboard-search"><Search size={17} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools, projects or topics" aria-label="Search discoveries" />{query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")}><X size={15} /></button>}</label>
@@ -128,7 +129,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           <div className="dashboard-empty"><Search size={22} /><h3>No matching discoveries.</h3><p>Try another search or clear the filters.</p><button type="button" onClick={resetFilters}>Show all discoveries</button></div>
         ) : (
           <div className="discovery-groups">
-            {groupedItems.map(([groupName, groupItems]) => <section className="discovery-group" key={groupName}>
+            {groupedItems.map(([groupName, groupItems]) => <section className="discovery-group" key={groupName} data-tone={getCategoryTone(groupName)}>
               <div className="discovery-group-heading"><h3>{groupName}</h3><span>{groupItems.length} {groupItems.length === 1 ? "item" : "items"}</span></div>
               <div className="discovery-grid">{groupItems.map((item) => <DiscoveryCard audience={audience} item={item} key={item.url} scoreMax={initialReport.score_max} />)}</div>
             </section>)}

@@ -420,3 +420,300 @@ button { color: inherit; }
     -webkit-line-clamp: 5;
   }
 }
+
+
+/* ---------- Distinct, semantic radar theme ---------- */
+:root {
+  color-scheme: light;
+  --page: #f5f6fb;
+  --surface: #ffffff;
+  --ink: #20243a;
+  --muted: #566078;
+  --soft: #69738a;
+  --line: #e2e6f0;
+  --line-strong: #cbd2e2;
+
+  /* Brand actions use indigo; green is reserved for successful/healthy states. */
+  --green: #4f46e5;
+  --green-dark: #3730a3;
+  --green-soft: #eef2ff;
+
+  --tone-new: #4f46e5;
+  --tone-new-soft: #eef2ff;
+  --tone-new-border: #c7d2fe;
+  --tone-emerging: #0f766e;
+  --tone-emerging-soft: #ecfdf5;
+  --tone-emerging-border: #99f6e4;
+  --tone-established: #7c3aed;
+  --tone-established-soft: #f5f3ff;
+  --tone-established-border: #ddd6fe;
+  --tone-active: #c2410c;
+  --tone-active-soft: #fff7ed;
+  --tone-active-border: #fed7aa;
+  --tone-watchlist: #be123c;
+  --tone-watchlist-soft: #fff1f2;
+  --tone-watchlist-border: #fecdd3;
+  --tone-discussion: #a16207;
+  --tone-discussion-soft: #fffbeb;
+  --tone-discussion-border: #fde68a;
+  --tone-demo: #0369a1;
+  --tone-demo-soft: #f0f9ff;
+  --tone-demo-border: #bae6fd;
+  --tone-default: #475569;
+  --tone-default-soft: #f1f5f9;
+  --tone-default-border: #cbd5e1;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1e1b4b;
+}
+
+/* The page gets a cooler neutral canvas; white surfaces remain crisp. */
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgb(224 231 255 / 42%), transparent 32rem),
+    var(--page);
+}
+.site-header {
+  border-bottom-color: #dfe3ef;
+}
+.brand-mark {
+  border-color: #c7d2fe;
+  background: #eef2ff;
+  color: #4338ca;
+}
+.header-nav a:hover,
+.text-link:hover {
+  color: #3730a3;
+}
+.header-nav .header-cta,
+.button-primary {
+  border-color: #4f46e5;
+  background: #4f46e5;
+}
+.header-nav .header-cta:hover,
+.button-primary:hover {
+  background: #3730a3;
+}
+
+/* Audience perspectives each have a recognisable colour. */
+.audience-tab {
+  border-color: #d8deeb;
+  color: #4e5870;
+}
+.audience-tab[data-audience="all"].is-active {
+  border-color: #64748b;
+  background: #f1f5f9;
+  color: #334155;
+}
+.audience-tab[data-audience="developers"].is-active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.audience-tab[data-audience="founders"].is-active {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+}
+.audience-tab[data-audience="creators"].is-active {
+  border-color: #d8b4fe;
+  background: #faf5ff;
+  color: #7e22ce;
+}
+.audience-tab[data-audience="all"]:not(.is-active):hover { border-color: #94a3b8; }
+.audience-tab[data-audience="developers"]:not(.is-active):hover { border-color: #93c5fd; }
+.audience-tab[data-audience="founders"]:not(.is-active):hover { border-color: #fcd34d; }
+.audience-tab[data-audience="creators"]:not(.is-active):hover { border-color: #d8b4fe; }
+
+.selected-perspective {
+  border-left-color: #64748b;
+  background: #f1f5f9;
+}
+.selected-perspective[data-audience="developers"] {
+  border-left-color: #3b82f6;
+  background: #eff6ff;
+}
+.selected-perspective[data-audience="founders"] {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+.selected-perspective[data-audience="creators"] {
+  border-left-color: #9333ea;
+  background: #faf5ff;
+}
+.selected-perspective strong { color: #293149; }
+
+/* Source groups have a colour marker that matches every card in the group. */
+.discovery-group[data-tone="new"] { --category-accent: var(--tone-new); }
+.discovery-group[data-tone="emerging"] { --category-accent: var(--tone-emerging); }
+.discovery-group[data-tone="established"] { --category-accent: var(--tone-established); }
+.discovery-group[data-tone="active"] { --category-accent: var(--tone-active); }
+.discovery-group[data-tone="watchlist"] { --category-accent: var(--tone-watchlist); }
+.discovery-group[data-tone="discussion"] { --category-accent: var(--tone-discussion); }
+.discovery-group[data-tone="demo"] { --category-accent: var(--tone-demo); }
+.discovery-group[data-tone="default"] { --category-accent: var(--tone-default); }
+
+.discovery-group-heading {
+  min-height: 34px;
+  margin-bottom: 13px;
+  padding: 3px 0 3px 11px;
+  border-left: 3px solid var(--category-accent, #64748b);
+}
+.discovery-group-heading h3 {
+  color: #252b40;
+  font-size: 17px;
+  font-weight: 720;
+}
+.discovery-group-heading span {
+  padding: 3px 8px;
+  border: 1px solid #e2e6f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #59647b;
+  font: 600 11px/1.4 var(--sans);
+}
+
+/* Category colours live on the card edge and label, not across the whole card. */
+.discovery-card[data-tone="new"] {
+  --category-accent: var(--tone-new);
+  --category-soft: var(--tone-new-soft);
+  --category-border: var(--tone-new-border);
+}
+.discovery-card[data-tone="emerging"] {
+  --category-accent: var(--tone-emerging);
+  --category-soft: var(--tone-emerging-soft);
+  --category-border: var(--tone-emerging-border);
+}
+.discovery-card[data-tone="established"] {
+  --category-accent: var(--tone-established);
+  --category-soft: var(--tone-established-soft);
+  --category-border: var(--tone-established-border);
+}
+.discovery-card[data-tone="active"] {
+  --category-accent: var(--tone-active);
+  --category-soft: var(--tone-active-soft);
+  --category-border: var(--tone-active-border);
+}
+.discovery-card[data-tone="watchlist"] {
+  --category-accent: var(--tone-watchlist);
+  --category-soft: var(--tone-watchlist-soft);
+  --category-border: var(--tone-watchlist-border);
+}
+.discovery-card[data-tone="discussion"] {
+  --category-accent: var(--tone-discussion);
+  --category-soft: var(--tone-discussion-soft);
+  --category-border: var(--tone-discussion-border);
+}
+.discovery-card[data-tone="demo"] {
+  --category-accent: var(--tone-demo);
+  --category-soft: var(--tone-demo-soft);
+  --category-border: var(--tone-demo-border);
+}
+.discovery-card[data-tone="default"] {
+  --category-accent: var(--tone-default);
+  --category-soft: var(--tone-default-soft);
+  --category-border: var(--tone-default-border);
+}
+.discovery-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--category-accent, #64748b);
+  background:
+    linear-gradient(180deg, var(--category-soft, #f8fafc) 0, #fff 154px);
+  box-shadow: 0 1px 2px rgb(31 41 55 / 3%);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.discovery-card:hover {
+  border-color: var(--category-border, #cbd5e1);
+  border-top-color: var(--category-accent, #64748b);
+  box-shadow: 0 8px 22px rgb(31 41 55 / 8%);
+  transform: translateY(-1px);
+}
+.source-label {
+  max-width: calc(100% - 120px);
+  padding: 4px 8px;
+  border: 1px solid var(--category-border, #cbd5e1);
+  border-radius: 999px;
+  background: var(--category-soft, #f1f5f9);
+  color: var(--category-accent, #475569);
+  font: 650 11px/1.45 var(--sans);
+  letter-spacing: 0;
+}
+.discovery-title a:hover { color: var(--category-accent, #4f46e5); }
+.signal-pill {
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #3730a3;
+  font: 650 11px/1.4 var(--sans);
+}
+.source-type-pill {
+  border: 1px solid var(--category-border, #cbd5e1);
+  background: var(--category-soft, #f1f5f9);
+  color: var(--category-accent, #475569);
+  font: 650 11px/1.4 var(--sans);
+}
+.discovery-overview {
+  border-color: #e0e5f0;
+  border-left-color: var(--category-accent, #64748b);
+  background: #fff;
+}
+.discovery-overview-label {
+  color: #46516b;
+  font: 650 12px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.discovery-description { color: #2a3046; }
+.discovery-facts span { color: #46516a; }
+.discovery-facts svg { color: #69758c; }
+.fact-warning {
+  color: #92400e !important;
+  background: #fffbeb;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.card-evidence {
+  border: 1px solid #e3e7f0;
+  background: #f7f8fc;
+}
+.card-evidence > summary { color: #34405b; }
+.discovery-topics span {
+  border-color: #dfe4ef;
+  background: #f8f9fc;
+  color: #3f4a62;
+}
+.discovery-links a { color: #4338ca; }
+.discovery-links a:hover { color: #312e81; }
+.dashboard-search:focus-within,
+.dashboard-select:focus-within {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 13%);
+}
+.dashboard-search button,
+.filter-summary button { color: #4338ca; }
+.report-stamp-status { color: #15803d; }
+
+/* The landing page uses the same colour grammar for its three audiences. */
+.audience-card:nth-child(1) .audience-icon {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.audience-card:nth-child(1) > strong { color: #1d4ed8; }
+.audience-card:nth-child(2) .audience-icon {
+  background: #fffbeb;
+  color: #b45309;
+}
+.audience-card:nth-child(2) > strong { color: #92400e; }
+.audience-card:nth-child(3) .audience-icon {
+  background: #faf5ff;
+  color: #7e22ce;
+}
+.audience-card:nth-child(3) > strong { color: #7e22ce; }
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-card { transition: none; }
+  .discovery-card:hover { transform: none; }
+}
