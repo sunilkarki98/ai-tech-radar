@@ -129,6 +129,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [personalView, setPersonalView] = useState<PersonalView>("discover");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [agentType, setAgentType] = useState("all");
   const [sort, setSort] = useState<SortOption>("signal");
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
@@ -159,28 +160,30 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   }, [forYouItems, items, personalView, profile.newItems, profile.savedItems]);
 
   const categories = useMemo(
-    () => [...new Set(viewItems.map((item) => item.category).filter(Boolean))].sort(),
+    () => [...new Set(viewItems.filter((item) => !item.agent_ecosystem).map((item) => item.category).filter(Boolean))].sort(),
     [viewItems],
   );
+  const agentItems = useMemo(() => viewItems.filter((item) => item.agent_ecosystem), [viewItems]);
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     return viewItems
       .filter((item) => {
         const matchesCategory = category === "all" || item.category === category;
+        const matchesAgentType = agentType === "all" || (item.agent_ecosystem && item.agent_type === agentType);
         const matchesQuery = !normalizedQuery || searchableText(item).includes(normalizedQuery);
-        return matchesCategory && matchesQuery;
+        return matchesCategory && matchesAgentType && matchesQuery;
       })
       .sort((a, b) => {
         if (sort === "name") return a.title.localeCompare(b.title);
         return sortValue(b, sort) - sortValue(a, sort);
       });
-  }, [viewItems, category, query, sort]);
+  }, [viewItems, category, agentType, query, sort]);
 
   const groupedItems = useMemo(() => {
     const groups = new Map<string, RadarItem[]>();
     for (const item of filteredItems) {
-      const key = item.category || "Other discoveries";
+      const key = item.agent_ecosystem ? (item.agent_type || "Agent ecosystem") : (item.category || "Other discoveries");
       groups.set(key, [...(groups.get(key) ?? []), item]);
     }
     return [...groups.entries()];
@@ -196,6 +199,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   function resetFilters() {
     setQuery("");
     setCategory("all");
+    setAgentType("all");
     setSort("signal");
   }
 
@@ -585,6 +589,8 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </>
         )}
 
+        {personalView !== "updates" && agentItems.length > 0 && <div className="agent-ecosystem-filters" aria-label="Agent ecosystem categories"><strong>Agent ecosystem</strong><button type="button" aria-pressed={agentType === "all"} onClick={() => setAgentType("all")}>All ({agentItems.length})</button>{["Agent skills","Agent frameworks","Agent tools & integrations","MCP servers & integrations","Agent memory & retrieval","Agent evaluation & observability"].map((type) => <button key={type} type="button" aria-pressed={agentType === type} onClick={() => { setAgentType(type); setCategory("all"); }}>{type.replace("Agent ","").replace(" & integrations","") } ({agentItems.filter((item) => item.agent_type === type).length})</button>)}</div>}
+
         {personalView !== "updates" && <div className="filter-bar">
           <label className="dashboard-search">
             <Search size={17} />
@@ -619,7 +625,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </label>
         </div>}
 
-        {(query || category !== "all" || sort !== "signal") && (
+        {(query || category !== "all" || agentType !== "all" || sort !== "signal") && (
           <div className="filter-summary">
             <span>Showing matching discoveries.</span>
             <button type="button" onClick={resetFilters}>Clear filters <X size={13} /></button>
