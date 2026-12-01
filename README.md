@@ -18,7 +18,7 @@ The Next.js app lives at the **repository root**. It has two distinct experience
 
 There is one Next.js application, not a nested `dashboard/` project.
 
-The dashboard provides:
+The discovery workspace provides:
 - A separate discovery workspace at `/dashboard`, kept distinct from the public landing page
 - One shared discovery feed with Developers, Startup Founders, and Tech Creators perspectives
 - Search across project names, descriptions, topics, and audience evidence
