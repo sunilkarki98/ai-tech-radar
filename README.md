@@ -89,7 +89,7 @@ Public sources:
 - **Hacker News Algolia API** — discussions and community engagement
 - **Hugging Face Hub API** — recently updated Spaces filtered by AI task tags such as text generation, image generation, speech, agents, and MCP
 - **GitHub agent ecosystem searches** — agent skills, frameworks, tool integrations, MCP servers, memory/retrieval, and evaluation/observability projects
-- **GitHub security-tool searches** — authorized security testing, reconnaissance/OSINT, network and wireless security, web/API testing, vulnerability assessment, code/cloud security, forensics, and threat detection
+- **GitHub security-tool searches** — authorized security testing, reconnaissance/OSINT, network and wireless security, web/API testing, penetration testing, vulnerability assessment, code/cloud security, forensics, and threat detection
 
 GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and supports manual runs. Each successful collection updates:
 - `reports/YYYY-MM-DD.md`
