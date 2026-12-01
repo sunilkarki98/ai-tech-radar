@@ -234,3 +234,120 @@ button { color: inherit; }
 @keyframes loading-shimmer { to { background-position-x: -200%; } }
 @media (max-width: 600px) { .loading-page { width: calc(100% - 32px); } .loading-cards { grid-template-columns: 1fr; } .loading-cards span { min-height: 115px; } }
 @media (prefers-reduced-motion: reduce) { .loading-cards span { animation: none; } }
+
+
+/* Discovery readability pass: meaning first, metadata second. */
+:root {
+  --muted: #3f4b44;
+  --soft: #526057;
+}
+.discovery-card {
+  gap: 0;
+  padding: 19px;
+  border-color: #d4ddd6;
+}
+.discovery-card:hover {
+  border-color: #91ad99;
+  box-shadow: 0 4px 16px rgb(22 54 37 / 5%);
+}
+.source-label {
+  color: #22583d;
+  font: 650 12px/1.4 var(--mono);
+}
+.signal-pill,
+.source-type-pill {
+  padding: 4px 8px;
+  font: 650 11px/1.4 var(--mono);
+}
+.discovery-title {
+  margin: 13px 0 11px;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.discovery-overview {
+  padding: 13px 14px;
+  border: 1px solid #e0e7e1;
+  border-left: 3px solid #4a8060;
+  border-radius: 6px;
+  background: #f8faf8;
+}
+.discovery-overview-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #365a44;
+  font: 700 10px/1.45 var(--mono);
+  letter-spacing: .055em;
+}
+.discovery-description {
+  color: #2f3d34;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.discovery-facts {
+  gap: 8px 14px;
+  margin-top: 13px;
+}
+.discovery-facts span {
+  color: #45534a;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.discovery-facts svg {
+  flex: 0 0 auto;
+  color: #52685a;
+}
+.card-evidence {
+  padding: 13px 14px;
+}
+.card-evidence strong {
+  color: #26372c;
+  font-size: 13px;
+}
+.card-evidence ul {
+  color: #3f4d44;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.discovery-topics {
+  gap: 6px;
+  margin-top: 13px;
+}
+.discovery-topics span {
+  padding: 4px 8px;
+  color: #3d4b42;
+  font-size: 11.5px;
+}
+.discovery-card-footer > span {
+  color: #526057;
+  font-size: 12px;
+}
+.discovery-links a {
+  font-size: 12px;
+}
+.workspace-count,
+.discovery-group-heading span {
+  color: #526057;
+  font-size: 12px;
+}
+.selected-perspective p,
+.workspace-section-heading p {
+  color: #45534a;
+  font-size: 13px;
+}
+.dashboard-search input,
+.dashboard-select select {
+  font-size: 13px;
+}
+.dashboard-search input::placeholder {
+  color: #647168;
+}
+.filter-summary {
+  color: #526057;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .discovery-card { padding: 16px; }
+  .discovery-title { font-size: 18px; }
+  .discovery-description { font-size: 15px; }
+  .discovery-facts span { font-size: 12.5px; }
+}
