@@ -47,6 +47,7 @@ export interface RadarItem {
   categories?: string[];
   agent_ecosystem?: boolean;
   agent_type?: string;
+  agent_types?: string[];
   security_ecosystem?: boolean;
   security_type?: string;
   security_types?: string[];
