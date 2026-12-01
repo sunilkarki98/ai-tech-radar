@@ -7,12 +7,14 @@ export type CategoryTone =
   | "discussion"
   | "demo"
   | "agent"
+  | "security"
   | "default";
 
 /** Assigns a consistent visual identity to each discovery lane. */
 export function getCategoryTone(category: string): CategoryTone {
   const value = category.toLowerCase();
 
+  if (value.includes("security") || value.includes("ethical hacking")) return "security";
   if (value.includes("agent") || value.includes("mcp")) return "agent";
   if (value.includes("hacker news")) return "discussion";
   if (value.includes("hugging face")) return "demo";
