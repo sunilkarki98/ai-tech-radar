@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type { RadarItem } from "@/types/radar";
 
 const STORAGE_KEY = "ai-tech-radar:personal:v1";
@@ -67,7 +67,12 @@ export interface PersonalRadarState {
   lastVisitAt: string | null;
 }
 
-const EMPTY_STATE: PersonalRadarState = {
+interface PersonalRadarSnapshot extends PersonalRadarState {
+  isReady: boolean;
+  previousVisitAt: string | null;
+}
+
+const EMPTY_PROFILE: PersonalRadarState = {
   preferencesSet: false,
   interests: [],
   savedItems: [],
@@ -75,6 +80,43 @@ const EMPTY_STATE: PersonalRadarState = {
   seenItemUrls: [],
   lastVisitAt: null,
 };
+
+const EMPTY_SNAPSHOT: PersonalRadarSnapshot = {
+  ...EMPTY_PROFILE,
+  isReady: false,
+  previousVisitAt: null,
+};
+
+// A tiny external store keeps localStorage hydration out of render and lets
+// React subscribe without synchronous setState calls inside effects.
+let currentSnapshot: PersonalRadarSnapshot = EMPTY_SNAPSHOT;
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getSnapshot() {
+  return currentSnapshot;
+}
+
+function getServerSnapshot() {
+  return EMPTY_SNAPSHOT;
+}
+
+function notify(next: PersonalRadarSnapshot) {
+  currentSnapshot = next;
+  for (const listener of listeners) listener();
+}
+
+function persistProfile(profile: PersonalRadarState) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  } catch {
+    // The product remains usable for this visit when browser storage is unavailable.
+  }
+}
 
 function isRadarItem(value: unknown): value is RadarItem {
   if (!value || typeof value !== "object") return false;
@@ -90,7 +132,7 @@ function uniqueItems(items: RadarItem[]) {
   return [...new Map(items.map((item) => [item.url, item])).values()];
 }
 
-function readStoredState(): PersonalRadarState | null {
+function readStoredProfile(): PersonalRadarState | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
@@ -125,12 +167,34 @@ function readStoredState(): PersonalRadarState | null {
   }
 }
 
-function persistState(state: PersonalRadarState) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // The product remains usable for this visit when browser storage is unavailable.
-  }
+function currentProfile() {
+  const { isReady: _isReady, previousVisitAt: _previousVisitAt, ...profile } = currentSnapshot;
+  return profile;
+}
+
+function updateProfile(
+  update: (profile: PersonalRadarState) => PersonalRadarState,
+) {
+  if (!currentSnapshot.isReady) return;
+  const nextProfile = update(currentProfile());
+  persistProfile(nextProfile);
+  notify({
+    ...nextProfile,
+    isReady: true,
+    previousVisitAt: currentSnapshot.previousVisitAt,
+  });
+}
+
+function getCollectionSignature(items: RadarItem[]) {
+  return JSON.stringify(
+    items.map((item) => [
+      item.url,
+      item.updated,
+      item.pushed_at,
+      item.latest_release_tag,
+      item.description,
+    ]),
+  );
 }
 
 export function matchesRadarInterests(item: RadarItem, interests: RadarInterestId[]) {
@@ -156,26 +220,27 @@ export function matchesRadarInterests(item: RadarItem, interests: RadarInterestI
 }
 
 export function usePersonalRadar(items: RadarItem[]) {
-  const [profile, setProfile] = useState<PersonalRadarState>(EMPTY_STATE);
-  const [isReady, setIsReady] = useState(false);
-  const [previousVisitAt, setPreviousVisitAt] = useState<string | null>(null);
+  const processedSignature = useRef<string | null>(null);
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const now = new Date().toISOString();
-    const stored = readStoredState();
+    const signature = getCollectionSignature(items);
+    if (processedSignature.current === signature) return;
+    processedSignature.current = signature;
 
-    // On first use, establish a baseline. Existing discoveries are not falsely
+    const now = new Date().toISOString();
+    const stored = readStoredProfile() ?? (currentSnapshot.isReady ? currentProfile() : null);
+
+    // First use establishes a baseline. Existing discoveries are not falsely
     // presented as new; future collections can be compared with this visit.
     if (!stored) {
       const initial: PersonalRadarState = {
-        ...EMPTY_STATE,
+        ...EMPTY_PROFILE,
         seenItemUrls: items.map((item) => item.url),
         lastVisitAt: now,
       };
-      persistState(initial);
-      setProfile(initial);
-      setPreviousVisitAt(null);
-      setIsReady(true);
+      persistProfile(initial);
+      notify({ ...initial, isReady: true, previousVisitAt: null });
       return;
     }
 
@@ -184,9 +249,7 @@ export function usePersonalRadar(items: RadarItem[]) {
     const currentByUrl = new Map(items.map((item) => [item.url, item]));
 
     for (const item of items) {
-      if (!previouslySeen.has(item.url)) {
-        alreadyNew.set(item.url, item);
-      }
+      if (!previouslySeen.has(item.url)) alreadyNew.set(item.url, item);
     }
 
     // Keep saved/new cards useful when a project is still in the latest report.
@@ -205,48 +268,36 @@ export function usePersonalRadar(items: RadarItem[]) {
       lastVisitAt: now,
     };
 
-    persistState(next);
-    setProfile(next);
-    setPreviousVisitAt(stored.lastVisitAt);
-    setIsReady(true);
+    persistProfile(next);
+    notify({ ...next, isReady: true, previousVisitAt: stored.lastVisitAt });
   }, [items]);
 
   const saveInterests = useCallback((interests: RadarInterestId[]) => {
-    setProfile((current) => {
-      const next = {
-        ...current,
-        preferencesSet: true,
-        interests: [...new Set(interests)],
-      };
-      persistState(next);
-      return next;
-    });
+    updateProfile((profile) => ({
+      ...profile,
+      preferencesSet: true,
+      interests: [...new Set(interests)],
+    }));
   }, []);
 
   const toggleSaved = useCallback((item: RadarItem) => {
-    setProfile((current) => {
-      const exists = current.savedItems.some((saved) => saved.url === item.url);
+    updateProfile((profile) => {
+      const exists = profile.savedItems.some((saved) => saved.url === item.url);
       const savedItems = exists
-        ? current.savedItems.filter((saved) => saved.url !== item.url)
-        : [item, ...current.savedItems];
-      const next = { ...current, savedItems };
-      persistState(next);
-      return next;
+        ? profile.savedItems.filter((saved) => saved.url !== item.url)
+        : [item, ...profile.savedItems];
+      return { ...profile, savedItems };
     });
   }, []);
 
   const markNewItemsReviewed = useCallback(() => {
-    setProfile((current) => {
-      const next = { ...current, newItems: [] };
-      persistState(next);
-      return next;
-    });
+    updateProfile((profile) => ({ ...profile, newItems: [] }));
   }, []);
 
   return {
-    profile,
-    isReady,
-    previousVisitAt,
+    profile: snapshot,
+    isReady: snapshot.isReady,
+    previousVisitAt: snapshot.previousVisitAt,
     saveInterests,
     toggleSaved,
     markNewItemsReviewed,
