@@ -122,9 +122,13 @@ class CollectorHelpersTests(unittest.TestCase):
             }
 
         mocked_repos.side_effect = [
-            [repo(name, "Security & Ethical Hacking", description)]
+            result
             for _, name, description in categories
-        ] + [[] for _ in range(8)]
+            for result in (
+                [repo(name, "Security & Ethical Hacking", description)],
+                [],
+            )
+        ]
 
         results = security_tools()
         self.assertEqual(len(results), 8)
