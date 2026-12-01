@@ -1,0 +1,24 @@
+export type CategoryTone =
+  | "new"
+  | "emerging"
+  | "established"
+  | "active"
+  | "watchlist"
+  | "discussion"
+  | "demo"
+  | "default";
+
+/** Assigns a consistent visual identity to each discovery lane. */
+export function getCategoryTone(category: string): CategoryTone {
+  const value = category.toLowerCase();
+
+  if (value.includes("hacker news")) return "discussion";
+  if (value.includes("hugging face")) return "demo";
+  if (value.includes("emerging")) return "emerging";
+  if (value.includes("established")) return "established";
+  if (value.includes("watchlist")) return "watchlist";
+  if (value.includes("recently active")) return "active";
+  if (value.includes("new ai")) return "new";
+
+  return "default";
+}
