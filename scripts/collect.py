@@ -26,7 +26,7 @@ def get_json(url):
 
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
-    value = re.sub(r"\\s+", " ", value).strip()
+    value = re.sub(r"\s+", " ", value).strip()
     return value[:limit] + ("…" if len(value) > limit else "")
 
 
