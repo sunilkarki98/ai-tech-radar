@@ -17,7 +17,7 @@ A free, automatically updated discovery feed for AI tools, open-source projects,
 
 The collector uses Python's standard library. Each item links to its original source. It does not generate AI-written summaries or claim that popularity equals quality.
 
-The goal is to discover projects using several signals — **newness, activity, adoption, and relevance** — instead of treating GitHub stars alone as a measure of quality.
+The goal is to discover projects using several signals — **newness, activity, adoption, and relevance** — instead of treating GitHub stars alone as a measure of quality. GitHub repository entries also show a transparent **Radar signals score (0–100)** based on update recency, stars, forks, license, topics, and description availability. It is a discovery heuristic, not a quality or safety rating; it does not measure star growth or whether a tool works as advertised.
 
 ## Where to read the reports
 
