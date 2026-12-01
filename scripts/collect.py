@@ -150,8 +150,11 @@ def build_audience_evidence(item):
     founders.append("Popularity and engagement do not establish customer demand or willingness to pay")
 
     creators = []
-    if item.get("description"):
-        creators.append("Research starting point: " + clean(item["description"], 180))
+    if item.get("readme_summary") or item.get("description"):
+        creators.append(
+            "Research starting point: "
+            + clean(item.get("readme_summary") or item["description"], 180)
+        )
     creators.append("Primary source: " + str(item.get("url", "")))
     if item.get("discussion_url"):
         creators.append("Community discussion: " + str(item["discussion_url"]))
