@@ -108,6 +108,13 @@ def build_audience_evidence(item):
         developers.append("Repository or demo is marked archived/disabled; inspect before relying on it")
     if item.get("open_issues_count") is not None:
         developers.append(f"Open issues: {safe_int(item.get('open_issues_count'))}")
+    if item.get("latest_release_tag"):
+        release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
+        developers.append(
+            f"Latest published release: {item['latest_release_tag']} ({release_date})"
+        )
+    elif item.get("release_lookup_status") == "no_published_release":
+        developers.append("No published latest release is listed by GitHub; tags may still exist")
 
     founders = []
     if item.get("stars") is not None or item.get("forks") is not None:
@@ -123,6 +130,11 @@ def build_audience_evidence(item):
         founders.append("Explore adjacent areas: " + ", ".join(item["topics"][:6]))
     if item.get("homepage"):
         founders.append("Project homepage is available; investigate product positioning and alternatives")
+    if item.get("latest_release_tag"):
+        release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
+        founders.append(
+            f"Recent shipping signal: {item['latest_release_tag']} published {release_date}; inspect what changed"
+        )
     founders.append("Popularity and engagement do not establish customer demand or willingness to pay")
 
     creators = []
@@ -133,6 +145,11 @@ def build_audience_evidence(item):
         creators.append("Community discussion: " + str(item["discussion_url"]))
     if item.get("homepage"):
         creators.append("Project/demo homepage: " + str(item["homepage"]))
+    if item.get("latest_release_tag") and item.get("latest_release_url"):
+        release_date = (item.get("latest_release_published_at") or "date not listed")[:10]
+        creators.append(
+            f"Latest release to inspect: {item['latest_release_tag']} ({release_date}) — {item['latest_release_url']}"
+        )
     if last_updated:
         creators.append(f"Date to verify in coverage: {last_updated}")
     creators.append("Test the workflow and verify claims before publishing")
@@ -144,6 +161,32 @@ def build_audience_evidence(item):
     }
 
 
+def github_latest_release(full_name):
+    """Return the latest published GitHub release metadata when one exists."""
+    if not isinstance(full_name, str) or not re.fullmatch(r"[^/]+/[^/]+", full_name):
+        return {"release_lookup_status": "unavailable"}
+
+    url = f"https://api.github.com/repos/{full_name}/releases/latest"
+    try:
+        data = get_json(url)
+    except HTTPError as exc:
+        if exc.code == 404:
+            return {"release_lookup_status": "no_published_release"}
+        return {"release_lookup_status": "unavailable"}
+    except Exception:
+        # Release metadata is useful but optional; a failure must not discard a discovery.
+        return {"release_lookup_status": "unavailable"}
+
+    if not isinstance(data, dict) or not data.get("tag_name"):
+        return {"release_lookup_status": "unavailable"}
+
+    return {
+        "release_lookup_status": "found",
+        "latest_release_tag": clean(data.get("tag_name"), 80),
+        "latest_release_published_at": data.get("published_at"),
+        "latest_release_url": data.get("html_url"),
+        "latest_release_prerelease": bool(data.get("prerelease")),
+    }
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
     value = re.sub(r"\s+", " ", value).strip()
@@ -225,6 +268,7 @@ def github_repos(query, category, sort="stars", limit=8):
             "description": clean(item.get("description")) or "No description provided.",
             "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
             "stars": stars, "forks": forks,
+            "watchers": safe_int(item.get("watchers_count")),
             "language": language,
             "license": license_name, "topics": topics,
             "archived": archived, "disabled": disabled,
@@ -246,6 +290,16 @@ def established_ai_repos():
     return github_repos("topic:ai stars:>1000", "Established AI projects", "stars")
 
 
+def emerging_ai_repos():
+    """Find active AI repositories with smaller audiences, not just star leaders."""
+    since = (NOW - timedelta(days=30)).date().isoformat()
+    return github_repos(
+        f"topic:ai pushed:>={since} stars:1..500",
+        "Emerging AI projects (1–500 stars)",
+        "updated",
+    )
+
+
 def recently_active_ai_repos():
     since = (NOW - timedelta(days=30)).date().isoformat()
     return github_repos(f"topic:ai pushed:>={since} stars:>20", "Recently active projects", "updated")
@@ -259,8 +313,8 @@ def recently_active_watchlist():
 def hacker_news():
     params = urlencode({
         "tags": "story",
-        "numericFilters": "created_at_i>" + str(int((NOW - timedelta(hours=24)).timestamp())),
-        "query": "AI OR LLM OR agent OR open source", "hitsPerPage": 12,
+        "numericFilters": "created_at_i>" + str(int((NOW - timedelta(days=7)).timestamp())),
+        "query": "AI OR LLM OR agent OR MCP OR open source", "hitsPerPage": 20,
     })
     data = get_json("https://hn.algolia.com/api/v1/search_by_date?" + params)
     if not isinstance(data, dict) or not isinstance(data.get("hits"), list):
@@ -294,42 +348,96 @@ def hacker_news():
 
 
 def huggingface_spaces():
-    data = get_json("https://huggingface.co/api/spaces?" + urlencode({"sort": "lastModified", "direction": "-1", "limit": 100}))
-    if not isinstance(data, list):
-        raise ValueError("Hugging Face Spaces API returned an unexpected response.")
+    """Collect recently updated AI-related Spaces using explicit task-tag filters."""
+    filter_tags = [
+        "text-generation",
+        "image-generation",
+        "automatic-speech-recognition",
+        "text-to-speech",
+        "agents",
+        "mcp",
+    ]
     cutoff = NOW - timedelta(days=7)
-    results = []
-    for item in data:
-        if not isinstance(item, dict) or not item.get("id"):
-            continue
-        when = parse_datetime(item.get("lastModified"))
-        if not when or when < cutoff:
-            continue
-        ident = item["id"]
-        likes = safe_int(item.get("likes"))
-        results.append({
-            "title": ident, "url": "https://huggingface.co/spaces/" + ident,
-            "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-            "category": "Hugging Face demos", "score": None,
-            "meta": f"♥ {likes:,} likes · updated {when.date().isoformat()}",
-            "likes": likes, "updated": when.date().isoformat(),
-            "last_modified": when.isoformat(),
-            "sdk": item.get("sdk"),
-            "tags": [clean(tag, 80) for tag in item.get("tags", []) if isinstance(tag, str)],
-            "disabled": bool(item.get("disabled")),
+    by_id = {}
+
+    for filter_tag in filter_tags:
+        params = urlencode({
+            "filter": filter_tag,
+            "sort": "lastModified",
+            "direction": "-1",
+            "limit": 30,
+            "full": "true",
         })
-        if len(results) == 10:
-            break
-    return results
+        data = get_json("https://huggingface.co/api/spaces?" + params)
+        if not isinstance(data, list):
+            raise ValueError("Hugging Face Spaces API returned an unexpected response.")
 
+        for item in data:
+            if not isinstance(item, dict) or not item.get("id"):
+                continue
+            when = parse_datetime(item.get("lastModified"))
+            if not when or when < cutoff or item.get("disabled"):
+                continue
 
+            ident = item["id"]
+            card_data = item.get("cardData") if isinstance(item.get("cardData"), dict) else {}
+            runtime = item.get("runtime") if isinstance(item.get("runtime"), dict) else {}
+            tags = item.get("tags") if isinstance(item.get("tags"), list) else []
+            card_tags = card_data.get("tags") if isinstance(card_data.get("tags"), list) else []
+            normalized_tags = list(dict.fromkeys(
+                clean(tag, 80) for tag in (tags + card_tags) if isinstance(tag, str)
+            ))
+            likes = safe_int(item.get("likes"))
+            description = (
+                card_data.get("short_description")
+                or card_data.get("title")
+                or item.get("description")
+                or f"Recently updated AI Space tagged for {filter_tag}."
+            )
+
+            candidate = {
+                "title": ident,
+                "url": "https://huggingface.co/spaces/" + ident,
+                "description": clean(description),
+                "category": "Hugging Face AI demos",
+                "score": None,
+                "meta": f"♥ {likes:,} likes · updated {when.date().isoformat()}",
+                "likes": likes,
+                "updated": when.date().isoformat(),
+                "last_modified": when.isoformat(),
+                "sdk": item.get("sdk"),
+                "license": card_data.get("license"),
+                "tags": normalized_tags,
+                "filter_tags": [filter_tag],
+                "runtime_stage": runtime.get("stage"),
+                "disabled": False,
+            }
+
+            existing = by_id.get(ident)
+            if existing:
+                existing["filter_tags"] = sorted(set(existing["filter_tags"] + [filter_tag]))
+                existing["tags"] = list(dict.fromkeys(existing["tags"] + normalized_tags))
+                if when > parse_datetime(existing["last_modified"]):
+                    candidate["filter_tags"] = existing["filter_tags"]
+                    candidate["tags"] = existing["tags"]
+                    by_id[ident] = candidate
+            else:
+                by_id[ident] = candidate
+
+    results = sorted(
+        by_id.values(),
+        key=lambda item: (item.get("last_modified") or "", item.get("likes", 0)),
+        reverse=True,
+    )
+    return results[:12]
 SOURCES = [
     ("New AI projects (created in the last 30 days)", new_ai_repos),
+    ("Emerging AI projects (1–500 stars, active in the last 30 days)", emerging_ai_repos),
     ("Established AI projects (1,000+ stars)", established_ai_repos),
     ("Recently active AI projects (updated in the last 30 days)", recently_active_ai_repos),
     ("Recently active watchlist (pushed in the last 7 days)", recently_active_watchlist),
-    ("Hacker News discussions", hacker_news),
-    ("Hugging Face demos", huggingface_spaces),
+    ("Hacker News discussions (last 7 days)", hacker_news),
+    ("Hugging Face AI demos (task-tagged)", huggingface_spaces),
 ]
 
 
@@ -405,6 +513,13 @@ def main():
         key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
         reverse=True,
     )
+
+    # Release history is an optional second-stage evidence lookup. Limit it to the
+    # leading repository candidates to avoid creating unnecessary API traffic.
+    for item in ranked_repos[:15]:
+        item.update(github_latest_release(item.get("title")))
+        item["audience_evidence"] = build_audience_evidence(item)
+
     if ranked_repos:
         sections.extend(["## Highest-scoring repository signals", ""])
         for rank, item in enumerate(ranked_repos[:10], start=1):
