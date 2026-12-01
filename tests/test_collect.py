@@ -37,25 +37,29 @@ class CollectorHelpersTests(unittest.TestCase):
             }
 
         mocked_repos.side_effect = [
-            [repo("skill-library", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
+            [repo("skills", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
+            [repo("skills", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
             [repo("framework", "Agent frameworks", "A framework for building and orchestrating autonomous agents.", ["ai-agents"])],
-            [repo("toolkit", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
-            [repo("mcp-server", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
-            [repo("shared", "Agent memory & retrieval", "Long-term memory and retrieval for LLM agents.", ["agent-memory"])],
-            [
-                repo("shared", "Agent evaluation & observability", "Evaluation and tracing for LLM agents.", ["agent-evaluation"]),
-                repo("internships", "Agent evaluation & observability", "A list of internships and new graduate jobs.", ["jobs"]),
-            ],
+            [repo("framework", "Agent frameworks", "An orchestration framework for LLM agents.", ["ai-agents"])],
+            [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
+            [repo("tools", "Agent tools & integrations", "Browser use and tool calling for AI agents.", ["agent-tools"])],
+            [repo("mcp", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
+            [repo("mcp", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
+            [repo("memory", "Agent memory & retrieval", "Long-term memory and retrieval for LLM agents.", ["agent-memory"])],
+            [repo("memory", "Agent memory & retrieval", "Memory for AI agents with retrieval and recall.", ["agent-memory"])],
+            [repo("evals", "Agent evaluation & observability", "Evaluation and tracing for LLM agents.", ["agent-evaluation"])],
+            [repo("internships", "Agent evaluation & observability", "A list of internships and new graduate jobs.", ["jobs"])],
         ]
         results = agent_ecosystem()
-        self.assertEqual(len(results), 5)
-        shared = next(item for item in results if item["url"].endswith("/shared"))
-        self.assertEqual(shared["category"], "Agent memory & retrieval")
-        self.assertIn("Agent evaluation & observability", shared["categories"])
-        self.assertEqual(set(shared["topics"]), {"agent-memory", "agent-evaluation"})
-        self.assertTrue(all(item["agent_ecosystem"] for item in results))
+        self.assertEqual(len(results), 6)
+        self.assertEqual(mocked_repos.call_count, 12)
+        self.assertEqual({item["agent_type"] for item in results}, {
+            "Agent skills", "Agent frameworks", "Agent tools & integrations",
+            "MCP servers & integrations", "Agent memory & retrieval",
+            "Agent evaluation & observability",
+        })
         self.assertFalse(any(item["url"].endswith("/internships") for item in results))
-        self.assertEqual(mocked_repos.call_count, 6)
+        self.assertTrue(all(item["agent_ecosystem"] for item in results))
 
     def test_agent_category_validation_rejects_keyword_false_positives(self):
         from scripts.collect import _agent_category_relevant
@@ -64,6 +68,7 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Agent evaluation & observability", {"title": "jobs/internships", "description": "Internship and new graduate job listings.", "topics": ["jobs"]}),
             ("Agent frameworks", {"title": "tools/free-proxy-list", "description": "A list of public HTTP proxies.", "topics": ["proxy"]}),
             ("Agent tools & integrations", {"title": "health/dashboard", "description": "A personal health dashboard.", "topics": ["health"]}),
+            ("Agent memory & retrieval", {"title": "stranger-test", "description": "Security testing for agent memory isolation, IDOR and cross-tenant authorization.", "topics": ["agent-memory", "security-testing"]}),
         ]
         for category, item in irrelevant:
             with self.subTest(category=category, title=item["title"]):
@@ -83,7 +88,6 @@ class CollectorHelpersTests(unittest.TestCase):
         for category, item in valid:
             with self.subTest(category=category, title=item["title"]):
                 self.assertTrue(_agent_category_relevant(item, category))
-
 
     def test_parse_datetime_normalizes_z_timestamp(self):
         parsed = parse_datetime("2026-12-01T10:30:00Z")
