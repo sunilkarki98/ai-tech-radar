@@ -92,6 +92,58 @@ def safe_int(value, default=0):
         return default
 
 
+def build_audience_evidence(item):
+    """Build source-backed evidence prompts for each audience; never infer outcomes."""
+    developers = []
+    if item.get("language"):
+        developers.append(f"Primary language: {item['language']}")
+    if item.get("license"):
+        developers.append(f"License: {item['license']}")
+    else:
+        developers.append("License: not listed in the collected data; verify before use")
+    last_updated = item.get("updated") or item.get("published_at")
+    if last_updated:
+        developers.append(f"Latest activity date: {last_updated}")
+    if item.get("archived") or item.get("disabled"):
+        developers.append("Repository or demo is marked archived/disabled; inspect before relying on it")
+    if item.get("open_issues_count") is not None:
+        developers.append(f"Open issues: {safe_int(item.get('open_issues_count'))}")
+
+    founders = []
+    if item.get("stars") is not None or item.get("forks") is not None:
+        founders.append(
+            f"Community signals: {safe_int(item.get('stars')):,} stars and "
+            f"{safe_int(item.get('forks')):,} forks"
+        )
+    elif item.get("likes") is not None or item.get("points") is not None:
+        founders.append(
+            f"Engagement signals: {safe_int(item.get('likes', item.get('points'))):,}"
+        )
+    if item.get("topics"):
+        founders.append("Explore adjacent areas: " + ", ".join(item["topics"][:6]))
+    if item.get("homepage"):
+        founders.append("Project homepage is available; investigate product positioning and alternatives")
+    founders.append("Popularity and engagement do not establish customer demand or willingness to pay")
+
+    creators = []
+    if item.get("description"):
+        creators.append("Research starting point: " + clean(item["description"], 180))
+    creators.append("Primary source: " + str(item.get("url", "")))
+    if item.get("discussion_url"):
+        creators.append("Community discussion: " + str(item["discussion_url"]))
+    if item.get("homepage"):
+        creators.append("Project/demo homepage: " + str(item["homepage"]))
+    if last_updated:
+        creators.append(f"Date to verify in coverage: {last_updated}")
+    creators.append("Test the workflow and verify claims before publishing")
+
+    return {
+        "developers": developers,
+        "founders": founders,
+        "creators": creators,
+    }
+
+
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
     value = re.sub(r"\s+", " ", value).strip()
@@ -302,6 +354,7 @@ def main():
             for item in items:
                 if not isinstance(item, dict) or not item.get("url") or not item.get("title"):
                     continue
+                item["audience_evidence"] = build_audience_evidence(item)
                 category_items.append(item)
                 existing = unique_items.get(item["url"])
                 if existing is None:
