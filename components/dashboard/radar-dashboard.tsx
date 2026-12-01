@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { SiteHeader } from "@/components/layout/site-header";
 import type { AudienceFilter, RadarItem, RadarReport } from "@/types/radar";
@@ -371,7 +372,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
       <footer className="dashboard-footer">
         <span>AI Tech Radar · Discovery workspace</span>
-        <a href="/">Back to what this project is <ArrowUpRight size={13} /></a>
+        <Link href="/">Back to what this project is <ArrowUpRight size={13} /></Link>
       </footer>
     </main>
   );
