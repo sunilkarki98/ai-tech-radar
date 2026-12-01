@@ -14,6 +14,7 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
@@ -146,6 +147,8 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
         <div className="tool-detail-grid">
           <div className="tool-detail-main-column">
+            <ProjectHistory url={item.url} trends={report?.trends ?? null} />
+
             {hasDistinctReadme && (
               <section className="tool-detail-panel">
                 <h2>What this project does</h2>
