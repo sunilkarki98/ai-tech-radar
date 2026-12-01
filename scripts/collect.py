@@ -518,7 +518,7 @@ def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=Fa
             "default_branch": item.get("default_branch"),
             "meta": f"★ {stars:,} · {language} · updated {updated or 'unknown'}",
         })
-    return results
+    return results[:limit] if require_ai_relevance else results
 
 
 def new_ai_repos():
