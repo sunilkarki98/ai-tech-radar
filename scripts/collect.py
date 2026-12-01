@@ -695,9 +695,15 @@ def _security_category_relevant(item, category):
     resource_only_markers = (
         "awesome list", "list of tools", "list of api", "list of apis",
         "tutorial", "lessons to", "course", "homelab teaching",
-        "learn cloud security by building",
+        "learn cloud security by building", "learning resources",
+        "cheat sheet", "cheatsheet", "testing guide", "security guide",
+        "study plan", "knowledge base", "collection of tools",
     )
-    if any(marker in primary for marker in resource_only_markers):
+    repository_slug = title.rsplit("/", 1)[-1].strip()
+    is_awesome_directory = repository_slug.startswith("awesome ") or (
+        "awesome" in repository_slug and ("list" in repository_slug or "resources" in repository_slug)
+    )
+    if is_awesome_directory or any(marker in primary for marker in resource_only_markers):
         return False
 
     rules = {
@@ -724,6 +730,11 @@ def _security_category_relevant(item, category):
              "dast", "intercepting proxy", "web vulnerability", "web proxy"),
             ("security", "vulnerabilit", "penetration", "scanner", "proxy",
              "dast", "application security", "api security"),
+        ),
+        "Penetration testing frameworks": (
+            ("penetration testing", "penetration test", "pentest", "offensive security",
+             "red team", "exploitation framework", "automated penetration"),
+            ("security", "testing", "framework", "recon", "exploit", "assessment"),
         ),
         "Vulnerability assessment": (
             ("vulnerability scanner", "vulnerability scanning", "vulnerability assessment",
@@ -813,9 +824,10 @@ def security_tools():
     """Collect security projects from broad topic pools, then classify by purpose."""
     categories = [
         "Recon & OSINT",
+        "Web & API security",
+        "Penetration testing frameworks",
         "Network discovery & analysis",
         "Wireless & device security",
-        "Web & API security",
         "Cloud & container security",
         "Code & dependency security",
         "Digital forensics & reverse engineering",
@@ -831,6 +843,7 @@ def security_tools():
         "topic:wireless-security",
         "topic:web-security",
         "topic:owasp",
+        "topic:penetration-testing",
         "topic:devsecops",
         '"network discovery" in:name,description,readme',
         '"network protocol analyzer" in:name,description,readme',
