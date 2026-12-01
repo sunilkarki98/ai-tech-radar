@@ -467,7 +467,10 @@ def ai_repo_relevance(item):
 
 
 def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=False):
-    # Fetch extra candidates when relevance filtering is enabled so false positives\n    # do not leave the discovery section unnecessarily empty.\n    fetch_limit = min(100, limit * 3) if require_ai_relevance else limit\n    params = urlencode({"q": query, "sort": sort, "order": "desc", "per_page": fetch_limit})
+    # Fetch extra candidates when relevance filtering is enabled so false positives
+    # do not leave the discovery section unnecessarily empty.
+    fetch_limit = min(100, limit * 3) if require_ai_relevance else limit
+    params = urlencode({"q": query, "sort": sort, "order": "desc", "per_page": fetch_limit})
     data = get_json("https://api.github.com/search/repositories?" + params)
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ValueError("GitHub Search API returned an unexpected response.")
