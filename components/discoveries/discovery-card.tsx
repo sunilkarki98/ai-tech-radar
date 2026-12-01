@@ -55,7 +55,14 @@ export function DiscoveryCard({
   const hasSourceDescription =
     Boolean(sourceDescription) &&
     sourceDescription?.toLowerCase() !== item.title.toLowerCase();
-  const description = readmeSummary || (hasSourceDescription ? sourceDescription : null);
+  const readmeNeedsContext =
+    Boolean(readmeSummary) &&
+    /^(it|this|the app|the tool|the project)\b/i.test(readmeSummary ?? "");
+  const description = readmeSummary && !readmeNeedsContext
+    ? readmeSummary
+    : hasSourceDescription
+      ? sourceDescription
+      : readmeSummary || null;
 
   const overviewLabel = isHuggingFace
     ? "Demo overview"
