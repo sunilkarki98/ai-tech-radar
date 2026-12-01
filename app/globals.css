@@ -717,3 +717,507 @@ body {
   .discovery-card { transition: none; }
   .discovery-card:hover { transform: none; }
 }
+
+
+/* ---------- Personal Radar: save, follow and return ---------- */
+.personal-radar {
+  margin: 22px 0 26px;
+  padding: 22px;
+  border: 1px solid #dce2f1;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(224 231 255 / 55%), transparent 26rem),
+    linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+  box-shadow: 0 2px 8px rgb(48 55 91 / 4%);
+}
+.personal-radar-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.personal-radar-heading h2 {
+  margin: 7px 0 5px;
+  color: #20243a;
+  font-size: clamp(21px, 2.5vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.personal-radar-heading p {
+  max-width: 680px;
+  margin: 0;
+  color: #566078;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.personal-radar-stats {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 9px;
+}
+.personal-radar-stats > div {
+  min-width: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px;
+  border: 1px solid #e1e5f1;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 82%);
+}
+.personal-radar-stats strong {
+  color: #292e49;
+  font-size: 22px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.personal-radar-stats span {
+  color: #68728a;
+  font-size: 11px;
+  font-weight: 600;
+}
+.personal-stat-new {
+  border-top: 2px solid #6366f1 !important;
+}
+.personal-stat-saved {
+  border-top: 2px solid #0f766e !important;
+}
+.personal-radar-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 5px;
+  border: 1px solid #e0e5f1;
+  border-radius: 9px;
+  background: #eef1f8;
+}
+.personal-radar-tab {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #59647d;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.personal-radar-tab:hover:not(:disabled) {
+  border-color: #d5dbec;
+  background: #fff;
+  color: #303955;
+}
+.personal-radar-tab.is-active {
+  border-color: #c7d2fe;
+  background: #fff;
+  color: #3730a3;
+  box-shadow: 0 1px 2px rgb(31 41 55 / 5%);
+}
+.personal-radar-tab:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+.personal-tab-count {
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e8eaff;
+  color: #3730a3;
+  font-size: 10px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.personal-radar-preferences {
+  margin-top: 13px;
+}
+.personal-preferences-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 13px;
+  border: 1px solid #e4e7f2;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 76%);
+}
+.personal-preferences-summary > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.personal-preferences-summary strong {
+  color: #333b56;
+  font-size: 12.5px;
+}
+.personal-preferences-summary span {
+  overflow: hidden;
+  color: #677189;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+}
+.edit-interests-button {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: #3730a3;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.edit-interests-button:hover {
+  border-color: #a5b4fc;
+  background: #e0e7ff;
+}
+.interest-editor {
+  margin-top: 10px;
+  padding: 16px;
+  border: 1px solid #dce2f1;
+  border-radius: 9px;
+  background: #fff;
+}
+.interest-editor-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+.interest-editor-heading strong {
+  color: #282f49;
+  font-size: 14px;
+}
+.interest-editor-heading p {
+  margin: 2px 0 0;
+  color: #667089;
+  font-size: 12px;
+}
+.interest-editor-heading > span {
+  flex: 0 0 auto;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 700;
+}
+.interest-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.interest-option {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #e2e6f0;
+  border-radius: 7px;
+  background: #fff;
+  color: #48536a;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s ease, background .15s ease;
+}
+.interest-option:hover {
+  border-color: #b8c2df;
+  background: #fafbff;
+}
+.interest-option.is-selected {
+  border-color: #a5b4fc;
+  background: #f3f4ff;
+}
+.interest-option-check {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  border: 1px solid #cbd2e2;
+  border-radius: 5px;
+  background: #fff;
+  color: #fff;
+}
+.interest-option.is-selected .interest-option-check {
+  border-color: #4f46e5;
+  background: #4f46e5;
+}
+.interest-option-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.interest-option-copy strong {
+  color: #303852;
+  font-size: 12.5px;
+}
+.interest-option-copy small {
+  color: #69738a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.interest-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f6;
+}
+.interest-editor-footer > span {
+  color: #69738a;
+  font-size: 11px;
+}
+.interest-editor-footer > div {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+.interest-skip-button,
+.interest-save-button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.interest-skip-button {
+  border: 1px solid #dce1ec;
+  background: #fff;
+  color: #505c74;
+}
+.interest-save-button {
+  border: 1px solid #4f46e5;
+  background: #4f46e5;
+  color: #fff;
+}
+.interest-save-button:hover:not(:disabled) {
+  background: #3730a3;
+}
+.interest-save-button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+.new-items-review-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: -3px 0 15px;
+  padding: 10px 13px;
+  border: 1px solid #c7d2fe;
+  border-radius: 7px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+.new-items-review-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.new-items-review-bar button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid #c7d2fe;
+  border-radius: 5px;
+  background: #fff;
+  color: #3730a3;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+.personal-empty-prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 13px 0;
+  padding: 13px 15px;
+  border: 1px solid #dce2f1;
+  border-radius: 8px;
+  background: #f8f9ff;
+  color: #4f46e5;
+}
+.personal-empty-prompt > svg {
+  flex: 0 0 auto;
+}
+.personal-empty-prompt > div {
+  flex: 1;
+  min-width: 0;
+}
+.personal-empty-prompt strong {
+  display: block;
+  color: #303852;
+  font-size: 12.5px;
+}
+.personal-empty-prompt p {
+  margin: 2px 0 0;
+  color: #657089;
+  font-size: 11.5px;
+}
+.personal-empty-prompt button {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  background: #fff;
+  color: #3730a3;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Save control is available on every card, including cards in the watchlist. */
+.card-topline-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+.save-project-button {
+  min-height: 27px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border: 1px solid #dce2ed;
+  border-radius: 5px;
+  background: #fff;
+  color: #58647d;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.save-project-button:hover {
+  border-color: #a5b4fc;
+  background: #f5f6ff;
+  color: #3730a3;
+}
+.save-project-button.is-saved {
+  border-color: #99f6e4;
+  background: #ecfdf5;
+  color: #0f766e;
+}
+.save-project-button:focus-visible,
+.personal-radar-tab:focus-visible,
+.interest-option:focus-visible,
+.interest-save-button:focus-visible {
+  outline: 3px solid rgb(99 102 241 / 28%);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .personal-radar-heading {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .personal-radar-stats {
+    width: 100%;
+  }
+  .personal-radar-stats > div {
+    flex: 1;
+  }
+  .personal-radar-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .personal-radar-tab {
+    justify-content: flex-start;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 600px) {
+  .personal-radar {
+    margin-top: 12px;
+    padding: 15px;
+    border-radius: 9px;
+  }
+  .personal-radar-heading h2 {
+    font-size: 21px;
+  }
+  .personal-radar-tabs {
+    gap: 5px;
+    margin-top: 15px;
+    padding: 4px;
+  }
+  .personal-radar-tab {
+    min-height: 36px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+  .personal-preferences-summary {
+    align-items: flex-start;
+  }
+  .personal-preferences-summary span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+  .interest-editor {
+    padding: 12px;
+  }
+  .interest-options {
+    grid-template-columns: 1fr;
+  }
+  .interest-editor-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .interest-editor-footer > div {
+    width: 100%;
+  }
+  .interest-editor-footer button {
+    flex: 1;
+  }
+  .new-items-review-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .personal-empty-prompt {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .personal-empty-prompt > div {
+    flex-basis: calc(100% - 36px);
+  }
+  .personal-empty-prompt button {
+    margin-left: 30px;
+  }
+  .card-topline {
+    align-items: flex-start;
+  }
+  .card-topline-actions {
+    gap: 5px;
+  }
+  .save-project-button {
+    min-height: 28px;
+    padding: 0 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal-radar-tab,
+  .interest-option { transition: none; }
+}
