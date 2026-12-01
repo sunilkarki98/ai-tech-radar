@@ -694,16 +694,32 @@ def _security_category_relevant(item, category):
     # is for tools people can evaluate and use, not lists or learning articles.
     resource_only_markers = (
         "awesome list", "list of tools", "list of api", "list of apis",
-        "tutorial", "lessons to", "course", "homelab teaching",
-        "learn cloud security by building", "learning resources",
-        "cheat sheet", "cheatsheet", "testing guide", "security guide",
-        "study plan", "knowledge base", "collection of tools",
+        "curated list", "a list of", "tutorial", "tutorials", "lessons to",
+        "course", "homelab teaching", "learn cloud security by building",
+        "learning resources", "cheat sheet", "cheatsheet", "testing guide",
+        "security guide", "study plan", "knowledge base", "collection of tools",
+        "complete roadmap", "roadmap for", "penetration testing roadmap",
+        "a comprehensive guide", "for beginners",
     )
     repository_slug = title.rsplit("/", 1)[-1].strip()
-    is_awesome_directory = repository_slug.startswith("awesome ") or (
-        "awesome" in repository_slug and ("list" in repository_slug or "resources" in repository_slug)
+    is_awesome_directory = "awesome" in repository_slug
+    is_roadmap_or_guide = any(term in repository_slug for term in ("roadmap", "study-plan", "guide"))
+    prohibited_or_noisy = (
+        "wifi jammer", "wi-fi jammer", "network jammer", "deauthentication jammer",
+        "keylogger", "ransomware", "password harvester", "credential harvester",
+        "download and execute", "game modder", "game modding",
     )
-    if is_awesome_directory or any(marker in primary for marker in resource_only_markers):
+    research_only_markers = (
+        "based on various machine learning", "kddcup", "nsl-kdd", "unsw-nb15",
+        "dataset for intrusion detection",
+    )
+    if (
+        is_awesome_directory
+        or is_roadmap_or_guide
+        or any(marker in primary for marker in resource_only_markers)
+        or any(marker in primary for marker in prohibited_or_noisy)
+        or any(marker in primary for marker in research_only_markers)
+    ):
         return False
 
     rules = {
@@ -735,6 +751,12 @@ def _security_category_relevant(item, category):
             ("penetration testing", "penetration test", "pentest", "offensive security",
              "red team", "exploitation framework", "automated penetration"),
             ("security", "testing", "framework", "recon", "exploit", "assessment"),
+        ),
+        "Practice labs & sandboxes": (
+            ("intentionally vulnerable", "deliberately vulnerable", "vulnerable web application",
+             "vulnerable application", "penetration testing lab", "security lab",
+             "ctf platform", "training platform"),
+            ("lab", "training", "ctf", "practice", "web application", "kubernetes"),
         ),
         "Vulnerability assessment": (
             ("vulnerability scanner", "vulnerability scanning", "vulnerability assessment",
@@ -826,6 +848,7 @@ def security_tools():
         "Recon & OSINT",
         "Web & API security",
         "Penetration testing frameworks",
+        "Practice labs & sandboxes",
         "Network discovery & analysis",
         "Wireless & device security",
         "Cloud & container security",
@@ -868,8 +891,19 @@ def security_tools():
                 existing["security_types"] = merged
                 continue
             by_url[item["url"]] = item
+    # Cap each specialty so broad searches cannot flood the discovery feed.
+    by_category = {}
+    for item in by_url.values():
+        by_category.setdefault(item["security_type"], []).append(item)
+    selected = []
+    for category_items in by_category.values():
+        category_items.sort(
+            key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
+            reverse=True,
+        )
+        selected.extend(category_items[:10])
     return sorted(
-        by_url.values(),
+        selected,
         key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
         reverse=True,
     )
