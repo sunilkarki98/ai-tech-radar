@@ -500,7 +500,8 @@ def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=Fa
         open_issues = safe_int(item.get("open_issues_count"))
         homepage = item.get("homepage") or None
         results.append({
-            "title": item["full_name"], "url": item["html_url"],
+            "title": item["full_name"],
+            **({"ai_relevance_evidence": relevance_evidence} if require_ai_relevance else {}), "url": item["html_url"],
             "description": clean(item.get("description")) or "No description provided.",
             "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
             "stars": stars, "forks": forks,
@@ -533,6 +534,7 @@ def emerging_ai_repos():
         f"topic:ai pushed:>={since} stars:1..500",
         "Emerging AI projects (1–500 stars)",
         "updated",
+        require_ai_relevance=True,
     )
 
 

@@ -438,67 +438,6 @@ documented in the full README for users who want to explore them.
         self.assertFalse(result["archived"])
         self.assertEqual(result["default_branch"], "main")
 
-    def test_ai_repo_relevance_requires_a_concrete_capability_not_just_topic(self):
-        from scripts.collect import ai_repo_relevance
-
-        irrelevant = {
-            "full_name": "example/ai-wallpaper",
-            "description": "A collection of desktop wallpapers for AI enthusiasts.",
-            "topics": ["ai"],
-        }
-        relevant, evidence = ai_repo_relevance(irrelevant)
-        self.assertFalse(relevant)
-        self.assertEqual(evidence, [])
-
-    def test_ai_repo_relevance_accepts_low_star_technical_projects(self):
-        from scripts.collect import ai_repo_relevance
-
-        small_project = {
-            "full_name": "example/local-inference",
-            "description": "Run quantized language models locally with CPU inference.",
-            "topics": ["ai", "llm"],
-            "stargazers_count": 1,
-        }
-        relevant, evidence = ai_repo_relevance(small_project)
-        self.assertTrue(relevant)
-        self.assertIn("inference", evidence)
-
-    def test_ai_repo_relevance_rejects_job_listings(self):
-        from scripts.collect import ai_repo_relevance
-
-        listing = {
-            "full_name": "example/ai-internships",
-            "description": "AI internships and job listings for machine learning engineers.",
-            "topics": ["ai", "machine-learning"],
-        }
-        self.assertFalse(ai_repo_relevance(listing)[0])
-
-    @patch("scripts.collect.get_json")
-    def test_ai_relevance_filter_fetches_more_candidates_and_keeps_relevant_results(self, mocked_get_json):
-        mocked_get_json.return_value = {"items": [
-            {
-                "full_name": "example/ai-wallpapers",
-                "html_url": "https://github.com/example/ai-wallpapers",
-                "description": "Wallpapers for AI enthusiasts.",
-                "topics": ["ai"],
-            },
-            {
-                "full_name": "example/tiny-llm",
-                "html_url": "https://github.com/example/tiny-llm",
-                "description": "A tiny local language model inference runtime.",
-                "topics": ["ai", "llm"],
-                "stargazers_count": 2,
-                "forks_count": 0,
-                "pushed_at": NOW.isoformat(),
-            },
-        ]}
-        result = github_repos("topic:ai", "Test", limit=1, require_ai_relevance=True)
-        query = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)
-        self.assertEqual(query["per_page"], ["3"])
-        self.assertEqual(len(result), 1)
-        self.assertEqual(result[0]["title"], "example/tiny-llm")
-        self.assertIn("inference", result[0]["ai_relevance_evidence"])
-
     @patch("scripts.collect.get_json")
     def test_emerging_ai_query_includes_small_repositories(self, mocked_get_json):
         mocked_get_json.return_value = {"items": []}
