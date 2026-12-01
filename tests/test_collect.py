@@ -105,6 +105,7 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Wireless & device security", "wifi-audit", "A WiFi security auditing suite for wireless networks."),
             ("Web & API security", "web-audit", "An open-source web application security scanner for HTTP apps."),
             ("Penetration testing frameworks", "pentest-framework", "An automated penetration testing framework for authorized security assessments."),
+            ("Practice labs & sandboxes", "vulnerable-lab", "An intentionally vulnerable web application for CTF practice and security training."),
             ("Vulnerability assessment", "vuln-scan", "A vulnerability scanner for network and application assets."),
             ("Code & dependency security", "code-audit", "Static application security testing and secret scanning for code."),
             ("Cloud & container security", "cloud-guard", "Cloud security posture and Kubernetes misconfiguration scanner."),
@@ -123,7 +124,7 @@ class CollectorHelpersTests(unittest.TestCase):
             [], [], [], [], [], [], [], [], [], [], [],
         ]
         results = security_tools()
-        self.assertEqual(len(results), 10)
+        self.assertEqual(len(results), 11)
         self.assertEqual(mocked_repos.call_count, 12)
         self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
         self.assertTrue(all(item["security_ecosystem"] for item in results))
@@ -144,6 +145,21 @@ class CollectorHelpersTests(unittest.TestCase):
             "description": "A collection of learning resources, tutorials and tools.",
             "topics": ["cybersecurity"],
         }, "Recon & OSINT"))
+        self.assertFalse(_security_category_relevant({
+            "title": "oyi77/wifi-jammer",
+            "description": "Advanced WiFi security testing tool with deauthentication attack functions.",
+            "topics": ["wireless-security"],
+        }, "Wireless & device security"))
+        self.assertFalse(_security_category_relevant({
+            "title": "dmdhrumilmistry/pyhtools",
+            "description": "A Python hacking library with keylogger, ransomware, credential harvester and network jammer modules.",
+            "topics": ["cybersecurity"],
+        }, "Network discovery & analysis"))
+        self.assertFalse(_security_category_relevant({
+            "title": "rehan-remade/universal-modder",
+            "description": "Tools that help mod PC games with reverse engineering.",
+            "topics": ["reverse-engineering"],
+        }, "Digital forensics & reverse engineering"))
 
         representative_tools = [
             ("Wireless & device security", {"title": "aircrack-ng", "description": "WiFi security auditing suite.", "topics": []}),
