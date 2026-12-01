@@ -1,53 +1,58 @@
 {
   "date": "2026-12-01",
-  "collected_at": "2026-12-01T03:15:48.182965+00:00",
-  "total": 22,
+  "collected_at": "2026-12-01T03:24:53.680315+00:00",
+  "total": 23,
   "sources_unavailable": [],
-  "score_max": 90,
+  "score_max": 65,
   "top_discoveries": [
     {
       "title": "morluto/rea",
       "url": "https://github.com/morluto/rea",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 61,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 18/20",
+        "fork activity: 8/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 18,
+        "fork_activity": 8,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 484972,
-      "forks": 117578,
+      "stars": 484981,
+      "forks": 117582,
       "language": "TypeScript",
       "created": "2026-04-14",
       "updated": "2026-12-01",
-      "meta": "★ 484,972 · TypeScript · updated 2026-12-01"
+      "meta": "★ 484,981 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "openclaw/openclaw",
       "url": "https://github.com/openclaw/openclaw",
       "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 60,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 18/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 18,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
       "stars": 395489,
@@ -55,218 +60,247 @@
       "language": "TypeScript",
       "created": "2025-11-24",
       "updated": "2026-12-01",
-      "meta": "★ 395,489 · TypeScript · updated 2026-12-01"
-    },
-    {
-      "title": "firecrawl/firecrawl",
-      "url": "https://github.com/firecrawl/firecrawl",
-      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-      "category": "Established AI projects",
-      "score": 90,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 213849,
-      "forks": 11374,
-      "language": "TypeScript",
-      "created": "2024-04-15",
-      "updated": "2026-12-01",
-      "meta": "★ 213,849 · TypeScript · updated 2026-12-01"
+      "meta": "★ 395,489 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 59,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 212645,
+      "stars": 212646,
       "forks": 61711,
       "language": "TypeScript",
       "created": "2019-06-22",
       "updated": "2026-12-01",
-      "meta": "★ 212,645 · TypeScript · updated 2026-12-01"
+      "meta": "★ 212,646 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "Significant-Gravitas/AutoGPT",
       "url": "https://github.com/Significant-Gravitas/AutoGPT",
       "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 59,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 188234,
+      "stars": 188236,
       "forks": 45817,
       "language": "Python",
       "created": "2023-03-16",
       "updated": "2026-12-01",
-      "meta": "★ 188,234 · Python · updated 2026-12-01"
+      "meta": "★ 188,236 · Python · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "f/prompts.chat",
       "url": "https://github.com/f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 59,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 178970,
+      "stars": 178971,
       "forks": 22790,
       "language": "MDX",
       "created": "2022-12-05",
       "updated": "2026-11-30",
-      "meta": "★ 178,970 · MDX · updated 2026-11-30"
+      "meta": "★ 178,971 · MDX · updated 2026-11-30",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "category": "Established AI projects",
+      "score": 58,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 213856,
+      "forks": 11374,
+      "language": "TypeScript",
+      "created": "2024-04-15",
+      "updated": "2026-12-01",
+      "meta": "★ 213,856 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "category": "Recently active projects",
+      "score": 57,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 93478,
+      "forks": 8750,
+      "language": "TypeScript",
+      "created": "2026-03-10",
+      "updated": "2026-12-01",
+      "meta": "★ 93,478 · TypeScript · updated 2026-12-01"
     },
     {
       "title": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code",
       "description": "The best way to control Claude Code, Codex and more from any computer or phone",
       "category": "Recently active projects",
-      "score": 90,
+      "score": 57,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 85165,
-      "forks": 14890,
+      "stars": 85174,
+      "forks": 14892,
       "language": "TypeScript",
       "created": "2026-02-08",
       "updated": "2026-12-01",
-      "meta": "★ 85,165 · TypeScript · updated 2026-12-01"
+      "meta": "★ 85,174 · TypeScript · updated 2026-12-01"
     },
     {
       "title": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent",
       "description": "The agent that grows with you",
       "category": "Established AI projects",
-      "score": 84,
+      "score": 56,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 14/20"
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 7/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 14,
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 7,
         "penalty": 0
       },
-      "stars": 267315,
-      "forks": 60803,
+      "stars": 267317,
+      "forks": 60804,
       "language": "Python",
       "created": "2025-07-22",
       "updated": "2026-12-01",
-      "meta": "★ 267,315 · Python · updated 2026-12-01"
+      "meta": "★ 267,317 · Python · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
       "description": "An agentic skills framework & software development methodology that works.",
       "category": "Established AI projects",
-      "score": 83,
+      "score": 55,
       "signals": [
-        "activity: 28/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 20/25",
+        "star adoption: 18/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 28,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 20,
+        "adoption": 18,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 330931,
-      "forks": 29490,
+      "stars": 330939,
+      "forks": 29493,
       "language": "Shell",
       "created": "2025-10-09",
       "updated": "2026-11-28",
-      "meta": "★ 330,931 · Shell · updated 2026-11-28"
-    },
-    {
-      "title": "civitai/civitai",
-      "url": "https://github.com/civitai/civitai",
-      "description": "A repository of models, textual inversions, and more",
-      "category": "Recently active projects",
-      "score": 81,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 19/25",
-        "fork activity: 7/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 19,
-        "fork_activity": 7,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 7334,
-      "forks": 741,
-      "language": "TypeScript",
-      "created": "2022-10-11",
-      "updated": "2026-12-01",
-      "meta": "★ 7,334 · TypeScript · updated 2026-12-01"
+      "meta": "★ 330,939 · Shell · updated 2026-11-28",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
     }
   ],
-  "score_note": "Signal score 0–90 combines activity (35), star adoption (25), fork activity (10), and repository completeness (20), less an archived/disabled penalty (30). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
+  "score_note": "Signal score 0–65 combines activity (25), star adoption (20), fork activity (10), and repository completeness (10), less an archived/disabled penalty (25). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
   "sections": [
     {
       "name": "New AI projects (created in the last 30 days)",
@@ -276,70 +310,70 @@
           "url": "https://github.com/opensetlabs/openset-llm",
           "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
           "category": "New AI projects",
-          "score": 78,
+          "score": 50,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 17/25",
-            "fork activity: 6/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 11/20",
+            "fork activity: 4/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 17,
-            "fork_activity": 6,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 11,
+            "fork_activity": 4,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 2922,
+          "stars": 2924,
           "forks": 299,
           "language": "Python",
           "created": "2026-11-13",
           "updated": "2026-11-30",
-          "meta": "★ 2,922 · Python · updated 2026-11-30"
+          "meta": "★ 2,924 · Python · updated 2026-11-30"
         },
         {
           "title": "XinaTian/MROffice",
           "url": "https://github.com/XinaTian/MROffice",
           "description": "MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor edits real Word, Excel and PowerPoint files with you; an MCP server lets Claude…",
           "category": "New AI projects",
-          "score": 74,
+          "score": 46,
           "signals": [
-            "activity: 28/35",
-            "star adoption: 19/25",
-            "fork activity: 7/10",
-            "repository completeness: 20/20"
+            "activity: 20/25",
+            "star adoption: 12/20",
+            "fork activity: 4/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 28,
-            "adoption": 19,
-            "fork_activity": 7,
-            "completeness": 20,
+            "activity": 20,
+            "adoption": 12,
+            "fork_activity": 4,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 6136,
-          "forks": 464,
+          "stars": 6139,
+          "forks": 465,
           "language": "TypeScript",
           "created": "2026-11-10",
           "updated": "2026-11-26",
-          "meta": "★ 6,136 · TypeScript · updated 2026-11-26"
+          "meta": "★ 6,139 · TypeScript · updated 2026-11-26"
         },
         {
           "title": "chunkbuffer/gemma-3-local-ai-win64",
           "url": "https://github.com/chunkbuffer/gemma-3-local-ai-win64",
           "description": "Gemma 3, Gemma 3 Download Free Windows x64, Gemma 3 Pro Portable Setup Studio Edition, Gemma 3 Local AI",
           "category": "New AI projects",
-          "score": 72,
+          "score": 46,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 14/25",
-            "fork activity: 3/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 9/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 14,
-            "fork_activity": 3,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 9,
+            "fork_activity": 2,
+            "completeness": 10,
             "penalty": 0
           },
           "stars": 619,
@@ -354,70 +388,96 @@
           "url": "https://github.com/thesysdev/opendashboards",
           "description": "Open Source Claude Dashboards",
           "category": "New AI projects",
-          "score": 68,
+          "score": 44,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 14/25",
-            "fork activity: 5/10",
-            "repository completeness: 14/20"
+            "activity: 25/25",
+            "star adoption: 9/20",
+            "fork activity: 3/10",
+            "repository completeness: 7/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 14,
-            "fork_activity": 5,
-            "completeness": 14,
+            "activity": 25,
+            "adoption": 9,
+            "fork_activity": 3,
+            "completeness": 7,
             "penalty": 0
           },
-          "stars": 535,
+          "stars": 536,
           "forks": 65,
           "language": "TypeScript",
           "created": "2026-11-06",
           "updated": "2026-11-30",
-          "meta": "★ 535 · TypeScript · updated 2026-11-30"
+          "meta": "★ 536 · TypeScript · updated 2026-11-30"
         },
         {
           "title": "google-deepmind/robotics-antigravity-plugin",
           "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
           "description": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
           "category": "New AI projects",
-          "score": 65,
+          "score": 41,
           "signals": [
-            "activity: 28/35",
-            "star adoption: 13/25",
-            "fork activity: 4/10",
-            "repository completeness: 20/20"
+            "activity: 20/25",
+            "star adoption: 9/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 28,
-            "adoption": 13,
-            "fork_activity": 4,
-            "completeness": 20,
+            "activity": 20,
+            "adoption": 9,
+            "fork_activity": 2,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 473,
+          "stars": 474,
           "forks": 45,
           "language": "Python",
           "created": "2026-11-16",
           "updated": "2026-11-25",
-          "meta": "★ 473 · Python · updated 2026-11-25"
+          "meta": "★ 474 · Python · updated 2026-11-25"
+        },
+        {
+          "title": "TIGER-AI-Lab/WebsiteBench",
+          "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+          "description": "Can AI agents rebuild websites through browser exploration?",
+          "category": "New AI projects",
+          "score": 36,
+          "signals": [
+            "activity: 14/25",
+            "star adoption: 9/20",
+            "fork activity: 3/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 14,
+            "adoption": 9,
+            "fork_activity": 3,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 866,
+          "forks": 56,
+          "language": "Python",
+          "created": "2026-11-04",
+          "updated": "2026-11-17",
+          "meta": "★ 866 · Python · updated 2026-11-17"
         },
         {
           "title": "beiwocaishijia/gezhi-sheets",
           "url": "https://github.com/beiwocaishijia/gezhi-sheets",
           "description": "格知 AI · Gezhi Sheets｜让表格听懂你的话。支持 GLM、Kimi、豆包、DeepSeek、Qwen 的本地 AI 表格助手。",
           "category": "New AI projects",
-          "score": 60,
+          "score": 36,
           "signals": [
-            "activity: 20/35",
-            "star adoption: 14/25",
-            "fork activity: 6/10",
-            "repository completeness: 20/20"
+            "activity: 14/25",
+            "star adoption: 9/20",
+            "fork activity: 3/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 20,
-            "adoption": 14,
-            "fork_activity": 6,
-            "completeness": 20,
+            "activity": 14,
+            "adoption": 9,
+            "fork_activity": 3,
+            "completeness": 10,
             "penalty": 0
           },
           "stars": 606,
@@ -428,48 +488,22 @@
           "meta": "★ 606 · JavaScript · updated 2026-11-18"
         },
         {
-          "title": "TIGER-AI-Lab/WebsiteBench",
-          "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-          "description": "Can AI agents rebuild websites through browser exploration?",
-          "category": "New AI projects",
-          "score": 59,
-          "signals": [
-            "activity: 20/35",
-            "star adoption: 15/25",
-            "fork activity: 4/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 20,
-            "adoption": 15,
-            "fork_activity": 4,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 865,
-          "forks": 56,
-          "language": "Python",
-          "created": "2026-11-04",
-          "updated": "2026-11-17",
-          "meta": "★ 865 · Python · updated 2026-11-17"
-        },
-        {
           "title": "mrhlaingbwardev/agentic-hacking-skills",
           "url": "https://github.com/mrhlaingbwardev/agentic-hacking-skills",
           "description": "AI-Powered Web Security & Automation - Official bonus skills, agents & MCP configs for the 'Agentic Hacking' ebook (28 SKILL.md templates)",
           "category": "New AI projects",
-          "score": 57,
+          "score": 35,
           "signals": [
-            "activity: 20/35",
-            "star adoption: 13/25",
-            "fork activity: 4/10",
-            "repository completeness: 20/20"
+            "activity: 14/25",
+            "star adoption: 8/20",
+            "fork activity: 3/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 20,
-            "adoption": 13,
-            "fork_activity": 4,
-            "completeness": 20,
+            "activity": 14,
+            "adoption": 8,
+            "fork_activity": 3,
+            "completeness": 10,
             "penalty": 0
           },
           "stars": 330,
@@ -489,44 +523,504 @@
           "url": "https://github.com/morluto/rea",
           "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
           "category": "Established AI projects",
-          "score": 90,
+          "score": 61,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 18/20",
+            "fork activity: 8/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 18,
+            "fork_activity": 8,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 484972,
-          "forks": 117578,
+          "stars": 484981,
+          "forks": 117582,
           "language": "TypeScript",
           "created": "2026-04-14",
           "updated": "2026-12-01",
-          "meta": "★ 484,972 · TypeScript · updated 2026-12-01"
+          "meta": "★ 484,981 · TypeScript · updated 2026-12-01",
+          "categories": [
+            "Established AI projects",
+            "Recently active projects",
+            "Recently active watchlist"
+          ]
         },
         {
           "title": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
           "category": "Established AI projects",
-          "score": 90,
+          "score": 60,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 18/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 18,
+            "fork_activity": 7,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 395489,
+          "forks": 83042,
+          "language": "TypeScript",
+          "created": "2025-11-24",
+          "updated": "2026-12-01",
+          "meta": "★ 395,489 · TypeScript · updated 2026-12-01",
+          "categories": [
+            "Established AI projects",
+            "Recently active watchlist"
+          ]
+        },
+        {
+          "title": "n8n-io/n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+          "category": "Established AI projects",
+          "score": 59,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 212646,
+          "forks": 61711,
+          "language": "TypeScript",
+          "created": "2019-06-22",
+          "updated": "2026-12-01",
+          "meta": "★ 212,646 · TypeScript · updated 2026-12-01",
+          "categories": [
+            "Established AI projects",
+            "Recently active watchlist"
+          ]
+        },
+        {
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+          "category": "Established AI projects",
+          "score": 59,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 188236,
+          "forks": 45817,
+          "language": "Python",
+          "created": "2023-03-16",
+          "updated": "2026-12-01",
+          "meta": "★ 188,236 · Python · updated 2026-12-01",
+          "categories": [
+            "Established AI projects",
+            "Recently active watchlist"
+          ]
+        },
+        {
+          "title": "f/prompts.chat",
+          "url": "https://github.com/f/prompts.chat",
+          "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+          "category": "Established AI projects",
+          "score": 59,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 178971,
+          "forks": 22790,
+          "language": "MDX",
+          "created": "2022-12-05",
+          "updated": "2026-11-30",
+          "meta": "★ 178,971 · MDX · updated 2026-11-30",
+          "categories": [
+            "Established AI projects",
+            "Recently active watchlist"
+          ]
+        },
+        {
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "category": "Established AI projects",
+          "score": 58,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 213856,
+          "forks": 11374,
+          "language": "TypeScript",
+          "created": "2024-04-15",
+          "updated": "2026-12-01",
+          "meta": "★ 213,856 · TypeScript · updated 2026-12-01",
+          "categories": [
+            "Established AI projects",
+            "Recently active watchlist"
+          ]
+        },
+        {
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "description": "The agent that grows with you",
+          "category": "Established AI projects",
+          "score": 56,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 7/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 7,
+            "penalty": 0
+          },
+          "stars": 267317,
+          "forks": 60804,
+          "language": "Python",
+          "created": "2025-07-22",
+          "updated": "2026-12-01",
+          "meta": "★ 267,317 · Python · updated 2026-12-01",
+          "categories": [
+            "Established AI projects",
+            "Recently active projects",
+            "Recently active watchlist"
+          ]
+        },
+        {
+          "title": "obra/superpowers",
+          "url": "https://github.com/obra/superpowers",
+          "description": "An agentic skills framework & software development methodology that works.",
+          "category": "Established AI projects",
+          "score": 55,
+          "signals": [
+            "activity: 20/25",
+            "star adoption: 18/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 20,
+            "adoption": 18,
+            "fork_activity": 7,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 330939,
+          "forks": 29493,
+          "language": "Shell",
+          "created": "2025-10-09",
+          "updated": "2026-11-28",
+          "meta": "★ 330,939 · Shell · updated 2026-11-28",
+          "categories": [
+            "Established AI projects",
+            "Recently active watchlist"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Recently active AI projects (updated in the last 30 days)",
+      "items": [
+        {
+          "title": "morluto/rea",
+          "url": "https://github.com/morluto/rea",
+          "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "category": "Recently active projects",
+          "score": 61,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 18/20",
+            "fork activity: 8/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 18,
+            "fork_activity": 8,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 484981,
+          "forks": 117582,
+          "language": "TypeScript",
+          "created": "2026-04-14",
+          "updated": "2026-12-01",
+          "meta": "★ 484,981 · TypeScript · updated 2026-12-01"
+        },
+        {
+          "title": "heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+          "category": "Recently active projects",
+          "score": 57,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 16/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 16,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 93478,
+          "forks": 8750,
+          "language": "TypeScript",
+          "created": "2026-03-10",
+          "updated": "2026-12-01",
+          "meta": "★ 93,478 · TypeScript · updated 2026-12-01"
+        },
+        {
+          "title": "pingdotgg/t3code",
+          "url": "https://github.com/pingdotgg/t3code",
+          "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+          "category": "Recently active projects",
+          "score": 57,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 16/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 16,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 85174,
+          "forks": 14892,
+          "language": "TypeScript",
+          "created": "2026-02-08",
+          "updated": "2026-12-01",
+          "meta": "★ 85,174 · TypeScript · updated 2026-12-01"
+        },
+        {
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "description": "The agent that grows with you",
+          "category": "Recently active projects",
+          "score": 56,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 7/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 7,
+            "penalty": 0
+          },
+          "stars": 267317,
+          "forks": 60804,
+          "language": "Python",
+          "created": "2025-07-22",
+          "updated": "2026-12-01",
+          "meta": "★ 267,317 · Python · updated 2026-12-01"
+        },
+        {
+          "title": "livekit/agents",
+          "url": "https://github.com/livekit/agents",
+          "description": "A framework for building realtime voice AI agents 🤖🎙️📹",
+          "category": "Recently active projects",
+          "score": 53,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 13/20",
+            "fork activity: 5/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 13,
+            "fork_activity": 5,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 15416,
+          "forks": 4229,
+          "language": "Python",
+          "created": "2023-10-19",
+          "updated": "2026-12-01",
+          "meta": "★ 15,416 · Python · updated 2026-12-01"
+        },
+        {
+          "title": "Dicklesworthstone/jeffreysprompts.com",
+          "url": "https://github.com/Dicklesworthstone/jeffreysprompts.com",
+          "description": "A curated collection of battle-tested prompts for agentic coding - Browse, copy, and install as Claude Code skills",
+          "category": "Recently active projects",
+          "score": 44,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 7/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 7,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 120,
+          "forks": 14,
+          "language": "TypeScript",
+          "created": "2026-01-09",
+          "updated": "2026-12-01",
+          "meta": "★ 120 · TypeScript · updated 2026-12-01"
+        },
+        {
+          "title": "kunickiaj/codemem",
+          "url": "https://github.com/kunickiaj/codemem",
+          "description": "A lightweight persistent-memory companion for OpenCode & Claude",
+          "category": "Recently active projects",
+          "score": 43,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 6/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 6,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 84,
+          "forks": 14,
+          "language": "TypeScript",
+          "created": "2026-01-13",
+          "updated": "2026-12-01",
+          "meta": "★ 84 · TypeScript · updated 2026-12-01"
+        },
+        {
+          "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+          "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+          "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+          "category": "Recently active projects",
+          "score": 42,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 6/20",
+            "fork activity: 1/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 6,
+            "fork_activity": 1,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 94,
+          "forks": 3,
+          "language": "HTML",
+          "created": "2025-08-13",
+          "updated": "2026-12-01",
+          "meta": "★ 94 · HTML · updated 2026-12-01"
+        }
+      ]
+    },
+    {
+      "name": "Recently active watchlist (pushed in the last 7 days)",
+      "items": [
+        {
+          "title": "morluto/rea",
+          "url": "https://github.com/morluto/rea",
+          "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "category": "Recently active watchlist",
+          "score": 61,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 18/20",
+            "fork activity: 8/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 18,
+            "fork_activity": 8,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 484981,
+          "forks": 117582,
+          "language": "TypeScript",
+          "created": "2026-04-14",
+          "updated": "2026-12-01",
+          "meta": "★ 484,981 · TypeScript · updated 2026-12-01"
+        },
+        {
+          "title": "openclaw/openclaw",
+          "url": "https://github.com/openclaw/openclaw",
+          "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+          "category": "Recently active watchlist",
+          "score": 60,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 18/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 18,
+            "fork_activity": 7,
+            "completeness": 10,
             "penalty": 0
           },
           "stars": 395489,
@@ -537,301 +1031,162 @@
           "meta": "★ 395,489 · TypeScript · updated 2026-12-01"
         },
         {
-          "title": "firecrawl/firecrawl",
-          "url": "https://github.com/firecrawl/firecrawl",
-          "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-          "category": "Established AI projects",
-          "score": 90,
-          "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 213849,
-          "forks": 11374,
-          "language": "TypeScript",
-          "created": "2024-04-15",
-          "updated": "2026-12-01",
-          "meta": "★ 213,849 · TypeScript · updated 2026-12-01"
-        },
-        {
           "title": "n8n-io/n8n",
           "url": "https://github.com/n8n-io/n8n",
           "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-          "category": "Established AI projects",
-          "score": 90,
+          "category": "Recently active watchlist",
+          "score": 59,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 212645,
+          "stars": 212646,
           "forks": 61711,
           "language": "TypeScript",
           "created": "2019-06-22",
           "updated": "2026-12-01",
-          "meta": "★ 212,645 · TypeScript · updated 2026-12-01"
+          "meta": "★ 212,646 · TypeScript · updated 2026-12-01"
         },
         {
           "title": "Significant-Gravitas/AutoGPT",
           "url": "https://github.com/Significant-Gravitas/AutoGPT",
           "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
-          "category": "Established AI projects",
-          "score": 90,
+          "category": "Recently active watchlist",
+          "score": 59,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 188234,
+          "stars": 188236,
           "forks": 45817,
           "language": "Python",
           "created": "2023-03-16",
           "updated": "2026-12-01",
-          "meta": "★ 188,234 · Python · updated 2026-12-01"
+          "meta": "★ 188,236 · Python · updated 2026-12-01"
         },
         {
           "title": "f/prompts.chat",
           "url": "https://github.com/f/prompts.chat",
           "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-          "category": "Established AI projects",
-          "score": 90,
+          "category": "Recently active watchlist",
+          "score": 59,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 178970,
+          "stars": 178971,
           "forks": 22790,
           "language": "MDX",
           "created": "2022-12-05",
           "updated": "2026-11-30",
-          "meta": "★ 178,970 · MDX · updated 2026-11-30"
+          "meta": "★ 178,971 · MDX · updated 2026-11-30"
+        },
+        {
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "category": "Recently active watchlist",
+          "score": 58,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 213857,
+          "forks": 11374,
+          "language": "TypeScript",
+          "created": "2024-04-15",
+          "updated": "2026-12-01",
+          "meta": "★ 213,857 · TypeScript · updated 2026-12-01"
         },
         {
           "title": "NousResearch/hermes-agent",
           "url": "https://github.com/NousResearch/hermes-agent",
           "description": "The agent that grows with you",
-          "category": "Established AI projects",
-          "score": 84,
+          "category": "Recently active watchlist",
+          "score": 56,
           "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 14/20"
+            "activity: 25/25",
+            "star adoption: 17/20",
+            "fork activity: 7/10",
+            "repository completeness: 7/10"
           ],
           "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 14,
+            "activity": 25,
+            "adoption": 17,
+            "fork_activity": 7,
+            "completeness": 7,
             "penalty": 0
           },
-          "stars": 267315,
-          "forks": 60803,
+          "stars": 267317,
+          "forks": 60804,
           "language": "Python",
           "created": "2025-07-22",
           "updated": "2026-12-01",
-          "meta": "★ 267,315 · Python · updated 2026-12-01"
+          "meta": "★ 267,317 · Python · updated 2026-12-01"
         },
         {
           "title": "obra/superpowers",
           "url": "https://github.com/obra/superpowers",
           "description": "An agentic skills framework & software development methodology that works.",
-          "category": "Established AI projects",
-          "score": 83,
+          "category": "Recently active watchlist",
+          "score": 55,
           "signals": [
-            "activity: 28/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
+            "activity: 20/25",
+            "star adoption: 18/20",
+            "fork activity: 7/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
-            "activity": 28,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
+            "activity": 20,
+            "adoption": 18,
+            "fork_activity": 7,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 330931,
-          "forks": 29490,
+          "stars": 330939,
+          "forks": 29493,
           "language": "Shell",
           "created": "2025-10-09",
           "updated": "2026-11-28",
-          "meta": "★ 330,931 · Shell · updated 2026-11-28"
+          "meta": "★ 330,939 · Shell · updated 2026-11-28"
         }
       ]
-    },
-    {
-      "name": "Recently active AI projects (updated in the last 30 days)",
-      "items": [
-        {
-          "title": "pingdotgg/t3code",
-          "url": "https://github.com/pingdotgg/t3code",
-          "description": "The best way to control Claude Code, Codex and more from any computer or phone",
-          "category": "Recently active projects",
-          "score": 90,
-          "signals": [
-            "activity: 35/35",
-            "star adoption: 25/25",
-            "fork activity: 10/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 35,
-            "adoption": 25,
-            "fork_activity": 10,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 85165,
-          "forks": 14890,
-          "language": "TypeScript",
-          "created": "2026-02-08",
-          "updated": "2026-12-01",
-          "meta": "★ 85,165 · TypeScript · updated 2026-12-01"
-        },
-        {
-          "title": "civitai/civitai",
-          "url": "https://github.com/civitai/civitai",
-          "description": "A repository of models, textual inversions, and more",
-          "category": "Recently active projects",
-          "score": 81,
-          "signals": [
-            "activity: 35/35",
-            "star adoption: 19/25",
-            "fork activity: 7/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 35,
-            "adoption": 19,
-            "fork_activity": 7,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 7334,
-          "forks": 741,
-          "language": "TypeScript",
-          "created": "2022-10-11",
-          "updated": "2026-12-01",
-          "meta": "★ 7,334 · TypeScript · updated 2026-12-01"
-        },
-        {
-          "title": "fiyo/DBCheck",
-          "url": "https://github.com/fiyo/DBCheck",
-          "description": "RaccoonX(DBCheck): Open Source Intelligent Database Inspection & Operations Platform",
-          "category": "Recently active projects",
-          "score": 71,
-          "signals": [
-            "activity: 35/35",
-            "star adoption: 11/25",
-            "fork activity: 5/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 35,
-            "adoption": 11,
-            "fork_activity": 5,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 186,
-          "forks": 66,
-          "language": "Python",
-          "created": "2026-04-09",
-          "updated": "2026-12-01",
-          "meta": "★ 186 · Python · updated 2026-12-01"
-        },
-        {
-          "title": "dashscope/dashscope-sdk-python",
-          "url": "https://github.com/dashscope/dashscope-sdk-python",
-          "description": "Python SDK for Alibaba Cloud Model Studio (DashScope): text, multimodal, audio, video, agents, and fine-tuning APIs.",
-          "category": "Recently active projects",
-          "score": 69,
-          "signals": [
-            "activity: 35/35",
-            "star adoption: 10/25",
-            "fork activity: 4/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 35,
-            "adoption": 10,
-            "fork_activity": 4,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 83,
-          "forks": 32,
-          "language": "Python",
-          "created": "2025-03-07",
-          "updated": "2026-12-01",
-          "meta": "★ 83 · Python · updated 2026-12-01"
-        },
-        {
-          "title": "jnamaya/SAFi",
-          "url": "https://github.com/jnamaya/SAFi",
-          "description": "SAFi is an open source governance gateway for AI agents that enforces your policies, controls tool calls, and records every decision for audit",
-          "category": "Recently active projects",
-          "score": 66,
-          "signals": [
-            "activity: 35/35",
-            "star adoption: 9/25",
-            "fork activity: 2/10",
-            "repository completeness: 20/20"
-          ],
-          "score_breakdown": {
-            "activity": 35,
-            "adoption": 9,
-            "fork_activity": 2,
-            "completeness": 20,
-            "penalty": 0
-          },
-          "stars": 70,
-          "forks": 5,
-          "language": "Python",
-          "created": "2025-04-02",
-          "updated": "2026-12-01",
-          "meta": "★ 70 · Python · updated 2026-12-01"
-        }
-      ]
-    },
-    {
-      "name": "Rising AI repositories (active in the last 7 days)",
-      "items": []
     },
     {
       "name": "Hacker News discussions",
@@ -854,74 +1209,100 @@
   ],
   "items": [
     {
-      "title": "opensetlabs/openset-llm",
-      "url": "https://github.com/opensetlabs/openset-llm",
-      "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
-      "category": "New AI projects",
-      "score": 78,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 17/25",
-        "fork activity: 6/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 17,
-        "fork_activity": 6,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 2922,
-      "forks": 299,
-      "language": "Python",
-      "created": "2026-11-13",
-      "updated": "2026-11-30",
-      "meta": "★ 2,922 · Python · updated 2026-11-30"
-    },
-    {
       "title": "XinaTian/MROffice",
       "url": "https://github.com/XinaTian/MROffice",
       "description": "MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor edits real Word, Excel and PowerPoint files with you; an MCP server lets Claude…",
       "category": "New AI projects",
-      "score": 74,
+      "score": 46,
       "signals": [
-        "activity: 28/35",
-        "star adoption: 19/25",
-        "fork activity: 7/10",
-        "repository completeness: 20/20"
+        "activity: 20/25",
+        "star adoption: 12/20",
+        "fork activity: 4/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 28,
-        "adoption": 19,
-        "fork_activity": 7,
-        "completeness": 20,
+        "activity": 20,
+        "adoption": 12,
+        "fork_activity": 4,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 6136,
-      "forks": 464,
+      "stars": 6139,
+      "forks": 465,
       "language": "TypeScript",
       "created": "2026-11-10",
       "updated": "2026-11-26",
-      "meta": "★ 6,136 · TypeScript · updated 2026-11-26"
+      "meta": "★ 6,139 · TypeScript · updated 2026-11-26"
+    },
+    {
+      "title": "opensetlabs/openset-llm",
+      "url": "https://github.com/opensetlabs/openset-llm",
+      "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
+      "category": "New AI projects",
+      "score": 50,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 11/20",
+        "fork activity: 4/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 11,
+        "fork_activity": 4,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 2924,
+      "forks": 299,
+      "language": "Python",
+      "created": "2026-11-13",
+      "updated": "2026-11-30",
+      "meta": "★ 2,924 · Python · updated 2026-11-30"
+    },
+    {
+      "title": "TIGER-AI-Lab/WebsiteBench",
+      "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+      "description": "Can AI agents rebuild websites through browser exploration?",
+      "category": "New AI projects",
+      "score": 36,
+      "signals": [
+        "activity: 14/25",
+        "star adoption: 9/20",
+        "fork activity: 3/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 14,
+        "adoption": 9,
+        "fork_activity": 3,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 866,
+      "forks": 56,
+      "language": "Python",
+      "created": "2026-11-04",
+      "updated": "2026-11-17",
+      "meta": "★ 866 · Python · updated 2026-11-17"
     },
     {
       "title": "chunkbuffer/gemma-3-local-ai-win64",
       "url": "https://github.com/chunkbuffer/gemma-3-local-ai-win64",
       "description": "Gemma 3, Gemma 3 Download Free Windows x64, Gemma 3 Pro Portable Setup Studio Edition, Gemma 3 Local AI",
       "category": "New AI projects",
-      "score": 72,
+      "score": 46,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 14/25",
-        "fork activity: 3/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 9/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 14,
-        "fork_activity": 3,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 9,
+        "fork_activity": 2,
+        "completeness": 10,
         "penalty": 0
       },
       "stars": 619,
@@ -932,74 +1313,22 @@
       "meta": "★ 619 · Python · updated 2026-11-30"
     },
     {
-      "title": "thesysdev/opendashboards",
-      "url": "https://github.com/thesysdev/opendashboards",
-      "description": "Open Source Claude Dashboards",
-      "category": "New AI projects",
-      "score": 68,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 14/25",
-        "fork activity: 5/10",
-        "repository completeness: 14/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 14,
-        "fork_activity": 5,
-        "completeness": 14,
-        "penalty": 0
-      },
-      "stars": 535,
-      "forks": 65,
-      "language": "TypeScript",
-      "created": "2026-11-06",
-      "updated": "2026-11-30",
-      "meta": "★ 535 · TypeScript · updated 2026-11-30"
-    },
-    {
-      "title": "google-deepmind/robotics-antigravity-plugin",
-      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
-      "description": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
-      "category": "New AI projects",
-      "score": 65,
-      "signals": [
-        "activity: 28/35",
-        "star adoption: 13/25",
-        "fork activity: 4/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 28,
-        "adoption": 13,
-        "fork_activity": 4,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 473,
-      "forks": 45,
-      "language": "Python",
-      "created": "2026-11-16",
-      "updated": "2026-11-25",
-      "meta": "★ 473 · Python · updated 2026-11-25"
-    },
-    {
       "title": "beiwocaishijia/gezhi-sheets",
       "url": "https://github.com/beiwocaishijia/gezhi-sheets",
       "description": "格知 AI · Gezhi Sheets｜让表格听懂你的话。支持 GLM、Kimi、豆包、DeepSeek、Qwen 的本地 AI 表格助手。",
       "category": "New AI projects",
-      "score": 60,
+      "score": 36,
       "signals": [
-        "activity: 20/35",
-        "star adoption: 14/25",
-        "fork activity: 6/10",
-        "repository completeness: 20/20"
+        "activity: 14/25",
+        "star adoption: 9/20",
+        "fork activity: 3/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 20,
-        "adoption": 14,
-        "fork_activity": 6,
-        "completeness": 20,
+        "activity": 14,
+        "adoption": 9,
+        "fork_activity": 3,
+        "completeness": 10,
         "penalty": 0
       },
       "stars": 606,
@@ -1010,48 +1339,74 @@
       "meta": "★ 606 · JavaScript · updated 2026-11-18"
     },
     {
-      "title": "TIGER-AI-Lab/WebsiteBench",
-      "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-      "description": "Can AI agents rebuild websites through browser exploration?",
+      "title": "thesysdev/opendashboards",
+      "url": "https://github.com/thesysdev/opendashboards",
+      "description": "Open Source Claude Dashboards",
       "category": "New AI projects",
-      "score": 59,
+      "score": 44,
       "signals": [
-        "activity: 20/35",
-        "star adoption: 15/25",
-        "fork activity: 4/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 9/20",
+        "fork activity: 3/10",
+        "repository completeness: 7/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 9,
+        "fork_activity": 3,
+        "completeness": 7,
+        "penalty": 0
+      },
+      "stars": 536,
+      "forks": 65,
+      "language": "TypeScript",
+      "created": "2026-11-06",
+      "updated": "2026-11-30",
+      "meta": "★ 536 · TypeScript · updated 2026-11-30"
+    },
+    {
+      "title": "google-deepmind/robotics-antigravity-plugin",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "description": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+      "category": "New AI projects",
+      "score": 41,
+      "signals": [
+        "activity: 20/25",
+        "star adoption: 9/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 20,
-        "adoption": 15,
-        "fork_activity": 4,
-        "completeness": 20,
+        "adoption": 9,
+        "fork_activity": 2,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 865,
-      "forks": 56,
+      "stars": 474,
+      "forks": 45,
       "language": "Python",
-      "created": "2026-11-04",
-      "updated": "2026-11-17",
-      "meta": "★ 865 · Python · updated 2026-11-17"
+      "created": "2026-11-16",
+      "updated": "2026-11-25",
+      "meta": "★ 474 · Python · updated 2026-11-25"
     },
     {
       "title": "mrhlaingbwardev/agentic-hacking-skills",
       "url": "https://github.com/mrhlaingbwardev/agentic-hacking-skills",
       "description": "AI-Powered Web Security & Automation - Official bonus skills, agents & MCP configs for the 'Agentic Hacking' ebook (28 SKILL.md templates)",
       "category": "New AI projects",
-      "score": 57,
+      "score": 35,
       "signals": [
-        "activity: 20/35",
-        "star adoption: 13/25",
-        "fork activity: 4/10",
-        "repository completeness: 20/20"
+        "activity: 14/25",
+        "star adoption: 8/20",
+        "fork activity: 3/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 20,
-        "adoption": 13,
-        "fork_activity": 4,
-        "completeness": 20,
+        "activity": 14,
+        "adoption": 8,
+        "fork_activity": 3,
+        "completeness": 10,
         "penalty": 0
       },
       "stars": 330,
@@ -1066,44 +1421,49 @@
       "url": "https://github.com/morluto/rea",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 61,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 18/20",
+        "fork activity: 8/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 18,
+        "fork_activity": 8,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 484972,
-      "forks": 117578,
+      "stars": 484981,
+      "forks": 117582,
       "language": "TypeScript",
       "created": "2026-04-14",
       "updated": "2026-12-01",
-      "meta": "★ 484,972 · TypeScript · updated 2026-12-01"
+      "meta": "★ 484,981 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "openclaw/openclaw",
       "url": "https://github.com/openclaw/openclaw",
       "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
       "category": "Established AI projects",
-      "score": 90,
+      "score": 60,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 18/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 18,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
       "stars": 395489,
@@ -1111,293 +1471,348 @@
       "language": "TypeScript",
       "created": "2025-11-24",
       "updated": "2026-12-01",
-      "meta": "★ 395,489 · TypeScript · updated 2026-12-01"
-    },
-    {
-      "title": "firecrawl/firecrawl",
-      "url": "https://github.com/firecrawl/firecrawl",
-      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-      "category": "Established AI projects",
-      "score": 90,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 213849,
-      "forks": 11374,
-      "language": "TypeScript",
-      "created": "2024-04-15",
-      "updated": "2026-12-01",
-      "meta": "★ 213,849 · TypeScript · updated 2026-12-01"
-    },
-    {
-      "title": "n8n-io/n8n",
-      "url": "https://github.com/n8n-io/n8n",
-      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-      "category": "Established AI projects",
-      "score": 90,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 212645,
-      "forks": 61711,
-      "language": "TypeScript",
-      "created": "2019-06-22",
-      "updated": "2026-12-01",
-      "meta": "★ 212,645 · TypeScript · updated 2026-12-01"
-    },
-    {
-      "title": "Significant-Gravitas/AutoGPT",
-      "url": "https://github.com/Significant-Gravitas/AutoGPT",
-      "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
-      "category": "Established AI projects",
-      "score": 90,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 188234,
-      "forks": 45817,
-      "language": "Python",
-      "created": "2023-03-16",
-      "updated": "2026-12-01",
-      "meta": "★ 188,234 · Python · updated 2026-12-01"
-    },
-    {
-      "title": "f/prompts.chat",
-      "url": "https://github.com/f/prompts.chat",
-      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "category": "Established AI projects",
-      "score": 90,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 178970,
-      "forks": 22790,
-      "language": "MDX",
-      "created": "2022-12-05",
-      "updated": "2026-11-30",
-      "meta": "★ 178,970 · MDX · updated 2026-11-30"
-    },
-    {
-      "title": "NousResearch/hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "description": "The agent that grows with you",
-      "category": "Established AI projects",
-      "score": 84,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 14/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 14,
-        "penalty": 0
-      },
-      "stars": 267315,
-      "forks": 60803,
-      "language": "Python",
-      "created": "2025-07-22",
-      "updated": "2026-12-01",
-      "meta": "★ 267,315 · Python · updated 2026-12-01"
+      "meta": "★ 395,489 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
     },
     {
       "title": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
       "description": "An agentic skills framework & software development methodology that works.",
       "category": "Established AI projects",
-      "score": 83,
+      "score": 55,
       "signals": [
-        "activity: 28/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 20/25",
+        "star adoption: 18/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 28,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 20,
+        "adoption": 18,
+        "fork_activity": 7,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 330931,
-      "forks": 29490,
+      "stars": 330939,
+      "forks": 29493,
       "language": "Shell",
       "created": "2025-10-09",
       "updated": "2026-11-28",
-      "meta": "★ 330,931 · Shell · updated 2026-11-28"
+      "meta": "★ 330,939 · Shell · updated 2026-11-28",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "category": "Established AI projects",
+      "score": 56,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 7/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 7,
+        "penalty": 0
+      },
+      "stars": 267317,
+      "forks": 60804,
+      "language": "Python",
+      "created": "2025-07-22",
+      "updated": "2026-12-01",
+      "meta": "★ 267,317 · Python · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "category": "Established AI projects",
+      "score": 58,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 213856,
+      "forks": 11374,
+      "language": "TypeScript",
+      "created": "2024-04-15",
+      "updated": "2026-12-01",
+      "meta": "★ 213,856 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "category": "Established AI projects",
+      "score": 59,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 212646,
+      "forks": 61711,
+      "language": "TypeScript",
+      "created": "2019-06-22",
+      "updated": "2026-12-01",
+      "meta": "★ 212,646 · TypeScript · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "Significant-Gravitas/AutoGPT",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+      "category": "Established AI projects",
+      "score": 59,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 188236,
+      "forks": 45817,
+      "language": "Python",
+      "created": "2023-03-16",
+      "updated": "2026-12-01",
+      "meta": "★ 188,236 · Python · updated 2026-12-01",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "f/prompts.chat",
+      "url": "https://github.com/f/prompts.chat",
+      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "category": "Established AI projects",
+      "score": 59,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 178971,
+      "forks": 22790,
+      "language": "MDX",
+      "created": "2022-12-05",
+      "updated": "2026-11-30",
+      "meta": "★ 178,971 · MDX · updated 2026-11-30",
+      "categories": [
+        "Established AI projects",
+        "Recently active watchlist"
+      ]
+    },
+    {
+      "title": "livekit/agents",
+      "url": "https://github.com/livekit/agents",
+      "description": "A framework for building realtime voice AI agents 🤖🎙️📹",
+      "category": "Recently active projects",
+      "score": 53,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 13/20",
+        "fork activity: 5/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 13,
+        "fork_activity": 5,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 15416,
+      "forks": 4229,
+      "language": "Python",
+      "created": "2023-10-19",
+      "updated": "2026-12-01",
+      "meta": "★ 15,416 · Python · updated 2026-12-01"
+    },
+    {
+      "title": "kunickiaj/codemem",
+      "url": "https://github.com/kunickiaj/codemem",
+      "description": "A lightweight persistent-memory companion for OpenCode & Claude",
+      "category": "Recently active projects",
+      "score": 43,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 6/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 6,
+        "fork_activity": 2,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 84,
+      "forks": 14,
+      "language": "TypeScript",
+      "created": "2026-01-13",
+      "updated": "2026-12-01",
+      "meta": "★ 84 · TypeScript · updated 2026-12-01"
+    },
+    {
+      "title": "Dicklesworthstone/jeffreysprompts.com",
+      "url": "https://github.com/Dicklesworthstone/jeffreysprompts.com",
+      "description": "A curated collection of battle-tested prompts for agentic coding - Browse, copy, and install as Claude Code skills",
+      "category": "Recently active projects",
+      "score": 44,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 7/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 7,
+        "fork_activity": 2,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 120,
+      "forks": 14,
+      "language": "TypeScript",
+      "created": "2026-01-09",
+      "updated": "2026-12-01",
+      "meta": "★ 120 · TypeScript · updated 2026-12-01"
     },
     {
       "title": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code",
       "description": "The best way to control Claude Code, Codex and more from any computer or phone",
       "category": "Recently active projects",
-      "score": 90,
+      "score": 57,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 25/25",
-        "fork activity: 10/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 25,
-        "fork_activity": 10,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 85165,
-      "forks": 14890,
+      "stars": 85174,
+      "forks": 14892,
       "language": "TypeScript",
       "created": "2026-02-08",
       "updated": "2026-12-01",
-      "meta": "★ 85,165 · TypeScript · updated 2026-12-01"
+      "meta": "★ 85,174 · TypeScript · updated 2026-12-01"
     },
     {
-      "title": "civitai/civitai",
-      "url": "https://github.com/civitai/civitai",
-      "description": "A repository of models, textual inversions, and more",
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "category": "Recently active projects",
-      "score": 81,
+      "score": 57,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 19/25",
-        "fork activity: 7/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 19,
-        "fork_activity": 7,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 7334,
-      "forks": 741,
+      "stars": 93478,
+      "forks": 8750,
       "language": "TypeScript",
-      "created": "2022-10-11",
+      "created": "2026-03-10",
       "updated": "2026-12-01",
-      "meta": "★ 7,334 · TypeScript · updated 2026-12-01"
+      "meta": "★ 93,478 · TypeScript · updated 2026-12-01"
     },
     {
-      "title": "fiyo/DBCheck",
-      "url": "https://github.com/fiyo/DBCheck",
-      "description": "RaccoonX(DBCheck): Open Source Intelligent Database Inspection & Operations Platform",
+      "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
       "category": "Recently active projects",
-      "score": 71,
+      "score": 42,
       "signals": [
-        "activity: 35/35",
-        "star adoption: 11/25",
-        "fork activity: 5/10",
-        "repository completeness: 20/20"
+        "activity: 25/25",
+        "star adoption: 6/20",
+        "fork activity: 1/10",
+        "repository completeness: 10/10"
       ],
       "score_breakdown": {
-        "activity": 35,
-        "adoption": 11,
-        "fork_activity": 5,
-        "completeness": 20,
+        "activity": 25,
+        "adoption": 6,
+        "fork_activity": 1,
+        "completeness": 10,
         "penalty": 0
       },
-      "stars": 186,
-      "forks": 66,
-      "language": "Python",
-      "created": "2026-04-09",
+      "stars": 94,
+      "forks": 3,
+      "language": "HTML",
+      "created": "2025-08-13",
       "updated": "2026-12-01",
-      "meta": "★ 186 · Python · updated 2026-12-01"
-    },
-    {
-      "title": "dashscope/dashscope-sdk-python",
-      "url": "https://github.com/dashscope/dashscope-sdk-python",
-      "description": "Python SDK for Alibaba Cloud Model Studio (DashScope): text, multimodal, audio, video, agents, and fine-tuning APIs.",
-      "category": "Recently active projects",
-      "score": 69,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 10/25",
-        "fork activity: 4/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 10,
-        "fork_activity": 4,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 83,
-      "forks": 32,
-      "language": "Python",
-      "created": "2025-03-07",
-      "updated": "2026-12-01",
-      "meta": "★ 83 · Python · updated 2026-12-01"
-    },
-    {
-      "title": "jnamaya/SAFi",
-      "url": "https://github.com/jnamaya/SAFi",
-      "description": "SAFi is an open source governance gateway for AI agents that enforces your policies, controls tool calls, and records every decision for audit",
-      "category": "Recently active projects",
-      "score": 66,
-      "signals": [
-        "activity: 35/35",
-        "star adoption: 9/25",
-        "fork activity: 2/10",
-        "repository completeness: 20/20"
-      ],
-      "score_breakdown": {
-        "activity": 35,
-        "adoption": 9,
-        "fork_activity": 2,
-        "completeness": 20,
-        "penalty": 0
-      },
-      "stars": 70,
-      "forks": 5,
-      "language": "Python",
-      "created": "2025-04-02",
-      "updated": "2026-12-01",
-      "meta": "★ 70 · Python · updated 2026-12-01"
+      "meta": "★ 94 · HTML · updated 2026-12-01"
     },
     {
       "title": "Show HN: Cubebot – self-hosted AI agents with their own memory and computer",
