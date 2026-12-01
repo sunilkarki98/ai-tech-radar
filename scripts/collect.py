@@ -216,36 +216,70 @@ def clean(value, limit=260):
 
 
 
-def extract_readme_summary(markdown, limit=520):
-    """Extract a concise, source-authored overview from a project's README."""
+def extract_readme_summary(markdown, limit=460):
+    """Extract useful, source-authored overview prose from a project's README."""
     if not isinstance(markdown, str) or not markdown.strip():
         return None
 
     text = re.sub(r"(?s)<!--.*?-->", " ", markdown)
     text = re.sub(r"(?m)^\s*\[[^\]]+\]:.*$", " ", text)
     text = re.sub(r"(?is)<(script|style|svg|picture)\b.*?</\1\s*>", " ", text)
-    text = re.sub(r"(?is)<img\b[^>]*>", " ", text)
-
     paragraphs = re.split(r"\n\s*\n", text)
     selected = []
+
     for paragraph in paragraphs:
-        paragraph = paragraph.strip()
-        if not paragraph or paragraph.startswith("```"):
+        useful_lines = []
+        for raw_line in paragraph.splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith(("|", ">", "---", "```")):
+                continue
+            if line.startswith("#"):
+                line = re.sub(r"^#{1,6}\s*", "", line)
+            if re.match(r"^\s*[-*+]\s*(?:\[[ xX]\]\s*)?", line):
+                continue
+
+            # Remove badges and images while retaining nearby human-written text.
+            line = re.sub(
+                r"\[!?\[[^\]]*\]\([^)]*\)\]\([^)]*\)", " ", line
+            )
+            line = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", line)
+            if re.search(r"<(?:img|div|picture|svg|table)\b", line, re.IGNORECASE):
+                continue
+
+            # Drop link-only navigation rows rather than presenting them as a summary.
+            has_sentence_punctuation = bool(re.search(r"[.!?。！？]", line))
+            if (
+                not has_sentence_punctuation
+                and re.search(
+                    r"\b(quickstart|quick start|leaderboard|documentation|docs|paper|citation|pypi|api reference)\b",
+                    line,
+                    re.IGNORECASE,
+                )
+            ):
+                continue
+            useful_lines.append(line)
+
+        paragraph = " ".join(useful_lines).strip()
+        if not paragraph:
             continue
-        if paragraph.startswith(("#", "|", ">", "<", "---")):
+        if re.match(
+            r"^(new since|what'?s new|changelog|release notes|table of contents|contents|quick links|navigation)\b",
+            paragraph,
+            re.IGNORECASE,
+        ):
             continue
-        if re.match(r"^\s*[-*+]\s*\[[ xX]\]", paragraph):
+        if paragraph.count("](") >= 2 and not re.search(r"[.!?。！？]", paragraph):
             continue
 
-        paragraph = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", paragraph)
-        paragraph = re.sub(r"!?\[([^\]]*)\]\[[^]]*\]", r"\1", paragraph)
+        paragraph = re.sub(r"!?\[([^\]]+)\]\([^)]*\)", r"\1", paragraph)
+        paragraph = re.sub(r"!?\[([^\]]+)\]\[[^]]*\]", r"\1", paragraph)
         paragraph = re.sub(r"<https?://[^>]+>", " ", paragraph)
         paragraph = re.sub(r"https?://\S+", " ", paragraph)
-        paragraph = re.sub(r"[\*_~`]+", "", paragraph)
+        paragraph = re.sub(r"[#*_~`]+", "", paragraph)
         paragraph = re.sub(r"(?m)^\s*[-*+]\s+", "", paragraph)
         paragraph = clean(paragraph, limit)
 
-        if len(paragraph) < 55:
+        if len(paragraph) < 60:
             continue
         if paragraph.lower() in {"welcome to the project", "coming soon", "work in progress"}:
             continue
@@ -256,9 +290,7 @@ def extract_readme_summary(markdown, limit=520):
 
     if not selected:
         return None
-    summary = " ".join(selected)
-    return clean(summary, limit)
-
+    return clean(" ".join(selected), limit)
 
 def github_readme_summary(full_name):
     """Fetch a repository README and extract its opening, maintainer-written overview."""
