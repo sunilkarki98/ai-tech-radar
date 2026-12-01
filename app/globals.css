@@ -461,3 +461,31 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+.loading-page, .error-page {
+  width: min(760px, calc(100% - 40px));
+  min-height: 70vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.loading-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 13px; font-weight: 800; }
+.loading-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #354c5d; border-radius: 9px; color: var(--accent); }
+.loading-copy { display: grid; gap: 13px; margin: 60px 0 28px; }
+.loading-line, .loading-cards span { display: block; border-radius: 6px; background: linear-gradient(90deg, #151d25, #202c37, #151d25); background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+.loading-line-short { width: 145px; height: 9px; }
+.loading-line-title { width: min(530px, 85%); height: 48px; }
+.loading-line-body { width: min(420px, 70%); height: 12px; }
+.loading-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.loading-cards span { height: 145px; border: 1px solid var(--border); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.error-page { align-items: flex-start; }
+.error-kicker { color: var(--accent); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.error-page h1 { max-width: 600px; margin: 15px 0 8px; font-size: clamp(32px, 6vw, 54px); line-height: 1.08; letter-spacing: -.065em; }
+.error-page p { max-width: 480px; color: var(--muted); font-size: 13px; }
+.error-page button { display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; padding: 11px 14px; border: 1px solid #456176; border-radius: 7px; background: #17232d; color: var(--accent-strong); cursor: pointer; font-size: 11px; }
+@media (prefers-reduced-motion: reduce) {
+  .loading-line, .loading-cards span { animation: none; }
+}
