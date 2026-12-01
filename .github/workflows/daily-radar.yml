@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
 
       - name: Collect discoveries
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/collect.py
 
       - name: Save report
