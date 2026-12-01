@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 RETENTION_DAYS = 90
 WINDOWS = {"7d": 7, "30d": 30}
 UTC = timezone.utc
-DATE_RE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def canonical_github_url(value):
@@ -194,7 +194,7 @@ def write_trends(snapshots_dir, output_path, generated_at=None):
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     return report
