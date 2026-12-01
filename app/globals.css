@@ -433,20 +433,20 @@ button { color: inherit; }
   --line: #e2e6f0;
   --line-strong: #cbd2e2;
 
-  /* Brand actions use indigo; green is reserved for successful/healthy states. */
-  --green: #4f46e5;
-  --green-dark: #3730a3;
-  --green-soft: #eef2ff;
+  /* Purple is the primary brand colour; green remains reserved for successful/healthy states. */
+  --green: #7c3aed;
+  --green-dark: #5b21b6;
+  --green-soft: #f5f0ff;
 
-  --tone-new: #4f46e5;
-  --tone-new-soft: #eef2ff;
-  --tone-new-border: #c7d2fe;
+  --tone-new: #7c3aed;
+  --tone-new-soft: #f5f0ff;
+  --tone-new-border: #ddd6fe;
   --tone-emerging: #0f766e;
   --tone-emerging-soft: #ecfdf5;
   --tone-emerging-border: #99f6e4;
-  --tone-established: #7c3aed;
-  --tone-established-soft: #f5f3ff;
-  --tone-established-border: #ddd6fe;
+  --tone-established: #2563eb;
+  --tone-established-soft: #eff6ff;
+  --tone-established-border: #bfdbfe;
   --tone-active: #c2410c;
   --tone-active-soft: #fff7ed;
   --tone-active-border: #fed7aa;
@@ -480,21 +480,21 @@ body {
 }
 .brand-mark {
   border-color: #c7d2fe;
-  background: #eef2ff;
-  color: #4338ca;
+  background: #f5f0ff;
+  color: #6d28d9;
 }
 .header-nav a:hover,
 .text-link:hover {
-  color: #3730a3;
+  color: #5b21b6;
 }
 .header-nav .header-cta,
 .button-primary {
-  border-color: #4f46e5;
-  background: #4f46e5;
+  border-color: #7c3aed;
+  background: #7c3aed;
 }
 .header-nav .header-cta:hover,
 .button-primary:hover {
-  background: #3730a3;
+  background: #5b21b6;
 }
 
 /* Audience perspectives each have a recognisable colour. */
@@ -646,7 +646,7 @@ body {
 .signal-pill {
   border: 1px solid #c7d2fe;
   background: #eef2ff;
-  color: #3730a3;
+  color: #5b21b6;
   font: 650 11px/1.4 var(--sans);
 }
 .source-type-pill {
@@ -685,15 +685,15 @@ body {
   background: #f8f9fc;
   color: #3f4a62;
 }
-.discovery-links a { color: #4338ca; }
-.discovery-links a:hover { color: #312e81; }
+.discovery-links a { color: #6d28d9; }
+.discovery-links a:hover { color: #4c1d95; }
 .dashboard-search:focus-within,
 .dashboard-select:focus-within {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 13%);
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgb(124 58 237 / 14%);
 }
 .dashboard-search button,
-.filter-summary button { color: #4338ca; }
+.filter-summary button { color: #6d28d9; }
 .report-stamp-status { color: #15803d; }
 
 /* The landing page uses the same colour grammar for its three audiences. */
@@ -777,7 +777,7 @@ body {
   font-weight: 600;
 }
 .personal-stat-new {
-  border-top: 2px solid #6366f1 !important;
+  border-top: 2px solid #8b5cf6 !important;
 }
 .personal-stat-saved {
   border-top: 2px solid #0f766e !important;
@@ -816,7 +816,7 @@ body {
 .personal-radar-tab.is-active {
   border-color: #c7d2fe;
   background: #fff;
-  color: #3730a3;
+  color: #5b21b6;
   box-shadow: 0 1px 2px rgb(31 41 55 / 5%);
 }
 .personal-radar-tab:disabled {
@@ -831,7 +831,7 @@ body {
   padding: 0 5px;
   border-radius: 999px;
   background: #e8eaff;
-  color: #3730a3;
+  color: #5b21b6;
   font-size: 10px;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -871,7 +871,7 @@ body {
   border: 1px solid #c7d2fe;
   border-radius: 6px;
   background: #eef2ff;
-  color: #3730a3;
+  color: #5b21b6;
   cursor: pointer;
   font-size: 11.5px;
   font-weight: 700;
@@ -949,8 +949,8 @@ body {
   color: #fff;
 }
 .interest-option.is-selected .interest-option-check {
-  border-color: #4f46e5;
-  background: #4f46e5;
+  border-color: #7c3aed;
+  background: #7c3aed;
 }
 .interest-option-copy {
   min-width: 0;
@@ -1005,11 +1005,11 @@ body {
 }
 .interest-save-button {
   border: 1px solid #4f46e5;
-  background: #4f46e5;
+  background: #7c3aed;
   color: #fff;
 }
 .interest-save-button:hover:not(:disabled) {
-  background: #3730a3;
+  background: #5b21b6;
 }
 .interest-save-button:disabled {
   cursor: not-allowed;
@@ -1025,7 +1025,7 @@ body {
   border: 1px solid #c7d2fe;
   border-radius: 7px;
   background: #eef2ff;
-  color: #3730a3;
+  color: #5b21b6;
 }
 .new-items-review-bar > span {
   display: inline-flex;
@@ -1044,7 +1044,7 @@ body {
   border: 1px solid #c7d2fe;
   border-radius: 5px;
   background: #fff;
-  color: #3730a3;
+  color: #5b21b6;
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
@@ -1084,7 +1084,7 @@ body {
   border: 1px solid #c7d2fe;
   border-radius: 6px;
   background: #fff;
-  color: #3730a3;
+  color: #5b21b6;
   cursor: pointer;
   font-size: 11.5px;
   font-weight: 700;
@@ -1114,7 +1114,7 @@ body {
 .save-project-button:hover {
   border-color: #a5b4fc;
   background: #f5f6ff;
-  color: #3730a3;
+  color: #5b21b6;
 }
 .save-project-button.is-saved {
   border-color: #99f6e4;
@@ -1125,7 +1125,7 @@ body {
 .personal-radar-tab:focus-visible,
 .interest-option:focus-visible,
 .interest-save-button:focus-visible {
-  outline: 3px solid rgb(99 102 241 / 28%);
+  outline: 3px solid rgb(124 58 237 / 28%);
   outline-offset: 2px;
 }
 @media (max-width: 760px) {
@@ -1237,7 +1237,7 @@ body {
   border: 1px solid #c7d2fe;
   border-radius: 8px;
   background: #eef2ff;
-  color: #3730a3;
+  color: #5b21b6;
 }
 .saved-updates-toolbar > span {
   display: inline-flex;
@@ -1255,7 +1255,7 @@ body {
   border: 1px solid #c7d2fe;
   border-radius: 5px;
   background: #fff;
-  color: #3730a3;
+  color: #5b21b6;
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
@@ -1319,7 +1319,7 @@ body {
   text-decoration: none;
 }
 .saved-update-card h3 a:hover {
-  color: #4338ca;
+  color: #6d28d9;
 }
 .saved-update-card > p {
   margin: 0;
@@ -1356,7 +1356,7 @@ body {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #4338ca;
+  color: #6d28d9;
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
@@ -1395,4 +1395,62 @@ body {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+
+/* Readability pass: larger, higher-contrast discovery descriptions and metadata. */
+.discovery-description {
+  color: #25233a;
+  font-size: 16px;
+  line-height: 1.72;
+}
+.discovery-overview-label {
+  color: #4b3b65;
+  font-size: 13px;
+}
+.source-label {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.signal-pill,
+.source-type-pill {
+  font-size: 12px;
+  font-weight: 700;
+}
+.discovery-facts span {
+  color: #3f4658;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.card-evidence > summary {
+  color: #353047;
+  font-size: 14px;
+  font-weight: 700;
+}
+.card-evidence ul {
+  color: #424052;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.discovery-topics span {
+  color: #454052;
+  font-size: 12.5px;
+}
+.discovery-card-footer > span {
+  color: #505064;
+  font-size: 12px;
+}
+.discovery-links a {
+  color: #6d28d9;
+  font-size: 13px;
+}
+.discovery-links a:hover {
+  color: #4c1d95;
+}
+@media (max-width: 600px) {
+  .discovery-description { font-size: 16px; }
+  .discovery-facts span { font-size: 13px; }
+  .discovery-topics span { font-size: 12.5px; }
+  .discovery-card-footer > span { font-size: 12px; }
+  .discovery-links a { font-size: 13px; }
 }
