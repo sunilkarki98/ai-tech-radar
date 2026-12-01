@@ -321,7 +321,7 @@ def extract_readme_summary(markdown, limit=280):
         candidate = re.sub(r"\s+", " ", candidate).strip()
 
         if re.match(
-            r"^(new since|what'?s new|changelog|release notes|table of contents|contents|quick links|navigation|features|installation|getting started)\b",
+            r"^(new since|what'?s new|changelog|release notes|table of contents|contents|quick links|navigation|features|installation|getting started|see a feature you like|understand how it works|click here|read more)\b",
             candidate,
             re.IGNORECASE,
         ):
