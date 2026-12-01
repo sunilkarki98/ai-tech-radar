@@ -690,6 +690,16 @@ def _security_category_relevant(item, category):
     description = str(item.get("description") or "").casefold()
     primary = f"{title} {description}"
 
+    # Curated directories and tutorials can be useful resources, but this lane
+    # is for tools people can evaluate and use, not lists or learning articles.
+    resource_only_markers = (
+        "awesome list", "list of tools", "list of api", "list of apis",
+        "tutorial", "lessons to", "course", "homelab teaching",
+        "learn cloud security by building",
+    )
+    if any(marker in primary for marker in resource_only_markers):
+        return False
+
     rules = {
         "Recon & OSINT": (
             ("osint", "attack surface", "subdomain enumeration", "asset discovery",
@@ -702,11 +712,18 @@ def _security_category_relevant(item, category):
              "intrusion detection"),
             ("network", "packet", "traffic", "protocol", "security"),
         ),
+        "Wireless & device security": (
+            ("wireless security", "wifi security", "wireless assessment",
+             "wireless auditing", "wifi auditing", "wireless penetration testing",
+             "wifi penetration testing"),
+            ("wireless", "wifi", "wi fi", "802.11"),
+        ),
         "Web & API security": (
             ("web application security", "web app security", "web application scanner",
-             "web app scanner", "api security", "dast", "intercepting proxy",
-             "web vulnerability", "web proxy"),
-            ("web", "application", "http", "api", "security", "scanner", "proxy"),
+             "web app scanner", "web application", "web app", "api security",
+             "dast", "intercepting proxy", "web vulnerability", "web proxy"),
+            ("security", "vulnerabilit", "penetration", "scanner", "proxy",
+             "dast", "application security", "api security"),
         ),
         "Vulnerability assessment": (
             ("vulnerability scanner", "vulnerability scanning", "vulnerability assessment",
@@ -797,6 +814,7 @@ def security_tools():
     categories = [
         "Recon & OSINT",
         "Network discovery & analysis",
+        "Wireless & device security",
         "Web & API security",
         "Cloud & container security",
         "Code & dependency security",
@@ -810,8 +828,13 @@ def security_tools():
         "topic:cybersecurity",
         "topic:osint",
         "topic:network-security",
+        "topic:wireless-security",
         "topic:web-security",
+        "topic:owasp",
         "topic:devsecops",
+        '"network discovery" in:name,description,readme',
+        '"network protocol analyzer" in:name,description,readme',
+        "topic:reverse-engineering",
         '"digital forensics" in:name,description,readme',
     ]
     by_url = {}
