@@ -154,6 +154,19 @@ The project helps inspect how software works and trace behavior to lower-level c
         self.assertNotIn("简体中文", summary)
         self.assertNotIn("See a feature you like", summary)
 
+    def test_readme_summary_falls_back_past_product_marketing_prompts(self):
+        markdown = """# REA
+
+See a feature in an app that you want in your own product? Ask your agent to investigate it with REA.
+
+REA helps reverse engineer applications with agents, from app behavior down to native binaries.
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertIn("reverse engineer applications", summary.lower())
+        self.assertNotIn("See a feature", summary)
+        self.assertNotIn("Ask your agent", summary)
+
     def test_readme_summary_keeps_product_sentence_and_drops_community_navigation(self):
         markdown = """# REA
 
