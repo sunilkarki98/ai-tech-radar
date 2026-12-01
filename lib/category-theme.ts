@@ -16,7 +16,7 @@ export function getCategoryTone(category: string): CategoryTone {
 
   if (
     value.includes("security") || value.includes("ethical hacking") ||
-    value.includes("penetration testing") || value.includes("practice labs") ||
+    value.includes("penetration testing") || value.includes("practice labs") || value.includes("password") ||
     value.includes("osint") || value.includes("network discovery") ||
     value.includes("web & api") || value.includes("forensics") ||
     value.includes("threat detection") || value.includes("vulnerability assessment")
