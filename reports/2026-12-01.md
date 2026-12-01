@@ -1,19 +1,19 @@
 # AI Tech Radar — 2026-12-01
 
-> Automatically collected at 05:00 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
+> Automatically collected at 05:02 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
 
 > **Radar signal score (0–65)** combines recent activity (25), star adoption (20), fork activity (10), and repository completeness (10), with a 25-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.
 
 ## New AI projects (created in the last 30 days)
 
 ### [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm)
-*Signal score 50/65 · ★ 2,937 · Python · updated 2026-11-30*
+*Signal score 50/65 · ★ 2,938 · Python · updated 2026-11-30*
 Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.
 Project details: license: MIT · topics: ai, avx512, cpu-inference, edge-ai, gguf, inference-engine, llama-cpp, llm
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [XinaTian/MROffice](https://github.com/XinaTian/MROffice)
-*Signal score 46/65 · ★ 6,170 · TypeScript · updated 2026-11-26*
+*Signal score 46/65 · ★ 6,173 · TypeScript · updated 2026-11-26*
 MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor edits real Word, Excel and PowerPoint files with you; an MCP server lets Claude…
 Project details: license: AGPL-3.0 · topics: ai, ai-agent, claude-code, codex, copilot, cursor, document-editor, docx
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -56,28 +56,40 @@ Signals: activity: 14/25 · star adoption: 8/20 · fork activity: 3/10 · reposi
 
 ## Emerging AI projects (1–500 stars, active in the last 30 days)
 
-### [trustabl/agent-reliability-analyzer](https://github.com/trustabl/agent-reliability-analyzer)
-*Signal score 44/65 · ★ 94 · Go · updated 2026-12-01*
-Agent Reliability Analyzer: deterministic scanner that finds and fixes AI agent reliability failures
-Project details: license: Apache-2.0 · topics: adk, ag2, agents, ai, anthropic, autogen, claude, crewai
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 3/10 · repository completeness: 10/10
+### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
+*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
+2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
+Project details: topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
 
-### [merchantprotocol/sulla-desktop](https://github.com/merchantprotocol/sulla-desktop)
-*Signal score 40/65 · ★ 15 · TypeScript · updated 2026-12-01*
-Business-ready AI agent desktop app. Easy to install, free to run. Built with Electron and Lima VM.
-Project details: topics: ai, ai-agent, desktop-app, electron, llm
-Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 1/10 · repository completeness: 10/10
+### [AIAnytime/Project-WebSage](https://github.com/AIAnytime/Project-WebSage)
+*Signal score 41/65 · ★ 15 · Python · updated 2026-12-01*
+WebSage is an AI Engine that extracts content from any URL, generates summaries, and enables interaction using AI models. Choose between Closed Source (OpenAI) or Open Source (Ollama) for flexible summarization and conversation.
+Project details: license: MIT · topics: ai, chatbot, crawl, langchain, rag, scrap
+Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 2/10 · repository completeness: 10/10
 
-### [AIAnytime/agent-browser](https://github.com/AIAnytime/agent-browser)
-*Signal score 37/65 · ★ 24 · TypeScript · updated 2026-12-01*
-AI Agent-powered web browser: Agentic AI inside the browser.
-Project details: topics: agent, agentic, agenticai, agents, ai, aiagents, browser, rust
-Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 2/10 · repository completeness: 6/10
+### [m96-chan/ai_research_dashboard](https://github.com/m96-chan/ai_research_dashboard)
+*Signal score 39/65 · ★ 13 · Astro · updated 2026-12-01*
+AI Research Dashboard — Latest AI/ML papers, models, repos, trends & news, auto-updated every hour
+Project details: license: MIT · topics: ai, arxiv, astro, dashboard, github-trending, huggingface, machine-learning, rss
+Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 0/10 · repository completeness: 10/10
 
-### [nurockplayer/tachiko-work](https://github.com/nurockplayer/tachiko-work)
-*Signal score 37/65 · ★ 4 · Rust · updated 2026-12-01*
-Semantic workspace for structured data and computation: typed schemas, deterministic formulas/validation, semantic diff, Git-native review, and AI-native operations.
-Project details: license: Apache-2.0 · topics: ai, cli, data-validation, developer-tools, game-development, git, rust, semantic-data
+### [AdilShamim8/Agentic-RAG-Platform](https://github.com/AdilShamim8/Agentic-RAG-Platform)
+*Signal score 38/65 · ★ 9 · Python · updated 2026-12-01*
+A reproducible, evaluated, secured, observable, and deployable Agentic Retrieval-Augmented Generation (RAG) platform for continuously changing organizational knowledge.
+Project details: license: MIT · topics: agent, ai, artificial-intelligence, llm, multimodal-rag, rag, rag-chatbot, rag-pipeline
+Signals: activity: 25/25 · star adoption: 3/20 · fork activity: 0/10 · repository completeness: 10/10
+
+### [NaNhkNaN/trama](https://github.com/NaNhkNaN/trama)
+*Signal score 38/65 · ★ 9 · JavaScript · updated 2026-12-01*
+trama – Agents don't need frameworks. They need a runtime.
+Project details: license: MIT · topics: agent, agentic, ai, ai-agents, ai-coding, anthropic, cli, code-generation
+Signals: activity: 25/25 · star adoption: 3/20 · fork activity: 0/10 · repository completeness: 10/10
+
+### [A220man/sentinel-engine-ryan-vo](https://github.com/A220man/sentinel-engine-ryan-vo)
+*Signal score 37/65 · ★ 2 · Python · updated 2026-12-01*
+Ryan Vo | Work in progress: sentinel-engine-ryan-vo
+Project details: topics: ai, artificial-intelligence, fastapi, machine-learning, python, react, typescript
 Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
 
 ### [ALANDVO/lumen-station-alan-vo](https://github.com/ALANDVO/lumen-station-alan-vo)
@@ -85,18 +97,6 @@ Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · reposi
 Alan Vo | Work in progress: lumen-station-alan-vo
 Project details: license: MIT · topics: ai, artificial-intelligence, fastapi, machine-learning, python, react, typescript
 Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
-
-### [nia-teams/cloud-agent](https://github.com/nia-teams/cloud-agent)
-*Signal score 37/65 · ★ 2 · TypeScript · updated 2026-12-01*
-TypeScript agent runtime and multi-protocol LLM clients for multi-replica cloud services.
-Project details: license: MIT · topics: agent, ai, anthropic, deepseek, gemini, llm, multi-replica, openai
-Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
-
-### [robeertm/DocuSort](https://github.com/robeertm/DocuSort)
-*Signal score 36/65 · ★ 1 · Python · updated 2026-12-01*
-Self-hosted document organiser and household finance tracker — OCR, AI filing, receipts line by line, bank statements, fixed costs. Written with AI.
-Project details: topics: ai, bank-statements, dms, docker, document-management, fastapi, home-server, llm
-Signals: activity: 25/25 · star adoption: 1/20 · fork activity: 0/10 · repository completeness: 10/10
 
 ### [securezeron/cve_reports](https://github.com/securezeron/cve_reports)
 *Signal score 30/65 · ★ 4 · Not listed · updated 2026-12-01*
@@ -107,7 +107,7 @@ Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · reposi
 ## Established AI projects (1,000+ stars)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,053 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 485,056 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
@@ -156,12 +156,6 @@ Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repos
 
 ## Recently active AI projects (updated in the last 30 days)
 
-### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,053 · TypeScript · updated 2026-12-01*
-Reverse engineer anything with agents, from app behavior down to native binaries.
-Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
-Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
-
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
 *Signal score 60/65 · ★ 395,490 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
@@ -169,7 +163,7 @@ Project details: license: MIT · topics: ai, assistant, crustacean, molty, openc
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [langgenius/dify](https://github.com/langgenius/dify)
-*Signal score 59/65 · ★ 162,196 · Python · updated 2026-12-01*
+*Signal score 59/65 · ★ 162,197 · Python · updated 2026-12-01*
 Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
 Project details: topics: agent, agentic-ai, agentic-framework, agentic-workflow, ai, automation, claude, deepseek
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -181,7 +175,7 @@ Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scra
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
-*Signal score 57/65 · ★ 85,256 · TypeScript · updated 2026-12-01*
+*Signal score 57/65 · ★ 85,257 · TypeScript · updated 2026-12-01*
 The best way to control Claude Code, Codex and more from any computer or phone
 Project details: license: MIT · topics: agent-orchestration, agents, ai, chatgpt, claude, claude-code, code, vibe-coding
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -198,6 +192,12 @@ Agent Reliability Analyzer: deterministic scanner that finds and fixes AI agent 
 Project details: license: Apache-2.0 · topics: adk, ag2, agents, ai, anthropic, autogen, claude, crewai
 Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 3/10 · repository completeness: 10/10
 
+### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
+*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
+2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
+Project details: topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+
 ### [AIAnytime/agent-browser](https://github.com/AIAnytime/agent-browser)
 *Signal score 37/65 · ★ 24 · TypeScript · updated 2026-12-01*
 AI Agent-powered web browser: Agentic AI inside the browser.
@@ -207,7 +207,7 @@ Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 2/10 · reposi
 ## Recently active watchlist (pushed in the last 7 days)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,053 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 485,056 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
@@ -318,20 +318,20 @@ Paste a schema, get a plain text ontology file
 
 ## Highest-scoring repository signals
 
-1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 485,053 stars
+1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 485,056 stars
 2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,490 stars
 3. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,651 stars
 4. [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) — **59/65** · 188,238 stars
 5. [f/prompts.chat](https://github.com/f/prompts.chat) — **59/65** · 178,975 stars
-6. [langgenius/dify](https://github.com/langgenius/dify) — **59/65** · 162,196 stars
+6. [langgenius/dify](https://github.com/langgenius/dify) — **59/65** · 162,197 stars
 7. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 213,898 stars
-8. [pingdotgg/t3code](https://github.com/pingdotgg/t3code) — **57/65** · 85,256 stars
+8. [pingdotgg/t3code](https://github.com/pingdotgg/t3code) — **57/65** · 85,257 stars
 9. [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) — **56/65** · 267,346 stars
 10. [obra/superpowers](https://github.com/obra/superpowers) — **55/65** · 330,979 stars
 
 ---
 
-**Collected:** 40 unique items · **Sources unavailable:** 0
+**Collected:** 42 unique items · **Sources unavailable:** 0
 
 ## How to evaluate a discovery
 1. Developers: inspect the documentation, license, maintenance, and integration fit.
