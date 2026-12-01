@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 from scripts.collect import (
     build_audience_evidence,
     agent_ecosystem,
+    security_tools,
     clean,
     get_json,
     github_latest_release,
@@ -98,6 +99,45 @@ class CollectorHelpersTests(unittest.TestCase):
         for category, item in valid:
             with self.subTest(category=category, title=item["title"]):
                 self.assertTrue(_agent_category_relevant(item, category))
+
+    @patch("scripts.collect.github_repos")
+    def test_security_tools_collects_and_classifies_relevant_projects(self, mocked_repos):
+        from scripts.collect import _security_category_relevant
+
+        categories = [
+            ("Recon & OSINT", "osint-kit", "Open-source intelligence tooling for domain and asset discovery."),
+            ("Network discovery & analysis", "netwatch", "A network protocol analyzer and packet capture utility."),
+            ("Web & API security", "web-audit", "An open-source web application security scanner for HTTP apps."),
+            ("Vulnerability assessment", "vuln-scan", "A vulnerability scanner for network and application assets."),
+            ("Code & dependency security", "code-audit", "Static application security testing and secret scanning for code."),
+            ("Cloud & container security", "cloud-guard", "Cloud security posture and Kubernetes misconfiguration scanner."),
+            ("Digital forensics & reverse engineering", "forensics", "Digital forensics and memory analysis for incident response."),
+            ("Threat detection & monitoring", "sentinel", "An open-source SIEM for security monitoring and threat detection."),
+        ]
+        def repo(name, category, description):
+            return {
+                "title": f"owner/{name}", "url": f"https://github.com/owner/{name}",
+                "category": category, "description": description, "score": 20,
+                "updated": "2026-12-01", "stars": 100, "topics": [],
+            }
+
+        mocked_repos.side_effect = [
+            [repo(name, "Security & Ethical Hacking", description)]
+            for _, name, description in categories
+        ] + [[] for _ in range(8)]
+
+        results = security_tools()
+        self.assertEqual(len(results), 8)
+        self.assertEqual(mocked_repos.call_count, 16)
+        self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
+        self.assertTrue(all(item["security_ecosystem"] for item in results))
+
+        false_positive = {
+            "title": "internship-list",
+            "description": "A list of security internships and graduate roles.",
+            "topics": ["cybersecurity"],
+        }
+        self.assertFalse(_security_category_relevant(false_positive, "Vulnerability assessment"))
 
     def test_parse_datetime_normalizes_z_timestamp(self):
         parsed = parse_datetime("2026-12-01T10:30:00Z")
