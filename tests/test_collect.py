@@ -28,23 +28,61 @@ NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
 class CollectorHelpersTests(unittest.TestCase):
 
     @patch("scripts.collect.github_repos")
-    def test_agent_ecosystem_collects_roles_and_deduplicates(self, mocked_repos):
+    def test_agent_ecosystem_collects_relevant_roles_and_deduplicates(self, mocked_repos):
+        def repo(name, category, description, topics):
+            return {
+                "title": f"owner/{name}", "url": f"https://github.com/owner/{name}",
+                "category": category, "description": description, "score": 10,
+                "updated": "2026-12-01", "stars": 10, "topics": topics,
+            }
+
         mocked_repos.side_effect = [
-            [{"title": "owner/skill", "url": "https://github.com/owner/skill", "category": "Agent skills", "score": 10, "updated": "2026-12-01", "stars": 10, "topics": ["skills"]}],
-            [{"title": "owner/framework", "url": "https://github.com/owner/framework", "category": "Agent frameworks", "score": 20, "updated": "2026-12-01", "stars": 20, "topics": ["agents"]}],
-            [{"title": "owner/tool", "url": "https://github.com/owner/tool", "category": "Agent tools & integrations", "score": 15, "updated": "2026-12-01", "stars": 15, "topics": ["tools"]}],
-            [{"title": "owner/mcp", "url": "https://github.com/owner/mcp", "category": "MCP servers & integrations", "score": 12, "updated": "2026-12-01", "stars": 12, "topics": ["mcp"]}],
-            [{"title": "owner/shared", "url": "https://github.com/owner/shared", "category": "Agent memory & retrieval", "score": 11, "updated": "2026-12-01", "stars": 11, "topics": ["memory"]}],
-            [{"title": "owner/shared", "url": "https://github.com/owner/shared", "category": "Agent evaluation & observability", "score": 11, "updated": "2026-12-01", "stars": 11, "topics": ["evaluation"]}],
+            [repo("skill-library", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
+            [repo("framework", "Agent frameworks", "A framework for building and orchestrating autonomous agents.", ["ai-agents"])],
+            [repo("toolkit", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
+            [repo("mcp-server", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
+            [repo("shared", "Agent memory & retrieval", "Long-term memory and retrieval for LLM agents.", ["agent-memory"])],
+            [
+                repo("shared", "Agent evaluation & observability", "Evaluation and tracing for LLM agents.", ["agent-evaluation"]),
+                repo("internships", "Agent evaluation & observability", "A list of internships and new graduate jobs.", ["jobs"]),
+            ],
         ]
         results = agent_ecosystem()
         self.assertEqual(len(results), 5)
         shared = next(item for item in results if item["url"].endswith("/shared"))
         self.assertEqual(shared["category"], "Agent memory & retrieval")
         self.assertIn("Agent evaluation & observability", shared["categories"])
-        self.assertEqual(set(shared["topics"]), {"memory", "evaluation"})
+        self.assertEqual(set(shared["topics"]), {"agent-memory", "agent-evaluation"})
         self.assertTrue(all(item["agent_ecosystem"] for item in results))
+        self.assertFalse(any(item["url"].endswith("/internships") for item in results))
         self.assertEqual(mocked_repos.call_count, 6)
+
+    def test_agent_category_validation_rejects_keyword_false_positives(self):
+        from scripts.collect import _agent_category_relevant
+
+        irrelevant = [
+            ("Agent evaluation & observability", {"title": "jobs/internships", "description": "Internship and new graduate job listings.", "topics": ["jobs"]}),
+            ("Agent frameworks", {"title": "tools/free-proxy-list", "description": "A list of public HTTP proxies.", "topics": ["proxy"]}),
+            ("Agent tools & integrations", {"title": "health/dashboard", "description": "A personal health dashboard.", "topics": ["health"]}),
+        ]
+        for category, item in irrelevant:
+            with self.subTest(category=category, title=item["title"]):
+                self.assertFalse(_agent_category_relevant(item, category))
+
+    def test_agent_category_validation_accepts_real_component_descriptions(self):
+        from scripts.collect import _agent_category_relevant
+
+        valid = [
+            ("Agent skills", {"title": "agent-skills", "description": "Reusable skills for Claude and other AI agents.", "topics": []}),
+            ("Agent frameworks", {"title": "langgraph", "description": "Build stateful, multi-agent applications with an orchestration framework.", "topics": []}),
+            ("Agent tools & integrations", {"title": "browser-toolkit", "description": "Browser use and tool calling for LLM agents.", "topics": []}),
+            ("MCP servers & integrations", {"title": "filesystem-mcp-server", "description": "A server implementing the Model Context Protocol.", "topics": []}),
+            ("Agent memory & retrieval", {"title": "memory-kit", "description": "Long-term memory and retrieval for LLM agents.", "topics": []}),
+            ("Agent evaluation & observability", {"title": "agent-evals", "description": "Evaluation, tracing and observability for AI agents.", "topics": []}),
+        ]
+        for category, item in valid:
+            with self.subTest(category=category, title=item["title"]):
+                self.assertTrue(_agent_category_relevant(item, category))
 
 
     def test_parse_datetime_normalizes_z_timestamp(self):
