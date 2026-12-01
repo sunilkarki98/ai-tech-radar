@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "collected_at": "2026-12-01T03:29:20.888957+00:00",
+  "collected_at": "2026-12-01T03:37:30.361119+00:00",
   "total": 33,
   "sources_unavailable": [],
   "score_max": 65,
@@ -24,8 +24,8 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 484986,
-      "forks": 117584,
+      "stars": 484989,
+      "forks": 117588,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -52,17 +52,37 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 1122,
+      "open_issues_count": 1123,
       "homepage": "https://rea.tools",
       "created": "2026-04-14",
       "updated": "2026-12-01",
       "created_at": "2026-04-14T00:51:32Z",
-      "pushed_at": "2026-12-01T03:29:08Z",
+      "pushed_at": "2026-12-01T03:31:28Z",
       "default_branch": "main",
-      "meta": "★ 484,986 · TypeScript · updated 2026-12-01",
+      "meta": "★ 484,989 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 1123"
+        ],
+        "founders": [
+          "Community signals: 484,989 stars and 117,588 forks",
+          "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "Primary source: https://github.com/morluto/rea",
+          "Project/demo homepage: https://rea.tools",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ]
     },
@@ -85,7 +105,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 395489,
+      "stars": 395488,
       "forks": 83042,
       "language": "TypeScript",
       "license": "MIT",
@@ -100,16 +120,38 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 9524,
+      "open_issues_count": 9522,
       "homepage": "https://openclaw.ai",
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T03:28:42Z",
+      "pushed_at": "2026-12-01T03:36:55Z",
       "default_branch": "main",
-      "meta": "★ 395,489 · TypeScript · updated 2026-12-01",
+      "meta": "★ 395,488 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 9522"
+        ],
+        "founders": [
+          "Community signals: 395,488 stars and 83,042 forks",
+          "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+          "Primary source: https://github.com/openclaw/openclaw",
+          "Project/demo homepage: https://openclaw.ai",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
+        "Recently active projects",
         "Recently active watchlist"
       ]
     },
@@ -132,7 +174,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 212646,
+      "stars": 212647,
       "forks": 61711,
       "language": "TypeScript",
       "license": "NOASSERTION",
@@ -167,7 +209,28 @@
       "created_at": "2019-06-22T09:24:21Z",
       "pushed_at": "2026-12-01T03:00:41Z",
       "default_branch": "master",
-      "meta": "★ 212,646 · TypeScript · updated 2026-12-01",
+      "meta": "★ 212,647 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 1344"
+        ],
+        "founders": [
+          "Community signals: 212,647 stars and 61,711 forks",
+          "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+          "Primary source: https://github.com/n8n-io/n8n",
+          "Project/demo homepage: https://n8n.io",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -219,6 +282,27 @@
       "pushed_at": "2026-12-01T03:10:39Z",
       "default_branch": "master",
       "meta": "★ 188,236 · Python · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 827"
+        ],
+        "founders": [
+          "Community signals: 188,236 stars and 45,817 forks",
+          "Explore adjacent areas: agentic-ai, agents, ai, artificial-intelligence, autonomous-agents, claude",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+          "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
+          "Project/demo homepage: https://agpt.co",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -277,6 +361,27 @@
       "pushed_at": "2026-11-30T03:15:19Z",
       "default_branch": "main",
       "meta": "★ 178,972 · MDX · updated 2026-11-30",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: MDX",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-11-30",
+          "Open issues: 103"
+        ],
+        "founders": [
+          "Community signals: 178,972 stars and 22,790 forks",
+          "Explore adjacent areas: ai, artificial-intelligence, awesome-list, chatgpt, chatgpt-prompts, claude",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+          "Primary source: https://github.com/f/prompts.chat",
+          "Project/demo homepage: https://prompts.chat",
+          "Date to verify in coverage: 2026-11-30",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -301,7 +406,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 213860,
+      "stars": 213864,
       "forks": 11374,
       "language": "TypeScript",
       "license": "AGPL-3.0",
@@ -335,16 +440,37 @@
       "created_at": "2024-04-15T21:02:29Z",
       "pushed_at": "2026-12-01T02:21:04Z",
       "default_branch": "main",
-      "meta": "★ 213,860 · TypeScript · updated 2026-12-01",
+      "meta": "★ 213,864 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 850"
+        ],
+        "founders": [
+          "Community signals: 213,864 stars and 11,374 forks",
+          "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "Primary source: https://github.com/firecrawl/firecrawl",
+          "Project/demo homepage: https://firecrawl.dev",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
       ]
     },
     {
-      "title": "pingdotgg/t3code",
-      "url": "https://github.com/pingdotgg/t3code",
-      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
       "category": "Recently active projects",
       "score": 57,
       "signals": [
@@ -360,30 +486,123 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 85182,
-      "forks": 14892,
+      "stars": 91365,
+      "forks": 14205,
       "language": "TypeScript",
-      "license": "MIT",
+      "license": "AGPL-3.0",
       "topics": [
-        "agent-orchestration",
-        "agents",
+        "agent",
         "ai",
-        "chatgpt",
-        "claude",
-        "claude-code",
-        "code",
-        "vibe-coding"
+        "dashboard",
+        "gemini-cli-extension",
+        "geopolitics",
+        "mcp",
+        "mcp-server",
+        "monitoring",
+        "news",
+        "opensource",
+        "osint",
+        "palantir",
+        "situation"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 3987,
-      "homepage": "https://t3.codes",
-      "created": "2026-02-08",
+      "open_issues_count": 328,
+      "homepage": "https://worldmonitor.app",
+      "created": "2026-01-08",
       "updated": "2026-12-01",
-      "created_at": "2026-02-08T23:46:22Z",
-      "pushed_at": "2026-12-01T03:29:10Z",
+      "created_at": "2026-01-08T17:26:06Z",
+      "pushed_at": "2026-12-01T03:36:52Z",
       "default_branch": "main",
-      "meta": "★ 85,182 · TypeScript · updated 2026-12-01"
+      "meta": "★ 91,365 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 328"
+        ],
+        "founders": [
+          "Community signals: 91,365 stars and 14,205 forks",
+          "Explore adjacent areas: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
+          "Primary source: https://github.com/koala73/worldmonitor",
+          "Project/demo homepage: https://worldmonitor.app",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "Fission-AI/OpenSpec",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "description": "Spec-driven development (SDD) for AI coding assistants.",
+      "category": "Recently active projects",
+      "score": 57,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 76104,
+      "forks": 5223,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "context-engineering",
+        "engineering",
+        "planning",
+        "prd",
+        "sdd",
+        "sdlc",
+        "spec",
+        "spec-driven-development",
+        "specification"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 215,
+      "homepage": "https://openspec.dev/",
+      "created": "2025-08-05",
+      "updated": "2026-12-01",
+      "created_at": "2025-08-05T10:37:45Z",
+      "pushed_at": "2026-12-01T03:33:10Z",
+      "default_branch": "main",
+      "meta": "★ 76,104 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 215"
+        ],
+        "founders": [
+          "Community signals: 76,104 stars and 5,223 forks",
+          "Explore adjacent areas: ai, context-engineering, engineering, planning, prd, sdd",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Spec-driven development (SDD) for AI coding assistants.",
+          "Primary source: https://github.com/Fission-AI/OpenSpec",
+          "Project/demo homepage: https://openspec.dev/",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "NousResearch/hermes-agent",
@@ -404,8 +623,8 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 267318,
-      "forks": 60805,
+      "stars": 267323,
+      "forks": 60803,
       "language": "Python",
       "license": "MIT",
       "topics": [
@@ -430,9 +649,30 @@
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T03:27:11Z",
+      "pushed_at": "2026-12-01T03:37:14Z",
       "default_branch": "main",
-      "meta": "★ 267,318 · Python · updated 2026-12-01",
+      "meta": "★ 267,323 · Python · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 54194"
+        ],
+        "founders": [
+          "Community signals: 267,323 stars and 60,803 forks",
+          "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The agent that grows with you",
+          "Primary source: https://github.com/NousResearch/hermes-agent",
+          "Project/demo homepage: https://hermes-agent.nousresearch.com",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active projects",
@@ -440,108 +680,78 @@
       ]
     },
     {
-      "title": "obra/superpowers",
-      "url": "https://github.com/obra/superpowers",
-      "description": "An agentic skills framework & software development methodology that works.",
-      "category": "Established AI projects",
-      "score": 55,
-      "signals": [
-        "activity: 20/25",
-        "star adoption: 18/20",
-        "fork activity: 7/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 20,
-        "adoption": 18,
-        "fork_activity": 7,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 330940,
-      "forks": 29493,
-      "language": "Shell",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "brainstorming",
-        "coding",
-        "obra",
-        "sdlc",
-        "skills",
-        "subagent-driven-development",
-        "superpowers"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 378,
-      "homepage": null,
-      "created": "2025-10-09",
-      "updated": "2026-11-28",
-      "created_at": "2025-10-09T19:45:18Z",
-      "pushed_at": "2026-11-28T05:13:56Z",
-      "default_branch": "main",
-      "meta": "★ 330,940 · Shell · updated 2026-11-28",
-      "categories": [
-        "Established AI projects",
-        "Recently active watchlist"
-      ]
-    },
-    {
-      "title": "BaaRai/ARTEX",
-      "url": "https://github.com/BaaRai/ARTEX",
-      "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "title": "ClickHouse/ClickHouse",
+      "url": "https://github.com/ClickHouse/ClickHouse",
+      "description": "ClickHouse® is a real-time analytics database management system",
       "category": "Recently active projects",
-      "score": 55,
+      "score": 56,
       "signals": [
         "activity: 25/25",
-        "star adoption: 14/20",
+        "star adoption: 15/20",
         "fork activity: 6/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 14,
+        "adoption": 15,
         "fork_activity": 6,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 27132,
-      "forks": 9813,
-      "language": "Go",
-      "license": "AGPL-3.0",
+      "stars": 51267,
+      "forks": 9353,
+      "language": "C++",
+      "license": "Apache-2.0",
       "topics": [
         "ai",
-        "ai-agents",
-        "artex",
-        "autonomous-agents",
-        "bug-bounty",
-        "docker",
-        "golang",
-        "linux",
-        "llm",
-        "mcp",
-        "nextjs",
-        "penetration-testing",
-        "pentest",
-        "postgresql",
-        "rea",
-        "red-team",
-        "security",
-        "security-automation",
-        "sqlite",
-        "typescript"
+        "analytics",
+        "big-data",
+        "clickhouse",
+        "cloud-native",
+        "cpp",
+        "database",
+        "dbms",
+        "distributed",
+        "embedded",
+        "hacktoberfest",
+        "lakehouse",
+        "mpp",
+        "olap",
+        "rust",
+        "self-hosted",
+        "sql"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 67,
-      "homepage": null,
-      "created": "2026-10-08",
+      "open_issues_count": 9626,
+      "homepage": "https://clickhouse.com",
+      "created": "2016-06-02",
       "updated": "2026-12-01",
-      "created_at": "2026-10-08T21:14:39Z",
-      "pushed_at": "2026-12-01T03:28:03Z",
-      "default_branch": "main",
-      "meta": "★ 27,132 · Go · updated 2026-12-01"
+      "created_at": "2016-06-02T08:28:18Z",
+      "pushed_at": "2026-12-01T03:33:26Z",
+      "default_branch": "master",
+      "meta": "★ 51,267 · C++ · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: C++",
+          "License: Apache-2.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 9626"
+        ],
+        "founders": [
+          "Community signals: 51,267 stars and 9,353 forks",
+          "Explore adjacent areas: ai, analytics, big-data, clickhouse, cloud-native, cpp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: ClickHouse® is a real-time analytics database management system",
+          "Primary source: https://github.com/ClickHouse/ClickHouse",
+          "Project/demo homepage: https://clickhouse.com",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     }
   ],
   "score_note": "Signal score 0–65 combines activity (25), star adoption (20), fork activity (10), and repository completeness (10), less an archived/disabled penalty (25). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
@@ -573,7 +783,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 2925,
+          "stars": 2927,
           "forks": 299,
           "language": "Python",
           "license": "MIT",
@@ -608,7 +818,26 @@
           "created_at": "2026-11-13T12:45:59Z",
           "pushed_at": "2026-11-30T13:38:27Z",
           "default_branch": "main",
-          "meta": "★ 2,925 · Python · updated 2026-11-30"
+          "meta": "★ 2,927 · Python · updated 2026-11-30",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-11-30",
+              "Open issues: 17"
+            ],
+            "founders": [
+              "Community signals: 2,927 stars and 299 forks",
+              "Explore adjacent areas: ai, avx512, cpu-inference, edge-ai, gguf, inference-engine",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
+              "Primary source: https://github.com/opensetlabs/openset-llm",
+              "Date to verify in coverage: 2026-11-30",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "XinaTian/MROffice",
@@ -629,7 +858,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 6139,
+          "stars": 6143,
           "forks": 465,
           "language": "TypeScript",
           "license": "AGPL-3.0",
@@ -664,7 +893,28 @@
           "created_at": "2026-11-10T17:54:07Z",
           "pushed_at": "2026-11-26T23:12:00Z",
           "default_branch": "main",
-          "meta": "★ 6,139 · TypeScript · updated 2026-11-26"
+          "meta": "★ 6,143 · TypeScript · updated 2026-11-26",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: AGPL-3.0",
+              "Latest activity date: 2026-11-26",
+              "Open issues: 2"
+            ],
+            "founders": [
+              "Community signals: 6,143 stars and 465 forks",
+              "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor…",
+              "Primary source: https://github.com/XinaTian/MROffice",
+              "Project/demo homepage: https://mroffice.ai",
+              "Date to verify in coverage: 2026-11-26",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "chunkbuffer/gemma-3-local-ai-win64",
@@ -714,7 +964,26 @@
           "created_at": "2026-11-30T02:41:13Z",
           "pushed_at": "2026-11-30T02:41:36Z",
           "default_branch": "main",
-          "meta": "★ 619 · Python · updated 2026-11-30"
+          "meta": "★ 619 · Python · updated 2026-11-30",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-11-30",
+              "Open issues: 0"
+            ],
+            "founders": [
+              "Community signals: 619 stars and 17 forks",
+              "Explore adjacent areas: ai, desktop, download, free, gemma, gemma-3-local-ai",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Gemma 3, Gemma 3 Download Free Windows x64, Gemma 3 Pro Portable Setup Studio Edition, Gemma 3 Local AI",
+              "Primary source: https://github.com/chunkbuffer/gemma-3-local-ai-win64",
+              "Date to verify in coverage: 2026-11-30",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "thesysdev/opendashboards",
@@ -755,7 +1024,28 @@
           "created_at": "2026-11-06T18:37:17Z",
           "pushed_at": "2026-11-30T20:18:59Z",
           "default_branch": "main",
-          "meta": "★ 536 · TypeScript · updated 2026-11-30"
+          "meta": "★ 536 · TypeScript · updated 2026-11-30",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-11-30",
+              "Open issues: 2"
+            ],
+            "founders": [
+              "Community signals: 536 stars and 65 forks",
+              "Explore adjacent areas: ai, analytics, claude, dashboard, dashboards",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Open Source Claude Dashboards",
+              "Primary source: https://github.com/thesysdev/opendashboards",
+              "Project/demo homepage: https://opendashboards.com",
+              "Date to verify in coverage: 2026-11-30",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "google-deepmind/robotics-antigravity-plugin",
@@ -796,7 +1086,28 @@
           "created_at": "2026-11-16T18:50:28Z",
           "pushed_at": "2026-11-25T02:50:22Z",
           "default_branch": "main",
-          "meta": "★ 474 · Python · updated 2026-11-25"
+          "meta": "★ 474 · Python · updated 2026-11-25",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: Apache-2.0",
+              "Latest activity date: 2026-11-25",
+              "Open issues: 8"
+            ],
+            "founders": [
+              "Community signals: 474 stars and 45 forks",
+              "Explore adjacent areas: ai, antigravity, gemini, mujoco, robotics",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+              "Primary source: https://github.com/google-deepmind/robotics-antigravity-plugin",
+              "Project/demo homepage: https://deepmind.google/models/gemini-robotics/",
+              "Date to verify in coverage: 2026-11-25",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "TIGER-AI-Lab/WebsiteBench",
@@ -852,7 +1163,28 @@
           "created_at": "2026-11-04T12:58:50Z",
           "pushed_at": "2026-11-17T08:54:35Z",
           "default_branch": "main",
-          "meta": "★ 866 · Python · updated 2026-11-17"
+          "meta": "★ 866 · Python · updated 2026-11-17",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: Apache-2.0",
+              "Latest activity date: 2026-11-17",
+              "Open issues: 104"
+            ],
+            "founders": [
+              "Community signals: 866 stars and 56 forks",
+              "Explore adjacent areas: agent-evaluation, ai, ai-agents, benchmark, benchmarking, browser-automation",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Can AI agents rebuild websites through browser exploration?",
+              "Primary source: https://github.com/TIGER-AI-Lab/WebsiteBench",
+              "Project/demo homepage: https://website-bench.com/",
+              "Date to verify in coverage: 2026-11-17",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "beiwocaishijia/gezhi-sheets",
@@ -894,7 +1226,26 @@
           "created_at": "2026-11-09T03:29:23Z",
           "pushed_at": "2026-11-18T03:42:47Z",
           "default_branch": "master",
-          "meta": "★ 606 · JavaScript · updated 2026-11-18"
+          "meta": "★ 606 · JavaScript · updated 2026-11-18",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: JavaScript",
+              "License: MIT",
+              "Latest activity date: 2026-11-18",
+              "Open issues: 0"
+            ],
+            "founders": [
+              "Community signals: 606 stars and 203 forks",
+              "Explore adjacent areas: ai, deepseek, javascript, kimi, qwen, spreadsheet",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: 格知 AI · Gezhi Sheets｜让表格听懂你的话。支持 GLM、Kimi、豆包、DeepSeek、Qwen 的本地 AI 表格助手。",
+              "Primary source: https://github.com/beiwocaishijia/gezhi-sheets",
+              "Date to verify in coverage: 2026-11-18",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "mrhlaingbwardev/agentic-hacking-skills",
@@ -940,7 +1291,26 @@
           "created_at": "2026-11-01T04:00:04Z",
           "pushed_at": "2026-11-01T06:16:19Z",
           "default_branch": "main",
-          "meta": "★ 330 · JavaScript · updated 2026-11-01"
+          "meta": "★ 330 · JavaScript · updated 2026-11-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: JavaScript",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-11-01",
+              "Open issues: 3"
+            ],
+            "founders": [
+              "Community signals: 330 stars and 47 forks",
+              "Explore adjacent areas: agents, ai, automation, hacking, mcp, opencode",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: AI-Powered Web Security & Automation - Official bonus skills, agents & MCP configs for the 'Agentic Hacking' ebook (28 SKILL.md templates)",
+              "Primary source: https://github.com/mrhlaingbwardev/agentic-hacking-skills",
+              "Date to verify in coverage: 2026-11-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         }
       ]
     },
@@ -966,8 +1336,8 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 484986,
-          "forks": 117584,
+          "stars": 484989,
+          "forks": 117588,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -994,17 +1364,37 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 1122,
+          "open_issues_count": 1123,
           "homepage": "https://rea.tools",
           "created": "2026-04-14",
           "updated": "2026-12-01",
           "created_at": "2026-04-14T00:51:32Z",
-          "pushed_at": "2026-12-01T03:29:08Z",
+          "pushed_at": "2026-12-01T03:31:28Z",
           "default_branch": "main",
-          "meta": "★ 484,986 · TypeScript · updated 2026-12-01",
+          "meta": "★ 484,989 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 1123"
+            ],
+            "founders": [
+              "Community signals: 484,989 stars and 117,588 forks",
+              "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Reverse engineer anything with agents, from app behavior down to native binaries.",
+              "Primary source: https://github.com/morluto/rea",
+              "Project/demo homepage: https://rea.tools",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
-            "Recently active projects",
             "Recently active watchlist"
           ]
         },
@@ -1027,7 +1417,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395489,
+          "stars": 395488,
           "forks": 83042,
           "language": "TypeScript",
           "license": "MIT",
@@ -1042,16 +1432,38 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9524,
+          "open_issues_count": 9522,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T03:28:42Z",
+          "pushed_at": "2026-12-01T03:36:55Z",
           "default_branch": "main",
-          "meta": "★ 395,489 · TypeScript · updated 2026-12-01",
+          "meta": "★ 395,488 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 9522"
+            ],
+            "founders": [
+              "Community signals: 395,488 stars and 83,042 forks",
+              "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+              "Primary source: https://github.com/openclaw/openclaw",
+              "Project/demo homepage: https://openclaw.ai",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
+            "Recently active projects",
             "Recently active watchlist"
           ]
         },
@@ -1074,7 +1486,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 212646,
+          "stars": 212647,
           "forks": 61711,
           "language": "TypeScript",
           "license": "NOASSERTION",
@@ -1109,7 +1521,28 @@
           "created_at": "2019-06-22T09:24:21Z",
           "pushed_at": "2026-12-01T03:00:41Z",
           "default_branch": "master",
-          "meta": "★ 212,646 · TypeScript · updated 2026-12-01",
+          "meta": "★ 212,647 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 1344"
+            ],
+            "founders": [
+              "Community signals: 212,647 stars and 61,711 forks",
+              "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+              "Primary source: https://github.com/n8n-io/n8n",
+              "Project/demo homepage: https://n8n.io",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
             "Recently active watchlist"
@@ -1161,6 +1594,27 @@
           "pushed_at": "2026-12-01T03:10:39Z",
           "default_branch": "master",
           "meta": "★ 188,236 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 827"
+            ],
+            "founders": [
+              "Community signals: 188,236 stars and 45,817 forks",
+              "Explore adjacent areas: agentic-ai, agents, ai, artificial-intelligence, autonomous-agents, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+              "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
+              "Project/demo homepage: https://agpt.co",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
             "Recently active watchlist"
@@ -1219,6 +1673,27 @@
           "pushed_at": "2026-11-30T03:15:19Z",
           "default_branch": "main",
           "meta": "★ 178,972 · MDX · updated 2026-11-30",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: MDX",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-11-30",
+              "Open issues: 103"
+            ],
+            "founders": [
+              "Community signals: 178,972 stars and 22,790 forks",
+              "Explore adjacent areas: ai, artificial-intelligence, awesome-list, chatgpt, chatgpt-prompts, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+              "Primary source: https://github.com/f/prompts.chat",
+              "Project/demo homepage: https://prompts.chat",
+              "Date to verify in coverage: 2026-11-30",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
             "Recently active watchlist"
@@ -1243,7 +1718,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 213860,
+          "stars": 213864,
           "forks": 11374,
           "language": "TypeScript",
           "license": "AGPL-3.0",
@@ -1277,7 +1752,28 @@
           "created_at": "2024-04-15T21:02:29Z",
           "pushed_at": "2026-12-01T02:21:04Z",
           "default_branch": "main",
-          "meta": "★ 213,860 · TypeScript · updated 2026-12-01",
+          "meta": "★ 213,864 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: AGPL-3.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 850"
+            ],
+            "founders": [
+              "Community signals: 213,864 stars and 11,374 forks",
+              "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+              "Primary source: https://github.com/firecrawl/firecrawl",
+              "Project/demo homepage: https://firecrawl.dev",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
             "Recently active watchlist"
@@ -1302,8 +1798,8 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 267318,
-          "forks": 60805,
+          "stars": 267323,
+          "forks": 60803,
           "language": "Python",
           "license": "MIT",
           "topics": [
@@ -1328,9 +1824,30 @@
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T03:27:11Z",
+          "pushed_at": "2026-12-01T03:37:14Z",
           "default_branch": "main",
-          "meta": "★ 267,318 · Python · updated 2026-12-01",
+          "meta": "★ 267,323 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 54194"
+            ],
+            "founders": [
+              "Community signals: 267,323 stars and 60,803 forks",
+              "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The agent that grows with you",
+              "Primary source: https://github.com/NousResearch/hermes-agent",
+              "Project/demo homepage: https://hermes-agent.nousresearch.com",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
             "Recently active projects",
@@ -1356,8 +1873,8 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 330940,
-          "forks": 29493,
+          "stars": 330944,
+          "forks": 29494,
           "language": "Shell",
           "license": "MIT",
           "topics": [
@@ -1379,7 +1896,26 @@
           "created_at": "2025-10-09T19:45:18Z",
           "pushed_at": "2026-11-28T05:13:56Z",
           "default_branch": "main",
-          "meta": "★ 330,940 · Shell · updated 2026-11-28",
+          "meta": "★ 330,944 · Shell · updated 2026-11-28",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Shell",
+              "License: MIT",
+              "Latest activity date: 2026-11-28",
+              "Open issues: 378"
+            ],
+            "founders": [
+              "Community signals: 330,944 stars and 29,494 forks",
+              "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: An agentic skills framework & software development methodology that works.",
+              "Primary source: https://github.com/obra/superpowers",
+              "Date to verify in coverage: 2026-11-28",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
           "categories": [
             "Established AI projects",
             "Recently active watchlist"
@@ -1391,65 +1927,73 @@
       "name": "Recently active AI projects (updated in the last 30 days)",
       "items": [
         {
-          "title": "morluto/rea",
-          "url": "https://github.com/morluto/rea",
-          "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "title": "openclaw/openclaw",
+          "url": "https://github.com/openclaw/openclaw",
+          "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
           "category": "Recently active projects",
-          "score": 61,
+          "score": 60,
           "signals": [
             "activity: 25/25",
             "star adoption: 18/20",
-            "fork activity: 8/10",
+            "fork activity: 7/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
             "adoption": 18,
-            "fork_activity": 8,
+            "fork_activity": 7,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 484986,
-          "forks": 117584,
+          "stars": 395488,
+          "forks": 83042,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
-            "agent-skills",
             "ai",
-            "android",
-            "claude-code",
-            "cli",
-            "cpp",
-            "dsh-plugin",
-            "html",
-            "java",
-            "javascript",
-            "linux",
-            "mcp",
-            "nodejs",
-            "python",
-            "rea",
-            "react",
-            "rust",
-            "security",
-            "touhou",
-            "typescript"
+            "assistant",
+            "crustacean",
+            "molty",
+            "openclaw",
+            "own-your-data",
+            "personal"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 1122,
-          "homepage": "https://rea.tools",
-          "created": "2026-04-14",
+          "open_issues_count": 9522,
+          "homepage": "https://openclaw.ai",
+          "created": "2025-11-24",
           "updated": "2026-12-01",
-          "created_at": "2026-04-14T00:51:32Z",
-          "pushed_at": "2026-12-01T03:29:08Z",
+          "created_at": "2025-11-24T10:16:47Z",
+          "pushed_at": "2026-12-01T03:36:55Z",
           "default_branch": "main",
-          "meta": "★ 484,986 · TypeScript · updated 2026-12-01"
+          "meta": "★ 395,488 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 9522"
+            ],
+            "founders": [
+              "Community signals: 395,488 stars and 83,042 forks",
+              "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+              "Primary source: https://github.com/openclaw/openclaw",
+              "Project/demo homepage: https://openclaw.ai",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
-          "title": "pingdotgg/t3code",
-          "url": "https://github.com/pingdotgg/t3code",
-          "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+          "title": "koala73/worldmonitor",
+          "url": "https://github.com/koala73/worldmonitor",
+          "description": "Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
           "category": "Recently active projects",
           "score": 57,
           "signals": [
@@ -1465,30 +2009,123 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 85182,
-          "forks": 14892,
+          "stars": 91365,
+          "forks": 14205,
           "language": "TypeScript",
-          "license": "MIT",
+          "license": "AGPL-3.0",
           "topics": [
-            "agent-orchestration",
-            "agents",
+            "agent",
             "ai",
-            "chatgpt",
-            "claude",
-            "claude-code",
-            "code",
-            "vibe-coding"
+            "dashboard",
+            "gemini-cli-extension",
+            "geopolitics",
+            "mcp",
+            "mcp-server",
+            "monitoring",
+            "news",
+            "opensource",
+            "osint",
+            "palantir",
+            "situation"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 3987,
-          "homepage": "https://t3.codes",
-          "created": "2026-02-08",
+          "open_issues_count": 328,
+          "homepage": "https://worldmonitor.app",
+          "created": "2026-01-08",
           "updated": "2026-12-01",
-          "created_at": "2026-02-08T23:46:22Z",
-          "pushed_at": "2026-12-01T03:29:10Z",
+          "created_at": "2026-01-08T17:26:06Z",
+          "pushed_at": "2026-12-01T03:36:52Z",
           "default_branch": "main",
-          "meta": "★ 85,182 · TypeScript · updated 2026-12-01"
+          "meta": "★ 91,365 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: AGPL-3.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 328"
+            ],
+            "founders": [
+              "Community signals: 91,365 stars and 14,205 forks",
+              "Explore adjacent areas: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
+              "Primary source: https://github.com/koala73/worldmonitor",
+              "Project/demo homepage: https://worldmonitor.app",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "Fission-AI/OpenSpec",
+          "url": "https://github.com/Fission-AI/OpenSpec",
+          "description": "Spec-driven development (SDD) for AI coding assistants.",
+          "category": "Recently active projects",
+          "score": 57,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 16/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 16,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 76104,
+          "forks": 5223,
+          "language": "TypeScript",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "context-engineering",
+            "engineering",
+            "planning",
+            "prd",
+            "sdd",
+            "sdlc",
+            "spec",
+            "spec-driven-development",
+            "specification"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 215,
+          "homepage": "https://openspec.dev/",
+          "created": "2025-08-05",
+          "updated": "2026-12-01",
+          "created_at": "2025-08-05T10:37:45Z",
+          "pushed_at": "2026-12-01T03:33:10Z",
+          "default_branch": "main",
+          "meta": "★ 76,104 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 215"
+            ],
+            "founders": [
+              "Community signals: 76,104 stars and 5,223 forks",
+              "Explore adjacent areas: ai, context-engineering, engineering, planning, prd, sdd",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Spec-driven development (SDD) for AI coding assistants.",
+              "Primary source: https://github.com/Fission-AI/OpenSpec",
+              "Project/demo homepage: https://openspec.dev/",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "NousResearch/hermes-agent",
@@ -1509,8 +2146,8 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 267318,
-          "forks": 60805,
+          "stars": 267323,
+          "forks": 60803,
           "language": "Python",
           "license": "MIT",
           "topics": [
@@ -1535,265 +2172,332 @@
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T03:27:11Z",
+          "pushed_at": "2026-12-01T03:37:14Z",
           "default_branch": "main",
-          "meta": "★ 267,318 · Python · updated 2026-12-01"
+          "meta": "★ 267,323 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 54194"
+            ],
+            "founders": [
+              "Community signals: 267,323 stars and 60,803 forks",
+              "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The agent that grows with you",
+              "Primary source: https://github.com/NousResearch/hermes-agent",
+              "Project/demo homepage: https://hermes-agent.nousresearch.com",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
-          "title": "BaaRai/ARTEX",
-          "url": "https://github.com/BaaRai/ARTEX",
-          "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+          "title": "ClickHouse/ClickHouse",
+          "url": "https://github.com/ClickHouse/ClickHouse",
+          "description": "ClickHouse® is a real-time analytics database management system",
           "category": "Recently active projects",
-          "score": 55,
+          "score": 56,
           "signals": [
             "activity: 25/25",
-            "star adoption: 14/20",
+            "star adoption: 15/20",
             "fork activity: 6/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 14,
+            "adoption": 15,
             "fork_activity": 6,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 27132,
-          "forks": 9813,
-          "language": "Go",
-          "license": "AGPL-3.0",
+          "stars": 51267,
+          "forks": 9353,
+          "language": "C++",
+          "license": "Apache-2.0",
           "topics": [
             "ai",
-            "ai-agents",
-            "artex",
-            "autonomous-agents",
-            "bug-bounty",
-            "docker",
-            "golang",
-            "linux",
-            "llm",
-            "mcp",
-            "nextjs",
-            "penetration-testing",
-            "pentest",
-            "postgresql",
-            "rea",
-            "red-team",
-            "security",
-            "security-automation",
-            "sqlite",
-            "typescript"
+            "analytics",
+            "big-data",
+            "clickhouse",
+            "cloud-native",
+            "cpp",
+            "database",
+            "dbms",
+            "distributed",
+            "embedded",
+            "hacktoberfest",
+            "lakehouse",
+            "mpp",
+            "olap",
+            "rust",
+            "self-hosted",
+            "sql"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 67,
-          "homepage": null,
-          "created": "2026-10-08",
+          "open_issues_count": 9626,
+          "homepage": "https://clickhouse.com",
+          "created": "2016-06-02",
           "updated": "2026-12-01",
-          "created_at": "2026-10-08T21:14:39Z",
-          "pushed_at": "2026-12-01T03:28:03Z",
-          "default_branch": "main",
-          "meta": "★ 27,132 · Go · updated 2026-12-01"
+          "created_at": "2016-06-02T08:28:18Z",
+          "pushed_at": "2026-12-01T03:33:26Z",
+          "default_branch": "master",
+          "meta": "★ 51,267 · C++ · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: C++",
+              "License: Apache-2.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 9626"
+            ],
+            "founders": [
+              "Community signals: 51,267 stars and 9,353 forks",
+              "Explore adjacent areas: ai, analytics, big-data, clickhouse, cloud-native, cpp",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: ClickHouse® is a real-time analytics database management system",
+              "Primary source: https://github.com/ClickHouse/ClickHouse",
+              "Project/demo homepage: https://clickhouse.com",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
-          "title": "BasedHardware/omi",
-          "url": "https://github.com/BasedHardware/omi",
-          "description": "AI that sees your screen, listens to your conversations and tells you what to do",
+          "title": "griffinwork40/agent-afk",
+          "url": "https://github.com/griffinwork40/agent-afk",
+          "description": "The coding agent you don’t have to watch. Start a task and walk away. AFK builds the feature, verifies its own work, and texts you when it’s done. You come back to a receipt of every step, every decision, and what’s waiting on you. If it’s unsure, it stops and…",
           "category": "Recently active projects",
-          "score": 53,
+          "score": 43,
           "signals": [
             "activity: 25/25",
-            "star adoption: 13/20",
-            "fork activity: 5/10",
+            "star adoption: 6/20",
+            "fork activity: 2/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 13,
-            "fork_activity": 5,
+            "adoption": 6,
+            "fork_activity": 2,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 14063,
-          "forks": 2716,
-          "language": "Python",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "app",
-            "bci",
-            "c",
-            "flutter",
-            "friend",
-            "mobile",
-            "necklace",
-            "nextjs",
-            "omi",
-            "personas",
-            "python",
-            "smartglasses",
-            "summary",
-            "transcription",
-            "wearable"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 1488,
-          "homepage": "https://omi.me",
-          "created": "2024-03-22",
-          "updated": "2026-12-01",
-          "created_at": "2024-03-22T18:12:25Z",
-          "pushed_at": "2026-12-01T03:28:44Z",
-          "default_branch": "main",
-          "meta": "★ 14,063 · Python · updated 2026-12-01"
-        },
-        {
-          "title": "Cotal-AI/Cotal",
-          "url": "https://github.com/Cotal-AI/Cotal",
-          "description": "The open standard for agent coordination",
-          "category": "Recently active projects",
-          "score": 46,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 8/20",
-            "fork activity: 3/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 8,
-            "fork_activity": 3,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 414,
-          "forks": 56,
+          "stars": 67,
+          "forks": 18,
           "language": "TypeScript",
           "license": "Apache-2.0",
           "topics": [
-            "a2a",
-            "agent-communication",
-            "agent-mesh",
-            "agent-orchestration",
-            "agent-skills",
+            "afk",
+            "agent-framework",
+            "agents",
             "ai",
-            "ai-agents",
+            "anthropic",
+            "autonomous-agent",
+            "claude",
             "claude-code",
-            "distributed-systems",
-            "infrastructure",
-            "jetstream",
+            "cli",
+            "coding-agent",
+            "daemon",
+            "harness-engineering",
+            "llm",
             "mcp",
             "model-context-protocol",
-            "multi-agent",
-            "nats",
-            "protocol",
-            "pubsub",
-            "self-hosted",
-            "swarm",
+            "openai",
+            "self-improving",
+            "subagent",
+            "telegram-bot",
             "typescript"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 378,
-          "homepage": "https://cotal.ai",
-          "created": "2026-06-02",
+          "open_issues_count": 189,
+          "homepage": "https://agentafk.com",
+          "created": "2026-06-05",
           "updated": "2026-12-01",
-          "created_at": "2026-06-02T02:52:25Z",
-          "pushed_at": "2026-12-01T03:29:10Z",
+          "created_at": "2026-06-05T10:42:23Z",
+          "pushed_at": "2026-12-01T03:37:03Z",
           "default_branch": "main",
-          "meta": "★ 414 · TypeScript · updated 2026-12-01"
+          "meta": "★ 67 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: Apache-2.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 189"
+            ],
+            "founders": [
+              "Community signals: 67 stars and 18 forks",
+              "Explore adjacent areas: afk, agent-framework, agents, ai, anthropic, autonomous-agent",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The coding agent you don’t have to watch. Start a task and walk away. AFK builds the feature, verifies its own work, and texts you when it’s done. You come back to a receipt of eve…",
+              "Primary source: https://github.com/griffinwork40/agent-afk",
+              "Project/demo homepage: https://agentafk.com",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
-          "title": "genalyu/office-cursor",
-          "url": "https://github.com/genalyu/office-cursor",
-          "description": "A macOS companion for Microsoft Word and PowerPoint. Review AI edits, accept them in your open document, and search public-domain images from one app.",
+          "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+          "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+          "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
           "category": "Recently active projects",
           "score": 42,
           "signals": [
             "activity: 25/25",
-            "star adoption: 7/20",
-            "fork activity: 0/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 7,
-            "fork_activity": 0,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 108,
-          "forks": 0,
-          "language": "Python",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "docx",
-            "macos",
-            "microsoft-word",
-            "powerpoint",
-            "pptx",
-            "productivity",
-            "swift"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": "https://genalyu.github.io/office-cursor/",
-          "created": "2026-11-21",
-          "updated": "2026-12-01",
-          "created_at": "2026-11-21T05:26:13Z",
-          "pushed_at": "2026-12-01T03:29:15Z",
-          "default_branch": "main",
-          "meta": "★ 108 · Python · updated 2026-12-01"
-        },
-        {
-          "title": "nazmijavier/uistacks",
-          "url": "https://github.com/nazmijavier/uistacks",
-          "description": "Animated React components for AI agents, dashboards and checkout. Free set, MIT. Tailwind CSS + Motion.",
-          "category": "Recently active projects",
-          "score": 41,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 5/20",
+            "star adoption: 6/20",
             "fork activity: 1/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 5,
+            "adoption": 6,
             "fork_activity": 1,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 44,
+          "stars": 94,
           "forks": 3,
-          "language": "TypeScript",
-          "license": "MIT",
+          "language": "HTML",
+          "license": "NOASSERTION",
           "topics": [
+            "2027",
             "ai",
-            "ai-agents",
-            "animation",
-            "components",
-            "design-system",
-            "motion",
-            "nextjs",
-            "react",
-            "shadcn",
-            "tailwindcss",
-            "typescript",
-            "ui-components"
+            "applications",
+            "college",
+            "data",
+            "data-analyst",
+            "data-science",
+            "early-career",
+            "hiring",
+            "intern",
+            "job-search",
+            "jobboard",
+            "jobs",
+            "jobs-2027",
+            "junior",
+            "machine-learning",
+            "new-grad",
+            "new-grad-jobs",
+            "newgrad",
+            "quant"
           ],
           "archived": false,
           "disabled": false,
           "open_issues_count": 0,
-          "homepage": "https://uistacks.dev",
-          "created": "2026-11-13",
+          "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+          "created": "2025-08-13",
           "updated": "2026-12-01",
-          "created_at": "2026-11-13T15:52:14Z",
-          "pushed_at": "2026-12-01T03:28:17Z",
+          "created_at": "2025-08-13T19:44:57Z",
+          "pushed_at": "2026-12-01T03:32:22Z",
           "default_branch": "main",
-          "meta": "★ 44 · TypeScript · updated 2026-12-01"
+          "meta": "★ 94 · HTML · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: HTML",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 0"
+            ],
+            "founders": [
+              "Community signals: 94 stars and 3 forks",
+              "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+              "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+              "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "hephaestus-build/Hephaestus",
+          "url": "https://github.com/hephaestus-build/Hephaestus",
+          "description": "AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the evidence. Open source, self-hosted with Helm.",
+          "category": "Recently active projects",
+          "score": 40,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 4/20",
+            "fork activity: 1/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 4,
+            "fork_activity": 1,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 23,
+          "forks": 2,
+          "language": "Java",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "ai-mentor",
+            "code-review",
+            "developer-growth",
+            "engineering-practices",
+            "github",
+            "github-app",
+            "gitlab",
+            "helm",
+            "kubernetes",
+            "llm",
+            "mentoring",
+            "open-source",
+            "pull-requests",
+            "self-hosted",
+            "slack",
+            "software-engineering"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 216,
+          "homepage": "https://hephaestus.build",
+          "created": "2024-05-20",
+          "updated": "2026-12-01",
+          "created_at": "2024-05-20T16:47:03Z",
+          "pushed_at": "2026-12-01T03:37:03Z",
+          "default_branch": "main",
+          "meta": "★ 23 · Java · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Java",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 216"
+            ],
+            "founders": [
+              "Community signals: 23 stars and 2 forks",
+              "Explore adjacent areas: ai, ai-mentor, code-review, developer-growth, engineering-practices, github",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the e…",
+              "Primary source: https://github.com/hephaestus-build/Hephaestus",
+              "Project/demo homepage: https://hephaestus.build",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         }
       ]
     },
@@ -1819,8 +2523,8 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 484986,
-          "forks": 117584,
+          "stars": 484989,
+          "forks": 117588,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -1847,14 +2551,35 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 1122,
+          "open_issues_count": 1123,
           "homepage": "https://rea.tools",
           "created": "2026-04-14",
           "updated": "2026-12-01",
           "created_at": "2026-04-14T00:51:32Z",
-          "pushed_at": "2026-12-01T03:29:08Z",
+          "pushed_at": "2026-12-01T03:31:28Z",
           "default_branch": "main",
-          "meta": "★ 484,986 · TypeScript · updated 2026-12-01"
+          "meta": "★ 484,989 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 1123"
+            ],
+            "founders": [
+              "Community signals: 484,989 stars and 117,588 forks",
+              "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Reverse engineer anything with agents, from app behavior down to native binaries.",
+              "Primary source: https://github.com/morluto/rea",
+              "Project/demo homepage: https://rea.tools",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "openclaw/openclaw",
@@ -1875,7 +2600,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395489,
+          "stars": 395488,
           "forks": 83042,
           "language": "TypeScript",
           "license": "MIT",
@@ -1890,14 +2615,35 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9524,
+          "open_issues_count": 9522,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T03:28:42Z",
+          "pushed_at": "2026-12-01T03:36:55Z",
           "default_branch": "main",
-          "meta": "★ 395,489 · TypeScript · updated 2026-12-01"
+          "meta": "★ 395,488 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 9522"
+            ],
+            "founders": [
+              "Community signals: 395,488 stars and 83,042 forks",
+              "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+              "Primary source: https://github.com/openclaw/openclaw",
+              "Project/demo homepage: https://openclaw.ai",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "n8n-io/n8n",
@@ -1918,7 +2664,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 212646,
+          "stars": 212647,
           "forks": 61711,
           "language": "TypeScript",
           "license": "NOASSERTION",
@@ -1953,7 +2699,28 @@
           "created_at": "2019-06-22T09:24:21Z",
           "pushed_at": "2026-12-01T03:00:41Z",
           "default_branch": "master",
-          "meta": "★ 212,646 · TypeScript · updated 2026-12-01"
+          "meta": "★ 212,647 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 1344"
+            ],
+            "founders": [
+              "Community signals: 212,647 stars and 61,711 forks",
+              "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+              "Primary source: https://github.com/n8n-io/n8n",
+              "Project/demo homepage: https://n8n.io",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "Significant-Gravitas/AutoGPT",
@@ -2000,7 +2767,28 @@
           "created_at": "2023-03-16T09:21:07Z",
           "pushed_at": "2026-12-01T03:10:39Z",
           "default_branch": "master",
-          "meta": "★ 188,236 · Python · updated 2026-12-01"
+          "meta": "★ 188,236 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 827"
+            ],
+            "founders": [
+              "Community signals: 188,236 stars and 45,817 forks",
+              "Explore adjacent areas: agentic-ai, agents, ai, artificial-intelligence, autonomous-agents, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+              "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
+              "Project/demo homepage: https://agpt.co",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "f/prompts.chat",
@@ -2054,7 +2842,28 @@
           "created_at": "2022-12-05T13:54:13Z",
           "pushed_at": "2026-11-30T03:15:19Z",
           "default_branch": "main",
-          "meta": "★ 178,972 · MDX · updated 2026-11-30"
+          "meta": "★ 178,972 · MDX · updated 2026-11-30",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: MDX",
+              "License: NOASSERTION",
+              "Latest activity date: 2026-11-30",
+              "Open issues: 103"
+            ],
+            "founders": [
+              "Community signals: 178,972 stars and 22,790 forks",
+              "Explore adjacent areas: ai, artificial-intelligence, awesome-list, chatgpt, chatgpt-prompts, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+              "Primary source: https://github.com/f/prompts.chat",
+              "Project/demo homepage: https://prompts.chat",
+              "Date to verify in coverage: 2026-11-30",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "firecrawl/firecrawl",
@@ -2075,7 +2884,7 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 213860,
+          "stars": 213864,
           "forks": 11374,
           "language": "TypeScript",
           "license": "AGPL-3.0",
@@ -2109,7 +2918,28 @@
           "created_at": "2024-04-15T21:02:29Z",
           "pushed_at": "2026-12-01T02:21:04Z",
           "default_branch": "main",
-          "meta": "★ 213,860 · TypeScript · updated 2026-12-01"
+          "meta": "★ 213,864 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: AGPL-3.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 850"
+            ],
+            "founders": [
+              "Community signals: 213,864 stars and 11,374 forks",
+              "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+              "Primary source: https://github.com/firecrawl/firecrawl",
+              "Project/demo homepage: https://firecrawl.dev",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "NousResearch/hermes-agent",
@@ -2130,8 +2960,8 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 267318,
-          "forks": 60805,
+          "stars": 267323,
+          "forks": 60803,
           "language": "Python",
           "license": "MIT",
           "topics": [
@@ -2156,9 +2986,30 @@
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T03:27:11Z",
+          "pushed_at": "2026-12-01T03:37:14Z",
           "default_branch": "main",
-          "meta": "★ 267,318 · Python · updated 2026-12-01"
+          "meta": "★ 267,323 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues: 54194"
+            ],
+            "founders": [
+              "Community signals: 267,323 stars and 60,803 forks",
+              "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The agent that grows with you",
+              "Primary source: https://github.com/NousResearch/hermes-agent",
+              "Project/demo homepage: https://hermes-agent.nousresearch.com",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "obra/superpowers",
@@ -2179,8 +3030,8 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 330940,
-          "forks": 29493,
+          "stars": 330944,
+          "forks": 29494,
           "language": "Shell",
           "license": "MIT",
           "topics": [
@@ -2202,7 +3053,26 @@
           "created_at": "2025-10-09T19:45:18Z",
           "pushed_at": "2026-11-28T05:13:56Z",
           "default_branch": "main",
-          "meta": "★ 330,940 · Shell · updated 2026-11-28"
+          "meta": "★ 330,944 · Shell · updated 2026-11-28",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Shell",
+              "License: MIT",
+              "Latest activity date: 2026-11-28",
+              "Open issues: 378"
+            ],
+            "founders": [
+              "Community signals: 330,944 stars and 29,494 forks",
+              "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: An agentic skills framework & software development methodology that works.",
+              "Primary source: https://github.com/obra/superpowers",
+              "Date to verify in coverage: 2026-11-28",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         }
       ]
     },
@@ -2221,13 +3091,63 @@
           "points": 2,
           "comments": 0,
           "author": "Vicbona",
-          "published_at": "2026-11-30T19:19:16Z"
+          "published_at": "2026-11-30T19:19:16Z",
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-11-30T19:19:16Z"
+            ],
+            "founders": [
+              "Engagement signals: 2",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Hi HN. I've been building Cubebot for the past few months and wanted to share it here. It's open source (Apache-2.0) and self-hosted. The idea is simple: instead of an AI chat that…",
+              "Primary source: https://github.com/vicotrbb/cubebot",
+              "Community discussion: https://news.ycombinator.com/item?id=50704614",
+              "Date to verify in coverage: 2026-11-30T19:19:16Z",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         }
       ]
     },
     {
       "name": "Hugging Face demos",
       "items": [
+        {
+          "title": "Salahuddin1234/sophon-voice-hub",
+          "url": "https://huggingface.co/spaces/Salahuddin1234/sophon-voice-hub",
+          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "category": "Hugging Face demos",
+          "score": null,
+          "meta": "♥ 1 likes · updated 2026-12-01",
+          "likes": 1,
+          "updated": "2026-12-01",
+          "last_modified": "2026-12-01T03:37:19+00:00",
+          "sdk": "gradio",
+          "tags": [
+            "gradio",
+            "region:us"
+          ],
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 1",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/Salahuddin1234/sophon-voice-hub",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
         {
           "title": "HuggingFriends/PixelWorld-dashboard",
           "url": "https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard",
@@ -2237,30 +3157,29 @@
           "meta": "♥ 1 likes · updated 2026-12-01",
           "likes": 1,
           "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:29:12+00:00",
+          "last_modified": "2026-12-01T03:36:42+00:00",
           "sdk": "static",
           "tags": [
             "static",
             "region:us"
           ],
-          "disabled": false
-        },
-        {
-          "title": "kmendoz4/a9-blood-cells",
-          "url": "https://huggingface.co/spaces/kmendoz4/a9-blood-cells",
-          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-          "category": "Hugging Face demos",
-          "score": null,
-          "meta": "♥ 0 likes · updated 2026-12-01",
-          "likes": 0,
-          "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:29:17+00:00",
-          "sdk": "static",
-          "tags": [
-            "static",
-            "region:us"
-          ],
-          "disabled": false
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 1",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "mihir0099/tradingview-dashboard",
@@ -2271,47 +3190,62 @@
           "meta": "♥ 0 likes · updated 2026-12-01",
           "likes": 0,
           "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:29:13+00:00",
+          "last_modified": "2026-12-01T03:37:21+00:00",
           "sdk": "static",
           "tags": [
             "static",
             "region:us"
           ],
-          "disabled": false
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/mihir0099/tradingview-dashboard",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
-          "title": "abudzinski/song-ranker",
-          "url": "https://huggingface.co/spaces/abudzinski/song-ranker",
+          "title": "nootxlm/1of1-verified",
+          "url": "https://huggingface.co/spaces/nootxlm/1of1-verified",
           "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
           "category": "Hugging Face demos",
           "score": null,
           "meta": "♥ 0 likes · updated 2026-12-01",
           "likes": 0,
           "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:29:12+00:00",
-          "sdk": "static",
+          "last_modified": "2026-12-01T03:37:12+00:00",
+          "sdk": "gradio",
           "tags": [
-            "static",
+            "gradio",
             "region:us"
           ],
-          "disabled": false
-        },
-        {
-          "title": "IkyyyClausius/deteksi-berita-api",
-          "url": "https://huggingface.co/spaces/IkyyyClausius/deteksi-berita-api",
-          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-          "category": "Hugging Face demos",
-          "score": null,
-          "meta": "♥ 0 likes · updated 2026-12-01",
-          "likes": 0,
-          "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:29:11+00:00",
-          "sdk": "static",
-          "tags": [
-            "static",
-            "region:us"
-          ],
-          "disabled": false
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/nootxlm/1of1-verified",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "marshalavi/TradingGuru-Terminal",
@@ -2322,13 +3256,128 @@
           "meta": "♥ 0 likes · updated 2026-12-01",
           "likes": 0,
           "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:29:08+00:00",
+          "last_modified": "2026-12-01T03:37:08+00:00",
           "sdk": "static",
           "tags": [
             "static",
             "region:us"
           ],
-          "disabled": false
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/marshalavi/TradingGuru-Terminal",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "tyranou/towel-bot",
+          "url": "https://huggingface.co/spaces/tyranou/towel-bot",
+          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "category": "Hugging Face demos",
+          "score": null,
+          "meta": "♥ 0 likes · updated 2026-12-01",
+          "likes": 0,
+          "updated": "2026-12-01",
+          "last_modified": "2026-12-01T03:37:03+00:00",
+          "sdk": "gradio",
+          "tags": [
+            "gradio",
+            "region:us"
+          ],
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/tyranou/towel-bot",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "hysts-debug/gradio-14111-after",
+          "url": "https://huggingface.co/spaces/hysts-debug/gradio-14111-after",
+          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "category": "Hugging Face demos",
+          "score": null,
+          "meta": "♥ 0 likes · updated 2026-12-01",
+          "likes": 0,
+          "updated": "2026-12-01",
+          "last_modified": "2026-12-01T03:36:58+00:00",
+          "sdk": "docker",
+          "tags": [
+            "docker",
+            "region:us"
+          ],
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/hysts-debug/gradio-14111-after",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "hysts-debug/gradio-14111-before",
+          "url": "https://huggingface.co/spaces/hysts-debug/gradio-14111-before",
+          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "category": "Hugging Face demos",
+          "score": null,
+          "meta": "♥ 0 likes · updated 2026-12-01",
+          "likes": 0,
+          "updated": "2026-12-01",
+          "last_modified": "2026-12-01T03:36:56+00:00",
+          "sdk": "docker",
+          "tags": [
+            "docker",
+            "region:us"
+          ],
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/hysts-debug/gradio-14111-before",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "detektye05/vael",
@@ -2339,64 +3388,62 @@
           "meta": "♥ 0 likes · updated 2026-12-01",
           "likes": 0,
           "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:28:59+00:00",
+          "last_modified": "2026-12-01T03:36:43+00:00",
           "sdk": "static",
           "tags": [
             "static",
             "region:us"
           ],
-          "disabled": false
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/detektye05/vael",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
-          "title": "elioconnor/photographair-vent-finder",
-          "url": "https://huggingface.co/spaces/elioconnor/photographair-vent-finder",
+          "title": "abbaszoeb7/WokAndKarahiTexas",
+          "url": "https://huggingface.co/spaces/abbaszoeb7/WokAndKarahiTexas",
           "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
           "category": "Hugging Face demos",
           "score": null,
           "meta": "♥ 0 likes · updated 2026-12-01",
           "likes": 0,
           "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:28:46+00:00",
-          "sdk": "static",
+          "last_modified": "2026-12-01T03:36:38+00:00",
+          "sdk": "docker",
           "tags": [
-            "static",
+            "docker",
             "region:us"
           ],
-          "disabled": false
-        },
-        {
-          "title": "haythamuwu/nano",
-          "url": "https://huggingface.co/spaces/haythamuwu/nano",
-          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-          "category": "Hugging Face demos",
-          "score": null,
-          "meta": "♥ 0 likes · updated 2026-12-01",
-          "likes": 0,
-          "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:28:45+00:00",
-          "sdk": "gradio",
-          "tags": [
-            "gradio",
-            "region:us"
-          ],
-          "disabled": false
-        },
-        {
-          "title": "hysts-debug/gradio-14105-after",
-          "url": "https://huggingface.co/spaces/hysts-debug/gradio-14105-after",
-          "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-          "category": "Hugging Face demos",
-          "score": null,
-          "meta": "♥ 0 likes · updated 2026-12-01",
-          "likes": 0,
-          "updated": "2026-12-01",
-          "last_modified": "2026-12-01T03:28:41+00:00",
-          "sdk": "gradio",
-          "tags": [
-            "gradio",
-            "region:us"
-          ],
-          "disabled": false
+          "disabled": false,
+          "audience_evidence": {
+            "developers": [
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01"
+            ],
+            "founders": [
+              "Engagement signals: 0",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+              "Primary source: https://huggingface.co/spaces/abbaszoeb7/WokAndKarahiTexas",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         }
       ]
     }
@@ -2421,7 +3468,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 6139,
+      "stars": 6143,
       "forks": 465,
       "language": "TypeScript",
       "license": "AGPL-3.0",
@@ -2456,7 +3503,28 @@
       "created_at": "2026-11-10T17:54:07Z",
       "pushed_at": "2026-11-26T23:12:00Z",
       "default_branch": "main",
-      "meta": "★ 6,139 · TypeScript · updated 2026-11-26"
+      "meta": "★ 6,143 · TypeScript · updated 2026-11-26",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
+          "Latest activity date: 2026-11-26",
+          "Open issues: 2"
+        ],
+        "founders": [
+          "Community signals: 6,143 stars and 465 forks",
+          "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor…",
+          "Primary source: https://github.com/XinaTian/MROffice",
+          "Project/demo homepage: https://mroffice.ai",
+          "Date to verify in coverage: 2026-11-26",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "opensetlabs/openset-llm",
@@ -2477,7 +3545,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 2925,
+      "stars": 2927,
       "forks": 299,
       "language": "Python",
       "license": "MIT",
@@ -2512,7 +3580,26 @@
       "created_at": "2026-11-13T12:45:59Z",
       "pushed_at": "2026-11-30T13:38:27Z",
       "default_branch": "main",
-      "meta": "★ 2,925 · Python · updated 2026-11-30"
+      "meta": "★ 2,927 · Python · updated 2026-11-30",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-11-30",
+          "Open issues: 17"
+        ],
+        "founders": [
+          "Community signals: 2,927 stars and 299 forks",
+          "Explore adjacent areas: ai, avx512, cpu-inference, edge-ai, gguf, inference-engine",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
+          "Primary source: https://github.com/opensetlabs/openset-llm",
+          "Date to verify in coverage: 2026-11-30",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "TIGER-AI-Lab/WebsiteBench",
@@ -2568,7 +3655,28 @@
       "created_at": "2026-11-04T12:58:50Z",
       "pushed_at": "2026-11-17T08:54:35Z",
       "default_branch": "main",
-      "meta": "★ 866 · Python · updated 2026-11-17"
+      "meta": "★ 866 · Python · updated 2026-11-17",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: Apache-2.0",
+          "Latest activity date: 2026-11-17",
+          "Open issues: 104"
+        ],
+        "founders": [
+          "Community signals: 866 stars and 56 forks",
+          "Explore adjacent areas: agent-evaluation, ai, ai-agents, benchmark, benchmarking, browser-automation",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Can AI agents rebuild websites through browser exploration?",
+          "Primary source: https://github.com/TIGER-AI-Lab/WebsiteBench",
+          "Project/demo homepage: https://website-bench.com/",
+          "Date to verify in coverage: 2026-11-17",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "chunkbuffer/gemma-3-local-ai-win64",
@@ -2618,7 +3726,26 @@
       "created_at": "2026-11-30T02:41:13Z",
       "pushed_at": "2026-11-30T02:41:36Z",
       "default_branch": "main",
-      "meta": "★ 619 · Python · updated 2026-11-30"
+      "meta": "★ 619 · Python · updated 2026-11-30",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-11-30",
+          "Open issues: 0"
+        ],
+        "founders": [
+          "Community signals: 619 stars and 17 forks",
+          "Explore adjacent areas: ai, desktop, download, free, gemma, gemma-3-local-ai",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Gemma 3, Gemma 3 Download Free Windows x64, Gemma 3 Pro Portable Setup Studio Edition, Gemma 3 Local AI",
+          "Primary source: https://github.com/chunkbuffer/gemma-3-local-ai-win64",
+          "Date to verify in coverage: 2026-11-30",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "beiwocaishijia/gezhi-sheets",
@@ -2660,7 +3787,26 @@
       "created_at": "2026-11-09T03:29:23Z",
       "pushed_at": "2026-11-18T03:42:47Z",
       "default_branch": "master",
-      "meta": "★ 606 · JavaScript · updated 2026-11-18"
+      "meta": "★ 606 · JavaScript · updated 2026-11-18",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: JavaScript",
+          "License: MIT",
+          "Latest activity date: 2026-11-18",
+          "Open issues: 0"
+        ],
+        "founders": [
+          "Community signals: 606 stars and 203 forks",
+          "Explore adjacent areas: ai, deepseek, javascript, kimi, qwen, spreadsheet",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: 格知 AI · Gezhi Sheets｜让表格听懂你的话。支持 GLM、Kimi、豆包、DeepSeek、Qwen 的本地 AI 表格助手。",
+          "Primary source: https://github.com/beiwocaishijia/gezhi-sheets",
+          "Date to verify in coverage: 2026-11-18",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "thesysdev/opendashboards",
@@ -2701,7 +3847,28 @@
       "created_at": "2026-11-06T18:37:17Z",
       "pushed_at": "2026-11-30T20:18:59Z",
       "default_branch": "main",
-      "meta": "★ 536 · TypeScript · updated 2026-11-30"
+      "meta": "★ 536 · TypeScript · updated 2026-11-30",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-11-30",
+          "Open issues: 2"
+        ],
+        "founders": [
+          "Community signals: 536 stars and 65 forks",
+          "Explore adjacent areas: ai, analytics, claude, dashboard, dashboards",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Open Source Claude Dashboards",
+          "Primary source: https://github.com/thesysdev/opendashboards",
+          "Project/demo homepage: https://opendashboards.com",
+          "Date to verify in coverage: 2026-11-30",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "google-deepmind/robotics-antigravity-plugin",
@@ -2742,7 +3909,28 @@
       "created_at": "2026-11-16T18:50:28Z",
       "pushed_at": "2026-11-25T02:50:22Z",
       "default_branch": "main",
-      "meta": "★ 474 · Python · updated 2026-11-25"
+      "meta": "★ 474 · Python · updated 2026-11-25",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: Apache-2.0",
+          "Latest activity date: 2026-11-25",
+          "Open issues: 8"
+        ],
+        "founders": [
+          "Community signals: 474 stars and 45 forks",
+          "Explore adjacent areas: ai, antigravity, gemini, mujoco, robotics",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+          "Primary source: https://github.com/google-deepmind/robotics-antigravity-plugin",
+          "Project/demo homepage: https://deepmind.google/models/gemini-robotics/",
+          "Date to verify in coverage: 2026-11-25",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "mrhlaingbwardev/agentic-hacking-skills",
@@ -2788,7 +3976,26 @@
       "created_at": "2026-11-01T04:00:04Z",
       "pushed_at": "2026-11-01T06:16:19Z",
       "default_branch": "main",
-      "meta": "★ 330 · JavaScript · updated 2026-11-01"
+      "meta": "★ 330 · JavaScript · updated 2026-11-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: JavaScript",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-11-01",
+          "Open issues: 3"
+        ],
+        "founders": [
+          "Community signals: 330 stars and 47 forks",
+          "Explore adjacent areas: agents, ai, automation, hacking, mcp, opencode",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: AI-Powered Web Security & Automation - Official bonus skills, agents & MCP configs for the 'Agentic Hacking' ebook (28 SKILL.md templates)",
+          "Primary source: https://github.com/mrhlaingbwardev/agentic-hacking-skills",
+          "Date to verify in coverage: 2026-11-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "morluto/rea",
@@ -2809,8 +4016,8 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 484986,
-      "forks": 117584,
+      "stars": 484989,
+      "forks": 117588,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -2837,17 +4044,37 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 1122,
+      "open_issues_count": 1123,
       "homepage": "https://rea.tools",
       "created": "2026-04-14",
       "updated": "2026-12-01",
       "created_at": "2026-04-14T00:51:32Z",
-      "pushed_at": "2026-12-01T03:29:08Z",
+      "pushed_at": "2026-12-01T03:31:28Z",
       "default_branch": "main",
-      "meta": "★ 484,986 · TypeScript · updated 2026-12-01",
+      "meta": "★ 484,989 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 1123"
+        ],
+        "founders": [
+          "Community signals: 484,989 stars and 117,588 forks",
+          "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "Primary source: https://github.com/morluto/rea",
+          "Project/demo homepage: https://rea.tools",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ]
     },
@@ -2870,7 +4097,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 395489,
+      "stars": 395488,
       "forks": 83042,
       "language": "TypeScript",
       "license": "MIT",
@@ -2885,16 +4112,38 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 9524,
+      "open_issues_count": 9522,
       "homepage": "https://openclaw.ai",
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T03:28:42Z",
+      "pushed_at": "2026-12-01T03:36:55Z",
       "default_branch": "main",
-      "meta": "★ 395,489 · TypeScript · updated 2026-12-01",
+      "meta": "★ 395,488 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 9522"
+        ],
+        "founders": [
+          "Community signals: 395,488 stars and 83,042 forks",
+          "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+          "Primary source: https://github.com/openclaw/openclaw",
+          "Project/demo homepage: https://openclaw.ai",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
+        "Recently active projects",
         "Recently active watchlist"
       ]
     },
@@ -2917,8 +4166,8 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 330940,
-      "forks": 29493,
+      "stars": 330944,
+      "forks": 29494,
       "language": "Shell",
       "license": "MIT",
       "topics": [
@@ -2940,7 +4189,26 @@
       "created_at": "2025-10-09T19:45:18Z",
       "pushed_at": "2026-11-28T05:13:56Z",
       "default_branch": "main",
-      "meta": "★ 330,940 · Shell · updated 2026-11-28",
+      "meta": "★ 330,944 · Shell · updated 2026-11-28",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Shell",
+          "License: MIT",
+          "Latest activity date: 2026-11-28",
+          "Open issues: 378"
+        ],
+        "founders": [
+          "Community signals: 330,944 stars and 29,494 forks",
+          "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: An agentic skills framework & software development methodology that works.",
+          "Primary source: https://github.com/obra/superpowers",
+          "Date to verify in coverage: 2026-11-28",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -2965,8 +4233,8 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 267318,
-      "forks": 60805,
+      "stars": 267323,
+      "forks": 60803,
       "language": "Python",
       "license": "MIT",
       "topics": [
@@ -2991,9 +4259,30 @@
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T03:27:11Z",
+      "pushed_at": "2026-12-01T03:37:14Z",
       "default_branch": "main",
-      "meta": "★ 267,318 · Python · updated 2026-12-01",
+      "meta": "★ 267,323 · Python · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 54194"
+        ],
+        "founders": [
+          "Community signals: 267,323 stars and 60,803 forks",
+          "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The agent that grows with you",
+          "Primary source: https://github.com/NousResearch/hermes-agent",
+          "Project/demo homepage: https://hermes-agent.nousresearch.com",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active projects",
@@ -3019,7 +4308,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 213860,
+      "stars": 213864,
       "forks": 11374,
       "language": "TypeScript",
       "license": "AGPL-3.0",
@@ -3053,7 +4342,28 @@
       "created_at": "2024-04-15T21:02:29Z",
       "pushed_at": "2026-12-01T02:21:04Z",
       "default_branch": "main",
-      "meta": "★ 213,860 · TypeScript · updated 2026-12-01",
+      "meta": "★ 213,864 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 850"
+        ],
+        "founders": [
+          "Community signals: 213,864 stars and 11,374 forks",
+          "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "Primary source: https://github.com/firecrawl/firecrawl",
+          "Project/demo homepage: https://firecrawl.dev",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -3078,7 +4388,7 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 212646,
+      "stars": 212647,
       "forks": 61711,
       "language": "TypeScript",
       "license": "NOASSERTION",
@@ -3113,7 +4423,28 @@
       "created_at": "2019-06-22T09:24:21Z",
       "pushed_at": "2026-12-01T03:00:41Z",
       "default_branch": "master",
-      "meta": "★ 212,646 · TypeScript · updated 2026-12-01",
+      "meta": "★ 212,647 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 1344"
+        ],
+        "founders": [
+          "Community signals: 212,647 stars and 61,711 forks",
+          "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+          "Primary source: https://github.com/n8n-io/n8n",
+          "Project/demo homepage: https://n8n.io",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -3165,6 +4496,27 @@
       "pushed_at": "2026-12-01T03:10:39Z",
       "default_branch": "master",
       "meta": "★ 188,236 · Python · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 827"
+        ],
+        "founders": [
+          "Community signals: 188,236 stars and 45,817 forks",
+          "Explore adjacent areas: agentic-ai, agents, ai, artificial-intelligence, autonomous-agents, claude",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+          "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
+          "Project/demo homepage: https://agpt.co",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
@@ -3223,271 +4575,187 @@
       "pushed_at": "2026-11-30T03:15:19Z",
       "default_branch": "main",
       "meta": "★ 178,972 · MDX · updated 2026-11-30",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: MDX",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-11-30",
+          "Open issues: 103"
+        ],
+        "founders": [
+          "Community signals: 178,972 stars and 22,790 forks",
+          "Explore adjacent areas: ai, artificial-intelligence, awesome-list, chatgpt, chatgpt-prompts, claude",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+          "Primary source: https://github.com/f/prompts.chat",
+          "Project/demo homepage: https://prompts.chat",
+          "Date to verify in coverage: 2026-11-30",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
       "categories": [
         "Established AI projects",
         "Recently active watchlist"
       ]
     },
     {
-      "title": "genalyu/office-cursor",
-      "url": "https://github.com/genalyu/office-cursor",
-      "description": "A macOS companion for Microsoft Word and PowerPoint. Review AI edits, accept them in your open document, and search public-domain images from one app.",
+      "title": "griffinwork40/agent-afk",
+      "url": "https://github.com/griffinwork40/agent-afk",
+      "description": "The coding agent you don’t have to watch. Start a task and walk away. AFK builds the feature, verifies its own work, and texts you when it’s done. You come back to a receipt of every step, every decision, and what’s waiting on you. If it’s unsure, it stops and…",
       "category": "Recently active projects",
-      "score": 42,
+      "score": 43,
       "signals": [
         "activity: 25/25",
-        "star adoption: 7/20",
-        "fork activity: 0/10",
+        "star adoption: 6/20",
+        "fork activity: 2/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 7,
-        "fork_activity": 0,
+        "adoption": 6,
+        "fork_activity": 2,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 108,
-      "forks": 0,
-      "language": "Python",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "docx",
-        "macos",
-        "microsoft-word",
-        "powerpoint",
-        "pptx",
-        "productivity",
-        "swift"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 0,
-      "homepage": "https://genalyu.github.io/office-cursor/",
-      "created": "2026-11-21",
-      "updated": "2026-12-01",
-      "created_at": "2026-11-21T05:26:13Z",
-      "pushed_at": "2026-12-01T03:29:15Z",
-      "default_branch": "main",
-      "meta": "★ 108 · Python · updated 2026-12-01"
-    },
-    {
-      "title": "BasedHardware/omi",
-      "url": "https://github.com/BasedHardware/omi",
-      "description": "AI that sees your screen, listens to your conversations and tells you what to do",
-      "category": "Recently active projects",
-      "score": 53,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 13/20",
-        "fork activity: 5/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 13,
-        "fork_activity": 5,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 14063,
-      "forks": 2716,
-      "language": "Python",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "app",
-        "bci",
-        "c",
-        "flutter",
-        "friend",
-        "mobile",
-        "necklace",
-        "nextjs",
-        "omi",
-        "personas",
-        "python",
-        "smartglasses",
-        "summary",
-        "transcription",
-        "wearable"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 1488,
-      "homepage": "https://omi.me",
-      "created": "2024-03-22",
-      "updated": "2026-12-01",
-      "created_at": "2024-03-22T18:12:25Z",
-      "pushed_at": "2026-12-01T03:28:44Z",
-      "default_branch": "main",
-      "meta": "★ 14,063 · Python · updated 2026-12-01"
-    },
-    {
-      "title": "Cotal-AI/Cotal",
-      "url": "https://github.com/Cotal-AI/Cotal",
-      "description": "The open standard for agent coordination",
-      "category": "Recently active projects",
-      "score": 46,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 8/20",
-        "fork activity: 3/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 8,
-        "fork_activity": 3,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 414,
-      "forks": 56,
+      "stars": 67,
+      "forks": 18,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "topics": [
-        "a2a",
-        "agent-communication",
-        "agent-mesh",
-        "agent-orchestration",
-        "agent-skills",
+        "afk",
+        "agent-framework",
+        "agents",
         "ai",
-        "ai-agents",
+        "anthropic",
+        "autonomous-agent",
+        "claude",
         "claude-code",
-        "distributed-systems",
-        "infrastructure",
-        "jetstream",
+        "cli",
+        "coding-agent",
+        "daemon",
+        "harness-engineering",
+        "llm",
         "mcp",
         "model-context-protocol",
-        "multi-agent",
-        "nats",
-        "protocol",
-        "pubsub",
-        "self-hosted",
-        "swarm",
+        "openai",
+        "self-improving",
+        "subagent",
+        "telegram-bot",
         "typescript"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 378,
-      "homepage": "https://cotal.ai",
-      "created": "2026-06-02",
+      "open_issues_count": 189,
+      "homepage": "https://agentafk.com",
+      "created": "2026-06-05",
       "updated": "2026-12-01",
-      "created_at": "2026-06-02T02:52:25Z",
-      "pushed_at": "2026-12-01T03:29:10Z",
+      "created_at": "2026-06-05T10:42:23Z",
+      "pushed_at": "2026-12-01T03:37:03Z",
       "default_branch": "main",
-      "meta": "★ 414 · TypeScript · updated 2026-12-01"
+      "meta": "★ 67 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: Apache-2.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 189"
+        ],
+        "founders": [
+          "Community signals: 67 stars and 18 forks",
+          "Explore adjacent areas: afk, agent-framework, agents, ai, anthropic, autonomous-agent",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The coding agent you don’t have to watch. Start a task and walk away. AFK builds the feature, verifies its own work, and texts you when it’s done. You come back to a receipt of eve…",
+          "Primary source: https://github.com/griffinwork40/agent-afk",
+          "Project/demo homepage: https://agentafk.com",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
-      "title": "nazmijavier/uistacks",
-      "url": "https://github.com/nazmijavier/uistacks",
-      "description": "Animated React components for AI agents, dashboards and checkout. Free set, MIT. Tailwind CSS + Motion.",
+      "title": "hephaestus-build/Hephaestus",
+      "url": "https://github.com/hephaestus-build/Hephaestus",
+      "description": "AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the evidence. Open source, self-hosted with Helm.",
       "category": "Recently active projects",
-      "score": 41,
+      "score": 40,
       "signals": [
         "activity: 25/25",
-        "star adoption: 5/20",
+        "star adoption: 4/20",
         "fork activity: 1/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 5,
+        "adoption": 4,
         "fork_activity": 1,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 44,
-      "forks": 3,
-      "language": "TypeScript",
+      "stars": 23,
+      "forks": 2,
+      "language": "Java",
       "license": "MIT",
       "topics": [
         "ai",
-        "ai-agents",
-        "animation",
-        "components",
-        "design-system",
-        "motion",
-        "nextjs",
-        "react",
-        "shadcn",
-        "tailwindcss",
-        "typescript",
-        "ui-components"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 0,
-      "homepage": "https://uistacks.dev",
-      "created": "2026-11-13",
-      "updated": "2026-12-01",
-      "created_at": "2026-11-13T15:52:14Z",
-      "pushed_at": "2026-12-01T03:28:17Z",
-      "default_branch": "main",
-      "meta": "★ 44 · TypeScript · updated 2026-12-01"
-    },
-    {
-      "title": "BaaRai/ARTEX",
-      "url": "https://github.com/BaaRai/ARTEX",
-      "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
-      "category": "Recently active projects",
-      "score": 55,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 14/20",
-        "fork activity: 6/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 14,
-        "fork_activity": 6,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 27132,
-      "forks": 9813,
-      "language": "Go",
-      "license": "AGPL-3.0",
-      "topics": [
-        "ai",
-        "ai-agents",
-        "artex",
-        "autonomous-agents",
-        "bug-bounty",
-        "docker",
-        "golang",
-        "linux",
+        "ai-mentor",
+        "code-review",
+        "developer-growth",
+        "engineering-practices",
+        "github",
+        "github-app",
+        "gitlab",
+        "helm",
+        "kubernetes",
         "llm",
-        "mcp",
-        "nextjs",
-        "penetration-testing",
-        "pentest",
-        "postgresql",
-        "rea",
-        "red-team",
-        "security",
-        "security-automation",
-        "sqlite",
-        "typescript"
+        "mentoring",
+        "open-source",
+        "pull-requests",
+        "self-hosted",
+        "slack",
+        "software-engineering"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 67,
-      "homepage": null,
-      "created": "2026-10-08",
+      "open_issues_count": 216,
+      "homepage": "https://hephaestus.build",
+      "created": "2024-05-20",
       "updated": "2026-12-01",
-      "created_at": "2026-10-08T21:14:39Z",
-      "pushed_at": "2026-12-01T03:28:03Z",
+      "created_at": "2024-05-20T16:47:03Z",
+      "pushed_at": "2026-12-01T03:37:03Z",
       "default_branch": "main",
-      "meta": "★ 27,132 · Go · updated 2026-12-01"
+      "meta": "★ 23 · Java · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Java",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 216"
+        ],
+        "founders": [
+          "Community signals: 23 stars and 2 forks",
+          "Explore adjacent areas: ai, ai-mentor, code-review, developer-growth, engineering-practices, github",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the e…",
+          "Primary source: https://github.com/hephaestus-build/Hephaestus",
+          "Project/demo homepage: https://hephaestus.build",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
-      "title": "pingdotgg/t3code",
-      "url": "https://github.com/pingdotgg/t3code",
-      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
       "category": "Recently active projects",
       "score": 57,
       "signals": [
@@ -3503,30 +4771,274 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 85182,
-      "forks": 14892,
+      "stars": 91365,
+      "forks": 14205,
       "language": "TypeScript",
-      "license": "MIT",
+      "license": "AGPL-3.0",
       "topics": [
-        "agent-orchestration",
-        "agents",
+        "agent",
         "ai",
-        "chatgpt",
-        "claude",
-        "claude-code",
-        "code",
-        "vibe-coding"
+        "dashboard",
+        "gemini-cli-extension",
+        "geopolitics",
+        "mcp",
+        "mcp-server",
+        "monitoring",
+        "news",
+        "opensource",
+        "osint",
+        "palantir",
+        "situation"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 3987,
-      "homepage": "https://t3.codes",
-      "created": "2026-02-08",
+      "open_issues_count": 328,
+      "homepage": "https://worldmonitor.app",
+      "created": "2026-01-08",
       "updated": "2026-12-01",
-      "created_at": "2026-02-08T23:46:22Z",
-      "pushed_at": "2026-12-01T03:29:10Z",
+      "created_at": "2026-01-08T17:26:06Z",
+      "pushed_at": "2026-12-01T03:36:52Z",
       "default_branch": "main",
-      "meta": "★ 85,182 · TypeScript · updated 2026-12-01"
+      "meta": "★ 91,365 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 328"
+        ],
+        "founders": [
+          "Community signals: 91,365 stars and 14,205 forks",
+          "Explore adjacent areas: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
+          "Primary source: https://github.com/koala73/worldmonitor",
+          "Project/demo homepage: https://worldmonitor.app",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "ClickHouse/ClickHouse",
+      "url": "https://github.com/ClickHouse/ClickHouse",
+      "description": "ClickHouse® is a real-time analytics database management system",
+      "category": "Recently active projects",
+      "score": 56,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 15/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 15,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 51267,
+      "forks": 9353,
+      "language": "C++",
+      "license": "Apache-2.0",
+      "topics": [
+        "ai",
+        "analytics",
+        "big-data",
+        "clickhouse",
+        "cloud-native",
+        "cpp",
+        "database",
+        "dbms",
+        "distributed",
+        "embedded",
+        "hacktoberfest",
+        "lakehouse",
+        "mpp",
+        "olap",
+        "rust",
+        "self-hosted",
+        "sql"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 9626,
+      "homepage": "https://clickhouse.com",
+      "created": "2016-06-02",
+      "updated": "2026-12-01",
+      "created_at": "2016-06-02T08:28:18Z",
+      "pushed_at": "2026-12-01T03:33:26Z",
+      "default_branch": "master",
+      "meta": "★ 51,267 · C++ · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: C++",
+          "License: Apache-2.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 9626"
+        ],
+        "founders": [
+          "Community signals: 51,267 stars and 9,353 forks",
+          "Explore adjacent areas: ai, analytics, big-data, clickhouse, cloud-native, cpp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: ClickHouse® is a real-time analytics database management system",
+          "Primary source: https://github.com/ClickHouse/ClickHouse",
+          "Project/demo homepage: https://clickhouse.com",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "Fission-AI/OpenSpec",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "description": "Spec-driven development (SDD) for AI coding assistants.",
+      "category": "Recently active projects",
+      "score": 57,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 76104,
+      "forks": 5223,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "context-engineering",
+        "engineering",
+        "planning",
+        "prd",
+        "sdd",
+        "sdlc",
+        "spec",
+        "spec-driven-development",
+        "specification"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 215,
+      "homepage": "https://openspec.dev/",
+      "created": "2025-08-05",
+      "updated": "2026-12-01",
+      "created_at": "2025-08-05T10:37:45Z",
+      "pushed_at": "2026-12-01T03:33:10Z",
+      "default_branch": "main",
+      "meta": "★ 76,104 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 215"
+        ],
+        "founders": [
+          "Community signals: 76,104 stars and 5,223 forks",
+          "Explore adjacent areas: ai, context-engineering, engineering, planning, prd, sdd",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Spec-driven development (SDD) for AI coding assistants.",
+          "Primary source: https://github.com/Fission-AI/OpenSpec",
+          "Project/demo homepage: https://openspec.dev/",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+      "category": "Recently active projects",
+      "score": 42,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 6/20",
+        "fork activity: 1/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 6,
+        "fork_activity": 1,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 94,
+      "forks": 3,
+      "language": "HTML",
+      "license": "NOASSERTION",
+      "topics": [
+        "2027",
+        "ai",
+        "applications",
+        "college",
+        "data",
+        "data-analyst",
+        "data-science",
+        "early-career",
+        "hiring",
+        "intern",
+        "job-search",
+        "jobboard",
+        "jobs",
+        "jobs-2027",
+        "junior",
+        "machine-learning",
+        "new-grad",
+        "new-grad-jobs",
+        "newgrad",
+        "quant"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 0,
+      "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+      "created": "2025-08-13",
+      "updated": "2026-12-01",
+      "created_at": "2025-08-13T19:44:57Z",
+      "pushed_at": "2026-12-01T03:32:22Z",
+      "default_branch": "main",
+      "meta": "★ 94 · HTML · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: HTML",
+          "License: NOASSERTION",
+          "Latest activity date: 2026-12-01",
+          "Open issues: 0"
+        ],
+        "founders": [
+          "Community signals: 94 stars and 3 forks",
+          "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+          "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+          "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "Show HN: Cubebot – self-hosted AI agents with their own memory and computer",
@@ -3540,24 +5052,24 @@
       "points": 2,
       "comments": 0,
       "author": "Vicbona",
-      "published_at": "2026-11-30T19:19:16Z"
-    },
-    {
-      "title": "kmendoz4/a9-blood-cells",
-      "url": "https://huggingface.co/spaces/kmendoz4/a9-blood-cells",
-      "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-      "category": "Hugging Face demos",
-      "score": null,
-      "meta": "♥ 0 likes · updated 2026-12-01",
-      "likes": 0,
-      "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:29:17+00:00",
-      "sdk": "static",
-      "tags": [
-        "static",
-        "region:us"
-      ],
-      "disabled": false
+      "published_at": "2026-11-30T19:19:16Z",
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-11-30T19:19:16Z"
+        ],
+        "founders": [
+          "Engagement signals: 2",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Hi HN. I've been building Cubebot for the past few months and wanted to share it here. It's open source (Apache-2.0) and self-hosted. The idea is simple: instead of an AI chat that…",
+          "Primary source: https://github.com/vicotrbb/cubebot",
+          "Community discussion: https://news.ycombinator.com/item?id=50704614",
+          "Date to verify in coverage: 2026-11-30T19:19:16Z",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "mihir0099/tradingview-dashboard",
@@ -3568,64 +5080,95 @@
       "meta": "♥ 0 likes · updated 2026-12-01",
       "likes": 0,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:29:13+00:00",
+      "last_modified": "2026-12-01T03:37:21+00:00",
       "sdk": "static",
       "tags": [
         "static",
         "region:us"
       ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/mihir0099/tradingview-dashboard",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
-      "title": "HuggingFriends/PixelWorld-dashboard",
-      "url": "https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard",
+      "title": "Salahuddin1234/sophon-voice-hub",
+      "url": "https://huggingface.co/spaces/Salahuddin1234/sophon-voice-hub",
       "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
       "category": "Hugging Face demos",
       "score": null,
       "meta": "♥ 1 likes · updated 2026-12-01",
       "likes": 1,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:29:12+00:00",
-      "sdk": "static",
+      "last_modified": "2026-12-01T03:37:19+00:00",
+      "sdk": "gradio",
       "tags": [
-        "static",
+        "gradio",
         "region:us"
       ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 1",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/Salahuddin1234/sophon-voice-hub",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
-      "title": "abudzinski/song-ranker",
-      "url": "https://huggingface.co/spaces/abudzinski/song-ranker",
+      "title": "nootxlm/1of1-verified",
+      "url": "https://huggingface.co/spaces/nootxlm/1of1-verified",
       "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
       "category": "Hugging Face demos",
       "score": null,
       "meta": "♥ 0 likes · updated 2026-12-01",
       "likes": 0,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:29:12+00:00",
-      "sdk": "static",
+      "last_modified": "2026-12-01T03:37:12+00:00",
+      "sdk": "gradio",
       "tags": [
-        "static",
+        "gradio",
         "region:us"
       ],
-      "disabled": false
-    },
-    {
-      "title": "IkyyyClausius/deteksi-berita-api",
-      "url": "https://huggingface.co/spaces/IkyyyClausius/deteksi-berita-api",
-      "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-      "category": "Hugging Face demos",
-      "score": null,
-      "meta": "♥ 0 likes · updated 2026-12-01",
-      "likes": 0,
-      "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:29:11+00:00",
-      "sdk": "static",
-      "tags": [
-        "static",
-        "region:us"
-      ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/nootxlm/1of1-verified",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "marshalavi/TradingGuru-Terminal",
@@ -3636,13 +5179,128 @@
       "meta": "♥ 0 likes · updated 2026-12-01",
       "likes": 0,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:29:08+00:00",
+      "last_modified": "2026-12-01T03:37:08+00:00",
       "sdk": "static",
       "tags": [
         "static",
         "region:us"
       ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/marshalavi/TradingGuru-Terminal",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "tyranou/towel-bot",
+      "url": "https://huggingface.co/spaces/tyranou/towel-bot",
+      "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+      "category": "Hugging Face demos",
+      "score": null,
+      "meta": "♥ 0 likes · updated 2026-12-01",
+      "likes": 0,
+      "updated": "2026-12-01",
+      "last_modified": "2026-12-01T03:37:03+00:00",
+      "sdk": "gradio",
+      "tags": [
+        "gradio",
+        "region:us"
+      ],
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/tyranou/towel-bot",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "hysts-debug/gradio-14111-after",
+      "url": "https://huggingface.co/spaces/hysts-debug/gradio-14111-after",
+      "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+      "category": "Hugging Face demos",
+      "score": null,
+      "meta": "♥ 0 likes · updated 2026-12-01",
+      "likes": 0,
+      "updated": "2026-12-01",
+      "last_modified": "2026-12-01T03:36:58+00:00",
+      "sdk": "docker",
+      "tags": [
+        "docker",
+        "region:us"
+      ],
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/hysts-debug/gradio-14111-after",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
+      "title": "hysts-debug/gradio-14111-before",
+      "url": "https://huggingface.co/spaces/hysts-debug/gradio-14111-before",
+      "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+      "category": "Hugging Face demos",
+      "score": null,
+      "meta": "♥ 0 likes · updated 2026-12-01",
+      "likes": 0,
+      "updated": "2026-12-01",
+      "last_modified": "2026-12-01T03:36:56+00:00",
+      "sdk": "docker",
+      "tags": [
+        "docker",
+        "region:us"
+      ],
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/hysts-debug/gradio-14111-before",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "detektye05/vael",
@@ -3653,64 +5311,95 @@
       "meta": "♥ 0 likes · updated 2026-12-01",
       "likes": 0,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:28:59+00:00",
+      "last_modified": "2026-12-01T03:36:43+00:00",
       "sdk": "static",
       "tags": [
         "static",
         "region:us"
       ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/detektye05/vael",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
-      "title": "elioconnor/photographair-vent-finder",
-      "url": "https://huggingface.co/spaces/elioconnor/photographair-vent-finder",
+      "title": "HuggingFriends/PixelWorld-dashboard",
+      "url": "https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard",
       "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
       "category": "Hugging Face demos",
       "score": null,
-      "meta": "♥ 0 likes · updated 2026-12-01",
-      "likes": 0,
+      "meta": "♥ 1 likes · updated 2026-12-01",
+      "likes": 1,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:28:46+00:00",
+      "last_modified": "2026-12-01T03:36:42+00:00",
       "sdk": "static",
       "tags": [
         "static",
         "region:us"
       ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 1",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
-      "title": "haythamuwu/nano",
-      "url": "https://huggingface.co/spaces/haythamuwu/nano",
+      "title": "abbaszoeb7/WokAndKarahiTexas",
+      "url": "https://huggingface.co/spaces/abbaszoeb7/WokAndKarahiTexas",
       "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
       "category": "Hugging Face demos",
       "score": null,
       "meta": "♥ 0 likes · updated 2026-12-01",
       "likes": 0,
       "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:28:45+00:00",
-      "sdk": "gradio",
+      "last_modified": "2026-12-01T03:36:38+00:00",
+      "sdk": "docker",
       "tags": [
-        "gradio",
+        "docker",
         "region:us"
       ],
-      "disabled": false
-    },
-    {
-      "title": "hysts-debug/gradio-14105-after",
-      "url": "https://huggingface.co/spaces/hysts-debug/gradio-14105-after",
-      "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
-      "category": "Hugging Face demos",
-      "score": null,
-      "meta": "♥ 0 likes · updated 2026-12-01",
-      "likes": 0,
-      "updated": "2026-12-01",
-      "last_modified": "2026-12-01T03:28:41+00:00",
-      "sdk": "gradio",
-      "tags": [
-        "gradio",
-        "region:us"
-      ],
-      "disabled": false
+      "disabled": false,
+      "audience_evidence": {
+        "developers": [
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01"
+        ],
+        "founders": [
+          "Engagement signals: 0",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Recently updated Hugging Face Space. Open the demo to inspect what it does.",
+          "Primary source: https://huggingface.co/spaces/abbaszoeb7/WokAndKarahiTexas",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     }
   ]
 }

@@ -1,19 +1,19 @@
 # AI Tech Radar — 2026-12-01
 
-> Automatically collected at 03:29 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
+> Automatically collected at 03:37 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
 
 > **Radar signal score (0–65)** combines recent activity (25), star adoption (20), fork activity (10), and repository completeness (10), with a 25-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.
 
 ## New AI projects (created in the last 30 days)
 
 ### [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm)
-*Signal score 50/65 · ★ 2,925 · Python · updated 2026-11-30*
+*Signal score 50/65 · ★ 2,927 · Python · updated 2026-11-30*
 Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.
 Project details: license: MIT · topics: ai, avx512, cpu-inference, edge-ai, gguf, inference-engine, llama-cpp, llm
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [XinaTian/MROffice](https://github.com/XinaTian/MROffice)
-*Signal score 46/65 · ★ 6,139 · TypeScript · updated 2026-11-26*
+*Signal score 46/65 · ★ 6,143 · TypeScript · updated 2026-11-26*
 MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor edits real Word, Excel and PowerPoint files with you; an MCP server lets Claude…
 Project details: license: AGPL-3.0 · topics: ai, ai-agent, claude-code, codex, copilot, cursor, document-editor, docx
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -57,19 +57,19 @@ Signals: activity: 14/25 · star adoption: 8/20 · fork activity: 3/10 · reposi
 ## Established AI projects (1,000+ stars)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 484,986 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 484,989 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,489 · TypeScript · updated 2026-12-01*
+*Signal score 60/65 · ★ 395,488 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,646 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,647 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: license: NOASSERTION · topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -87,89 +87,89 @@ Project details: license: NOASSERTION · topics: ai, artificial-intelligence, aw
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Signal score 58/65 · ★ 213,860 · TypeScript · updated 2026-12-01*
+*Signal score 58/65 · ★ 213,864 · TypeScript · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-*Signal score 56/65 · ★ 267,318 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 267,323 · Python · updated 2026-12-01*
 The agent that grows with you
 Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, chatgpt, claude, claude-code, codex
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 330,940 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 330,944 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ## Recently active AI projects (updated in the last 30 days)
 
-### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 484,986 · TypeScript · updated 2026-12-01*
-Reverse engineer anything with agents, from app behavior down to native binaries.
-Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
-Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
+### [openclaw/openclaw](https://github.com/openclaw/openclaw)
+*Signal score 60/65 · ★ 395,488 · TypeScript · updated 2026-12-01*
+The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
+Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
+Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
-### [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
-*Signal score 57/65 · ★ 85,182 · TypeScript · updated 2026-12-01*
-The best way to control Claude Code, Codex and more from any computer or phone
-Project details: license: MIT · topics: agent-orchestration, agents, ai, chatgpt, claude, claude-code, code, vibe-coding
+### [koala73/worldmonitor](https://github.com/koala73/worldmonitor)
+*Signal score 57/65 · ★ 91,365 · TypeScript · updated 2026-12-01*
+Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface
+Project details: license: AGPL-3.0 · topics: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp, mcp-server, monitoring
+Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
+
+### [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)
+*Signal score 57/65 · ★ 76,104 · TypeScript · updated 2026-12-01*
+Spec-driven development (SDD) for AI coding assistants.
+Project details: license: MIT · topics: ai, context-engineering, engineering, planning, prd, sdd, sdlc, spec
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-*Signal score 56/65 · ★ 267,318 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 267,323 · Python · updated 2026-12-01*
 The agent that grows with you
 Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, chatgpt, claude, claude-code, codex
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
-### [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
-*Signal score 55/65 · ★ 27,132 · Go · updated 2026-12-01*
-ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.
-Project details: license: AGPL-3.0 · topics: ai, ai-agents, artex, autonomous-agents, bug-bounty, docker, golang, linux
-Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
+### [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse)
+*Signal score 56/65 · ★ 51,267 · C++ · updated 2026-12-01*
+ClickHouse® is a real-time analytics database management system
+Project details: license: Apache-2.0 · topics: ai, analytics, big-data, clickhouse, cloud-native, cpp, database, dbms
+Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
-### [BasedHardware/omi](https://github.com/BasedHardware/omi)
-*Signal score 53/65 · ★ 14,063 · Python · updated 2026-12-01*
-AI that sees your screen, listens to your conversations and tells you what to do
-Project details: license: MIT · topics: ai, app, bci, c, flutter, friend, mobile, necklace
-Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
+### [griffinwork40/agent-afk](https://github.com/griffinwork40/agent-afk)
+*Signal score 43/65 · ★ 67 · TypeScript · updated 2026-12-01*
+The coding agent you don’t have to watch. Start a task and walk away. AFK builds the feature, verifies its own work, and texts you when it’s done. You come back to a receipt of every step, every decision, and what’s waiting on you. If it’s unsure, it stops and…
+Project details: license: Apache-2.0 · topics: afk, agent-framework, agents, ai, anthropic, autonomous-agent, claude, claude-code
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 10/10
 
-### [Cotal-AI/Cotal](https://github.com/Cotal-AI/Cotal)
-*Signal score 46/65 · ★ 414 · TypeScript · updated 2026-12-01*
-The open standard for agent coordination
-Project details: license: Apache-2.0 · topics: a2a, agent-communication, agent-mesh, agent-orchestration, agent-skills, ai, ai-agents, claude-code
-Signals: activity: 25/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
+### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
+*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
+2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
+Project details: license: NOASSERTION · topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
 
-### [genalyu/office-cursor](https://github.com/genalyu/office-cursor)
-*Signal score 42/65 · ★ 108 · Python · updated 2026-12-01*
-A macOS companion for Microsoft Word and PowerPoint. Review AI edits, accept them in your open document, and search public-domain images from one app.
-Project details: license: MIT · topics: ai, docx, macos, microsoft-word, powerpoint, pptx, productivity, swift
-Signals: activity: 25/25 · star adoption: 7/20 · fork activity: 0/10 · repository completeness: 10/10
-
-### [nazmijavier/uistacks](https://github.com/nazmijavier/uistacks)
-*Signal score 41/65 · ★ 44 · TypeScript · updated 2026-12-01*
-Animated React components for AI agents, dashboards and checkout. Free set, MIT. Tailwind CSS + Motion.
-Project details: license: MIT · topics: ai, ai-agents, animation, components, design-system, motion, nextjs, react
-Signals: activity: 25/25 · star adoption: 5/20 · fork activity: 1/10 · repository completeness: 10/10
+### [hephaestus-build/Hephaestus](https://github.com/hephaestus-build/Hephaestus)
+*Signal score 40/65 · ★ 23 · Java · updated 2026-12-01*
+AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the evidence. Open source, self-hosted with Helm.
+Project details: license: MIT · topics: ai, ai-mentor, code-review, developer-growth, engineering-practices, github, github-app, gitlab
+Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 1/10 · repository completeness: 10/10
 
 ## Recently active watchlist (pushed in the last 7 days)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 484,986 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 484,989 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,489 · TypeScript · updated 2026-12-01*
+*Signal score 60/65 · ★ 395,488 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,646 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,647 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: license: NOASSERTION · topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -187,19 +187,19 @@ Project details: license: NOASSERTION · topics: ai, artificial-intelligence, aw
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Signal score 58/65 · ★ 213,860 · TypeScript · updated 2026-12-01*
+*Signal score 58/65 · ★ 213,864 · TypeScript · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-*Signal score 56/65 · ★ 267,318 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 267,323 · Python · updated 2026-12-01*
 The agent that grows with you
 Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, chatgpt, claude, claude-code, codex
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 330,940 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 330,944 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -213,23 +213,19 @@ Hi HN. I've been building Cubebot for the past few months and wanted to share it
 
 ## Hugging Face demos
 
-### [HuggingFriends/PixelWorld-dashboard](https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard)
+### [Salahuddin1234/sophon-voice-hub](https://huggingface.co/spaces/Salahuddin1234/sophon-voice-hub)
 *♥ 1 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
-### [kmendoz4/a9-blood-cells](https://huggingface.co/spaces/kmendoz4/a9-blood-cells)
-*♥ 0 likes · updated 2026-12-01*
+### [HuggingFriends/PixelWorld-dashboard](https://huggingface.co/spaces/HuggingFriends/PixelWorld-dashboard)
+*♥ 1 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
 ### [mihir0099/tradingview-dashboard](https://huggingface.co/spaces/mihir0099/tradingview-dashboard)
 *♥ 0 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
-### [abudzinski/song-ranker](https://huggingface.co/spaces/abudzinski/song-ranker)
-*♥ 0 likes · updated 2026-12-01*
-Recently updated Hugging Face Space. Open the demo to inspect what it does.
-
-### [IkyyyClausius/deteksi-berita-api](https://huggingface.co/spaces/IkyyyClausius/deteksi-berita-api)
+### [nootxlm/1of1-verified](https://huggingface.co/spaces/nootxlm/1of1-verified)
 *♥ 0 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
@@ -237,34 +233,38 @@ Recently updated Hugging Face Space. Open the demo to inspect what it does.
 *♥ 0 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
+### [tyranou/towel-bot](https://huggingface.co/spaces/tyranou/towel-bot)
+*♥ 0 likes · updated 2026-12-01*
+Recently updated Hugging Face Space. Open the demo to inspect what it does.
+
+### [hysts-debug/gradio-14111-after](https://huggingface.co/spaces/hysts-debug/gradio-14111-after)
+*♥ 0 likes · updated 2026-12-01*
+Recently updated Hugging Face Space. Open the demo to inspect what it does.
+
+### [hysts-debug/gradio-14111-before](https://huggingface.co/spaces/hysts-debug/gradio-14111-before)
+*♥ 0 likes · updated 2026-12-01*
+Recently updated Hugging Face Space. Open the demo to inspect what it does.
+
 ### [detektye05/vael](https://huggingface.co/spaces/detektye05/vael)
 *♥ 0 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
-### [elioconnor/photographair-vent-finder](https://huggingface.co/spaces/elioconnor/photographair-vent-finder)
-*♥ 0 likes · updated 2026-12-01*
-Recently updated Hugging Face Space. Open the demo to inspect what it does.
-
-### [haythamuwu/nano](https://huggingface.co/spaces/haythamuwu/nano)
-*♥ 0 likes · updated 2026-12-01*
-Recently updated Hugging Face Space. Open the demo to inspect what it does.
-
-### [hysts-debug/gradio-14105-after](https://huggingface.co/spaces/hysts-debug/gradio-14105-after)
+### [abbaszoeb7/WokAndKarahiTexas](https://huggingface.co/spaces/abbaszoeb7/WokAndKarahiTexas)
 *♥ 0 likes · updated 2026-12-01*
 Recently updated Hugging Face Space. Open the demo to inspect what it does.
 
 ## Highest-scoring repository signals
 
-1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 484,986 stars
-2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,489 stars
-3. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,646 stars
+1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 484,989 stars
+2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,488 stars
+3. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,647 stars
 4. [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) — **59/65** · 188,236 stars
 5. [f/prompts.chat](https://github.com/f/prompts.chat) — **59/65** · 178,972 stars
-6. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 213,860 stars
-7. [pingdotgg/t3code](https://github.com/pingdotgg/t3code) — **57/65** · 85,182 stars
-8. [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) — **56/65** · 267,318 stars
-9. [obra/superpowers](https://github.com/obra/superpowers) — **55/65** · 330,940 stars
-10. [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) — **55/65** · 27,132 stars
+6. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 213,864 stars
+7. [koala73/worldmonitor](https://github.com/koala73/worldmonitor) — **57/65** · 91,365 stars
+8. [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) — **57/65** · 76,104 stars
+9. [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) — **56/65** · 267,323 stars
+10. [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) — **56/65** · 51,267 stars
 
 ---
 
