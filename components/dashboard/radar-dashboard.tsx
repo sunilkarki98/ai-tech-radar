@@ -130,6 +130,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [agentType, setAgentType] = useState("all");
+  const [securityType, setSecurityType] = useState("all");
   const [sort, setSort] = useState<SortOption>("signal");
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
@@ -160,10 +161,11 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   }, [forYouItems, items, personalView, profile.newItems, profile.savedItems]);
 
   const categories = useMemo(
-    () => [...new Set(viewItems.filter((item) => !item.agent_ecosystem).map((item) => item.category).filter(Boolean))].sort(),
+    () => [...new Set(viewItems.filter((item) => !item.agent_ecosystem && !item.security_ecosystem).map((item) => item.category).filter(Boolean))].sort(),
     [viewItems],
   );
   const agentItems = useMemo(() => viewItems.filter((item) => item.agent_ecosystem), [viewItems]);
+  const securityItems = useMemo(() => viewItems.filter((item) => item.security_ecosystem), [viewItems]);
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -171,19 +173,24 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
       .filter((item) => {
         const matchesCategory = category === "all" || item.category === category;
         const matchesAgentType = agentType === "all" || (item.agent_ecosystem && item.agent_type === agentType);
+        const matchesSecurityType = securityType === "all" || (item.security_ecosystem && item.security_type === securityType);
         const matchesQuery = !normalizedQuery || searchableText(item).includes(normalizedQuery);
-        return matchesCategory && matchesAgentType && matchesQuery;
+        return matchesCategory && matchesAgentType && matchesSecurityType && matchesQuery;
       })
       .sort((a, b) => {
         if (sort === "name") return a.title.localeCompare(b.title);
         return sortValue(b, sort) - sortValue(a, sort);
       });
-  }, [viewItems, category, agentType, query, sort]);
+  }, [viewItems, category, agentType, securityType, query, sort]);
 
   const groupedItems = useMemo(() => {
     const groups = new Map<string, RadarItem[]>();
     for (const item of filteredItems) {
-      const key = item.agent_ecosystem ? (item.agent_type || "Agent ecosystem") : (item.category || "Other discoveries");
+      const key = item.security_ecosystem
+        ? (item.security_type || "Security tools")
+        : item.agent_ecosystem
+          ? (item.agent_type || "Agent ecosystem")
+          : (item.category || "Other discoveries");
       groups.set(key, [...(groups.get(key) ?? []), item]);
     }
     return [...groups.entries()];
@@ -200,6 +207,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setQuery("");
     setCategory("all");
     setAgentType("all");
+    setSecurityType("all");
     setSort("signal");
   }
 
@@ -589,7 +597,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </>
         )}
 
-        {personalView !== "updates" && agentItems.length > 0 && <div className="agent-ecosystem-filters" aria-label="Agent ecosystem categories"><strong>Agent ecosystem</strong><button type="button" aria-pressed={agentType === "all"} onClick={() => setAgentType("all")}>All ({agentItems.length})</button>{["Agent skills","Agent frameworks","Agent tools & integrations","MCP servers & integrations","Agent memory & retrieval","Agent evaluation & observability"].map((type) => <button key={type} type="button" aria-pressed={agentType === type} onClick={() => { setAgentType(type); setCategory("all"); }}>{type.replace("Agent ","").replace(" & integrations","") } ({agentItems.filter((item) => item.agent_type === type).length})</button>)}</div>}
+        {personalView !== "updates" && agentItems.length > 0 && <div className="agent-ecosystem-filters" aria-label="Agent ecosystem categories"><strong>Agent ecosystem</strong><button type="button" aria-pressed={agentType === "all"} onClick={() => { setAgentType("all"); setSecurityType("all"); }}>All ({agentItems.length})</button>{["Agent skills","Agent frameworks","Agent tools & integrations","MCP servers & integrations","Agent memory & retrieval","Agent evaluation & observability"].map((type) => <button key={type} type="button" aria-pressed={agentType === type} onClick={() => { setAgentType(type); setSecurityType("all"); setCategory("all"); }}>{type.replace("Agent ","").replace(" & integrations","") } ({agentItems.filter((item) => item.agent_type === type).length})</button>)}</div>}
+
+        {personalView !== "updates" && securityItems.length > 0 && <div className="security-ecosystem-filters" aria-label="Security and ethical hacking categories"><strong>Security &amp; ethical hacking</strong><button type="button" aria-pressed={securityType === "all"} onClick={() => { setSecurityType("all"); setAgentType("all"); setCategory("all"); }}>All ({securityItems.length})</button>{["Recon & OSINT","Network discovery & analysis","Web & API security","Vulnerability assessment","Code & dependency security","Cloud & container security","Digital forensics & reverse engineering","Threat detection & monitoring"].map((type) => <button key={type} type="button" aria-pressed={securityType === type} onClick={() => { setSecurityType(type); setAgentType("all"); setCategory("all"); }}>{type} ({securityItems.filter((item) => item.security_type === type).length})</button>)}</div>}
 
         {personalView !== "updates" && <div className="filter-bar">
           <label className="dashboard-search">
@@ -609,7 +619,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </label>
           <label className="dashboard-select">
             <SlidersHorizontal size={15} />
-            <select aria-label="Filter by source" value={category} onChange={(event) => setCategory(event.target.value)}>
+            <select aria-label="Filter by source" value={category} onChange={(event) => { setCategory(event.target.value); setAgentType("all"); setSecurityType("all"); }}>
               <option value="all">All sources</option>
               {categories.map((name) => <option key={name} value={name}>{name}</option>)}
             </select>
