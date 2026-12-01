@@ -50,6 +50,9 @@ export function DiscoveryCard({
         {item.language && <span>{item.language}</span>}
         {item.stars !== undefined && <span>★ {formatNumber(item.stars)}</span>}
         {item.forks !== undefined && <span>⑂ {formatNumber(item.forks)} forks</span>}
+        {item.watchers !== undefined && item.watchers > 0 && <span>{formatNumber(item.watchers)} watchers</span>}
+        {item.sdk && <span>{item.sdk}</span>}
+        {item.latest_release_tag && <span>Release {item.latest_release_tag}</span>}
         {item.points !== undefined && <span>▲ {formatNumber(item.points)} points</span>}
         {item.comments !== undefined && <span>{formatNumber(item.comments)} comments</span>}
         {item.likes !== undefined && <span>♥ {formatNumber(item.likes)} likes</span>}
@@ -85,6 +88,11 @@ export function DiscoveryCard({
       <div className="card-footer">
         <span>{item.license ? `License: ${item.license}` : "Inspect the source before adopting"}</span>
         <div className="card-actions">
+          {item.latest_release_url && (
+            <a href={item.latest_release_url} target="_blank" rel="noreferrer">
+              Release <ExternalLink size={13} />
+            </a>
+          )}
           {item.discussion_url && (
             <a href={item.discussion_url} target="_blank" rel="noreferrer">
               Discussion <ExternalLink size={13} />
