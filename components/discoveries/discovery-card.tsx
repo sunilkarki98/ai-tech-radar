@@ -57,19 +57,17 @@ export function DiscoveryCard({
     sourceDescription?.toLowerCase() !== item.title.toLowerCase();
   const description = readmeSummary || (hasSourceDescription ? sourceDescription : null);
 
-  const overviewLabel = readmeSummary
-    ? "WHAT IT DOES · PROJECT README"
-    : isHuggingFace
-      ? "WHAT YOU CAN EXPLORE"
-      : isHackerNews
-        ? "DISCUSSION CONTEXT"
-        : "PROJECT DESCRIPTION";
+  const overviewLabel = isHuggingFace
+    ? "Demo overview"
+    : isHackerNews
+      ? "Discussion context"
+      : "Project overview";
 
   const overviewFallback = isHackerNews
     ? "A community discussion. Open the discussion or linked article to understand the full context."
     : isHuggingFace
       ? "The Space is an AI demo. Open it to inspect the task and try the workflow."
-      : "The project has no clear overview in the collected source text yet. Open its documentation before deciding whether it fits.";
+      : "No project overview is available from the source yet. Open the repository to inspect its documentation and examples.";
 
   return (
     <article className="discovery-card">
@@ -125,14 +123,14 @@ export function DiscoveryCard({
       </div>
 
       {evidence.length > 0 && (
-        <div className="card-evidence">
-          <strong>{getEvidenceTitle(audience)}</strong>
+        <details className="card-evidence">
+          <summary>{getEvidenceTitle(audience)}</summary>
           <ul>
             {evidence.map((entry, index) => (
               <li key={`${item.url}-evidence-${index}`}>{entry}</li>
             ))}
           </ul>
-        </div>
+        </details>
       )}
 
       {topics.length > 0 && (
