@@ -16,7 +16,6 @@ import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { SiteHeader } from "@/components/layout/site-header";
 import type {
   AudienceFilter,
-  AudienceKey,
   RadarItem,
   RadarReport,
 } from "@/types/radar";
@@ -128,7 +127,6 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
   const activeAudience = audienceOptions.find((option) => option.id === audience) ?? audienceOptions[0];
   const ActiveAudienceIcon = activeAudience.icon;
-  const scoredCount = items.filter((item) => typeof item.score === "number").length;
 
   function clearFilters() {
     setQuery("");
@@ -203,17 +201,16 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </span>
         </div>
 
-        <div className="audience-switcher" role="tablist" aria-label="Choose your perspective">
+        <div className="audience-switcher" role="group" aria-label="Choose your perspective">
           {audienceOptions.map((option) => {
             const Icon = option.icon;
             const selected = audience === option.id;
             return (
               <button
-                aria-selected={selected}
+                aria-pressed={selected}
                 className={`audience-tab ${selected ? "is-active" : ""}`}
                 key={option.id}
                 onClick={() => setAudience(option.id)}
-                role="tab"
                 type="button"
               >
                 <Icon size={16} strokeWidth={1.8} />
