@@ -12,7 +12,7 @@ function canonicalUrl(value: string) {
     if (parsed.hostname.toLowerCase() !== "github.com") return null;
     const parts = parsed.pathname.split("/").filter(Boolean);
     if (parts.length !== 2) return null;
-    return `https://github.com/${parts[0].toLowerCase()}/${parts[1].replace(/\\.git$/i, "").toLowerCase()}`;
+    return `https://github.com/${parts[0].toLowerCase()}/${parts[1].replace(/\.git$/i, "").toLowerCase()}`;
   } catch {
     return null;
   }
@@ -31,8 +31,7 @@ function formatDate(value: string) {
 
 function changeText(metric: RadarTrendMetricChange | null) {
   if (!metric) return "No comparison yet";
-  const amount = metric.delta > 0 ? `+${formatCount(metric.delta)}` : formatCount(metric.delta);
-  return amount;
+  return metric.delta > 0 ? `+${formatCount(metric.delta)}` : formatCount(metric.delta);
 }
 
 function ChangeCard({
