@@ -12,6 +12,7 @@ from scripts.collect import (
     github_repos,
     huggingface_spaces,
     emerging_ai_repos,
+    extract_readme_summary,
     parse_datetime,
     repo_signal_score,
     retry_delay,
@@ -79,6 +80,31 @@ class CollectorHelpersTests(unittest.TestCase):
 
     def test_clean_strips_markup_and_normalizes_whitespace(self):
         self.assertEqual(clean("<b>AI</b>   tool &amp; demo"), "AI tool & demo")
+
+
+    def test_readme_summary_extracts_useful_prose_and_ignores_badges(self):
+        markdown = """# Example tool
+
+[![Build](https://example.com/badge.svg)](https://example.com)
+
+Example Tool helps teams turn customer support conversations into searchable knowledge.
+It connects a shared inbox to a searchable workspace and keeps answers linked to their source.
+
+## Installation
+
+```bash
+pip install example-tool
+```
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertIn("customer support conversations", summary)
+        self.assertIn("searchable workspace", summary)
+        self.assertNotIn("badge.svg", summary)
+        self.assertNotIn("pip install", summary)
+
+    def test_readme_summary_returns_none_when_readme_has_no_real_overview(self):
+        self.assertIsNone(extract_readme_summary("# Project\n\nComing soon."))
 
     def test_retry_delay_is_bounded(self):
         self.assertEqual(retry_delay(2, {"Retry-After": "999"}), 15.0)

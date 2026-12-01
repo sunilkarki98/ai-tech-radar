@@ -12,6 +12,8 @@ export interface RadarItem {
   url: string;
   category: string;
   description?: string;
+  /** Opening overview extracted from the project's own README. */
+  readme_summary?: string;
   score?: number | null;
   stars?: number;
   forks?: number;

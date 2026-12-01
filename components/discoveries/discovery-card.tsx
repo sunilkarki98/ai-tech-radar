@@ -32,9 +32,9 @@ function getEvidence(item: RadarItem, audience: AudienceFilter) {
 }
 
 function getEvidenceTitle(audience: AudienceFilter) {
-  if (audience === "developers") return "Implementation checks";
-  if (audience === "founders") return "Signals to research";
-  if (audience === "creators") return "Research starting points";
+  if (audience === "developers") return "Checks before you adopt it";
+  if (audience === "founders") return "Things worth validating";
+  if (audience === "creators") return "Useful research angles";
   return "Why it appears in the radar";
 }
 
@@ -43,17 +43,33 @@ export function DiscoveryCard({
   audience,
   scoreMax,
 }: DiscoveryCardProps) {
-  const evidence = getEvidence(item, audience).filter((entry) =>
-    !entry.startsWith("Primary source:"),
-  ).slice(0, 4);
+  const evidence = getEvidence(item, audience)
+    .filter((entry) => !entry.startsWith("Primary source:"))
+    .slice(0, 4);
   const topics = (item.topics ?? item.tags ?? []).slice(0, 5);
   const date = itemDate(item);
   const isHuggingFace = item.category.toLowerCase().includes("hugging face");
   const isHackerNews = item.category.toLowerCase().includes("hacker news");
-  const description =
-    item.description?.startsWith("Recently updated Hugging Face Space.")
-      ? "Recently updated AI demo. Open the Space to inspect its task and test the workflow."
-      : item.description || "The source did not provide a description.";
+  const readmeSummary = item.readme_summary?.trim();
+  const sourceDescription = item.description?.trim();
+  const hasSourceDescription =
+    Boolean(sourceDescription) &&
+    sourceDescription?.toLowerCase() !== item.title.toLowerCase();
+  const description = readmeSummary || (hasSourceDescription ? sourceDescription : null);
+
+  const overviewLabel = readmeSummary
+    ? "WHAT IT DOES · PROJECT README"
+    : isHuggingFace
+      ? "WHAT YOU CAN EXPLORE"
+      : isHackerNews
+        ? "DISCUSSION CONTEXT"
+        : "PROJECT DESCRIPTION";
+
+  const overviewFallback = isHackerNews
+    ? "A community discussion. Open the discussion or linked article to understand the full context."
+    : isHuggingFace
+      ? "The Space is an AI demo. Open it to inspect the task and try the workflow."
+      : "The project has no clear overview in the collected source text yet. Open its documentation before deciding whether it fits.";
 
   return (
     <article className="discovery-card">
@@ -68,35 +84,38 @@ export function DiscoveryCard({
 
       <h4 className="discovery-title">
         <a href={item.url} target="_blank" rel="noreferrer">
-          {item.title}<ArrowUpRight size={15} aria-hidden="true" />
+          {item.title}<ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </h4>
 
-      <p className="discovery-description">{description}</p>
+      <div className="discovery-overview">
+        <span className="discovery-overview-label">{overviewLabel}</span>
+        <p className="discovery-description">{description || overviewFallback}</p>
+      </div>
 
-      <div className="discovery-facts">
+      <div className="discovery-facts" aria-label="Project details">
         {item.language && item.language !== "Not listed" && (
           <span>{item.language}</span>
         )}
         {item.license ? (
-          <span><PackageCheck size={12} /> {item.license}</span>
+          <span><PackageCheck size={14} /> {item.license}</span>
         ) : !isHackerNews && (
           <span className="fact-warning">License not listed</span>
         )}
         {item.stars !== undefined && (
-          <span><Star size={12} /> {formatNumber(item.stars)} stars</span>
+          <span><Star size={14} /> {formatNumber(item.stars)} stars</span>
         )}
         {item.forks !== undefined && (
-          <span><GitBranch size={12} /> {formatNumber(item.forks)} forks</span>
+          <span><GitBranch size={14} /> {formatNumber(item.forks)} forks</span>
         )}
         {item.points !== undefined && (
-          <span><Star size={12} /> {formatNumber(item.points)} points</span>
+          <span><Star size={14} /> {formatNumber(item.points)} points</span>
         )}
         {item.comments !== undefined && (
-          <span><MessageSquare size={12} /> {formatNumber(item.comments)} comments</span>
+          <span><MessageSquare size={14} /> {formatNumber(item.comments)} comments</span>
         )}
         {item.likes !== undefined && (
-          <span><Star size={12} /> {formatNumber(item.likes)} likes</span>
+          <span><Star size={14} /> {formatNumber(item.likes)} likes</span>
         )}
         {item.sdk && <span>{item.sdk}</span>}
         {item.latest_release_tag && (
@@ -135,21 +154,21 @@ export function DiscoveryCard({
         <div className="discovery-links">
           {item.homepage && (
             <a href={item.homepage} target="_blank" rel="noreferrer">
-              Demo / site <ExternalLink size={12} />
+              Demo / site <ExternalLink size={13} />
             </a>
           )}
           {item.latest_release_url && (
             <a href={item.latest_release_url} target="_blank" rel="noreferrer">
-              Release <ExternalLink size={12} />
+              Release <ExternalLink size={13} />
             </a>
           )}
           {item.discussion_url && (
             <a href={item.discussion_url} target="_blank" rel="noreferrer">
-              Discussion <ExternalLink size={12} />
+              Discussion <ExternalLink size={13} />
             </a>
           )}
           <a href={item.url} target="_blank" rel="noreferrer">
-            Original source <ArrowUpRight size={13} />
+            Original source <ArrowUpRight size={14} />
           </a>
         </div>
       </div>

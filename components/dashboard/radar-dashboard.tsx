@@ -31,7 +31,7 @@ function sortValue(item: RadarItem, sort: SortOption) {
 }
 
 function searchableText(item: RadarItem) {
-  return [item.title, item.description, item.category, item.language, item.license,
+  return [item.title, item.description, item.readme_summary, item.category, item.language, item.license,
     ...(item.topics ?? []), ...(item.tags ?? []),
     ...(item.audience_evidence?.developers ?? []), ...(item.audience_evidence?.founders ?? []),
     ...(item.audience_evidence?.creators ?? [])].filter(Boolean).join(" ").toLowerCase();
