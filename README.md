@@ -60,8 +60,8 @@ Requirements:
 Install and start the Next.js app from the repository root:
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -69,9 +69,9 @@ Open [http://localhost:3000](http://localhost:3000).
 Validate before pushing:
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
 
 Optional report-source override: copy `.env.example` to `.env.local` and set `RADAR_REPORT_URL`. By default, the app reads `reports/latest.json` from this repository's public `main` branch through GitHub Raw. The server caches the report for five minutes.
@@ -80,8 +80,9 @@ Optional report-source override: copy `.env.example` to `.env.local` and set `RA
 
 Public sources:
 - **GitHub Search API** — repositories, activity, adoption, forks, license, topics, and issue counts
+- **GitHub Releases API** — latest published release evidence for leading repository candidates
 - **Hacker News Algolia API** — discussions and community engagement
-- **Hugging Face Hub API** — recently updated Spaces and their metadata
+- **Hugging Face Hub API** — recently updated Spaces filtered by AI task tags such as text generation, image generation, speech, agents, and MCP
 
 GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and supports manual runs. Each successful collection updates:
 - `reports/YYYY-MM-DD.md`
