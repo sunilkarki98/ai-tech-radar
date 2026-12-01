@@ -2,6 +2,7 @@
 """Collect public AI/developer discoveries without paid APIs or API keys."""
 from datetime import datetime, timedelta, timezone
 import base64
+from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -443,28 +444,95 @@ AI_RELEVANCE_CAPABILITIES = (
 )
 
 
-def ai_repo_relevance(item):
-    """Return whether a topic:ai candidate describes an actual AI capability.
-
-    This is an eligibility gate, not a quality score. It deliberately does not
-    use stars, forks, age, or popularity so useful small projects can qualify.
-    """
+def ai_repo_relevance_decision(item):
+    """Return eligibility, matching capability evidence, and a rejection reason."""
     title = str(item.get("full_name") or item.get("title") or "")
     description = str(item.get("description") or "")
     topics = item.get("topics") if isinstance(item.get("topics"), list) else []
     text = " ".join([title, description, " ".join(str(topic) for topic in topics)]).casefold()
     matched = [term for term in AI_RELEVANCE_CAPABILITIES if term in text]
     if not matched:
-        return False, []
+        return False, [], "No concrete AI capability found in repository name, description, or topics."
 
     exclusion_patterns = (
-        r"\b(internships?|job board|job listings?|career opportunities)\b",
-        r"\b(resume templates?|wallpapers?|desktop themes?)\b",
+        (r"\b(internships?|job boards?|job listings?|job openings?|career opportunities|vacancies)\b",
+         "Employment or internship listing; not a software discovery."),
+        (r"\b(new grad|entry[- ]level|graduate)\b.{0,70}\b(jobs?|roles?|hiring)\b",
+         "Recruitment or job-collection content; not a software discovery."),
+        (r"\b(jobs?|hiring|recruitment)\b.{0,70}\b(list|board|openings?|vacancies|roles)\b",
+         "Recruitment or job-collection content; not a software discovery."),
+        (r"\b(resume templates?|cv templates?|wallpapers?|desktop themes?)\b",
+         "Template, wallpaper, or theme content; not an AI software project."),
+        (r"\b(awesome list|curated list|list of (ai|machine learning|llm|agent) tools|directory of (ai|machine learning|llm) tools)\b",
+         "Curated list or directory rather than a software project."),
     )
-    if any(re.search(pattern, text) for pattern in exclusion_patterns):
-        return False, []
-    return True, matched[:5]
+    for pattern, reason in exclusion_patterns:
+        if re.search(pattern, text):
+            return False, [], reason
+    return True, matched[:5], None
 
+
+def ai_repo_relevance(item):
+    """Compatibility wrapper: return eligibility and matching capability evidence."""
+    relevant, evidence, _reason = ai_repo_relevance_decision(item)
+    return relevant, evidence
+
+
+def _normalize_duplicate_text(value):
+    """Normalize repository text for conservative duplicate-candidate review."""
+    value = str(value or "").casefold()
+    value = re.sub(r"https?://\S+", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return " ".join(value.split())
+
+
+def find_duplicate_groups(items):
+    """Annotate likely copied repository listings without removing any project.
+
+    Only long, substantive descriptions and strongly matching repository slugs
+    are considered. Forks and mirrors remain visible for human review.
+    """
+    candidates = []
+    for item in items:
+        title = str(item.get("title") or item.get("full_name") or "")
+        slug = title.rsplit("/", 1)[-1]
+        description = _normalize_duplicate_text(item.get("description"))
+        if len(description) < 65 or len(description.split()) < 8:
+            continue
+        candidates.append((item, _normalize_duplicate_text(slug), description))
+
+    groups = []
+    assigned = set()
+    for index, (item, slug, description) in enumerate(candidates):
+        if index in assigned:
+            continue
+        cluster = [(item, slug, description)]
+        for other_index in range(index + 1, len(candidates)):
+            if other_index in assigned:
+                continue
+            other, other_slug, other_description = candidates[other_index]
+            slug_similarity = SequenceMatcher(None, slug, other_slug).ratio()
+            description_similarity = SequenceMatcher(None, description, other_description).ratio()
+            same_description = description == other_description
+            same_project_name = slug_similarity >= 0.88
+            if same_project_name and (same_description or description_similarity >= 0.96):
+                cluster.append((other, other_slug, other_description))
+                assigned.add(other_index)
+
+        if len(cluster) < 2:
+            continue
+        assigned.add(index)
+        names = sorted(str(entry[0].get("title") or "") for entry in cluster)
+        group_id = f"possible-duplicate-{len(groups) + 1}"
+        reason = "Repository names and maintainer descriptions are unusually similar. This is a review signal, not proof of copying."
+        for entry, _entry_slug, _entry_description in cluster:
+            entry["duplicate_review"] = {
+                "group": group_id,
+                "reason": reason,
+                "related_repositories": [name for name in names if name != str(entry.get("title") or "")],
+            }
+        groups.append({"id": group_id, "repositories": names, "reason": reason})
+    return groups
 
 def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=False):
     # Fetch extra candidates when relevance filtering is enabled so false positives
@@ -508,6 +576,7 @@ def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=Fa
             "description": clean(item.get("description")) or "No description provided.",
             "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
             "stars": stars, "forks": forks,
+            "is_fork": bool(item.get("fork")),
             "watchers": safe_int(item.get("watchers_count")),
             "language": language,
             "license": license_name, "topics": topics,
@@ -1067,6 +1136,7 @@ def main():
         json_sections.append({"name": heading, "items": category_items})
 
     all_items = list(unique_items.values())
+    duplicate_groups = find_duplicate_groups(all_items)
     total = len(all_items)
 
     ranked_repos = sorted(
@@ -1100,6 +1170,19 @@ def main():
             )
         sections.append("")
 
+    if duplicate_groups:
+        sections.extend(["## Possible duplicate repositories — review before featuring", ""])
+        sections.append("These projects were not removed. Similar names and descriptions are a signal for human review, not proof of copying or abuse.")
+        sections.append("")
+        for group in duplicate_groups:
+            links = []
+            for name in group["repositories"]:
+                match = next((entry for entry in all_items if entry.get("title") == name), None)
+                if match:
+                    links.append(f"[{name}]({match['url']})")
+            sections.append("- " + " · ".join(links))
+        sections.append("")
+
     sections.extend([
         "---", "", f"**Collected:** {total} unique items · **Sources unavailable:** {len(failures)}", "",
         "## How to evaluate a discovery",
@@ -1120,6 +1203,7 @@ def main():
             "creators": "Open the original source, reproduce a real workflow, verify claims, and document limitations before planning a tutorial, demo, or explainer."
         },
         "sections": json_sections, "items": all_items,
+        "duplicate_groups": duplicate_groups,
     }
     (output / f"{date}.md").write_text(report, encoding="utf-8")
     (output / "latest.md").write_text(report, encoding="utf-8")
