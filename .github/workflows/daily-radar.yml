@@ -12,6 +12,14 @@ on:
       - "tests/test_collect.py"
       - "tests/test_build_trends.py"
       - ".github/workflows/daily-radar.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/collect.py"
+      - "scripts/build_trends.py"
+      - "tests/test_collect.py"
+      - "tests/test_build_trends.py"
+      - ".github/workflows/daily-radar.yml"
 
 permissions:
   contents: write
@@ -21,7 +29,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-python:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
+
   collect:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
