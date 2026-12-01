@@ -21,7 +21,9 @@ on:
     paths:
       - "app/**"
       - "components/**"
+      - "hooks/**"
       - "lib/**"
+      - "tests/personal-radar-updates.test.mjs"
       - "types/**"
       - "package.json"
       - "pnpm-lock.yaml"
