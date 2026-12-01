@@ -14,11 +14,10 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
-import { ProjectHistory } from "@/components/trends/project-history";
+import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import { getProjectSlug } from "@/lib/project-slug";
-import { getSecurityToolRole } from "@/lib/security-tool-role";
-import { getProjectIdentity } from "@/lib/project-identity";
 import { getRadarReport } from "@/lib/radar";
+import { getSecurityToolRole } from "@/lib/security-tool-role";
 
 type ToolPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,31 +39,19 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   return {
     title: item.title,
     description:
-      item.readme_summary?.trim() ||
-      item.description?.trim() ||
+      stripDecorativeEmoji(item.readme_summary) ||
+      stripDecorativeEmoji(item.description) ||
       `Explore ${item.title} on AI Tech Radar.`,
     alternates: { canonical: `/tools/${slug}` },
     openGraph: {
       title: `${item.title} — AI Tech Radar`,
       description:
-        item.readme_summary?.trim() ||
-        item.description?.trim() ||
+        stripDecorativeEmoji(item.readme_summary) ||
+        stripDecorativeEmoji(item.description) ||
         "Explore this open-source project on AI Tech Radar.",
       type: "article",
     },
   };
-}
-
-function formatCount(value?: number) {
-  return typeof value === "number" ? new Intl.NumberFormat("en").format(value) : null;
-}
-
-function formatDate(value?: string) {
-  if (!value) return null;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? value
-    : date.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
 }
 
 export default async function ToolDetailsPage({ params }: ToolPageProps) {
@@ -74,18 +61,24 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
   if (!item) notFound();
 
   const isSecurityTool = Boolean(item.security_ecosystem);
-  const identity = getProjectIdentity(item);
-  const role = getSecurityToolRole(item) ?? identity?.role ?? null;
-  const overview =
-    item.readme_summary?.trim() ||
-    item.description?.trim() ||
+  const role = getSecurityToolRole(item);
+  const readmeSummary = stripDecorativeEmoji(item.readme_summary);
+  const sourceDescription = stripDecorativeEmoji(item.description);
+  const heroSummary =
+    sourceDescription ||
+    readmeSummary ||
     "The source has not provided a project overview yet. Open the original repository to inspect its documentation.";
+  const hasDistinctReadme =
+    Boolean(readmeSummary) &&
+    Boolean(sourceDescription) &&
+    readmeSummary.toLowerCase() !== sourceDescription.toLowerCase();
   const topics = (item.topics ?? item.tags ?? []).slice(0, 14);
   const evidence = (item.signals ?? [])
     .filter((entry) => !entry.startsWith("Primary source:"))
     .slice(0, 5);
-  const updated = formatDate(item.updated ?? item.pushed_at);
-  const released = formatDate(item.latest_release_published_at);
+  const updated = formatDisplayDate(item.updated ?? item.pushed_at);
+  const released = formatDisplayDate(item.latest_release_published_at);
+  const collected = formatDisplayDate(report?.date);
 
   const facts = [
     item.language && item.language !== "Not listed"
@@ -107,40 +100,45 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
   ].filter((fact): fact is NonNullable<typeof fact> => Boolean(fact));
 
   return (
-    <main className="dashboard-shell tool-detail-shell">
+    <main className="dashboard-shell tool-detail-shell" id="main-content">
       <SiteHeader variant="dashboard" />
 
       <div className="tool-detail-main">
         <Link className="tool-detail-back" href="/dashboard">
-          <ArrowLeft size={15} /> Back to discoveries
+          <ArrowLeft size={15} aria-hidden="true" /> Back to discoveries
         </Link>
 
         <header className="tool-detail-hero">
-          <div className="breadcrumb">
-            <span>AI TECH RADAR</span><span>/</span>
-            <strong>{isSecurityTool ? "SECURITY TOOLS" : "PROJECT DETAILS"}</strong>
-          </div>
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/dashboard">Discovery workspace</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{isSecurityTool ? "Security tools" : "Project details"}</span>
+          </nav>
           <div className="tool-detail-labels">
-            <span className="tool-detail-category">{isSecurityTool ? item.security_type : item.category}</span>
+            <span className="tool-detail-category">
+              {isSecurityTool ? item.security_type : item.category}
+            </span>
             {role && <span className="tool-detail-role">{role}</span>}
             {typeof item.score === "number" && (
-              <span className="tool-detail-signal">Radar signal {item.score}/{report?.score_max ?? 65}</span>
+              <span className="tool-detail-signal">
+                Radar signal {item.score}/{report?.score_max ?? 65}
+              </span>
             )}
           </div>
-          <h1>{item.title}</h1>
-          <p>{overview}</p>
+          <h1>{stripDecorativeEmoji(item.title) || item.title}</h1>
+          <p>{heroSummary}</p>
           <div className="tool-detail-actions">
             <a className="button-primary" href={item.url} target="_blank" rel="noreferrer">
-              Open original repository <ArrowUpRight size={15} />
+              Open original repository <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             {item.homepage && (
               <a className="button-secondary" href={item.homepage} target="_blank" rel="noreferrer">
-                Project website <ExternalLink size={14} />
+                Project website <ExternalLink size={14} aria-hidden="true" />
               </a>
             )}
             {item.latest_release_url && (
               <a className="button-secondary" href={item.latest_release_url} target="_blank" rel="noreferrer">
-                Latest release <ArrowUpRight size={14} />
+                Latest release <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
           </div>
@@ -148,81 +146,70 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
         <div className="tool-detail-grid">
           <div className="tool-detail-main-column">
-            <section className="tool-detail-panel">
-              <div className="section-kicker">PROJECT OVERVIEW</div>
-              <h2>What this project does</h2>
-              <p>{overview}</p>
-              {item.description && item.readme_summary && item.description.trim() !== item.readme_summary.trim() && (
-                <div className="tool-detail-source-description">
-                  <span>Source description</span>
-                  <p>{item.description}</p>
-                </div>
-              )}
-            </section>
-
-            <ProjectHistory url={item.url} trends={report?.trends ?? null} />
-
-            {identity && (
-              <section className="tool-detail-panel tool-detail-identity">
-                <div className="section-kicker">PROJECT IDENTITY</div>
-                <h2>What this project is useful for</h2>
-                <ul className="tool-detail-use-cases">
-                  {identity.useCases.map((useCase) => (
-                    <li key={useCase}>{useCase}</li>
-                  ))}
-                </ul>
-                <div className="tool-detail-classification-evidence">
-                  <strong>Classification clues from the source</strong>
-                  <div>
-                    {identity.evidence.map((term) => <span key={term}>{term}</span>)}
-                  </div>
-                </div>
-                <p className="tool-detail-note">
-                  This is an automatic discovery aid based on the project title, description, README excerpt, topics or collector-validated agent category. Check the original documentation to confirm the exact capabilities.
-                </p>
+            {hasDistinctReadme && (
+              <section className="tool-detail-panel">
+                <h2>What this project does</h2>
+                <p>{readmeSummary}</p>
               </section>
             )}
 
             {topics.length > 0 && (
               <section className="tool-detail-panel">
-                <div className="section-kicker">TECHNOLOGY & TOPICS</div>
-                <h2>What it is associated with</h2>
+                <h2>Technology and topics</h2>
                 <div className="tool-detail-topics">
-                  {topics.map((topic) => <span key={topic}>{topic}</span>)}
+                  {topics.map((topic) => (
+                    <span key={topic}>{topic}</span>
+                  ))}
                 </div>
               </section>
             )}
 
             {evidence.length > 0 && (
               <section className="tool-detail-panel">
-                <div className="section-kicker">COLLECTED SIGNALS</div>
                 <h2>Why it appears in the radar</h2>
                 <ul className="tool-detail-evidence">
-                  {evidence.map((entry, index) => <li key={`${item.url}-signal-${index}`}>{entry}</li>)}
+                  {evidence.map((entry, index) => (
+                    <li key={`${item.url}-signal-${index}`}>{stripDecorativeEmoji(entry)}</li>
+                  ))}
                 </ul>
                 <p className="tool-detail-note">
-                  Radar signals help with discovery and sorting. They are not a quality, security or safety certification.
+                  Radar signals help with discovery and sorting. They are not a quality, security, or safety certification.
                 </p>
               </section>
             )}
+
+            <section className="tool-detail-panel tool-detail-checklist">
+              <h2>Before you adopt it</h2>
+              <ul>
+                <li>Read the original documentation and setup instructions.</li>
+                <li>Check license terms and whether the project is actively maintained.</li>
+                <li>Review permissions, integrations, and the data it can access.</li>
+                {isSecurityTool && (
+                  <li>Confirm authorized scope before running any active scan.</li>
+                )}
+              </ul>
+            </section>
           </div>
 
           <aside className="tool-detail-side">
             <section className="tool-detail-panel tool-detail-facts">
-              <div className="section-kicker">PROJECT SNAPSHOT</div>
               <h2>Technical details</h2>
               {facts.map((fact) => {
                 const Icon = fact.icon;
                 return (
                   <div className="tool-detail-fact" key={fact.label}>
-                    <span><Icon size={15} /> {fact.label}</span>
+                    <span>
+                      <Icon size={15} aria-hidden="true" /> {fact.label}
+                    </span>
                     <strong>{fact.value}</strong>
                   </div>
                 );
               })}
               {released && (
                 <div className="tool-detail-fact">
-                  <span><CalendarDays size={15} /> Release published</span>
+                  <span>
+                    <CalendarDays size={15} aria-hidden="true" /> Release published
+                  </span>
                   <strong>{released}</strong>
                 </div>
               )}
@@ -230,30 +217,23 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
             {isSecurityTool && (
               <section className="tool-detail-safety">
-                <ShieldCheck size={19} />
+                <ShieldCheck size={19} aria-hidden="true" />
                 <div>
                   <strong>Authorized use only</strong>
-                  <p>Only test systems you own or have explicit permission to assess. Check the tool’s scope, documentation and license before using it.</p>
+                  <p>
+                    Only test systems you own or have explicit permission to assess. Check the tool’s scope, documentation, and license before using it.
+                  </p>
                 </div>
               </section>
             )}
-
-            <section className="tool-detail-panel tool-detail-checklist">
-              <div className="section-kicker">BEFORE YOU ADOPT IT</div>
-              <h2>What to verify</h2>
-              <ul>
-                <li>Read the original documentation and setup instructions.</li>
-                <li>Check license terms and whether the project is actively maintained.</li>
-                <li>Review permissions, integrations and the data it can access.</li>
-                {isSecurityTool && <li>Confirm the authorized scope before running any active scan.</li>}
-              </ul>
-            </section>
           </aside>
         </div>
 
         <footer className="tool-detail-footer">
-          <Link href="/dashboard"><ArrowLeft size={14} /> Back to discoveries</Link>
-          <span>Collected {report?.date ?? "—"} · Verify details with the original source.</span>
+          <Link href="/dashboard">
+            <ArrowLeft size={14} aria-hidden="true" /> Back to discoveries
+          </Link>
+          <span>Collected {collected ?? "—"} — Verify details with the original source.</span>
         </footer>
       </div>
     </main>

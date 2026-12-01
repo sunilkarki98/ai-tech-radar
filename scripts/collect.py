@@ -968,8 +968,26 @@ def main():
                     unique_items[item["url"]] = item
                 else:
                     categories = existing.setdefault("categories", [existing.get("category")])
-                    if item.get("category") not in categories:
+                    if item.get("category") and item.get("category") not in categories:
                         categories.append(item.get("category"))
+                    if item.get("agent_ecosystem"):
+                        existing["agent_ecosystem"] = True
+                        existing.setdefault("agent_type", item.get("agent_type"))
+                        merged_agent_types = list(dict.fromkeys([
+                            *(existing.get("agent_types") or ([existing["agent_type"]] if existing.get("agent_type") else [])),
+                            *(item.get("agent_types") or ([item["agent_type"]] if item.get("agent_type") else [])),
+                        ]))
+                        if merged_agent_types:
+                            existing["agent_types"] = merged_agent_types
+                    if item.get("security_ecosystem"):
+                        existing["security_ecosystem"] = True
+                        existing.setdefault("security_type", item.get("security_type"))
+                        merged_security_types = list(dict.fromkeys([
+                            *(existing.get("security_types") or ([existing["security_type"]] if existing.get("security_type") else [])),
+                            *(item.get("security_types") or ([item["security_type"]] if item.get("security_type") else [])),
+                        ]))
+                        if merged_security_types:
+                            existing["security_types"] = merged_security_types
 
             category_items.sort(
                 key=lambda x: (

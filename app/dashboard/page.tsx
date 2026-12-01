@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import DashboardLoading from "@/app/dashboard/loading";
 import { RadarDashboard } from "@/components/dashboard/radar-dashboard";
 import { getRadarReport } from "@/lib/radar";
 
@@ -21,5 +23,9 @@ export const metadata: Metadata = {
 export default async function DashboardPage() {
   const report = await getRadarReport();
 
-  return <RadarDashboard initialReport={report} />;
+  return (
+    <Suspense fallback={<DashboardLoading />}>
+      <RadarDashboard initialReport={report} />
+    </Suspense>
+  );
 }

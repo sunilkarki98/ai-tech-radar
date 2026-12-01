@@ -15,13 +15,15 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="error-page">
-      <span className="error-kicker">Something went wrong</span>
-      <h1>The radar could not load this view.</h1>
-      <p>The report is public and read-only. You can retry without losing any saved work.</p>
-      <button onClick={() => reset()} type="button">
-        <RefreshCw size={15} /> Try again
-      </button>
+    <main className="error-page" id="main-content">
+      <div className="error-card">
+        <span className="error-kicker">Something went wrong</span>
+        <h1>The radar could not load this view.</h1>
+        <p>The report is public and read-only. You can retry without losing any saved work.</p>
+        <button className="button-primary" onClick={() => reset()} type="button">
+          <RefreshCw size={15} aria-hidden="true" /> Try again
+        </button>
+      </div>
     </main>
   );
 }

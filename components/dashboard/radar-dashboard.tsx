@@ -3,25 +3,28 @@
 import {
   ArrowDownUp,
   ArrowUpRight,
+  BellRing,
   Bookmark,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Clock3,
-  BellRing,
   Code2,
   Compass,
+  Filter,
+  LayoutGrid,
   Lightbulb,
-  GitCompareArrows,
+  List,
   Search,
-  SlidersHorizontal,
   Sparkles,
   Video,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
-import { ProjectComparison } from "@/components/compare/project-comparison";
 import { SiteHeader } from "@/components/layout/site-header";
 import {
   matchesRadarInterests,
@@ -29,12 +32,28 @@ import {
   usePersonalRadar,
   type RadarInterestId,
 } from "@/hooks/use-personal-radar";
-import type { AudienceFilter, RadarItem, RadarReport } from "@/types/radar";
 import { getCategoryTone } from "@/lib/category-theme";
+import { formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
+import {
+  AGENT_CATEGORY,
+  AGENT_SUBCATEGORIES,
+  CORE_CATEGORIES,
+  SECURITY_CATEGORY,
+  SECURITY_SUBCATEGORIES,
+  audienceSignalValue,
+  getItemCategories,
+  matchesAgentSubcategory,
+  matchesAudience,
+  matchesCategory,
+  matchesSecuritySubcategory,
+} from "@/lib/radar-categories";
+import type { AudienceFilter, RadarItem, RadarReport } from "@/types/radar";
 
 interface RadarDashboardProps {
   initialReport: RadarReport | null;
 }
+
+const PAGE_SIZE = 24;
 
 const audienceOptions: {
   id: AudienceFilter;
@@ -47,45 +66,35 @@ const audienceOptions: {
     id: "all",
     label: "All discoveries",
     shortLabel: "All",
-    description: "Everything collected from the public sources.",
+    description: "Unfiltered view across every source.",
     icon: Compass,
   },
   {
     id: "developers",
     label: "For developers",
     shortLabel: "Developers",
-    description: "Look at language, license, maintenance and releases before using a project.",
+    description: "Language, license, and release readiness.",
     icon: Code2,
   },
   {
     id: "founders",
     label: "For startup founders",
     shortLabel: "Founders",
-    description: "Explore new capabilities and problem spaces. Validate demand separately.",
+    description: "Capabilities and problem spaces to validate.",
     icon: Lightbulb,
   },
   {
     id: "creators",
     label: "For technology creators",
     shortLabel: "Creators",
-    description: "Find projects, demos and discussions worth researching for content.",
+    description: "Research angles, threads, and live demos.",
     icon: Video,
   },
 ];
 
 type SortOption = "signal" | "recent" | "engagement" | "name";
 type PersonalView = "discover" | "for-you" | "new" | "updates" | "saved";
-
-const agentTypeLabels: Record<string, string> = {
-  "Agent skills": "Agent Skills",
-  "Agent frameworks": "Frameworks",
-  "Agent tools & integrations": "Tools & integrations",
-  "MCP servers & integrations": "MCP servers",
-  "Agent memory & retrieval": "Memory & retrieval",
-  "Agent evaluation & observability": "Evaluation & observability",
-};
-
-const MAX_COMPARE_ITEMS = 4;
+type LayoutMode = "card" | "list";
 
 const personalViews: {
   id: PersonalView;
@@ -94,17 +103,43 @@ const personalViews: {
 }[] = [
   { id: "discover", label: "Discover", icon: Compass },
   { id: "for-you", label: "For you", icon: Sparkles },
-  { id: "new", label: "New projects", icon: Clock3 },
-  { id: "updates", label: "Project updates", icon: BellRing },
+  { id: "new", label: "New", icon: Clock3 },
+  { id: "updates", label: "Updates", icon: BellRing },
   { id: "saved", label: "Saved", icon: Bookmark },
 ];
 
-function sortValue(item: RadarItem, sort: SortOption) {
+const SHORT_CATEGORY_NAMES: Record<string, string> = {
+  "Emerging AI projects (1–500 stars)": "Emerging (1–500 stars)",
+  "Established AI projects": "Established",
+  "Recently active projects": "Recently active",
+  "Hacker News discussions": "HN discussions",
+  "Hugging Face AI demos": "HF AI demos",
+};
+
+function isAudienceFilter(value: string | null): value is AudienceFilter {
+  return value === "all" || value === "developers" || value === "founders" || value === "creators";
+}
+
+function isPersonalView(value: string | null): value is PersonalView {
+  return (
+    value === "discover" ||
+    value === "for-you" ||
+    value === "new" ||
+    value === "updates" ||
+    value === "saved"
+  );
+}
+
+function isSortOption(value: string | null): value is SortOption {
+  return value === "signal" || value === "recent" || value === "engagement" || value === "name";
+}
+
+function sortValue(item: RadarItem, sort: SortOption, audience: AudienceFilter) {
   if (sort === "recent") {
     return Date.parse(item.updated ?? item.pushed_at ?? item.published_at ?? "") || 0;
   }
   if (sort === "engagement") return item.stars ?? item.points ?? item.likes ?? 0;
-  return item.score ?? -1;
+  return audienceSignalValue(item, audience);
 }
 
 function searchableText(item: RadarItem) {
@@ -113,6 +148,11 @@ function searchableText(item: RadarItem) {
     item.description,
     item.readme_summary,
     item.category,
+    ...(item.categories ?? []),
+    item.agent_type,
+    ...(item.agent_types ?? []),
+    item.security_type,
+    ...(item.security_types ?? []),
     item.language,
     item.license,
     ...(item.topics ?? []),
@@ -126,30 +166,63 @@ function searchableText(item: RadarItem) {
     .toLowerCase();
 }
 
-function formatLastVisit(value: string | null) {
-  if (!value) return "We’ll compare future collections with this visit.";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Compared with your previous visit.";
-  return `Last visit: ${date.toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: date.getFullYear() === new Date().getFullYear() ? undefined : "numeric",
-  })}`;
-}
-
 export function RadarDashboard({ initialReport }: RadarDashboardProps) {
-  const [audience, setAudience] = useState<AudienceFilter>("all");
-  const [personalView, setPersonalView] = useState<PersonalView>("discover");
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [agentType, setAgentType] = useState("all");
-  const [securityType, setSecurityType] = useState("all");
-  const [sort, setSort] = useState<SortOption>("signal");
+  const searchParams = useSearchParams();
+  const initialAudience = searchParams.get("audience");
+  const initialView = searchParams.get("view");
+  const initialSort = searchParams.get("sort");
+  const initialLayout = searchParams.get("layout");
+  const initialAgent = searchParams.get("agent") ?? "all";
+  const initialSecurity = searchParams.get("security") ?? "all";
+  const initialSource = searchParams.get("source");
+
+  const resolvedInitialCategory =
+    initialSource && initialSource !== "all"
+      ? initialSource
+      : initialAgent !== "all"
+        ? AGENT_CATEGORY
+        : initialSecurity !== "all"
+          ? SECURITY_CATEGORY
+          : "all";
+
+  const [audience, setAudience] = useState<AudienceFilter>(
+    isAudienceFilter(initialAudience) ? initialAudience : "all",
+  );
+  const [personalView, setPersonalView] = useState<PersonalView>(
+    isPersonalView(initialView) ? initialView : "discover",
+  );
+  const [layout, setLayout] = useState<LayoutMode>(initialLayout === "list" ? "list" : "card");
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
+  const [category, setCategory] = useState(resolvedInitialCategory);
+  const [agentType, setAgentType] = useState(initialAgent);
+  const [securityType, setSecurityType] = useState(initialSecurity);
+  const [sort, setSort] = useState<SortOption>(
+    isSortOption(initialSort) ? initialSort : "signal",
+  );
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
-  const [compareUrls, setCompareUrls] = useState<string[]>([]);
-  const [isComparisonOpen, setIsComparisonOpen] = useState(false);
-  const [compareNotice, setCompareNotice] = useState("");
+  const [confirmClearNew, setConfirmClearNew] = useState(false);
+  const [confirmClearUpdates, setConfirmClearUpdates] = useState(false);
+  const [liveStatus, setLiveStatus] = useState("");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (audience !== "all") params.set("audience", audience);
+    if (personalView !== "discover") params.set("view", personalView);
+    if (layout !== "card") params.set("layout", layout);
+    if (query.trim()) params.set("q", query.trim());
+    if (category !== "all") params.set("source", category);
+    if (agentType !== "all") params.set("agent", agentType);
+    if (securityType !== "all") params.set("security", securityType);
+    if (sort !== "signal") params.set("sort", sort);
+
+    const qs = params.toString();
+    const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", targetUrl);
+  }, [audience, personalView, layout, query, category, agentType, securityType, sort]);
 
   const items = useMemo(() => initialReport?.items ?? [], [initialReport]);
   const {
@@ -163,8 +236,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     markSavedUpdatesReviewed,
   } = usePersonalRadar(items);
 
+  // Only populate "For you" once the user has chosen at least one interest.
   const forYouItems = useMemo(() => {
-    if (profile.interests.length === 0) return items;
+    if (profile.interests.length === 0) return [];
     return items.filter((item) => matchesRadarInterests(item, profile.interests));
   }, [items, profile.interests]);
 
@@ -176,75 +250,150 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     return items;
   }, [forYouItems, items, personalView, profile.newItems, profile.savedItems]);
 
-  const categories = useMemo(
-    () => [...new Set(viewItems.filter((item) => !item.agent_ecosystem && !item.security_ecosystem).map((item) => item.category).filter(Boolean))].sort(),
-    [viewItems],
+  const audienceItems = useMemo(
+    () => viewItems.filter((item) => matchesAudience(item, audience)),
+    [viewItems, audience],
   );
-  const selectedCompareItems = useMemo(
-    () => compareUrls
-      .map((url) => items.find((item) => item.url === url))
-      .filter((item): item is RadarItem => Boolean(item)),
-    [compareUrls, items],
+
+  const coreCategoriesWithCounts = useMemo(() => {
+    const extraCategories = new Set<string>();
+    for (const item of audienceItems) {
+      for (const cat of getItemCategories(item)) {
+        if (
+          cat !== AGENT_CATEGORY &&
+          cat !== SECURITY_CATEGORY &&
+          cat !== "Recently active watchlist" &&
+          !(CORE_CATEGORIES as readonly string[]).includes(cat)
+        ) {
+          extraCategories.add(cat);
+        }
+      }
+    }
+    const ordered = [...CORE_CATEGORIES, ...[...extraCategories].sort()];
+    return ordered
+      .map((name) => ({
+        name,
+        label: SHORT_CATEGORY_NAMES[name] ?? name,
+        count: audienceItems.filter((item) => matchesCategory(item, name)).length,
+      }))
+      .filter((entry) => entry.count > 0);
+  }, [audienceItems]);
+
+  const agentCount = useMemo(
+    () => audienceItems.filter((item) => matchesCategory(item, AGENT_CATEGORY)).length,
+    [audienceItems],
   );
-  const agentItems = useMemo(() => viewItems.filter((item) => item.agent_ecosystem), [viewItems]);
-  const securityItems = useMemo(() => viewItems.filter((item) => item.security_ecosystem), [viewItems]);
+  const securityCount = useMemo(
+    () => audienceItems.filter((item) => matchesCategory(item, SECURITY_CATEGORY)).length,
+    [audienceItems],
+  );
+
+  const agentSubcategoryCounts = useMemo(
+    () =>
+      AGENT_SUBCATEGORIES.map((sub) => ({
+        name: sub,
+        label: sub.replace("Agent ", "").replace(" & integrations", ""),
+        count: audienceItems.filter((item) => matchesAgentSubcategory(item, sub)).length,
+      })).filter((entry) => entry.count > 0),
+    [audienceItems],
+  );
+
+  const securitySubcategoryCounts = useMemo(
+    () =>
+      SECURITY_SUBCATEGORIES.map((sub) => ({
+        name: sub,
+        label: sub,
+        count: audienceItems.filter((item) => matchesSecuritySubcategory(item, sub)).length,
+      })).filter((entry) => entry.count > 0),
+    [audienceItems],
+  );
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return viewItems
+    return audienceItems
       .filter((item) => {
-        const matchesCategory = category === "all" || item.category === category;
-        const matchesAgentType = agentType === "all" || (item.agent_ecosystem && item.agent_type === agentType);
-        const matchesSecurityType = securityType === "all" || (item.security_ecosystem && item.security_type === securityType);
-        const matchesQuery = !normalizedQuery || searchableText(item).includes(normalizedQuery);
-        return matchesCategory && matchesAgentType && matchesSecurityType && matchesQuery;
+        const matchesCat = matchesCategory(item, category);
+        const matchesAgent =
+          agentType === "all" || matchesAgentSubcategory(item, agentType);
+        const matchesSec =
+          securityType === "all" || matchesSecuritySubcategory(item, securityType);
+        const matchesQ = !normalizedQuery || searchableText(item).includes(normalizedQuery);
+        return matchesCat && matchesAgent && matchesSec && matchesQ;
       })
       .sort((a, b) => {
         if (sort === "name") return a.title.localeCompare(b.title);
-        return sortValue(b, sort) - sortValue(a, sort);
+        return sortValue(b, sort, audience) - sortValue(a, sort, audience);
       });
-  }, [viewItems, category, agentType, securityType, query, sort]);
+  }, [audienceItems, audience, category, agentType, securityType, query, sort]);
+
+  const visibleItems = useMemo(
+    () => filteredItems.slice(0, visibleLimit),
+    [filteredItems, visibleLimit],
+  );
 
   const groupedItems = useMemo(() => {
+    // When filtering by a specific subcategory or non-ecosystem category, keep results under that chosen heading.
+    if (agentType !== "all") {
+      return visibleItems.length > 0 ? [[agentType, visibleItems] as [string, RadarItem[]]] : [];
+    }
+    if (securityType !== "all") {
+      return visibleItems.length > 0 ? [[securityType, visibleItems] as [string, RadarItem[]]] : [];
+    }
+    if (category !== "all" && category !== AGENT_CATEGORY && category !== SECURITY_CATEGORY) {
+      return visibleItems.length > 0 ? [[category, visibleItems] as [string, RadarItem[]]] : [];
+    }
+
     const groups = new Map<string, RadarItem[]>();
-    for (const item of filteredItems) {
-      const key = item.security_ecosystem
-        ? (item.security_type || "Security tools")
-        : item.agent_ecosystem
-          ? (item.agent_type || "Agent ecosystem")
-          : (item.category || "Other discoveries");
+    for (const item of visibleItems) {
+      const key =
+        category === SECURITY_CATEGORY || item.security_ecosystem
+          ? item.security_type || "Security tools"
+          : category === AGENT_CATEGORY || item.agent_ecosystem
+            ? item.agent_type || "Agent ecosystem"
+            : item.category || "Other discoveries";
       groups.set(key, [...(groups.get(key) ?? []), item]);
     }
     return [...groups.entries()];
-  }, [filteredItems]);
+  }, [visibleItems, category, agentType, securityType]);
 
   const selectedAudience =
     audienceOptions.find((option) => option.id === audience) ?? audienceOptions[0];
-  const SelectedIcon = selectedAudience.icon;
-  const selectedInterestLabels = RADAR_INTERESTS
-    .filter((interest) => profile.interests.includes(interest.id))
-    .map((interest) => interest.label);
 
-  function toggleCompare(item: RadarItem) {
-    if (compareUrls.includes(item.url)) {
-      setCompareUrls((current) => current.filter((url) => url !== item.url));
-      setCompareNotice("");
-      return;
+  const hasActiveFilters =
+    Boolean(query.trim()) ||
+    category !== "all" ||
+    agentType !== "all" ||
+    securityType !== "all" ||
+    sort !== "signal";
+
+  const activeCategoryLabel =
+    agentType !== "all"
+      ? agentType
+      : securityType !== "all"
+        ? securityType
+        : category === "all"
+          ? "All categories"
+          : SHORT_CATEGORY_NAMES[category] ?? category;
+
+  function selectAudience(nextAudience: AudienceFilter) {
+    setAudience(nextAudience);
+    setVisibleLimit(PAGE_SIZE);
+    const nextAudienceItems = viewItems.filter((item) => matchesAudience(item, nextAudience));
+    if (category !== "all" && !nextAudienceItems.some((item) => matchesCategory(item, category))) {
+      setCategory("all");
+      setAgentType("all");
+      setSecurityType("all");
+    } else if (
+      agentType !== "all" &&
+      !nextAudienceItems.some((item) => matchesAgentSubcategory(item, agentType))
+    ) {
+      setAgentType("all");
+    } else if (
+      securityType !== "all" &&
+      !nextAudienceItems.some((item) => matchesSecuritySubcategory(item, securityType))
+    ) {
+      setSecurityType("all");
     }
-
-    if (compareUrls.length >= MAX_COMPARE_ITEMS) {
-      setCompareNotice(`You can compare up to ${MAX_COMPARE_ITEMS} projects at a time. Remove one to add another.`);
-      return;
-    }
-
-    setCompareUrls((current) => [...current, item.url]);
-    setCompareNotice("");
-  }
-
-  function clearComparison() {
-    setCompareUrls([]);
-    setCompareNotice("");
-    setIsComparisonOpen(false);
   }
 
   function resetFilters() {
@@ -253,11 +402,35 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setAgentType("all");
     setSecurityType("all");
     setSort("signal");
+    setVisibleLimit(PAGE_SIZE);
   }
 
   function changePersonalView(view: PersonalView) {
     setPersonalView(view);
+    setConfirmClearNew(false);
+    setConfirmClearUpdates(false);
     resetFilters();
+  }
+
+  function selectCategory(nextCategory: string) {
+    setCategory(nextCategory);
+    setAgentType("all");
+    setSecurityType("all");
+    setVisibleLimit(PAGE_SIZE);
+  }
+
+  function selectAgentSubcategory(sub: string) {
+    setCategory(AGENT_CATEGORY);
+    setAgentType(sub);
+    setSecurityType("all");
+    setVisibleLimit(PAGE_SIZE);
+  }
+
+  function selectSecuritySubcategory(sub: string) {
+    setCategory(SECURITY_CATEGORY);
+    setSecurityType(sub);
+    setAgentType("all");
+    setVisibleLimit(PAGE_SIZE);
   }
 
   function toggleInterest(id: RadarInterestId) {
@@ -271,6 +444,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setPersonalView("for-you");
     setIsInterestEditorOpen(false);
     resetFilters();
+    setLiveStatus(`Saved ${interestDraft.length} radar interests.`);
   }
 
   function useAllDiscoveries() {
@@ -278,529 +452,753 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     saveInterests([]);
     setPersonalView("discover");
     setIsInterestEditorOpen(false);
+    setLiveStatus("Cleared personal interest filter.");
   }
 
-  const emptyState = personalView === "new"
-    ? {
-        title: "No new projects to review.",
-        description: "Newly discovered projects will appear here after a future collection.",
-        action: "Browse discoveries",
-      }
-    : personalView === "updates"
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    let nextIndex = index;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % personalViews.length;
+    if (event.key === "ArrowLeft") nextIndex = (index - 1 + personalViews.length) % personalViews.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = personalViews.length - 1;
+
+    const nextView = personalViews[nextIndex];
+    if (nextView) {
+      changePersonalView(nextView.id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  }
+
+  const emptyState =
+    personalView === "new"
       ? {
-          title: "No saved-project changes yet.",
-          description: "When a watched project publishes a new release or has new repository activity, it will appear here.",
-          action: "View saved projects",
+          title: "No new projects to review.",
+          description: "Newly discovered projects will appear here after a future collection.",
+          action: "Browse discoveries",
         }
-      : personalView === "saved"
-      ? {
-          title: "Your watchlist starts here.",
-          description: "Save projects you want to try, evaluate or keep an eye on. They’ll stay here on this browser.",
-          action: "Find projects to save",
-        }
-      : personalView === "for-you" && profile.interests.length > 0
+      : personalView === "updates"
         ? {
-            title: "No matches for these interests yet.",
-            description: "Try adding another topic or explore the full discovery feed.",
-            action: "Edit interests",
+            title: "No saved-project changes yet.",
+            description:
+              "When a watched project publishes a new release or has new push activity, it appears here.",
+            action: "View saved projects",
           }
-        : {
-            title: "No matching discoveries.",
-            description: "Try another search or clear the filters.",
-            action: "Show all discoveries",
-          };
+        : personalView === "saved"
+          ? {
+              title: "Your watchlist is empty.",
+              description: "Click Save on any project to keep a shortlist in this browser.",
+              action: "Explore discoveries",
+            }
+          : personalView === "for-you" && profile.interests.length > 0
+            ? {
+                title: "No matches for these interests yet.",
+                description: "Try adding another topic or explore the full feed.",
+                action: "Edit interests",
+              }
+            : {
+                title: "No matching discoveries.",
+                description: "Try another search or clear the active filters.",
+                action: "Show all discoveries",
+              };
+
+  const formattedCollectionDate = formatDisplayDate(initialReport?.date) ?? "Unavailable";
+  const remainingCount = Math.max(0, filteredItems.length - visibleItems.length);
+  const formattedLastVisit = formatDisplayDate(previousVisitAt);
+  const isAgentExpanded = category === AGENT_CATEGORY || agentType !== "all";
+  const isSecurityExpanded = category === SECURITY_CATEGORY || securityType !== "all";
 
   return (
-    <main className="dashboard-shell">
+    <main className="dashboard-shell" id="main-content">
       <SiteHeader variant="dashboard" />
 
-      <section className="workspace-heading">
-        <div>
-          <div className="breadcrumb">
-            <span>AI TECH RADAR</span><span>/</span><strong>DISCOVERIES</strong>
+      <div className="workspace-layout">
+        <aside className="workspace-sidebar" aria-label="Views and categories">
+          <div className="sidebar-mobile-header">
+            <button
+              type="button"
+              className="sidebar-mobile-toggle"
+              aria-expanded={isMobileSidebarOpen}
+              onClick={() => setIsMobileSidebarOpen((open) => !open)}
+            >
+              <Filter size={15} aria-hidden="true" />
+              <span>Categories: {activeCategoryLabel}</span>
+              {isMobileSidebarOpen ? (
+                <ChevronDown size={15} aria-hidden="true" />
+              ) : (
+                <ChevronRight size={15} aria-hidden="true" />
+              )}
+            </button>
           </div>
-          <div className="section-kicker">THE DISCOVERY FEED</div>
-          <h1>Find something worth exploring.</h1>
-          <p className="workspace-lede">
-            Browse AI projects, open-source tools, technical discussions and demos.
-            Search the feed, choose what matters to you, then open the original source to learn more.
-          </p>
-        </div>
-        <div className="report-stamp">
-          <span className="report-stamp-label">LATEST COLLECTION</span>
-          <strong>{initialReport?.date ?? "Unavailable"}</strong>
-          <span className="report-stamp-status">
-            {initialReport
-              ? initialReport.sources_unavailable.length === 0
-                ? <><CheckCircle2 size={13} /> Sources responded</>
-                : <>{initialReport.sources_unavailable.length} source(s) unavailable</>
-              : "Report could not be loaded"}
-          </span>
-        </div>
-      </section>
 
-      <section className="personal-radar">
-        <div className="personal-radar-heading">
-          <div>
-            <div className="section-kicker">YOUR PERSONAL RADAR</div>
-            <h2>Keep track of technology that matters to you.</h2>
-            <p>Choose your interests, save useful projects and catch discoveries added since your last visit.</p>
-          </div>
-          <div className="personal-radar-stats" aria-label="Your radar summary">
-            <div className="personal-stat-new">
-              <strong>{isReady ? profile.newItems.length : "—"}</strong>
-              <span>New to review</span>
+          <div className="sidebar-section">
+            <span className="sidebar-section-label">Views</span>
+            <div className="sidebar-nav-list" role="tablist" aria-label="Personal radar views">
+              {personalViews.map((view, index) => {
+                const Icon = view.icon;
+                const count =
+                  view.id === "discover"
+                    ? items.length
+                    : view.id === "for-you"
+                      ? forYouItems.length
+                      : view.id === "new"
+                        ? profile.newItems.length
+                        : view.id === "updates"
+                          ? profile.savedProjectUpdates.length
+                          : profile.savedItems.length;
+                return (
+                  <button
+                    key={view.id}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    id={`tab-${view.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={personalView === view.id}
+                    aria-controls="discoveries"
+                    tabIndex={personalView === view.id ? 0 : -1}
+                    className={`sidebar-item ${personalView === view.id ? "is-active" : ""}`}
+                    onClick={() => changePersonalView(view.id)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    disabled={!isReady}
+                  >
+                    <span className="sidebar-item-label">
+                      <Icon size={15} aria-hidden="true" />
+                      <span>{view.label}</span>
+                    </span>
+                    <span className="sidebar-item-count">{isReady ? count : "—"}</span>
+                  </button>
+                );
+              })}
             </div>
-            <div className="personal-stat-saved">
-              <strong>{isReady ? profile.savedItems.length : "—"}</strong>
-              <span>Saved projects</span>
-            </div>
           </div>
-        </div>
 
-        <div className="personal-radar-tabs" role="tablist" aria-label="Personal radar views">
-          {personalViews.map((view) => {
-            const Icon = view.icon;
-            const count = view.id === "new"
-              ? profile.newItems.length
-              : view.id === "updates"
-                ? profile.savedProjectUpdates.length
-                : view.id === "saved"
-                  ? profile.savedItems.length
-                  : null;
-            return (
-              <button
-                key={view.id}
-                type="button"
-                role="tab"
-                aria-selected={personalView === view.id}
-                className={`personal-radar-tab ${personalView === view.id ? "is-active" : ""}`}
-                onClick={() => changePersonalView(view.id)}
-                disabled={!isReady}
-              >
-                <Icon size={15} />
-                <span>{view.label}</span>
-                {count !== null && <span className="personal-tab-count">{count}</span>}
-              </button>
-            );
-          })}
-        </div>
-
-        {isReady && (
-          <div className="personal-radar-preferences">
-            {profile.preferencesSet && !isInterestEditorOpen && (
-              <div className="personal-preferences-summary">
-                <div>
-                  <strong>
-                    {profile.interests.length > 0
-                      ? `Following ${profile.interests.length} interests`
-                      : "No specific interests selected"}
-                  </strong>
-                  <span>
-                    {profile.interests.length > 0
-                      ? selectedInterestLabels.join(" · ")
-                      : "Your For you view includes all discoveries."}
-                  </span>
-                </div>
+          {personalView !== "updates" && (
+            <div
+              className={`sidebar-section sidebar-categories ${isMobileSidebarOpen ? "is-mobile-open" : ""}`}
+            >
+              <span className="sidebar-section-label">Categories</span>
+              <nav className="sidebar-nav-list" aria-label="Filter by category">
                 <button
                   type="button"
-                  className="edit-interests-button"
-                  onClick={() => {
-                    setInterestDraft(profile.interests);
-                    setIsInterestEditorOpen(true);
-                  }}
+                  className={`sidebar-item ${category === "all" && agentType === "all" && securityType === "all" ? "is-active" : ""}`}
+                  aria-pressed={category === "all" && agentType === "all" && securityType === "all"}
+                  onClick={() => selectCategory("all")}
                 >
-                  Edit interests
+                  <span className="sidebar-item-label">All categories</span>
+                  <span className="sidebar-item-count">{audienceItems.length}</span>
+                </button>
+
+                {coreCategoriesWithCounts.map((entry) => {
+                  const active = category === entry.name;
+                  return (
+                    <button
+                      key={entry.name}
+                      type="button"
+                      className={`sidebar-item ${active ? "is-active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => selectCategory(active ? "all" : entry.name)}
+                    >
+                      <span className="sidebar-item-label">
+                        <span
+                          className="sidebar-tone-dot"
+                          data-tone={getCategoryTone(entry.name)}
+                          aria-hidden="true"
+                        />
+                        <span>{entry.label}</span>
+                      </span>
+                      <span className="sidebar-item-count">{entry.count}</span>
+                    </button>
+                  );
+                })}
+
+                {agentCount > 0 && (
+                  <div className="sidebar-tree-group">
+                    <button
+                      type="button"
+                      className={`sidebar-item ${isAgentExpanded && agentType === "all" ? "is-active" : ""}`}
+                      aria-expanded={isAgentExpanded}
+                      onClick={() => selectCategory(isAgentExpanded ? "all" : AGENT_CATEGORY)}
+                    >
+                      <span className="sidebar-item-label">
+                        <span className="sidebar-tone-dot" data-tone="agent" aria-hidden="true" />
+                        <span>AI agent ecosystem</span>
+                      </span>
+                      <span className="sidebar-item-count">{agentCount}</span>
+                    </button>
+
+                    {isAgentExpanded && (
+                      <div className="sidebar-sublist" role="group" aria-label="Agent subcategories">
+                        {agentSubcategoryCounts.map((sub) => (
+                          <button
+                            key={sub.name}
+                            type="button"
+                            className={`sidebar-subitem ${agentType === sub.name ? "is-active" : ""}`}
+                            aria-pressed={agentType === sub.name}
+                            onClick={() =>
+                              selectAgentSubcategory(agentType === sub.name ? "all" : sub.name)
+                            }
+                          >
+                            <span>{sub.label}</span>
+                            <span className="sidebar-item-count">{sub.count}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {securityCount > 0 && (
+                  <div className="sidebar-tree-group">
+                    <button
+                      type="button"
+                      className={`sidebar-item ${isSecurityExpanded && securityType === "all" ? "is-active" : ""}`}
+                      aria-expanded={isSecurityExpanded}
+                      onClick={() => selectCategory(isSecurityExpanded ? "all" : SECURITY_CATEGORY)}
+                    >
+                      <span className="sidebar-item-label">
+                        <span className="sidebar-tone-dot" data-tone="security" aria-hidden="true" />
+                        <span>Security &amp; hacking</span>
+                      </span>
+                      <span className="sidebar-item-count">{securityCount}</span>
+                    </button>
+
+                    {isSecurityExpanded && (
+                      <div className="sidebar-sublist" role="group" aria-label="Security subcategories">
+                        {securitySubcategoryCounts.map((sub) => (
+                          <button
+                            key={sub.name}
+                            type="button"
+                            className={`sidebar-subitem ${securityType === sub.name ? "is-active" : ""}`}
+                            aria-pressed={securityType === sub.name}
+                            onClick={() =>
+                              selectSecuritySubcategory(securityType === sub.name ? "all" : sub.name)
+                            }
+                          >
+                            <span>{sub.label}</span>
+                            <span className="sidebar-item-count">{sub.count}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </nav>
+            </div>
+          )}
+
+          {isReady && (
+            <div className="sidebar-footer">
+              <button
+                type="button"
+                className="edit-interests-button"
+                onClick={() => {
+                  setInterestDraft(profile.interests);
+                  setIsInterestEditorOpen((open) => !open);
+                }}
+                aria-expanded={isInterestEditorOpen}
+              >
+                {profile.preferencesSet
+                  ? `Personalize (${profile.interests.length})`
+                  : "Personalize For you"}
+              </button>
+            </div>
+          )}
+        </aside>
+
+        <div className="workspace-main">
+          <section className="workspace-topbar">
+            <div className="workspace-topbar-title">
+              <h1>Discovery workspace</h1>
+              <p className="workspace-freshness" aria-live="polite">
+                <CheckCircle2 size={14} aria-hidden="true" />
+                <span>
+                  Collected {formattedCollectionDate}
+                  {initialReport
+                    ? initialReport.sources_unavailable.length === 0
+                      ? " — All sources responded"
+                      : ` — ${initialReport.sources_unavailable.length} source(s) unavailable`
+                    : " — Report could not be loaded"}
+                  {formattedLastVisit ? ` · Last visit ${formattedLastVisit}` : ""}
+                </span>
+              </p>
+            </div>
+
+            {personalView !== "updates" && (
+              <div className="audience-tabs" role="group" aria-label="Audience lens">
+                {audienceOptions.map((option) => {
+                  const Icon = option.icon;
+                  const selected = audience === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={`audience-tab ${selected ? "is-active" : ""}`}
+                      aria-pressed={selected}
+                      title={option.description}
+                      onClick={() => selectAudience(option.id)}
+                    >
+                      <Icon size={14} aria-hidden="true" />
+                      <span>{option.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          {isReady && isInterestEditorOpen && (
+            <fieldset className="interest-editor">
+              <legend className="sr-only">Select radar interests</legend>
+              <div className="interest-editor-heading">
+                <div>
+                  <strong>What do you want to keep up with?</strong>
+                  <p>Select topics to populate your For you view. Saved locally in this browser.</p>
+                </div>
+                <span>{interestDraft.length} selected</span>
+              </div>
+              <div className="interest-options">
+                {RADAR_INTERESTS.map((interest) => {
+                  const selected = interestDraft.includes(interest.id);
+                  return (
+                    <label
+                      key={interest.id}
+                      className={`interest-option ${selected ? "is-selected" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="sr-only"
+                        checked={selected}
+                        onChange={() => toggleInterest(interest.id)}
+                      />
+                      <span className="interest-option-check" aria-hidden="true">
+                        {selected && <Check size={13} />}
+                      </span>
+                      <span className="interest-option-copy">
+                        <strong>{interest.label}</strong>
+                        <small>{interest.description}</small>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+              <div className="interest-editor-footer">
+                <span>No account required.</span>
+                <div>
+                  <button
+                    type="button"
+                    className="interest-skip-button"
+                    onClick={() => {
+                      setInterestDraft(profile.interests);
+                      setIsInterestEditorOpen(false);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                  <button type="button" className="interest-skip-button" onClick={useAllDiscoveries}>
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    className="interest-save-button"
+                    onClick={applyInterests}
+                    disabled={interestDraft.length === 0}
+                  >
+                    Save interests <ArrowUpRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </fieldset>
+          )}
+
+          <div className="sr-only" aria-live="polite">
+            {liveStatus}
+          </div>
+
+          <section
+            className="workspace-section"
+            id="discoveries"
+            role="tabpanel"
+            aria-labelledby={`tab-${personalView}`}
+          >
+            {personalView === "new" && profile.newItems.length > 0 && (
+              <div className="new-items-review-bar">
+                <span>
+                  <Sparkles size={15} aria-hidden="true" /> {profile.newItems.length} discoveries added since your previous visit.
+                </span>
+                {confirmClearNew ? (
+                  <div className="confirm-inline-actions">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const count = profile.newItems.length;
+                        markNewItemsReviewed();
+                        setConfirmClearNew(false);
+                        setLiveStatus(`Marked ${count} new items as reviewed.`);
+                      }}
+                    >
+                      Confirm mark all reviewed
+                    </button>
+                    <button type="button" onClick={() => setConfirmClearNew(false)}>
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" onClick={() => setConfirmClearNew(true)}>
+                    Mark all reviewed <Check size={14} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            )}
+
+            {personalView === "updates" && (
+              <section className="saved-updates-panel" aria-label="Saved project updates">
+                {profile.savedProjectUpdates.length > 0 ? (
+                  <>
+                    <div className="saved-updates-toolbar">
+                      <span>
+                        <BellRing size={15} aria-hidden="true" />
+                        {profile.savedProjectUpdates.length} update
+                        {profile.savedProjectUpdates.length === 1 ? "" : "s"} in your watchlist
+                      </span>
+                      {confirmClearUpdates ? (
+                        <div className="confirm-inline-actions">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const count = profile.savedProjectUpdates.length;
+                              markSavedUpdatesReviewed();
+                              setConfirmClearUpdates(false);
+                              setLiveStatus(`Cleared ${count} saved project updates.`);
+                            }}
+                          >
+                            Confirm clear updates
+                          </button>
+                          <button type="button" onClick={() => setConfirmClearUpdates(false)}>
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button type="button" onClick={() => setConfirmClearUpdates(true)}>
+                          Mark all reviewed <Check size={14} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="saved-updates-list">
+                      {profile.savedProjectUpdates.map((update) => (
+                        <article
+                          className="saved-update-card"
+                          data-kind={update.kind}
+                          key={update.id}
+                        >
+                          <div className="saved-update-topline">
+                            <span className={`saved-update-kind is-${update.kind}`}>
+                              {update.kind === "release" ? "New release" : "Push activity"}
+                            </span>
+                            <time dateTime={update.occurredAt}>
+                              {formatDisplayDate(update.occurredAt) ?? update.occurredAt}
+                            </time>
+                          </div>
+                          <h3>
+                            <a href={update.item.url} target="_blank" rel="noreferrer">
+                              {stripDecorativeEmoji(update.item.title)}{" "}
+                              <ArrowUpRight size={14} aria-hidden="true" />
+                            </a>
+                          </h3>
+                          <p>{stripDecorativeEmoji(update.message)}</p>
+                          <div className="saved-update-footer">
+                            <span>{update.item.category}</span>
+                            <div>
+                              <a href={update.linkUrl} target="_blank" rel="noreferrer">
+                                {update.kind === "release" ? "View release" : "View repository"}
+                                <ArrowUpRight size={13} aria-hidden="true" />
+                              </a>
+                              <button type="button" onClick={() => markSavedUpdateReviewed(update.id)}>
+                                Dismiss
+                              </button>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="personal-empty-prompt saved-updates-empty">
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <div>
+                      <strong>No changes to your saved projects yet.</strong>
+                      <p>Published releases and newer GitHub pushes for saved repositories appear here.</p>
+                    </div>
+                    <button type="button" onClick={() => changePersonalView("saved")}>
+                      View watchlist
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {personalView === "for-you" && profile.interests.length === 0 && (
+              <div className="personal-empty-prompt">
+                <Sparkles size={18} aria-hidden="true" />
+                <div>
+                  <strong>Choose topics for your For you feed.</strong>
+                  <p>Pick interests like AI agents, local LLMs, or cybersecurity to populate this view.</p>
+                </div>
+                <button type="button" onClick={() => setIsInterestEditorOpen(true)}>
+                  Choose interests
                 </button>
               </div>
             )}
 
-            {(!profile.preferencesSet || isInterestEditorOpen) && (
-              <div className="interest-editor">
-                <div className="interest-editor-heading">
-                  <div>
-                    <strong>What do you want to keep up with?</strong>
-                    <p>Select a few areas. We’ll bring matching discoveries into For you.</p>
-                  </div>
-                  <span>{interestDraft.length} selected</span>
+            {personalView === "saved" && profile.savedItems.length === 0 && (
+              <div className="personal-empty-prompt">
+                <Bookmark size={18} aria-hidden="true" />
+                <div>
+                  <strong>Your shortlist is empty.</strong>
+                  <p>Click Save on any project to keep a shortlist in this browser.</p>
                 </div>
-                <div className="interest-options">
-                  {RADAR_INTERESTS.map((interest) => {
-                    const selected = interestDraft.includes(interest.id);
-                    return (
-                      <button
-                        key={interest.id}
-                        type="button"
-                        className={`interest-option ${selected ? "is-selected" : ""}`}
-                        aria-pressed={selected}
-                        onClick={() => toggleInterest(interest.id)}
-                      >
-                        <span className="interest-option-check">{selected && <Check size={13} />}</span>
-                        <span className="interest-option-copy">
-                          <strong>{interest.label}</strong>
-                          <small>{interest.description}</small>
-                        </span>
-                      </button>
-                    );
-                  })}
+                <button type="button" onClick={() => changePersonalView("discover")}>
+                  Explore projects
+                </button>
+              </div>
+            )}
+
+            {personalView === "new" && profile.newItems.length === 0 && (
+              <div className="personal-empty-prompt">
+                <CheckCircle2 size={18} aria-hidden="true" />
+                <div>
+                  <strong>All caught up.</strong>
+                  <p>Newly discovered projects will appear here after the next collection.</p>
                 </div>
-                <div className="interest-editor-footer">
-                  <span>Saved only in this browser. No account required.</span>
-                  <div>
-                    {profile.preferencesSet && (
+                <button type="button" onClick={() => changePersonalView("discover")}>
+                  Browse all discoveries
+                </button>
+              </div>
+            )}
+
+            {personalView !== "updates" && !(personalView === "for-you" && profile.interests.length === 0) && (
+              <div className="dashboard-controls-stack">
+                <div className="filter-bar">
+                  <label className="dashboard-search">
+                    <Search size={16} aria-hidden="true" />
+                    <input
+                      name="q"
+                      type="search"
+                      autoComplete="off"
+                      spellCheck={false}
+                      value={query}
+                      onChange={(event) => {
+                        setQuery(event.target.value);
+                        setVisibleLimit(PAGE_SIZE);
+                      }}
+                      placeholder="Search tools, projects, or topics…"
+                      aria-label="Search discoveries"
+                    />
+                    {query && (
                       <button
                         type="button"
-                        className="interest-skip-button"
+                        aria-label="Clear search"
                         onClick={() => {
-                          setInterestDraft(profile.interests);
-                          setIsInterestEditorOpen(false);
+                          setQuery("");
+                          setVisibleLimit(PAGE_SIZE);
                         }}
                       >
-                        Cancel
+                        <X size={15} aria-hidden="true" />
                       </button>
                     )}
-                    <button type="button" className="interest-skip-button" onClick={useAllDiscoveries}>
-                      Use all discoveries
+                  </label>
+
+                  <label className="dashboard-select">
+                    <ArrowDownUp size={15} aria-hidden="true" />
+                    <select
+                      name="sort"
+                      aria-label="Sort discoveries"
+                      value={sort}
+                      onChange={(event) => {
+                        setSort(event.target.value as SortOption);
+                        setVisibleLimit(PAGE_SIZE);
+                      }}
+                    >
+                      <option value="signal">Sort: Radar signal</option>
+                      <option value="recent">Sort: Recently updated</option>
+                      <option value="engagement">Sort: Community activity</option>
+                      <option value="name">Sort: Name A–Z</option>
+                    </select>
+                  </label>
+
+                  <div className="layout-toggle" role="group" aria-label="View layout">
+                    <button
+                      type="button"
+                      aria-pressed={layout === "card"}
+                      onClick={() => setLayout("card")}
+                      title="Card grid"
+                    >
+                      <LayoutGrid size={15} aria-hidden="true" />
+                      <span>Cards</span>
                     </button>
                     <button
                       type="button"
-                      className="interest-save-button"
-                      onClick={applyInterests}
-                      disabled={interestDraft.length === 0}
+                      aria-pressed={layout === "list"}
+                      onClick={() => setLayout("list")}
+                      title="Compact catch-up list"
                     >
-                      Save interests <ArrowUpRight size={14} />
+                      <List size={15} aria-hidden="true" />
+                      <span>Compact</span>
                     </button>
                   </div>
                 </div>
+
+                {isSecurityExpanded && (
+                  <p className="security-notice-line">
+                    Security &amp; ethical hacking tools are for authorized testing, defense, and research only.
+                  </p>
+                )}
+
+                <div className="feed-status-bar">
+                  <span>
+                    {audience !== "all" ? `${selectedAudience.label}: ${selectedAudience.description} ` : ""}
+                    Showing <strong>{visibleItems.length}</strong> of{" "}
+                    <strong>{filteredItems.length}</strong>{" "}
+                    {filteredItems.length === 1 ? "discovery" : "discoveries"}
+                    {category !== "all" ? ` in ${activeCategoryLabel}` : ""}.
+                  </span>
+                  {hasActiveFilters && (
+                    <button type="button" onClick={resetFilters}>
+                      Clear filters <X size={13} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               </div>
             )}
-          </div>
-        )}
-      </section>
 
-      <section className="workspace-section" id="discoveries">
-        <div className="workspace-section-heading">
-          <div>
-            <div className="section-kicker">
-              {personalView === "new" ? "NEW DISCOVERIES" : personalView === "updates" ? "CHANGES TO YOUR WATCHLIST" : personalView === "saved" ? "YOUR WATCHLIST" : personalView === "for-you" ? "MATCHED TO YOUR INTERESTS" : "START HERE"}
-            </div>
-            <h2>{personalView === "new" ? "New since your last visit" : personalView === "updates" ? "Changes to projects you follow" : personalView === "saved" ? "Projects you’re following" : personalView === "for-you" ? "Picked for your interests" : "What are you looking for?"}</h2>
-            <p>
-              {personalView === "new"
-                ? formatLastVisit(previousVisitAt)
-                : personalView === "updates"
-                  ? "Shows published releases when release metadata is available, plus newer GitHub push activity. Star changes and metadata edits are ignored."
-                  : personalView === "saved"
-                    ? "Your saved projects stay on this browser, ready when you need them."
-                  : personalView === "for-you"
-                    ? profile.interests.length > 0
-                      ? "Projects matching at least one of your selected interests."
-                      : "Choose interests above to make this feed more relevant."
-                    : "Choose a perspective, search the collection and explore the original sources."}
-            </p>
-          </div>
-          <span className="workspace-count">
-            {personalView === "updates"
-              ? `${profile.savedProjectUpdates.length} ${profile.savedProjectUpdates.length === 1 ? "update" : "updates"}`
-              : `${filteredItems.length} ${filteredItems.length === 1 ? "result" : "results"}`}
-          </span>
-        </div>
-
-        {personalView !== "updates" && compareUrls.length > 0 && (
-          <div className="comparison-selection-bar">
-            <div className="comparison-selection-copy">
-              <strong>{selectedCompareItems.length} of {MAX_COMPARE_ITEMS} projects selected</strong>
-              <span>
-                {selectedCompareItems.map((item) => item.title).join(" · ")}
-              </span>
-              {compareNotice && <span className="comparison-selection-notice" role="status">{compareNotice}</span>}
-            </div>
-            <div className="comparison-selection-actions">
-              <button
-                type="button"
-                className="comparison-open-button"
-                onClick={() => setIsComparisonOpen((open) => !open)}
-                disabled={selectedCompareItems.length < 2}
-              >
-                <GitCompareArrows size={15} />
-                {isComparisonOpen ? "Hide comparison" : selectedCompareItems.length < 2 ? "Select one more" : "Compare now"}
-              </button>
-              <button type="button" className="comparison-reset-button" onClick={clearComparison}>
-                Clear
-              </button>
-            </div>
-          </div>
-        )}
-
-        {personalView !== "updates" && isComparisonOpen && selectedCompareItems.length >= 2 && (
-          <ProjectComparison
-            items={selectedCompareItems}
-            scoreMax={initialReport?.score_max ?? 65}
-            onRemove={(url) => {
-              setCompareUrls((current) => current.filter((entry) => entry !== url));
-              setCompareNotice("");
-            }}
-            onClear={clearComparison}
-            onClose={() => setIsComparisonOpen(false)}
-          />
-        )}
-
-                {personalView === "new" && profile.newItems.length > 0 && (
-          <div className="new-items-review-bar">
-            <span><Sparkles size={15} /> These discoveries were not in your previous collection.</span>
-            <button type="button" onClick={markNewItemsReviewed}>Mark all as reviewed <Check size={14} /></button>
-          </div>
-        )}
-
-        {personalView === "updates" && (
-          <section className="saved-updates-panel" aria-label="Saved project updates">
-            {profile.savedProjectUpdates.length > 0 ? (
+            {personalView === "updates" ||
+            (personalView === "for-you" && profile.interests.length === 0) ? null : !initialReport &&
+              personalView !== "saved" ? (
+              <div className="dashboard-empty">
+                <Search size={22} aria-hidden="true" />
+                <h3>The latest collection is unavailable.</h3>
+                <p>Please try again later, or view the public source repository.</p>
+                <a
+                  href="https://github.com/sunilkarki98/ai-tech-radar"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open source repository <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            ) : filteredItems.length === 0 &&
+              ((personalView === "new" && profile.newItems.length === 0) ||
+                (personalView === "saved" && profile.savedItems.length === 0)) ? null : filteredItems.length === 0 ? (
+              <div className="dashboard-empty">
+                <Search size={22} aria-hidden="true" />
+                <h3>{emptyState.title}</h3>
+                <p>{emptyState.description}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (personalView === "for-you") setIsInterestEditorOpen(true);
+                    else if (hasActiveFilters) resetFilters();
+                    else changePersonalView("discover");
+                  }}
+                >
+                  {hasActiveFilters && personalView === "discover"
+                    ? "Clear active filters"
+                    : emptyState.action}
+                </button>
+              </div>
+            ) : (
               <>
-                <div className="saved-updates-toolbar">
-                  <span>
-                    <BellRing size={15} />
-                    {profile.savedProjectUpdates.length} change{profile.savedProjectUpdates.length === 1 ? "" : "s"} found in your watchlist
-                  </span>
-                  <button type="button" onClick={markSavedUpdatesReviewed}>
-                    Mark all reviewed <Check size={14} />
-                  </button>
-                </div>
-                <div className="saved-updates-list">
-                  {profile.savedProjectUpdates.map((update) => (
-                    <article
-                      className="saved-update-card"
-                      data-kind={update.kind}
-                      key={update.id}
+                <div className="discovery-groups">
+                  {groupedItems.map(([groupName, groupItems]) => (
+                    <section
+                      className="discovery-group"
+                      key={groupName}
+                      data-tone={getCategoryTone(groupName)}
                     >
-                      <div className="saved-update-topline">
-                        <span className={`saved-update-kind is-${update.kind}`}>
-                          {update.kind === "release" ? "New published release" : "Repository activity"}
+                      <div className="discovery-group-heading">
+                        <span className="group-dot" aria-hidden="true" />
+                        <h3>{groupName}</h3>
+                        <span className="group-count">
+                          {groupItems.length} {groupItems.length === 1 ? "item" : "items"}
                         </span>
-                        <time dateTime={update.occurredAt}>
-                          {new Date(update.occurredAt).toLocaleDateString(undefined, {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
-                        </time>
                       </div>
-                      <h3>
-                        <a href={update.item.url} target="_blank" rel="noreferrer">
-                          {update.item.title} <ArrowUpRight size={14} />
-                        </a>
-                      </h3>
-                      <p>{update.message}</p>
-                      <div className="saved-update-footer">
-                        <span>{update.item.category}</span>
-                        <div>
-                          <a href={update.linkUrl} target="_blank" rel="noreferrer">
-                            {update.kind === "release" ? "View release" : "View repository"}
-                            <ArrowUpRight size={13} />
-                          </a>
-                          <button type="button" onClick={() => markSavedUpdateReviewed(update.id)}>
-                            Dismiss
-                          </button>
-                        </div>
+                      <div className={layout === "list" ? "discovery-list" : "discovery-grid"}>
+                        {groupItems.map((item) => (
+                          <DiscoveryCard
+                            audience={audience}
+                            item={item}
+                            key={item.url}
+                            layout={layout}
+                            scoreMax={initialReport?.score_max ?? 65}
+                            isSaved={profile.savedItems.some((saved) => saved.url === item.url)}
+                            onToggleSaved={() => toggleSaved(item)}
+                          />
+                        ))}
                       </div>
-                    </article>
+                    </section>
                   ))}
                 </div>
+
+                {remainingCount > 0 && (
+                  <div className="discovery-pagination">
+                    <span>
+                      Showing {visibleItems.length} of {filteredItems.length} discoveries
+                    </span>
+                    <div className="discovery-pagination-actions">
+                      <button
+                        type="button"
+                        className="button-secondary"
+                        onClick={() => setVisibleLimit((current) => current + PAGE_SIZE)}
+                      >
+                        Show {Math.min(PAGE_SIZE, remainingCount)} more
+                      </button>
+                      <button
+                        type="button"
+                        className="pagination-show-all"
+                        onClick={() => setVisibleLimit(filteredItems.length)}
+                      >
+                        Show all ({filteredItems.length})
+                      </button>
+                    </div>
+                  </div>
+                )}
               </>
-            ) : (
-              <div className="personal-empty-prompt saved-updates-empty">
-                <CheckCircle2 size={18} />
-                <div>
-                  <strong>No changes to your saved projects yet.</strong>
-                  <p>We’ll show published release changes when that metadata is available, or repository activity when GitHub reports a newer push.</p>
-                </div>
-                <button type="button" onClick={() => changePersonalView("saved")}>View watchlist</button>
-              </div>
             )}
           </section>
-        )}
 
-
-        {personalView === "for-you" && profile.interests.length === 0 && (
-          <div className="personal-empty-prompt">
-            <Sparkles size={18} />
+          <section className="score-explanation" aria-label="About radar signal scoring">
             <div>
-              <strong>Make the feed yours.</strong>
-              <p>Select topics such as AI agents, local LLMs or automation to see discoveries that match your interests.</p>
+              <h2>Radar signal: a sorting hint, not a quality rating.</h2>
+              <p>
+                GitHub scores combine recent activity, stars, forks, and repository metadata to order the feed. They do not measure safety or production readiness.
+              </p>
             </div>
-            <button type="button" onClick={() => setIsInterestEditorOpen(true)}>Choose interests</button>
-          </div>
-        )}
-
-        {personalView === "saved" && profile.savedItems.length === 0 && (
-          <div className="personal-empty-prompt">
-            <Bookmark size={18} />
-            <div>
-              <strong>Build a shortlist worth returning to.</strong>
-              <p>Use Save on any discovery card. Your shortlist stays on this browser.</p>
+            <div className="score-breakdown">
+              <span>
+                <b>25</b> Activity
+              </span>
+              <span>
+                <b>20</b> Stars
+              </span>
+              <span>
+                <b>10</b> Forks
+              </span>
+              <span>
+                <b>10</b> Details
+              </span>
+              <small>Max {initialReport?.score_max ?? 65} before penalties</small>
             </div>
-            <button type="button" onClick={() => changePersonalView("discover")}>Explore projects</button>
-          </div>
-        )}
-
-        {personalView === "new" && profile.newItems.length === 0 && (
-          <div className="personal-empty-prompt">
-            <CheckCircle2 size={18} />
-            <div>
-              <strong>You’re up to date.</strong>
-              <p>Newly discovered projects will appear here after a future collection.</p>
-            </div>
-            <button type="button" onClick={() => changePersonalView("discover")}>Browse all discoveries</button>
-          </div>
-        )}
-
-        {personalView !== "updates" && (
-          <>
-                <div className="audience-tabs" role="group" aria-label="Discovery perspective">
-          {audienceOptions.map((option) => {
-            const Icon = option.icon;
-            const selected = audience === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                className={`audience-tab ${selected ? "is-active" : ""}`}
-                data-audience={option.id}
-                aria-pressed={selected}
-                onClick={() => setAudience(option.id)}
-              >
-                <Icon size={16} /><span>{option.shortLabel}</span>
-              </button>
-            );
-          })}
+          </section>
         </div>
-        <div className="selected-perspective" data-audience={audience}>
-          <strong><SelectedIcon size={15} /> {selectedAudience.label}</strong>
-          <p>{selectedAudience.description}</p>
-        </div>
-          </>
-        )}
-
-        {personalView !== "updates" && agentItems.length > 0 && <div className="agent-ecosystem-filters" aria-label="Agent ecosystem categories"><strong>Agent ecosystem</strong><button type="button" aria-pressed={agentType === "all"} onClick={() => { setAgentType("all"); setSecurityType("all"); }}>All ({agentItems.length})</button>{["Agent skills","Agent frameworks","Agent tools & integrations","MCP servers & integrations","Agent memory & retrieval","Agent evaluation & observability"].map((type) => <button key={type} type="button" aria-pressed={agentType === type} onClick={() => { setAgentType(type); setSecurityType("all"); setCategory("all"); }}>{agentTypeLabels[type] ?? type} ({agentItems.filter((item) => item.agent_type === type).length})</button>)}</div>}
-
-        {personalView !== "updates" && securityItems.length > 0 && <div className="security-ecosystem-filters" aria-label="Security and ethical hacking categories"><strong>Security &amp; ethical hacking</strong><p>Open-source tools for authorized testing, defense, forensics and security research. Only assess systems you own or have permission to test.</p><button type="button" aria-pressed={securityType === "all"} onClick={() => { setSecurityType("all"); setAgentType("all"); setCategory("all"); }}>All ({securityItems.length})</button>{["Recon & OSINT","Network discovery & analysis","Wireless & device security","Web & API security","Penetration testing frameworks","Practice labs & sandboxes","Password & authentication auditing","Vulnerability assessment","Code & dependency security","Cloud & container security","Digital forensics & reverse engineering","Threat detection & monitoring"].map((type) => <button key={type} type="button" aria-pressed={securityType === type} onClick={() => { setSecurityType(type); setAgentType("all"); setCategory("all"); }}>{type} ({securityItems.filter((item) => item.security_type === type).length})</button>)}</div>}
-
-        {personalView !== "updates" && <div className="filter-bar">
-          <label className="dashboard-search">
-            <Search size={17} />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search tools, projects or topics"
-              aria-label="Search discoveries"
-            />
-            {query && (
-              <button type="button" aria-label="Clear search" onClick={() => setQuery("")}>
-                <X size={15} />
-              </button>
-            )}
-          </label>
-          <label className="dashboard-select">
-            <SlidersHorizontal size={15} />
-            <select aria-label="Filter by source" value={category} onChange={(event) => { setCategory(event.target.value); setAgentType("all"); setSecurityType("all"); }}>
-              <option value="all">All sources</option>
-              {categories.map((name) => <option key={name} value={name}>{name}</option>)}
-            </select>
-          </label>
-          <label className="dashboard-select">
-            <ArrowDownUp size={15} />
-            <select aria-label="Sort discoveries" value={sort} onChange={(event) => setSort(event.target.value as SortOption)}>
-              <option value="signal">Radar signal</option>
-              <option value="recent">Recently updated</option>
-              <option value="engagement">Community activity</option>
-              <option value="name">Name A–Z</option>
-            </select>
-          </label>
-        </div>}
-
-        {(query || category !== "all" || agentType !== "all" || sort !== "signal") && (
-          <div className="filter-summary">
-            <span>Showing matching discoveries.</span>
-            <button type="button" onClick={resetFilters}>Clear filters <X size={13} /></button>
-          </div>
-        )}
-
-        {personalView === "updates" ? null : !initialReport && personalView !== "saved" ? (
-          <div className="dashboard-empty">
-            <Search size={22} />
-            <h3>The latest collection is unavailable.</h3>
-            <p>Please try again later, or view the public source repository.</p>
-            <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
-              Open source repository <ArrowUpRight size={14} />
-            </a>
-          </div>
-        ) : filteredItems.length === 0 &&
-          ((personalView === "new" && profile.newItems.length === 0) ||
-            (personalView === "saved" && profile.savedItems.length === 0)) ? null : filteredItems.length === 0 ? (
-          <div className="dashboard-empty">
-            <Search size={22} />
-            <h3>{emptyState.title}</h3>
-            <p>{emptyState.description}</p>
-            <button
-              type="button"
-              onClick={() => {
-                if (personalView === "for-you") setIsInterestEditorOpen(true);
-                else changePersonalView("discover");
-              }}
-            >
-              {emptyState.action}
-            </button>
-          </div>
-        ) : (
-          <div className="discovery-groups">
-            {groupedItems.map(([groupName, groupItems]) => (
-              <section className="discovery-group" key={groupName} data-tone={getCategoryTone(groupName)}>
-                <div className="discovery-group-heading">
-                  <h3>{groupName}</h3>
-                  <span>{groupItems.length} {groupItems.length === 1 ? "item" : "items"}</span>
-                </div>
-                <div className="discovery-grid">
-                  {groupItems.map((item) => (
-                    <DiscoveryCard
-                      audience={audience}
-                      item={item}
-                      key={item.url}
-                      scoreMax={initialReport?.score_max ?? 65}
-                      isSaved={profile.savedItems.some((saved) => saved.url === item.url)}
-                      onToggleSaved={() => toggleSaved(item)}
-                      isCompared={compareUrls.includes(item.url)}
-                      onToggleCompared={() => toggleCompare(item)}
-                    />
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="score-explanation">
-        <div>
-          <div className="section-kicker">ABOUT THE SCORE</div>
-          <h2>A sorting hint, not a quality rating.</h2>
-          <p>
-            GitHub scores combine recent activity, stars, forks and basic project details.
-            They help order the feed; they do not measure safety, quality or usefulness.
-            Other sources show their available engagement data.
-          </p>
-        </div>
-        <div className="score-breakdown">
-          <span><b>25</b> Activity</span>
-          <span><b>20</b> Stars</span>
-          <span><b>10</b> Forks</span>
-          <span><b>10</b> Details</span>
-          <small>Maximum {initialReport?.score_max ?? 65} before penalties</small>
-        </div>
-      </section>
+      </div>
 
       <footer className="dashboard-footer">
-        <span>AI Tech Radar · Discovery workspace</span>
-        <Link href="/">What is AI Tech Radar? <ArrowUpRight size={13} /></Link>
+        <span>AI Tech Radar — Discovery workspace</span>
+        <Link href="/">
+          About AI Tech Radar <ArrowUpRight size={13} aria-hidden="true" />
+        </Link>
       </footer>
     </main>
   );

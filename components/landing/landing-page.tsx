@@ -3,106 +3,106 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpenCheck,
-  Code2,
   ExternalLink,
-  GitBranch,
-  Lightbulb,
-  MessageSquare,
   Radio,
-  Video,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
 
 const audiences = [
   {
-    icon: Code2,
+    id: "developers",
     title: "Developers",
     question: "Find tools you could actually use.",
-    description: "Explore libraries, frameworks, AI models and open-source projects. Check their activity, license and releases before adopting them.",
+    description:
+      "Inspect language, license, recent commits, and published releases before adopting a dependency.",
+    cta: "Open developer view",
   },
   {
-    icon: Lightbulb,
+    id: "founders",
     title: "Startup founders",
-    question: "Spot ideas worth validating.",
-    description: "Notice new capabilities and problem spaces. Treat them as research leads, not proof that customers will pay.",
+    question: "Spot capabilities worth validating.",
+    description:
+      "Notice emerging workflows and problem spaces. Treat signals as research leads, not demand proof.",
+    cta: "Open founder view",
   },
   {
-    icon: Video,
+    id: "creators",
     title: "Technology creators",
     question: "Find your next research topic.",
-    description: "Discover projects, demos, releases and discussions you can investigate before making content.",
+    description:
+      "Compare releases, discussions, and interactive Spaces you can verify firsthand before publishing.",
+    cta: "Open creator view",
   },
-];
+] as const;
 
 const sources = [
-  { icon: GitBranch, name: "GitHub", description: "Open-source projects, activity and releases." },
-  { icon: MessageSquare, name: "Hacker News", description: "Technical discussions and community-shared launches." },
-  { icon: Radio, name: "Hugging Face", description: "AI demos and interactive Spaces." },
-];
+  {
+    name: "GitHub",
+    description: "Open-source repositories, release history, license metadata, and recent push activity.",
+  },
+  {
+    name: "Hacker News",
+    description: "Technical launches and practitioner discussions linked directly to their threads.",
+  },
+  {
+    name: "Hugging Face",
+    description: "Interactive AI Spaces and model demos you can open and test immediately.",
+  },
+] as const;
 
 export function LandingPage() {
   return (
-    <main className="marketing-shell">
+    <main className="marketing-shell" id="main-content">
       <SiteHeader variant="marketing" />
 
       <section className="landing-hero">
         <div className="landing-hero-copy">
-          <div className="eyebrow"><span className="eyebrow-dot" /> TECHNOLOGY DISCOVERY, WITH CONTEXT</div>
-          <h1>Find technology worth <span>a closer look.</span></h1>
+          <h1>Tech worth a closer look.</h1>
           <p className="landing-lede">
-            AI Tech Radar collects useful AI tools, open-source projects, technical discussions and working demos in one place. Discover them, understand the available evidence, then decide what deserves your time.
+            AI Tech Radar collects open-source AI tools, technical discussions, and working demos in one workspace. Inspect the source evidence first, then decide what deserves your time.
           </p>
           <div className="landing-actions">
-            <Link className="button-primary" href="/dashboard">Explore discoveries <ArrowRight size={16} /></Link>
-            <a className="button-secondary" href="#how-it-works">How it works</a>
+            <Link className="button-primary" href="/dashboard">
+              Explore discoveries <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <a className="button-secondary" href="#how-it-works">
+              How it works
+            </a>
           </div>
-          <div className="landing-trust-line">
-            <span><Radio size={14} /> Public sources</span>
-            <span><BookOpenCheck size={14} /> Original links</span>
-            <span>Free to explore</span>
-          </div>
+          <p className="landing-trust-line">
+            <span>Public sources</span>
+            <span>Original links preserved</span>
+            <span>Free, no account required</span>
+          </p>
         </div>
 
-        <aside className="hero-visual" aria-label="What you can discover">
-          <div className="hero-visual-heading">
-            <strong>Inside the radar</strong>
-            <span>3 PUBLIC SOURCES</span>
-          </div>
-          <div className="preview-row">
-            <span className="preview-icon"><GitBranch size={18} /></span>
-            <div><strong>Open-source projects</strong><p>Libraries, frameworks, models and developer tools.</p></div>
-          </div>
-          <div className="preview-row">
-            <span className="preview-icon"><MessageSquare size={18} /></span>
-            <div><strong>Technical discussions</strong><p>What builders are sharing and discussing.</p></div>
-          </div>
-          <div className="preview-row">
-            <span className="preview-icon"><Radio size={18} /></span>
-            <div><strong>AI demos and releases</strong><p>Things you can open, inspect and try.</p></div>
-          </div>
-          <p className="preview-note">A research starting point—not a leaderboard or an automated recommendation.</p>
-        </aside>
+        <HeroRadarPreview />
       </section>
 
-      <section className="purpose-strip">
-        <div><span className="purpose-label">THE PURPOSE</span><strong>Spend less time hunting. More time understanding what matters.</strong></div>
-        <p>One shared discovery feed, with useful context for developers, founders and technology creators.</p>
+      <section className="purpose-strip" aria-label="Core purpose">
+        <strong>Spend less time hunting across feeds. More time verifying what matters.</strong>
+        <p>
+          One shared discovery workspace with role-based evidence for developers, founders, and technology creators.
+        </p>
       </section>
 
       <section className="audience-section" id="who-its-for">
         <div className="section-heading">
-          <div className="section-kicker">WHO IT HELPS</div>
-          <h2>One radar. Three ways to use it.</h2>
-          <p>The sources stay the same. Choose the perspective that matches what you are trying to do.</p>
+          <h2>One radar, three ways to use it.</h2>
+          <p>The underlying sources stay identical. Switch the lens to match what you need to verify.</p>
         </div>
-        <div className="audience-grid">
-          {audiences.map(({ icon: Icon, title, question, description }) => (
-            <article className="audience-card" key={title}>
-              <div className="audience-icon"><Icon size={19} /></div>
-              <h3>{title}</h3>
-              <strong>{question}</strong>
-              <p>{description}</p>
-              <Link className="text-link" href="/dashboard">Explore discoveries <ArrowUpRight size={14} /></Link>
+        <div className="audience-list">
+          {audiences.map((item) => (
+            <article className="audience-row" key={item.id}>
+              <div className="audience-row-title">
+                <h3>{item.title}</h3>
+                <strong>{item.question}</strong>
+              </div>
+              <p>{item.description}</p>
+              <Link className="text-link" href={`/dashboard?audience=${item.id}`}>
+                {item.cta} <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </article>
           ))}
         </div>
@@ -110,45 +110,78 @@ export function LandingPage() {
 
       <section className="process-section" id="how-it-works">
         <div className="process-intro">
-          <div className="section-kicker">HOW IT WORKS</div>
-          <h2>Discover. Check. Decide.</h2>
-          <p>We collect public signals and keep the source links visible. You inspect the evidence and make the call.</p>
-          <Link className="text-link" href="/dashboard">Open the discovery workspace <ArrowUpRight size={14} /></Link>
+          <h2>Discover, check, decide.</h2>
+          <p>
+            Public signals are gathered daily with direct links back to each repository, discussion, or demo.
+          </p>
+          <Link className="text-link" href="/dashboard">
+            Open the discovery workspace <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
-        <div className="process-steps">
-          <article className="process-step"><span className="step-number">01</span><div><h3>Collect</h3><p>Find projects, releases, discussions and demos from public sources.</p></div></article>
-          <article className="process-step"><span className="step-number">02</span><div><h3>Add context</h3><p>Show available facts such as activity, license, stars and release details.</p></div></article>
-          <article className="process-step"><span className="step-number">03</span><div><h3>Explore and verify</h3><p>Choose a perspective, open the original source and decide what to investigate.</p></div></article>
-        </div>
+        <ol className="process-steps">
+          <li className="process-step">
+            <h3>Collect public launches and repositories</h3>
+            <p>Gather active projects, releases, discussions, and live demos from public feeds.</p>
+          </li>
+          <li className="process-step">
+            <h3>Surface verifiable project metadata</h3>
+            <p>Show license status, release tags, recent activity, stars, and source links upfront.</p>
+          </li>
+          <li className="process-step">
+            <h3>Review through your perspective</h3>
+            <p>Filter by role or ecosystem, save projects to your local watchlist, and inspect the source.</p>
+          </li>
+        </ol>
       </section>
 
       <section className="sources-section">
         <div className="section-heading">
-          <div className="section-kicker">DATA SOURCES</div>
           <h2>Built from public information.</h2>
-          <p>Every discovery links back to where it came from.</p>
+          <p>Every entry links back to its original source so you can verify claims directly.</p>
         </div>
-        <div className="source-grid">
-          {sources.map(({ icon: Icon, name, description }) => (
-            <article className="source-card" key={name}><Icon size={19} /><div><h3>{name}</h3><p>{description}</p></div></article>
+        <div className="source-band">
+          {sources.map((source) => (
+            <article className="source-item" key={source.name}>
+              <h3>{source.name}</h3>
+              <p>{source.description}</p>
+            </article>
           ))}
         </div>
       </section>
 
       <section className="honesty-section">
-        <div className="honesty-icon"><BookOpenCheck size={19} /></div>
-        <div><div className="section-kicker">IMPORTANT</div><h2>A signal is not a recommendation.</h2><p>Stars and discussion activity do not prove software quality, security or customer demand. Use the radar to find leads, then check the project, test the demo and validate the problem yourself.</p></div>
+        <div className="honesty-icon" aria-hidden="true">
+          <BookOpenCheck size={19} />
+        </div>
+        <div>
+          <h2>A signal is not a recommendation.</h2>
+          <p>
+            Stars and discussion volume do not prove software quality, security, or customer demand. Use the radar to surface leads, then inspect the repository, license, and code yourself.
+          </p>
+        </div>
       </section>
 
       <section className="final-cta">
-        <div><div className="section-kicker">READY TO EXPLORE?</div><h2>See what is worth a closer look.</h2><p>Open the feed. Search. Follow the original source.</p></div>
-        <Link className="button-primary" href="/dashboard">Explore the radar <ArrowRight size={16} /></Link>
+        <div>
+          <h2>See what is worth exploring today.</h2>
+          <p>Open the feed, filter by role or topic, and follow the original source.</p>
+        </div>
+        <Link className="button-primary" href="/dashboard">
+          Explore the radar <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
       <footer className="marketing-footer">
-        <Link className="footer-brand" href="/"><span className="brand-mark"><Radio size={15} /></span>AI Tech Radar</Link>
-        <span>Technology discovery with context.</span>
-        <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">Open-source project <ExternalLink size={13} /></a>
+        <Link className="footer-brand" href="/">
+          <span className="brand-mark" aria-hidden="true">
+            <Radio size={15} />
+          </span>
+          AI Tech Radar
+        </Link>
+        <span>Public technology discovery with verifiable source context.</span>
+        <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
+          Open-source repository <ExternalLink size={14} aria-hidden="true" />
+        </a>
       </footer>
     </main>
   );
