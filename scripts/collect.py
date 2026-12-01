@@ -846,9 +846,9 @@ def security_tools():
     """Collect security projects from broad topic pools, then classify by purpose."""
     categories = [
         "Recon & OSINT",
+        "Practice labs & sandboxes",
         "Web & API security",
         "Penetration testing frameworks",
-        "Practice labs & sandboxes",
         "Network discovery & analysis",
         "Wireless & device security",
         "Cloud & container security",
