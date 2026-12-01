@@ -627,31 +627,60 @@ def huggingface_spaces():
     return results[:12]
 
 def _agent_category_relevant(item, category):
-    """Validate candidates using purpose signals and reject misleading keyword overlap."""
+    """Validate category fit from the repository's own name and description."""
     title = str(item.get("title") or "").casefold().replace("-", " ").replace("_", " ")
     description = str(item.get("description") or "").casefold()
+    primary = f"{title} {description}"
     topics = " ".join(str(topic).casefold().replace("-", " ") for topic in item.get("topics") or [])
-    text = f"{title} {description} {topics}"
 
     rules = {
-        "Agent skills": (("agent skill", "coding agent skill", "claude skill", "codex skill", "skill.md", "skills for", "skill library"), ("agent", "llm", "claude", "codex", "copilot", "cursor")),
-        "Agent frameworks": (("framework", "orchestrat", "agent runtime", "agent sdk", "multi agent", "multi-agent", "agent development platform"), ("agent", "llm", "language model")),
-        "Agent tools & integrations": (("tool calling", "tool-calling", "function calling", "function-calling", "tools for agents", "agent tool", "browser use", "browser automation", "computer use", "agent integration", "agent action", "tool integration"), ("agent", "llm", "language model", "claude", "codex")),
-        "MCP servers & integrations": (("mcp server", "model context protocol", "mcp-server"), ("mcp", "model context protocol")),
-        "Agent memory & retrieval": (("agent memory", "memory for agents", "llm memory", "long term memory", "long-term memory", "conversation memory", "memory layer", "retrieval augmented", "context management"), ("agent", "llm", "language model")),
-        "Agent evaluation & observability": (("evaluation", "evals", "benchmark", "observability", "tracing", "monitoring", "reliability testing", "agent testing"), ("agent", "llm", "language model")),
+        "Agent skills": (
+            ("skill", "skill.md", "skills for", "skill library"),
+            ("agent", "llm", "claude", "codex", "copilot", "cursor"),
+        ),
+        "Agent frameworks": (
+            ("framework", "orchestrat", "agent runtime", "agent sdk",
+             "multi agent", "multi-agent", "harness", "agent engineering platform"),
+            ("agent", "llm", "language model"),
+        ),
+        "Agent tools & integrations": (
+            ("tool calling", "tool-calling", "function calling", "function-calling",
+             "toolkit", "tools for agents", "agent tool", "browser use",
+             "browser automation", "computer use", "agent integration", "agent action"),
+            ("agent", "llm", "language model", "claude", "codex"),
+        ),
+        "MCP servers & integrations": (
+            ("mcp", "model context protocol"),
+            ("agent", "llm", "claude", "codex", "cursor"),
+        ),
+        "Agent memory & retrieval": (
+            ("agent memory", "memory for agents", "llm memory", "long term memory",
+             "long-term memory", "conversation memory", "memory layer",
+             "retrieval augmented", "context management"),
+            ("agent", "llm", "language model"),
+        ),
+        "Agent evaluation & observability": (
+            ("evaluation", "evals", "benchmark", "observability", "tracing",
+             "monitoring", "reliability testing", "agent testing"),
+            ("agent", "llm", "language model", "genai", " ai "),
+        ),
     }
     required, context = rules[category]
-    has_purpose = any(term in text for term in required)
-    has_context = any(term in text for term in context)
+    has_purpose = any(term in primary for term in required)
+    has_context = any(term in primary for term in context)
 
     if category == "MCP servers & integrations":
-        return has_purpose and ("server" in text or "protocol" in text or "mcp-server" in text)
+        has_mcp_identity = "mcp" in title or "model context protocol" in description
+        describes_server = any(term in description for term in ("server", "protocol"))
+        return has_mcp_identity and has_context and (describes_server or "mcp" in title)
     if category == "Agent memory & retrieval":
-        security_terms = ("security testing", "security scanner", "penetration test", "pentest", "authorization", "access control", "tenant isolation", "cross tenant", "idor", "bola", "vulnerability", "guardrail", "firewall")
-        return has_purpose and has_context and not any(term in text for term in security_terms)
+        security_terms = (
+            "security testing", "security scanner", "penetration test", "pentest",
+            "authorization", "access control", "tenant isolation", "cross tenant",
+            "idor", "bola", "vulnerability", "guardrail", "firewall",
+        )
+        return has_purpose and has_context and not any(term in primary for term in security_terms)
     return has_purpose and has_context
-
 
 def agent_ecosystem():
     """Collect and validate open-source components used to build and operate AI agents."""
