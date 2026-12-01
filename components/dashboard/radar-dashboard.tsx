@@ -16,7 +16,7 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -141,12 +141,6 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     markNewItemsReviewed,
   } = usePersonalRadar(items);
 
-  useEffect(() => {
-    if (!isReady) return;
-    setInterestDraft(profile.interests);
-    setIsInterestEditorOpen(!profile.preferencesSet);
-  }, [isReady, profile.preferencesSet, profile.interests]);
-
   const forYouItems = useMemo(() => {
     if (profile.interests.length === 0) return items;
     return items.filter((item) => matchesRadarInterests(item, profile.interests));
@@ -225,7 +219,6 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setIsInterestEditorOpen(false);
   }
 
-  const currentPersonalView = personalViews.find((view) => view.id === personalView);
   const emptyState = personalView === "new"
     ? {
         title: "You’re all caught up.",
@@ -326,32 +319,34 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
         {isReady && (
           <div className="personal-radar-preferences">
-            <div className="personal-preferences-summary">
-              <div>
-                <strong>
-                  {profile.interests.length > 0
-                    ? `Following ${profile.interests.length} interests`
-                    : "Your interests are not set yet"}
-                </strong>
-                <span>
-                  {profile.interests.length > 0
-                    ? selectedInterestLabels.join(" · ")
-                    : "Your feed currently shows all discoveries."}
-                </span>
+            {profile.preferencesSet && !isInterestEditorOpen && (
+              <div className="personal-preferences-summary">
+                <div>
+                  <strong>
+                    {profile.interests.length > 0
+                      ? `Following ${profile.interests.length} interests`
+                      : "No specific interests selected"}
+                  </strong>
+                  <span>
+                    {profile.interests.length > 0
+                      ? selectedInterestLabels.join(" · ")
+                      : "Your For you view includes all discoveries."}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="edit-interests-button"
+                  onClick={() => {
+                    setInterestDraft(profile.interests);
+                    setIsInterestEditorOpen(true);
+                  }}
+                >
+                  Edit interests
+                </button>
               </div>
-              <button
-                type="button"
-                className="edit-interests-button"
-                onClick={() => {
-                  setInterestDraft(profile.interests);
-                  setIsInterestEditorOpen((open) => !open);
-                }}
-              >
-                {isInterestEditorOpen ? "Close" : "Edit interests"}
-              </button>
-            </div>
+            )}
 
-            {isInterestEditorOpen && (
+            {(!profile.preferencesSet || isInterestEditorOpen) && (
               <div className="interest-editor">
                 <div className="interest-editor-heading">
                   <div>
@@ -383,6 +378,18 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                 <div className="interest-editor-footer">
                   <span>Saved only in this browser. No account required.</span>
                   <div>
+                    {profile.preferencesSet && (
+                      <button
+                        type="button"
+                        className="interest-skip-button"
+                        onClick={() => {
+                          setInterestDraft(profile.interests);
+                          setIsInterestEditorOpen(false);
+                        }}
+                      >
+                        Cancel
+                      </button>
+                    )}
                     <button type="button" className="interest-skip-button" onClick={useAllDiscoveries}>
                       Use all discoveries
                     </button>
