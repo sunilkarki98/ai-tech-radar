@@ -19,6 +19,7 @@ export interface RadarItem {
   language?: string;
   license?: string;
   topics?: string[];
+  tags?: string[];
   created?: string;
   updated?: string;
   pushed_at?: string;
@@ -33,6 +34,7 @@ export interface RadarItem {
   homepage?: string;
   latest_release_tag?: string;
   latest_release_published_at?: string;
+  latest_release_age_days?: number;
   latest_release_url?: string;
   latest_release_prerelease?: boolean;
   release_lookup_status?: "found" | "no_published_release" | "unavailable";
@@ -49,6 +51,7 @@ export interface RadarSection {
 }
 
 export interface RadarReport {
+  schema_version?: number;
   date: string;
   collected_at: string;
   total: number;
