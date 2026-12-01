@@ -255,7 +255,7 @@ def _is_readme_call_to_action(sentence):
     """Identify promotional and navigation sentences that are not project overviews."""
     sentence = sentence.strip()
     if re.match(
-        r"^(join|follow|visit|read|check out|star us|star the project|contribute|download|subscribe|watch|support us|sponsor|see a feature you like|understand how it works|click here|read more)\b",
+        r"^(join|follow|visit|read|check out|star us|star the project|contribute|download|subscribe|watch|support us|sponsor|see a feature|understand how it works|ask your agent|click here|read more)\b",
         sentence,
         re.IGNORECASE,
     ):
