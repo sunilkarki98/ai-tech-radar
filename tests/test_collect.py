@@ -106,6 +106,36 @@ pip install example-tool
     def test_readme_summary_returns_none_when_readme_has_no_real_overview(self):
         self.assertIsNone(extract_readme_summary("# Project\n\nComing soon."))
 
+    def test_readme_summary_skips_badges_and_navigation_before_the_overview(self):
+        markdown = """# WebsiteBench
+
+[![Project Page](https://example.com/page.svg)](https://example.com)
+[![Leaderboard](https://example.com/leaderboard.svg)](https://example.com/leaderboard)
+
+Paper · Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation
+
+WebsiteBench evaluates whether browser-using AI agents can reconstruct real websites.
+It provides benchmark tasks, a reproducible evaluation workflow and a public leaderboard.
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertIn("browser-using AI agents", summary)
+        self.assertNotIn("Leaderboard", summary)
+        self.assertNotIn("Quickstart", summary)
+
+    def test_readme_summary_skips_release_notes_and_uses_the_project_overview(self):
+        markdown = """# Local model server
+
+New since launch: release notes, changelog and package updates.
+
+Run language models locally on ordinary CPUs without a GPU. The server exposes an
+OpenAI-compatible API so existing applications can connect to it.
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertIn("ordinary CPUs", summary)
+        self.assertNotIn("release notes", summary)
+
     def test_retry_delay_is_bounded(self):
         self.assertEqual(retry_delay(2, {"Retry-After": "999"}), 15.0)
 
