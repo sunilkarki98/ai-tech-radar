@@ -1,26 +1,22 @@
 "use client";
 
 import {
-  Activity,
   ArrowDownUp,
+  ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
   Code2,
   Compass,
   Lightbulb,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Video,
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { SiteHeader } from "@/components/layout/site-header";
-import type {
-  AudienceFilter,
-  RadarItem,
-  RadarReport,
-} from "@/types/radar";
+import type { AudienceFilter, RadarItem, RadarReport } from "@/types/radar";
 
 interface RadarDashboardProps {
   initialReport: RadarReport | null;
@@ -29,55 +25,57 @@ interface RadarDashboardProps {
 const audienceOptions: {
   id: AudienceFilter;
   label: string;
+  shortLabel: string;
   description: string;
   icon: typeof Code2;
 }[] = [
   {
     id: "all",
-    label: "Everyone",
-    description: "One discovery feed, three ways to evaluate it.",
+    label: "All discoveries",
+    shortLabel: "Everything",
+    description:
+      "A combined feed of projects, releases, technical discussions and AI demos. Use a perspective to focus the evidence.",
     icon: Compass,
   },
   {
     id: "developers",
-    label: "Developers",
-    description: "Check the foundations before bringing a tool into a real application.",
+    label: "For developers",
+    shortLabel: "Developers",
+    description:
+      "Focus on implementation clues: language, license, maintenance activity, open issues and published releases.",
     icon: Code2,
   },
   {
     id: "founders",
-    label: "Startup founders",
-    description: "Spot technologies and problem spaces worth investigating—not unproven market claims.",
+    label: "For startup founders",
+    shortLabel: "Founders",
+    description:
+      "Explore technology themes, project positioning and community attention as research leads—not proof of demand.",
     icon: Lightbulb,
   },
   {
     id: "creators",
-    label: "Tech creators",
-    description: "Find primary sources and useful research starting points for accurate coverage.",
+    label: "For tech creators",
+    shortLabel: "Creators",
+    description:
+      "Find original project pages, demos, release notes and discussions to inspect before planning coverage.",
     icon: Video,
   },
 ];
 
-type SortOption = "signal" | "recent" | "adoption" | "alphabetical";
+type SortOption = "signal" | "recent" | "engagement" | "name";
 
 function sortValue(item: RadarItem, sort: SortOption) {
   if (sort === "recent") {
     return Date.parse(item.updated ?? item.pushed_at ?? item.published_at ?? "") || 0;
   }
-  if (sort === "adoption") {
+  if (sort === "engagement") {
     return item.stars ?? item.points ?? item.likes ?? 0;
   }
-  if (sort === "signal") {
-    return item.score ?? -1;
-  }
-  return item.title.toLocaleLowerCase();
+  return item.score ?? -1;
 }
 
-function formatCount(value: number) {
-  return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(value);
-}
-
-function searchText(item: RadarItem) {
+function searchableText(item: RadarItem) {
   return [
     item.title,
     item.description,
@@ -95,6 +93,13 @@ function searchText(item: RadarItem) {
     .toLowerCase();
 }
 
+function formatCount(value: number) {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
 export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [audience, setAudience] = useState<AudienceFilter>("all");
   const [query, setQuery] = useState("");
@@ -109,248 +114,264 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-
-    const filtered = items.filter((item) => {
+    const result = items.filter((item) => {
       const matchesCategory = category === "all" || item.category === category;
-      const matchesQuery = !normalizedQuery || searchText(item).includes(normalizedQuery);
+      const matchesQuery = !normalizedQuery || searchableText(item).includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
 
-    return filtered.sort((a, b) => {
-      if (sort === "alphabetical") {
-        return a.title.localeCompare(b.title);
-      }
+    return result.sort((a, b) => {
+      if (sort === "name") return a.title.localeCompare(b.title);
       const first = sortValue(a, sort);
       const second = sortValue(b, sort);
-      return typeof first === "number" && typeof second === "number"
-        ? second - first
-        : 0;
+      return second - first;
     });
   }, [items, category, query, sort]);
 
-  const activeAudience = audienceOptions.find((option) => option.id === audience) ?? audienceOptions[0];
-  const ActiveAudienceIcon = activeAudience.icon;
+  const groupedItems = useMemo(() => {
+    const groups = new Map<string, RadarItem[]>();
+    for (const item of filteredItems) {
+      const key = item.category || "Other discoveries";
+      groups.set(key, [...(groups.get(key) ?? []), item]);
+    }
+    return [...groups.entries()];
+  }, [filteredItems]);
 
-  function clearFilters() {
+  const selectedAudience =
+    audienceOptions.find((option) => option.id === audience) ?? audienceOptions[0];
+  const SelectedIcon = selectedAudience.icon;
+  const scoredCount = items.filter((item) => typeof item.score === "number").length;
+
+  function resetFilters() {
     setQuery("");
     setCategory("all");
     setSort("signal");
   }
 
   return (
-    <main className="app-shell">
-      <SiteHeader />
+    <main className="dashboard-shell">
+      <SiteHeader variant="dashboard" />
 
-      <section className="hero-section">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-pulse" /> Technology discovery, with context</div>
-          <h1>Find what&apos;s worth<br /><span>paying attention to.</span></h1>
-          <p className="hero-description">
-            A continuously refreshed radar for useful AI tools, open-source
-            projects and ideas taking shape across the developer ecosystem.
-            Less noise. Better starting points.
-          </p>
-          <div className="hero-actions">
-            <a className="primary-action" href="#discoveries">
-              Explore discoveries <ArrowDownUp size={16} />
-            </a>
-            <span className="free-note"><Sparkles size={14} /> Free · Public sources · No account</span>
+      <section className="workspace-heading">
+        <div>
+          <div className="breadcrumb">
+            <span>AI TECH RADAR</span><span>/</span><strong>DISCOVERY WORKSPACE</strong>
           </div>
+          <div className="section-kicker">THE DISCOVERY FEED</div>
+          <h1>Explore what&apos;s happening in technology.</h1>
+          <p className="workspace-lede">
+            This is the working feed: AI-related open-source projects,
+            published releases, technical discussions and demos collected from
+            public sources. It helps you find leads to investigate—not ready-made
+            recommendations.
+          </p>
         </div>
-
-        <div className="hero-aside" aria-label="Product principles">
-          <div className="aside-orbit"><span /><span /><span /></div>
-          <p className="aside-kicker">The signal, not the noise</p>
-          <p className="aside-statement">Discover first.<br />Verify at the source.</p>
-          <div className="aside-rule" />
-          <div className="aside-foot"><Activity size={14} /> Updated automatically</div>
-        </div>
-      </section>
-
-      <section className="overview-grid" aria-label="Latest report overview">
-        <div className="overview-card overview-primary">
-          <span className="overview-label">Discoveries in this report</span>
-          <strong>{initialReport ? formatCount(initialReport.total) : "—"}</strong>
-          <span className="overview-caption">Unique items across all discovery streams</span>
-        </div>
-        <div className="overview-card">
-          <span className="overview-label">Discovery streams</span>
-          <strong>{initialReport ? initialReport.sections.length : "—"}</strong>
-          <span className="overview-caption">GitHub · Hacker News · Hugging Face</span>
-        </div>
-        <div className="overview-card">
-          <span className="overview-label">Report date</span>
-          <strong className="date-value">{initialReport?.date ?? "Unavailable"}</strong>
-          <span className="overview-caption">
+        <div className="report-stamp">
+          <span className="report-stamp-label">LATEST REPORT</span>
+          <strong>{initialReport?.date ?? "Not available"}</strong>
+          <span className="report-stamp-status">
             {initialReport
               ? initialReport.sources_unavailable.length === 0
-                ? "All configured sources responded"
-                : `${initialReport.sources_unavailable.length} source(s) unavailable`
-              : "Latest report could not be loaded"}
+                ? <><CheckCircle2 size={14} /> All configured sources responded</>
+                : <>{initialReport.sources_unavailable.length} source(s) unavailable</>
+              : "Report could not be loaded"}
           </span>
         </div>
       </section>
 
-      <section className="discoveries-section" id="discoveries">
-        <div className="section-intro">
+      <section className="dashboard-explainer" aria-label="How to use this workspace">
+        <div className="explainer-intro">
+          <span className="explainer-icon"><Compass size={18} /></span>
           <div>
-            <div className="section-kicker">The radar feed</div>
-            <h2>Discoveries worth a closer look</h2>
-            <p>Choose the perspective that matters to you. The underlying discoveries stay the same.</p>
+            <strong>What am I looking at?</strong>
+            <p>
+              Each card is a discovery lead from a public source. The radar
+              collects available facts and links; it does not verify quality,
+              security, usefulness or market demand.
+            </p>
           </div>
-          <span className="updated-stamp">
-            <span className="status-dot" />
-            {initialReport ? `Collected ${initialReport.date}` : "Report unavailable"}
+        </div>
+        <div className="explainer-steps">
+          <span><b>1</b> Choose a perspective</span>
+          <ArrowRight size={14} />
+          <span><b>2</b> Review the evidence</span>
+          <ArrowRight size={14} />
+          <span><b>3</b> Verify at the source</span>
+        </div>
+      </section>
+
+      <section className="dashboard-stats" aria-label="Latest report summary">
+        <div className="dashboard-stat">
+          <span className="stat-label">Unique discoveries</span>
+          <strong>{initialReport ? formatCount(initialReport.total) : "—"}</strong>
+          <span className="stat-note">Across configured public sources</span>
+        </div>
+        <div className="dashboard-stat">
+          <span className="stat-label">Discovery streams</span>
+          <strong>{initialReport ? initialReport.sections.length : "—"}</strong>
+          <span className="stat-note">Project, discussion and demo feeds</span>
+        </div>
+        <div className="dashboard-stat">
+          <span className="stat-label">Repository signals</span>
+          <strong>{initialReport ? formatCount(scoredCount) : "—"}</strong>
+          <span className="stat-note">GitHub items with a sorting score</span>
+        </div>
+      </section>
+
+      <section className="workspace-section" id="discoveries">
+        <div className="workspace-section-heading">
+          <div>
+            <div className="section-kicker">MAKE THE FEED RELEVANT</div>
+            <h2>What are you exploring for?</h2>
+            <p>Select a lens to see the evidence that matters to your next step.</p>
+          </div>
+          <span className="workspace-count">
+            {filteredItems.length} {filteredItems.length === 1 ? "result" : "results"}
           </span>
         </div>
 
-        <div className="audience-switcher" role="group" aria-label="Choose your perspective">
+        <div className="audience-tabs" role="group" aria-label="Discovery perspective">
           {audienceOptions.map((option) => {
             const Icon = option.icon;
             const selected = audience === option.id;
             return (
               <button
-                aria-pressed={selected}
-                className={`audience-tab ${selected ? "is-active" : ""}`}
                 key={option.id}
-                onClick={() => setAudience(option.id)}
                 type="button"
+                className={`audience-tab ${selected ? "is-active" : ""}`}
+                aria-pressed={selected}
+                onClick={() => setAudience(option.id)}
               >
-                <Icon size={16} strokeWidth={1.8} />
-                <span>{option.label}</span>
+                <Icon size={17} strokeWidth={1.8} />
+                <span>{option.shortLabel}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="perspective-note" role="tabpanel">
-          <div className="perspective-icon"><ActiveAudienceIcon size={18} /></div>
+        <div className="selected-perspective">
+          <span className="selected-perspective-icon"><SelectedIcon size={18} /></span>
           <div>
-            <strong>{activeAudience.label === "Everyone" ? "One shared discovery engine" : `A ${activeAudience.label.toLowerCase()} perspective`}</strong>
-            <p>{activeAudience.description}</p>
+            <strong>{selectedAudience.label}</strong>
+            <p>{selectedAudience.description}</p>
           </div>
         </div>
 
-        <div className="filter-toolbar">
-          <label className="search-field">
+        <div className="filter-bar">
+          <label className="dashboard-search">
             <Search size={17} />
             <input
-              aria-label="Search discoveries"
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search tools, projects, topics…"
               type="search"
               value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search projects, descriptions or topics"
+              aria-label="Search discoveries"
             />
             {query && (
-              <button aria-label="Clear search" className="clear-search" onClick={() => setQuery("")} type="button">
+              <button type="button" aria-label="Clear search" onClick={() => setQuery("")}>
                 <X size={15} />
               </button>
             )}
           </label>
 
-          <label className="select-field">
+          <label className="dashboard-select">
             <SlidersHorizontal size={15} />
-            <select aria-label="Filter by category" onChange={(event) => setCategory(event.target.value)} value={category}>
-              <option value="all">All categories</option>
+            <select
+              aria-label="Filter by discovery source"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
+              <option value="all">All discovery types</option>
               {categories.map((name) => <option key={name} value={name}>{name}</option>)}
             </select>
           </label>
 
-          <label className="select-field sort-field">
+          <label className="dashboard-select">
             <ArrowDownUp size={15} />
-            <select aria-label="Sort discoveries" onChange={(event) => setSort(event.target.value as SortOption)} value={sort}>
-              <option value="signal">Strongest radar signal</option>
-              <option value="recent">Recently updated</option>
-              <option value="adoption">Community engagement</option>
-              <option value="alphabetical">Name A–Z</option>
+            <select
+              aria-label="Sort discoveries"
+              value={sort}
+              onChange={(event) => setSort(event.target.value as SortOption)}
+            >
+              <option value="signal">Radar signal</option>
+              <option value="recent">Most recently updated</option>
+              <option value="engagement">Community activity</option>
+              <option value="name">Name A–Z</option>
             </select>
           </label>
         </div>
 
-        <div className="results-heading">
-          <span><strong>{filteredItems.length}</strong> {filteredItems.length === 1 ? "discovery" : "discoveries"}</span>
-          {(query || category !== "all" || sort !== "signal") && (
-            <button className="reset-filters" onClick={clearFilters} type="button">Reset filters <X size={13} /></button>
-          )}
-          <span className="results-count">
-            {audience === "all" ? "Shared feed" : `Showing ${audience} evidence`}
-          </span>
-        </div>
+        {(query || category !== "all" || sort !== "signal") && (
+          <div className="filter-summary">
+            <span>Filters are applied to the same shared discovery feed.</span>
+            <button type="button" onClick={resetFilters}>Clear filters <X size={13} /></button>
+          </div>
+        )}
 
         {!initialReport ? (
-          <div className="empty-state">
-            <div className="empty-icon"><Activity size={22} /></div>
-            <h3>The latest report is unavailable</h3>
-            <p>The dashboard could not reach the published collector report. Try again later or inspect the source repository.</p>
+          <div className="dashboard-empty">
+            <Search size={22} />
+            <h3>The latest report is not available.</h3>
+            <p>Try again later or inspect the public repository and its collection workflow.</p>
             <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
-              Open repository <ArrowUpRight size={15} />
+              Open source repository <ArrowUpRight size={14} />
             </a>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="empty-state">
-            <div className="empty-icon"><Search size={22} /></div>
-            <h3>No matching discoveries</h3>
-            <p>Try another keyword or clear the category filter to widen your search.</p>
-            <button className="reset-button" onClick={clearFilters} type="button">Clear filters</button>
+          <div className="dashboard-empty">
+            <Search size={22} />
+            <h3>No discoveries match those filters.</h3>
+            <p>Try a broader search or clear the filters to see the full feed.</p>
+            <button type="button" onClick={resetFilters}>Show all discoveries</button>
           </div>
         ) : (
-          <div className="discovery-grid">
-            {filteredItems.map((item) => (
-              <DiscoveryCard
-                audience={audience}
-                item={item}
-                key={item.url}
-                scoreMax={initialReport.score_max}
-              />
+          <div className="discovery-groups">
+            {groupedItems.map(([groupName, groupItems]) => (
+              <section className="discovery-group" key={groupName}>
+                <div className="discovery-group-heading">
+                  <h3>{groupName}</h3>
+                  <span>{groupItems.length} {groupItems.length === 1 ? "item" : "items"}</span>
+                </div>
+                <div className="discovery-grid">
+                  {groupItems.map((item) => (
+                    <DiscoveryCard
+                      audience={audience}
+                      item={item}
+                      key={item.url}
+                      scoreMax={initialReport.score_max}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         )}
       </section>
 
-      <section className="methodology-section" id="methodology">
-        <div className="method-copy">
-          <div className="section-kicker">How to read the radar</div>
-          <h2>A useful signal is<br /><span>the start of research.</span></h2>
+      <section className="score-explanation">
+        <div>
+          <div className="section-kicker">UNDERSTANDING THE RADAR SIGNAL</div>
+          <h2>Scores help sort. They do not judge.</h2>
           <p>
-            Scores help sort GitHub repositories for inspection. They do not
-            claim that a project is safe, high quality, commercially viable or
-            right for your use case.
+            GitHub repository scores combine activity, stars, forks and basic
+            project completeness, with a penalty for archived or disabled
+            repositories. They are only a way to prioritize what to inspect.
+            Hacker News and Hugging Face items are shown with their available
+            engagement or demo metadata instead.
           </p>
         </div>
-        <div className="method-details">
-          <div className="method-detail">
-            <span className="method-index">01</span>
-            <div><strong>Activity</strong><p>How recently the repository was updated.</p></div>
-            <span className="method-weight">25 pts</span>
-          </div>
-          <div className="method-detail">
-            <span className="method-index">02</span>
-            <div><strong>Adoption</strong><p>Community stars, with diminishing returns.</p></div>
-            <span className="method-weight">20 pts</span>
-          </div>
-          <div className="method-detail">
-            <span className="method-index">03</span>
-            <div><strong>Fork activity</strong><p>A rough signal of hands-on interest.</p></div>
-            <span className="method-weight">10 pts</span>
-          </div>
-          <div className="method-detail">
-            <span className="method-index">04</span>
-            <div><strong>Completeness</strong><p>Useful project details such as license and topics.</p></div>
-            <span className="method-weight">10 pts</span>
-          </div>
-          <div className="method-footnote">
-            <span>Maximum {initialReport?.score_max ?? 65} points</span>
-            <span>Archived and disabled projects receive a penalty.</span>
-          </div>
+        <div className="score-breakdown">
+          <span><b>25</b> Recent activity</span>
+          <span><b>20</b> Star adoption</span>
+          <span><b>10</b> Fork activity</span>
+          <span><b>10</b> Project details</span>
+          <small>Maximum {initialReport?.score_max ?? 65} points before penalties</small>
         </div>
       </section>
 
-      <footer className="site-footer">
-        <a className="footer-brand" href="#"><span className="brand-mark"><Compass size={16} /></span> AI Tech Radar</a>
-        <p>Built for people who want to explore technology with curiosity and evidence.</p>
-        <a className="footer-source" href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
-          Open-source project <ArrowUpRight size={14} />
-        </a>
+      <footer className="dashboard-footer">
+        <span>AI Tech Radar · Discovery workspace</span>
+        <a href="/">Back to what this project is <ArrowUpRight size={13} /></a>
       </footer>
     </main>
   );
