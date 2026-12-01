@@ -7,6 +7,7 @@ import {
   Check,
   CheckCircle2,
   Clock3,
+  BellRing,
   Code2,
   Compass,
   Lightbulb,
@@ -71,7 +72,7 @@ const audienceOptions: {
 ];
 
 type SortOption = "signal" | "recent" | "engagement" | "name";
-type PersonalView = "discover" | "for-you" | "new" | "saved";
+type PersonalView = "discover" | "for-you" | "new" | "updates" | "saved";
 
 const personalViews: {
   id: PersonalView;
@@ -80,7 +81,8 @@ const personalViews: {
 }[] = [
   { id: "discover", label: "Discover", icon: Compass },
   { id: "for-you", label: "For you", icon: Sparkles },
-  { id: "new", label: "New since last visit", icon: Clock3 },
+  { id: "new", label: "New projects", icon: Clock3 },
+  { id: "updates", label: "Project updates", icon: BellRing },
   { id: "saved", label: "Saved", icon: Bookmark },
 ];
 
@@ -139,6 +141,8 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     saveInterests,
     toggleSaved,
     markNewItemsReviewed,
+    markSavedUpdateReviewed,
+    markSavedUpdatesReviewed,
   } = usePersonalRadar(items);
 
   const forYouItems = useMemo(() => {
@@ -149,6 +153,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const viewItems = useMemo(() => {
     if (personalView === "for-you") return forYouItems;
     if (personalView === "new") return profile.newItems;
+    if (personalView === "updates") return [];
     if (personalView === "saved") return profile.savedItems;
     return items;
   }, [forYouItems, items, personalView, profile.newItems, profile.savedItems]);
@@ -221,11 +226,17 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
   const emptyState = personalView === "new"
     ? {
-        title: "You’re all caught up.",
-        description: "New projects will appear here when a future collection finds something you haven’t seen before.",
+        title: "No new projects to review.",
+        description: "Newly discovered projects will appear here after a future collection.",
         action: "Browse discoveries",
       }
-    : personalView === "saved"
+    : personalView === "updates"
+      ? {
+          title: "No saved-project changes yet.",
+          description: "When a watched project publishes a new release or has new repository activity, it will appear here.",
+          action: "View saved projects",
+        }
+      : personalView === "saved"
       ? {
           title: "Your watchlist starts here.",
           description: "Save projects you want to try, evaluate or keep an eye on. They’ll stay here on this browser.",
@@ -296,9 +307,11 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
             const Icon = view.icon;
             const count = view.id === "new"
               ? profile.newItems.length
-              : view.id === "saved"
-                ? profile.savedItems.length
-                : null;
+              : view.id === "updates"
+                ? profile.savedProjectUpdates.length
+                : view.id === "saved"
+                  ? profile.savedItems.length
+                  : null;
             return (
               <button
                 key={view.id}
@@ -413,14 +426,16 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
         <div className="workspace-section-heading">
           <div>
             <div className="section-kicker">
-              {personalView === "new" ? "WHAT’S NEW" : personalView === "saved" ? "YOUR WATCHLIST" : personalView === "for-you" ? "MATCHED TO YOUR INTERESTS" : "START HERE"}
+              {personalView === "new" ? "NEW DISCOVERIES" : personalView === "updates" ? "CHANGES TO YOUR WATCHLIST" : personalView === "saved" ? "YOUR WATCHLIST" : personalView === "for-you" ? "MATCHED TO YOUR INTERESTS" : "START HERE"}
             </div>
-            <h2>{personalView === "new" ? "New since your last visit" : personalView === "saved" ? "Projects you’re following" : personalView === "for-you" ? "Picked for your interests" : "What are you looking for?"}</h2>
+            <h2>{personalView === "new" ? "New since your last visit" : personalView === "updates" ? "Changes to projects you follow" : personalView === "saved" ? "Projects you’re following" : personalView === "for-you" ? "Picked for your interests" : "What are you looking for?"}</h2>
             <p>
               {personalView === "new"
                 ? formatLastVisit(previousVisitAt)
-                : personalView === "saved"
-                  ? "Your saved projects stay on this browser, ready when you need them."
+                : personalView === "updates"
+                  ? "Only published releases and newer GitHub push activity are shown. Star changes and metadata edits are ignored."
+                  : personalView === "saved"
+                    ? "Your saved projects stay on this browser, ready when you need them."
                   : personalView === "for-you"
                     ? profile.interests.length > 0
                       ? "Projects matching at least one of your selected interests."
@@ -439,6 +454,74 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
             <button type="button" onClick={markNewItemsReviewed}>Mark all as reviewed <Check size={14} /></button>
           </div>
         )}
+
+        {personalView === "updates" && (
+          <section className="saved-updates-panel" aria-label="Saved project updates">
+            {profile.savedProjectUpdates.length > 0 ? (
+              <>
+                <div className="saved-updates-toolbar">
+                  <span>
+                    <BellRing size={15} />
+                    {profile.savedProjectUpdates.length} change{profile.savedProjectUpdates.length === 1 ? "" : "s"} found in your watchlist
+                  </span>
+                  <button type="button" onClick={markSavedUpdatesReviewed}>
+                    Mark all reviewed <Check size={14} />
+                  </button>
+                </div>
+                <div className="saved-updates-list">
+                  {profile.savedProjectUpdates.map((update) => (
+                    <article
+                      className="saved-update-card"
+                      data-kind={update.kind}
+                      key={update.id}
+                    >
+                      <div className="saved-update-topline">
+                        <span className={`saved-update-kind is-${update.kind}`}>
+                          {update.kind === "release" ? "New published release" : "Repository activity"}
+                        </span>
+                        <time dateTime={update.occurredAt}>
+                          {new Date(update.occurredAt).toLocaleDateString(undefined, {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        </time>
+                      </div>
+                      <h3>
+                        <a href={update.item.url} target="_blank" rel="noreferrer">
+                          {update.item.title} <ArrowUpRight size={14} />
+                        </a>
+                      </h3>
+                      <p>{update.message}</p>
+                      <div className="saved-update-footer">
+                        <span>{update.item.category}</span>
+                        <div>
+                          <a href={update.linkUrl} target="_blank" rel="noreferrer">
+                            {update.kind === "release" ? "View release" : "View repository"}
+                            <ArrowUpRight size={13} />
+                          </a>
+                          <button type="button" onClick={() => markSavedUpdateReviewed(update.id)}>
+                            Dismiss
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="personal-empty-prompt saved-updates-empty">
+                <CheckCircle2 size={18} />
+                <div>
+                  <strong>No changes to your saved projects yet.</strong>
+                  <p>We’ll show a new release when its published version changes, or repository activity when GitHub reports a newer push.</p>
+                </div>
+                <button type="button" onClick={() => changePersonalView("saved")}>View watchlist</button>
+              </div>
+            )}
+          </section>
+        )}
+
 
         {personalView === "for-you" && profile.interests.length === 0 && (
           <div className="personal-empty-prompt">
@@ -473,7 +556,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </div>
         )}
 
-        <div className="audience-tabs" role="group" aria-label="Discovery perspective">
+        {personalView !== "updates" && (
+          <>
+                <div className="audience-tabs" role="group" aria-label="Discovery perspective">
           {audienceOptions.map((option) => {
             const Icon = option.icon;
             const selected = audience === option.id;
@@ -495,8 +580,10 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           <strong><SelectedIcon size={15} /> {selectedAudience.label}</strong>
           <p>{selectedAudience.description}</p>
         </div>
+          </>
+        )}
 
-        <div className="filter-bar">
+        {personalView !== "updates" && <div className="filter-bar">
           <label className="dashboard-search">
             <Search size={17} />
             <input
@@ -528,7 +615,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               <option value="name">Name A–Z</option>
             </select>
           </label>
-        </div>
+        </div>}
 
         {(query || category !== "all" || sort !== "signal") && (
           <div className="filter-summary">
@@ -537,7 +624,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </div>
         )}
 
-        {!initialReport && personalView !== "saved" ? (
+        {personalView === "updates" ? null : !initialReport && personalView !== "saved" ? (
           <div className="dashboard-empty">
             <Search size={22} />
             <h3>The latest collection is unavailable.</h3>
