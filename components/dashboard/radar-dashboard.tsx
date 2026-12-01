@@ -514,7 +514,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </label>
           <label className="dashboard-select">
             <ArrowDownUp size={15} />
-            <select aria-label="Sort discoveries" value={sort} onChange={(event) => setSort(event.target.value)}>
+            <select aria-label="Sort discoveries" value={sort} onChange={(event) => setSort(event.target.value as SortOption)}>
               <option value="signal">Radar signal</option>
               <option value="recent">Recently updated</option>
               <option value="engagement">Community activity</option>
