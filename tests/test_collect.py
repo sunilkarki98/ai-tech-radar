@@ -154,6 +154,19 @@ The project helps inspect how software works and trace behavior to lower-level c
         self.assertNotIn("简体中文", summary)
         self.assertNotIn("See a feature you like", summary)
 
+    def test_readme_summary_keeps_product_sentence_and_drops_community_navigation(self):
+        markdown = """# REA
+
+One MCP for reverse engineering across binaries, applications, and runtime behavior.
+Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools · Releases · Showcases
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertTrue(summary.startswith("One MCP for reverse engineering"))
+        self.assertNotIn("Join the Reverse Engineering Community", summary)
+        self.assertNotIn("Show and Tell", summary)
+        self.assertNotIn("Releases", summary)
+
     def test_readme_summary_is_compact_and_ends_at_a_sentence_boundary(self):
         markdown = """# Project
 
