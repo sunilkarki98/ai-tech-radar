@@ -102,6 +102,7 @@ class CollectorHelpersTests(unittest.TestCase):
         categories = [
             ("Recon & OSINT", "osint-kit", "Open-source intelligence tooling for domain and asset discovery."),
             ("Network discovery & analysis", "netwatch", "A network protocol analyzer and packet capture utility."),
+            ("Wireless & device security", "wifi-audit", "A WiFi security auditing suite for wireless networks."),
             ("Web & API security", "web-audit", "An open-source web application security scanner for HTTP apps."),
             ("Vulnerability assessment", "vuln-scan", "A vulnerability scanner for network and application assets."),
             ("Code & dependency security", "code-audit", "Static application security testing and secret scanning for code."),
@@ -118,11 +119,11 @@ class CollectorHelpersTests(unittest.TestCase):
 
         mocked_repos.side_effect = [
             [repo(name, description) for _, name, description in categories],
-            [], [], [], [], [],
+            [], [], [], [], [], [], [], [], [], [],
         ]
         results = security_tools()
         self.assertEqual(len(results), 8)
-        self.assertEqual(mocked_repos.call_count, 6)
+        self.assertEqual(mocked_repos.call_count, 11)
         self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
         self.assertTrue(all(item["security_ecosystem"] for item in results))
 
@@ -132,6 +133,21 @@ class CollectorHelpersTests(unittest.TestCase):
             "topics": ["cybersecurity"],
         }
         self.assertFalse(_security_category_relevant(false_positive, "Vulnerability assessment"))
+        self.assertFalse(_security_category_relevant({
+            "title": "awesome-osint-list",
+            "description": "A comprehensive list of OSINT tools and resources.",
+            "topics": ["osint"],
+        }, "Recon & OSINT"))
+
+        representative_tools = [
+            ("Wireless & device security", {"title": "aircrack-ng", "description": "WiFi security auditing suite.", "topics": []}),
+            ("Web & API security", {"title": "zaproxy", "description": "An integrated penetration testing tool for finding vulnerabilities in web applications.", "topics": []}),
+            ("Network discovery & analysis", {"title": "nmap", "description": "A utility for network discovery and security auditing.", "topics": []}),
+            ("Digital forensics & reverse engineering", {"title": "ghidra", "description": "A software reverse engineering framework with disassembly and decompilation.", "topics": []}),
+        ]
+        for category, item in representative_tools:
+            with self.subTest(category=category, title=item["title"]):
+                self.assertTrue(_security_category_relevant(item, category))
 
     def test_parse_datetime_normalizes_z_timestamp(self):
         parsed = parse_datetime("2026-12-01T10:30:00Z")
