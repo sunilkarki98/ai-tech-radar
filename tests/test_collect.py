@@ -69,6 +69,10 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Agent frameworks", {"title": "tools/free-proxy-list", "description": "A list of public HTTP proxies.", "topics": ["proxy"]}),
             ("Agent tools & integrations", {"title": "health/dashboard", "description": "A personal health dashboard.", "topics": ["health"]}),
             ("Agent memory & retrieval", {"title": "stranger-test", "description": "Security testing for agent memory isolation, IDOR and cross-tenant authorization.", "topics": ["agent-memory", "security-testing"]}),
+            ("Agent skills", {"title": "morluto/rea", "description": "Reverse engineer anything with agents, from app behavior down to native binaries.", "topics": ["agent-skills"]}),
+            ("MCP servers & integrations", {"title": "n8n-io/n8n", "description": "Fair-code workflow automation platform with native AI capabilities and 400+ integrations.", "topics": ["mcp-server"]}),
+            ("Agent memory & retrieval", {"title": "pingcap/tidb", "description": "Database built for agentic workloads with transactions, analytics and vector search.", "topics": ["agent-memory"]}),
+            ("Agent frameworks", {"title": "microsoft/ai-agents-for-beginners", "description": "18 lessons to get started building AI agents.", "topics": ["ai-agents"]}),
         ]
         for category, item in irrelevant:
             with self.subTest(category=category, title=item["title"]):
