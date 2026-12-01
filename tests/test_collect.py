@@ -136,6 +136,46 @@ OpenAI-compatible API so existing applications can connect to it.
         self.assertIn("ordinary CPUs", summary)
         self.assertNotIn("release notes", summary)
 
+    def test_readme_summary_ignores_language_switcher_and_uses_project_description(self):
+        markdown = """# rea
+
+English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt
+
+See a feature you like. Understand how it works, down to the binary level.
+
+## About
+
+Reverse engineer applications with AI agents, from visible behavior down to native binaries.
+The project helps inspect how software works and trace behavior to lower-level components.
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertIn("Reverse engineer applications", summary)
+        self.assertNotIn("简体中文", summary)
+        self.assertNotIn("See a feature you like", summary)
+
+    def test_readme_summary_is_compact_and_ends_at_a_sentence_boundary(self):
+        markdown = """# Project
+
+OpenClaw is an open-source AI assistant that runs on your own computer and connects to the
+messaging channels you already use. It supports multiple devices, local models and plugins.
+It also includes many additional configuration options and integration details that are
+documented in the full README for users who want to explore them.
+"""
+        summary = extract_readme_summary(markdown)
+        self.assertIsNotNone(summary)
+        self.assertLessEqual(len(summary), 280)
+        self.assertTrue(summary.endswith("."))
+        self.assertIn("OpenClaw is an open-source AI assistant", summary)
+
+    def test_readme_summary_truncates_a_long_single_sentence_at_a_word_boundary(self):
+        sentence = "A platform " + " ".join(["helps teams automate useful work"] * 30)
+        summary = extract_readme_summary("# Project\\n\\n" + sentence)
+        self.assertIsNotNone(summary)
+        self.assertLessEqual(len(summary), 280)
+        self.assertTrue(summary.endswith("…"))
+        self.assertFalse(summary[-2].isspace())
+
     def test_retry_delay_is_bounded(self):
         self.assertEqual(retry_delay(2, {"Retry-After": "999"}), 15.0)
 
