@@ -16,6 +16,7 @@ import {
 import { SiteHeader } from "@/components/layout/site-header";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
+import { getProjectIdentity } from "@/lib/project-identity";
 import { getRadarReport } from "@/lib/radar";
 
 type ToolPageProps = {
@@ -72,7 +73,8 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
   if (!item) notFound();
 
   const isSecurityTool = Boolean(item.security_ecosystem);
-  const role = getSecurityToolRole(item);
+  const identity = getProjectIdentity(item);
+  const role = getSecurityToolRole(item) ?? identity?.role ?? null;
   const overview =
     item.readme_summary?.trim() ||
     item.description?.trim() ||
@@ -156,6 +158,27 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                 </div>
               )}
             </section>
+
+            {identity && (
+              <section className="tool-detail-panel tool-detail-identity">
+                <div className="section-kicker">PROJECT IDENTITY</div>
+                <h2>What this project is useful for</h2>
+                <ul className="tool-detail-use-cases">
+                  {identity.useCases.map((useCase) => (
+                    <li key={useCase}>{useCase}</li>
+                  ))}
+                </ul>
+                <div className="tool-detail-classification-evidence">
+                  <strong>Classification clues from the source</strong>
+                  <div>
+                    {identity.evidence.map((term) => <span key={term}>{term}</span>)}
+                  </div>
+                </div>
+                <p className="tool-detail-note">
+                  This is an automatic discovery aid based on the project title, description, README excerpt, topics or collector-validated agent category. Check the original documentation to confirm the exact capabilities.
+                </p>
+              </section>
+            )}
 
             {topics.length > 0 && (
               <section className="tool-detail-panel">
