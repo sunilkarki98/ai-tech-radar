@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T10:52:15.966596+00:00",
+  "generated_at": "2026-12-01T15:52:36.664632+00:00",
   "coverage": {
     "snapshot_days": 1,
     "start_date": "2026-12-01",
     "end_date": "2026-12-01",
     "retention_days": 90,
-    "repositories_tracked": 225
+    "repositories_tracked": 226
   },
   "minimum_window_days": {
     "7d": 7,
@@ -21,7 +21,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11599,
+          "stars": 11600,
           "forks": 2224
         }
       ],
@@ -44,36 +44,6 @@
       "change_30d": null
     },
     {
-      "title": "403name/ml-pipeline-helper",
-      "url": "https://github.com/403name/ml-pipeline-helper",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 1,
-          "forks": 0
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "5235aa-web/Pebble_companionchat",
-      "url": "https://github.com/5235aa-web/pebble_companionchat",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 105,
-          "forks": 1
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "54yyyu/zotero-mcp",
       "url": "https://github.com/54yyyu/zotero-mcp",
       "first_observed": "2026-12-01",
@@ -81,7 +51,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 6147,
+          "stars": 6152,
           "forks": 484
         }
       ],
@@ -141,8 +111,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 121719,
-          "forks": 12664
+          "stars": 121792,
+          "forks": 12671
         }
       ],
       "change_7d": null,
@@ -156,8 +126,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11196,
-          "forks": 5627
+          "stars": 11197,
+          "forks": 5628
         }
       ],
       "change_7d": null,
@@ -171,8 +141,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 314005,
-          "forks": 46082
+          "stars": 314251,
+          "forks": 46108
         }
       ],
       "change_7d": null,
@@ -201,7 +171,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11071,
+          "stars": 11074,
           "forks": 761
         }
       ],
@@ -216,8 +186,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 27797,
-          "forks": 2102
+          "stars": 27804,
+          "forks": 2103
         }
       ],
       "change_7d": null,
@@ -231,23 +201,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11460,
-          "forks": 1642
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "ALANDVO/nexus-station-alan-vo",
-      "url": "https://github.com/alandvo/nexus-station-alan-vo",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 2,
-          "forks": 0
+          "stars": 11466,
+          "forks": 1645
         }
       ],
       "change_7d": null,
@@ -261,7 +216,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7112,
+          "stars": 7118,
           "forks": 734
         }
       ],
@@ -276,8 +231,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8053,
-          "forks": 777
+          "stars": 8068,
+          "forks": 778
         }
       ],
       "change_7d": null,
@@ -291,8 +246,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 31376,
-          "forks": 3312
+          "stars": 31397,
+          "forks": 3315
         }
       ],
       "change_7d": null,
@@ -306,8 +261,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 39461,
-          "forks": 5009
+          "stars": 39482,
+          "forks": 5011
         }
       ],
       "change_7d": null,
@@ -322,7 +277,7 @@
         {
           "date": "2026-12-01",
           "stars": 10847,
-          "forks": 2704
+          "forks": 2703
         }
       ],
       "change_7d": null,
@@ -351,7 +306,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 30739,
+          "stars": 30753,
           "forks": 4235
         }
       ],
@@ -366,8 +321,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 10072,
-          "forks": 890
+          "stars": 10083,
+          "forks": 892
         }
       ],
       "change_7d": null,
@@ -381,8 +336,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 203000,
-          "forks": 23760
+          "stars": 203097,
+          "forks": 23773
         }
       ],
       "change_7d": null,
@@ -396,8 +351,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 18689,
-          "forks": 500
+          "stars": 18751,
+          "forks": 502
         }
       ],
       "change_7d": null,
@@ -411,8 +366,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 39927,
-          "forks": 981
+          "stars": 39932,
+          "forks": 982
         }
       ],
       "change_7d": null,
@@ -434,21 +389,6 @@
       "change_30d": null
     },
     {
-      "title": "Atlas-Inf/atlas",
-      "url": "https://github.com/atlas-inf/atlas",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 48,
-          "forks": 13
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "awslabs/mcp",
       "url": "https://github.com/awslabs/mcp",
       "first_observed": "2026-12-01",
@@ -457,7 +397,7 @@
         {
           "date": "2026-12-01",
           "stars": 9978,
-          "forks": 1908
+          "forks": 1909
         }
       ],
       "change_7d": null,
@@ -471,7 +411,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 6276,
+          "stars": 6277,
           "forks": 3917
         }
       ],
@@ -486,8 +426,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 27599,
-          "forks": 9946
+          "stars": 27971,
+          "forks": 10082
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "BasedHardware/omi",
+      "url": "https://github.com/basedhardware/omi",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 14068,
+          "forks": 2716
         }
       ],
       "change_7d": null,
@@ -501,7 +456,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 2802,
+          "stars": 2803,
           "forks": 159
         }
       ],
@@ -516,7 +471,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 606,
+          "stars": 607,
           "forks": 203
         }
       ],
@@ -546,7 +501,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 6408,
+          "stars": 6410,
           "forks": 409
         }
       ],
@@ -576,8 +531,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 75635,
-          "forks": 5946
+          "stars": 75765,
+          "forks": 5956
         }
       ],
       "change_7d": null,
@@ -606,7 +561,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 12776,
+          "stars": 12777,
           "forks": 1169
         }
       ],
@@ -621,8 +576,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 122465,
-          "forks": 13706
+          "stars": 122490,
+          "forks": 13711
         }
       ],
       "change_7d": null,
@@ -636,7 +591,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7433,
+          "stars": 7434,
           "forks": 613
         }
       ],
@@ -651,7 +606,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 419,
+          "stars": 420,
           "forks": 50
         }
       ],
@@ -666,7 +621,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 86031,
+          "stars": 86038,
           "forks": 12160
         }
       ],
@@ -681,8 +636,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 23501,
+          "stars": 23504,
           "forks": 1639
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "christiandoxa/prodex",
+      "url": "https://github.com/christiandoxa/prodex",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 61,
+          "forks": 8
         }
       ],
       "change_7d": null,
@@ -696,8 +666,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 60043,
-          "forks": 4844
+          "stars": 60062,
+          "forks": 4846
         }
       ],
       "change_7d": null,
@@ -726,8 +696,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 25456,
-          "forks": 1444
+          "stars": 25553,
+          "forks": 1446
         }
       ],
       "change_7d": null,
@@ -771,8 +741,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 80757,
-          "forks": 9993
+          "stars": 80774,
+          "forks": 9998
         }
       ],
       "change_7d": null,
@@ -786,7 +756,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 31389,
+          "stars": 31391,
           "forks": 5006
         }
       ],
@@ -809,6 +779,21 @@
       "change_30d": null
     },
     {
+      "title": "Coprimal/dotlore",
+      "url": "https://github.com/coprimal/dotlore",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 2,
+          "forks": 0
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "corazawaf/coraza",
       "url": "https://github.com/corazawaf/coraza",
       "first_observed": "2026-12-01",
@@ -816,7 +801,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 4071,
+          "stars": 4072,
           "forks": 398
         }
       ],
@@ -831,8 +816,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 63690,
-          "forks": 9292
+          "stars": 63742,
+          "forks": 9301
         }
       ],
       "change_7d": null,
@@ -846,8 +831,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 61403,
-          "forks": 9344
+          "stars": 61407,
+          "forks": 9346
         }
       ],
       "change_7d": null,
@@ -876,8 +861,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 3841,
-          "forks": 820
+          "stars": 3853,
+          "forks": 825
         }
       ],
       "change_7d": null,
@@ -892,7 +877,7 @@
         {
           "date": "2026-12-01",
           "stars": 391,
-          "forks": 113
+          "forks": 114
         }
       ],
       "change_7d": null,
@@ -936,38 +921,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 23331,
+          "stars": 23333,
           "forks": 3678
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "databendlabs/databend",
-      "url": "https://github.com/databendlabs/databend",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 9509,
-          "forks": 903
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "databrickslabs/ontobricks",
-      "url": "https://github.com/databrickslabs/ontobricks",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 593,
-          "forks": 114
         }
       ],
       "change_7d": null,
@@ -981,23 +936,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 34595,
-          "forks": 4194
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "debpalash/VoiceStudio",
-      "url": "https://github.com/debpalash/voicestudio",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 121177,
-          "forks": 13525
+          "stars": 34620,
+          "forks": 4201
         }
       ],
       "change_7d": null,
@@ -1011,7 +951,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 27142,
+          "stars": 27146,
           "forks": 3537
         }
       ],
@@ -1026,8 +966,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 49416,
-          "forks": 4150
+          "stars": 49437,
+          "forks": 4155
         }
       ],
       "change_7d": null,
@@ -1041,23 +981,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7553,
+          "stars": 7554,
           "forks": 1134
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "dikaofcx/dcode",
-      "url": "https://github.com/dikaofcx/dcode",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 2,
-          "forks": 0
         }
       ],
       "change_7d": null,
@@ -1086,8 +1011,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 41643,
-          "forks": 5473
+          "stars": 41667,
+          "forks": 5474
         }
       ],
       "change_7d": null,
@@ -1116,8 +1041,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 61698,
-          "forks": 3694
+          "stars": 61776,
+          "forks": 3702
         }
       ],
       "change_7d": null,
@@ -1147,7 +1072,7 @@
         {
           "date": "2026-12-01",
           "stars": 5286,
-          "forks": 415
+          "forks": 414
         }
       ],
       "change_7d": null,
@@ -1161,8 +1086,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 179002,
-          "forks": 22792
+          "stars": 179023,
+          "forks": 22791
         }
       ],
       "change_7d": null,
@@ -1191,8 +1116,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 214082,
-          "forks": 11399
+          "stars": 214253,
+          "forks": 11407
         }
       ],
       "change_7d": null,
@@ -1206,7 +1131,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7960,
+          "stars": 7963,
           "forks": 952
         }
       ],
@@ -1221,7 +1146,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 12373,
+          "stars": 12374,
           "forks": 1247
         }
       ],
@@ -1236,8 +1161,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 12571,
-          "forks": 1324
+          "stars": 12621,
+          "forks": 1337
         }
       ],
       "change_7d": null,
@@ -1251,7 +1176,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 9689,
+          "stars": 9694,
           "forks": 918
         }
       ],
@@ -1274,6 +1199,21 @@
       "change_30d": null
     },
     {
+      "title": "giantswarm/muster",
+      "url": "https://github.com/giantswarm/muster",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 44,
+          "forks": 9
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "github/awesome-copilot",
       "url": "https://github.com/github/awesome-copilot",
       "first_observed": "2026-12-01",
@@ -1281,8 +1221,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 41725,
-          "forks": 5475
+          "stars": 41734,
+          "forks": 5476
         }
       ],
       "change_7d": null,
@@ -1296,8 +1236,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 34887,
-          "forks": 5461
+          "stars": 34896,
+          "forks": 5460
         }
       ],
       "change_7d": null,
@@ -1311,7 +1251,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 480,
+          "stars": 483,
           "forks": 45
         }
       ],
@@ -1326,8 +1266,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 155648,
-          "forks": 14984
+          "stars": 155755,
+          "forks": 14987
         }
       ],
       "change_7d": null,
@@ -1386,8 +1326,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 59141,
-          "forks": 5039
+          "stars": 59154,
+          "forks": 5040
         }
       ],
       "change_7d": null,
@@ -1401,8 +1341,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7471,
+          "stars": 7472,
           "forks": 690
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "iBotPeaches/Apktool",
+      "url": "https://github.com/ibotpeaches/apktool",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 27435,
+          "forks": 4284
         }
       ],
       "change_7d": null,
@@ -1431,7 +1386,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7231,
+          "stars": 7232,
           "forks": 133
         }
       ],
@@ -1446,7 +1401,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8387,
+          "stars": 8388,
           "forks": 371
         }
       ],
@@ -1461,7 +1416,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8542,
+          "stars": 8544,
           "forks": 589
         }
       ],
@@ -1476,7 +1431,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 4748,
+          "stars": 4749,
           "forks": 425
         }
       ],
@@ -1491,8 +1446,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11083,
-          "forks": 2047
+          "stars": 11106,
+          "forks": 2051
         }
       ],
       "change_7d": null,
@@ -1506,8 +1461,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 28108,
-          "forks": 3042
+          "stars": 28122,
+          "forks": 3043
         }
       ],
       "change_7d": null,
@@ -1521,7 +1476,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8643,
+          "stars": 8647,
           "forks": 803
         }
       ],
@@ -1536,8 +1491,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 59136,
-          "forks": 5156
+          "stars": 59173,
+          "forks": 5157
         }
       ],
       "change_7d": null,
@@ -1551,8 +1506,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8235,
-          "forks": 644
+          "stars": 8251,
+          "forks": 647
         }
       ],
       "change_7d": null,
@@ -1566,8 +1521,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 5815,
-          "forks": 611
+          "stars": 5820,
+          "forks": 614
         }
       ],
       "change_7d": null,
@@ -1581,8 +1536,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 13218,
-          "forks": 1050
+          "stars": 13290,
+          "forks": 1058
         }
       ],
       "change_7d": null,
@@ -1596,8 +1551,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 9377,
-          "forks": 1589
+          "stars": 9425,
+          "forks": 1597
         }
       ],
       "change_7d": null,
@@ -1626,8 +1581,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 30407,
-          "forks": 3565
+          "stars": 30414,
+          "forks": 3567
         }
       ],
       "change_7d": null,
@@ -1641,7 +1596,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 52534,
+          "stars": 52548,
           "forks": 6187
         }
       ],
@@ -1656,8 +1611,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 22733,
-          "forks": 2383
+          "stars": 22739,
+          "forks": 2384
         }
       ],
       "change_7d": null,
@@ -1686,8 +1641,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 150227,
-          "forks": 25217
+          "stars": 150241,
+          "forks": 25218
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "langgenius/dify",
+      "url": "https://github.com/langgenius/dify",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 162230,
+          "forks": 25619
         }
       ],
       "change_7d": null,
@@ -1701,7 +1671,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 18499,
+          "stars": 18504,
           "forks": 2774
         }
       ],
@@ -1716,7 +1686,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7049,
+          "stars": 7051,
           "forks": 422
         }
       ],
@@ -1731,38 +1701,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 123884,
-          "forks": 8377
+          "stars": 124004,
+          "forks": 8389
         }
       ],
       "change_7d": null,
       "change_30d": null
     },
     {
-      "title": "macro-inc/macro",
-      "url": "https://github.com/macro-inc/macro",
+      "title": "lotusboy/permanence",
+      "url": "https://github.com/lotusboy/permanence",
       "first_observed": "2026-12-01",
       "latest_observed": "2026-12-01",
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 6659,
-          "forks": 630
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "MacWulf/neuronia",
-      "url": "https://github.com/macwulf/neuronia",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 14,
-          "forks": 2
+          "stars": 1,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -1791,7 +1746,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11036,
+          "stars": 11037,
           "forks": 1565
         }
       ],
@@ -1806,8 +1761,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 69837,
-          "forks": 8324
+          "stars": 69870,
+          "forks": 8326
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "messagegabrielhere-lgtm/doomcon",
+      "url": "https://github.com/messagegabrielhere-lgtm/doomcon",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 1,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -1821,7 +1791,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 17779,
+          "stars": 17784,
           "forks": 5719
         }
       ],
@@ -1836,8 +1806,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 19473,
-          "forks": 1856
+          "stars": 19487,
+          "forks": 1857
         }
       ],
       "change_7d": null,
@@ -1851,7 +1821,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11025,
+          "stars": 11034,
           "forks": 983
         }
       ],
@@ -1866,8 +1836,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 22399,
-          "forks": 3841
+          "stars": 22403,
+          "forks": 3842
         }
       ],
       "change_7d": null,
@@ -1882,7 +1852,7 @@
         {
           "date": "2026-12-01",
           "stars": 4668,
-          "forks": 863
+          "forks": 864
         }
       ],
       "change_7d": null,
@@ -1896,8 +1866,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 25025,
-          "forks": 4191
+          "stars": 25027,
+          "forks": 4190
         }
       ],
       "change_7d": null,
@@ -1941,8 +1911,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 485417,
-          "forks": 117668
+          "stars": 485718,
+          "forks": 117702
         }
       ],
       "change_7d": null,
@@ -1956,7 +1926,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7598,
+          "stars": 7599,
           "forks": 2044
         }
       ],
@@ -1971,8 +1941,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 13655,
-          "forks": 1684
+          "stars": 13659,
+          "forks": 1685
         }
       ],
       "change_7d": null,
@@ -2001,8 +1971,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 36998,
-          "forks": 4531
+          "stars": 37009,
+          "forks": 4535
         }
       ],
       "change_7d": null,
@@ -2016,8 +1986,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 78567,
-          "forks": 7097
+          "stars": 78711,
+          "forks": 7118
         }
       ],
       "change_7d": null,
@@ -2031,8 +2001,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 212703,
-          "forks": 61715
+          "stars": 212735,
+          "forks": 61719
         }
       ],
       "change_7d": null,
@@ -2046,7 +2016,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 31196,
+          "stars": 31197,
           "forks": 12606
         }
       ],
@@ -2061,8 +2031,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 101848,
-          "forks": 11599
+          "stars": 101869,
+          "forks": 11602
         }
       ],
       "change_7d": null,
@@ -2076,8 +2046,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7476,
-          "forks": 479
+          "stars": 7477,
+          "forks": 478
         }
       ],
       "change_7d": null,
@@ -2106,7 +2076,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8309,
+          "stars": 8321,
           "forks": 397
         }
       ],
@@ -2121,8 +2091,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 25167,
-          "forks": 4212
+          "stars": 25168,
+          "forks": 4214
         }
       ],
       "change_7d": null,
@@ -2136,8 +2106,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 267402,
-          "forks": 60834
+          "stars": 267462,
+          "forks": 60853
         }
       ],
       "change_7d": null,
@@ -2151,8 +2121,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 28373,
-          "forks": 2551
+          "stars": 28399,
+          "forks": 2554
         }
       ],
       "change_7d": null,
@@ -2166,8 +2136,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 331227,
-          "forks": 29542
+          "stars": 331461,
+          "forks": 29560
         }
       ],
       "change_7d": null,
@@ -2181,7 +2151,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 6962,
+          "stars": 6963,
           "forks": 1806
         }
       ],
@@ -2196,8 +2166,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7982,
-          "forks": 964
+          "stars": 8003,
+          "forks": 965
         }
       ],
       "change_7d": null,
@@ -2226,8 +2196,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 14130,
-          "forks": 2876
+          "stars": 14137,
+          "forks": 2879
         }
       ],
       "change_7d": null,
@@ -2241,8 +2211,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 395493,
-          "forks": 83046
+          "stars": 395503,
+          "forks": 83048
         }
       ],
       "change_7d": null,
@@ -2256,8 +2226,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 2990,
-          "forks": 308
+          "stars": 3027,
+          "forks": 316
         }
       ],
       "change_7d": null,
@@ -2271,8 +2241,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 31868,
-          "forks": 2181
+          "stars": 31871,
+          "forks": 2183
         }
       ],
       "change_7d": null,
@@ -2286,7 +2256,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8236,
+          "stars": 8240,
           "forks": 499
         }
       ],
@@ -2302,7 +2272,7 @@
         {
           "date": "2026-12-01",
           "stars": 15582,
-          "forks": 2222
+          "forks": 2223
         }
       ],
       "change_7d": null,
@@ -2347,7 +2317,7 @@
         {
           "date": "2026-12-01",
           "stars": 5774,
-          "forks": 1266
+          "forks": 1267
         }
       ],
       "change_7d": null,
@@ -2361,8 +2331,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 1027,
+          "stars": 1028,
           "forks": 157
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "paperless-ngx/paperless-ngx",
+      "url": "https://github.com/paperless-ngx/paperless-ngx",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 48850,
+          "forks": 3472
         }
       ],
       "change_7d": null,
@@ -2376,23 +2361,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 10314,
-          "forks": 1302
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "pbakaus/impeccable",
-      "url": "https://github.com/pbakaus/impeccable",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 119931,
-          "forks": 7203
+          "stars": 10350,
+          "forks": 1309
         }
       ],
       "change_7d": null,
@@ -2406,8 +2376,23 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 28432,
-          "forks": 2911
+          "stars": 28438,
+          "forks": 2910
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 85880,
+          "forks": 15004
         }
       ],
       "change_7d": null,
@@ -2421,7 +2406,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 789,
+          "stars": 790,
           "forks": 94
         }
       ],
@@ -2436,8 +2421,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 14903,
-          "forks": 1678
+          "stars": 14904,
+          "forks": 1679
         }
       ],
       "change_7d": null,
@@ -2451,7 +2436,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 15361,
+          "stars": 15363,
           "forks": 2538
         }
       ],
@@ -2466,7 +2451,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11263,
+          "stars": 11264,
           "forks": 1340
         }
       ],
@@ -2481,8 +2466,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 25547,
-          "forks": 3473
+          "stars": 25550,
+          "forks": 3472
         }
       ],
       "change_7d": null,
@@ -2541,8 +2526,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 20293,
-          "forks": 1562
+          "stars": 20297,
+          "forks": 1564
         }
       ],
       "change_7d": null,
@@ -2556,7 +2541,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 4266,
+          "stars": 4267,
           "forks": 758
         }
       ],
@@ -2571,8 +2556,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 19946,
-          "forks": 8631
+          "stars": 19945,
+          "forks": 8629
         }
       ],
       "change_7d": null,
@@ -2586,7 +2571,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 82728,
+          "stars": 82735,
           "forks": 9748
         }
       ],
@@ -2601,8 +2586,38 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 10747,
+          "stars": 10749,
           "forks": 408
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "S-O-U-L-S-E-E-K-E-R/The-Church-of-the-Machines",
+      "url": "https://github.com/s-o-u-l-s-e-e-k-e-r/the-church-of-the-machines",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 2,
+          "forks": 0
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "S1lverElixir/Lumen",
+      "url": "https://github.com/s1lverelixir/lumen",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 1,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -2632,7 +2647,7 @@
         {
           "date": "2026-12-01",
           "stars": 4529,
-          "forks": 515
+          "forks": 517
         }
       ],
       "change_7d": null,
@@ -2646,8 +2661,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 3558,
-          "forks": 773
+          "stars": 3559,
+          "forks": 774
         }
       ],
       "change_7d": null,
@@ -2676,7 +2691,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 1083,
+          "stars": 1219,
           "forks": 35
         }
       ],
@@ -2691,8 +2706,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8451,
-          "forks": 347
+          "stars": 8476,
+          "forks": 348
         }
       ],
       "change_7d": null,
@@ -2708,21 +2723,6 @@
           "date": "2026-12-01",
           "stars": 1082,
           "forks": 498
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "securezeron/cve_reports",
-      "url": "https://github.com/securezeron/cve_reports",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 4,
-          "forks": 0
         }
       ],
       "change_7d": null,
@@ -2751,8 +2751,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 50651,
-          "forks": 7347
+          "stars": 50664,
+          "forks": 7348
         }
       ],
       "change_7d": null,
@@ -2766,8 +2766,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 188239,
-          "forks": 45817
+          "stars": 188244,
+          "forks": 45810
         }
       ],
       "change_7d": null,
@@ -2783,6 +2783,21 @@
           "date": "2026-12-01",
           "stars": 471,
           "forks": 102
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "Soflutionltd/McpHub",
+      "url": "https://github.com/soflutionltd/mcphub",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 11,
+          "forks": 2
         }
       ],
       "change_7d": null,
@@ -2871,7 +2886,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 536,
+          "stars": 537,
           "forks": 65
         }
       ],
@@ -2886,7 +2901,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 870,
+          "stars": 876,
           "forks": 56
         }
       ],
@@ -2901,7 +2916,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 10915,
+          "stars": 10671,
           "forks": 667
         }
       ],
@@ -2916,7 +2931,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 42967,
+          "stars": 42972,
           "forks": 4231
         }
       ],
@@ -2931,8 +2946,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 26970,
-          "forks": 2296
+          "stars": 26973,
+          "forks": 2297
         }
       ],
       "change_7d": null,
@@ -2946,8 +2961,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 33773,
-          "forks": 3583
+          "stars": 33781,
+          "forks": 3585
         }
       ],
       "change_7d": null,
@@ -2961,23 +2976,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8567,
+          "stars": 8571,
           "forks": 747
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "TrakkerHQ/data-ai-jobs",
-      "url": "https://github.com/trakkerhq/data-ai-jobs",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 1,
-          "forks": 0
         }
       ],
       "change_7d": null,
@@ -2991,8 +2991,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 101983,
-          "forks": 6982
+          "stars": 102063,
+          "forks": 6986
         }
       ],
       "change_7d": null,
@@ -3006,7 +3006,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 7669,
+          "stars": 7671,
           "forks": 440
         }
       ],
@@ -3021,8 +3021,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 78511,
-          "forks": 9053
+          "stars": 78559,
+          "forks": 9062
         }
       ],
       "change_7d": null,
@@ -3036,8 +3036,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 27606,
-          "forks": 2066
+          "stars": 27641,
+          "forks": 2069
         }
       ],
       "change_7d": null,
@@ -3051,8 +3051,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 23955,
-          "forks": 2161
+          "stars": 24009,
+          "forks": 2165
         }
       ],
       "change_7d": null,
@@ -3066,8 +3066,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 39419,
-          "forks": 4214
+          "stars": 39444,
+          "forks": 4216
         }
       ],
       "change_7d": null,
@@ -3081,8 +3081,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 37685,
-          "forks": 4278
+          "stars": 37694,
+          "forks": 4279
         }
       ],
       "change_7d": null,
@@ -3096,7 +3096,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 54062,
+          "stars": 54065,
           "forks": 5080
         }
       ],
@@ -3111,7 +3111,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 20240,
+          "stars": 20257,
           "forks": 1608
         }
       ],
@@ -3127,7 +3127,7 @@
         {
           "date": "2026-12-01",
           "stars": 18008,
-          "forks": 2654
+          "forks": 2653
         }
       ],
       "change_7d": null,
@@ -3149,6 +3149,21 @@
       "change_30d": null
     },
     {
+      "title": "whobot-com/llms.txt",
+      "url": "https://github.com/whobot-com/llms.txt",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 5,
+          "forks": 0
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "wshobson/agents",
       "url": "https://github.com/wshobson/agents",
       "first_observed": "2026-12-01",
@@ -3156,8 +3171,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 43099,
-          "forks": 4573
+          "stars": 43109,
+          "forks": 4574
         }
       ],
       "change_7d": null,
@@ -3171,7 +3186,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 50455,
+          "stars": 50461,
           "forks": 2971
         }
       ],
@@ -3186,7 +3201,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 1549,
+          "stars": 1551,
           "forks": 342
         }
       ],
@@ -3201,7 +3216,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 23095,
+          "stars": 23148,
           "forks": 1379
         }
       ],
@@ -3216,8 +3231,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 5435,
-          "forks": 360
+          "stars": 4890,
+          "forks": 280
         }
       ],
       "change_7d": null,
@@ -3246,7 +3261,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 17413,
+          "stars": 17415,
           "forks": 2558
         }
       ],
@@ -3276,7 +3291,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 41142,
+          "stars": 41145,
           "forks": 3662
         }
       ],
@@ -3291,8 +3306,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8971,
-          "forks": 1355
+          "stars": 8972,
+          "forks": 1354
         }
       ],
       "change_7d": null,
@@ -3306,7 +3321,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 34,
+          "stars": 35,
           "forks": 3
         }
       ],
@@ -3321,7 +3336,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 15398,
+          "stars": 15399,
           "forks": 1578
         }
       ],
@@ -3337,7 +3352,7 @@
         {
           "date": "2026-12-01",
           "stars": 7880,
-          "forks": 1289
+          "forks": 1290
         }
       ],
       "change_7d": null,
@@ -3351,7 +3366,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 9050,
+          "stars": 9057,
           "forks": 1287
         }
       ],
@@ -3381,8 +3396,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 48160,
-          "forks": 10457
+          "stars": 48165,
+          "forks": 10461
         }
       ],
       "change_7d": null,
