@@ -41,8 +41,14 @@ class CollectorHelpersTests(unittest.TestCase):
             [repo("skills", "Agent skills", "Reusable skills for AI agents and coding assistants.", ["agent-skills"])],
             [repo("framework", "Agent frameworks", "A framework for building and orchestrating autonomous agents.", ["ai-agents"])],
             [repo("framework", "Agent frameworks", "An orchestration framework for LLM agents.", ["ai-agents"])],
+            [repo("framework", "Agent frameworks", "An SDK and runtime for building LLM agents.", ["ai-agents"])],
+            [repo("framework", "Agent frameworks", "An SDK and runtime for building LLM agents.", ["ai-agents"])],
             [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
+            [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
+            [repo("tools", "Agent tools & integrations", "Tool calling and browser integrations for LLM agents.", ["agent-tools"])],
+            [repo("tools", "Agent tools & integrations", "Function calling integrations for AI agents.", ["agent-tools"])],
             [repo("tools", "Agent tools & integrations", "Browser use and tool calling for AI agents.", ["agent-tools"])],
+            [repo("tools", "Agent tools & integrations", "Computer use and actions for LLM agents.", ["agent-tools"])],
             [repo("mcp", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
             [repo("mcp", "MCP servers & integrations", "A server implementing the Model Context Protocol.", ["mcp-server"])],
             [repo("memory", "Agent memory & retrieval", "Long-term memory and retrieval for LLM agents.", ["agent-memory"])],
@@ -52,7 +58,7 @@ class CollectorHelpersTests(unittest.TestCase):
         ]
         results = agent_ecosystem()
         self.assertEqual(len(results), 6)
-        self.assertEqual(mocked_repos.call_count, 12)
+        self.assertEqual(mocked_repos.call_count, 18)
         self.assertEqual({item["agent_type"] for item in results}, {
             "Agent skills", "Agent frameworks", "Agent tools & integrations",
             "MCP servers & integrations", "Agent memory & retrieval",
