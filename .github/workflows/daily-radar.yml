@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths:
       - "scripts/collect.py"
+      - "scripts/build_trends.py"
       - "tests/test_collect.py"
+      - "tests/test_build_trends.py"
       - ".github/workflows/daily-radar.yml"
 
 permissions:
@@ -39,7 +41,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/collect.py
 
-      - name: Save report and historical snapshot
+      - name: Build historical trends
+        run: python scripts/build_trends.py
+
+      - name: Save report and historical trend data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,7 +52,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
-            git commit -m "chore: daily AI tech radar report"
+            git commit -m "chore: daily AI tech radar report and trend history"
             # Another workflow or manual commit may update main while collection runs.
             # Rebase the generated report commit before pushing to avoid a stale-branch rejection.
             git pull --rebase origin main
