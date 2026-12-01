@@ -544,13 +544,17 @@ def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=Fa
         raise ValueError("GitHub Search API returned an unexpected response.")
 
     results = []
+    rejection_reasons = {}
+    rejected_candidates = 0
     for item in data["items"]:
         if not isinstance(item, dict) or not item.get("full_name") or not item.get("html_url"):
             continue
         relevance_evidence = []
         if require_ai_relevance:
-            is_relevant, relevance_evidence = ai_repo_relevance(item)
+            is_relevant, relevance_evidence, rejection_reason = ai_repo_relevance_decision(item)
             if not is_relevant:
+                rejected_candidates += 1
+                rejection_reasons[rejection_reason] = rejection_reasons.get(rejection_reason, 0) + 1
                 continue
         created_at = item.get("created_at")
         pushed_at = item.get("pushed_at")
@@ -587,7 +591,16 @@ def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=Fa
             "default_branch": item.get("default_branch"),
             "meta": f"★ {stars:,} · {language} · updated {updated or 'unknown'}",
         })
-    return results[:limit] if require_ai_relevance else results
+    if require_ai_relevance:
+        filter_summary = {
+            "candidates_checked": len(data["items"]),
+            "rejected_candidates": rejected_candidates,
+            "rejection_reasons": rejection_reasons,
+        }
+        for result in results:
+            result["ai_relevance_filter_summary"] = filter_summary
+        return results[:limit]
+    return results
 
 
 def new_ai_repos():
@@ -1109,6 +1122,17 @@ def main():
                 ),
                 reverse=True,
             )
+            if category_items and category_items[0].get("ai_relevance_filter_summary"):
+                summary = category_items[0]["ai_relevance_filter_summary"]
+                reasons = "; ".join(
+                    f"{reason} ({count})"
+                    for reason, count in summary["rejection_reasons"].items()
+                )
+                sections.append(
+                    f"_AI relevance filter: checked {summary['candidates_checked']} candidates; "
+                    f"rejected {summary['rejected_candidates']}. {reasons}_"
+                )
+                sections.append("")
             if not category_items:
                 sections.extend(["_No matching items found in this category._", ""])
             for item in category_items:
@@ -1133,7 +1157,14 @@ def main():
         except Exception as exc:
             failures.append(f"{heading}: {type(exc).__name__}: {exc}")
             sections.extend([f"_Source unavailable in this run: {type(exc).__name__}._", ""])
-        json_sections.append({"name": heading, "items": category_items})
+        json_sections.append({
+            "name": heading,
+            "items": category_items,
+            "filter_summary": (
+                category_items[0].get("ai_relevance_filter_summary")
+                if category_items else None
+            ),
+        })
 
     all_items = list(unique_items.values())
     duplicate_groups = find_duplicate_groups(all_items)
