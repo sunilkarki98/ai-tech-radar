@@ -57,7 +57,7 @@ export const RADAR_INTERESTS = [
     id: "security-tools",
     label: "Cybersecurity & ethical hacking",
     description: "Network, web, cloud and defensive security tools",
-    keywords: ["security & ethical hacking", "cybersecurity", "osint", "vulnerability", "network scanner", "web application security", "forensics", "threat detection", "pentest", "ethical hacking"],
+    keywords: ["security & ethical hacking", "cybersecurity", "osint", "vulnerability", "network scanner", "web application security", "forensics", "threat detection", "pentest", "penetration testing", "password auditing", "password recovery", "wireless security", "ethical hacking"],
   },
   {
     id: "ai-apps",
