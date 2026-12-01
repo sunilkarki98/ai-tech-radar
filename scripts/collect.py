@@ -30,7 +30,7 @@ def get_json(url):
 
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
-    value = re.sub(r"\\s+", " ", value).strip()
+    value = re.sub(r"\s+", " ", value).strip()
     return value[:limit] + ("…" if len(value) > limit else "")
 
 
@@ -259,13 +259,13 @@ def main():
     ])
     output = Path("reports")
     output.mkdir(exist_ok=True)
-    report = "\\n".join(sections)
+    report = "\n".join(sections)
     (output / f"{date}.md").write_text(report, encoding="utf-8")
     (output / "latest.md").write_text(report, encoding="utf-8")
     print(f"Created reports/{date}.md with {total} unique items.")
     if failures:
         print("Some sources failed:")
-        print("\\n".join(failures))
+        print("\n".join(failures))
 
 
 if __name__ == "__main__":
