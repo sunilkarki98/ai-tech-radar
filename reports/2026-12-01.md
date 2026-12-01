@@ -1,19 +1,19 @@
 # AI Tech Radar — 2026-12-01
 
-> Automatically collected at 10:26 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
+> Automatically collected at 10:51 UTC. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.
 
 > **Radar signal score (0–65)** combines recent activity (25), star adoption (20), fork activity (10), and repository completeness (10), with a 25-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.
 
 ## New AI projects (created in the last 30 days)
 
 ### [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm)
-*Signal score 50/65 · ★ 2,984 · Python · updated 2026-11-30*
+*Signal score 50/65 · ★ 2,990 · Python · updated 2026-11-30*
 Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.
 Project details: license: MIT · topics: ai, avx512, cpu-inference, edge-ai, gguf, inference-engine, llama-cpp, llm
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [XinaTian/MROffice](https://github.com/XinaTian/MROffice)
-*Signal score 46/65 · ★ 5,431 · TypeScript · updated 2026-11-26*
+*Signal score 46/65 · ★ 5,435 · TypeScript · updated 2026-11-26*
 MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Copilot in every editor edits real Word, Excel and PowerPoint files with you; an MCP server lets Claude…
 Project details: license: AGPL-3.0 · topics: ai, ai-agent, claude-code, codex, copilot, cursor, document-editor, docx
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -56,47 +56,47 @@ Signals: activity: 14/25 · star adoption: 8/20 · fork activity: 3/10 · reposi
 
 ## Emerging AI projects (1–500 stars, active in the last 30 days)
 
-### [sebastienrousseau/dotfiles](https://github.com/sebastienrousseau/dotfiles)
-*Signal score 43/65 · ★ 84 · Shell · updated 2026-12-01*
-Cross-platform developer workstation control plane powered by chezmoi — adaptive terminal themes, AI CLI workflows, read-only MCP, WASM attestations, encrypted secrets, and SLSA-verified releases.
-Project details: license: Apache-2.0 · topics: ai, ai-cli, chezmoi, color-scheme, developer-tools, devsecops, dotfiles, linux
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 10/10
+### [Atlas-Inf/atlas](https://github.com/Atlas-Inf/atlas)
+*Signal score 42/65 · ★ 48 · Rust · updated 2026-12-01*
+Atlas Inference is a dependency free lightweight inference engine meant to run LLMs on YOUR compute seamlessly. Supports GB10 and Strix Halo at the moment, hoping to expand to more!
+Project details: license: AGPL-3.0 · topics: ai, inference, inference-engine, llm
+Signals: activity: 25/25 · star adoption: 5/20 · fork activity: 2/10 · repository completeness: 10/10
 
-### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
-*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
-2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
-Project details: topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+### [5235aa-web/Pebble_companionchat](https://github.com/5235aa-web/Pebble_companionchat)
+*Signal score 41/65 · ★ 105 · Python · updated 2026-12-01*
+A lightweight, locally-focused, and customizable chat impersonation application
+Project details: license: Apache-2.0 · topics: ai, aichat, aichatbot, aicompanion, airoleplay, asr, chat, llama
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 0/10 · repository completeness: 10/10
 
-### [SelinLee/ai-moe-atlas](https://github.com/SelinLee/ai-moe-atlas)
-*Signal score 39/65 · ★ 16 · JavaScript · updated 2026-12-01*
-AI character atlas and asset toolkit · 中文 / English / 日本語 · Collect existing artwork, preserve provenance, normalize assets
-Project details: topics: ai, asset-library, bilibili, character, wiki
-Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 0/10 · repository completeness: 10/10
-
-### [boaleiyt/redlink](https://github.com/boaleiyt/redlink)
-*Signal score 37/65 · ★ 2 · CSS · updated 2026-12-01*
-Export Xiaohongshu (RedNote) bookmarks, likes and posts to Obsidian as Markdown — images, videos and comments included. 免费开源的小红书同步插件。
-Project details: topics: ai, backup, bookmark, chinese, knowledge-base, markdown, markdown-export, note-import
+### [dikaofcx/dcode](https://github.com/dikaofcx/dcode)
+*Signal score 37/65 · ★ 2 · Rust · updated 2026-12-01*
+Fast, local-first coding agent in Rust: TUI, built-in tools, MCP/LSP, multi-provider, SDK, daemon and eval harness.
+Project details: license: MIT · topics: agent, ai, anthropic, cli, coding-agent, developer-tools, gemini, llm
 Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
 
-### [Alex4386/inaba](https://github.com/Alex4386/inaba)
-*Signal score 37/65 · ★ 2 · TypeScript · updated 2026-12-01*
-inaba is a remote coding thing tailored for developers in "bunny speed"
-Project details: license: MIT · topics: agents, ai, ai-assisted-development, chatgpt, claude, claude-code, code
+### [ALANDVO/nexus-station-alan-vo](https://github.com/ALANDVO/nexus-station-alan-vo)
+*Signal score 37/65 · ★ 2 · Python · updated 2026-12-01*
+Alan Vo | Work in progress: nexus-station-alan-vo
+Project details: license: MIT · topics: ai, artificial-intelligence, fastapi, machine-learning, python, react, typescript
 Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 10/10
 
-### [vivsh/rath-rs](https://github.com/vivsh/rath-rs)
-*Signal score 36/65 · ★ 1 · Rust · updated 2026-12-01*
-Provider-agnostic Rust capability layer for LLM, embedding, image, video, and audio APIs
-Project details: license: MIT · topics: agent, ai, anthropic, gemini, llm, multimodal, openai, rust
-Signals: activity: 25/25 · star adoption: 1/20 · fork activity: 0/10 · repository completeness: 10/10
+### [MacWulf/neuronia](https://github.com/MacWulf/neuronia)
+*Signal score 36/65 · ★ 14 · Not listed · updated 2026-12-01*
+Learn about neural networks through play! An autonomous AI-driven RPG where a neural adventurer learns to explore, fight, survive, and evolve through reinforcement learning.
+Project details: topics: ai, autonomous-agent, deep-reinforcement-learning, game-ai, godot, indie-game, machine-learning, neural-network
+Signals: activity: 25/25 · star adoption: 4/20 · fork activity: 1/10 · repository completeness: 6/10
 
-### [Nour-yahyaoui/stackpower](https://github.com/Nour-yahyaoui/stackpower)
-*Signal score 33/65 · ★ 3 · Rust · updated 2026-12-01*
-Your company memory, data center, and workflow forge. StackPower is an early demo of a workspace for exploring company knowledge, asking questions with sources, and sketching safe workflows for the fictional Tunisian company ESP4328.
-Project details: topics: actix, agentic, agents, ai, automation, chat, company, fullstack
-Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · repository completeness: 6/10
+### [403name/ml-pipeline-helper](https://github.com/403name/ml-pipeline-helper)
+*Signal score 32/65 · ★ 1 · Not listed · updated 2026-12-01*
+ml-pipeline-helper -- Cursor/Claude Code skill
+Project details: topics: ai, claude-code-skill, cloud, cursor-skill, devops, machine-learning, ml, npa-skill
+Signals: activity: 25/25 · star adoption: 1/20 · fork activity: 0/10 · repository completeness: 6/10
+
+### [TrakkerHQ/data-ai-jobs](https://github.com/TrakkerHQ/data-ai-jobs)
+*Signal score 32/65 · ★ 1 · Python · updated 2026-12-01*
+Data science, machine learning and AI research internships and new grad jobs. Regenerated daily from live company career pages by Trakker.
+Project details: topics: ai, data-science, internships, job-search, machine-learning, new-grad
+Signals: activity: 25/25 · star adoption: 1/20 · fork activity: 0/10 · repository completeness: 6/10
 
 ### [securezeron/cve_reports](https://github.com/securezeron/cve_reports)
 *Signal score 30/65 · ★ 4 · Not listed · updated 2026-12-01*
@@ -107,19 +107,19 @@ Signals: activity: 25/25 · star adoption: 2/20 · fork activity: 0/10 · reposi
 ## Established AI projects (1,000+ stars)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,394 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 485,417 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,490 · TypeScript · updated 2026-12-01*
+*Signal score 60/65 · ★ 395,493 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,697 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,703 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -131,25 +131,25 @@ Project details: topics: agentic-ai, agents, ai, artificial-intelligence, autono
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [f/prompts.chat](https://github.com/f/prompts.chat)
-*Signal score 59/65 · ★ 179,001 · MDX · updated 2026-12-01*
+*Signal score 59/65 · ★ 179,002 · MDX · updated 2026-12-01*
 f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.
 Project details: topics: ai, artificial-intelligence, awesome-list, chatgpt, chatgpt-prompts, claude, gemini, gpt
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Signal score 58/65 · ★ 214,071 · TypeScript · updated 2026-12-01*
+*Signal score 58/65 · ★ 214,082 · TypeScript · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-*Signal score 56/65 · ★ 267,398 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 267,402 · Python · updated 2026-12-01*
 The agent that grows with you
 Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, chatgpt, claude, claude-code, codex
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 331,206 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 331,227 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -157,69 +157,69 @@ Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repos
 ## Recently active AI projects (updated in the last 30 days)
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,697 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,703 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
-### [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
-*Signal score 57/65 · ★ 85,586 · TypeScript · updated 2026-12-01*
-The best way to control Claude Code, Codex and more from any computer or phone
-Project details: license: MIT · topics: agent-orchestration, agents, ai, chatgpt, claude, claude-code, code, vibe-coding
+### [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio)
+*Signal score 57/65 · ★ 121,177 · Python · updated 2026-12-01*
+VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.
+Project details: license: AGPL-3.0 · topics: ai, audiobook, cuda, dubbing, elevenlabs-alternative, huggingface, local-first, mlx
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
-### [dbeaver/dbeaver](https://github.com/dbeaver/dbeaver)
-*Signal score 55/65 · ★ 52,590 · Java · updated 2026-12-01*
-Free universal database tool and SQL client
-Project details: license: Apache-2.0 · topics: ai, database, databricks, db2, dbeaver, erd, gui, java
-Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
+### [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+*Signal score 57/65 · ★ 119,931 · Rust · updated 2026-12-01*
+The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.
+Project details: license: Apache-2.0 · topics: agent-skills, ai, anti-slop, design, slop
+Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
-### [topoteretes/cognee](https://github.com/topoteretes/cognee)
-*Signal score 54/65 · ★ 33,770 · Python · updated 2026-12-01*
-Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
-Project details: license: Apache-2.0 · topics: agent-memory, agent-skills, ai, ai-agents, ai-memory, cognitive-architecture, cognitive-memory, context-engineering
-Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
+### [databendlabs/databend](https://github.com/databendlabs/databend)
+*Signal score 52/65 · ★ 9,509 · Rust · updated 2026-12-01*
+Data Agent Ready Warehouse : One for Analytics, Search, AI, Python Sandbox. — rebuilt from scratch. Unified architecture on your S3.
+Project details: license: Apache-2.0 · topics: ai, bigdata, cloud-native, database, elasticsearch, geospatial, lakehouse, olap
+Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [mastra-ai/mastra](https://github.com/mastra-ai/mastra)
-*Signal score 54/65 · ★ 29,935 · TypeScript · updated 2026-12-01*
-Mastra is the modern TypeScript framework for AI-powered applications and agents.
-Project details: topics: agents, ai, chatbots, evals, javascript, llm, mcp, nextjs
-Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
+### [macro-inc/macro](https://github.com/macro-inc/macro)
+*Signal score 51/65 · ★ 6,659 · Rust · updated 2026-12-01*
+Macro is a unified workspace for teams: email, chat, docs, tasks, agents, calls, and CRM — @-linked together with shared AI memory.
+Project details: license: AGPL-3.0 · topics: agent, ai, ai-agents, all-in-one, crm, crm-system, email, linear
+Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
-### [BuilderIO/agent-native](https://github.com/BuilderIO/agent-native)
-*Signal score 48/65 · ★ 7,815 · TypeScript · updated 2026-12-01*
-A framework for building agentic apps
-Project details: license: MIT · topics: agent-framework, agent-native, agentic-ai, agents, ai, ai-agents, framework, generative-ui
-Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 7/10
+### [databrickslabs/ontobricks](https://github.com/databrickslabs/ontobricks)
+*Signal score 47/65 · ★ 593 · Python · updated 2026-12-01*
+A Context Factory that transforms Unity Catalog tables into a trusted, certified context layer—using open standards to build dynamic knowledge graphs and expose ontology design and reasoning to AI agents through MCP tools.
+Project details: topics: ai, ai-agents, context-graph, graph, graph-pattern-detection, graph-rag, knowledge-graph, ontology
+Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 3/10 · repository completeness: 10/10
 
-### [sebastienrousseau/dotfiles](https://github.com/sebastienrousseau/dotfiles)
-*Signal score 43/65 · ★ 84 · Shell · updated 2026-12-01*
-Cross-platform developer workstation control plane powered by chezmoi — adaptive terminal themes, AI CLI workflows, read-only MCP, WASM attestations, encrypted secrets, and SLSA-verified releases.
-Project details: license: Apache-2.0 · topics: ai, ai-cli, chezmoi, color-scheme, developer-tools, devsecops, dotfiles, linux
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 2/10 · repository completeness: 10/10
+### [Atlas-Inf/atlas](https://github.com/Atlas-Inf/atlas)
+*Signal score 42/65 · ★ 48 · Rust · updated 2026-12-01*
+Atlas Inference is a dependency free lightweight inference engine meant to run LLMs on YOUR compute seamlessly. Supports GB10 and Strix Halo at the moment, hoping to expand to more!
+Project details: license: AGPL-3.0 · topics: ai, inference, inference-engine, llm
+Signals: activity: 25/25 · star adoption: 5/20 · fork activity: 2/10 · repository completeness: 10/10
 
-### [zapplyjobs/New-Grad-Data-Science-Jobs-2027](https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027)
-*Signal score 42/65 · ★ 94 · HTML · updated 2026-12-01*
-2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles
-Project details: topics: 2027, ai, applications, college, data, data-analyst, data-science, early-career
-Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 1/10 · repository completeness: 10/10
+### [5235aa-web/Pebble_companionchat](https://github.com/5235aa-web/Pebble_companionchat)
+*Signal score 41/65 · ★ 105 · Python · updated 2026-12-01*
+A lightweight, locally-focused, and customizable chat impersonation application
+Project details: license: Apache-2.0 · topics: ai, aichat, aichatbot, aicompanion, airoleplay, asr, chat, llama
+Signals: activity: 25/25 · star adoption: 6/20 · fork activity: 0/10 · repository completeness: 10/10
 
 ## Recently active watchlist (pushed in the last 7 days)
 
 ### [morluto/rea](https://github.com/morluto/rea)
-*Signal score 61/65 · ★ 485,394 · TypeScript · updated 2026-12-01*
+*Signal score 61/65 · ★ 485,417 · TypeScript · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
 Project details: license: MIT · topics: agent-skills, ai, android, claude-code, cli, cpp, dsh-plugin, html
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 8/10 · repository completeness: 10/10
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
-*Signal score 60/65 · ★ 395,490 · TypeScript · updated 2026-12-01*
+*Signal score 60/65 · ★ 395,493 · TypeScript · updated 2026-12-01*
 The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Project details: license: MIT · topics: ai, assistant, crustacean, molty, openclaw, own-your-data, personal
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
-*Signal score 59/65 · ★ 212,697 · TypeScript · updated 2026-12-01*
+*Signal score 59/65 · ★ 212,703 · TypeScript · updated 2026-12-01*
 Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
 Project details: topics: ai, apis, automation, cli, data-flow, development, integration-framework, integrations
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -231,25 +231,25 @@ Project details: topics: agentic-ai, agents, ai, artificial-intelligence, autono
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [f/prompts.chat](https://github.com/f/prompts.chat)
-*Signal score 59/65 · ★ 179,001 · MDX · updated 2026-12-01*
+*Signal score 59/65 · ★ 179,002 · MDX · updated 2026-12-01*
 f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.
 Project details: topics: ai, artificial-intelligence, awesome-list, chatgpt, chatgpt-prompts, claude, gemini, gpt
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Signal score 58/65 · ★ 214,071 · TypeScript · updated 2026-12-01*
+*Signal score 58/65 · ★ 214,082 · TypeScript · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-*Signal score 56/65 · ★ 267,398 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 267,402 · Python · updated 2026-12-01*
 The agent that grows with you
 Project details: license: MIT · topics: ai, ai-agent, ai-agents, anthropic, chatgpt, claude, claude-code, codex
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Signal score 55/65 · ★ 331,206 · Shell · updated 2026-11-28*
+*Signal score 55/65 · ★ 331,227 · Shell · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
 Project details: license: MIT · topics: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
 Signals: activity: 20/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
@@ -280,6 +280,10 @@ Offline speech to text in 22 languages, each with English
 *♥ 1 likes · updated 2026-12-01*
 Recreate real graphic designs via MCP, HTML or a real editor
 
+### [alexanderkjeldaas/inkling-2-mini-890m](https://huggingface.co/spaces/alexanderkjeldaas/inkling-2-mini-890m)
+*♥ 0 likes · updated 2026-12-01*
+23.5 tok/s exact decode for a 26B MoE on an iGPU
+
 ### [vedhavyas/modelworks-tts](https://huggingface.co/spaces/vedhavyas/modelworks-tts)
 *♥ 0 likes · updated 2026-12-01*
 Kokoro TTS and Whisper transcription, both directions
@@ -304,10 +308,6 @@ get_leaderboard u Bashu i jq, stvarni rezultat
 *♥ 0 likes · updated 2026-12-01*
 hl_get_markets по категории на Python, реален резултат
 
-### [alexanderkjeldaas/inkling-2-mini-890m](https://huggingface.co/spaces/alexanderkjeldaas/inkling-2-mini-890m)
-*♥ 0 likes · updated 2026-12-01*
-23.5 tok/s exact decode for a 26B MoE on an iGPU
-
 ### [EMTIAZZ/bangladeshi-bangla-tts-hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)
 *♥ 0 likes · updated 2026-12-01*
 9 Bangla TTS models, 13K+ downloads, datasets, demos
@@ -319,13 +319,13 @@ AIGov evidence viewer with read-only MCP sample check.
 ## AI agent ecosystem — skills, frameworks, tools and infrastructure
 
 ### [affaan-m/ECC](https://github.com/affaan-m/ECC)
-*Signal score 60/65 · ★ 313,993 · JavaScript · updated 2026-11-30*
+*Signal score 60/65 · ★ 314,005 · JavaScript · updated 2026-11-30*
 The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.
 Project details: license: MIT · topics: ai-agents, anthropic, claude, claude-code, developer-tools, llm, mcp, productivity
 Signals: activity: 25/25 · star adoption: 18/20 · fork activity: 7/10 · repository completeness: 10/10
 
 ### [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)
-*Signal score 58/65 · ★ 155,633 · Python · updated 2026-11-30*
+*Signal score 58/65 · ★ 155,648 · Python · updated 2026-11-30*
 Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.
 Project details: license: Apache-2.0 · topics: ai-agents, antigravity, ast, claude-code, code-analysis, code-search, codex, cursor
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -337,25 +337,25 @@ Project details: license: MIT · topics: ai-agents, ai-tools, browser-agent, bro
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [tt-a1i/archify](https://github.com/tt-a1i/archify)
-*Signal score 57/65 · ★ 101,978 · JavaScript · updated 2026-12-01*
+*Signal score 57/65 · ★ 101,983 · JavaScript · updated 2026-12-01*
 Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.
 Project details: license: Apache-2.0 · topics: agent-skills, ai-agents, architecture-diagram, claude-code, claude-skills, code-analysis, codex, coding-agents
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [bytedance/deer-flow](https://github.com/bytedance/deer-flow)
-*Signal score 57/65 · ★ 86,032 · Python · updated 2026-12-01*
+*Signal score 57/65 · ★ 86,031 · Python · updated 2026-12-01*
 An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.
 Project details: license: MIT · topics: agent, agentic, agentic-framework, agentic-workflow, ai, ai-agents, deep-research, harness
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [ruvnet/ruflo](https://github.com/ruvnet/ruflo)
-*Signal score 57/65 · ★ 82,726 · TypeScript · updated 2026-12-01*
+*Signal score 57/65 · ★ 82,728 · TypeScript · updated 2026-12-01*
 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex…
 Project details: license: MIT · topics: agent-memory, agent-orchestration, agentic-ai, agentic-workflow, ai-agents, autonomous-agents, claude, claude-code
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
-*Signal score 57/65 · ★ 78,556 · Python · updated 2026-12-01*
+*Signal score 57/65 · ★ 78,567 · Python · updated 2026-12-01*
 AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary
 Project details: license: MIT · topics: agent-skills, artificial-intelligence, automation, bot, command-line, data-science, dsh, dsh-plugin
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -367,19 +367,19 @@ Project details: license: MIT · topics: agents, ai, ai-agents, anthropic, chatg
 Signals: activity: 25/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 7/10
 
 ### [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)
-*Signal score 56/65 · ★ 61,404 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 61,403 · Python · updated 2026-12-01*
 Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.
 Project details: license: MIT · topics: agents, ai, ai-agents, aiagentframework, llms
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code)
-*Signal score 56/65 · ★ 59,139 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 59,141 · Python · updated 2026-12-01*
 A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous a…
 Project details: topics: agent-skills, agentic-code, agentic-coding, ai-workflow-optimization, ai-workflows, anthropic, anthropic-claude, awesome
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)
-*Signal score 56/65 · ★ 59,135 · Python · updated 2026-11-30*
+*Signal score 56/65 · ★ 59,136 · Python · updated 2026-11-30*
 Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medicine, and drug discovery. Compatible with …
 Project details: license: MIT · topics: agent-skills, ai-scientist, bioinformatics, chemoinformatics, claude, claude-skills, claudecode, clinical-research
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -391,13 +391,13 @@ Project details: license: MIT · topics: agent-skills, awesome, awesome-list, aw
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
-*Signal score 56/65 · ★ 50,648 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 50,651 · Python · updated 2026-12-01*
 3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.
 Project details: license: MIT · topics: agent-skills, agentic-skills, ai-agent-skills, ai-agents, ai-coding, ai-workflows, antigravity, antigravity-skills
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent)
-*Signal score 56/65 · ★ 48,159 · Python · updated 2026-12-01*
+*Signal score 56/65 · ★ 48,160 · Python · updated 2026-12-01*
 Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.
 Project details: license: MIT · topics: ai, ai-agent, ai-agents, chatgpt-on-wechat, claude, claude-code, codex, cowagent
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -427,7 +427,7 @@ Project details: license: MIT · topics: agentic-coding, ai-agents, automation, 
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
-*Signal score 55/65 · ★ 39,418 · Python · updated 2026-11-29*
+*Signal score 55/65 · ★ 39,419 · Python · updated 2026-11-29*
 Turn any technical book PDF into a Claude Code skill — ready to study, reference, and use while you work.
 Project details: license: MIT · topics: agent-skills, ai-agents, book-to-skill, context-engineering, document-processing, edtech, knowledge-base, knowledge-management
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -439,7 +439,7 @@ Project details: license: MIT · topics: agent-skills, ai-agents, awesome-list, 
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates)
-*Signal score 55/65 · ★ 34,591 · Python · updated 2026-12-01*
+*Signal score 55/65 · ★ 34,595 · Python · updated 2026-12-01*
 Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCPs, settings and mods
 Project details: license: MIT · topics: agent-skills, ai-agents, anthropic, anthropic-claude, claude, claude-code, claude-code-plugins, cli
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -463,7 +463,7 @@ Project details: license: MIT · topics: agent-framework, agent-harness, agent-o
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [topoteretes/cognee](https://github.com/topoteretes/cognee)
-*Signal score 54/65 · ★ 33,770 · Python · updated 2026-12-01*
+*Signal score 54/65 · ★ 33,773 · Python · updated 2026-12-01*
 Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
 Project details: license: Apache-2.0 · topics: agent-memory, agent-skills, ai, ai-agents, ai-memory, cognitive-architecture, cognitive-memory, context-engineering
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -493,7 +493,7 @@ Project details: license: Apache-2.0 · topics: agent-framework, agentic-ai, age
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite)
-*Signal score 54/65 · ★ 25,451 · JavaScript · updated 2026-12-01*
+*Signal score 54/65 · ★ 25,456 · JavaScript · updated 2026-12-01*
 The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.
 Project details: license: MIT · topics: agent-skills, ai-agent, automation, browser, browser-automation, claude-code, codex, hermes-agent
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -505,25 +505,25 @@ Project details: license: MIT · topics: mcp, mcp-server, n8n, workflows
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [xerj-org/xerj](https://github.com/xerj-org/xerj)
-*Signal score 54/65 · ★ 23,089 · Rust · updated 2026-12-01*
+*Signal score 54/65 · ★ 23,095 · Rust · updated 2026-12-01*
 AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hund…
 Project details: license: Apache-2.0 · topics: agent-memory, ai-agents, bm25, claude-code, cli, code-search, cursor, database
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
-*Signal score 54/65 · ★ 20,239 · Python · updated 2026-12-01*
+*Signal score 54/65 · ★ 20,240 · Python · updated 2026-12-01*
 ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code, Codex, OpenClaw, or any LLM agent.
 Project details: license: MIT · topics: ai-research, ai-tools, aris, autonomous-agent, claude, claude-code, claude-code-skills, codex
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt)
-*Signal score 54/65 · ★ 19,472 · Python · updated 2026-12-01*
+*Signal score 54/65 · ★ 19,473 · Python · updated 2026-12-01*
 SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gated updates, and deployable best_skill.md artifacts.
 Project details: license: MIT · topics: agent-skills, self-evolving-agents
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
-*Signal score 53/65 · ★ 60,042 · TypeScript · updated 2026-12-01*
+*Signal score 53/65 · ★ 60,043 · TypeScript · updated 2026-12-01*
 Chrome DevTools for coding agents
 Project details: license: Apache-2.0 · topics: browser, chrome, chrome-devtools, debugging, devtools, mcp, mcp-server, puppeteer
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 7/10
@@ -553,13 +553,13 @@ Project details: topics: mcp, mcp-client, mcp-server, typescript
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)
-*Signal score 53/65 · ★ 13,213 · Python · updated 2026-12-01*
+*Signal score 53/65 · ★ 13,218 · Python · updated 2026-12-01*
 Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.
 Project details: license: MIT · topics: agent-skills, ai-agents, audio-processing, captions, claude-code, codex, coding-agent, cursor
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)
-*Signal score 53/65 · ★ 12,566 · Python · updated 2026-11-30*
+*Signal score 53/65 · ★ 12,571 · Python · updated 2026-11-30*
 Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.
 Project details: license: Apache-2.0 · topics: agent-skills, ai-agents, awesome-list, bevy, claude-code, codex, cursor, game-dev
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -571,43 +571,43 @@ Project details: license: MIT · topics: agent-plugins, agentic-framework, ai, a
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director)
-*Signal score 53/65 · ★ 9,372 · JavaScript · updated 2026-11-30*
+*Signal score 53/65 · ★ 9,377 · JavaScript · updated 2026-11-30*
 AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).
 Project details: license: MIT · topics: agent-skills, ai-animation-generator, ai-video-production, animation, claude-code, claude-skills, codex-skill, content-creation
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
-*Signal score 52/65 · ★ 123,875 · JavaScript · updated 2026-11-26*
+*Signal score 52/65 · ★ 123,884 · JavaScript · updated 2026-11-26*
 Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages
 Project details: license: MIT · topics: agent-skills, ai-agents, anti-slop, claude-code, codex, cursor, design-system, frontend
 Signals: activity: 20/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
-*Signal score 52/65 · ★ 121,716 · JavaScript · updated 2026-11-24*
+*Signal score 52/65 · ★ 121,719 · JavaScript · updated 2026-11-24*
 Production-grade engineering skills for AI coding agents.
 Project details: license: MIT · topics: agent-skills, antigravity, claude-code, codex, cursor, skills
 Signals: activity: 20/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [mem0ai/mem0](https://github.com/mem0ai/mem0)
-*Signal score 52/65 · ★ 69,836 · Python · updated 2026-11-27*
+*Signal score 52/65 · ★ 69,837 · Python · updated 2026-11-27*
 The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.
 Project details: license: Apache-2.0 · topics: agentic-memory, agentic-memory-system, agents, ai, ai-agents, chatgpt, genai, llm
 Signals: activity: 20/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [emilkowalski/skills](https://github.com/emilkowalski/skills)
-*Signal score 52/65 · ★ 61,691 · Markdown · updated 2026-11-29*
+*Signal score 52/65 · ★ 61,698 · Markdown · updated 2026-11-29*
 Skills for Designers and Engineers.
 Project details: license: MIT · topics: agent-skills, animation, claude-code, codex, cursor, design-engineering
 Signals: activity: 25/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 7/10
 
 ### [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill)
-*Signal score 52/65 · ★ 11,070 · Python · updated 2026-12-01*
+*Signal score 52/65 · ★ 11,071 · Python · updated 2026-12-01*
 Agent skill that turns natural language, code, Terraform/K8s, SQL, OpenAPI, AsyncAPI, Protobuf and GraphQL sources into editable, tested draw.io architecture diagrams: incremental sync, multi-view projection, drift diff, CI architecture tests, whiteboard deras…
 Project details: license: MIT · topics: agent-skills, architecture, architecture-diagram, asyncapi, bpmn, c4-model, claude-code, diagram
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp)
-*Signal score 52/65 · ★ 11,023 · TypeScript · updated 2026-11-30*
+*Signal score 52/65 · ★ 11,025 · TypeScript · updated 2026-11-30*
 Mobile MCP: let AI agents drive your iOS and Android apps. MCP server for simulators, emulators and real devices. Works with Claude Code, Codex, Cursor and any MCP client.
 Project details: license: Apache-2.0 · topics: agent, android, android-automation, appium-alternative, claude-code, codex, cursor, emulator
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -637,7 +637,7 @@ Project details: license: MIT · topics: agent-skills, agentic-coding, ai-coding
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [osaurus-ai/osaurus](https://github.com/osaurus-ai/osaurus)
-*Signal score 52/65 · ★ 8,235 · Swift · updated 2026-12-01*
+*Signal score 52/65 · ★ 8,236 · Swift · updated 2026-12-01*
 Own your AI. The open-source agent harness for macOS. Run local or cloud models with persistent memory, skills, tools, and autonomous execution. Built in Swift.
 Project details: license: MIT · topics: anthropic, apple-foundation-models, apple-intelligence, apple-neural-engine, llm, mcp, mcp-server, mlx
 Signals: activity: 25/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -655,13 +655,13 @@ Project details: license: MIT · topics: claude-desktop, cryptocurrency, futures
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
-*Signal score 51/65 · ★ 63,688 · JavaScript · updated 2026-11-26*
+*Signal score 51/65 · ★ 63,690 · JavaScript · updated 2026-11-26*
 Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.
 Project details: license: MIT · topics: agent-skills, ai-agents, ai-seo, claude, claude-code, claude-code-plugin, claude-skills, codex
 Signals: activity: 20/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
-*Signal score 51/65 · ★ 27,604 · Rust · updated 2026-11-30*
+*Signal score 51/65 · ★ 27,606 · Rust · updated 2026-11-30*
 Computer use CLI for AI agents
 Project details: license: Apache-2.0 · topics: accessibility, accessibility-api, ai-agents, automation, cli, computer-use, computer-use-agent, computer-use-agents
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 7/10
@@ -709,7 +709,7 @@ Project details: topics: csharp, dotnet, mcp, mcp-client, mcp-server, modelconte
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [samuelgursky/davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp)
-*Signal score 51/65 · ★ 4,528 · Python · updated 2026-12-01*
+*Signal score 51/65 · ★ 4,529 · Python · updated 2026-12-01*
 MCP server integration for DaVinci Resolve Studio
 Project details: license: MIT · topics: blackmagic, blackmagic-design, blackmagicdesign, davinci-resolve, davinciresolve, mcp, mcp-server
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -739,7 +739,7 @@ Project details: topics: agentic-ai, agents, ai, ai-agents, autonomous-agents, g
 Signals: activity: 20/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)
-*Signal score 49/65 · ★ 23,950 · TypeScript · updated 2026-11-29*
+*Signal score 49/65 · ★ 23,955 · TypeScript · updated 2026-11-29*
 AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.
 Project details: license: Apache-2.0 · topics: agent-skills, ai-agents, ai-video, claude-code, claude-code-skills, claude-skills, codex, motion-design
 Signals: activity: 20/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -751,7 +751,7 @@ Project details: license: MIT · topics: ai-tools, ast-parser, automation, claud
 Signals: activity: 20/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)
-*Signal score 48/65 · ★ 9,048 · JavaScript · updated 2026-11-29*
+*Signal score 48/65 · ★ 9,050 · JavaScript · updated 2026-11-29*
 网文写作 Agent 技能包：扫榜、拆文、大纲细纲、长短篇连载、伏笔追踪、去AI味与封面生成，适配 Claude Code / Codex 等 ｜ Agent skills for writing web novels
 Project details: license: MIT · topics: agent-skills, ai-agent, ai-novel-writing, ai-writing, antigravity, chinese-novel, claude-code, claude-code-skills
 Signals: activity: 20/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -763,7 +763,7 @@ Project details: license: CC-BY-SA-4.0 · topics: agent-skills
 Signals: activity: 20/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [blader/humanizer](https://github.com/blader/humanizer)
-*Signal score 46/65 · ★ 75,629 · Python · updated 2026-11-19*
+*Signal score 46/65 · ★ 75,635 · Python · updated 2026-11-19*
 Agent skill that removes signs of AI-generated writing from text
 Project details: license: MIT · topics: agent-skills, ai-humanizer, ai-writing, chatgpt, claude, claude-code, codex, cursor
 Signals: activity: 14/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -787,19 +787,19 @@ Project details: license: MIT · topics: ai-agent, chatgpt, claude, claude-code,
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
-*Signal score 45/65 · ★ 41,641 · Shell · updated 2026-11-09*
+*Signal score 45/65 · ★ 41,643 · Shell · updated 2026-11-09*
 Turn Claude Code into a full game dev studio — 49 AI agents, 75 workflow skills, and a complete coordination system mirroring real studio hierarchy.
 Project details: license: MIT · topics: ai-agents, ai-assisted-development, anthropic, claude, claude-code, game-design, game-development, gamedev
 Signals: activity: 14/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill)
-*Signal score 45/65 · ★ 39,460 · Python · updated 2026-11-21*
+*Signal score 45/65 · ★ 39,461 · Python · updated 2026-11-21*
 你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.
 Project details: license: MIT · topics: agent-skills, ai-agents, claude-code, claude-code-skills, claude-skills, codex, cursor, decision-making
 Signals: activity: 14/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [internet-court/internet-court-skill](https://github.com/internet-court/internet-court-skill)
-*Signal score 45/65 · ★ 7,230 · TypeScript · updated 2026-11-24*
+*Signal score 45/65 · ★ 7,231 · TypeScript · updated 2026-11-24*
 The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 payments, escrow, and dispute resolution as one open, catch-all Agent Skill / Claude Code plugin.
 Project details: topics: a2a, adjudication, agent-payments, agent-skills, agentic-commerce, ai-agents, claude-code, claude-plugin
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 3/10 · repository completeness: 10/10
@@ -811,7 +811,7 @@ Project details: license: MIT · topics: csharp, java, javascript, javascript-ap
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design)
-*Signal score 43/65 · ★ 31,373 · HTML · updated 2026-11-23*
+*Signal score 43/65 · ★ 31,376 · HTML · updated 2026-11-23*
 Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent
 Project details: license: MIT · topics: agent-skills, ai-design, animation, claude-code, claude-code-skills, claude-skills, codex, cursor
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -823,7 +823,7 @@ Project details: license: MIT · topics: agent-skill-repository, agent-skills, a
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [agentskills/agentskills](https://github.com/agentskills/agentskills)
-*Signal score 43/65 · ★ 27,796 · Python · updated 2026-11-04*
+*Signal score 43/65 · ★ 27,797 · Python · updated 2026-11-04*
 Specification and documentation for Agent Skills
 Project details: license: Apache-2.0 · topics: agent-skills
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -835,7 +835,7 @@ Project details: license: MIT · topics: mcp, mcp-client, mcp-server, python
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills)
-*Signal score 43/65 · ★ 22,732 · Python · updated 2026-11-18*
+*Signal score 43/65 · ★ 22,733 · Python · updated 2026-11-18*
 数字生命卡兹克开源的 AI Skills 合集 | Agent Skills: leader（帮你定义目标）, neat-freak 洁癖, hv-analysis, khazix-writer & more — Claude Code, Codex & 40+ agents
 Project details: license: MIT · topics: agent-skills, ai-agents, claude, claude-code, codex, developer-tools, llm, skills
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -853,31 +853,31 @@ Project details: license: MIT · topics: ai, aiagent, binary-analysis, ida-plugi
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads)
-*Signal score 42/65 · ★ 11,461 · Python · updated 2026-11-01*
+*Signal score 42/65 · ★ 11,460 · Python · updated 2026-11-01*
 Claude-first paid-media operations skill for Claude Code across 12 ad platforms (Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, X): source-grounded audits, deterministic findings and evidence coverage, versioned…
 Project details: license: MIT · topics: agent-skills, ai, ai-marketing, claude-code, claude-code-skill, google-ads, marketing-automation, meta-ads
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx)
-*Signal score 42/65 · ★ 10,311 · JavaScript · updated 2026-11-13*
+*Signal score 42/65 · ★ 10,314 · JavaScript · updated 2026-11-13*
 244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.
 Project details: license: MIT · topics: agent-skills, animation, canvas, claude-code-plugin, gamedev, pixel-art, sprite-sheet, vfx
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [anthropics/skills](https://github.com/anthropics/skills)
-*Signal score 41/65 · ★ 202,993 · Python · updated 2026-11-16*
+*Signal score 41/65 · ★ 203,000 · Python · updated 2026-11-16*
 Public repository for Agent Skills
 Project details: topics: agent-skills
 Signals: activity: 14/25 · star adoption: 17/20 · fork activity: 7/10 · repository completeness: 3/10
 
 ### [ningzimu/codex-ppt-skill](https://github.com/ningzimu/codex-ppt-skill)
-*Signal score 41/65 · ★ 8,306 · Python · updated 2026-11-16*
+*Signal score 41/65 · ★ 8,309 · Python · updated 2026-11-16*
 GPT-Image-2 PPT Generator Skill for Creating Image-Based PowerPoint Presentations in Codex and Other Skill-Compatible Agents
 Project details: license: MIT · topics: agent-skills, ai-ppt, claude-code, codex, gpt-image-2, powerpoint, ppt, ppt-skill
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill)
-*Signal score 41/65 · ★ 8,232 · HTML · updated 2026-11-13*
+*Signal score 41/65 · ★ 8,235 · HTML · updated 2026-11-13*
 A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.
 Project details: license: MIT · topics: agent-skills, branding, claude, claude-skills, codex, gemini-cli, logo-design, svg
 Signals: activity: 14/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -889,7 +889,7 @@ Project details: license: MIT · topics: claude, claude-mcp, deepseek, deepseek-
 Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)
-*Signal score 40/65 · ★ 28,107 · TypeScript · updated 2026-11-20*
+*Signal score 40/65 · ★ 28,108 · TypeScript · updated 2026-11-20*
 No description provided.
 Project details: license: MIT · topics: agent-skills, claude-skills, codex-skills, openclaw-skills
 Signals: activity: 14/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 7/10
@@ -907,7 +907,7 @@ Project details: topics: agent, agent-skills, automation, claude, clawdbot, code
 Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [htdt/godogen](https://github.com/htdt/godogen)
-*Signal score 40/65 · ★ 7,469 · Python · updated 2026-11-21*
+*Signal score 40/65 · ★ 7,471 · Python · updated 2026-11-21*
 Skills for Claude Code, Codex and Antigravity to build games, and anything else a game engine renders well
 Project details: license: MIT · topics: agent-skills, antigravity, babylonjs, bevy, claude, claude-code, claude-code-skill, codex
 Signals: activity: 14/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -937,7 +937,7 @@ Project details: license: MIT · topics: agent-skills, agentic-ai, ai-agent, ai-
 Signals: activity: 8/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)
-*Signal score 36/65 · ★ 80,755 · Python · updated 2026-09-18*
+*Signal score 36/65 · ★ 80,757 · Python · updated 2026-09-18*
 A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows
 Project details: topics: agent-skills, ai-agents, antigravity, automation, claude, claude-code, codex, composio
 Signals: activity: 8/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 6/10
@@ -955,13 +955,13 @@ Project details: license: MIT · topics: agent-skills, career-planning, claude-c
 Signals: activity: 8/25 · star adoption: 13/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [Ryze-AI-Adgent/open-seo-mcp-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills)
-*Signal score 35/65 · ★ 10,745 · Shell · updated 2026-10-27*
+*Signal score 35/65 · ★ 10,747 · Shell · updated 2026-10-27*
 Free SEO MCP server + open-source SEO and GEO skills for Claude: keyword research, rank tracking, audits, backlinks, AI visibility on your real GSC/GA4/ads data. claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp
 Project details: license: MIT · topics: ai-seo, ai-visibility, backlinks, claude, claude-code, claude-skills, dataforseo, generative-engine-optimization
 Signals: activity: 8/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [irinabuht12-oss/google-ads-meta-ads-mcp](https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp)
-*Signal score 35/65 · ★ 8,386 · Not listed · updated 2026-10-27*
+*Signal score 35/65 · ★ 8,387 · Not listed · updated 2026-10-27*
 Google Ads MCP server + Meta Ads MCP (Facebook Ads MCP) + Google Analytics MCP (GA4) + Search Console in one hosted remote MCP for Claude, ChatGPT, Cursor & n8n: OAuth login, no API keys, approval-gated writes, 7-day free trial. By Ryze AI.
 Project details: license: MIT · topics: advertising, chatgpt, claude, cursor, facebook-ads, facebook-ads-mcp, ga4, google-ads
 Signals: activity: 8/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -973,19 +973,19 @@ Project details: license: MIT · topics: ai, anthropic, cursor, mcp, mcp-server
 Signals: activity: 8/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [mukul975/Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills)
-*Signal score 33/65 · ★ 36,996 · Python · updated 2026-08-31*
+*Signal score 33/65 · ★ 36,998 · Python · updated 2026-08-31*
 817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with Claude Code, GitHub Copilot, Codex CLI, Cursor, Gemini CLI …
 Project details: license: Apache-2.0 · topics: ai-agents, claude-code, cloud-security, cybersecurity, devsecops, ethical-hacking, incident-response, infosec
 Signals: activity: 3/25 · star adoption: 15/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [irinabuht12-oss/marketing-skills](https://github.com/irinabuht12-oss/marketing-skills)
-*Signal score 31/65 · ★ 8,541 · Not listed · updated 2026-10-27*
+*Signal score 31/65 · ★ 8,542 · Not listed · updated 2026-10-27*
 Claude skills for marketing: 49 free marketing skills for Claude Code and claude.ai (Google Ads, Meta Ads, SEO, AI visibility) + the Ryze Google Ads MCP / Meta Ads MCP: claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp
 Project details: topics: ai-visibility, claude-code, claude-desktop, claude-marketing-skills, claude-plugin, claude-skills, claude-skills-for-marketing, cursor
 Signals: activity: 8/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 6/10
 
 ### [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills)
-*Signal score 30/65 · ★ 8,449 · Python · updated 2026-08-26*
+*Signal score 30/65 · ★ 8,451 · Python · updated 2026-08-26*
 AI agent skills for social media research. Outlier posts, comment mining, competitor teardowns, ad libraries & trends across TikTok, Instagram, YouTube, Reddit, X, LinkedIn & more. Powered by ScrapeCreators. Works with Claude Code, Cursor, Codex, Gemini CLI.
 Project details: license: MIT · topics: agent-skills, ai-agents, claude-code, claude-skills, competitor-analysis, content-marketing, cursor, influencer-marketing
 Signals: activity: 3/25 · star adoption: 13/20 · fork activity: 4/10 · repository completeness: 10/10
@@ -1001,19 +1001,19 @@ Signals: activity: 0/25 · star adoption: 13/20 · fork activity: 4/10 · reposi
 Use scanners and testing tools only on systems you own or have explicit permission to assess.
 
 ### [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra)
-*Signal score 57/65 · ★ 101,847 · Java · updated 2026-11-30*
+*Signal score 57/65 · ★ 101,848 · Java · updated 2026-11-30*
 Ghidra is a software reverse engineering (SRE) framework
 Project details: license: Apache-2.0 · topics: disassembler, reverse-engineering, software-analysis
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [usestrix/strix](https://github.com/usestrix/strix)
-*Signal score 57/65 · ★ 78,509 · Python · updated 2026-12-01*
+*Signal score 57/65 · ★ 78,511 · Python · updated 2026-12-01*
 Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.
 Project details: license: Apache-2.0 · topics: agents, ai-hacking, ai-penetration-testing, ai-pentesting, ai-security, artificial-intelligence, bug-bounty, code-quality
 Signals: activity: 25/25 · star adoption: 16/20 · fork activity: 6/10 · repository completeness: 10/10
 
 ### [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
-*Signal score 55/65 · ★ 27,568 · Go · updated 2026-12-01*
+*Signal score 55/65 · ★ 27,599 · Go · updated 2026-12-01*
 ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.
 Project details: license: AGPL-3.0 · topics: ai, ai-agents, artex, autonomous-agents, bug-bounty, docker, golang, linux
 Signals: activity: 25/25 · star adoption: 14/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -1097,7 +1097,7 @@ Project details: license: Apache-2.0 · topics: automation, bruteforce, cve, hac
 Signals: activity: 25/25 · star adoption: 12/20 · fork activity: 5/10 · repository completeness: 10/10
 
 ### [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon)
-*Signal score 51/65 · ★ 52,533 · TypeScript · updated 2026-11-25*
+*Signal score 51/65 · ★ 52,534 · TypeScript · updated 2026-11-25*
 Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.
 Project details: license: AGPL-3.0 · topics: ai-penetration-testing, ai-security, api-security, appsec, ci-cd, cybersecurity, devsecops, ethical-hacking
 Signals: activity: 20/25 · star adoption: 15/20 · fork activity: 6/10 · repository completeness: 10/10
@@ -1163,7 +1163,7 @@ Project details: topics: arkime, cybersecurity, infosec, network-security, netwo
 Signals: activity: 25/25 · star adoption: 11/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [MobSF/Mobile-Security-Framework-MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF)
-*Signal score 49/65 · ★ 22,398 · Python · updated 2026-11-25*
+*Signal score 49/65 · ★ 22,399 · Python · updated 2026-11-25*
 Mobile Security Framework (MobSF) is an automated, all-in-one mobile application (Android/iOS/Windows) pen-testing, malware analysis and security assessment framework capable of performing static and dynamic analysis.
 Project details: license: GPL-3.0 · topics: android-security, api-testing, apk, cwe, devsecops, dynamic-analysis, ios-security, malware-analysis
 Signals: activity: 20/25 · star adoption: 14/20 · fork activity: 5/10 · repository completeness: 10/10
@@ -1241,7 +1241,7 @@ Project details: license: MIT · topics: appsec, cve, cve-scanning, cybersecurit
 Signals: activity: 25/25 · star adoption: 9/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [scottsturrock/open-suite](https://github.com/scottsturrock/open-suite)
-*Signal score 47/65 · ★ 1,061 · Java · updated 2026-12-01*
+*Signal score 47/65 · ★ 1,083 · Java · updated 2026-12-01*
 A free, open-source alternative to Burp Suite: an intercepting proxy and web app security testing suite with Repeater, Intruder, Collaborator and a built-in OWASP ZAP scanner. Linux, AGPL-3.0.
 Project details: license: AGPL-3.0 · topics: application-security, appsec, bug-bounty, burp-alternative, burp-suite, dast, http-proxy, infosec
 Signals: activity: 25/25 · star adoption: 10/20 · fork activity: 2/10 · repository completeness: 10/10
@@ -1271,7 +1271,7 @@ Project details: license: MIT · topics: cybersecurity, cybersecurity-tools, ema
 Signals: activity: 20/25 · star adoption: 12/20 · fork activity: 4/10 · repository completeness: 10/10
 
 ### [CycloneDX/cyclonedx-python](https://github.com/CycloneDX/cyclonedx-python)
-*Signal score 46/65 · ★ 410 · Python · updated 2026-11-30*
+*Signal score 46/65 · ★ 410 · Python · updated 2026-12-01*
 CycloneDX Software Bill of Materials (SBOM) generator for Python projects and environments
 Project details: license: Apache-2.0 · topics: bill-of-materials, bom, conda, cyclonedx, environment, hacktoberfest, owasp, package-url
 Signals: activity: 25/25 · star adoption: 8/20 · fork activity: 3/10 · repository completeness: 10/10
@@ -1506,20 +1506,20 @@ Signals: activity: 0/25 · star adoption: 12/20 · fork activity: 4/10 · reposi
 
 ## Highest-scoring repository signals
 
-1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 485,394 stars
-2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,490 stars
-3. [affaan-m/ECC](https://github.com/affaan-m/ECC) — **60/65** · 313,993 stars
-4. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,697 stars
+1. [morluto/rea](https://github.com/morluto/rea) — **61/65** · 485,417 stars
+2. [openclaw/openclaw](https://github.com/openclaw/openclaw) — **60/65** · 395,493 stars
+3. [affaan-m/ECC](https://github.com/affaan-m/ECC) — **60/65** · 314,005 stars
+4. [n8n-io/n8n](https://github.com/n8n-io/n8n) — **59/65** · 212,703 stars
 5. [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) — **59/65** · 188,239 stars
-6. [f/prompts.chat](https://github.com/f/prompts.chat) — **59/65** · 179,001 stars
-7. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 214,071 stars
-8. [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) — **58/65** · 155,633 stars
+6. [f/prompts.chat](https://github.com/f/prompts.chat) — **59/65** · 179,002 stars
+7. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — **58/65** · 214,082 stars
+8. [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) — **58/65** · 155,648 stars
 9. [browser-use/browser-use](https://github.com/browser-use/browser-use) — **57/65** · 122,465 stars
-10. [tt-a1i/archify](https://github.com/tt-a1i/archify) — **57/65** · 101,978 stars
+10. [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) — **57/65** · 121,177 stars
 
 ---
 
-**Collected:** 238 unique items · **Sources unavailable:** 0
+**Collected:** 239 unique items · **Sources unavailable:** 0
 
 ## How to evaluate a discovery
 1. Developers: inspect the documentation, license, maintenance, and integration fit.
