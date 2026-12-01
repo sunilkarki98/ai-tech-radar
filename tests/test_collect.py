@@ -498,6 +498,10 @@ documented in the full README for users who want to explore them.
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["title"], "example/tiny-llm")
         self.assertIn("inference", result[0]["ai_relevance_evidence"])
+        summary = result[0]["ai_relevance_filter_summary"]
+        self.assertEqual(summary["candidates_checked"], 2)
+        self.assertEqual(summary["rejected_candidates"], 1)
+        self.assertIn("No concrete AI capability found", next(iter(summary["rejection_reasons"])))
 
     @patch("scripts.collect.get_json")
     def test_emerging_ai_query_includes_small_repositories(self, mocked_get_json):
