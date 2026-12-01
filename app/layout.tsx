@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Tech Radar",
     description:
-      "Find technology worth paying attention to. Skip the noise.",
+      "A free technology discovery tool for developers, startup founders and technology creators.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0e12",
-  colorScheme: "dark",
+  themeColor: "#f4f6f2",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
