@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Collect public AI/developer discoveries without paid APIs or API keys."""
 from datetime import datetime, timedelta, timezone
+import base64
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -209,6 +210,69 @@ def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
     value = re.sub(r"\s+", " ", value).strip()
     return value[:limit] + ("…" if len(value) > limit else "")
+
+
+
+def extract_readme_summary(markdown, limit=520):
+    """Extract a concise, source-authored overview from a project's README."""
+    if not isinstance(markdown, str) or not markdown.strip():
+        return None
+
+    text = re.sub(r"(?s)<!--.*?-->", " ", markdown)
+    text = re.sub(r"(?m)^\s*\[[^\]]+\]:.*$", " ", text)
+    text = re.sub(r"(?is)<(script|style|svg|picture)\b.*?</\1\s*>", " ", text)
+    text = re.sub(r"(?is)<img\b[^>]*>", " ", text)
+
+    paragraphs = re.split(r"\n\s*\n", text)
+    selected = []
+    for paragraph in paragraphs:
+        paragraph = paragraph.strip()
+        if not paragraph or paragraph.startswith("```"):
+            continue
+        if paragraph.startswith(("#", "|", ">", "<", "---")):
+            continue
+        if re.match(r"^\s*[-*+]\s*\[[ xX]\]", paragraph):
+            continue
+
+        paragraph = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", paragraph)
+        paragraph = re.sub(r"!?\[([^\]]*)\]\[[^]]*\]", r"\1", paragraph)
+        paragraph = re.sub(r"<https?://[^>]+>", " ", paragraph)
+        paragraph = re.sub(r"https?://\S+", " ", paragraph)
+        paragraph = re.sub(r"[\*_~`]+", "", paragraph)
+        paragraph = re.sub(r"(?m)^\s*[-*+]\s+", "", paragraph)
+        paragraph = clean(paragraph, limit)
+
+        if len(paragraph) < 55:
+            continue
+        if paragraph.lower() in {"welcome to the project", "coming soon", "work in progress"}:
+            continue
+
+        selected.append(paragraph)
+        if sum(len(value) for value in selected) >= limit or len(selected) >= 2:
+            break
+
+    if not selected:
+        return None
+    summary = " ".join(selected)
+    return clean(summary, limit)
+
+
+def github_readme_summary(full_name):
+    """Fetch a repository README and extract its opening, maintainer-written overview."""
+    if not isinstance(full_name, str) or not re.fullmatch(r"[^/]+/[^/]+", full_name):
+        return None
+
+    try:
+        data = get_json(f"https://api.github.com/repos/{full_name}/readme")
+        content = data.get("content") if isinstance(data, dict) else None
+        encoding = data.get("encoding") if isinstance(data, dict) else None
+        if not isinstance(content, str) or encoding != "base64":
+            return None
+        markdown = base64.b64decode(content).decode("utf-8", errors="replace")
+        return extract_readme_summary(markdown)
+    except Exception:
+        # README enrichment is optional; never drop a discovery when it fails.
+        return None
 
 
 def repo_signal_score(item, now=None):
@@ -534,8 +598,16 @@ def main():
         reverse=True,
     )
 
-    # Release history is an optional second-stage evidence lookup. Limit it to the
-    # leading repository candidates to avoid creating unnecessary API traffic.
+    # README enrichment adds a practical, maintainer-written explanation to
+    # leading projects. It is source text, not an AI-generated product claim.
+    # Limit lookups to control API usage; original descriptions remain as fallback.
+    for item in ranked_repos[:30]:
+        summary = github_readme_summary(item.get("title"))
+        if summary:
+            item["readme_summary"] = summary
+        item["audience_evidence"] = build_audience_evidence(item)
+
+    # Release history is an optional second-stage evidence lookup.
     for item in ranked_repos[:15]:
         item.update(github_latest_release(item.get("title")))
         item["audience_evidence"] = build_audience_evidence(item)
