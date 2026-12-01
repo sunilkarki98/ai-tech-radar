@@ -180,6 +180,7 @@ class CollectorHelpersTests(unittest.TestCase):
         self.assertEqual(result["release_lookup_status"], "found")
         self.assertEqual(result["latest_release_tag"], "v2.1.0")
         self.assertEqual(result["latest_release_published_at"], "2026-11-30T10:00:00Z")
+        self.assertIsInstance(result["latest_release_age_days"], int)
 
     @patch("scripts.collect.get_json")
     def test_latest_release_404_is_reported_as_no_published_release(self, mocked_get_json):
