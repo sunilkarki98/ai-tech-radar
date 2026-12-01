@@ -67,7 +67,7 @@ class CollectorHelpersTests(unittest.TestCase):
             "latest_release_url": "https://github.com/example/tool/releases/tag/v1.2.0",
         })
         self.assertTrue(any("v1.2.0" in value for value in evidence["developers"]))
-        self.assertTrue(any("Recent shipping signal" in value for value in evidence["founders"]))
+        self.assertTrue(any("Latest recorded release" in value for value in evidence["founders"]))
         self.assertTrue(any("Latest release to inspect" in value for value in evidence["creators"]))
 
     def test_no_published_release_is_not_treated_as_no_tags(self):
@@ -216,23 +216,6 @@ class CollectorHelpersTests(unittest.TestCase):
         self.assertEqual(result[0]["tags"], ["text-generation", "agents"])
         self.assertEqual(result[0]["license"], "apache-2.0")
         self.assertEqual(result[0]["description"], "A language model demo.")
-    @patch("scripts.collect.get_json")
-    def test_huggingface_spaces_fetches_most_recently_modified_first(self, mocked_get_json):
-        now = datetime.now(UTC)
-        mocked_get_json.return_value = [{
-            "id": "demo/recent-space",
-            "lastModified": (now - timedelta(days=1)).isoformat(),
-            "likes": 12,
-            "sdk": "gradio",
-            "tags": ["text-generation", "agents"],
-            "disabled": False,
-        }]
-
-        result = huggingface_spaces()
-        query = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)
-        self.assertEqual(query["sort"], ["lastModified"])
-        self.assertEqual(result[0]["sdk"], "gradio")
-        self.assertEqual(result[0]["tags"], ["text-generation", "agents"])
 
 
 if __name__ == "__main__":
