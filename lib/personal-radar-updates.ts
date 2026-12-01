@@ -74,14 +74,20 @@ export function detectSavedProjectUpdates(
   }
 
   const previousPush = previous.pushed_at ? Date.parse(previous.pushed_at) : NaN;
-  const currentPush = current.pushed_at ? Date.parse(current.pushed_at) : NaN;
-  if (Number.isFinite(previousPush) && Number.isFinite(currentPush) && currentPush > previousPush) {
+  const currentPushedAt = current.pushed_at;
+  const currentPush = currentPushedAt ? Date.parse(currentPushedAt) : NaN;
+  if (
+    currentPushedAt &&
+    Number.isFinite(previousPush) &&
+    Number.isFinite(currentPush) &&
+    currentPush > previousPush
+  ) {
     updates.push({
-      id: `${current.url}::activity::${current.pushed_at}`,
+      id: `${current.url}::activity::${currentPushedAt}`,
       kind: "activity",
       item: current,
-      message: `New repository activity was recorded on ${current.pushed_at.slice(0, 10)}.`,
-      occurredAt: current.pushed_at,
+      message: `New repository activity was recorded on ${currentPushedAt.slice(0, 10)}.`,
+      occurredAt: currentPushedAt,
       linkUrl: current.url,
     });
   }
