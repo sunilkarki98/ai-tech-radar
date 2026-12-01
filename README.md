@@ -54,7 +54,7 @@ The folders have separate responsibilities: `app/` owns routes, `components/` ow
 
 Requirements:
 - Node.js 20.9 or newer
-- npm (or another compatible package manager)
+- pnpm 12.25.1 (pinned in `package.json`)
 - Python 3.10 or newer for the collector only
 
 Install and start the Next.js app from the repository root:
@@ -86,8 +86,11 @@ Public sources:
 
 GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and supports manual runs. Each successful collection updates:
 - `reports/YYYY-MM-DD.md`
+- `reports/snapshots/YYYY-MM-DD.json` (historical machine-readable snapshot)
 - `reports/latest.md`
 - `reports/latest.json`
+
+The dated JSON snapshots preserve daily stars, forks, releases, and metadata so future trend comparisons can be based on observed changes rather than a one-day ranking.
 
 The latest report currently contains unique discoveries from the configured source queries. The web application reads the published JSON; the collector remains the source of truth.
 
