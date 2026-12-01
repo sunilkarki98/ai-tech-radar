@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "date": "2026-12-01",
-  "collected_at": "2026-12-01T08:17:56.035596+00:00",
-  "total": 62,
+  "collected_at": "2026-12-01T08:19:32.817196+00:00",
+  "total": 64,
   "sources_unavailable": [],
   "score_max": 65,
   "top_discoveries": [
@@ -25,9 +25,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 485258,
+      "stars": 485263,
       "forks": 117633,
-      "watchers": 485258,
+      "watchers": 485263,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -61,7 +61,7 @@
       "created_at": "2026-04-14T00:51:32Z",
       "pushed_at": "2026-12-01T06:55:35Z",
       "default_branch": "main",
-      "meta": "★ 485,258 · TypeScript · updated 2026-12-01",
+      "meta": "★ 485,263 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -71,7 +71,7 @@
           "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
         ],
         "founders": [
-          "Community signals: 485,258 stars and 117,633 forks",
+          "Community signals: 485,263 stars and 117,633 forks",
           "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
@@ -138,7 +138,7 @@
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T08:15:58Z",
+      "pushed_at": "2026-12-01T08:19:17Z",
       "default_branch": "main",
       "meta": "★ 395,485 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -197,9 +197,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 313916,
+      "stars": 313917,
       "forks": 46073,
-      "watchers": 313916,
+      "watchers": 313917,
       "language": "JavaScript",
       "license": "MIT",
       "topics": [
@@ -221,7 +221,7 @@
       "created_at": "2026-01-18T00:51:51Z",
       "pushed_at": "2026-11-30T04:56:54Z",
       "default_branch": "main",
-      "meta": "★ 313,916 · JavaScript · updated 2026-11-30",
+      "meta": "★ 313,917 · JavaScript · updated 2026-11-30",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "audience_evidence": {
@@ -233,7 +233,7 @@
           "Latest published release: v2.2.3 (2026-10-01, 60 days ago)"
         ],
         "founders": [
-          "Community signals: 313,916 stars and 46,073 forks",
+          "Community signals: 313,917 stars and 46,073 forks",
           "Explore adjacent areas: ai-agents, anthropic, claude, claude-code, developer-tools, llm",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.2.3 published 2026-10-01 (60 days ago); inspect what changed",
@@ -309,7 +309,7 @@
       "created": "2019-06-22",
       "updated": "2026-12-01",
       "created_at": "2019-06-22T09:24:21Z",
-      "pushed_at": "2026-12-01T08:16:08Z",
+      "pushed_at": "2026-12-01T08:18:56Z",
       "default_branch": "master",
       "meta": "★ 212,676 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -318,13 +318,13 @@
           "License: not listed in the collected data; verify before use",
           "Latest activity date: 2026-12-01",
           "Open issues and pull requests: 1360",
-          "Latest published release: n8n@2.49.9 (2026-11-30, 0 days ago)"
+          "Latest published release: n8n@2.49.9 (2026-11-30, 1 days ago)"
         ],
         "founders": [
           "Community signals: 212,676 stars and 61,715 forks",
           "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: n8n@2.49.9 published 2026-11-30 (0 days ago); inspect what changed",
+          "Latest recorded release: n8n@2.49.9 published 2026-11-30 (1 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
@@ -344,7 +344,7 @@
       "release_lookup_status": "found",
       "latest_release_tag": "n8n@2.49.9",
       "latest_release_published_at": "2026-11-30T08:18:25Z",
-      "latest_release_age_days": 0,
+      "latest_release_age_days": 1,
       "latest_release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.49.9",
       "latest_release_prerelease": false
     },
@@ -533,9 +533,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 214000,
+      "stars": 214002,
       "forks": 11388,
-      "watchers": 214000,
+      "watchers": 214002,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -568,7 +568,7 @@
       "created_at": "2024-04-15T21:02:29Z",
       "pushed_at": "2026-12-01T07:24:43Z",
       "default_branch": "main",
-      "meta": "★ 214,000 · TypeScript · updated 2026-12-01",
+      "meta": "★ 214,002 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -578,7 +578,7 @@
           "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
         ],
         "founders": [
-          "Community signals: 214,000 stars and 11,388 forks",
+          "Community signals: 214,002 stars and 11,388 forks",
           "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -624,9 +624,9 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 336618,
-      "forks": 28364,
-      "watchers": 336618,
+      "stars": 336619,
+      "forks": 28365,
+      "watchers": 336619,
       "language": "Shell",
       "license": "MIT",
       "topics": [],
@@ -639,7 +639,7 @@
       "created_at": "2026-02-03T11:15:53Z",
       "pushed_at": "2026-11-30T22:42:24Z",
       "default_branch": "main",
-      "meta": "★ 336,618 · Shell · updated 2026-11-30",
+      "meta": "★ 336,619 · Shell · updated 2026-11-30",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "audience_evidence": {
@@ -651,7 +651,7 @@
           "Latest published release: v1.3.2 (2026-10-29, 32 days ago)"
         ],
         "founders": [
-          "Community signals: 336,618 stars and 28,364 forks",
+          "Community signals: 336,619 stars and 28,365 forks",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v1.3.2 published 2026-10-29 (32 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -956,9 +956,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 5915,
+          "stars": 5916,
           "forks": 425,
-          "watchers": 5915,
+          "watchers": 5916,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -992,7 +992,7 @@
           "created_at": "2026-11-10T17:54:07Z",
           "pushed_at": "2026-11-26T23:12:00Z",
           "default_branch": "main",
-          "meta": "★ 5,915 · TypeScript · updated 2026-11-26",
+          "meta": "★ 5,916 · TypeScript · updated 2026-11-26",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -1001,7 +1001,7 @@
               "Open issues and pull requests: 2"
             ],
             "founders": [
-              "Community signals: 5,915 stars and 425 forks",
+              "Community signals: 5,916 stars and 425 forks",
               "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -1423,70 +1423,129 @@
       "name": "Emerging AI projects (1–500 stars, active in the last 30 days)",
       "items": [
         {
-          "title": "polylint/uncomment",
-          "url": "https://github.com/polylint/uncomment",
-          "description": "Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tree-sitter. CLI, GitHub Action, pre-commit hooks and agent plugins.",
+          "title": "songshikang0111/awesome-REA-cases",
+          "url": "https://github.com/songshikang0111/awesome-REA-cases",
+          "description": "A curated collection of REA and AI-assisted reverse engineering cases, projects, and ideas. Updated every four hours.",
           "category": "Emerging AI projects (1–500 stars)",
-          "score": 44,
+          "score": 47,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 9/20",
+            "fork activity: 3/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 9,
+            "fork_activity": 3,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 481,
+          "forks": 75,
+          "watchers": 481,
+          "language": "Python",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "awesome-list",
+            "rea",
+            "reverse-engineering"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 3,
+          "homepage": null,
+          "created": "2026-10-12",
+          "updated": "2026-12-01",
+          "created_at": "2026-10-12T04:52:44Z",
+          "pushed_at": "2026-12-01T08:18:41Z",
+          "default_branch": "main",
+          "meta": "★ 481 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 3"
+            ],
+            "founders": [
+              "Community signals: 481 stars and 75 forks",
+              "Explore adjacent areas: ai, awesome-list, rea, reverse-engineering",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: A curated collection of REA and AI-assisted reverse engineering cases, projects, and ideas. Updated every four hours.",
+              "Primary source: https://github.com/songshikang0111/awesome-REA-cases",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "categories": [
+            "Emerging AI projects (1–500 stars)",
+            "Recently active projects"
+          ]
+        },
+        {
+          "title": "tolkonepiu/best-of-mcp-servers",
+          "url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+          "description": "🏆 A ranked list of MCP servers. Updated weekly.",
+          "category": "Emerging AI projects (1–500 stars)",
+          "score": 46,
           "signals": [
             "activity: 25/25",
             "star adoption: 7/20",
-            "fork activity: 2/10",
+            "fork activity: 4/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
             "adoption": 7,
-            "fork_activity": 2,
+            "fork_activity": 4,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 145,
-          "forks": 13,
-          "watchers": 145,
-          "language": "Rust",
-          "license": "MIT",
+          "stars": 200,
+          "forks": 551,
+          "watchers": 200,
+          "language": "Not listed",
+          "license": "CC-BY-SA-4.0",
           "topics": [
-            "agentic-coding",
             "ai",
-            "ai-agents",
-            "cli",
-            "code-quality",
-            "comments",
-            "developer-tools",
-            "linter",
-            "polylint",
-            "python",
-            "rust",
-            "tree-sitter"
+            "awesome",
+            "awesome-list",
+            "best-of",
+            "best-of-list",
+            "collection",
+            "lists",
+            "mcp",
+            "mcp-server"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 4,
-          "homepage": "https://github.com/polylint/uncomment#readme",
-          "created": "2025-03-05",
+          "open_issues_count": 12,
+          "homepage": null,
+          "created": "2025-08-01",
           "updated": "2026-12-01",
-          "created_at": "2025-03-05T06:11:12Z",
-          "pushed_at": "2026-12-01T08:16:22Z",
+          "created_at": "2025-08-01T20:32:12Z",
+          "pushed_at": "2026-12-01T08:18:27Z",
           "default_branch": "main",
-          "meta": "★ 145 · Rust · updated 2026-12-01",
+          "meta": "★ 200 · Not listed · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: Rust",
-              "License: MIT",
+              "Primary language: Not listed",
+              "License: CC-BY-SA-4.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 4"
+              "Open issues and pull requests: 12"
             ],
             "founders": [
-              "Community signals: 145 stars and 13 forks",
-              "Explore adjacent areas: agentic-coding, ai, ai-agents, cli, code-quality, comments",
-              "Project homepage is available; investigate product positioning and alternatives",
+              "Community signals: 200 stars and 551 forks",
+              "Explore adjacent areas: ai, awesome, awesome-list, best-of, best-of-list, collection",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tree-sitter. CLI, GitHub Action, pre-commit hooks and agent plugins.",
-              "Primary source: https://github.com/polylint/uncomment",
-              "Project/demo homepage: https://github.com/polylint/uncomment#readme",
+              "Research starting point: 🏆 A ranked list of MCP servers. Updated weekly.",
+              "Primary source: https://github.com/tolkonepiu/best-of-mcp-servers",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
@@ -1497,78 +1556,63 @@
           ]
         },
         {
-          "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+          "title": "waynesutton/clawsync",
+          "url": "https://github.com/waynesutton/clawsync",
+          "description": "ClawSync, OpenClaw for the cloud. Deploy an open source personal AI agent with chat UI, skills system, MCP support, and multi-model routing. Built on Convex.",
           "category": "Emerging AI projects (1–500 stars)",
-          "score": 42,
+          "score": 43,
           "signals": [
             "activity: 25/25",
             "star adoption: 6/20",
-            "fork activity: 1/10",
+            "fork activity: 2/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
             "adoption": 6,
-            "fork_activity": 1,
+            "fork_activity": 2,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 94,
-          "forks": 3,
-          "watchers": 94,
-          "language": "HTML",
-          "license": null,
+          "stars": 71,
+          "forks": 18,
+          "watchers": 71,
+          "language": "TypeScript",
+          "license": "MIT",
           "topics": [
-            "2027",
             "ai",
-            "applications",
-            "college",
-            "data",
-            "data-analyst",
-            "data-science",
-            "early-career",
-            "hiring",
-            "intern",
-            "job-search",
-            "jobboard",
-            "jobs",
-            "jobs-2027",
-            "junior",
-            "machine-learning",
-            "new-grad",
-            "new-grad-jobs",
-            "newgrad",
-            "quant"
+            "ai-agents",
+            "convex",
+            "openclaw",
+            "real-time"
           ],
           "archived": false,
           "disabled": false,
           "open_issues_count": 0,
-          "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-          "created": "2025-08-13",
+          "homepage": "https://clawsync.dev/",
+          "created": "2026-02-07",
           "updated": "2026-12-01",
-          "created_at": "2025-08-13T19:44:57Z",
-          "pushed_at": "2026-12-01T08:13:53Z",
+          "created_at": "2026-02-07T21:38:40Z",
+          "pushed_at": "2026-12-01T08:18:51Z",
           "default_branch": "main",
-          "meta": "★ 94 · HTML · updated 2026-12-01",
+          "meta": "★ 71 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: HTML",
-              "License: not listed in the collected data; verify before use",
+              "Primary language: TypeScript",
+              "License: MIT",
               "Latest activity date: 2026-12-01",
               "Open issues and pull requests: 0"
             ],
             "founders": [
-              "Community signals: 94 stars and 3 forks",
-              "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
+              "Community signals: 71 stars and 18 forks",
+              "Explore adjacent areas: ai, ai-agents, convex, openclaw, real-time",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-              "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-              "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+              "Research starting point: ClawSync, OpenClaw for the cloud. Deploy an open source personal AI agent with chat UI, skills system, MCP support, and multi-model routing. Built on Convex.",
+              "Primary source: https://github.com/waynesutton/clawsync",
+              "Project/demo homepage: https://clawsync.dev/",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
@@ -1579,73 +1623,74 @@
           ]
         },
         {
-          "title": "DGouron/review-flow",
-          "url": "https://github.com/DGouron/review-flow",
-          "description": "Automated AI code reviews powered — webhook-driven, real-time dashboard, MCP integration, smart queue with deduplication, multi-agent audits, and iterative follow-up reviews for GitLab MRs and GitHub PRs",
+          "title": "chrisgleissner/c64bridge",
+          "url": "https://github.com/chrisgleissner/c64bridge",
+          "description": "MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
           "category": "Emerging AI projects (1–500 stars)",
-          "score": 41,
+          "score": 42,
           "signals": [
             "activity: 25/25",
             "star adoption: 5/20",
-            "fork activity: 1/10",
+            "fork activity: 2/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
             "adoption": 5,
-            "fork_activity": 1,
+            "fork_activity": 2,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 45,
-          "forks": 5,
-          "watchers": 45,
-          "language": "TypeScript",
-          "license": "MIT",
+          "stars": 51,
+          "forks": 12,
+          "watchers": 51,
+          "language": "JavaScript",
+          "license": "GPL-2.0",
           "topics": [
+            "6510-assembly",
             "ai",
-            "automation",
+            "basic-programming",
+            "c64",
+            "c64u",
+            "c64ultimate",
             "claude",
-            "clean-architecture",
-            "code-review",
-            "dashboard",
-            "github",
-            "gitlab",
+            "codex",
+            "commodore",
+            "commodore-64",
+            "developer-tools",
+            "game-development",
+            "llm",
             "mcp",
-            "merge-request",
-            "model-context-protocol",
-            "pull-request",
-            "real-time",
-            "typescript",
-            "webhook"
+            "mcp-server",
+            "music",
+            "retrocomputing",
+            "sid"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 16,
-          "homepage": "https://dgouron.github.io/review-flow",
-          "created": "2026-01-30",
+          "open_issues_count": 5,
+          "homepage": null,
+          "created": "2025-10-20",
           "updated": "2026-12-01",
-          "created_at": "2026-01-30T17:55:19Z",
-          "pushed_at": "2026-12-01T08:16:29Z",
-          "default_branch": "master",
-          "meta": "★ 45 · TypeScript · updated 2026-12-01",
+          "created_at": "2025-10-20T11:50:22Z",
+          "pushed_at": "2026-12-01T08:19:29Z",
+          "default_branch": "main",
+          "meta": "★ 51 · JavaScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: TypeScript",
-              "License: MIT",
+              "Primary language: JavaScript",
+              "License: GPL-2.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 16"
+              "Open issues and pull requests: 5"
             ],
             "founders": [
-              "Community signals: 45 stars and 5 forks",
-              "Explore adjacent areas: ai, automation, claude, clean-architecture, code-review, dashboard",
-              "Project homepage is available; investigate product positioning and alternatives",
+              "Community signals: 51 stars and 12 forks",
+              "Explore adjacent areas: 6510-assembly, ai, basic-programming, c64, c64u, c64ultimate",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Automated AI code reviews powered — webhook-driven, real-time dashboard, MCP integration, smart queue with deduplication, multi-agent audits, and iterative follow-up reviews for Gi…",
-              "Primary source: https://github.com/DGouron/review-flow",
-              "Project/demo homepage: https://dgouron.github.io/review-flow",
+              "Research starting point: MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
+              "Primary source: https://github.com/chrisgleissner/c64bridge",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
@@ -1703,12 +1748,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 65,
+          "open_issues_count": 67,
           "homepage": "http://kunji.iamsuraj.me",
           "created": "2026-11-02",
           "updated": "2026-12-01",
           "created_at": "2026-11-02T17:50:18Z",
-          "pushed_at": "2026-12-01T08:16:47Z",
+          "pushed_at": "2026-12-01T08:19:18Z",
           "default_branch": "main",
           "meta": "★ 6 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -1716,7 +1761,7 @@
               "Primary language: Python",
               "License: Apache-2.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 65"
+              "Open issues and pull requests: 67"
             ],
             "founders": [
               "Community signals: 6 stars and 7 forks",
@@ -1732,6 +1777,76 @@
               "Test the workflow and verify claims before publishing"
             ]
           }
+        },
+        {
+          "title": "andreapollastri/larapilot",
+          "url": "https://github.com/andreapollastri/larapilot",
+          "description": "Laravel spec-driven workflow",
+          "category": "Emerging AI projects (1–500 stars)",
+          "score": 38,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 5/20",
+            "fork activity: 1/10",
+            "repository completeness: 7/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 5,
+            "fork_activity": 1,
+            "completeness": 7,
+            "penalty": 0
+          },
+          "stars": 26,
+          "forks": 2,
+          "watchers": 26,
+          "language": "HTML",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "automation",
+            "boost",
+            "laravel",
+            "mcp",
+            "mockup",
+            "product-development",
+            "productivity",
+            "spec-driven-development",
+            "specifications"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 0,
+          "homepage": null,
+          "created": "2026-07-08",
+          "updated": "2026-12-01",
+          "created_at": "2026-07-08T13:22:03Z",
+          "pushed_at": "2026-12-01T08:19:19Z",
+          "default_branch": "main",
+          "meta": "★ 26 · HTML · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: HTML",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 0"
+            ],
+            "founders": [
+              "Community signals: 26 stars and 2 forks",
+              "Explore adjacent areas: ai, automation, boost, laravel, mcp, mockup",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Laravel spec-driven workflow",
+              "Primary source: https://github.com/andreapollastri/larapilot",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "categories": [
+            "Emerging AI projects (1–500 stars)",
+            "Recently active projects"
+          ]
         },
         {
           "title": "pisces19860207/zhengdao",
@@ -1808,148 +1923,6 @@
           }
         },
         {
-          "title": "Ripwords/ai-trip",
-          "url": "https://github.com/Ripwords/ai-trip",
-          "description": "AI travel planner that builds structured, editable itineraries — every place verified against Google Maps, never invented. Nuxt 4 · Drizzle · Vercel AI SDK.",
-          "category": "Emerging AI projects (1–500 stars)",
-          "score": 37,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 2/20",
-            "fork activity: 0/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 2,
-            "fork_activity": 0,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 2,
-          "forks": 0,
-          "watchers": 2,
-          "language": "TypeScript",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "better-auth",
-            "bun",
-            "deepseek",
-            "drizzle-orm",
-            "fullstack",
-            "gemini",
-            "google-maps",
-            "google-places-api",
-            "itinerary",
-            "nuxt",
-            "postgresql",
-            "pwa",
-            "tailwindcss",
-            "threejs",
-            "travel-planner",
-            "trip-planning",
-            "typescript",
-            "vercel-ai-sdk",
-            "vue"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 9,
-          "homepage": "https://www.plantrip.my",
-          "created": "2026-03-22",
-          "updated": "2026-12-01",
-          "created_at": "2026-03-22T12:10:01Z",
-          "pushed_at": "2026-12-01T08:14:01Z",
-          "default_branch": "master",
-          "meta": "★ 2 · TypeScript · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: TypeScript",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 9"
-            ],
-            "founders": [
-              "Community signals: 2 stars and 0 forks",
-              "Explore adjacent areas: ai, better-auth, bun, deepseek, drizzle-orm, fullstack",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: AI travel planner that builds structured, editable itineraries — every place verified against Google Maps, never invented. Nuxt 4 · Drizzle · Vercel AI SDK.",
-              "Primary source: https://github.com/Ripwords/ai-trip",
-              "Project/demo homepage: https://www.plantrip.my",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          }
-        },
-        {
-          "title": "qqsis1/ai-senses-kit",
-          "url": "https://github.com/qqsis1/ai-senses-kit",
-          "description": "给 AI 装感官与手艺的实操笔记：本地听觉、短片流水线、可对质的记忆账本、插件合并的坑。方法与判据，不含个人经历。",
-          "category": "Emerging AI projects (1–500 stars)",
-          "score": 36,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 1/20",
-            "fork activity: 0/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 1,
-            "fork_activity": 0,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 1,
-          "forks": 0,
-          "watchers": 1,
-          "language": "JavaScript",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "audio-analysis",
-            "ffmpeg",
-            "harness",
-            "memory",
-            "text-to-speech",
-            "video-editing",
-            "whisper"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": null,
-          "created": "2026-11-17",
-          "updated": "2026-12-01",
-          "created_at": "2026-11-17T10:57:58Z",
-          "pushed_at": "2026-12-01T08:14:16Z",
-          "default_branch": "main",
-          "meta": "★ 1 · JavaScript · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: JavaScript",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0"
-            ],
-            "founders": [
-              "Community signals: 1 stars and 0 forks",
-              "Explore adjacent areas: ai, audio-analysis, ffmpeg, harness, memory, text-to-speech",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: 给 AI 装感官与手艺的实操笔记：本地听觉、短片流水线、可对质的记忆账本、插件合并的坑。方法与判据，不含个人经历。",
-              "Primary source: https://github.com/qqsis1/ai-senses-kit",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          }
-        },
-        {
           "title": "securezeron/cve_reports",
           "url": "https://github.com/securezeron/cve_reports",
           "description": "An AI-powered overview of CVEs",
@@ -1986,7 +1959,7 @@
           "created": "2024-09-06",
           "updated": "2026-12-01",
           "created_at": "2024-09-06T03:50:26Z",
-          "pushed_at": "2026-12-01T08:17:53Z",
+          "pushed_at": "2026-12-01T08:19:22Z",
           "default_branch": "master",
           "meta": "★ 4 · Not listed · updated 2026-12-01",
           "audience_evidence": {
@@ -2035,9 +2008,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 485258,
+          "stars": 485263,
           "forks": 117633,
-          "watchers": 485258,
+          "watchers": 485263,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2071,7 +2044,7 @@
           "created_at": "2026-04-14T00:51:32Z",
           "pushed_at": "2026-12-01T06:55:35Z",
           "default_branch": "main",
-          "meta": "★ 485,258 · TypeScript · updated 2026-12-01",
+          "meta": "★ 485,263 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -2081,7 +2054,7 @@
               "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
             ],
             "founders": [
-              "Community signals: 485,258 stars and 117,633 forks",
+              "Community signals: 485,263 stars and 117,633 forks",
               "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
@@ -2148,7 +2121,7 @@
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T08:15:58Z",
+          "pushed_at": "2026-12-01T08:19:17Z",
           "default_branch": "main",
           "meta": "★ 395,485 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -2241,7 +2214,7 @@
           "created": "2019-06-22",
           "updated": "2026-12-01",
           "created_at": "2019-06-22T09:24:21Z",
-          "pushed_at": "2026-12-01T08:16:08Z",
+          "pushed_at": "2026-12-01T08:18:56Z",
           "default_branch": "master",
           "meta": "★ 212,676 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -2250,13 +2223,13 @@
               "License: not listed in the collected data; verify before use",
               "Latest activity date: 2026-12-01",
               "Open issues and pull requests: 1360",
-              "Latest published release: n8n@2.49.9 (2026-11-30, 0 days ago)"
+              "Latest published release: n8n@2.49.9 (2026-11-30, 1 days ago)"
             ],
             "founders": [
               "Community signals: 212,676 stars and 61,715 forks",
               "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
               "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: n8n@2.49.9 published 2026-11-30 (0 days ago); inspect what changed",
+              "Latest recorded release: n8n@2.49.9 published 2026-11-30 (1 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
@@ -2276,7 +2249,7 @@
           "release_lookup_status": "found",
           "latest_release_tag": "n8n@2.49.9",
           "latest_release_published_at": "2026-11-30T08:18:25Z",
-          "latest_release_age_days": 0,
+          "latest_release_age_days": 1,
           "latest_release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.49.9",
           "latest_release_prerelease": false
         },
@@ -2465,9 +2438,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 214000,
+          "stars": 214002,
           "forks": 11388,
-          "watchers": 214000,
+          "watchers": 214002,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -2500,7 +2473,7 @@
           "created_at": "2024-04-15T21:02:29Z",
           "pushed_at": "2026-12-01T07:24:43Z",
           "default_branch": "main",
-          "meta": "★ 214,000 · TypeScript · updated 2026-12-01",
+          "meta": "★ 214,002 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -2510,7 +2483,7 @@
               "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
             ],
             "founders": [
-              "Community signals: 214,000 stars and 11,388 forks",
+              "Community signals: 214,002 stars and 11,388 forks",
               "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -2578,12 +2551,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54147,
+          "open_issues_count": 54148,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T08:17:11Z",
+          "pushed_at": "2026-12-01T08:19:13Z",
           "default_branch": "main",
           "meta": "★ 267,379 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -2591,7 +2564,7 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54147",
+              "Open issues and pull requests: 54148",
               "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
             ],
             "founders": [
@@ -2612,7 +2585,6 @@
           },
           "categories": [
             "Established AI projects",
-            "Recently active projects",
             "Recently active watchlist"
           ],
           "readme_summary": "Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in.",
@@ -2747,7 +2719,7 @@
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T08:15:58Z",
+          "pushed_at": "2026-12-01T08:19:17Z",
           "default_branch": "main",
           "meta": "★ 395,485 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -2773,94 +2745,6 @@
           }
         },
         {
-          "title": "heygen-com/hyperframes",
-          "url": "https://github.com/heygen-com/hyperframes",
-          "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
-          "category": "Recently active projects",
-          "score": 57,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 16/20",
-            "fork activity: 6/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 16,
-            "fork_activity": 6,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 93620,
-          "forks": 8765,
-          "watchers": 93620,
-          "language": "TypeScript",
-          "license": "Apache-2.0",
-          "topics": [
-            "agent-skills",
-            "ai",
-            "ai-agents",
-            "ai-video",
-            "ai-video-editor",
-            "animation",
-            "claude-code",
-            "ffmpeg",
-            "gsap",
-            "html",
-            "html-to-video",
-            "mcp",
-            "motion-graphics",
-            "puppeteer",
-            "remotion-alternative",
-            "rendering",
-            "typescript",
-            "video-editing",
-            "video-editor",
-            "video-generation"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 325,
-          "homepage": "https://hyperframes.studio",
-          "created": "2026-03-10",
-          "updated": "2026-12-01",
-          "created_at": "2026-03-10T01:51:06Z",
-          "pushed_at": "2026-12-01T08:16:29Z",
-          "default_branch": "main",
-          "meta": "★ 93,620 · TypeScript · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: TypeScript",
-              "License: Apache-2.0",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 325",
-              "Latest published release: v0.10.4 (2026-11-30, 0 days ago)"
-            ],
-            "founders": [
-              "Community signals: 93,620 stars and 8,765 forks",
-              "Explore adjacent areas: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: v0.10.4 published 2026-11-30 (0 days ago); inspect what changed",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to t…",
-              "Primary source: https://github.com/heygen-com/hyperframes",
-              "Project/demo homepage: https://hyperframes.studio",
-              "Latest release to inspect: v0.10.4 (2026-11-30) — https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          },
-          "readme_summary": "HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.",
-          "release_lookup_status": "found",
-          "latest_release_tag": "v0.10.4",
-          "latest_release_published_at": "2026-11-30T23:12:14Z",
-          "latest_release_age_days": 0,
-          "latest_release_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
-          "latest_release_prerelease": false
-        },
-        {
           "title": "pingdotgg/t3code",
           "url": "https://github.com/pingdotgg/t3code",
           "description": "The best way to control Claude Code, Codex and more from any computer or phone",
@@ -2879,9 +2763,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 85447,
-          "forks": 14924,
-          "watchers": 85447,
+          "stars": 85452,
+          "forks": 14925,
+          "watchers": 85452,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2896,24 +2780,24 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 3942,
+          "open_issues_count": 3943,
           "homepage": "https://t3.codes",
           "created": "2026-02-08",
           "updated": "2026-12-01",
           "created_at": "2026-02-08T23:46:22Z",
           "pushed_at": "2026-12-01T08:16:39Z",
           "default_branch": "main",
-          "meta": "★ 85,447 · TypeScript · updated 2026-12-01",
+          "meta": "★ 85,452 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 3942",
+              "Open issues and pull requests: 3943",
               "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
             ],
             "founders": [
-              "Community signals: 85,447 stars and 14,924 forks",
+              "Community signals: 85,452 stars and 14,925 forks",
               "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
@@ -2937,384 +2821,396 @@
           "latest_release_prerelease": false
         },
         {
-          "title": "NousResearch/hermes-agent",
-          "url": "https://github.com/NousResearch/hermes-agent",
-          "description": "The agent that grows with you",
+          "title": "DeadWaveWave/opencove",
+          "url": "https://github.com/DeadWaveWave/opencove",
+          "description": "Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes.",
           "category": "Recently active projects",
-          "score": 56,
+          "score": 48,
           "signals": [
             "activity: 25/25",
-            "star adoption: 17/20",
-            "fork activity: 7/10",
-            "repository completeness: 7/10"
+            "star adoption: 10/20",
+            "fork activity: 3/10",
+            "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 17,
-            "fork_activity": 7,
-            "completeness": 7,
+            "adoption": 10,
+            "fork_activity": 3,
+            "completeness": 10,
             "penalty": 0
           },
-          "stars": 267379,
-          "forks": 60823,
-          "watchers": 267379,
-          "language": "Python",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "ai-agent",
-            "ai-agents",
-            "anthropic",
-            "chatgpt",
-            "claude",
-            "claude-code",
-            "codex",
-            "hermes",
-            "hermes-agent",
-            "llm",
-            "nous-research",
-            "openai"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 54147,
-          "homepage": "https://hermes-agent.nousresearch.com",
-          "created": "2025-07-22",
-          "updated": "2026-12-01",
-          "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T08:17:11Z",
-          "default_branch": "main",
-          "meta": "★ 267,379 · Python · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: Python",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54147"
-            ],
-            "founders": [
-              "Community signals: 267,379 stars and 60,823 forks",
-              "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: The agent that grows with you",
-              "Primary source: https://github.com/NousResearch/hermes-agent",
-              "Project/demo homepage: https://hermes-agent.nousresearch.com",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          }
-        },
-        {
-          "title": "langchain-ai/langchain",
-          "url": "https://github.com/langchain-ai/langchain",
-          "description": "The agent engineering platform.",
-          "category": "Recently active projects",
-          "score": 56,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 17/20",
-            "fork activity: 7/10",
-            "repository completeness: 7/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 17,
-            "fork_activity": 7,
-            "completeness": 7,
-            "penalty": 0
-          },
-          "stars": 150220,
-          "forks": 25217,
-          "watchers": 150220,
-          "language": "Python",
+          "stars": 1656,
+          "forks": 150,
+          "watchers": 1656,
+          "language": "TypeScript",
           "license": "MIT",
           "topics": [
             "agents",
             "ai",
             "ai-agents",
-            "anthropic",
-            "chatgpt",
-            "deepagents",
-            "enterprise",
-            "framework",
+            "canvas",
+            "claude-code",
+            "codex",
+            "desktop-app",
+            "electron",
             "gemini",
-            "generative-ai",
-            "langchain",
-            "langgraph",
-            "llm",
-            "multiagent",
-            "open-source",
-            "openai",
-            "pydantic",
-            "python",
-            "rag",
+            "infinite-canvas",
+            "react",
             "typescript"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 808,
-          "homepage": "https://docs.langchain.com/langchain/",
-          "created": "2022-10-17",
+          "open_issues_count": 27,
+          "homepage": null,
+          "created": "2026-03-09",
           "updated": "2026-12-01",
-          "created_at": "2022-10-17T02:58:36Z",
-          "pushed_at": "2026-12-01T08:15:12Z",
-          "default_branch": "master",
-          "meta": "★ 150,220 · Python · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: Python",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 808",
-              "Latest published release: langchain-core==1.8.5 (2026-11-25, 5 days ago)"
-            ],
-            "founders": [
-              "Community signals: 150,220 stars and 25,217 forks",
-              "Explore adjacent areas: agents, ai, ai-agents, anthropic, chatgpt, deepagents",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: langchain-core==1.8.5 published 2026-11-25 (5 days ago); inspect what changed",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI applicat…",
-              "Primary source: https://github.com/langchain-ai/langchain",
-              "Project/demo homepage: https://docs.langchain.com/langchain/",
-              "Latest release to inspect: langchain-core==1.8.5 (2026-11-25) — https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          },
-          "categories": [
-            "Recently active projects",
-            "Agent frameworks"
-          ],
-          "readme_summary": "LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.",
-          "release_lookup_status": "found",
-          "latest_release_tag": "langchain-core==1.8.5",
-          "latest_release_published_at": "2026-11-25T21:52:39Z",
-          "latest_release_age_days": 5,
-          "latest_release_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
-          "latest_release_prerelease": false
-        },
-        {
-          "title": "polylint/uncomment",
-          "url": "https://github.com/polylint/uncomment",
-          "description": "Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tree-sitter. CLI, GitHub Action, pre-commit hooks and agent plugins.",
-          "category": "Recently active projects",
-          "score": 44,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 7/20",
-            "fork activity: 2/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 7,
-            "fork_activity": 2,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 145,
-          "forks": 13,
-          "watchers": 145,
-          "language": "Rust",
-          "license": "MIT",
-          "topics": [
-            "agentic-coding",
-            "ai",
-            "ai-agents",
-            "cli",
-            "code-quality",
-            "comments",
-            "developer-tools",
-            "linter",
-            "polylint",
-            "python",
-            "rust",
-            "tree-sitter"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 4,
-          "homepage": "https://github.com/polylint/uncomment#readme",
-          "created": "2025-03-05",
-          "updated": "2026-12-01",
-          "created_at": "2025-03-05T06:11:12Z",
-          "pushed_at": "2026-12-01T08:16:22Z",
+          "created_at": "2026-03-09T11:56:55Z",
+          "pushed_at": "2026-12-01T08:19:03Z",
           "default_branch": "main",
-          "meta": "★ 145 · Rust · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: Rust",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 4"
-            ],
-            "founders": [
-              "Community signals: 145 stars and 13 forks",
-              "Explore adjacent areas: agentic-coding, ai, ai-agents, cli, code-quality, comments",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tree-sitter. CLI, GitHub Action, pre-commit hooks and agent plugins.",
-              "Primary source: https://github.com/polylint/uncomment",
-              "Project/demo homepage: https://github.com/polylint/uncomment#readme",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          }
-        },
-        {
-          "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-          "category": "Recently active projects",
-          "score": 42,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 6/20",
-            "fork activity: 1/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 6,
-            "fork_activity": 1,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 94,
-          "forks": 3,
-          "watchers": 94,
-          "language": "HTML",
-          "license": null,
-          "topics": [
-            "2027",
-            "ai",
-            "applications",
-            "college",
-            "data",
-            "data-analyst",
-            "data-science",
-            "early-career",
-            "hiring",
-            "intern",
-            "job-search",
-            "jobboard",
-            "jobs",
-            "jobs-2027",
-            "junior",
-            "machine-learning",
-            "new-grad",
-            "new-grad-jobs",
-            "newgrad",
-            "quant"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-          "created": "2025-08-13",
-          "updated": "2026-12-01",
-          "created_at": "2025-08-13T19:44:57Z",
-          "pushed_at": "2026-12-01T08:13:53Z",
-          "default_branch": "main",
-          "meta": "★ 94 · HTML · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: HTML",
-              "License: not listed in the collected data; verify before use",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0"
-            ],
-            "founders": [
-              "Community signals: 94 stars and 3 forks",
-              "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-              "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-              "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          }
-        },
-        {
-          "title": "DGouron/review-flow",
-          "url": "https://github.com/DGouron/review-flow",
-          "description": "Automated AI code reviews powered — webhook-driven, real-time dashboard, MCP integration, smart queue with deduplication, multi-agent audits, and iterative follow-up reviews for GitLab MRs and GitHub PRs",
-          "category": "Recently active projects",
-          "score": 41,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 5/20",
-            "fork activity: 1/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 5,
-            "fork_activity": 1,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 45,
-          "forks": 5,
-          "watchers": 45,
-          "language": "TypeScript",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "automation",
-            "claude",
-            "clean-architecture",
-            "code-review",
-            "dashboard",
-            "github",
-            "gitlab",
-            "mcp",
-            "merge-request",
-            "model-context-protocol",
-            "pull-request",
-            "real-time",
-            "typescript",
-            "webhook"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 16,
-          "homepage": "https://dgouron.github.io/review-flow",
-          "created": "2026-01-30",
-          "updated": "2026-12-01",
-          "created_at": "2026-01-30T17:55:19Z",
-          "pushed_at": "2026-12-01T08:16:29Z",
-          "default_branch": "master",
-          "meta": "★ 45 · TypeScript · updated 2026-12-01",
+          "meta": "★ 1,656 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 16"
+              "Open issues and pull requests: 27"
             ],
             "founders": [
-              "Community signals: 45 stars and 5 forks",
-              "Explore adjacent areas: ai, automation, claude, clean-architecture, code-review, dashboard",
+              "Community signals: 1,656 stars and 150 forks",
+              "Explore adjacent areas: agents, ai, ai-agents, canvas, claude-code, codex",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes.",
+              "Primary source: https://github.com/DeadWaveWave/opencove",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "songshikang0111/awesome-REA-cases",
+          "url": "https://github.com/songshikang0111/awesome-REA-cases",
+          "description": "A curated collection of REA and AI-assisted reverse engineering cases, projects, and ideas. Updated every four hours.",
+          "category": "Recently active projects",
+          "score": 47,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 9/20",
+            "fork activity: 3/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 9,
+            "fork_activity": 3,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 481,
+          "forks": 75,
+          "watchers": 481,
+          "language": "Python",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "awesome-list",
+            "rea",
+            "reverse-engineering"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 3,
+          "homepage": null,
+          "created": "2026-10-12",
+          "updated": "2026-12-01",
+          "created_at": "2026-10-12T04:52:44Z",
+          "pushed_at": "2026-12-01T08:18:41Z",
+          "default_branch": "main",
+          "meta": "★ 481 · Python · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 3"
+            ],
+            "founders": [
+              "Community signals: 481 stars and 75 forks",
+              "Explore adjacent areas: ai, awesome-list, rea, reverse-engineering",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: A curated collection of REA and AI-assisted reverse engineering cases, projects, and ideas. Updated every four hours.",
+              "Primary source: https://github.com/songshikang0111/awesome-REA-cases",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "tolkonepiu/best-of-mcp-servers",
+          "url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+          "description": "🏆 A ranked list of MCP servers. Updated weekly.",
+          "category": "Recently active projects",
+          "score": 46,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 7/20",
+            "fork activity: 4/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 7,
+            "fork_activity": 4,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 200,
+          "forks": 551,
+          "watchers": 200,
+          "language": "Not listed",
+          "license": "CC-BY-SA-4.0",
+          "topics": [
+            "ai",
+            "awesome",
+            "awesome-list",
+            "best-of",
+            "best-of-list",
+            "collection",
+            "lists",
+            "mcp",
+            "mcp-server"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 12,
+          "homepage": null,
+          "created": "2025-08-01",
+          "updated": "2026-12-01",
+          "created_at": "2025-08-01T20:32:12Z",
+          "pushed_at": "2026-12-01T08:18:27Z",
+          "default_branch": "main",
+          "meta": "★ 200 · Not listed · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Not listed",
+              "License: CC-BY-SA-4.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 12"
+            ],
+            "founders": [
+              "Community signals: 200 stars and 551 forks",
+              "Explore adjacent areas: ai, awesome, awesome-list, best-of, best-of-list, collection",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: 🏆 A ranked list of MCP servers. Updated weekly.",
+              "Primary source: https://github.com/tolkonepiu/best-of-mcp-servers",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "waynesutton/clawsync",
+          "url": "https://github.com/waynesutton/clawsync",
+          "description": "ClawSync, OpenClaw for the cloud. Deploy an open source personal AI agent with chat UI, skills system, MCP support, and multi-model routing. Built on Convex.",
+          "category": "Recently active projects",
+          "score": 43,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 6/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 6,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 71,
+          "forks": 18,
+          "watchers": 71,
+          "language": "TypeScript",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "ai-agents",
+            "convex",
+            "openclaw",
+            "real-time"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 0,
+          "homepage": "https://clawsync.dev/",
+          "created": "2026-02-07",
+          "updated": "2026-12-01",
+          "created_at": "2026-02-07T21:38:40Z",
+          "pushed_at": "2026-12-01T08:18:51Z",
+          "default_branch": "main",
+          "meta": "★ 71 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 0"
+            ],
+            "founders": [
+              "Community signals: 71 stars and 18 forks",
+              "Explore adjacent areas: ai, ai-agents, convex, openclaw, real-time",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Automated AI code reviews powered — webhook-driven, real-time dashboard, MCP integration, smart queue with deduplication, multi-agent audits, and iterative follow-up reviews for Gi…",
-              "Primary source: https://github.com/DGouron/review-flow",
-              "Project/demo homepage: https://dgouron.github.io/review-flow",
+              "Research starting point: ClawSync, OpenClaw for the cloud. Deploy an open source personal AI agent with chat UI, skills system, MCP support, and multi-model routing. Built on Convex.",
+              "Primary source: https://github.com/waynesutton/clawsync",
+              "Project/demo homepage: https://clawsync.dev/",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "chrisgleissner/c64bridge",
+          "url": "https://github.com/chrisgleissner/c64bridge",
+          "description": "MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
+          "category": "Recently active projects",
+          "score": 42,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 5/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 5,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 51,
+          "forks": 12,
+          "watchers": 51,
+          "language": "JavaScript",
+          "license": "GPL-2.0",
+          "topics": [
+            "6510-assembly",
+            "ai",
+            "basic-programming",
+            "c64",
+            "c64u",
+            "c64ultimate",
+            "claude",
+            "codex",
+            "commodore",
+            "commodore-64",
+            "developer-tools",
+            "game-development",
+            "llm",
+            "mcp",
+            "mcp-server",
+            "music",
+            "retrocomputing",
+            "sid"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 5,
+          "homepage": null,
+          "created": "2025-10-20",
+          "updated": "2026-12-01",
+          "created_at": "2025-10-20T11:50:22Z",
+          "pushed_at": "2026-12-01T08:19:29Z",
+          "default_branch": "main",
+          "meta": "★ 51 · JavaScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: JavaScript",
+              "License: GPL-2.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 5"
+            ],
+            "founders": [
+              "Community signals: 51 stars and 12 forks",
+              "Explore adjacent areas: 6510-assembly, ai, basic-programming, c64, c64u, c64ultimate",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
+              "Primary source: https://github.com/chrisgleissner/c64bridge",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "andreapollastri/larapilot",
+          "url": "https://github.com/andreapollastri/larapilot",
+          "description": "Laravel spec-driven workflow",
+          "category": "Recently active projects",
+          "score": 38,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 5/20",
+            "fork activity: 1/10",
+            "repository completeness: 7/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 5,
+            "fork_activity": 1,
+            "completeness": 7,
+            "penalty": 0
+          },
+          "stars": 26,
+          "forks": 2,
+          "watchers": 26,
+          "language": "HTML",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "automation",
+            "boost",
+            "laravel",
+            "mcp",
+            "mockup",
+            "product-development",
+            "productivity",
+            "spec-driven-development",
+            "specifications"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 0,
+          "homepage": null,
+          "created": "2026-07-08",
+          "updated": "2026-12-01",
+          "created_at": "2026-07-08T13:22:03Z",
+          "pushed_at": "2026-12-01T08:19:19Z",
+          "default_branch": "main",
+          "meta": "★ 26 · HTML · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: HTML",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 0"
+            ],
+            "founders": [
+              "Community signals: 26 stars and 2 forks",
+              "Explore adjacent areas: ai, automation, boost, laravel, mcp, mockup",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Laravel spec-driven workflow",
+              "Primary source: https://github.com/andreapollastri/larapilot",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
@@ -3344,9 +3240,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 485259,
+          "stars": 485263,
           "forks": 117633,
-          "watchers": 485259,
+          "watchers": 485263,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -3380,7 +3276,7 @@
           "created_at": "2026-04-14T00:51:32Z",
           "pushed_at": "2026-12-01T06:55:35Z",
           "default_branch": "main",
-          "meta": "★ 485,259 · TypeScript · updated 2026-12-01",
+          "meta": "★ 485,263 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -3389,7 +3285,7 @@
               "Open issues and pull requests: 1117"
             ],
             "founders": [
-              "Community signals: 485,259 stars and 117,633 forks",
+              "Community signals: 485,263 stars and 117,633 forks",
               "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3443,7 +3339,7 @@
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T08:15:58Z",
+          "pushed_at": "2026-12-01T08:19:17Z",
           "default_branch": "main",
           "meta": "★ 395,485 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -3521,7 +3417,7 @@
           "created": "2019-06-22",
           "updated": "2026-12-01",
           "created_at": "2019-06-22T09:24:21Z",
-          "pushed_at": "2026-12-01T08:16:08Z",
+          "pushed_at": "2026-12-01T08:18:56Z",
           "default_branch": "master",
           "meta": "★ 212,676 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -3710,9 +3606,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 214000,
+          "stars": 214002,
           "forks": 11388,
-          "watchers": 214000,
+          "watchers": 214002,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -3745,7 +3641,7 @@
           "created_at": "2024-04-15T21:02:29Z",
           "pushed_at": "2026-12-01T07:24:43Z",
           "default_branch": "main",
-          "meta": "★ 214,000 · TypeScript · updated 2026-12-01",
+          "meta": "★ 214,002 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -3754,7 +3650,7 @@
               "Open issues and pull requests: 854"
             ],
             "founders": [
-              "Community signals: 214,000 stars and 11,388 forks",
+              "Community signals: 214,002 stars and 11,388 forks",
               "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3809,12 +3705,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54147,
+          "open_issues_count": 54148,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T08:17:11Z",
+          "pushed_at": "2026-12-01T08:19:13Z",
           "default_branch": "main",
           "meta": "★ 267,379 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -3822,7 +3718,7 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54147"
+              "Open issues and pull requests: 54148"
             ],
             "founders": [
               "Community signals: 267,379 stars and 60,823 forks",
@@ -4073,8 +3969,8 @@
           "description": "Recreate real graphic designs via MCP, HTML or a real editor",
           "category": "Hugging Face AI demos",
           "score": null,
-          "meta": "♥ 0 likes · updated 2026-12-01",
-          "likes": 0,
+          "meta": "♥ 1 likes · updated 2026-12-01",
+          "likes": 1,
           "updated": "2026-12-01",
           "last_modified": "2026-12-01T08:01:09+00:00",
           "sdk": "docker",
@@ -4100,7 +3996,7 @@
               "Latest activity date: 2026-12-01"
             ],
             "founders": [
-              "Engagement signals: 0",
+              "Engagement signals: 1",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
@@ -4548,9 +4444,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 313916,
+          "stars": 313917,
           "forks": 46073,
-          "watchers": 313916,
+          "watchers": 313917,
           "language": "JavaScript",
           "license": "MIT",
           "topics": [
@@ -4572,7 +4468,7 @@
           "created_at": "2026-01-18T00:51:51Z",
           "pushed_at": "2026-11-30T04:56:54Z",
           "default_branch": "main",
-          "meta": "★ 313,916 · JavaScript · updated 2026-11-30",
+          "meta": "★ 313,917 · JavaScript · updated 2026-11-30",
           "agent_ecosystem": true,
           "agent_type": "Agent skills",
           "audience_evidence": {
@@ -4584,7 +4480,7 @@
               "Latest published release: v2.2.3 (2026-10-01, 60 days ago)"
             ],
             "founders": [
-              "Community signals: 313,916 stars and 46,073 forks",
+              "Community signals: 313,917 stars and 46,073 forks",
               "Explore adjacent areas: ai-agents, anthropic, claude, claude-code, developer-tools, llm",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2.2.3 published 2026-10-01 (60 days ago); inspect what changed",
@@ -4626,9 +4522,9 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 336618,
-          "forks": 28364,
-          "watchers": 336618,
+          "stars": 336619,
+          "forks": 28365,
+          "watchers": 336619,
           "language": "Shell",
           "license": "MIT",
           "topics": [],
@@ -4641,7 +4537,7 @@
           "created_at": "2026-02-03T11:15:53Z",
           "pushed_at": "2026-11-30T22:42:24Z",
           "default_branch": "main",
-          "meta": "★ 336,618 · Shell · updated 2026-11-30",
+          "meta": "★ 336,619 · Shell · updated 2026-11-30",
           "agent_ecosystem": true,
           "agent_type": "Agent skills",
           "audience_evidence": {
@@ -4653,7 +4549,7 @@
               "Latest published release: v1.3.2 (2026-10-29, 32 days ago)"
             ],
             "founders": [
-              "Community signals: 336,618 stars and 28,364 forks",
+              "Community signals: 336,619 stars and 28,365 forks",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v1.3.2 published 2026-10-29 (32 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -4898,7 +4794,7 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 982,
+          "open_issues_count": 983,
           "homepage": "https://deerflow.tech",
           "created": "2025-05-07",
           "updated": "2026-12-01",
@@ -4913,7 +4809,7 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 982",
+              "Open issues and pull requests: 983",
               "Latest published release: v2.2.0 (2026-11-04, 26 days ago)"
             ],
             "founders": [
@@ -5003,22 +4899,32 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 808"
+              "Open issues and pull requests: 808",
+              "Latest published release: langchain-core==1.8.5 (2026-11-25, 5 days ago)"
             ],
             "founders": [
               "Community signals: 150,220 stars and 25,217 forks",
               "Explore adjacent areas: agents, ai, ai-agents, anthropic, chatgpt, deepagents",
               "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: langchain-core==1.8.5 published 2026-11-25 (5 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: The agent engineering platform.",
+              "Research starting point: LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI applicat…",
               "Primary source: https://github.com/langchain-ai/langchain",
               "Project/demo homepage: https://docs.langchain.com/langchain/",
+              "Latest release to inspect: langchain-core==1.8.5 (2026-11-25) — https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
-          }
+          },
+          "readme_summary": "LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.",
+          "release_lookup_status": "found",
+          "latest_release_tag": "langchain-core==1.8.5",
+          "latest_release_published_at": "2026-11-25T21:52:39Z",
+          "latest_release_age_days": 5,
+          "latest_release_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
+          "latest_release_prerelease": false
         },
         {
           "title": "obra/superpowers",
@@ -5105,9 +5011,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 43082,
+          "stars": 43083,
           "forks": 3608,
-          "watchers": 43082,
+          "watchers": 43083,
           "language": "Python",
           "license": "AGPL-3.0",
           "topics": [
@@ -5132,7 +5038,7 @@
           "created_at": "2026-01-05T07:11:17Z",
           "pushed_at": "2026-12-01T08:10:09Z",
           "default_branch": "main",
-          "meta": "★ 43,082 · Python · updated 2026-12-01",
+          "meta": "★ 43,083 · Python · updated 2026-12-01",
           "agent_ecosystem": true,
           "agent_type": "Agent memory & retrieval",
           "audience_evidence": {
@@ -5144,7 +5050,7 @@
               "Latest published release: v0.5.7 (2026-12-01, 0 days ago)"
             ],
             "founders": [
-              "Community signals: 43,082 stars and 3,608 forks",
+              "Community signals: 43,083 stars and 3,608 forks",
               "Explore adjacent areas: agent-context, agent-memory, agent-plugins, agentic-rag, context-database, dsh-plugin",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.5.7 published 2026-12-01 (0 days ago); inspect what changed",
@@ -5276,9 +5182,9 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 124979,
+          "stars": 124980,
           "forks": 16169,
-          "watchers": 124979,
+          "watchers": 124980,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [],
@@ -5291,7 +5197,7 @@
           "created_at": "2025-08-09T14:03:50Z",
           "pushed_at": "2026-12-01T08:06:46Z",
           "default_branch": "main",
-          "meta": "★ 124,979 · TypeScript · updated 2026-12-01",
+          "meta": "★ 124,980 · TypeScript · updated 2026-12-01",
           "agent_ecosystem": true,
           "agent_type": "Agent tools & integrations",
           "audience_evidence": {
@@ -5303,7 +5209,7 @@
               "Latest published release: v1.7.0 (2026-11-27, 3 days ago)"
             ],
             "founders": [
-              "Community signals: 124,979 stars and 16,169 forks",
+              "Community signals: 124,980 stars and 16,169 forks",
               "Latest recorded release: v1.7.0 published 2026-11-27 (3 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
@@ -5406,9 +5312,9 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 92408,
+          "stars": 92409,
           "forks": 12010,
-          "watchers": 92408,
+          "watchers": 92409,
           "language": "TypeScript",
           "license": null,
           "topics": [],
@@ -5421,7 +5327,7 @@
           "created_at": "2024-11-19T01:10:17Z",
           "pushed_at": "2026-11-30T11:38:29Z",
           "default_branch": "main",
-          "meta": "★ 92,408 · TypeScript · updated 2026-11-30",
+          "meta": "★ 92,409 · TypeScript · updated 2026-11-30",
           "agent_ecosystem": true,
           "agent_type": "MCP servers & integrations",
           "audience_evidence": {
@@ -5433,7 +5339,7 @@
               "Latest published release: v2.6.0 (2026-11-27, 3 days ago)"
             ],
             "founders": [
-              "Community signals: 92,408 stars and 12,010 forks",
+              "Community signals: 92,409 stars and 12,010 forks",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2.6.0 published 2026-11-27 (3 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -5747,22 +5653,22 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 199,
+          "open_issues_count": 200,
           "homepage": "https://hindsight.vectorize.io/",
           "created": "2025-10-30",
-          "updated": "2026-11-30",
+          "updated": "2026-12-01",
           "created_at": "2025-10-30T11:49:48Z",
-          "pushed_at": "2026-11-30T20:25:41Z",
+          "pushed_at": "2026-12-01T08:19:24Z",
           "default_branch": "main",
-          "meta": "★ 64,355 · Python · updated 2026-11-30",
+          "meta": "★ 64,355 · Python · updated 2026-12-01",
           "agent_ecosystem": true,
           "agent_type": "Agent memory & retrieval",
           "audience_evidence": {
             "developers": [
               "Primary language: Python",
               "License: MIT",
-              "Latest activity date: 2026-11-30",
-              "Open issues and pull requests: 199",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 200",
               "Latest published release: v1.3.0 (2026-11-24, 6 days ago)"
             ],
             "founders": [
@@ -5777,7 +5683,7 @@
               "Primary source: https://github.com/vectorize-io/hindsight",
               "Project/demo homepage: https://hindsight.vectorize.io/",
               "Latest release to inspect: v1.3.0 (2026-11-24) — https://github.com/vectorize-io/hindsight/releases/tag/v1.3.0",
-              "Date to verify in coverage: 2026-11-30",
+              "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
@@ -5886,9 +5792,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 123798,
+          "stars": 123800,
           "forks": 8368,
-          "watchers": 123798,
+          "watchers": 123800,
           "language": "JavaScript",
           "license": "MIT",
           "topics": [
@@ -5913,7 +5819,7 @@
           "created_at": "2026-02-19T21:44:05Z",
           "pushed_at": "2026-11-26T23:58:12Z",
           "default_branch": "main",
-          "meta": "★ 123,798 · JavaScript · updated 2026-11-26",
+          "meta": "★ 123,800 · JavaScript · updated 2026-11-26",
           "agent_ecosystem": true,
           "agent_type": "Agent skills",
           "audience_evidence": {
@@ -5925,7 +5831,7 @@
               "Latest published release: v2.5.1 (2026-11-07, 23 days ago)"
             ],
             "founders": [
-              "Community signals: 123,798 stars and 8,368 forks",
+              "Community signals: 123,800 stars and 8,368 forks",
               "Explore adjacent areas: agent-skills, ai-agents, anti-slop, claude-code, codex, cursor",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2.5.1 published 2026-11-07 (23 days ago); inspect what changed",
@@ -5967,9 +5873,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 121693,
+          "stars": 121694,
           "forks": 12662,
-          "watchers": 121693,
+          "watchers": 121694,
           "language": "JavaScript",
           "license": "MIT",
           "topics": [
@@ -5989,7 +5895,7 @@
           "created_at": "2026-02-15T20:20:26Z",
           "pushed_at": "2026-11-24T07:11:17Z",
           "default_branch": "main",
-          "meta": "★ 121,693 · JavaScript · updated 2026-11-24",
+          "meta": "★ 121,694 · JavaScript · updated 2026-11-24",
           "agent_ecosystem": true,
           "agent_type": "Agent skills",
           "audience_evidence": {
@@ -6001,7 +5907,7 @@
               "Latest published release: 0.6.18 (2026-11-24, 7 days ago)"
             ],
             "founders": [
-              "Community signals: 121,693 stars and 12,662 forks",
+              "Community signals: 121,694 stars and 12,662 forks",
               "Explore adjacent areas: agent-skills, antigravity, claude-code, codex, cursor, skills",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: 0.6.18 published 2026-11-24 (7 days ago); inspect what changed",
@@ -6252,19 +6158,99 @@
               "Primary language: Python",
               "License: not listed in the collected data; verify before use",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 1312"
+              "Open issues and pull requests: 1312",
+              "Latest published release: arize-phoenix-v22.1.0 (2026-11-26, 5 days ago)"
             ],
             "founders": [
               "Community signals: 12,504 stars and 1,351 forks",
               "Explore adjacent areas: agents, ai-monitoring, ai-observability, aiengineering, anthropic, datasets",
               "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: arize-phoenix-v22.1.0 published 2026-11-26 (5 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: AI Observability & Evaluation",
+              "Research starting point: 🇺🇸 English • 🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština •…",
               "Primary source: https://github.com/Arize-ai/phoenix",
               "Project/demo homepage: https://arize.com/docs/phoenix",
+              "Latest release to inspect: arize-phoenix-v22.1.0 (2026-11-26) — https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.1.0",
               "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "readme_summary": "🇺🇸 English • 🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština • 🇳🇱 Nederlands • 🇹🇷 Türkçe • 🇺🇦 Українська • 🇻🇳 Tiếng Việt • 🇵🇭 Tagalog • 🇮🇩 Indonesia • 🇹🇭 ไทย •…",
+          "release_lookup_status": "found",
+          "latest_release_tag": "arize-phoenix-v22.1.0",
+          "latest_release_published_at": "2026-11-26T07:57:33Z",
+          "latest_release_age_days": 5,
+          "latest_release_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.1.0",
+          "latest_release_prerelease": false
+        },
+        {
+          "title": "shareAI-lab/learn-claude-code",
+          "url": "https://github.com/shareAI-lab/learn-claude-code",
+          "description": "Bash is all you need - A nano claude code–like 「agent harness」, built from 0 to 1",
+          "category": "Agent frameworks",
+          "score": 46,
+          "signals": [
+            "activity: 14/25",
+            "star adoption: 16/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 14,
+            "adoption": 16,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 81168,
+          "forks": 12940,
+          "watchers": 81168,
+          "language": "Python",
+          "license": "MIT",
+          "topics": [
+            "agent",
+            "agent-development",
+            "ai-agent",
+            "claude",
+            "claude-code",
+            "educational",
+            "llm",
+            "python",
+            "teaching",
+            "tutorial"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 108,
+          "homepage": "https://learn.shareai.run",
+          "created": "2025-06-29",
+          "updated": "2026-11-15",
+          "created_at": "2025-06-29T15:34:15Z",
+          "pushed_at": "2026-11-15T13:41:46Z",
+          "default_branch": "main",
+          "meta": "★ 81,168 · Python · updated 2026-11-15",
+          "agent_ecosystem": true,
+          "agent_type": "Agent frameworks",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-11-15",
+              "Open issues and pull requests: 108"
+            ],
+            "founders": [
+              "Community signals: 81,168 stars and 12,940 forks",
+              "Explore adjacent areas: agent, agent-development, ai-agent, claude, claude-code, educational",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Bash is all you need - A nano claude code–like 「agent harness」, built from 0 to 1",
+              "Primary source: https://github.com/shareAI-lab/learn-claude-code",
+              "Project/demo homepage: https://learn.shareai.run",
+              "Date to verify in coverage: 2026-11-15",
               "Test the workflow and verify claims before publishing"
             ]
           }
@@ -6288,9 +6274,9 @@
             "completeness": 3,
             "penalty": 0
           },
-          "stars": 202945,
+          "stars": 202946,
           "forks": 23756,
-          "watchers": 202945,
+          "watchers": 202946,
           "language": "Python",
           "license": null,
           "topics": [
@@ -6305,7 +6291,7 @@
           "created_at": "2025-09-22T15:53:31Z",
           "pushed_at": "2026-11-16T14:22:50Z",
           "default_branch": "main",
-          "meta": "★ 202,945 · Python · updated 2026-11-16",
+          "meta": "★ 202,946 · Python · updated 2026-11-16",
           "agent_ecosystem": true,
           "agent_type": "Agent skills",
           "categories": [
@@ -6319,7 +6305,7 @@
               "Open issues and pull requests: 1602"
             ],
             "founders": [
-              "Community signals: 202,945 stars and 23,756 forks",
+              "Community signals: 202,946 stars and 23,756 forks",
               "Explore adjacent areas: agent-skills",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
@@ -6327,6 +6313,81 @@
               "Research starting point: Public repository for Agent Skills",
               "Primary source: https://github.com/anthropics/skills",
               "Date to verify in coverage: 2026-11-16",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
+        },
+        {
+          "title": "wzyn20051216/solidworks-automation-skill",
+          "url": "https://github.com/wzyn20051216/solidworks-automation-skill",
+          "description": "Reliable AI Skill + MCP toolkit for agent-driven desktop CAD automation.",
+          "category": "Agent tools & integrations",
+          "score": 39,
+          "signals": [
+            "activity: 14/25",
+            "star adoption: 11/20",
+            "fork activity: 4/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 14,
+            "adoption": 11,
+            "fork_activity": 4,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 2881,
+          "forks": 254,
+          "watchers": 2881,
+          "language": "Python",
+          "license": "MIT",
+          "topics": [
+            "agent-tools",
+            "ai-agent",
+            "autocad",
+            "cad",
+            "cad-automation",
+            "claude",
+            "codex",
+            "desktop-automation",
+            "dwg",
+            "dxf",
+            "engineering-automation",
+            "mcp",
+            "mechanical-design",
+            "model-context-protocol",
+            "python",
+            "solidworks",
+            "tool-calling"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 12,
+          "homepage": null,
+          "created": "2026-03-17",
+          "updated": "2026-11-22",
+          "created_at": "2026-03-17T07:40:21Z",
+          "pushed_at": "2026-11-22T01:13:11Z",
+          "default_branch": "main",
+          "meta": "★ 2,881 · Python · updated 2026-11-22",
+          "agent_ecosystem": true,
+          "agent_type": "Agent tools & integrations",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Python",
+              "License: MIT",
+              "Latest activity date: 2026-11-22",
+              "Open issues and pull requests: 12"
+            ],
+            "founders": [
+              "Community signals: 2,881 stars and 254 forks",
+              "Explore adjacent areas: agent-tools, ai-agent, autocad, cad, cad-automation, claude",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Reliable AI Skill + MCP toolkit for agent-driven desktop CAD automation.",
+              "Primary source: https://github.com/wzyn20051216/solidworks-automation-skill",
+              "Date to verify in coverage: 2026-11-22",
               "Test the workflow and verify claims before publishing"
             ]
           }
@@ -6354,9 +6415,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 5915,
+      "stars": 5916,
       "forks": 425,
-      "watchers": 5915,
+      "watchers": 5916,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -6390,7 +6451,7 @@
       "created_at": "2026-11-10T17:54:07Z",
       "pushed_at": "2026-11-26T23:12:00Z",
       "default_branch": "main",
-      "meta": "★ 5,915 · TypeScript · updated 2026-11-26",
+      "meta": "★ 5,916 · TypeScript · updated 2026-11-26",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -6399,7 +6460,7 @@
           "Open issues and pull requests: 2"
         ],
         "founders": [
-          "Community signals: 5,915 stars and 425 forks",
+          "Community signals: 5,916 stars and 425 forks",
           "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
           "Project homepage is available; investigate product positioning and alternatives",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -6928,7 +6989,7 @@
       "created": "2024-09-06",
       "updated": "2026-12-01",
       "created_at": "2024-09-06T03:50:26Z",
-      "pushed_at": "2026-12-01T08:17:53Z",
+      "pushed_at": "2026-12-01T08:19:22Z",
       "default_branch": "master",
       "meta": "★ 4 · Not listed · updated 2026-12-01",
       "audience_evidence": {
@@ -6952,6 +7013,354 @@
           "Test the workflow and verify claims before publishing"
         ]
       }
+    },
+    {
+      "title": "andreapollastri/larapilot",
+      "url": "https://github.com/andreapollastri/larapilot",
+      "description": "Laravel spec-driven workflow",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 38,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 5/20",
+        "fork activity: 1/10",
+        "repository completeness: 7/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 5,
+        "fork_activity": 1,
+        "completeness": 7,
+        "penalty": 0
+      },
+      "stars": 26,
+      "forks": 2,
+      "watchers": 26,
+      "language": "HTML",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "automation",
+        "boost",
+        "laravel",
+        "mcp",
+        "mockup",
+        "product-development",
+        "productivity",
+        "spec-driven-development",
+        "specifications"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 0,
+      "homepage": null,
+      "created": "2026-07-08",
+      "updated": "2026-12-01",
+      "created_at": "2026-07-08T13:22:03Z",
+      "pushed_at": "2026-12-01T08:19:19Z",
+      "default_branch": "main",
+      "meta": "★ 26 · HTML · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: HTML",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 0"
+        ],
+        "founders": [
+          "Community signals: 26 stars and 2 forks",
+          "Explore adjacent areas: ai, automation, boost, laravel, mcp, mockup",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Laravel spec-driven workflow",
+          "Primary source: https://github.com/andreapollastri/larapilot",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ]
+    },
+    {
+      "title": "waynesutton/clawsync",
+      "url": "https://github.com/waynesutton/clawsync",
+      "description": "ClawSync, OpenClaw for the cloud. Deploy an open source personal AI agent with chat UI, skills system, MCP support, and multi-model routing. Built on Convex.",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 43,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 6/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 6,
+        "fork_activity": 2,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 71,
+      "forks": 18,
+      "watchers": 71,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "convex",
+        "openclaw",
+        "real-time"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 0,
+      "homepage": "https://clawsync.dev/",
+      "created": "2026-02-07",
+      "updated": "2026-12-01",
+      "created_at": "2026-02-07T21:38:40Z",
+      "pushed_at": "2026-12-01T08:18:51Z",
+      "default_branch": "main",
+      "meta": "★ 71 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 0"
+        ],
+        "founders": [
+          "Community signals: 71 stars and 18 forks",
+          "Explore adjacent areas: ai, ai-agents, convex, openclaw, real-time",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: ClawSync, OpenClaw for the cloud. Deploy an open source personal AI agent with chat UI, skills system, MCP support, and multi-model routing. Built on Convex.",
+          "Primary source: https://github.com/waynesutton/clawsync",
+          "Project/demo homepage: https://clawsync.dev/",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ]
+    },
+    {
+      "title": "chrisgleissner/c64bridge",
+      "url": "https://github.com/chrisgleissner/c64bridge",
+      "description": "MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 42,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 5/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 5,
+        "fork_activity": 2,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 51,
+      "forks": 12,
+      "watchers": 51,
+      "language": "JavaScript",
+      "license": "GPL-2.0",
+      "topics": [
+        "6510-assembly",
+        "ai",
+        "basic-programming",
+        "c64",
+        "c64u",
+        "c64ultimate",
+        "claude",
+        "codex",
+        "commodore",
+        "commodore-64",
+        "developer-tools",
+        "game-development",
+        "llm",
+        "mcp",
+        "mcp-server",
+        "music",
+        "retrocomputing",
+        "sid"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 5,
+      "homepage": null,
+      "created": "2025-10-20",
+      "updated": "2026-12-01",
+      "created_at": "2025-10-20T11:50:22Z",
+      "pushed_at": "2026-12-01T08:19:29Z",
+      "default_branch": "main",
+      "meta": "★ 51 · JavaScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: JavaScript",
+          "License: GPL-2.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 5"
+        ],
+        "founders": [
+          "Community signals: 51 stars and 12 forks",
+          "Explore adjacent areas: 6510-assembly, ai, basic-programming, c64, c64u, c64ultimate",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
+          "Primary source: https://github.com/chrisgleissner/c64bridge",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ]
+    },
+    {
+      "title": "songshikang0111/awesome-REA-cases",
+      "url": "https://github.com/songshikang0111/awesome-REA-cases",
+      "description": "A curated collection of REA and AI-assisted reverse engineering cases, projects, and ideas. Updated every four hours.",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 47,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 9/20",
+        "fork activity: 3/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 9,
+        "fork_activity": 3,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 481,
+      "forks": 75,
+      "watchers": 481,
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "awesome-list",
+        "rea",
+        "reverse-engineering"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 3,
+      "homepage": null,
+      "created": "2026-10-12",
+      "updated": "2026-12-01",
+      "created_at": "2026-10-12T04:52:44Z",
+      "pushed_at": "2026-12-01T08:18:41Z",
+      "default_branch": "main",
+      "meta": "★ 481 · Python · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 3"
+        ],
+        "founders": [
+          "Community signals: 481 stars and 75 forks",
+          "Explore adjacent areas: ai, awesome-list, rea, reverse-engineering",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: A curated collection of REA and AI-assisted reverse engineering cases, projects, and ideas. Updated every four hours.",
+          "Primary source: https://github.com/songshikang0111/awesome-REA-cases",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ]
+    },
+    {
+      "title": "tolkonepiu/best-of-mcp-servers",
+      "url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+      "description": "🏆 A ranked list of MCP servers. Updated weekly.",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 46,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 7/20",
+        "fork activity: 4/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 7,
+        "fork_activity": 4,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 200,
+      "forks": 551,
+      "watchers": 200,
+      "language": "Not listed",
+      "license": "CC-BY-SA-4.0",
+      "topics": [
+        "ai",
+        "awesome",
+        "awesome-list",
+        "best-of",
+        "best-of-list",
+        "collection",
+        "lists",
+        "mcp",
+        "mcp-server"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 12,
+      "homepage": null,
+      "created": "2025-08-01",
+      "updated": "2026-12-01",
+      "created_at": "2025-08-01T20:32:12Z",
+      "pushed_at": "2026-12-01T08:18:27Z",
+      "default_branch": "main",
+      "meta": "★ 200 · Not listed · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Not listed",
+          "License: CC-BY-SA-4.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 12"
+        ],
+        "founders": [
+          "Community signals: 200 stars and 551 forks",
+          "Explore adjacent areas: ai, awesome, awesome-list, best-of, best-of-list, collection",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: 🏆 A ranked list of MCP servers. Updated weekly.",
+          "Primary source: https://github.com/tolkonepiu/best-of-mcp-servers",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ]
     },
     {
       "title": "testwithsuraj/kunji",
@@ -7001,12 +7410,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 65,
+      "open_issues_count": 67,
       "homepage": "http://kunji.iamsuraj.me",
       "created": "2026-11-02",
       "updated": "2026-12-01",
       "created_at": "2026-11-02T17:50:18Z",
-      "pushed_at": "2026-12-01T08:16:47Z",
+      "pushed_at": "2026-12-01T08:19:18Z",
       "default_branch": "main",
       "meta": "★ 6 · Python · updated 2026-12-01",
       "audience_evidence": {
@@ -7014,7 +7423,7 @@
           "Primary language: Python",
           "License: Apache-2.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 65"
+          "Open issues and pull requests: 67"
         ],
         "founders": [
           "Community signals: 6 stars and 7 forks",
@@ -7106,381 +7515,6 @@
       }
     },
     {
-      "title": "polylint/uncomment",
-      "url": "https://github.com/polylint/uncomment",
-      "description": "Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tree-sitter. CLI, GitHub Action, pre-commit hooks and agent plugins.",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 44,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 7/20",
-        "fork activity: 2/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 7,
-        "fork_activity": 2,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 145,
-      "forks": 13,
-      "watchers": 145,
-      "language": "Rust",
-      "license": "MIT",
-      "topics": [
-        "agentic-coding",
-        "ai",
-        "ai-agents",
-        "cli",
-        "code-quality",
-        "comments",
-        "developer-tools",
-        "linter",
-        "polylint",
-        "python",
-        "rust",
-        "tree-sitter"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 4,
-      "homepage": "https://github.com/polylint/uncomment#readme",
-      "created": "2025-03-05",
-      "updated": "2026-12-01",
-      "created_at": "2025-03-05T06:11:12Z",
-      "pushed_at": "2026-12-01T08:16:22Z",
-      "default_branch": "main",
-      "meta": "★ 145 · Rust · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: Rust",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 4"
-        ],
-        "founders": [
-          "Community signals: 145 stars and 13 forks",
-          "Explore adjacent areas: agentic-coding, ai, ai-agents, cli, code-quality, comments",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Fast, AST-accurate comment removal and tag-comment linting for 300+ languages, built on tree-sitter. CLI, GitHub Action, pre-commit hooks and agent plugins.",
-          "Primary source: https://github.com/polylint/uncomment",
-          "Project/demo homepage: https://github.com/polylint/uncomment#readme",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Emerging AI projects (1–500 stars)",
-        "Recently active projects"
-      ]
-    },
-    {
-      "title": "DGouron/review-flow",
-      "url": "https://github.com/DGouron/review-flow",
-      "description": "Automated AI code reviews powered — webhook-driven, real-time dashboard, MCP integration, smart queue with deduplication, multi-agent audits, and iterative follow-up reviews for GitLab MRs and GitHub PRs",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 41,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 5/20",
-        "fork activity: 1/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 5,
-        "fork_activity": 1,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 45,
-      "forks": 5,
-      "watchers": 45,
-      "language": "TypeScript",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "automation",
-        "claude",
-        "clean-architecture",
-        "code-review",
-        "dashboard",
-        "github",
-        "gitlab",
-        "mcp",
-        "merge-request",
-        "model-context-protocol",
-        "pull-request",
-        "real-time",
-        "typescript",
-        "webhook"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 16,
-      "homepage": "https://dgouron.github.io/review-flow",
-      "created": "2026-01-30",
-      "updated": "2026-12-01",
-      "created_at": "2026-01-30T17:55:19Z",
-      "pushed_at": "2026-12-01T08:16:29Z",
-      "default_branch": "master",
-      "meta": "★ 45 · TypeScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: TypeScript",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 16"
-        ],
-        "founders": [
-          "Community signals: 45 stars and 5 forks",
-          "Explore adjacent areas: ai, automation, claude, clean-architecture, code-review, dashboard",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Automated AI code reviews powered — webhook-driven, real-time dashboard, MCP integration, smart queue with deduplication, multi-agent audits, and iterative follow-up reviews for Gi…",
-          "Primary source: https://github.com/DGouron/review-flow",
-          "Project/demo homepage: https://dgouron.github.io/review-flow",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Emerging AI projects (1–500 stars)",
-        "Recently active projects"
-      ]
-    },
-    {
-      "title": "Ripwords/ai-trip",
-      "url": "https://github.com/Ripwords/ai-trip",
-      "description": "AI travel planner that builds structured, editable itineraries — every place verified against Google Maps, never invented. Nuxt 4 · Drizzle · Vercel AI SDK.",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 37,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 2/20",
-        "fork activity: 0/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 2,
-        "fork_activity": 0,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 2,
-      "forks": 0,
-      "watchers": 2,
-      "language": "TypeScript",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "better-auth",
-        "bun",
-        "deepseek",
-        "drizzle-orm",
-        "fullstack",
-        "gemini",
-        "google-maps",
-        "google-places-api",
-        "itinerary",
-        "nuxt",
-        "postgresql",
-        "pwa",
-        "tailwindcss",
-        "threejs",
-        "travel-planner",
-        "trip-planning",
-        "typescript",
-        "vercel-ai-sdk",
-        "vue"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 9,
-      "homepage": "https://www.plantrip.my",
-      "created": "2026-03-22",
-      "updated": "2026-12-01",
-      "created_at": "2026-03-22T12:10:01Z",
-      "pushed_at": "2026-12-01T08:14:01Z",
-      "default_branch": "master",
-      "meta": "★ 2 · TypeScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: TypeScript",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 9"
-        ],
-        "founders": [
-          "Community signals: 2 stars and 0 forks",
-          "Explore adjacent areas: ai, better-auth, bun, deepseek, drizzle-orm, fullstack",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: AI travel planner that builds structured, editable itineraries — every place verified against Google Maps, never invented. Nuxt 4 · Drizzle · Vercel AI SDK.",
-          "Primary source: https://github.com/Ripwords/ai-trip",
-          "Project/demo homepage: https://www.plantrip.my",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      }
-    },
-    {
-      "title": "qqsis1/ai-senses-kit",
-      "url": "https://github.com/qqsis1/ai-senses-kit",
-      "description": "给 AI 装感官与手艺的实操笔记：本地听觉、短片流水线、可对质的记忆账本、插件合并的坑。方法与判据，不含个人经历。",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 36,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 1/20",
-        "fork activity: 0/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 1,
-        "fork_activity": 0,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 1,
-      "forks": 0,
-      "watchers": 1,
-      "language": "JavaScript",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "audio-analysis",
-        "ffmpeg",
-        "harness",
-        "memory",
-        "text-to-speech",
-        "video-editing",
-        "whisper"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 0,
-      "homepage": null,
-      "created": "2026-11-17",
-      "updated": "2026-12-01",
-      "created_at": "2026-11-17T10:57:58Z",
-      "pushed_at": "2026-12-01T08:14:16Z",
-      "default_branch": "main",
-      "meta": "★ 1 · JavaScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: JavaScript",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 0"
-        ],
-        "founders": [
-          "Community signals: 1 stars and 0 forks",
-          "Explore adjacent areas: ai, audio-analysis, ffmpeg, harness, memory, text-to-speech",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: 给 AI 装感官与手艺的实操笔记：本地听觉、短片流水线、可对质的记忆账本、插件合并的坑。方法与判据，不含个人经历。",
-          "Primary source: https://github.com/qqsis1/ai-senses-kit",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      }
-    },
-    {
-      "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-      "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-      "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 42,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 6/20",
-        "fork activity: 1/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 6,
-        "fork_activity": 1,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 94,
-      "forks": 3,
-      "watchers": 94,
-      "language": "HTML",
-      "license": null,
-      "topics": [
-        "2027",
-        "ai",
-        "applications",
-        "college",
-        "data",
-        "data-analyst",
-        "data-science",
-        "early-career",
-        "hiring",
-        "intern",
-        "job-search",
-        "jobboard",
-        "jobs",
-        "jobs-2027",
-        "junior",
-        "machine-learning",
-        "new-grad",
-        "new-grad-jobs",
-        "newgrad",
-        "quant"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 0,
-      "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-      "created": "2025-08-13",
-      "updated": "2026-12-01",
-      "created_at": "2025-08-13T19:44:57Z",
-      "pushed_at": "2026-12-01T08:13:53Z",
-      "default_branch": "main",
-      "meta": "★ 94 · HTML · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: HTML",
-          "License: not listed in the collected data; verify before use",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 0"
-        ],
-        "founders": [
-          "Community signals: 94 stars and 3 forks",
-          "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-          "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Emerging AI projects (1–500 stars)",
-        "Recently active projects"
-      ]
-    },
-    {
       "title": "morluto/rea",
       "url": "https://github.com/morluto/rea",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
@@ -7499,9 +7533,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 485258,
+      "stars": 485263,
       "forks": 117633,
-      "watchers": 485258,
+      "watchers": 485263,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -7535,7 +7569,7 @@
       "created_at": "2026-04-14T00:51:32Z",
       "pushed_at": "2026-12-01T06:55:35Z",
       "default_branch": "main",
-      "meta": "★ 485,258 · TypeScript · updated 2026-12-01",
+      "meta": "★ 485,263 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -7545,7 +7579,7 @@
           "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
         ],
         "founders": [
-          "Community signals: 485,258 stars and 117,633 forks",
+          "Community signals: 485,263 stars and 117,633 forks",
           "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
@@ -7612,7 +7646,7 @@
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T08:15:58Z",
+      "pushed_at": "2026-12-01T08:19:17Z",
       "default_branch": "main",
       "meta": "★ 395,485 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -7772,12 +7806,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 54147,
+      "open_issues_count": 54148,
       "homepage": "https://hermes-agent.nousresearch.com",
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T08:17:11Z",
+      "pushed_at": "2026-12-01T08:19:13Z",
       "default_branch": "main",
       "meta": "★ 267,379 · Python · updated 2026-12-01",
       "audience_evidence": {
@@ -7785,7 +7819,7 @@
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 54147",
+          "Open issues and pull requests: 54148",
           "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
         ],
         "founders": [
@@ -7806,7 +7840,6 @@
       },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ],
       "readme_summary": "Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in.",
@@ -7836,9 +7869,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 214000,
+      "stars": 214002,
       "forks": 11388,
-      "watchers": 214000,
+      "watchers": 214002,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -7871,7 +7904,7 @@
       "created_at": "2024-04-15T21:02:29Z",
       "pushed_at": "2026-12-01T07:24:43Z",
       "default_branch": "main",
-      "meta": "★ 214,000 · TypeScript · updated 2026-12-01",
+      "meta": "★ 214,002 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -7881,7 +7914,7 @@
           "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
         ],
         "founders": [
-          "Community signals: 214,000 stars and 11,388 forks",
+          "Community signals: 214,002 stars and 11,388 forks",
           "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -7961,7 +7994,7 @@
       "created": "2019-06-22",
       "updated": "2026-12-01",
       "created_at": "2019-06-22T09:24:21Z",
-      "pushed_at": "2026-12-01T08:16:08Z",
+      "pushed_at": "2026-12-01T08:18:56Z",
       "default_branch": "master",
       "meta": "★ 212,676 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -7970,13 +8003,13 @@
           "License: not listed in the collected data; verify before use",
           "Latest activity date: 2026-12-01",
           "Open issues and pull requests: 1360",
-          "Latest published release: n8n@2.49.9 (2026-11-30, 0 days ago)"
+          "Latest published release: n8n@2.49.9 (2026-11-30, 1 days ago)"
         ],
         "founders": [
           "Community signals: 212,676 stars and 61,715 forks",
           "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: n8n@2.49.9 published 2026-11-30 (0 days ago); inspect what changed",
+          "Latest recorded release: n8n@2.49.9 published 2026-11-30 (1 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
@@ -7996,7 +8029,7 @@
       "release_lookup_status": "found",
       "latest_release_tag": "n8n@2.49.9",
       "latest_release_published_at": "2026-11-30T08:18:25Z",
-      "latest_release_age_days": 0,
+      "latest_release_age_days": 1,
       "latest_release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.49.9",
       "latest_release_prerelease": false
     },
@@ -8167,6 +8200,74 @@
       "release_lookup_status": "no_published_release"
     },
     {
+      "title": "DeadWaveWave/opencove",
+      "url": "https://github.com/DeadWaveWave/opencove",
+      "description": "Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes.",
+      "category": "Recently active projects",
+      "score": 48,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 10/20",
+        "fork activity: 3/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 10,
+        "fork_activity": 3,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 1656,
+      "forks": 150,
+      "watchers": 1656,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "canvas",
+        "claude-code",
+        "codex",
+        "desktop-app",
+        "electron",
+        "gemini",
+        "infinite-canvas",
+        "react",
+        "typescript"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 27,
+      "homepage": null,
+      "created": "2026-03-09",
+      "updated": "2026-12-01",
+      "created_at": "2026-03-09T11:56:55Z",
+      "pushed_at": "2026-12-01T08:19:03Z",
+      "default_branch": "main",
+      "meta": "★ 1,656 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 27"
+        ],
+        "founders": [
+          "Community signals: 1,656 stars and 150 forks",
+          "Explore adjacent areas: agents, ai, ai-agents, canvas, claude-code, codex",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes.",
+          "Primary source: https://github.com/DeadWaveWave/opencove",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
+    },
+    {
       "title": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code",
       "description": "The best way to control Claude Code, Codex and more from any computer or phone",
@@ -8185,9 +8286,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 85447,
-      "forks": 14924,
-      "watchers": 85447,
+      "stars": 85452,
+      "forks": 14925,
+      "watchers": 85452,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -8202,24 +8303,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 3942,
+      "open_issues_count": 3943,
       "homepage": "https://t3.codes",
       "created": "2026-02-08",
       "updated": "2026-12-01",
       "created_at": "2026-02-08T23:46:22Z",
       "pushed_at": "2026-12-01T08:16:39Z",
       "default_branch": "main",
-      "meta": "★ 85,447 · TypeScript · updated 2026-12-01",
+      "meta": "★ 85,452 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 3942",
+          "Open issues and pull requests: 3943",
           "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
         ],
         "founders": [
-          "Community signals: 85,447 stars and 14,924 forks",
+          "Community signals: 85,452 stars and 14,925 forks",
           "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
@@ -8240,186 +8341,6 @@
       "latest_release_published_at": "2026-11-26T19:32:24Z",
       "latest_release_age_days": 4,
       "latest_release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
-      "latest_release_prerelease": false
-    },
-    {
-      "title": "heygen-com/hyperframes",
-      "url": "https://github.com/heygen-com/hyperframes",
-      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
-      "category": "Recently active projects",
-      "score": 57,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 16/20",
-        "fork activity: 6/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 16,
-        "fork_activity": 6,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 93620,
-      "forks": 8765,
-      "watchers": 93620,
-      "language": "TypeScript",
-      "license": "Apache-2.0",
-      "topics": [
-        "agent-skills",
-        "ai",
-        "ai-agents",
-        "ai-video",
-        "ai-video-editor",
-        "animation",
-        "claude-code",
-        "ffmpeg",
-        "gsap",
-        "html",
-        "html-to-video",
-        "mcp",
-        "motion-graphics",
-        "puppeteer",
-        "remotion-alternative",
-        "rendering",
-        "typescript",
-        "video-editing",
-        "video-editor",
-        "video-generation"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 325,
-      "homepage": "https://hyperframes.studio",
-      "created": "2026-03-10",
-      "updated": "2026-12-01",
-      "created_at": "2026-03-10T01:51:06Z",
-      "pushed_at": "2026-12-01T08:16:29Z",
-      "default_branch": "main",
-      "meta": "★ 93,620 · TypeScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: TypeScript",
-          "License: Apache-2.0",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 325",
-          "Latest published release: v0.10.4 (2026-11-30, 0 days ago)"
-        ],
-        "founders": [
-          "Community signals: 93,620 stars and 8,765 forks",
-          "Explore adjacent areas: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v0.10.4 published 2026-11-30 (0 days ago); inspect what changed",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to t…",
-          "Primary source: https://github.com/heygen-com/hyperframes",
-          "Project/demo homepage: https://hyperframes.studio",
-          "Latest release to inspect: v0.10.4 (2026-11-30) — https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.",
-      "release_lookup_status": "found",
-      "latest_release_tag": "v0.10.4",
-      "latest_release_published_at": "2026-11-30T23:12:14Z",
-      "latest_release_age_days": 0,
-      "latest_release_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
-      "latest_release_prerelease": false
-    },
-    {
-      "title": "langchain-ai/langchain",
-      "url": "https://github.com/langchain-ai/langchain",
-      "description": "The agent engineering platform.",
-      "category": "Recently active projects",
-      "score": 56,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 17/20",
-        "fork activity: 7/10",
-        "repository completeness: 7/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 17,
-        "fork_activity": 7,
-        "completeness": 7,
-        "penalty": 0
-      },
-      "stars": 150220,
-      "forks": 25217,
-      "watchers": 150220,
-      "language": "Python",
-      "license": "MIT",
-      "topics": [
-        "agents",
-        "ai",
-        "ai-agents",
-        "anthropic",
-        "chatgpt",
-        "deepagents",
-        "enterprise",
-        "framework",
-        "gemini",
-        "generative-ai",
-        "langchain",
-        "langgraph",
-        "llm",
-        "multiagent",
-        "open-source",
-        "openai",
-        "pydantic",
-        "python",
-        "rag",
-        "typescript"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 808,
-      "homepage": "https://docs.langchain.com/langchain/",
-      "created": "2022-10-17",
-      "updated": "2026-12-01",
-      "created_at": "2022-10-17T02:58:36Z",
-      "pushed_at": "2026-12-01T08:15:12Z",
-      "default_branch": "master",
-      "meta": "★ 150,220 · Python · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: Python",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 808",
-          "Latest published release: langchain-core==1.8.5 (2026-11-25, 5 days ago)"
-        ],
-        "founders": [
-          "Community signals: 150,220 stars and 25,217 forks",
-          "Explore adjacent areas: agents, ai, ai-agents, anthropic, chatgpt, deepagents",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: langchain-core==1.8.5 published 2026-11-25 (5 days ago); inspect what changed",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI applicat…",
-          "Primary source: https://github.com/langchain-ai/langchain",
-          "Project/demo homepage: https://docs.langchain.com/langchain/",
-          "Latest release to inspect: langchain-core==1.8.5 (2026-11-25) — https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Recently active projects",
-        "Agent frameworks"
-      ],
-      "readme_summary": "LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.",
-      "release_lookup_status": "found",
-      "latest_release_tag": "langchain-core==1.8.5",
-      "latest_release_published_at": "2026-11-25T21:52:39Z",
-      "latest_release_age_days": 5,
-      "latest_release_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
       "latest_release_prerelease": false
     },
     {
@@ -8490,8 +8411,8 @@
       "description": "Recreate real graphic designs via MCP, HTML or a real editor",
       "category": "Hugging Face AI demos",
       "score": null,
-      "meta": "♥ 0 likes · updated 2026-12-01",
-      "likes": 0,
+      "meta": "♥ 1 likes · updated 2026-12-01",
+      "likes": 1,
       "updated": "2026-12-01",
       "last_modified": "2026-12-01T08:01:09+00:00",
       "sdk": "docker",
@@ -8517,7 +8438,7 @@
           "Latest activity date: 2026-12-01"
         ],
         "founders": [
-          "Engagement signals: 0",
+          "Engagement signals: 1",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
@@ -9052,9 +8973,9 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 336618,
-      "forks": 28364,
-      "watchers": 336618,
+      "stars": 336619,
+      "forks": 28365,
+      "watchers": 336619,
       "language": "Shell",
       "license": "MIT",
       "topics": [],
@@ -9067,7 +8988,7 @@
       "created_at": "2026-02-03T11:15:53Z",
       "pushed_at": "2026-11-30T22:42:24Z",
       "default_branch": "main",
-      "meta": "★ 336,618 · Shell · updated 2026-11-30",
+      "meta": "★ 336,619 · Shell · updated 2026-11-30",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "audience_evidence": {
@@ -9079,7 +9000,7 @@
           "Latest published release: v1.3.2 (2026-10-29, 32 days ago)"
         ],
         "founders": [
-          "Community signals: 336,618 stars and 28,364 forks",
+          "Community signals: 336,619 stars and 28,365 forks",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v1.3.2 published 2026-10-29 (32 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -9120,9 +9041,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 313916,
+      "stars": 313917,
       "forks": 46073,
-      "watchers": 313916,
+      "watchers": 313917,
       "language": "JavaScript",
       "license": "MIT",
       "topics": [
@@ -9144,7 +9065,7 @@
       "created_at": "2026-01-18T00:51:51Z",
       "pushed_at": "2026-11-30T04:56:54Z",
       "default_branch": "main",
-      "meta": "★ 313,916 · JavaScript · updated 2026-11-30",
+      "meta": "★ 313,917 · JavaScript · updated 2026-11-30",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "audience_evidence": {
@@ -9156,7 +9077,7 @@
           "Latest published release: v2.2.3 (2026-10-01, 60 days ago)"
         ],
         "founders": [
-          "Community signals: 313,916 stars and 46,073 forks",
+          "Community signals: 313,917 stars and 46,073 forks",
           "Explore adjacent areas: ai-agents, anthropic, claude, claude-code, developer-tools, llm",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.2.3 published 2026-10-01 (60 days ago); inspect what changed",
@@ -9198,9 +9119,9 @@
         "completeness": 3,
         "penalty": 0
       },
-      "stars": 202945,
+      "stars": 202946,
       "forks": 23756,
-      "watchers": 202945,
+      "watchers": 202946,
       "language": "Python",
       "license": null,
       "topics": [
@@ -9215,7 +9136,7 @@
       "created_at": "2025-09-22T15:53:31Z",
       "pushed_at": "2026-11-16T14:22:50Z",
       "default_branch": "main",
-      "meta": "★ 202,945 · Python · updated 2026-11-16",
+      "meta": "★ 202,946 · Python · updated 2026-11-16",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "categories": [
@@ -9229,7 +9150,7 @@
           "Open issues and pull requests: 1602"
         ],
         "founders": [
-          "Community signals: 202,945 stars and 23,756 forks",
+          "Community signals: 202,946 stars and 23,756 forks",
           "Explore adjacent areas: agent-skills",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
@@ -9240,6 +9161,96 @@
           "Test the workflow and verify claims before publishing"
         ]
       }
+    },
+    {
+      "title": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain",
+      "description": "The agent engineering platform.",
+      "category": "Agent frameworks",
+      "score": 56,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 17/20",
+        "fork activity: 7/10",
+        "repository completeness: 7/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 17,
+        "fork_activity": 7,
+        "completeness": 7,
+        "penalty": 0
+      },
+      "stars": 150220,
+      "forks": 25217,
+      "watchers": 150220,
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag",
+        "typescript"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 808,
+      "homepage": "https://docs.langchain.com/langchain/",
+      "created": "2022-10-17",
+      "updated": "2026-12-01",
+      "created_at": "2022-10-17T02:58:36Z",
+      "pushed_at": "2026-12-01T08:15:12Z",
+      "default_branch": "master",
+      "meta": "★ 150,220 · Python · updated 2026-12-01",
+      "agent_ecosystem": true,
+      "agent_type": "Agent frameworks",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 808",
+          "Latest published release: langchain-core==1.8.5 (2026-11-25, 5 days ago)"
+        ],
+        "founders": [
+          "Community signals: 150,220 stars and 25,217 forks",
+          "Explore adjacent areas: agents, ai, ai-agents, anthropic, chatgpt, deepagents",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: langchain-core==1.8.5 published 2026-11-25 (5 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI applicat…",
+          "Primary source: https://github.com/langchain-ai/langchain",
+          "Project/demo homepage: https://docs.langchain.com/langchain/",
+          "Latest release to inspect: langchain-core==1.8.5 (2026-11-25) — https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "langchain-core==1.8.5",
+      "latest_release_published_at": "2026-11-25T21:52:39Z",
+      "latest_release_age_days": 5,
+      "latest_release_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
+      "latest_release_prerelease": false
     },
     {
       "title": "earendil-works/pi",
@@ -9260,9 +9271,9 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 124979,
+      "stars": 124980,
       "forks": 16169,
-      "watchers": 124979,
+      "watchers": 124980,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [],
@@ -9275,7 +9286,7 @@
       "created_at": "2025-08-09T14:03:50Z",
       "pushed_at": "2026-12-01T08:06:46Z",
       "default_branch": "main",
-      "meta": "★ 124,979 · TypeScript · updated 2026-12-01",
+      "meta": "★ 124,980 · TypeScript · updated 2026-12-01",
       "agent_ecosystem": true,
       "agent_type": "Agent tools & integrations",
       "audience_evidence": {
@@ -9287,7 +9298,7 @@
           "Latest published release: v1.7.0 (2026-11-27, 3 days ago)"
         ],
         "founders": [
-          "Community signals: 124,979 stars and 16,169 forks",
+          "Community signals: 124,980 stars and 16,169 forks",
           "Latest recorded release: v1.7.0 published 2026-11-27 (3 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
@@ -9326,9 +9337,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 123798,
+      "stars": 123800,
       "forks": 8368,
-      "watchers": 123798,
+      "watchers": 123800,
       "language": "JavaScript",
       "license": "MIT",
       "topics": [
@@ -9353,7 +9364,7 @@
       "created_at": "2026-02-19T21:44:05Z",
       "pushed_at": "2026-11-26T23:58:12Z",
       "default_branch": "main",
-      "meta": "★ 123,798 · JavaScript · updated 2026-11-26",
+      "meta": "★ 123,800 · JavaScript · updated 2026-11-26",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "audience_evidence": {
@@ -9365,7 +9376,7 @@
           "Latest published release: v2.5.1 (2026-11-07, 23 days ago)"
         ],
         "founders": [
-          "Community signals: 123,798 stars and 8,368 forks",
+          "Community signals: 123,800 stars and 8,368 forks",
           "Explore adjacent areas: agent-skills, ai-agents, anti-slop, claude-code, codex, cursor",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.5.1 published 2026-11-07 (23 days ago); inspect what changed",
@@ -9494,9 +9505,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 121693,
+      "stars": 121694,
       "forks": 12662,
-      "watchers": 121693,
+      "watchers": 121694,
       "language": "JavaScript",
       "license": "MIT",
       "topics": [
@@ -9516,7 +9527,7 @@
       "created_at": "2026-02-15T20:20:26Z",
       "pushed_at": "2026-11-24T07:11:17Z",
       "default_branch": "main",
-      "meta": "★ 121,693 · JavaScript · updated 2026-11-24",
+      "meta": "★ 121,694 · JavaScript · updated 2026-11-24",
       "agent_ecosystem": true,
       "agent_type": "Agent skills",
       "audience_evidence": {
@@ -9528,7 +9539,7 @@
           "Latest published release: 0.6.18 (2026-11-24, 7 days ago)"
         ],
         "founders": [
-          "Community signals: 121,693 stars and 12,662 forks",
+          "Community signals: 121,694 stars and 12,662 forks",
           "Explore adjacent areas: agent-skills, antigravity, claude-code, codex, cursor, skills",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: 0.6.18 published 2026-11-24 (7 days ago); inspect what changed",
@@ -9724,9 +9735,9 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 92408,
+      "stars": 92409,
       "forks": 12010,
-      "watchers": 92408,
+      "watchers": 92409,
       "language": "TypeScript",
       "license": null,
       "topics": [],
@@ -9739,7 +9750,7 @@
       "created_at": "2024-11-19T01:10:17Z",
       "pushed_at": "2026-11-30T11:38:29Z",
       "default_branch": "main",
-      "meta": "★ 92,408 · TypeScript · updated 2026-11-30",
+      "meta": "★ 92,409 · TypeScript · updated 2026-11-30",
       "agent_ecosystem": true,
       "agent_type": "MCP servers & integrations",
       "audience_evidence": {
@@ -9751,7 +9762,7 @@
           "Latest published release: v2.6.0 (2026-11-27, 3 days ago)"
         ],
         "founders": [
-          "Community signals: 92,408 stars and 12,010 forks",
+          "Community signals: 92,409 stars and 12,010 forks",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.6.0 published 2026-11-27 (3 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -9819,7 +9830,7 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 982,
+      "open_issues_count": 983,
       "homepage": "https://deerflow.tech",
       "created": "2025-05-07",
       "updated": "2026-12-01",
@@ -9834,7 +9845,7 @@
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 982",
+          "Open issues and pull requests: 983",
           "Latest published release: v2.2.0 (2026-11-04, 26 days ago)"
         ],
         "founders": [
@@ -9860,6 +9871,76 @@
       "latest_release_age_days": 26,
       "latest_release_url": "https://github.com/bytedance/deer-flow/releases/tag/v2.2.0",
       "latest_release_prerelease": false
+    },
+    {
+      "title": "shareAI-lab/learn-claude-code",
+      "url": "https://github.com/shareAI-lab/learn-claude-code",
+      "description": "Bash is all you need - A nano claude code–like 「agent harness」, built from 0 to 1",
+      "category": "Agent frameworks",
+      "score": 46,
+      "signals": [
+        "activity: 14/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 14,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 81168,
+      "forks": 12940,
+      "watchers": 81168,
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "agent",
+        "agent-development",
+        "ai-agent",
+        "claude",
+        "claude-code",
+        "educational",
+        "llm",
+        "python",
+        "teaching",
+        "tutorial"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 108,
+      "homepage": "https://learn.shareai.run",
+      "created": "2025-06-29",
+      "updated": "2026-11-15",
+      "created_at": "2025-06-29T15:34:15Z",
+      "pushed_at": "2026-11-15T13:41:46Z",
+      "default_branch": "main",
+      "meta": "★ 81,168 · Python · updated 2026-11-15",
+      "agent_ecosystem": true,
+      "agent_type": "Agent frameworks",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-11-15",
+          "Open issues and pull requests: 108"
+        ],
+        "founders": [
+          "Community signals: 81,168 stars and 12,940 forks",
+          "Explore adjacent areas: agent, agent-development, ai-agent, claude, claude-code, educational",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Bash is all you need - A nano claude code–like 「agent harness」, built from 0 to 1",
+          "Primary source: https://github.com/shareAI-lab/learn-claude-code",
+          "Project/demo homepage: https://learn.shareai.run",
+          "Date to verify in coverage: 2026-11-15",
+          "Test the workflow and verify claims before publishing"
+        ]
+      }
     },
     {
       "title": "vectorize-io/hindsight",
@@ -9893,22 +9974,22 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 199,
+      "open_issues_count": 200,
       "homepage": "https://hindsight.vectorize.io/",
       "created": "2025-10-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "created_at": "2025-10-30T11:49:48Z",
-      "pushed_at": "2026-11-30T20:25:41Z",
+      "pushed_at": "2026-12-01T08:19:24Z",
       "default_branch": "main",
-      "meta": "★ 64,355 · Python · updated 2026-11-30",
+      "meta": "★ 64,355 · Python · updated 2026-12-01",
       "agent_ecosystem": true,
       "agent_type": "Agent memory & retrieval",
       "audience_evidence": {
         "developers": [
           "Primary language: Python",
           "License: MIT",
-          "Latest activity date: 2026-11-30",
-          "Open issues and pull requests: 199",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 200",
           "Latest published release: v1.3.0 (2026-11-24, 6 days ago)"
         ],
         "founders": [
@@ -9923,7 +10004,7 @@
           "Primary source: https://github.com/vectorize-io/hindsight",
           "Project/demo homepage: https://hindsight.vectorize.io/",
           "Latest release to inspect: v1.3.0 (2026-11-24) — https://github.com/vectorize-io/hindsight/releases/tag/v1.3.0",
-          "Date to verify in coverage: 2026-11-30",
+          "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
@@ -10122,9 +10203,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 43082,
+      "stars": 43083,
       "forks": 3608,
-      "watchers": 43082,
+      "watchers": 43083,
       "language": "Python",
       "license": "AGPL-3.0",
       "topics": [
@@ -10149,7 +10230,7 @@
       "created_at": "2026-01-05T07:11:17Z",
       "pushed_at": "2026-12-01T08:10:09Z",
       "default_branch": "main",
-      "meta": "★ 43,082 · Python · updated 2026-12-01",
+      "meta": "★ 43,083 · Python · updated 2026-12-01",
       "agent_ecosystem": true,
       "agent_type": "Agent memory & retrieval",
       "audience_evidence": {
@@ -10161,7 +10242,7 @@
           "Latest published release: v0.5.7 (2026-12-01, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 43,082 stars and 3,608 forks",
+          "Community signals: 43,083 stars and 3,608 forks",
           "Explore adjacent areas: agent-context, agent-memory, agent-plugins, agentic-rag, context-database, dsh-plugin",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.5.7 published 2026-12-01 (0 days ago); inspect what changed",
@@ -10672,19 +10753,104 @@
           "Primary language: Python",
           "License: not listed in the collected data; verify before use",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 1312"
+          "Open issues and pull requests: 1312",
+          "Latest published release: arize-phoenix-v22.1.0 (2026-11-26, 5 days ago)"
         ],
         "founders": [
           "Community signals: 12,504 stars and 1,351 forks",
           "Explore adjacent areas: agents, ai-monitoring, ai-observability, aiengineering, anthropic, datasets",
           "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: arize-phoenix-v22.1.0 published 2026-11-26 (5 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: AI Observability & Evaluation",
+          "Research starting point: 🇺🇸 English • 🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština •…",
           "Primary source: https://github.com/Arize-ai/phoenix",
           "Project/demo homepage: https://arize.com/docs/phoenix",
+          "Latest release to inspect: arize-phoenix-v22.1.0 (2026-11-26) — https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.1.0",
           "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "🇺🇸 English • 🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština • 🇳🇱 Nederlands • 🇹🇷 Türkçe • 🇺🇦 Українська • 🇻🇳 Tiếng Việt • 🇵🇭 Tagalog • 🇮🇩 Indonesia • 🇹🇭 ไทย •…",
+      "release_lookup_status": "found",
+      "latest_release_tag": "arize-phoenix-v22.1.0",
+      "latest_release_published_at": "2026-11-26T07:57:33Z",
+      "latest_release_age_days": 5,
+      "latest_release_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.1.0",
+      "latest_release_prerelease": false
+    },
+    {
+      "title": "wzyn20051216/solidworks-automation-skill",
+      "url": "https://github.com/wzyn20051216/solidworks-automation-skill",
+      "description": "Reliable AI Skill + MCP toolkit for agent-driven desktop CAD automation.",
+      "category": "Agent tools & integrations",
+      "score": 39,
+      "signals": [
+        "activity: 14/25",
+        "star adoption: 11/20",
+        "fork activity: 4/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 14,
+        "adoption": 11,
+        "fork_activity": 4,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 2881,
+      "forks": 254,
+      "watchers": 2881,
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "agent-tools",
+        "ai-agent",
+        "autocad",
+        "cad",
+        "cad-automation",
+        "claude",
+        "codex",
+        "desktop-automation",
+        "dwg",
+        "dxf",
+        "engineering-automation",
+        "mcp",
+        "mechanical-design",
+        "model-context-protocol",
+        "python",
+        "solidworks",
+        "tool-calling"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 12,
+      "homepage": null,
+      "created": "2026-03-17",
+      "updated": "2026-11-22",
+      "created_at": "2026-03-17T07:40:21Z",
+      "pushed_at": "2026-11-22T01:13:11Z",
+      "default_branch": "main",
+      "meta": "★ 2,881 · Python · updated 2026-11-22",
+      "agent_ecosystem": true,
+      "agent_type": "Agent tools & integrations",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Python",
+          "License: MIT",
+          "Latest activity date: 2026-11-22",
+          "Open issues and pull requests: 12"
+        ],
+        "founders": [
+          "Community signals: 2,881 stars and 254 forks",
+          "Explore adjacent areas: agent-tools, ai-agent, autocad, cad, cad-automation, claude",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Reliable AI Skill + MCP toolkit for agent-driven desktop CAD automation.",
+          "Primary source: https://github.com/wzyn20051216/solidworks-automation-skill",
+          "Date to verify in coverage: 2026-11-22",
           "Test the workflow and verify claims before publishing"
         ]
       }
