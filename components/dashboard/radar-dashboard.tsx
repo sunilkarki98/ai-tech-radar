@@ -100,7 +100,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState<SortOption>("signal");
 
-  const items = initialReport?.items ?? [];
+  const items = useMemo(() => initialReport?.items ?? [], [initialReport]);
   const categories = useMemo(
     () => [...new Set(items.map((item) => item.category).filter(Boolean))].sort(),
     [items],
