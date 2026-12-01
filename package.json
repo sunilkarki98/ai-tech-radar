@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:personal": "node --experimental-strip-types --test tests/personal-radar-updates.test.mjs"
+    "test:personal": "node --experimental-strip-types --test tests/personal-radar-updates.test.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
