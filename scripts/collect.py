@@ -152,19 +152,34 @@ def github_repos(query, category, sort="stars", limit=8):
     for item in data["items"]:
         if not isinstance(item, dict) or not item.get("full_name") or not item.get("html_url"):
             continue
-        created = (item.get("created_at") or "")[:10]
-        updated = (item.get("pushed_at") or "")[:10]
+        created_at = item.get("created_at")
+        pushed_at = item.get("pushed_at")
+        created = (created_at or "")[:10]
+        updated = (pushed_at or "")[:10]
         stars = safe_int(item.get("stargazers_count"))
         forks = safe_int(item.get("forks_count"))
         score, signals, score_breakdown = repo_signal_score(item)
         language = item.get("language") or "Not listed"
+        license_data = item.get("license") if isinstance(item.get("license"), dict) else {}
+        license_name = license_data.get("spdx_id") or license_data.get("name")
+        raw_topics = item.get("topics")
+        topics = [clean(topic, 80) for topic in raw_topics if isinstance(topic, str)] if isinstance(raw_topics, list) else []
+        archived = bool(item.get("archived"))
+        disabled = bool(item.get("disabled"))
+        open_issues = safe_int(item.get("open_issues_count"))
+        homepage = item.get("homepage") or None
         results.append({
             "title": item["full_name"], "url": item["html_url"],
             "description": clean(item.get("description")) or "No description provided.",
             "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
             "stars": stars, "forks": forks,
             "language": language,
+            "license": license_name, "topics": topics,
+            "archived": archived, "disabled": disabled,
+            "open_issues_count": open_issues, "homepage": homepage,
             "created": created, "updated": updated,
+            "created_at": created_at, "pushed_at": pushed_at,
+            "default_branch": item.get("default_branch"),
             "meta": f"★ {stars:,} · {language} · updated {updated or 'unknown'}",
         })
     return results
@@ -212,16 +227,22 @@ def hacker_news():
         comments = safe_int(item.get("num_comments"))
         results.append({
             "title": clean(item.get("title"), 180), "url": url,
+            "discussion_url": (
+                f"https://news.ycombinator.com/item?id={item.get('objectID')}"
+                if item.get("objectID") else None
+            ),
+            "external_url": item.get("url"),
             "description": clean(item.get("story_text") or item.get("title")),
             "category": "Hacker News discussions", "score": None,
             "meta": f"▲ {points} points · {comments} comments",
-            "points": points,
+            "points": points, "comments": comments,
+            "author": item.get("author"), "published_at": item.get("created_at"),
         })
     return results
 
 
 def huggingface_spaces():
-    data = get_json("https://huggingface.co/api/spaces?" + urlencode({"sort": "likes", "direction": "-1", "limit": 40}))
+    data = get_json("https://huggingface.co/api/spaces?" + urlencode({"sort": "lastModified", "direction": "-1", "limit": 100}))
     if not isinstance(data, list):
         raise ValueError("Hugging Face Spaces API returned an unexpected response.")
     cutoff = NOW - timedelta(days=7)
@@ -240,6 +261,10 @@ def huggingface_spaces():
             "category": "Hugging Face demos", "score": None,
             "meta": f"♥ {likes:,} likes · updated {when.date().isoformat()}",
             "likes": likes, "updated": when.date().isoformat(),
+            "last_modified": when.isoformat(),
+            "sdk": item.get("sdk"),
+            "tags": [clean(tag, 80) for tag in item.get("tags", []) if isinstance(tag, str)],
+            "disabled": bool(item.get("disabled")),
         })
         if len(results) == 10:
             break
@@ -300,10 +325,19 @@ def main():
                 if item.get("score") is not None:
                     sections.append(f"*Signal score {item['score']}/65 · {item['meta']}*")
                     sections.append(item["description"])
+                    if item.get("license") or item.get("topics"):
+                        evidence = []
+                        if item.get("license"):
+                            evidence.append("license: " + str(item["license"]))
+                        if item.get("topics"):
+                            evidence.append("topics: " + ", ".join(item["topics"][:8]))
+                        sections.append("Project details: " + " · ".join(evidence))
                     sections.append("Signals: " + " · ".join(item.get("signals", [])))
                 else:
                     sections.append(f"*{item.get('meta', '')}*")
                     sections.append(item.get("description", ""))
+                    if item.get("discussion_url"):
+                        sections.append(f"[Hacker News discussion]({item['discussion_url']})")
                 sections.append("")
         except Exception as exc:
             failures.append(f"{heading}: {type(exc).__name__}: {exc}")
@@ -341,6 +375,11 @@ def main():
     payload = {
         "date": date, "collected_at": NOW.isoformat(), "total": total,
         "sources_unavailable": failures, "score_max": 65, "top_discoveries": ranked_repos[:10], "score_note": "Signal score 0–65 combines activity (25), star adoption (20), fork activity (10), and repository completeness (10), less an archived/disabled penalty (25). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
+        "audience_guidance": {
+            "developers": "Check the license, maintenance dates, language, topics, open issues, documentation, dependencies, and integration fit before adopting.",
+            "founders": "Treat stars and forks as community-attention signals, not proof of customers or market demand. Validate the user problem, alternatives, and willingness to pay independently.",
+            "creators": "Open the original source, reproduce a real workflow, verify claims, and document limitations before planning a tutorial, demo, or explainer."
+        },
         "sections": json_sections, "items": all_items,
     }
     (output / f"{date}.md").write_text(report, encoding="utf-8")
