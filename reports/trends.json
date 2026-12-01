@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T23:06:59.693304+00:00",
+  "generated_at": "2026-12-01T23:09:35.784486+00:00",
   "coverage": {
     "snapshot_days": 1,
     "start_date": "2026-12-01",
     "end_date": "2026-12-01",
     "retention_days": 90,
-    "repositories_tracked": 224
+    "repositories_tracked": 225
   },
   "minimum_window_days": {
     "7d": 7,
@@ -141,7 +141,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 314513,
+          "stars": 314514,
           "forks": 46137
         }
       ],
@@ -201,7 +201,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11472,
+          "stars": 11473,
           "forks": 1645
         }
       ],
@@ -351,7 +351,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 18815,
+          "stars": 18816,
           "forks": 505
         }
       ],
@@ -426,8 +426,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 28481,
-          "forks": 10269
+          "stars": 28482,
+          "forks": 10268
         }
       ],
       "change_7d": null,
@@ -516,7 +516,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 75879,
+          "stars": 75880,
           "forks": 5978
         }
       ],
@@ -561,7 +561,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 122506,
+          "stars": 122507,
           "forks": 13715
         }
       ],
@@ -666,7 +666,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 25617,
+          "stars": 25618,
           "forks": 1448
         }
       ],
@@ -1041,7 +1041,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 179034,
+          "stars": 179035,
           "forks": 22790
         }
       ],
@@ -1116,7 +1116,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 12675,
+          "stars": 12676,
           "forks": 1343
         }
       ],
@@ -1289,6 +1289,21 @@
       "change_30d": null
     },
     {
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 94096,
+          "forks": 8815
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "htdt/godogen",
       "url": "https://github.com/htdt/godogen",
       "first_observed": "2026-12-01",
@@ -1401,7 +1416,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 11129,
+          "stars": 11131,
           "forks": 2054
         }
       ],
@@ -1433,6 +1448,21 @@
           "date": "2026-12-01",
           "stars": 8647,
           "forks": 803
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "juninmd/fast-news",
+      "url": "https://github.com/juninmd/fast-news",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 1,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -1694,36 +1724,6 @@
       "change_30d": null
     },
     {
-      "title": "marcusquinn/aidevops",
-      "url": "https://github.com/marcusquinn/aidevops",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 478,
-          "forks": 82
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "mastra-ai/mastra",
-      "url": "https://github.com/mastra-ai/mastra",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 29946,
-          "forks": 3171
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "mcp-use/mcp-use",
       "url": "https://github.com/mcp-use/mcp-use",
       "first_observed": "2026-12-01",
@@ -1896,7 +1896,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 486042,
+          "stars": 486043,
           "forks": 117741
         }
       ],
@@ -1943,21 +1943,6 @@
           "date": "2026-12-01",
           "stars": 330,
           "forks": 47
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "mtangoz/grill",
-      "url": "https://github.com/mtangoz/grill",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 1,
-          "forks": 0
         }
       ],
       "change_7d": null,
@@ -2106,8 +2091,8 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 267520,
-          "forks": 60890
+          "stars": 267519,
+          "forks": 60889
         }
       ],
       "change_7d": null,
@@ -2166,7 +2151,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 330533,
+          "stars": 330535,
           "forks": 29599
         }
       ],
@@ -2196,7 +2181,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 8012,
+          "stars": 8014,
           "forks": 966
         }
       ],
@@ -2256,7 +2241,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 3073,
+          "stars": 3074,
           "forks": 323
         }
       ],
@@ -2429,6 +2414,21 @@
       "change_30d": null
     },
     {
+      "title": "promptdriven/pdd",
+      "url": "https://github.com/promptdriven/pdd",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 1205,
+          "forks": 84
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "prowler-cloud/prowler",
       "url": "https://github.com/prowler-cloud/prowler",
       "first_observed": "2026-12-01",
@@ -2453,6 +2453,21 @@
           "date": "2026-12-01",
           "stars": 11265,
           "forks": 1340
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "QwenLM/qwen-code",
+      "url": "https://github.com/qwenlm/qwen-code",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 31072,
+          "forks": 3599
         }
       ],
       "change_7d": null,
@@ -2616,7 +2631,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 4533,
+          "stars": 4534,
           "forks": 517
         }
       ],
@@ -2707,7 +2722,7 @@
         {
           "date": "2026-12-01",
           "stars": 50679,
-          "forks": 7349
+          "forks": 7350
         }
       ],
       "change_7d": null,
@@ -2798,21 +2813,6 @@
           "date": "2026-12-01",
           "stars": 5211,
           "forks": 552
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "thedotmack/claude-mem",
-      "url": "https://github.com/thedotmack/claude-mem",
-      "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-01",
-      "observations": [
-        {
-          "date": "2026-12-01",
-          "stars": 121178,
-          "forks": 10557
         }
       ],
       "change_7d": null,
@@ -2931,7 +2931,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 102142,
+          "stars": 102143,
           "forks": 6990
         }
       ],
@@ -2991,7 +2991,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 24044,
+          "stars": 24045,
           "forks": 2168
         }
       ],
@@ -3021,7 +3021,7 @@
       "observations": [
         {
           "date": "2026-12-01",
-          "stars": 37699,
+          "stars": 37700,
           "forks": 4284
         }
       ],
@@ -3172,7 +3172,7 @@
         {
           "date": "2026-12-01",
           "stars": 23192,
-          "forks": 1381
+          "forks": 1380
         }
       ],
       "change_7d": null,
@@ -3323,6 +3323,21 @@
           "date": "2026-12-01",
           "stars": 7880,
           "forks": 1292
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "url": "https://github.com/zapplyjobs/new-grad-data-science-jobs-2027",
+      "first_observed": "2026-12-01",
+      "latest_observed": "2026-12-01",
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "stars": 94,
+          "forks": 3
         }
       ],
       "change_7d": null,
