@@ -31,39 +31,50 @@ def clean(value, limit=260):
 
 
 def repo_signal_score(item):
-    """Diminishing-return discovery signals, deliberately capped below 100."""
+    """Return a transparent 0–90 discovery score and its component breakdown.
+
+    This is a sorting heuristic, not a measure of software quality, safety, or fit.
+    """
     pushed = item.get("pushed_at")
     try:
         days = max(0, (NOW - datetime.fromisoformat(pushed.replace("Z", "+00:00"))).days)
     except (AttributeError, ValueError):
         days = 9999
 
-    activity = 30 if days <= 1 else 25 if days <= 7 else 18 if days <= 30 else 9 if days <= 90 else 0
+    # Recent project activity matters, but old projects are not automatically excluded.
+    activity = 35 if days <= 1 else 28 if days <= 7 else 20 if days <= 30 else 10 if days <= 90 else 4 if days <= 180 else 0
+
     stars = max(0, int(item.get("stargazers_count") or 0))
     forks = max(0, int(item.get("forks_count") or 0))
 
-    # Logarithmic adoption prevents very large projects dominating the score.
-    adoption = min(20, round(math.log10(stars + 1) * 4.5))
-    # Forks are treated as a modest engagement signal, not a second popularity score.
-    fork_ratio = forks / max(stars, 1)
-    engagement = min(10, round(fork_ratio * 40))
-    metadata = (8 if item.get("license") else 0)
-    metadata += 5 if item.get("topics") else 0
-    metadata += 5 if item.get("description") and len(item["description"]) >= 40 else 0
-    penalty = 25 if item.get("archived") or item.get("disabled") else 0
+    # Logarithmic values reward adoption without allowing huge repositories to dominate.
+    adoption = min(25, round(math.log10(stars + 1) * 5))
+    fork_activity = min(10, round(math.log10(forks + 1) * 2.5))
 
-    raw = max(0, activity + adoption + engagement + metadata - penalty)
-    # Keep the displayed score on a 0–90 scale: it is a lead-ranking hint, never a quality grade.
-    score = min(90, round(raw / 78 * 90))
+    completeness = 8 if item.get("license") else 0
+    completeness += 6 if item.get("topics") else 0
+    description = item.get("description") or ""
+    completeness += 6 if len(description.strip()) >= 40 else 0
+
+    penalty = 30 if item.get("archived") or item.get("disabled") else 0
+    score = max(0, activity + adoption + fork_activity + completeness - penalty)
+
+    breakdown = {
+        "activity": activity,
+        "adoption": adoption,
+        "fork_activity": fork_activity,
+        "completeness": completeness,
+        "penalty": penalty,
+    }
     signals = [
-        f"activity: {activity}/30",
-        f"adoption: {adoption}/20",
-        f"fork engagement: {engagement}/10",
-        f"metadata: {metadata}/18",
+        f"activity: {activity}/35",
+        f"star adoption: {adoption}/25",
+        f"fork activity: {fork_activity}/10",
+        f"repository completeness: {completeness}/20",
     ]
     if penalty:
-        signals.append("archived/disabled penalty: -25")
-    return score, signals
+        signals.append("archived/disabled penalty: -30")
+    return score, signals, breakdown
 
 
 def github_repos(query, category, sort="stars", limit=8):
@@ -73,11 +84,11 @@ def github_repos(query, category, sort="stars", limit=8):
     for item in data.get("items", []):
         created = (item.get("created_at") or "")[:10]
         updated = (item.get("pushed_at") or "")[:10]
-        score, signals = repo_signal_score(item)
+        score, signals, score_breakdown = repo_signal_score(item)
         results.append({
             "title": item["full_name"], "url": item["html_url"],
             "description": clean(item.get("description")) or "No description provided.",
-            "category": category, "score": score, "signals": signals,
+            "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
             "stars": item.get("stargazers_count", 0), "forks": item.get("forks_count", 0),
             "language": item.get("language") or "Not listed",
             "created": created, "updated": updated,
@@ -165,7 +176,7 @@ def main():
         f"# AI Tech Radar — {date}", "",
         f"> Automatically collected at {NOW.strftime('%H:%M UTC')}. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.",
         "",
-        "> **Radar signal score (0–90)** uses diminishing returns for recent activity, adoption, fork engagement, and repository metadata. It is for sorting discovery leads, not judging quality, safety, or usefulness.",
+        "> **Radar signal score (0–90)** combines recent activity (35), star adoption (25), fork activity (10), and repository completeness (20), with a 30-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.",
         "",
     ]
     total = 0
@@ -204,6 +215,20 @@ def main():
             sections.extend([f"_Source unavailable in this run: {type(exc).__name__}._", ""])
         json_sections.append({"name": heading, "items": category_items})
 
+    ranked_repos = sorted(
+        (item for item in all_items if item.get("score") is not None),
+        key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
+        reverse=True,
+    )
+    if ranked_repos:
+        sections.extend(["## Highest-scoring repository signals", ""])
+        for rank, item in enumerate(ranked_repos[:10], start=1):
+            sections.append(
+                f"{rank}. [{item['title']}]({item['url']}) — "
+                f"**{item['score']}/90** · {item.get('stars', 0):,} stars"
+            )
+        sections.append("")
+
     sections.extend([
         "---", "", f"**Collected:** {total} unique items · **Sources unavailable:** {len(failures)}", "",
         "## How to turn a find into useful content",
@@ -217,7 +242,7 @@ def main():
     report = "\n".join(sections)
     payload = {
         "date": date, "collected_at": NOW.isoformat(), "total": total,
-        "sources_unavailable": failures, "score_note": "Signal score 0–90 is a heuristic for discovery sorting, not a quality or safety rating.",
+        "sources_unavailable": failures, "score_max": 90, "top_discoveries": ranked_repos[:10], "score_note": "Signal score 0–90 combines activity (35), star adoption (25), fork activity (10), and repository completeness (20), less an archived/disabled penalty (30). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
         "sections": json_sections, "items": all_items,
     }
     (output / f"{date}.md").write_text(report, encoding="utf-8")
