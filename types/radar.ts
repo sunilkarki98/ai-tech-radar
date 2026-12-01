@@ -15,6 +15,7 @@ export interface RadarItem {
   score?: number | null;
   stars?: number;
   forks?: number;
+  watchers?: number;
   language?: string;
   license?: string;
   topics?: string[];
@@ -30,6 +31,14 @@ export interface RadarItem {
   discussion_url?: string;
   external_url?: string;
   homepage?: string;
+  latest_release_tag?: string;
+  latest_release_published_at?: string;
+  latest_release_url?: string;
+  latest_release_prerelease?: boolean;
+  release_lookup_status?: "found" | "no_published_release" | "unavailable";
+  sdk?: string;
+  runtime_stage?: string;
+  filter_tags?: string[];
   audience_evidence?: AudienceEvidence;
   categories?: string[];
 }
