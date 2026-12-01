@@ -432,8 +432,45 @@ def repo_signal_score(item, now=None):
         signals.append("archived/disabled penalty: -25")
     return score, signals, breakdown
 
-def github_repos(query, category, sort="stars", limit=8):
-    params = urlencode({"q": query, "sort": sort, "order": "desc", "per_page": limit})
+AI_RELEVANCE_CAPABILITIES = (
+    "agent", "llm", "large language model", "inference", "fine-tun",
+    "model training", "machine learning", "deep learning", "neural network",
+    "transformer", "embedding", "vector search", "retrieval augmented",
+    "rag", "prompt", "tokenizer", "computer vision", "image generation",
+    "text generation", "speech recognition", "text to speech", "multimodal",
+    "model evaluation", "benchmark", "dataset", "gpu", "cuda", "mcp",
+    "generative ai", "ai assistant", "ai-powered", "ai powered",
+)
+
+
+def ai_repo_relevance(item):
+    """Return whether a topic:ai candidate describes an actual AI capability.
+
+    This is an eligibility gate, not a quality score. It deliberately does not
+    use stars, forks, age, or popularity so useful small projects can qualify.
+    """
+    title = str(item.get("full_name") or item.get("title") or "")
+    description = str(item.get("description") or "")
+    topics = item.get("topics") if isinstance(item.get("topics"), list) else []
+    text = " ".join([title, description, " ".join(str(topic) for topic in topics)]).casefold()
+    matched = [term for term in AI_RELEVANCE_CAPABILITIES if term in text]
+    if not matched:
+        return False, []
+
+    exclusion_patterns = (
+        r"\b(internships?|job board|job listings?|career opportunities)\b",
+        r"\b(resume templates?|wallpapers?|desktop themes?)\b",
+    )
+    if any(re.search(pattern, text) for pattern in exclusion_patterns):
+        return False, []
+    return True, matched[:5]
+
+
+def github_repos(query, category, sort="stars", limit=8, require_ai_relevance=False):
+    # Fetch extra candidates when relevance filtering is enabled so false positives
+    # do not leave the discovery section unnecessarily empty.
+    fetch_limit = min(100, limit * 3) if require_ai_relevance else limit
+    params = urlencode({"q": query, "sort": sort, "order": "desc", "per_page": fetch_limit})
     data = get_json("https://api.github.com/search/repositories?" + params)
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ValueError("GitHub Search API returned an unexpected response.")
@@ -442,6 +479,11 @@ def github_repos(query, category, sort="stars", limit=8):
     for item in data["items"]:
         if not isinstance(item, dict) or not item.get("full_name") or not item.get("html_url"):
             continue
+        relevance_evidence = []
+        if require_ai_relevance:
+            is_relevant, relevance_evidence = ai_repo_relevance(item)
+            if not is_relevant:
+                continue
         created_at = item.get("created_at")
         pushed_at = item.get("pushed_at")
         created = (created_at or "")[:10]
@@ -461,7 +503,8 @@ def github_repos(query, category, sort="stars", limit=8):
         open_issues = safe_int(item.get("open_issues_count"))
         homepage = item.get("homepage") or None
         results.append({
-            "title": item["full_name"], "url": item["html_url"],
+            "title": item["full_name"],
+            **({"ai_relevance_evidence": relevance_evidence} if require_ai_relevance else {}), "url": item["html_url"],
             "description": clean(item.get("description")) or "No description provided.",
             "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
             "stars": stars, "forks": forks,
@@ -475,16 +518,16 @@ def github_repos(query, category, sort="stars", limit=8):
             "default_branch": item.get("default_branch"),
             "meta": f"★ {stars:,} · {language} · updated {updated or 'unknown'}",
         })
-    return results
+    return results[:limit] if require_ai_relevance else results
 
 
 def new_ai_repos():
     since = (NOW - timedelta(days=30)).date().isoformat()
-    return github_repos(f"topic:ai created:>={since} stars:>5", "New AI projects", "stars")
+    return github_repos(f"topic:ai created:>={since} stars:>5", "New AI projects", "stars", require_ai_relevance=True)
 
 
 def established_ai_repos():
-    return github_repos("topic:ai stars:>1000", "Established AI projects", "stars")
+    return github_repos("topic:ai stars:>1000", "Established AI projects", "stars", require_ai_relevance=True)
 
 
 def emerging_ai_repos():
@@ -494,17 +537,18 @@ def emerging_ai_repos():
         f"topic:ai pushed:>={since} stars:1..500",
         "Emerging AI projects (1–500 stars)",
         "updated",
+        require_ai_relevance=True,
     )
 
 
 def recently_active_ai_repos():
     since = (NOW - timedelta(days=30)).date().isoformat()
-    return github_repos(f"topic:ai pushed:>={since} stars:>20", "Recently active projects", "updated")
+    return github_repos(f"topic:ai pushed:>={since} stars:>20", "Recently active projects", "updated", require_ai_relevance=True)
 
 
 def recently_active_watchlist():
     since = (NOW - timedelta(days=7)).date().isoformat()
-    return github_repos(f"topic:ai pushed:>={since} stars:>50", "Recently active watchlist", "stars")
+    return github_repos(f"topic:ai pushed:>={since} stars:>50", "Recently active watchlist", "stars", require_ai_relevance=True)
 
 
 def hacker_news():
