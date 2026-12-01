@@ -14,6 +14,7 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ProjectHistory } from "@/components/trends/project-history";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { getProjectIdentity } from "@/lib/project-identity";
@@ -158,6 +159,8 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                 </div>
               )}
             </section>
+
+            <ProjectHistory url={item.url} trends={report?.trends ?? null} />
 
             {identity && (
               <section className="tool-detail-panel tool-detail-identity">

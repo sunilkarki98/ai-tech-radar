@@ -7,6 +7,53 @@ export interface AudienceEvidence {
   creators?: string[];
 }
 
+export interface RadarTrendObservation {
+  date: string;
+  stars: number | null;
+  forks: number | null;
+}
+
+export interface RadarTrendMetricChange {
+  start: number;
+  end: number;
+  delta: number;
+}
+
+export interface RadarTrendWindow {
+  from_date: string;
+  to_date: string;
+  elapsed_days: number;
+  stars: RadarTrendMetricChange | null;
+  forks: RadarTrendMetricChange | null;
+}
+
+export interface RadarProjectTrend {
+  title: string;
+  url: string;
+  first_observed: string;
+  latest_observed: string;
+  observations: RadarTrendObservation[];
+  change_7d: RadarTrendWindow | null;
+  change_30d: RadarTrendWindow | null;
+}
+
+export interface RadarTrendsReport {
+  schema_version: number;
+  generated_at: string;
+  coverage: {
+    snapshot_days: number;
+    start_date: string | null;
+    end_date: string | null;
+    retention_days: number;
+    repositories_tracked: number;
+  };
+  minimum_window_days: {
+    "7d": number;
+    "30d": number;
+  };
+  projects: RadarProjectTrend[];
+}
+
 export interface RadarItem {
   title: string;
   url: string;
@@ -69,4 +116,5 @@ export interface RadarReport {
   top_discoveries: RadarItem[];
   sections: RadarSection[];
   items: RadarItem[];
+  trends?: RadarTrendsReport | null;
 }
