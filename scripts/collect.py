@@ -672,7 +672,7 @@ def _agent_category_relevant(item, category):
     if category == "MCP servers & integrations":
         has_mcp_identity = "mcp" in title or "model context protocol" in description
         describes_server = any(term in description for term in ("server", "protocol"))
-        return has_mcp_identity and has_context and (describes_server or "mcp" in title)
+        return has_mcp_identity and (describes_server or "mcp" in title)
     if category == "Agent memory & retrieval":
         security_terms = (
             "security testing", "security scanner", "penetration test", "pentest",
