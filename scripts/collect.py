@@ -625,6 +625,34 @@ def huggingface_spaces():
         reverse=True,
     )
     return results[:12]
+
+def agent_ecosystem():
+    """Collect open-source components used to build and operate AI agents."""
+    since = (NOW - timedelta(days=365)).date().isoformat()
+    searches = [
+        ("Agent skills", f'(topic:agent-skills OR topic:claude-code-skills OR "agent skills" in:name,description,readme) pushed:>={since} stars:>2'),
+        ("Agent frameworks", f'(topic:agent-framework OR topic:ai-agents OR topic:llm-agent) pushed:>={since} stars:>5'),
+        ("Agent tools & integrations", f'(topic:agent-tools OR topic:llm-tools OR topic:browser-automation) pushed:>={since} stars:>2'),
+        ("MCP servers & integrations", f'(topic:mcp-server OR topic:model-context-protocol OR topic:mcp) pushed:>={since} stars:>2'),
+        ("Agent memory & retrieval", f'(topic:agent-memory OR topic:memory-management OR topic:context-management) pushed:>={since} stars:>2'),
+        ("Agent evaluation & observability", f'(topic:agent-evaluation OR topic:llm-evaluation OR topic:llm-observability) pushed:>={since} stars:>2'),
+    ]
+    by_url = {}
+    for category, query in searches:
+        for item in github_repos(query, category, "updated", limit=8):
+            item["agent_ecosystem"] = True
+            item["agent_type"] = category
+            existing = by_url.get(item["url"])
+            if existing:
+                categories = existing.setdefault("categories", [existing["category"]])
+                if category not in categories:
+                    categories.append(category)
+                existing["topics"] = sorted(set(existing.get("topics") or []) | set(item.get("topics") or []))
+                continue
+            by_url[item["url"]] = item
+    return sorted(by_url.values(), key=lambda item: (item.get("score", -1), item.get("updated", ""), item.get("stars", 0)), reverse=True)
+
+
 SOURCES = [
     ("New AI projects (created in the last 30 days)", new_ai_repos),
     ("Emerging AI projects (1–500 stars, active in the last 30 days)", emerging_ai_repos),
@@ -633,6 +661,7 @@ SOURCES = [
     ("Recently active watchlist (pushed in the last 7 days)", recently_active_watchlist),
     ("Hacker News discussions (last 7 days)", hacker_news),
     ("Hugging Face AI demos (task-tagged)", huggingface_spaces),
+    ("AI agent ecosystem — skills, frameworks, tools and infrastructure", agent_ecosystem),
 ]
 
 
