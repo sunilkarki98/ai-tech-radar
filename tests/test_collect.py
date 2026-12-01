@@ -5,6 +5,7 @@ from urllib.error import URLError
 from urllib.parse import parse_qs, urlsplit
 
 from scripts.collect import (
+    build_audience_evidence,
     clean,
     get_json,
     github_repos,
@@ -34,6 +35,23 @@ class CollectorHelpersTests(unittest.TestCase):
         self.assertEqual(safe_int("-3"), 0)
         self.assertEqual(safe_int("unknown"), 0)
         self.assertEqual(safe_int(None), 0)
+
+    def test_audience_evidence_uses_source_fields_without_claiming_demand(self):
+        evidence = build_audience_evidence({
+            "url": "https://github.com/example/tool",
+            "description": "A tool that helps developers automate repetitive work.",
+            "language": "Python",
+            "license": "MIT",
+            "stars": 120,
+            "forks": 30,
+            "topics": ["automation", "agents"],
+            "updated": "2026-12-01",
+            "homepage": "https://example.com",
+        })
+        self.assertTrue(any("Python" in value for value in evidence["developers"]))
+        self.assertTrue(any("120 stars" in value for value in evidence["founders"]))
+        self.assertTrue(any("do not establish customer demand" in value for value in evidence["founders"]))
+        self.assertTrue(any("Primary source:" in value for value in evidence["creators"]))
 
     def test_clean_strips_markup_and_normalizes_whitespace(self):
         self.assertEqual(clean("<b>AI</b>   tool &amp; demo"), "AI tool & demo")
