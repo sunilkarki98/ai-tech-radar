@@ -53,6 +53,8 @@ class CollectorHelpersTests(unittest.TestCase):
         results = agent_ecosystem()
         self.assertEqual(len(results), 6)
         self.assertEqual(mocked_repos.call_count, 3)
+        queried_categories = [call.args[0] for call in mocked_repos.call_args_list]
+        self.assertIn("topic:agent-skills", queried_categories)
         self.assertEqual({item["agent_type"] for item in results}, {
             "Agent skills", "Agent frameworks", "Agent tools & integrations",
             "MCP servers & integrations", "Agent memory & retrieval",
@@ -85,6 +87,7 @@ class CollectorHelpersTests(unittest.TestCase):
 
         valid = [
             ("Agent skills", {"title": "agent-skills", "description": "Reusable skills for Claude and other AI agents.", "topics": []}),
+            ("Agent skills", {"title": "workflow-library", "description": "Reusable skill definitions for engineering workflows.", "topics": ["agent-skills", "claude-code"]}),
             ("Agent frameworks", {"title": "langgraph", "description": "Build stateful, multi-agent applications with an orchestration framework.", "topics": []}),
             ("Agent tools & integrations", {"title": "browser-toolkit", "description": "Browser use and tool calling for LLM agents.", "topics": []}),
             ("MCP servers & integrations", {"title": "filesystem-mcp-server", "description": "A server implementing the Model Context Protocol.", "topics": []}),
