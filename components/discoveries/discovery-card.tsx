@@ -7,8 +7,12 @@ import {
   Star,
   Bookmark,
   BookmarkCheck,
+  BookOpen,
 } from "lucide-react";
+import Link from "next/link";
 import type { AudienceFilter, RadarItem } from "@/types/radar";
+import { getProjectSlug } from "@/lib/project-slug";
+import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { getCategoryTone } from "@/lib/category-theme";
 
 interface DiscoveryCardProps {
@@ -56,6 +60,7 @@ export function DiscoveryCard({
   const topics = (item.topics ?? item.tags ?? []).slice(0, 5);
   const date = itemDate(item);
   const tone = getCategoryTone(item.category);
+  const securityToolRole = getSecurityToolRole(item);
   const isHuggingFace = item.category.toLowerCase().includes("hugging face");
   const isHackerNews = item.category.toLowerCase().includes("hacker news");
   const readmeSummary = item.readme_summary?.trim();
@@ -87,7 +92,10 @@ export function DiscoveryCard({
   return (
     <article className="discovery-card" data-tone={tone}>
       <div className="card-topline">
-        <span className="source-label">{item.security_ecosystem ? item.security_type || "Security & ethical hacking" : item.agent_ecosystem ? item.agent_type || "Agent ecosystem" : item.category}</span>
+        <div className="card-classification">
+          <span className="source-label">{item.security_ecosystem ? item.security_type || "Security & ethical hacking" : item.agent_ecosystem ? item.agent_type || "Agent ecosystem" : item.category}</span>
+          {securityToolRole && <span className="security-tool-role">{securityToolRole}</span>}
+        </div>
         <div className="card-topline-actions">
           {typeof item.score === "number" ? (
             <span className="signal-pill">Radar signal {item.score}/{scoreMax}</span>
@@ -195,6 +203,9 @@ export function DiscoveryCard({
               Discussion <ExternalLink size={13} />
             </a>
           )}
+          <Link href={`/tools/${getProjectSlug(item.title)}`} className="tool-details-link">
+            <BookOpen size={13} /> Tool details
+          </Link>
           <a href={item.url} target="_blank" rel="noreferrer">
             Original source <ArrowUpRight size={14} />
           </a>
