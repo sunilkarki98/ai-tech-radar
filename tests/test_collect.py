@@ -170,9 +170,9 @@ documented in the full README for users who want to explore them.
 
     def test_readme_summary_truncates_a_long_single_sentence_at_a_word_boundary(self):
         sentence = "A platform " + " ".join(["helps teams automate useful work"] * 30)
-        markdown = """# Project
+        markdown = f"""# Project
 
-A platform {long descriptive text repeated to exercise the word-boundary cutoff}
+{sentence}
 """
         summary = extract_readme_summary(markdown)
         self.assertIsNotNone(summary)
