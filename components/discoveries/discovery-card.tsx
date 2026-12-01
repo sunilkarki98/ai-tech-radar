@@ -87,7 +87,7 @@ export function DiscoveryCard({
   return (
     <article className="discovery-card" data-tone={tone}>
       <div className="card-topline">
-        <span className="source-label">{item.agent_ecosystem ? item.agent_type || "Agent ecosystem" : item.category}</span>
+        <span className="source-label">{item.security_ecosystem ? item.security_type || "Security & ethical hacking" : item.agent_ecosystem ? item.agent_type || "Agent ecosystem" : item.category}</span>
         <div className="card-topline-actions">
           {typeof item.score === "number" ? (
             <span className="signal-pill">Radar signal {item.score}/{scoreMax}</span>
