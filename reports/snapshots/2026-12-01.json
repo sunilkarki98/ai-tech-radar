@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-01",
-  "collected_at": "2026-12-01T07:25:46.606021+00:00",
+  "collected_at": "2026-12-01T07:29:34.958906+00:00",
   "total": 42,
   "sources_unavailable": [],
   "score_max": 65,
@@ -25,9 +25,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 485190,
+      "stars": 485196,
       "forks": 117626,
-      "watchers": 485190,
+      "watchers": 485196,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -61,7 +61,7 @@
       "created_at": "2026-04-14T00:51:32Z",
       "pushed_at": "2026-12-01T06:55:35Z",
       "default_branch": "main",
-      "meta": "★ 485,190 · TypeScript · updated 2026-12-01",
+      "meta": "★ 485,196 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -71,7 +71,7 @@
           "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
         ],
         "founders": [
-          "Community signals: 485,190 stars and 117,626 forks",
+          "Community signals: 485,196 stars and 117,626 forks",
           "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
@@ -117,9 +117,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 395481,
-      "forks": 83040,
-      "watchers": 395481,
+      "stars": 395480,
+      "forks": 83039,
+      "watchers": 395480,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -133,24 +133,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 9500,
+      "open_issues_count": 9499,
       "homepage": "https://openclaw.ai",
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T07:25:39Z",
+      "pushed_at": "2026-12-01T07:29:26Z",
       "default_branch": "main",
-      "meta": "★ 395,481 · TypeScript · updated 2026-12-01",
+      "meta": "★ 395,480 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 9500",
+          "Open issues and pull requests: 9499",
           "Latest published release: v2026.11.13 (2026-12-01, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 395,481 stars and 83,040 forks",
+          "Community signals: 395,480 stars and 83,039 forks",
           "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2026.11.13 published 2026-12-01 (0 days ago); inspect what changed",
@@ -167,6 +167,7 @@
       },
       "categories": [
         "Established AI projects",
+        "Recently active projects",
         "Recently active watchlist"
       ],
       "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux.",
@@ -196,9 +197,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 212669,
+      "stars": 212671,
       "forks": 61714,
-      "watchers": 212669,
+      "watchers": 212671,
       "language": "TypeScript",
       "license": null,
       "topics": [
@@ -232,7 +233,7 @@
       "created_at": "2019-06-22T09:24:21Z",
       "pushed_at": "2026-12-01T07:23:43Z",
       "default_branch": "master",
-      "meta": "★ 212,669 · TypeScript · updated 2026-12-01",
+      "meta": "★ 212,671 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -242,7 +243,7 @@
           "Latest published release: n8n@2.49.9 (2026-11-30, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 212,669 stars and 61,714 forks",
+          "Community signals: 212,671 stars and 61,714 forks",
           "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: n8n@2.49.9 published 2026-11-30 (0 days ago); inspect what changed",
@@ -259,7 +260,6 @@
       },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ],
       "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations.",
@@ -455,9 +455,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 213970,
+      "stars": 213977,
       "forks": 11388,
-      "watchers": 213970,
+      "watchers": 213977,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -490,7 +490,7 @@
       "created_at": "2024-04-15T21:02:29Z",
       "pushed_at": "2026-12-01T07:24:43Z",
       "default_branch": "main",
-      "meta": "★ 213,970 · TypeScript · updated 2026-12-01",
+      "meta": "★ 213,977 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -500,7 +500,7 @@
           "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
         ],
         "founders": [
-          "Community signals: 213,970 stars and 11,388 forks",
+          "Community signals: 213,977 stars and 11,388 forks",
           "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -528,9 +528,9 @@
       "latest_release_prerelease": false
     },
     {
-      "title": "heygen-com/hyperframes",
-      "url": "https://github.com/heygen-com/hyperframes",
-      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
       "category": "Recently active projects",
       "score": 57,
       "signals": [
@@ -546,73 +546,153 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 93587,
-      "forks": 8761,
-      "watchers": 93587,
-      "language": "TypeScript",
-      "license": "Apache-2.0",
+      "stars": 121077,
+      "forks": 13511,
+      "watchers": 121077,
+      "language": "Python",
+      "license": "AGPL-3.0",
       "topics": [
-        "agent-skills",
         "ai",
-        "ai-agents",
-        "ai-video",
-        "ai-video-editor",
-        "animation",
-        "claude-code",
-        "ffmpeg",
-        "gsap",
-        "html",
-        "html-to-video",
-        "mcp",
-        "motion-graphics",
-        "puppeteer",
-        "remotion-alternative",
-        "rendering",
-        "typescript",
-        "video-editing",
-        "video-editor",
-        "video-generation"
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 325,
-      "homepage": "https://hyperframes.studio",
-      "created": "2026-03-10",
+      "open_issues_count": 9,
+      "homepage": "https://voicestudio.sh",
+      "created": "2026-04-09",
       "updated": "2026-12-01",
-      "created_at": "2026-03-10T01:51:06Z",
-      "pushed_at": "2026-12-01T07:22:07Z",
+      "created_at": "2026-04-09T21:40:26Z",
+      "pushed_at": "2026-12-01T07:27:38Z",
       "default_branch": "main",
-      "meta": "★ 93,587 · TypeScript · updated 2026-12-01",
+      "meta": "★ 121,077 · Python · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
-          "Primary language: TypeScript",
-          "License: Apache-2.0",
+          "Primary language: Python",
+          "License: AGPL-3.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 325",
-          "Latest published release: v0.10.4 (2026-11-30, 0 days ago)"
+          "Open issues and pull requests: 9",
+          "Latest published release: v0.5.8 (2026-11-12, 18 days ago)"
         ],
         "founders": [
-          "Community signals: 93,587 stars and 8,761 forks",
-          "Explore adjacent areas: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation",
+          "Community signals: 121,077 stars and 13,511 forks",
+          "Explore adjacent areas: ai, audiobook, cuda, dubbing, elevenlabs-alternative, huggingface",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v0.10.4 published 2026-11-30 (0 days ago); inspect what changed",
+          "Latest recorded release: v0.5.8 published 2026-11-12 (18 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to t…",
-          "Primary source: https://github.com/heygen-com/hyperframes",
-          "Project/demo homepage: https://hyperframes.studio",
-          "Latest release to inspect: v0.10.4 (2026-11-30) — https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+          "Research starting point: Clone, design, dub, dictate, transcribe and narrate in 646 languages. Runs on your laptop, desktop, servers, phone, tablets and more 🎉 Black Friday: 50% off VoiceStudio Pro (1 year…",
+          "Primary source: https://github.com/debpalash/VoiceStudio",
+          "Project/demo homepage: https://voicestudio.sh",
+          "Latest release to inspect: v0.5.8 (2026-11-12) — https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.",
+      "readme_summary": "Clone, design, dub, dictate, transcribe and narrate in 646 languages. Runs on your laptop, desktop, servers, phone, tablets and more 🎉 Black Friday: 50% off VoiceStudio Pro (1 year) and Lifetime with code BLACKFRIDAY50 , until 1 Dec, 23:59 UTC.",
       "release_lookup_status": "found",
-      "latest_release_tag": "v0.10.4",
-      "latest_release_published_at": "2026-11-30T23:12:14Z",
-      "latest_release_age_days": 0,
-      "latest_release_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+      "latest_release_tag": "v0.5.8",
+      "latest_release_published_at": "2026-11-12T08:53:29Z",
+      "latest_release_age_days": 18,
+      "latest_release_url": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8",
+      "latest_release_prerelease": false
+    },
+    {
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "category": "Recently active projects",
+      "score": 57,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 91376,
+      "forks": 14209,
+      "watchers": 91376,
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "topics": [
+        "agent",
+        "ai",
+        "dashboard",
+        "gemini-cli-extension",
+        "geopolitics",
+        "mcp",
+        "mcp-server",
+        "monitoring",
+        "news",
+        "opensource",
+        "osint",
+        "palantir",
+        "situation"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 330,
+      "homepage": "https://www.worldmonitor.app",
+      "created": "2026-01-08",
+      "updated": "2026-12-01",
+      "created_at": "2026-01-08T17:26:06Z",
+      "pushed_at": "2026-12-01T07:28:35Z",
+      "default_branch": "main",
+      "meta": "★ 91,376 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 330",
+          "Latest published release: v2.11.8 (2026-11-04, 26 days ago)"
+        ],
+        "founders": [
+          "Community signals: 91,376 stars and 14,209 forks",
+          "Explore adjacent areas: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: v2.11.8 published 2026-11-04 (26 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The World Monitor name and wordmark identify the official site at www.worldmonitor.app, so please don't present a fork as the official site.",
+          "Primary source: https://github.com/koala73/worldmonitor",
+          "Project/demo homepage: https://www.worldmonitor.app",
+          "Latest release to inspect: v2.11.8 (2026-11-04) — https://github.com/koala73/worldmonitor/releases/tag/v2.11.8",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app, so please don't present a fork as the official site.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "v2.11.8",
+      "latest_release_published_at": "2026-11-04T19:23:59Z",
+      "latest_release_age_days": 26,
+      "latest_release_url": "https://github.com/koala73/worldmonitor/releases/tag/v2.11.8",
       "latest_release_prerelease": false
     },
     {
@@ -634,9 +714,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 85399,
+      "stars": 85405,
       "forks": 14921,
-      "watchers": 85399,
+      "watchers": 85405,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -651,24 +731,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 3944,
+      "open_issues_count": 3947,
       "homepage": "https://t3.codes",
       "created": "2026-02-08",
       "updated": "2026-12-01",
       "created_at": "2026-02-08T23:46:22Z",
-      "pushed_at": "2026-12-01T07:23:47Z",
+      "pushed_at": "2026-12-01T07:29:29Z",
       "default_branch": "main",
-      "meta": "★ 85,399 · TypeScript · updated 2026-12-01",
+      "meta": "★ 85,405 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 3944",
+          "Open issues and pull requests: 3947",
           "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
         ],
         "founders": [
-          "Community signals: 85,399 stars and 14,921 forks",
+          "Community signals: 85,405 stars and 14,921 forks",
           "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
@@ -710,9 +790,9 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 267375,
+      "stars": 267376,
       "forks": 60814,
-      "watchers": 267375,
+      "watchers": 267376,
       "language": "Python",
       "license": "MIT",
       "topics": [
@@ -732,24 +812,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 54147,
+      "open_issues_count": 54143,
       "homepage": "https://hermes-agent.nousresearch.com",
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T07:25:45Z",
+      "pushed_at": "2026-12-01T07:29:25Z",
       "default_branch": "main",
-      "meta": "★ 267,375 · Python · updated 2026-12-01",
+      "meta": "★ 267,376 · Python · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 54147",
+          "Open issues and pull requests: 54143",
           "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
         ],
         "founders": [
-          "Community signals: 267,375 stars and 60,814 forks",
+          "Community signals: 267,376 stars and 60,814 forks",
           "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.23.5 published 2026-11-28 (3 days ago); inspect what changed",
@@ -775,84 +855,6 @@
       "latest_release_published_at": "2026-11-28T03:20:13Z",
       "latest_release_age_days": 3,
       "latest_release_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
-      "latest_release_prerelease": false
-    },
-    {
-      "title": "obra/superpowers",
-      "url": "https://github.com/obra/superpowers",
-      "description": "An agentic skills framework & software development methodology that works.",
-      "category": "Established AI projects",
-      "score": 55,
-      "signals": [
-        "activity: 20/25",
-        "star adoption: 18/20",
-        "fork activity: 7/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 20,
-        "adoption": 18,
-        "fork_activity": 7,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 331076,
-      "forks": 29521,
-      "watchers": 331076,
-      "language": "Shell",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "brainstorming",
-        "coding",
-        "obra",
-        "sdlc",
-        "skills",
-        "subagent-driven-development",
-        "superpowers"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 378,
-      "homepage": null,
-      "created": "2025-10-09",
-      "updated": "2026-11-28",
-      "created_at": "2025-10-09T19:45:18Z",
-      "pushed_at": "2026-11-28T05:13:56Z",
-      "default_branch": "main",
-      "meta": "★ 331,076 · Shell · updated 2026-11-28",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: Shell",
-          "License: MIT",
-          "Latest activity date: 2026-11-28",
-          "Open issues and pull requests: 378",
-          "Latest published release: v7.0.2 (2026-11-03, 27 days ago)"
-        ],
-        "founders": [
-          "Community signals: 331,076 stars and 29,521 forks",
-          "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
-          "Latest recorded release: v7.0.2 published 2026-11-03 (27 days ago); inspect what changed",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agen…",
-          "Primary source: https://github.com/obra/superpowers",
-          "Latest release to inspect: v7.0.2 (2026-11-03) — https://github.com/obra/superpowers/releases/tag/v7.0.2",
-          "Date to verify in coverage: 2026-11-28",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Established AI projects",
-        "Recently active watchlist"
-      ],
-      "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
-      "release_lookup_status": "found",
-      "latest_release_tag": "v7.0.2",
-      "latest_release_published_at": "2026-11-03T22:17:54Z",
-      "latest_release_age_days": 27,
-      "latest_release_url": "https://github.com/obra/superpowers/releases/tag/v7.0.2",
       "latest_release_prerelease": false
     }
   ],
@@ -971,9 +973,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 5902,
+          "stars": 5903,
           "forks": 470,
-          "watchers": 5902,
+          "watchers": 5903,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -1007,7 +1009,7 @@
           "created_at": "2026-11-10T17:54:07Z",
           "pushed_at": "2026-11-26T23:12:00Z",
           "default_branch": "main",
-          "meta": "★ 5,902 · TypeScript · updated 2026-11-26",
+          "meta": "★ 5,903 · TypeScript · updated 2026-11-26",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -1017,7 +1019,7 @@
               "Latest published release: v0.1.9 (2026-11-26, 4 days ago)"
             ],
             "founders": [
-              "Community signals: 5,902 stars and 470 forks",
+              "Community signals: 5,903 stars and 470 forks",
               "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.1.9 published 2026-11-26 (4 days ago); inspect what changed",
@@ -1466,6 +1468,167 @@
       "name": "Emerging AI projects (1–500 stars, active in the last 30 days)",
       "items": [
         {
+          "title": "smartcomputer-ai/lightspeed",
+          "url": "https://github.com/smartcomputer-ai/lightspeed",
+          "description": "Deterministic agent harness for Temporal (in Rust)",
+          "category": "Emerging AI projects (1–500 stars)",
+          "score": 45,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 8/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 8,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 280,
+          "forks": 28,
+          "watchers": 280,
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "topics": [
+            "agent",
+            "agent-harness",
+            "ai",
+            "autonomous-agents",
+            "event-sourcing",
+            "rust-lang",
+            "software-factory",
+            "temporal"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 33,
+          "homepage": "https://ls.bot/",
+          "created": "2026-02-09",
+          "updated": "2026-12-01",
+          "created_at": "2026-02-09T09:09:53Z",
+          "pushed_at": "2026-12-01T07:26:08Z",
+          "default_branch": "main",
+          "meta": "★ 280 · Rust · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Rust",
+              "License: Apache-2.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 33",
+              "Latest published release: v0.12.0 (2026-11-19, 11 days ago)"
+            ],
+            "founders": [
+              "Community signals: 280 stars and 28 forks",
+              "Explore adjacent areas: agent, agent-harness, ai, autonomous-agents, event-sourcing, rust-lang",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: v0.12.0 published 2026-11-19 (11 days ago); inspect what changed",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Run thousands of agents. Efficient, durable, auditable.",
+              "Primary source: https://github.com/smartcomputer-ai/lightspeed",
+              "Project/demo homepage: https://ls.bot/",
+              "Latest release to inspect: v0.12.0 (2026-11-19) — https://github.com/smartcomputer-ai/lightspeed/releases/tag/v0.12.0",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "categories": [
+            "Emerging AI projects (1–500 stars)",
+            "Recently active projects"
+          ],
+          "readme_summary": "Run thousands of agents. Efficient, durable, auditable.",
+          "release_lookup_status": "found",
+          "latest_release_tag": "v0.12.0",
+          "latest_release_published_at": "2026-11-19T22:25:20Z",
+          "latest_release_age_days": 11,
+          "latest_release_url": "https://github.com/smartcomputer-ai/lightspeed/releases/tag/v0.12.0",
+          "latest_release_prerelease": false
+        },
+        {
+          "title": "desktop-commander/remote-desktop-commander",
+          "url": "https://github.com/desktop-commander/remote-desktop-commander",
+          "description": "Official remote MCP server for Desktop Commander — connect claude.ai, ChatGPT, Cursor and more to your own computer over OAuth",
+          "category": "Emerging AI projects (1–500 stars)",
+          "score": 45,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 8/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 8,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 259,
+          "forks": 44,
+          "watchers": 259,
+          "language": "Not listed",
+          "license": "MIT",
+          "topics": [
+            "ai",
+            "automation",
+            "desktop-commander",
+            "gemini-cli-extension",
+            "mcp",
+            "mcp-server",
+            "model-context-protocol",
+            "remote-mcp",
+            "terminal"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 90,
+          "homepage": "https://mcp.desktopcommander.app",
+          "created": "2026-07-17",
+          "updated": "2026-12-01",
+          "created_at": "2026-07-17T09:37:47Z",
+          "pushed_at": "2026-12-01T07:29:22Z",
+          "default_branch": "main",
+          "meta": "★ 259 · Not listed · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: Not listed",
+              "License: MIT",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 90",
+              "Latest published release: 1.0.80 (2026-10-22, 39 days ago)"
+            ],
+            "founders": [
+              "Community signals: 259 stars and 44 forks",
+              "Explore adjacent areas: ai, automation, desktop-commander, gemini-cli-extension, mcp, mcp-server",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: 1.0.80 published 2026-10-22 (39 days ago); inspect what changed",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Reach your computer's filesystem and terminal from any AI app that supports remote MCP connectors.",
+              "Primary source: https://github.com/desktop-commander/remote-desktop-commander",
+              "Project/demo homepage: https://mcp.desktopcommander.app",
+              "Latest release to inspect: 1.0.80 (2026-10-22) — https://github.com/desktop-commander/remote-desktop-commander/releases/tag/1.0.80",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "categories": [
+            "Emerging AI projects (1–500 stars)",
+            "Recently active projects"
+          ],
+          "readme_summary": "Reach your computer's filesystem and terminal from any AI app that supports remote MCP connectors.",
+          "release_lookup_status": "found",
+          "latest_release_tag": "1.0.80",
+          "latest_release_published_at": "2026-10-22T09:19:19Z",
+          "latest_release_age_days": 39,
+          "latest_release_url": "https://github.com/desktop-commander/remote-desktop-commander/releases/tag/1.0.80",
+          "latest_release_prerelease": false
+        },
+        {
           "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
           "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
           "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
@@ -1543,188 +1706,79 @@
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "categories": [
-            "Emerging AI projects (1–500 stars)",
-            "Recently active projects"
-          ],
           "readme_summary": "🚀 Data science, analytics, and ML jobs for new graduates, updated every 10 minutes.",
           "release_lookup_status": "no_published_release"
         },
         {
-          "title": "hephaestus-build/Hephaestus",
-          "url": "https://github.com/hephaestus-build/Hephaestus",
-          "description": "AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the evidence. Open source, self-hosted with Helm.",
+          "title": "frozenofcl/AiVerse",
+          "url": "https://github.com/frozenofcl/AiVerse",
+          "description": "Open-source AI encyclopedia. Organizing AI tools & models in one place. Looking for collaborators to help build this together! 🚀",
           "category": "Emerging AI projects (1–500 stars)",
-          "score": 40,
+          "score": 37,
           "signals": [
             "activity: 25/25",
-            "star adoption: 4/20",
-            "fork activity: 1/10",
+            "star adoption: 2/20",
+            "fork activity: 0/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 4,
-            "fork_activity": 1,
+            "adoption": 2,
+            "fork_activity": 0,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 23,
-          "forks": 2,
-          "watchers": 23,
-          "language": "Java",
+          "stars": 3,
+          "forks": 1,
+          "watchers": 3,
+          "language": "TypeScript",
           "license": "MIT",
           "topics": [
             "ai",
-            "ai-mentor",
-            "code-review",
-            "developer-growth",
-            "engineering-practices",
-            "github",
-            "github-app",
-            "gitlab",
-            "helm",
-            "kubernetes",
+            "ai-directory",
+            "aiverse",
+            "artificial-intelligence",
+            "database",
+            "frameworks",
             "llm",
-            "mentoring",
+            "models",
             "open-source",
-            "pull-requests",
-            "self-hosted",
-            "slack",
-            "software-engineering"
+            "wiki"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 214,
-          "homepage": "https://hephaestus.build",
-          "created": "2024-05-20",
+          "open_issues_count": 0,
+          "homepage": "https://aiverse.frozenn.in",
+          "created": "2025-11-27",
           "updated": "2026-12-01",
-          "created_at": "2024-05-20T16:47:03Z",
-          "pushed_at": "2026-12-01T07:24:55Z",
+          "created_at": "2025-11-27T03:48:26Z",
+          "pushed_at": "2026-12-01T07:28:52Z",
           "default_branch": "main",
-          "meta": "★ 23 · Java · updated 2026-12-01",
+          "meta": "★ 3 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: Java",
+              "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 214",
-              "Latest published release: v0.95.1 (2026-10-30, 31 days ago)"
+              "Open issues and pull requests: 0",
+              "No published latest release is listed by GitHub; tags may still exist"
             ],
             "founders": [
-              "Community signals: 23 stars and 2 forks",
-              "Explore adjacent areas: ai, ai-mentor, code-review, developer-growth, engineering-practices, github",
+              "Community signals: 3 stars and 1 forks",
+              "Explore adjacent areas: ai, ai-directory, aiverse, artificial-intelligence, database, frameworks",
               "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: v0.95.1 published 2026-10-30 (31 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Get better at the work you already do. An open-source AI mentor for learning through real project work Start with software engineering: get feedback on pull requests and issues, se…",
-              "Primary source: https://github.com/hephaestus-build/Hephaestus",
-              "Project/demo homepage: https://hephaestus.build",
-              "Latest release to inspect: v0.95.1 (2026-10-30) — https://github.com/hephaestus-build/Hephaestus/releases/tag/v0.95.1",
+              "Research starting point: The Citation-Backed AI Knowledge Encyclopedia & Frontier Model Intelligence Radar.",
+              "Primary source: https://github.com/frozenofcl/AiVerse",
+              "Project/demo homepage: https://aiverse.frozenn.in",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "categories": [
-            "Emerging AI projects (1–500 stars)",
-            "Recently active projects"
-          ],
-          "readme_summary": "Get better at the work you already do. An open-source AI mentor for learning through real project work Start with software engineering: get feedback on pull requests and issues, see what it is based on, and decide what to try next.",
-          "release_lookup_status": "found",
-          "latest_release_tag": "v0.95.1",
-          "latest_release_published_at": "2026-10-30T21:17:15Z",
-          "latest_release_age_days": 31,
-          "latest_release_url": "https://github.com/hephaestus-build/Hephaestus/releases/tag/v0.95.1",
-          "latest_release_prerelease": false
-        },
-        {
-          "title": "Jason-Vaughan/TangleClaw",
-          "url": "https://github.com/Jason-Vaughan/TangleClaw",
-          "description": "An open-source, local-first AI-native SDLC orchestration platform",
-          "category": "Emerging AI projects (1–500 stars)",
-          "score": 40,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 4/20",
-            "fork activity: 1/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 4,
-            "fork_activity": 1,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 15,
-          "forks": 7,
-          "watchers": 15,
-          "language": "JavaScript",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "ai-agent",
-            "ai-coding",
-            "aider",
-            "claude-code",
-            "codex",
-            "developer-tools",
-            "gemini-cli",
-            "macos",
-            "methodology",
-            "mobile",
-            "nodejs",
-            "openclaw",
-            "orchestration",
-            "pwa",
-            "sdlc",
-            "self-hosted",
-            "session-management",
-            "zero-dependencies"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 30,
-          "homepage": "https://tangle-claw.vercel.app",
-          "created": "2026-03-06",
-          "updated": "2026-12-01",
-          "created_at": "2026-03-06T19:22:26Z",
-          "pushed_at": "2026-12-01T07:22:31Z",
-          "default_branch": "main",
-          "meta": "★ 15 · JavaScript · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: JavaScript",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 30",
-              "Latest published release: v6.7.5 (2026-11-30, 0 days ago)"
-            ],
-            "founders": [
-              "Community signals: 15 stars and 7 forks",
-              "Explore adjacent areas: ai, ai-agent, ai-coding, aider, claude-code, codex",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: v6.7.5 published 2026-11-30 (0 days ago); inspect what changed",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: Plan, build, review and ship software with a fleet of AI coding agents, on your own machine.",
-              "Primary source: https://github.com/Jason-Vaughan/TangleClaw",
-              "Project/demo homepage: https://tangle-claw.vercel.app",
-              "Latest release to inspect: v6.7.5 (2026-11-30) — https://github.com/Jason-Vaughan/TangleClaw/releases/tag/v6.7.5",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          },
-          "readme_summary": "Plan, build, review and ship software with a fleet of AI coding agents, on your own machine.",
-          "release_lookup_status": "found",
-          "latest_release_tag": "v6.7.5",
-          "latest_release_published_at": "2026-11-30T23:58:37Z",
-          "latest_release_age_days": 0,
-          "latest_release_url": "https://github.com/Jason-Vaughan/TangleClaw/releases/tag/v6.7.5",
-          "latest_release_prerelease": false
+          "readme_summary": "The Citation-Backed AI Knowledge Encyclopedia & Frontier Model Intelligence Radar.",
+          "release_lookup_status": "no_published_release"
         },
         {
           "title": "jmiaie/ompa",
@@ -1771,12 +1825,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 1,
+          "open_issues_count": 0,
           "homepage": "https://jmiaie.github.io/ompa/",
           "created": "2026-04-10",
           "updated": "2026-12-01",
           "created_at": "2026-04-10T16:22:28Z",
-          "pushed_at": "2026-12-01T07:24:41Z",
+          "pushed_at": "2026-12-01T07:25:53Z",
           "default_branch": "main",
           "meta": "★ 3 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -1784,7 +1838,7 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 1",
+              "Open issues and pull requests: 0",
               "Latest published release: v1.1.1 (2026-11-13, 18 days ago)"
             ],
             "founders": [
@@ -1812,9 +1866,9 @@
           "latest_release_prerelease": false
         },
         {
-          "title": "ai-startup-curriculum/startup-operations-governance-curriculum",
-          "url": "https://github.com/ai-startup-curriculum/startup-operations-governance-curriculum",
-          "description": "Startup Operations & Governance - corporate ops, legal, people, boards, and fiduciary duty",
+          "title": "messagegabrielhere-lgtm/doomcon",
+          "url": "https://github.com/messagegabrielhere-lgtm/doomcon",
+          "description": "SIREN (Superintelligence Real-time Early Notice, formerly DOOMCON): an hourly index of AI activity you can verify. Hash-chained receipts, open method, no ads or tracking.",
           "category": "Emerging AI projects (1–500 stars)",
           "score": 36,
           "signals": [
@@ -1831,128 +1885,53 @@
             "penalty": 0
           },
           "stars": 1,
-          "forks": 1,
-          "watchers": 1,
-          "language": "Not listed",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "career-development",
-            "curriculum",
-            "education",
-            "entrepreneurship",
-            "founders",
-            "fundraising",
-            "learning-resources",
-            "product-management",
-            "startup",
-            "startup-operations-governance",
-            "venture-capital"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": null,
-          "created": "2026-08-18",
-          "updated": "2026-12-01",
-          "created_at": "2026-08-18T15:24:59Z",
-          "pushed_at": "2026-12-01T07:22:29Z",
-          "default_branch": "main",
-          "meta": "★ 1 · Not listed · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: Not listed",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0",
-              "No published latest release is listed by GitHub; tags may still exist"
-            ],
-            "founders": [
-              "Community signals: 1 stars and 1 forks",
-              "Explore adjacent areas: ai, career-development, curriculum, education, entrepreneurship, founders",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: Curriculum for the Startup Operations & Governance role.",
-              "Primary source: https://github.com/ai-startup-curriculum/startup-operations-governance-curriculum",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          },
-          "readme_summary": "Curriculum for the Startup Operations & Governance role.",
-          "release_lookup_status": "no_published_release"
-        },
-        {
-          "title": "nori72ny/myAIspecials",
-          "url": "https://github.com/nori72ny/myAIspecials",
-          "description": "ais",
-          "category": "Emerging AI projects (1–500 stars)",
-          "score": 34,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 2/20",
-            "fork activity: 0/10",
-            "repository completeness: 7/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 2,
-            "fork_activity": 0,
-            "completeness": 7,
-            "penalty": 0
-          },
-          "stars": 2,
           "forks": 0,
-          "watchers": 2,
-          "language": "TypeScript",
-          "license": "MIT",
+          "watchers": 1,
+          "language": "JavaScript",
+          "license": null,
           "topics": [
-            "agent",
             "ai",
+            "ai-safety",
             "artificial-intelligence",
-            "automation",
-            "enterprise",
-            "llm",
-            "multi-agent",
-            "nodejs",
-            "orchestration",
-            "productivity",
-            "typescript",
-            "workflow"
+            "dashboard",
+            "open-data",
+            "osint",
+            "static-site",
+            "transparency"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 310,
-          "homepage": "https://acos2.ai",
-          "created": "2026-06-27",
+          "open_issues_count": 6,
+          "homepage": "https://messagegabrielhere-lgtm.github.io/doomcon/",
+          "created": "2026-09-23",
           "updated": "2026-12-01",
-          "created_at": "2026-06-27T12:05:30Z",
-          "pushed_at": "2026-12-01T07:21:27Z",
+          "created_at": "2026-09-23T03:07:01Z",
+          "pushed_at": "2026-12-01T07:28:42Z",
           "default_branch": "main",
-          "meta": "★ 2 · TypeScript · updated 2026-12-01",
+          "meta": "★ 1 · JavaScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: TypeScript",
-              "License: MIT",
+              "Primary language: JavaScript",
+              "License: not listed in the collected data; verify before use",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 310",
+              "Open issues and pull requests: 6",
               "No published latest release is listed by GitHub; tags may still exist"
             ],
             "founders": [
-              "Community signals: 2 stars and 0 forks",
-              "Explore adjacent areas: agent, ai, artificial-intelligence, automation, enterprise, llm",
+              "Community signals: 1 stars and 0 forks",
+              "Explore adjacent areas: ai, ai-safety, artificial-intelligence, dashboard, open-data, osint",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: ORIGINは、ユーザーの依頼を安全に処理し、検証状態・制約・費用を明確に示すことを目指すAIオーケストレーション製品です。",
-              "Primary source: https://github.com/nori72ny/myAIspecials",
-              "Project/demo homepage: https://acos2.ai",
+              "Research starting point: Five pillars, one 0–100 score, one level from DOOMCON 5 (DORMANT) to DOOMCON 1 (UNPRECEDENTED). Every number is recomputable by a stranger.",
+              "Primary source: https://github.com/messagegabrielhere-lgtm/doomcon",
+              "Project/demo homepage: https://messagegabrielhere-lgtm.github.io/doomcon/",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "ORIGINは、ユーザーの依頼を安全に処理し、検証状態・制約・費用を明確に示すことを目指すAIオーケストレーション製品です。",
+          "readme_summary": "Five pillars, one 0–100 score, one level from DOOMCON 5 (DORMANT) to DOOMCON 1 (UNPRECEDENTED). Every number is recomputable by a stranger.",
           "release_lookup_status": "no_published_release"
         },
         {
@@ -2073,7 +2052,7 @@
           "created": "2024-09-06",
           "updated": "2026-12-01",
           "created_at": "2024-09-06T03:50:26Z",
-          "pushed_at": "2026-12-01T07:25:36Z",
+          "pushed_at": "2026-12-01T07:29:34Z",
           "default_branch": "master",
           "meta": "★ 4 · Not listed · updated 2026-12-01",
           "audience_evidence": {
@@ -2125,9 +2104,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 485190,
+          "stars": 485196,
           "forks": 117626,
-          "watchers": 485190,
+          "watchers": 485196,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2161,7 +2140,7 @@
           "created_at": "2026-04-14T00:51:32Z",
           "pushed_at": "2026-12-01T06:55:35Z",
           "default_branch": "main",
-          "meta": "★ 485,190 · TypeScript · updated 2026-12-01",
+          "meta": "★ 485,196 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -2171,7 +2150,7 @@
               "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
             ],
             "founders": [
-              "Community signals: 485,190 stars and 117,626 forks",
+              "Community signals: 485,196 stars and 117,626 forks",
               "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
@@ -2217,9 +2196,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395481,
-          "forks": 83040,
-          "watchers": 395481,
+          "stars": 395480,
+          "forks": 83039,
+          "watchers": 395480,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2233,24 +2212,24 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9500,
+          "open_issues_count": 9499,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T07:25:39Z",
+          "pushed_at": "2026-12-01T07:29:26Z",
           "default_branch": "main",
-          "meta": "★ 395,481 · TypeScript · updated 2026-12-01",
+          "meta": "★ 395,480 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 9500",
+              "Open issues and pull requests: 9499",
               "Latest published release: v2026.11.13 (2026-12-01, 0 days ago)"
             ],
             "founders": [
-              "Community signals: 395,481 stars and 83,040 forks",
+              "Community signals: 395,480 stars and 83,039 forks",
               "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2026.11.13 published 2026-12-01 (0 days ago); inspect what changed",
@@ -2267,6 +2246,7 @@
           },
           "categories": [
             "Established AI projects",
+            "Recently active projects",
             "Recently active watchlist"
           ],
           "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux.",
@@ -2296,9 +2276,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 212669,
+          "stars": 212671,
           "forks": 61714,
-          "watchers": 212669,
+          "watchers": 212671,
           "language": "TypeScript",
           "license": null,
           "topics": [
@@ -2332,7 +2312,7 @@
           "created_at": "2019-06-22T09:24:21Z",
           "pushed_at": "2026-12-01T07:23:43Z",
           "default_branch": "master",
-          "meta": "★ 212,669 · TypeScript · updated 2026-12-01",
+          "meta": "★ 212,671 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -2342,7 +2322,7 @@
               "Latest published release: n8n@2.49.9 (2026-11-30, 0 days ago)"
             ],
             "founders": [
-              "Community signals: 212,669 stars and 61,714 forks",
+              "Community signals: 212,671 stars and 61,714 forks",
               "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: n8n@2.49.9 published 2026-11-30 (0 days ago); inspect what changed",
@@ -2359,7 +2339,6 @@
           },
           "categories": [
             "Established AI projects",
-            "Recently active projects",
             "Recently active watchlist"
           ],
           "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations.",
@@ -2555,9 +2534,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 213970,
+          "stars": 213977,
           "forks": 11388,
-          "watchers": 213970,
+          "watchers": 213977,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -2590,7 +2569,7 @@
           "created_at": "2024-04-15T21:02:29Z",
           "pushed_at": "2026-12-01T07:24:43Z",
           "default_branch": "main",
-          "meta": "★ 213,970 · TypeScript · updated 2026-12-01",
+          "meta": "★ 213,977 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -2600,7 +2579,7 @@
               "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
             ],
             "founders": [
-              "Community signals: 213,970 stars and 11,388 forks",
+              "Community signals: 213,977 stars and 11,388 forks",
               "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -2646,9 +2625,9 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 267375,
+          "stars": 267376,
           "forks": 60814,
-          "watchers": 267375,
+          "watchers": 267376,
           "language": "Python",
           "license": "MIT",
           "topics": [
@@ -2668,24 +2647,24 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54147,
+          "open_issues_count": 54143,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T07:25:45Z",
+          "pushed_at": "2026-12-01T07:29:25Z",
           "default_branch": "main",
-          "meta": "★ 267,375 · Python · updated 2026-12-01",
+          "meta": "★ 267,376 · Python · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54147",
+              "Open issues and pull requests: 54143",
               "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
             ],
             "founders": [
-              "Community signals: 267,375 stars and 60,814 forks",
+              "Community signals: 267,376 stars and 60,814 forks",
               "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.23.5 published 2026-11-28 (3 days ago); inspect what changed",
@@ -2732,9 +2711,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 331076,
+          "stars": 331079,
           "forks": 29521,
-          "watchers": 331076,
+          "watchers": 331079,
           "language": "Shell",
           "license": "MIT",
           "topics": [
@@ -2756,7 +2735,7 @@
           "created_at": "2025-10-09T19:45:18Z",
           "pushed_at": "2026-11-28T05:13:56Z",
           "default_branch": "main",
-          "meta": "★ 331,076 · Shell · updated 2026-11-28",
+          "meta": "★ 331,079 · Shell · updated 2026-11-28",
           "audience_evidence": {
             "developers": [
               "Primary language: Shell",
@@ -2766,7 +2745,7 @@
               "Latest published release: v7.0.2 (2026-11-03, 27 days ago)"
             ],
             "founders": [
-              "Community signals: 331,076 stars and 29,521 forks",
+              "Community signals: 331,079 stars and 29,521 forks",
               "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
               "Latest recorded release: v7.0.2 published 2026-11-03 (27 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -2797,87 +2776,74 @@
       "name": "Recently active AI projects (updated in the last 30 days)",
       "items": [
         {
-          "title": "n8n-io/n8n",
-          "url": "https://github.com/n8n-io/n8n",
-          "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+          "title": "openclaw/openclaw",
+          "url": "https://github.com/openclaw/openclaw",
+          "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
           "category": "Recently active projects",
-          "score": 59,
+          "score": 60,
           "signals": [
             "activity: 25/25",
-            "star adoption: 17/20",
+            "star adoption: 18/20",
             "fork activity: 7/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 17,
+            "adoption": 18,
             "fork_activity": 7,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 212669,
-          "forks": 61714,
-          "watchers": 212669,
+          "stars": 395480,
+          "forks": 83039,
+          "watchers": 395480,
           "language": "TypeScript",
-          "license": null,
+          "license": "MIT",
           "topics": [
             "ai",
-            "apis",
-            "automation",
-            "cli",
-            "data-flow",
-            "development",
-            "integration-framework",
-            "integrations",
-            "ipaas",
-            "low-code",
-            "low-code-platform",
-            "mcp",
-            "mcp-client",
-            "mcp-server",
-            "n8n",
-            "no-code",
-            "self-hosted",
-            "typescript",
-            "workflow",
-            "workflow-automation"
+            "assistant",
+            "crustacean",
+            "molty",
+            "openclaw",
+            "own-your-data",
+            "personal"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 1359,
-          "homepage": "https://n8n.io",
-          "created": "2019-06-22",
+          "open_issues_count": 9499,
+          "homepage": "https://openclaw.ai",
+          "created": "2025-11-24",
           "updated": "2026-12-01",
-          "created_at": "2019-06-22T09:24:21Z",
-          "pushed_at": "2026-12-01T07:23:43Z",
-          "default_branch": "master",
-          "meta": "★ 212,669 · TypeScript · updated 2026-12-01",
+          "created_at": "2025-11-24T10:16:47Z",
+          "pushed_at": "2026-12-01T07:29:26Z",
+          "default_branch": "main",
+          "meta": "★ 395,480 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
-              "License: not listed in the collected data; verify before use",
+              "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 1359"
+              "Open issues and pull requests: 9499"
             ],
             "founders": [
-              "Community signals: 212,669 stars and 61,714 forks",
-              "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
+              "Community signals: 395,480 stars and 83,039 forks",
+              "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-              "Primary source: https://github.com/n8n-io/n8n",
-              "Project/demo homepage: https://n8n.io",
+              "Research starting point: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+              "Primary source: https://github.com/openclaw/openclaw",
+              "Project/demo homepage: https://openclaw.ai",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           }
         },
         {
-          "title": "heygen-com/hyperframes",
-          "url": "https://github.com/heygen-com/hyperframes",
-          "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+          "title": "debpalash/VoiceStudio",
+          "url": "https://github.com/debpalash/VoiceStudio",
+          "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
           "category": "Recently active projects",
           "score": 57,
           "signals": [
@@ -2893,73 +2859,153 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 93587,
-          "forks": 8761,
-          "watchers": 93587,
-          "language": "TypeScript",
-          "license": "Apache-2.0",
+          "stars": 121077,
+          "forks": 13511,
+          "watchers": 121077,
+          "language": "Python",
+          "license": "AGPL-3.0",
           "topics": [
-            "agent-skills",
             "ai",
-            "ai-agents",
-            "ai-video",
-            "ai-video-editor",
-            "animation",
-            "claude-code",
-            "ffmpeg",
-            "gsap",
-            "html",
-            "html-to-video",
-            "mcp",
-            "motion-graphics",
-            "puppeteer",
-            "remotion-alternative",
-            "rendering",
-            "typescript",
-            "video-editing",
-            "video-editor",
-            "video-generation"
+            "audiobook",
+            "cuda",
+            "dubbing",
+            "elevenlabs-alternative",
+            "huggingface",
+            "local-first",
+            "mlx",
+            "omnivoice-studio",
+            "speech-to-text",
+            "text-to-speech",
+            "transcription",
+            "translate",
+            "tts",
+            "voice-ai",
+            "voice-cloning",
+            "voice-generation",
+            "voicestudio",
+            "workflow"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 325,
-          "homepage": "https://hyperframes.studio",
-          "created": "2026-03-10",
+          "open_issues_count": 9,
+          "homepage": "https://voicestudio.sh",
+          "created": "2026-04-09",
           "updated": "2026-12-01",
-          "created_at": "2026-03-10T01:51:06Z",
-          "pushed_at": "2026-12-01T07:22:07Z",
+          "created_at": "2026-04-09T21:40:26Z",
+          "pushed_at": "2026-12-01T07:27:38Z",
           "default_branch": "main",
-          "meta": "★ 93,587 · TypeScript · updated 2026-12-01",
+          "meta": "★ 121,077 · Python · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: TypeScript",
-              "License: Apache-2.0",
+              "Primary language: Python",
+              "License: AGPL-3.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 325",
-              "Latest published release: v0.10.4 (2026-11-30, 0 days ago)"
+              "Open issues and pull requests: 9",
+              "Latest published release: v0.5.8 (2026-11-12, 18 days ago)"
             ],
             "founders": [
-              "Community signals: 93,587 stars and 8,761 forks",
-              "Explore adjacent areas: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation",
+              "Community signals: 121,077 stars and 13,511 forks",
+              "Explore adjacent areas: ai, audiobook, cuda, dubbing, elevenlabs-alternative, huggingface",
               "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: v0.10.4 published 2026-11-30 (0 days ago); inspect what changed",
+              "Latest recorded release: v0.5.8 published 2026-11-12 (18 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to t…",
-              "Primary source: https://github.com/heygen-com/hyperframes",
-              "Project/demo homepage: https://hyperframes.studio",
-              "Latest release to inspect: v0.10.4 (2026-11-30) — https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+              "Research starting point: Clone, design, dub, dictate, transcribe and narrate in 646 languages. Runs on your laptop, desktop, servers, phone, tablets and more 🎉 Black Friday: 50% off VoiceStudio Pro (1 year…",
+              "Primary source: https://github.com/debpalash/VoiceStudio",
+              "Project/demo homepage: https://voicestudio.sh",
+              "Latest release to inspect: v0.5.8 (2026-11-12) — https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.",
+          "readme_summary": "Clone, design, dub, dictate, transcribe and narrate in 646 languages. Runs on your laptop, desktop, servers, phone, tablets and more 🎉 Black Friday: 50% off VoiceStudio Pro (1 year) and Lifetime with code BLACKFRIDAY50 , until 1 Dec, 23:59 UTC.",
           "release_lookup_status": "found",
-          "latest_release_tag": "v0.10.4",
-          "latest_release_published_at": "2026-11-30T23:12:14Z",
-          "latest_release_age_days": 0,
-          "latest_release_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+          "latest_release_tag": "v0.5.8",
+          "latest_release_published_at": "2026-11-12T08:53:29Z",
+          "latest_release_age_days": 18,
+          "latest_release_url": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8",
+          "latest_release_prerelease": false
+        },
+        {
+          "title": "koala73/worldmonitor",
+          "url": "https://github.com/koala73/worldmonitor",
+          "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+          "category": "Recently active projects",
+          "score": 57,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 16/20",
+            "fork activity: 6/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 16,
+            "fork_activity": 6,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 91376,
+          "forks": 14209,
+          "watchers": 91376,
+          "language": "TypeScript",
+          "license": "AGPL-3.0",
+          "topics": [
+            "agent",
+            "ai",
+            "dashboard",
+            "gemini-cli-extension",
+            "geopolitics",
+            "mcp",
+            "mcp-server",
+            "monitoring",
+            "news",
+            "opensource",
+            "osint",
+            "palantir",
+            "situation"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 330,
+          "homepage": "https://www.worldmonitor.app",
+          "created": "2026-01-08",
+          "updated": "2026-12-01",
+          "created_at": "2026-01-08T17:26:06Z",
+          "pushed_at": "2026-12-01T07:28:35Z",
+          "default_branch": "main",
+          "meta": "★ 91,376 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: AGPL-3.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 330",
+              "Latest published release: v2.11.8 (2026-11-04, 26 days ago)"
+            ],
+            "founders": [
+              "Community signals: 91,376 stars and 14,209 forks",
+              "Explore adjacent areas: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: v2.11.8 published 2026-11-04 (26 days ago); inspect what changed",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: The World Monitor name and wordmark identify the official site at www.worldmonitor.app, so please don't present a fork as the official site.",
+              "Primary source: https://github.com/koala73/worldmonitor",
+              "Project/demo homepage: https://www.worldmonitor.app",
+              "Latest release to inspect: v2.11.8 (2026-11-04) — https://github.com/koala73/worldmonitor/releases/tag/v2.11.8",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "readme_summary": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app, so please don't present a fork as the official site.",
+          "release_lookup_status": "found",
+          "latest_release_tag": "v2.11.8",
+          "latest_release_published_at": "2026-11-04T19:23:59Z",
+          "latest_release_age_days": 26,
+          "latest_release_url": "https://github.com/koala73/worldmonitor/releases/tag/v2.11.8",
           "latest_release_prerelease": false
         },
         {
@@ -2981,9 +3027,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 85399,
+          "stars": 85405,
           "forks": 14921,
-          "watchers": 85399,
+          "watchers": 85405,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2998,24 +3044,24 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 3944,
+          "open_issues_count": 3947,
           "homepage": "https://t3.codes",
           "created": "2026-02-08",
           "updated": "2026-12-01",
           "created_at": "2026-02-08T23:46:22Z",
-          "pushed_at": "2026-12-01T07:23:47Z",
+          "pushed_at": "2026-12-01T07:29:29Z",
           "default_branch": "main",
-          "meta": "★ 85,399 · TypeScript · updated 2026-12-01",
+          "meta": "★ 85,405 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 3944",
+              "Open issues and pull requests: 3947",
               "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
             ],
             "founders": [
-              "Community signals: 85,399 stars and 14,921 forks",
+              "Community signals: 85,405 stars and 14,921 forks",
               "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
@@ -3057,9 +3103,9 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 267375,
+          "stars": 267376,
           "forks": 60814,
-          "watchers": 267375,
+          "watchers": 267376,
           "language": "Python",
           "license": "MIT",
           "topics": [
@@ -3079,23 +3125,23 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54147,
+          "open_issues_count": 54143,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T07:25:45Z",
+          "pushed_at": "2026-12-01T07:29:25Z",
           "default_branch": "main",
-          "meta": "★ 267,375 · Python · updated 2026-12-01",
+          "meta": "★ 267,376 · Python · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54147"
+              "Open issues and pull requests: 54143"
             ],
             "founders": [
-              "Community signals: 267,375 stars and 60,814 forks",
+              "Community signals: 267,376 stars and 60,814 forks",
               "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3110,321 +3156,206 @@
           }
         },
         {
-          "title": "googleapis/mcp-toolbox",
-          "url": "https://github.com/googleapis/mcp-toolbox",
-          "description": "MCP Toolbox for Databases is an open source MCP server for databases.",
+          "title": "sierra-research/tau2-bench",
+          "url": "https://github.com/sierra-research/tau2-bench",
+          "description": "τ-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
           "category": "Recently active projects",
-          "score": 54,
+          "score": 50,
           "signals": [
             "activity: 25/25",
-            "star adoption: 14/20",
-            "fork activity: 5/10",
+            "star adoption: 11/20",
+            "fork activity: 4/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 14,
-            "fork_activity": 5,
+            "adoption": 11,
+            "fork_activity": 4,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 17025,
-          "forks": 1820,
-          "watchers": 17025,
-          "language": "Go",
-          "license": "Apache-2.0",
+          "stars": 2549,
+          "forks": 681,
+          "watchers": 2549,
+          "language": "Python",
+          "license": "MIT",
           "topics": [
-            "agent",
-            "agents",
             "ai",
-            "bigquery",
-            "clickhouse",
-            "cockroachdb",
-            "database",
-            "elasticsearch",
-            "firestore",
-            "genai",
-            "llm",
-            "mcp",
-            "mongodb",
-            "mysql",
-            "oracle",
-            "postgresql",
-            "redis",
-            "server",
-            "spanner",
-            "tidb"
+            "benchmark",
+            "conversational-agents",
+            "language-model-agent",
+            "llm"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 461,
-          "homepage": "https://mcp-toolbox.dev/documentation/introduction/",
-          "created": "2024-06-07",
+          "open_issues_count": 372,
+          "homepage": "https://www.taubench.com",
+          "created": "2025-06-09",
           "updated": "2026-12-01",
-          "created_at": "2024-06-07T20:52:54Z",
-          "pushed_at": "2026-12-01T07:24:30Z",
+          "created_at": "2025-06-09T23:46:17Z",
+          "pushed_at": "2026-12-01T07:25:28Z",
           "default_branch": "main",
-          "meta": "★ 17,025 · Go · updated 2026-12-01",
+          "meta": "★ 2,549 · Python · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: Go",
-              "License: Apache-2.0",
+              "Primary language: Python",
+              "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 461",
-              "Latest published release: v1.18.0 (2026-11-20, 10 days ago)"
+              "Open issues and pull requests: 372",
+              "Latest published release: v2.0.0 (2026-10-20, 42 days ago)"
             ],
             "founders": [
-              "Community signals: 17,025 stars and 1,820 forks",
-              "Explore adjacent areas: agent, agents, ai, bigquery, clickhouse, cockroachdb",
+              "Community signals: 2,549 stars and 681 forks",
+              "Explore adjacent areas: ai, benchmark, conversational-agents, language-model-agent, llm",
               "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: v1.18.0 published 2026-11-20 (10 days ago); inspect what changed",
+              "Latest recorded release: v2.0.0 published 2026-10-20 (42 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: MCP Toolbox for Databases is an open source Model Context Protocol (MCP) server that connects your AI agents, IDEs, and applications directly to your enterprise databases.",
-              "Primary source: https://github.com/googleapis/mcp-toolbox",
-              "Project/demo homepage: https://mcp-toolbox.dev/documentation/introduction/",
-              "Latest release to inspect: v1.18.0 (2026-11-20) — https://github.com/googleapis/mcp-toolbox/releases/tag/v1.18.0",
+              "Research starting point: τ-bench 2.0 adds τ-i18n (also called τ-multi): the same customer-service tasks in six languages, in text and in full-duplex voice, plus post-hoc judges for how the agent speaks.",
+              "Primary source: https://github.com/sierra-research/tau2-bench",
+              "Project/demo homepage: https://www.taubench.com",
+              "Latest release to inspect: v2.0.0 (2026-10-20) — https://github.com/sierra-research/tau2-bench/releases/tag/v2.0.0",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "MCP Toolbox for Databases is an open source Model Context Protocol (MCP) server that connects your AI agents, IDEs, and applications directly to your enterprise databases.",
+          "readme_summary": "τ-bench 2.0 adds τ-i18n (also called τ-multi): the same customer-service tasks in six languages, in text and in full-duplex voice, plus post-hoc judges for how the agent speaks.",
           "release_lookup_status": "found",
-          "latest_release_tag": "v1.18.0",
-          "latest_release_published_at": "2026-11-20T21:55:09Z",
-          "latest_release_age_days": 10,
-          "latest_release_url": "https://github.com/googleapis/mcp-toolbox/releases/tag/v1.18.0",
+          "latest_release_tag": "v2.0.0",
+          "latest_release_published_at": "2026-10-20T00:28:21Z",
+          "latest_release_age_days": 42,
+          "latest_release_url": "https://github.com/sierra-research/tau2-bench/releases/tag/v2.0.0",
           "latest_release_prerelease": false
         },
         {
-          "title": "StashDock/StashDock",
-          "url": "https://github.com/StashDock/StashDock",
-          "description": "A local, visual context library for AI. Collect links, files and prompts/rules; reuse them with Desktop, ChatGPT and DeepSeek Harness. MCP + Chrome extension.",
+          "title": "smartcomputer-ai/lightspeed",
+          "url": "https://github.com/smartcomputer-ai/lightspeed",
+          "description": "Deterministic agent harness for Temporal (in Rust)",
           "category": "Recently active projects",
-          "score": 46,
+          "score": 45,
           "signals": [
             "activity: 25/25",
-            "star adoption: 9/20",
+            "star adoption: 8/20",
             "fork activity: 2/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 9,
+            "adoption": 8,
             "fork_activity": 2,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 825,
-          "forks": 23,
-          "watchers": 825,
-          "language": "HTML",
-          "license": "AGPL-3.0",
+          "stars": 280,
+          "forks": 28,
+          "watchers": 280,
+          "language": "Rust",
+          "license": "Apache-2.0",
           "topics": [
+            "agent",
+            "agent-harness",
             "ai",
-            "bookmark-manager",
-            "chatgpt",
-            "chrome-extension",
-            "context-library",
-            "context-management",
-            "deepseek",
-            "local-first",
-            "mcp",
-            "mcp-server",
-            "note-taking",
-            "productivity"
+            "autonomous-agents",
+            "event-sourcing",
+            "rust-lang",
+            "software-factory",
+            "temporal"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 0,
-          "homepage": "https://stashdock.app",
-          "created": "2026-10-19",
+          "open_issues_count": 33,
+          "homepage": "https://ls.bot/",
+          "created": "2026-02-09",
           "updated": "2026-12-01",
-          "created_at": "2026-10-19T11:22:38Z",
-          "pushed_at": "2026-12-01T07:21:56Z",
+          "created_at": "2026-02-09T09:09:53Z",
+          "pushed_at": "2026-12-01T07:26:08Z",
           "default_branch": "main",
-          "meta": "★ 825 · HTML · updated 2026-12-01",
+          "meta": "★ 280 · Rust · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: HTML",
-              "License: AGPL-3.0",
+              "Primary language: Rust",
+              "License: Apache-2.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0",
-              "Latest published release: v1.1.0 (2026-11-13, 17 days ago)"
+              "Open issues and pull requests: 33"
             ],
             "founders": [
-              "Community signals: 825 stars and 23 forks",
-              "Explore adjacent areas: ai, bookmark-manager, chatgpt, chrome-extension, context-library, context-management",
-              "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: v1.1.0 published 2026-11-13 (17 days ago); inspect what changed",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: A local, visual context library built for AI. Keep links, files and prompts/rules ready for your next conversation.",
-              "Primary source: https://github.com/StashDock/StashDock",
-              "Project/demo homepage: https://stashdock.app",
-              "Latest release to inspect: v1.1.0 (2026-11-13) — https://github.com/StashDock/StashDock/releases/tag/v1.1.0",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          },
-          "readme_summary": "A local, visual context library built for AI. Keep links, files and prompts/rules ready for your next conversation.",
-          "release_lookup_status": "found",
-          "latest_release_tag": "v1.1.0",
-          "latest_release_published_at": "2026-11-13T19:29:59Z",
-          "latest_release_age_days": 17,
-          "latest_release_url": "https://github.com/StashDock/StashDock/releases/tag/v1.1.0",
-          "latest_release_prerelease": false
-        },
-        {
-          "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-          "category": "Recently active projects",
-          "score": 42,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 6/20",
-            "fork activity: 1/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 6,
-            "fork_activity": 1,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 94,
-          "forks": 3,
-          "watchers": 94,
-          "language": "HTML",
-          "license": null,
-          "topics": [
-            "2027",
-            "ai",
-            "applications",
-            "college",
-            "data",
-            "data-analyst",
-            "data-science",
-            "early-career",
-            "hiring",
-            "intern",
-            "job-search",
-            "jobboard",
-            "jobs",
-            "jobs-2027",
-            "junior",
-            "machine-learning",
-            "new-grad",
-            "new-grad-jobs",
-            "newgrad",
-            "quant"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-          "created": "2025-08-13",
-          "updated": "2026-12-01",
-          "created_at": "2025-08-13T19:44:57Z",
-          "pushed_at": "2026-12-01T07:24:55Z",
-          "default_branch": "main",
-          "meta": "★ 94 · HTML · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: HTML",
-              "License: not listed in the collected data; verify before use",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0"
-            ],
-            "founders": [
-              "Community signals: 94 stars and 3 forks",
-              "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
+              "Community signals: 280 stars and 28 forks",
+              "Explore adjacent areas: agent, agent-harness, ai, autonomous-agents, event-sourcing, rust-lang",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-              "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-              "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+              "Research starting point: Deterministic agent harness for Temporal (in Rust)",
+              "Primary source: https://github.com/smartcomputer-ai/lightspeed",
+              "Project/demo homepage: https://ls.bot/",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           }
         },
         {
-          "title": "hephaestus-build/Hephaestus",
-          "url": "https://github.com/hephaestus-build/Hephaestus",
-          "description": "AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the evidence. Open source, self-hosted with Helm.",
+          "title": "desktop-commander/remote-desktop-commander",
+          "url": "https://github.com/desktop-commander/remote-desktop-commander",
+          "description": "Official remote MCP server for Desktop Commander — connect claude.ai, ChatGPT, Cursor and more to your own computer over OAuth",
           "category": "Recently active projects",
-          "score": 40,
+          "score": 45,
           "signals": [
             "activity: 25/25",
-            "star adoption: 4/20",
-            "fork activity: 1/10",
+            "star adoption: 8/20",
+            "fork activity: 2/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 4,
-            "fork_activity": 1,
+            "adoption": 8,
+            "fork_activity": 2,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 23,
-          "forks": 2,
-          "watchers": 23,
-          "language": "Java",
+          "stars": 259,
+          "forks": 44,
+          "watchers": 259,
+          "language": "Not listed",
           "license": "MIT",
           "topics": [
             "ai",
-            "ai-mentor",
-            "code-review",
-            "developer-growth",
-            "engineering-practices",
-            "github",
-            "github-app",
-            "gitlab",
-            "helm",
-            "kubernetes",
-            "llm",
-            "mentoring",
-            "open-source",
-            "pull-requests",
-            "self-hosted",
-            "slack",
-            "software-engineering"
+            "automation",
+            "desktop-commander",
+            "gemini-cli-extension",
+            "mcp",
+            "mcp-server",
+            "model-context-protocol",
+            "remote-mcp",
+            "terminal"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 214,
-          "homepage": "https://hephaestus.build",
-          "created": "2024-05-20",
+          "open_issues_count": 90,
+          "homepage": "https://mcp.desktopcommander.app",
+          "created": "2026-07-17",
           "updated": "2026-12-01",
-          "created_at": "2024-05-20T16:47:03Z",
-          "pushed_at": "2026-12-01T07:24:55Z",
+          "created_at": "2026-07-17T09:37:47Z",
+          "pushed_at": "2026-12-01T07:29:22Z",
           "default_branch": "main",
-          "meta": "★ 23 · Java · updated 2026-12-01",
+          "meta": "★ 259 · Not listed · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: Java",
+              "Primary language: Not listed",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 214"
+              "Open issues and pull requests: 90"
             ],
             "founders": [
-              "Community signals: 23 stars and 2 forks",
-              "Explore adjacent areas: ai, ai-mentor, code-review, developer-growth, engineering-practices, github",
+              "Community signals: 259 stars and 44 forks",
+              "Explore adjacent areas: ai, automation, desktop-commander, gemini-cli-extension, mcp, mcp-server",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the e…",
-              "Primary source: https://github.com/hephaestus-build/Hephaestus",
-              "Project/demo homepage: https://hephaestus.build",
+              "Research starting point: Official remote MCP server for Desktop Commander — connect claude.ai, ChatGPT, Cursor and more to your own computer over OAuth",
+              "Primary source: https://github.com/desktop-commander/remote-desktop-commander",
+              "Project/demo homepage: https://mcp.desktopcommander.app",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
@@ -3454,9 +3385,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 485190,
+          "stars": 485196,
           "forks": 117626,
-          "watchers": 485190,
+          "watchers": 485196,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -3490,7 +3421,7 @@
           "created_at": "2026-04-14T00:51:32Z",
           "pushed_at": "2026-12-01T06:55:35Z",
           "default_branch": "main",
-          "meta": "★ 485,190 · TypeScript · updated 2026-12-01",
+          "meta": "★ 485,196 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -3499,7 +3430,7 @@
               "Open issues and pull requests: 1117"
             ],
             "founders": [
-              "Community signals: 485,190 stars and 117,626 forks",
+              "Community signals: 485,196 stars and 117,626 forks",
               "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3532,9 +3463,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395481,
-          "forks": 83040,
-          "watchers": 395481,
+          "stars": 395480,
+          "forks": 83039,
+          "watchers": 395480,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -3548,23 +3479,23 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9500,
+          "open_issues_count": 9499,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T07:25:39Z",
+          "pushed_at": "2026-12-01T07:29:26Z",
           "default_branch": "main",
-          "meta": "★ 395,481 · TypeScript · updated 2026-12-01",
+          "meta": "★ 395,480 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 9500"
+              "Open issues and pull requests: 9499"
             ],
             "founders": [
-              "Community signals: 395,481 stars and 83,040 forks",
+              "Community signals: 395,480 stars and 83,039 forks",
               "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3597,9 +3528,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 212669,
+          "stars": 212671,
           "forks": 61714,
-          "watchers": 212669,
+          "watchers": 212671,
           "language": "TypeScript",
           "license": null,
           "topics": [
@@ -3633,7 +3564,7 @@
           "created_at": "2019-06-22T09:24:21Z",
           "pushed_at": "2026-12-01T07:23:43Z",
           "default_branch": "master",
-          "meta": "★ 212,669 · TypeScript · updated 2026-12-01",
+          "meta": "★ 212,671 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -3642,7 +3573,7 @@
               "Open issues and pull requests: 1359"
             ],
             "founders": [
-              "Community signals: 212,669 stars and 61,714 forks",
+              "Community signals: 212,671 stars and 61,714 forks",
               "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3820,9 +3751,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 213970,
+          "stars": 213977,
           "forks": 11388,
-          "watchers": 213970,
+          "watchers": 213977,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -3855,7 +3786,7 @@
           "created_at": "2024-04-15T21:02:29Z",
           "pushed_at": "2026-12-01T07:24:43Z",
           "default_branch": "main",
-          "meta": "★ 213,970 · TypeScript · updated 2026-12-01",
+          "meta": "★ 213,977 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -3864,7 +3795,7 @@
               "Open issues and pull requests: 854"
             ],
             "founders": [
-              "Community signals: 213,970 stars and 11,388 forks",
+              "Community signals: 213,977 stars and 11,388 forks",
               "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3897,9 +3828,9 @@
             "completeness": 7,
             "penalty": 0
           },
-          "stars": 267375,
+          "stars": 267376,
           "forks": 60814,
-          "watchers": 267375,
+          "watchers": 267376,
           "language": "Python",
           "license": "MIT",
           "topics": [
@@ -3919,23 +3850,23 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54147,
+          "open_issues_count": 54143,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T07:25:45Z",
+          "pushed_at": "2026-12-01T07:29:25Z",
           "default_branch": "main",
-          "meta": "★ 267,375 · Python · updated 2026-12-01",
+          "meta": "★ 267,376 · Python · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54147"
+              "Open issues and pull requests: 54143"
             ],
             "founders": [
-              "Community signals: 267,375 stars and 60,814 forks",
+              "Community signals: 267,376 stars and 60,814 forks",
               "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3968,9 +3899,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 331076,
+          "stars": 331079,
           "forks": 29521,
-          "watchers": 331076,
+          "watchers": 331079,
           "language": "Shell",
           "license": "MIT",
           "topics": [
@@ -3992,7 +3923,7 @@
           "created_at": "2025-10-09T19:45:18Z",
           "pushed_at": "2026-11-28T05:13:56Z",
           "default_branch": "main",
-          "meta": "★ 331,076 · Shell · updated 2026-11-28",
+          "meta": "★ 331,079 · Shell · updated 2026-11-28",
           "audience_evidence": {
             "developers": [
               "Primary language: Shell",
@@ -4001,7 +3932,7 @@
               "Open issues and pull requests: 378"
             ],
             "founders": [
-              "Community signals: 331,076 stars and 29,521 forks",
+              "Community signals: 331,079 stars and 29,521 forks",
               "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
@@ -4661,9 +4592,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 5902,
+      "stars": 5903,
       "forks": 470,
-      "watchers": 5902,
+      "watchers": 5903,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -4697,7 +4628,7 @@
       "created_at": "2026-11-10T17:54:07Z",
       "pushed_at": "2026-11-26T23:12:00Z",
       "default_branch": "main",
-      "meta": "★ 5,902 · TypeScript · updated 2026-11-26",
+      "meta": "★ 5,903 · TypeScript · updated 2026-11-26",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -4707,7 +4638,7 @@
           "Latest published release: v0.1.9 (2026-11-26, 4 days ago)"
         ],
         "founders": [
-          "Community signals: 5,902 stars and 470 forks",
+          "Community signals: 5,903 stars and 470 forks",
           "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.1.9 published 2026-11-26 (4 days ago); inspect what changed",
@@ -5273,7 +5204,7 @@
       "created": "2024-09-06",
       "updated": "2026-12-01",
       "created_at": "2024-09-06T03:50:26Z",
-      "pushed_at": "2026-12-01T07:25:36Z",
+      "pushed_at": "2026-12-01T07:29:34Z",
       "default_branch": "master",
       "meta": "★ 4 · Not listed · updated 2026-12-01",
       "audience_evidence": {
@@ -5300,6 +5231,307 @@
       },
       "readme_summary": "Made by Abhijeet Ingle (AI Integration) and Owais Shaikh (Deployment and automation)",
       "release_lookup_status": "no_published_release"
+    },
+    {
+      "title": "desktop-commander/remote-desktop-commander",
+      "url": "https://github.com/desktop-commander/remote-desktop-commander",
+      "description": "Official remote MCP server for Desktop Commander — connect claude.ai, ChatGPT, Cursor and more to your own computer over OAuth",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 45,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 8/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 8,
+        "fork_activity": 2,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 259,
+      "forks": 44,
+      "watchers": 259,
+      "language": "Not listed",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "automation",
+        "desktop-commander",
+        "gemini-cli-extension",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "remote-mcp",
+        "terminal"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 90,
+      "homepage": "https://mcp.desktopcommander.app",
+      "created": "2026-07-17",
+      "updated": "2026-12-01",
+      "created_at": "2026-07-17T09:37:47Z",
+      "pushed_at": "2026-12-01T07:29:22Z",
+      "default_branch": "main",
+      "meta": "★ 259 · Not listed · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Not listed",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 90",
+          "Latest published release: 1.0.80 (2026-10-22, 39 days ago)"
+        ],
+        "founders": [
+          "Community signals: 259 stars and 44 forks",
+          "Explore adjacent areas: ai, automation, desktop-commander, gemini-cli-extension, mcp, mcp-server",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: 1.0.80 published 2026-10-22 (39 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Reach your computer's filesystem and terminal from any AI app that supports remote MCP connectors.",
+          "Primary source: https://github.com/desktop-commander/remote-desktop-commander",
+          "Project/demo homepage: https://mcp.desktopcommander.app",
+          "Latest release to inspect: 1.0.80 (2026-10-22) — https://github.com/desktop-commander/remote-desktop-commander/releases/tag/1.0.80",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ],
+      "readme_summary": "Reach your computer's filesystem and terminal from any AI app that supports remote MCP connectors.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "1.0.80",
+      "latest_release_published_at": "2026-10-22T09:19:19Z",
+      "latest_release_age_days": 39,
+      "latest_release_url": "https://github.com/desktop-commander/remote-desktop-commander/releases/tag/1.0.80",
+      "latest_release_prerelease": false
+    },
+    {
+      "title": "frozenofcl/AiVerse",
+      "url": "https://github.com/frozenofcl/AiVerse",
+      "description": "Open-source AI encyclopedia. Organizing AI tools & models in one place. Looking for collaborators to help build this together! 🚀",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 37,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 2/20",
+        "fork activity: 0/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 2,
+        "fork_activity": 0,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 3,
+      "forks": 1,
+      "watchers": 3,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "ai-directory",
+        "aiverse",
+        "artificial-intelligence",
+        "database",
+        "frameworks",
+        "llm",
+        "models",
+        "open-source",
+        "wiki"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 0,
+      "homepage": "https://aiverse.frozenn.in",
+      "created": "2025-11-27",
+      "updated": "2026-12-01",
+      "created_at": "2025-11-27T03:48:26Z",
+      "pushed_at": "2026-12-01T07:28:52Z",
+      "default_branch": "main",
+      "meta": "★ 3 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 0",
+          "No published latest release is listed by GitHub; tags may still exist"
+        ],
+        "founders": [
+          "Community signals: 3 stars and 1 forks",
+          "Explore adjacent areas: ai, ai-directory, aiverse, artificial-intelligence, database, frameworks",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: The Citation-Backed AI Knowledge Encyclopedia & Frontier Model Intelligence Radar.",
+          "Primary source: https://github.com/frozenofcl/AiVerse",
+          "Project/demo homepage: https://aiverse.frozenn.in",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "The Citation-Backed AI Knowledge Encyclopedia & Frontier Model Intelligence Radar.",
+      "release_lookup_status": "no_published_release"
+    },
+    {
+      "title": "messagegabrielhere-lgtm/doomcon",
+      "url": "https://github.com/messagegabrielhere-lgtm/doomcon",
+      "description": "SIREN (Superintelligence Real-time Early Notice, formerly DOOMCON): an hourly index of AI activity you can verify. Hash-chained receipts, open method, no ads or tracking.",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 36,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 1/20",
+        "fork activity: 0/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 1,
+        "fork_activity": 0,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 1,
+      "forks": 0,
+      "watchers": 1,
+      "language": "JavaScript",
+      "license": null,
+      "topics": [
+        "ai",
+        "ai-safety",
+        "artificial-intelligence",
+        "dashboard",
+        "open-data",
+        "osint",
+        "static-site",
+        "transparency"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 6,
+      "homepage": "https://messagegabrielhere-lgtm.github.io/doomcon/",
+      "created": "2026-09-23",
+      "updated": "2026-12-01",
+      "created_at": "2026-09-23T03:07:01Z",
+      "pushed_at": "2026-12-01T07:28:42Z",
+      "default_branch": "main",
+      "meta": "★ 1 · JavaScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: JavaScript",
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 6",
+          "No published latest release is listed by GitHub; tags may still exist"
+        ],
+        "founders": [
+          "Community signals: 1 stars and 0 forks",
+          "Explore adjacent areas: ai, ai-safety, artificial-intelligence, dashboard, open-data, osint",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Five pillars, one 0–100 score, one level from DOOMCON 5 (DORMANT) to DOOMCON 1 (UNPRECEDENTED). Every number is recomputable by a stranger.",
+          "Primary source: https://github.com/messagegabrielhere-lgtm/doomcon",
+          "Project/demo homepage: https://messagegabrielhere-lgtm.github.io/doomcon/",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "Five pillars, one 0–100 score, one level from DOOMCON 5 (DORMANT) to DOOMCON 1 (UNPRECEDENTED). Every number is recomputable by a stranger.",
+      "release_lookup_status": "no_published_release"
+    },
+    {
+      "title": "smartcomputer-ai/lightspeed",
+      "url": "https://github.com/smartcomputer-ai/lightspeed",
+      "description": "Deterministic agent harness for Temporal (in Rust)",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 45,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 8/20",
+        "fork activity: 2/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 8,
+        "fork_activity": 2,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 280,
+      "forks": 28,
+      "watchers": 280,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "topics": [
+        "agent",
+        "agent-harness",
+        "ai",
+        "autonomous-agents",
+        "event-sourcing",
+        "rust-lang",
+        "software-factory",
+        "temporal"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 33,
+      "homepage": "https://ls.bot/",
+      "created": "2026-02-09",
+      "updated": "2026-12-01",
+      "created_at": "2026-02-09T09:09:53Z",
+      "pushed_at": "2026-12-01T07:26:08Z",
+      "default_branch": "main",
+      "meta": "★ 280 · Rust · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: Rust",
+          "License: Apache-2.0",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 33",
+          "Latest published release: v0.12.0 (2026-11-19, 11 days ago)"
+        ],
+        "founders": [
+          "Community signals: 280 stars and 28 forks",
+          "Explore adjacent areas: agent, agent-harness, ai, autonomous-agents, event-sourcing, rust-lang",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: v0.12.0 published 2026-11-19 (11 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Run thousands of agents. Efficient, durable, auditable.",
+          "Primary source: https://github.com/smartcomputer-ai/lightspeed",
+          "Project/demo homepage: https://ls.bot/",
+          "Latest release to inspect: v0.12.0 (2026-11-19) — https://github.com/smartcomputer-ai/lightspeed/releases/tag/v0.12.0",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "categories": [
+        "Emerging AI projects (1–500 stars)",
+        "Recently active projects"
+      ],
+      "readme_summary": "Run thousands of agents. Efficient, durable, auditable.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "v0.12.0",
+      "latest_release_published_at": "2026-11-19T22:25:20Z",
+      "latest_release_age_days": 11,
+      "latest_release_url": "https://github.com/smartcomputer-ai/lightspeed/releases/tag/v0.12.0",
+      "latest_release_prerelease": false
     },
     {
       "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
@@ -5379,10 +5611,6 @@
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "categories": [
-        "Emerging AI projects (1–500 stars)",
-        "Recently active projects"
-      ],
       "readme_summary": "🚀 Data science, analytics, and ML jobs for new graduates, updated every 10 minutes.",
       "release_lookup_status": "no_published_release"
     },
@@ -5431,12 +5659,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 1,
+      "open_issues_count": 0,
       "homepage": "https://jmiaie.github.io/ompa/",
       "created": "2026-04-10",
       "updated": "2026-12-01",
       "created_at": "2026-04-10T16:22:28Z",
-      "pushed_at": "2026-12-01T07:24:41Z",
+      "pushed_at": "2026-12-01T07:25:53Z",
       "default_branch": "main",
       "meta": "★ 3 · Python · updated 2026-12-01",
       "audience_evidence": {
@@ -5444,7 +5672,7 @@
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 1",
+          "Open issues and pull requests: 0",
           "Latest published release: v1.1.1 (2026-11-13, 18 days ago)"
         ],
         "founders": [
@@ -5553,326 +5781,6 @@
       "release_lookup_status": "no_published_release"
     },
     {
-      "title": "ai-startup-curriculum/startup-operations-governance-curriculum",
-      "url": "https://github.com/ai-startup-curriculum/startup-operations-governance-curriculum",
-      "description": "Startup Operations & Governance - corporate ops, legal, people, boards, and fiduciary duty",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 36,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 1/20",
-        "fork activity: 0/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 1,
-        "fork_activity": 0,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 1,
-      "forks": 1,
-      "watchers": 1,
-      "language": "Not listed",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "career-development",
-        "curriculum",
-        "education",
-        "entrepreneurship",
-        "founders",
-        "fundraising",
-        "learning-resources",
-        "product-management",
-        "startup",
-        "startup-operations-governance",
-        "venture-capital"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 0,
-      "homepage": null,
-      "created": "2026-08-18",
-      "updated": "2026-12-01",
-      "created_at": "2026-08-18T15:24:59Z",
-      "pushed_at": "2026-12-01T07:22:29Z",
-      "default_branch": "main",
-      "meta": "★ 1 · Not listed · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: Not listed",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 0",
-          "No published latest release is listed by GitHub; tags may still exist"
-        ],
-        "founders": [
-          "Community signals: 1 stars and 1 forks",
-          "Explore adjacent areas: ai, career-development, curriculum, education, entrepreneurship, founders",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Curriculum for the Startup Operations & Governance role.",
-          "Primary source: https://github.com/ai-startup-curriculum/startup-operations-governance-curriculum",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "Curriculum for the Startup Operations & Governance role.",
-      "release_lookup_status": "no_published_release"
-    },
-    {
-      "title": "Jason-Vaughan/TangleClaw",
-      "url": "https://github.com/Jason-Vaughan/TangleClaw",
-      "description": "An open-source, local-first AI-native SDLC orchestration platform",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 40,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 4/20",
-        "fork activity: 1/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 4,
-        "fork_activity": 1,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 15,
-      "forks": 7,
-      "watchers": 15,
-      "language": "JavaScript",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "ai-agent",
-        "ai-coding",
-        "aider",
-        "claude-code",
-        "codex",
-        "developer-tools",
-        "gemini-cli",
-        "macos",
-        "methodology",
-        "mobile",
-        "nodejs",
-        "openclaw",
-        "orchestration",
-        "pwa",
-        "sdlc",
-        "self-hosted",
-        "session-management",
-        "zero-dependencies"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 30,
-      "homepage": "https://tangle-claw.vercel.app",
-      "created": "2026-03-06",
-      "updated": "2026-12-01",
-      "created_at": "2026-03-06T19:22:26Z",
-      "pushed_at": "2026-12-01T07:22:31Z",
-      "default_branch": "main",
-      "meta": "★ 15 · JavaScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: JavaScript",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 30",
-          "Latest published release: v6.7.5 (2026-11-30, 0 days ago)"
-        ],
-        "founders": [
-          "Community signals: 15 stars and 7 forks",
-          "Explore adjacent areas: ai, ai-agent, ai-coding, aider, claude-code, codex",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v6.7.5 published 2026-11-30 (0 days ago); inspect what changed",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Plan, build, review and ship software with a fleet of AI coding agents, on your own machine.",
-          "Primary source: https://github.com/Jason-Vaughan/TangleClaw",
-          "Project/demo homepage: https://tangle-claw.vercel.app",
-          "Latest release to inspect: v6.7.5 (2026-11-30) — https://github.com/Jason-Vaughan/TangleClaw/releases/tag/v6.7.5",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "Plan, build, review and ship software with a fleet of AI coding agents, on your own machine.",
-      "release_lookup_status": "found",
-      "latest_release_tag": "v6.7.5",
-      "latest_release_published_at": "2026-11-30T23:58:37Z",
-      "latest_release_age_days": 0,
-      "latest_release_url": "https://github.com/Jason-Vaughan/TangleClaw/releases/tag/v6.7.5",
-      "latest_release_prerelease": false
-    },
-    {
-      "title": "hephaestus-build/Hephaestus",
-      "url": "https://github.com/hephaestus-build/Hephaestus",
-      "description": "AI mentor that helps software developers grow in the engineering practices their team values. It reads pull requests, issues and reviews and can suggest what to improve, with the evidence. Open source, self-hosted with Helm.",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 40,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 4/20",
-        "fork activity: 1/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 4,
-        "fork_activity": 1,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 23,
-      "forks": 2,
-      "watchers": 23,
-      "language": "Java",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "ai-mentor",
-        "code-review",
-        "developer-growth",
-        "engineering-practices",
-        "github",
-        "github-app",
-        "gitlab",
-        "helm",
-        "kubernetes",
-        "llm",
-        "mentoring",
-        "open-source",
-        "pull-requests",
-        "self-hosted",
-        "slack",
-        "software-engineering"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 214,
-      "homepage": "https://hephaestus.build",
-      "created": "2024-05-20",
-      "updated": "2026-12-01",
-      "created_at": "2024-05-20T16:47:03Z",
-      "pushed_at": "2026-12-01T07:24:55Z",
-      "default_branch": "main",
-      "meta": "★ 23 · Java · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: Java",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 214",
-          "Latest published release: v0.95.1 (2026-10-30, 31 days ago)"
-        ],
-        "founders": [
-          "Community signals: 23 stars and 2 forks",
-          "Explore adjacent areas: ai, ai-mentor, code-review, developer-growth, engineering-practices, github",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v0.95.1 published 2026-10-30 (31 days ago); inspect what changed",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Get better at the work you already do. An open-source AI mentor for learning through real project work Start with software engineering: get feedback on pull requests and issues, se…",
-          "Primary source: https://github.com/hephaestus-build/Hephaestus",
-          "Project/demo homepage: https://hephaestus.build",
-          "Latest release to inspect: v0.95.1 (2026-10-30) — https://github.com/hephaestus-build/Hephaestus/releases/tag/v0.95.1",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Emerging AI projects (1–500 stars)",
-        "Recently active projects"
-      ],
-      "readme_summary": "Get better at the work you already do. An open-source AI mentor for learning through real project work Start with software engineering: get feedback on pull requests and issues, see what it is based on, and decide what to try next.",
-      "release_lookup_status": "found",
-      "latest_release_tag": "v0.95.1",
-      "latest_release_published_at": "2026-10-30T21:17:15Z",
-      "latest_release_age_days": 31,
-      "latest_release_url": "https://github.com/hephaestus-build/Hephaestus/releases/tag/v0.95.1",
-      "latest_release_prerelease": false
-    },
-    {
-      "title": "nori72ny/myAIspecials",
-      "url": "https://github.com/nori72ny/myAIspecials",
-      "description": "ais",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 34,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 2/20",
-        "fork activity: 0/10",
-        "repository completeness: 7/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 2,
-        "fork_activity": 0,
-        "completeness": 7,
-        "penalty": 0
-      },
-      "stars": 2,
-      "forks": 0,
-      "watchers": 2,
-      "language": "TypeScript",
-      "license": "MIT",
-      "topics": [
-        "agent",
-        "ai",
-        "artificial-intelligence",
-        "automation",
-        "enterprise",
-        "llm",
-        "multi-agent",
-        "nodejs",
-        "orchestration",
-        "productivity",
-        "typescript",
-        "workflow"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 310,
-      "homepage": "https://acos2.ai",
-      "created": "2026-06-27",
-      "updated": "2026-12-01",
-      "created_at": "2026-06-27T12:05:30Z",
-      "pushed_at": "2026-12-01T07:21:27Z",
-      "default_branch": "main",
-      "meta": "★ 2 · TypeScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: TypeScript",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 310",
-          "No published latest release is listed by GitHub; tags may still exist"
-        ],
-        "founders": [
-          "Community signals: 2 stars and 0 forks",
-          "Explore adjacent areas: agent, ai, artificial-intelligence, automation, enterprise, llm",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: ORIGINは、ユーザーの依頼を安全に処理し、検証状態・制約・費用を明確に示すことを目指すAIオーケストレーション製品です。",
-          "Primary source: https://github.com/nori72ny/myAIspecials",
-          "Project/demo homepage: https://acos2.ai",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "ORIGINは、ユーザーの依頼を安全に処理し、検証状態・制約・費用を明確に示すことを目指すAIオーケストレーション製品です。",
-      "release_lookup_status": "no_published_release"
-    },
-    {
       "title": "morluto/rea",
       "url": "https://github.com/morluto/rea",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
@@ -5891,9 +5799,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 485190,
+      "stars": 485196,
       "forks": 117626,
-      "watchers": 485190,
+      "watchers": 485196,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -5927,7 +5835,7 @@
       "created_at": "2026-04-14T00:51:32Z",
       "pushed_at": "2026-12-01T06:55:35Z",
       "default_branch": "main",
-      "meta": "★ 485,190 · TypeScript · updated 2026-12-01",
+      "meta": "★ 485,196 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -5937,7 +5845,7 @@
           "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
         ],
         "founders": [
-          "Community signals: 485,190 stars and 117,626 forks",
+          "Community signals: 485,196 stars and 117,626 forks",
           "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
@@ -5983,9 +5891,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 395481,
-      "forks": 83040,
-      "watchers": 395481,
+      "stars": 395480,
+      "forks": 83039,
+      "watchers": 395480,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -5999,24 +5907,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 9500,
+      "open_issues_count": 9499,
       "homepage": "https://openclaw.ai",
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T07:25:39Z",
+      "pushed_at": "2026-12-01T07:29:26Z",
       "default_branch": "main",
-      "meta": "★ 395,481 · TypeScript · updated 2026-12-01",
+      "meta": "★ 395,480 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 9500",
+          "Open issues and pull requests: 9499",
           "Latest published release: v2026.11.13 (2026-12-01, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 395,481 stars and 83,040 forks",
+          "Community signals: 395,480 stars and 83,039 forks",
           "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2026.11.13 published 2026-12-01 (0 days ago); inspect what changed",
@@ -6033,6 +5941,7 @@
       },
       "categories": [
         "Established AI projects",
+        "Recently active projects",
         "Recently active watchlist"
       ],
       "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux.",
@@ -6062,9 +5971,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 331076,
+      "stars": 331079,
       "forks": 29521,
-      "watchers": 331076,
+      "watchers": 331079,
       "language": "Shell",
       "license": "MIT",
       "topics": [
@@ -6086,7 +5995,7 @@
       "created_at": "2025-10-09T19:45:18Z",
       "pushed_at": "2026-11-28T05:13:56Z",
       "default_branch": "main",
-      "meta": "★ 331,076 · Shell · updated 2026-11-28",
+      "meta": "★ 331,079 · Shell · updated 2026-11-28",
       "audience_evidence": {
         "developers": [
           "Primary language: Shell",
@@ -6096,7 +6005,7 @@
           "Latest published release: v7.0.2 (2026-11-03, 27 days ago)"
         ],
         "founders": [
-          "Community signals: 331,076 stars and 29,521 forks",
+          "Community signals: 331,079 stars and 29,521 forks",
           "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
           "Latest recorded release: v7.0.2 published 2026-11-03 (27 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -6140,9 +6049,9 @@
         "completeness": 7,
         "penalty": 0
       },
-      "stars": 267375,
+      "stars": 267376,
       "forks": 60814,
-      "watchers": 267375,
+      "watchers": 267376,
       "language": "Python",
       "license": "MIT",
       "topics": [
@@ -6162,24 +6071,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 54147,
+      "open_issues_count": 54143,
       "homepage": "https://hermes-agent.nousresearch.com",
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T07:25:45Z",
+      "pushed_at": "2026-12-01T07:29:25Z",
       "default_branch": "main",
-      "meta": "★ 267,375 · Python · updated 2026-12-01",
+      "meta": "★ 267,376 · Python · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 54147",
+          "Open issues and pull requests: 54143",
           "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
         ],
         "founders": [
-          "Community signals: 267,375 stars and 60,814 forks",
+          "Community signals: 267,376 stars and 60,814 forks",
           "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.23.5 published 2026-11-28 (3 days ago); inspect what changed",
@@ -6226,9 +6135,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 213970,
+      "stars": 213977,
       "forks": 11388,
-      "watchers": 213970,
+      "watchers": 213977,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -6261,7 +6170,7 @@
       "created_at": "2024-04-15T21:02:29Z",
       "pushed_at": "2026-12-01T07:24:43Z",
       "default_branch": "main",
-      "meta": "★ 213,970 · TypeScript · updated 2026-12-01",
+      "meta": "★ 213,977 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -6271,7 +6180,7 @@
           "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
         ],
         "founders": [
-          "Community signals: 213,970 stars and 11,388 forks",
+          "Community signals: 213,977 stars and 11,388 forks",
           "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -6317,9 +6226,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 212669,
+      "stars": 212671,
       "forks": 61714,
-      "watchers": 212669,
+      "watchers": 212671,
       "language": "TypeScript",
       "license": null,
       "topics": [
@@ -6353,7 +6262,7 @@
       "created_at": "2019-06-22T09:24:21Z",
       "pushed_at": "2026-12-01T07:23:43Z",
       "default_branch": "master",
-      "meta": "★ 212,669 · TypeScript · updated 2026-12-01",
+      "meta": "★ 212,671 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -6363,7 +6272,7 @@
           "Latest published release: n8n@2.49.9 (2026-11-30, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 212,669 stars and 61,714 forks",
+          "Community signals: 212,671 stars and 61,714 forks",
           "Explore adjacent areas: ai, apis, automation, cli, data-flow, development",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: n8n@2.49.9 published 2026-11-30 (0 days ago); inspect what changed",
@@ -6380,7 +6289,6 @@
       },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ],
       "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations.",
@@ -6558,91 +6466,84 @@
       "release_lookup_status": "no_published_release"
     },
     {
-      "title": "googleapis/mcp-toolbox",
-      "url": "https://github.com/googleapis/mcp-toolbox",
-      "description": "MCP Toolbox for Databases is an open source MCP server for databases.",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
       "category": "Recently active projects",
-      "score": 54,
+      "score": 57,
       "signals": [
         "activity: 25/25",
-        "star adoption: 14/20",
-        "fork activity: 5/10",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 14,
-        "fork_activity": 5,
+        "adoption": 16,
+        "fork_activity": 6,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 17025,
-      "forks": 1820,
-      "watchers": 17025,
-      "language": "Go",
-      "license": "Apache-2.0",
+      "stars": 91376,
+      "forks": 14209,
+      "watchers": 91376,
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
       "topics": [
         "agent",
-        "agents",
         "ai",
-        "bigquery",
-        "clickhouse",
-        "cockroachdb",
-        "database",
-        "elasticsearch",
-        "firestore",
-        "genai",
-        "llm",
+        "dashboard",
+        "gemini-cli-extension",
+        "geopolitics",
         "mcp",
-        "mongodb",
-        "mysql",
-        "oracle",
-        "postgresql",
-        "redis",
-        "server",
-        "spanner",
-        "tidb"
+        "mcp-server",
+        "monitoring",
+        "news",
+        "opensource",
+        "osint",
+        "palantir",
+        "situation"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 461,
-      "homepage": "https://mcp-toolbox.dev/documentation/introduction/",
-      "created": "2024-06-07",
+      "open_issues_count": 330,
+      "homepage": "https://www.worldmonitor.app",
+      "created": "2026-01-08",
       "updated": "2026-12-01",
-      "created_at": "2024-06-07T20:52:54Z",
-      "pushed_at": "2026-12-01T07:24:30Z",
+      "created_at": "2026-01-08T17:26:06Z",
+      "pushed_at": "2026-12-01T07:28:35Z",
       "default_branch": "main",
-      "meta": "★ 17,025 · Go · updated 2026-12-01",
+      "meta": "★ 91,376 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
-          "Primary language: Go",
-          "License: Apache-2.0",
+          "Primary language: TypeScript",
+          "License: AGPL-3.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 461",
-          "Latest published release: v1.18.0 (2026-11-20, 10 days ago)"
+          "Open issues and pull requests: 330",
+          "Latest published release: v2.11.8 (2026-11-04, 26 days ago)"
         ],
         "founders": [
-          "Community signals: 17,025 stars and 1,820 forks",
-          "Explore adjacent areas: agent, agents, ai, bigquery, clickhouse, cockroachdb",
+          "Community signals: 91,376 stars and 14,209 forks",
+          "Explore adjacent areas: agent, ai, dashboard, gemini-cli-extension, geopolitics, mcp",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v1.18.0 published 2026-11-20 (10 days ago); inspect what changed",
+          "Latest recorded release: v2.11.8 published 2026-11-04 (26 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: MCP Toolbox for Databases is an open source Model Context Protocol (MCP) server that connects your AI agents, IDEs, and applications directly to your enterprise databases.",
-          "Primary source: https://github.com/googleapis/mcp-toolbox",
-          "Project/demo homepage: https://mcp-toolbox.dev/documentation/introduction/",
-          "Latest release to inspect: v1.18.0 (2026-11-20) — https://github.com/googleapis/mcp-toolbox/releases/tag/v1.18.0",
+          "Research starting point: The World Monitor name and wordmark identify the official site at www.worldmonitor.app, so please don't present a fork as the official site.",
+          "Primary source: https://github.com/koala73/worldmonitor",
+          "Project/demo homepage: https://www.worldmonitor.app",
+          "Latest release to inspect: v2.11.8 (2026-11-04) — https://github.com/koala73/worldmonitor/releases/tag/v2.11.8",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "MCP Toolbox for Databases is an open source Model Context Protocol (MCP) server that connects your AI agents, IDEs, and applications directly to your enterprise databases.",
+      "readme_summary": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app, so please don't present a fork as the official site.",
       "release_lookup_status": "found",
-      "latest_release_tag": "v1.18.0",
-      "latest_release_published_at": "2026-11-20T21:55:09Z",
-      "latest_release_age_days": 10,
-      "latest_release_url": "https://github.com/googleapis/mcp-toolbox/releases/tag/v1.18.0",
+      "latest_release_tag": "v2.11.8",
+      "latest_release_published_at": "2026-11-04T19:23:59Z",
+      "latest_release_age_days": 26,
+      "latest_release_url": "https://github.com/koala73/worldmonitor/releases/tag/v2.11.8",
       "latest_release_prerelease": false
     },
     {
@@ -6664,9 +6565,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 85399,
+      "stars": 85405,
       "forks": 14921,
-      "watchers": 85399,
+      "watchers": 85405,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -6681,24 +6582,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 3944,
+      "open_issues_count": 3947,
       "homepage": "https://t3.codes",
       "created": "2026-02-08",
       "updated": "2026-12-01",
       "created_at": "2026-02-08T23:46:22Z",
-      "pushed_at": "2026-12-01T07:23:47Z",
+      "pushed_at": "2026-12-01T07:29:29Z",
       "default_branch": "main",
-      "meta": "★ 85,399 · TypeScript · updated 2026-12-01",
+      "meta": "★ 85,405 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 3944",
+          "Open issues and pull requests: 3947",
           "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
         ],
         "founders": [
-          "Community signals: 85,399 stars and 14,921 forks",
+          "Community signals: 85,405 stars and 14,921 forks",
           "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
@@ -6722,9 +6623,9 @@
       "latest_release_prerelease": false
     },
     {
-      "title": "heygen-com/hyperframes",
-      "url": "https://github.com/heygen-com/hyperframes",
-      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
       "category": "Recently active projects",
       "score": 57,
       "signals": [
@@ -6740,153 +6641,145 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 93587,
-      "forks": 8761,
-      "watchers": 93587,
-      "language": "TypeScript",
-      "license": "Apache-2.0",
+      "stars": 121077,
+      "forks": 13511,
+      "watchers": 121077,
+      "language": "Python",
+      "license": "AGPL-3.0",
       "topics": [
-        "agent-skills",
         "ai",
-        "ai-agents",
-        "ai-video",
-        "ai-video-editor",
-        "animation",
-        "claude-code",
-        "ffmpeg",
-        "gsap",
-        "html",
-        "html-to-video",
-        "mcp",
-        "motion-graphics",
-        "puppeteer",
-        "remotion-alternative",
-        "rendering",
-        "typescript",
-        "video-editing",
-        "video-editor",
-        "video-generation"
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 325,
-      "homepage": "https://hyperframes.studio",
-      "created": "2026-03-10",
+      "open_issues_count": 9,
+      "homepage": "https://voicestudio.sh",
+      "created": "2026-04-09",
       "updated": "2026-12-01",
-      "created_at": "2026-03-10T01:51:06Z",
-      "pushed_at": "2026-12-01T07:22:07Z",
+      "created_at": "2026-04-09T21:40:26Z",
+      "pushed_at": "2026-12-01T07:27:38Z",
       "default_branch": "main",
-      "meta": "★ 93,587 · TypeScript · updated 2026-12-01",
+      "meta": "★ 121,077 · Python · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
-          "Primary language: TypeScript",
-          "License: Apache-2.0",
+          "Primary language: Python",
+          "License: AGPL-3.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 325",
-          "Latest published release: v0.10.4 (2026-11-30, 0 days ago)"
+          "Open issues and pull requests: 9",
+          "Latest published release: v0.5.8 (2026-11-12, 18 days ago)"
         ],
         "founders": [
-          "Community signals: 93,587 stars and 8,761 forks",
-          "Explore adjacent areas: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation",
+          "Community signals: 121,077 stars and 13,511 forks",
+          "Explore adjacent areas: ai, audiobook, cuda, dubbing, elevenlabs-alternative, huggingface",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v0.10.4 published 2026-11-30 (0 days ago); inspect what changed",
+          "Latest recorded release: v0.5.8 published 2026-11-12 (18 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to t…",
-          "Primary source: https://github.com/heygen-com/hyperframes",
-          "Project/demo homepage: https://hyperframes.studio",
-          "Latest release to inspect: v0.10.4 (2026-11-30) — https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+          "Research starting point: Clone, design, dub, dictate, transcribe and narrate in 646 languages. Runs on your laptop, desktop, servers, phone, tablets and more 🎉 Black Friday: 50% off VoiceStudio Pro (1 year…",
+          "Primary source: https://github.com/debpalash/VoiceStudio",
+          "Project/demo homepage: https://voicestudio.sh",
+          "Latest release to inspect: v0.5.8 (2026-11-12) — https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.",
+      "readme_summary": "Clone, design, dub, dictate, transcribe and narrate in 646 languages. Runs on your laptop, desktop, servers, phone, tablets and more 🎉 Black Friday: 50% off VoiceStudio Pro (1 year) and Lifetime with code BLACKFRIDAY50 , until 1 Dec, 23:59 UTC.",
       "release_lookup_status": "found",
-      "latest_release_tag": "v0.10.4",
-      "latest_release_published_at": "2026-11-30T23:12:14Z",
-      "latest_release_age_days": 0,
-      "latest_release_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+      "latest_release_tag": "v0.5.8",
+      "latest_release_published_at": "2026-11-12T08:53:29Z",
+      "latest_release_age_days": 18,
+      "latest_release_url": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8",
       "latest_release_prerelease": false
     },
     {
-      "title": "StashDock/StashDock",
-      "url": "https://github.com/StashDock/StashDock",
-      "description": "A local, visual context library for AI. Collect links, files and prompts/rules; reuse them with Desktop, ChatGPT and DeepSeek Harness. MCP + Chrome extension.",
+      "title": "sierra-research/tau2-bench",
+      "url": "https://github.com/sierra-research/tau2-bench",
+      "description": "τ-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
       "category": "Recently active projects",
-      "score": 46,
+      "score": 50,
       "signals": [
         "activity: 25/25",
-        "star adoption: 9/20",
-        "fork activity: 2/10",
+        "star adoption: 11/20",
+        "fork activity: 4/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 9,
-        "fork_activity": 2,
+        "adoption": 11,
+        "fork_activity": 4,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 825,
-      "forks": 23,
-      "watchers": 825,
-      "language": "HTML",
-      "license": "AGPL-3.0",
+      "stars": 2549,
+      "forks": 681,
+      "watchers": 2549,
+      "language": "Python",
+      "license": "MIT",
       "topics": [
         "ai",
-        "bookmark-manager",
-        "chatgpt",
-        "chrome-extension",
-        "context-library",
-        "context-management",
-        "deepseek",
-        "local-first",
-        "mcp",
-        "mcp-server",
-        "note-taking",
-        "productivity"
+        "benchmark",
+        "conversational-agents",
+        "language-model-agent",
+        "llm"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 0,
-      "homepage": "https://stashdock.app",
-      "created": "2026-10-19",
+      "open_issues_count": 372,
+      "homepage": "https://www.taubench.com",
+      "created": "2025-06-09",
       "updated": "2026-12-01",
-      "created_at": "2026-10-19T11:22:38Z",
-      "pushed_at": "2026-12-01T07:21:56Z",
+      "created_at": "2025-06-09T23:46:17Z",
+      "pushed_at": "2026-12-01T07:25:28Z",
       "default_branch": "main",
-      "meta": "★ 825 · HTML · updated 2026-12-01",
+      "meta": "★ 2,549 · Python · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
-          "Primary language: HTML",
-          "License: AGPL-3.0",
+          "Primary language: Python",
+          "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 0",
-          "Latest published release: v1.1.0 (2026-11-13, 17 days ago)"
+          "Open issues and pull requests: 372",
+          "Latest published release: v2.0.0 (2026-10-20, 42 days ago)"
         ],
         "founders": [
-          "Community signals: 825 stars and 23 forks",
-          "Explore adjacent areas: ai, bookmark-manager, chatgpt, chrome-extension, context-library, context-management",
+          "Community signals: 2,549 stars and 681 forks",
+          "Explore adjacent areas: ai, benchmark, conversational-agents, language-model-agent, llm",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: v1.1.0 published 2026-11-13 (17 days ago); inspect what changed",
+          "Latest recorded release: v2.0.0 published 2026-10-20 (42 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: A local, visual context library built for AI. Keep links, files and prompts/rules ready for your next conversation.",
-          "Primary source: https://github.com/StashDock/StashDock",
-          "Project/demo homepage: https://stashdock.app",
-          "Latest release to inspect: v1.1.0 (2026-11-13) — https://github.com/StashDock/StashDock/releases/tag/v1.1.0",
+          "Research starting point: τ-bench 2.0 adds τ-i18n (also called τ-multi): the same customer-service tasks in six languages, in text and in full-duplex voice, plus post-hoc judges for how the agent speaks.",
+          "Primary source: https://github.com/sierra-research/tau2-bench",
+          "Project/demo homepage: https://www.taubench.com",
+          "Latest release to inspect: v2.0.0 (2026-10-20) — https://github.com/sierra-research/tau2-bench/releases/tag/v2.0.0",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "A local, visual context library built for AI. Keep links, files and prompts/rules ready for your next conversation.",
+      "readme_summary": "τ-bench 2.0 adds τ-i18n (also called τ-multi): the same customer-service tasks in six languages, in text and in full-duplex voice, plus post-hoc judges for how the agent speaks.",
       "release_lookup_status": "found",
-      "latest_release_tag": "v1.1.0",
-      "latest_release_published_at": "2026-11-13T19:29:59Z",
-      "latest_release_age_days": 17,
-      "latest_release_url": "https://github.com/StashDock/StashDock/releases/tag/v1.1.0",
+      "latest_release_tag": "v2.0.0",
+      "latest_release_published_at": "2026-10-20T00:28:21Z",
+      "latest_release_age_days": 42,
+      "latest_release_url": "https://github.com/sierra-research/tau2-bench/releases/tag/v2.0.0",
       "latest_release_prerelease": false
     },
     {
