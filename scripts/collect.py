@@ -251,6 +251,35 @@ def _is_navigation_or_language_line(line):
     return False
 
 
+def _is_readme_call_to_action(sentence):
+    """Identify promotional and navigation sentences that are not project overviews."""
+    sentence = sentence.strip()
+    if re.match(
+        r"^(join|follow|visit|read|check out|star us|star the project|contribute|download|subscribe|watch|support us|sponsor|see a feature you like|understand how it works|click here|read more)\b",
+        sentence,
+        re.IGNORECASE,
+    ):
+        return True
+
+    if re.match(
+        r"^(website|docs|documentation|faq|quickstart|quick start|releases|showcases|paper|citation|getting started)\b",
+        sentence,
+        re.IGNORECASE,
+    ):
+        return True
+
+    parts = [part.strip() for part in re.split(r"\s*[·|]\s*", sentence) if part.strip()]
+    nav_terms = {
+        "website", "docs", "documentation", "faq", "quickstart",
+        "quick start", "releases", "showcases", "paper", "citation",
+        "getting started", "q&a", "discord",
+    }
+    if len(parts) >= 3 and sum(part.casefold() in nav_terms for part in parts) >= 2:
+        return True
+
+    return False
+
+
 def _compact_project_summary(text, limit=280):
     """Keep up to two complete source sentences, with a safe word-boundary fallback."""
     text = re.sub(r"\s+", " ", text).strip()
@@ -261,7 +290,7 @@ def _compact_project_summary(text, limit=280):
     chosen = []
     for sentence in sentences:
         sentence = sentence.strip()
-        if len(sentence) < 20:
+        if len(sentence) < 20 or _is_readme_call_to_action(sentence):
             continue
         candidate = " ".join(chosen + [sentence])
         if len(candidate) <= limit:
