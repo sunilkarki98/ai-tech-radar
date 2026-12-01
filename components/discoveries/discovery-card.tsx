@@ -5,6 +5,8 @@ import {
   MessageSquare,
   PackageCheck,
   Star,
+  Bookmark,
+  BookmarkCheck,
 } from "lucide-react";
 import type { AudienceFilter, RadarItem } from "@/types/radar";
 import { getCategoryTone } from "@/lib/category-theme";
@@ -13,6 +15,8 @@ interface DiscoveryCardProps {
   item: RadarItem;
   audience: AudienceFilter;
   scoreMax: number;
+  isSaved: boolean;
+  onToggleSaved: () => void;
 }
 
 function formatNumber(value?: number) {
@@ -43,6 +47,8 @@ export function DiscoveryCard({
   item,
   audience,
   scoreMax,
+  isSaved,
+  onToggleSaved,
 }: DiscoveryCardProps) {
   const evidence = getEvidence(item, audience)
     .filter((entry) => !entry.startsWith("Primary source:"))
@@ -82,11 +88,24 @@ export function DiscoveryCard({
     <article className="discovery-card" data-tone={tone}>
       <div className="card-topline">
         <span className="source-label">{item.category}</span>
-        {typeof item.score === "number" ? (
-          <span className="signal-pill">Radar signal {item.score}/{scoreMax}</span>
-        ) : (
-          <span className="source-type-pill">{isHackerNews ? "Discussion" : "AI demo"}</span>
-        )}
+        <div className="card-topline-actions">
+          {typeof item.score === "number" ? (
+            <span className="signal-pill">Radar signal {item.score}/{scoreMax}</span>
+          ) : (
+            <span className="source-type-pill">{isHackerNews ? "Discussion" : "AI demo"}</span>
+          )}
+          <button
+            type="button"
+            className={`save-project-button ${isSaved ? "is-saved" : ""}`}
+            onClick={onToggleSaved}
+            aria-pressed={isSaved}
+            aria-label={isSaved ? `Remove ${item.title} from saved projects` : `Save ${item.title} to your radar`}
+            title={isSaved ? "Remove from saved" : "Save project"}
+          >
+            {isSaved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+            <span>{isSaved ? "Saved" : "Save"}</span>
+          </button>
+        </div>
       </div>
 
       <h4 className="discovery-title">
