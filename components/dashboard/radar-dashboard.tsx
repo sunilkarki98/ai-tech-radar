@@ -539,7 +539,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               Open source repository <ArrowUpRight size={14} />
             </a>
           </div>
-        ) : filteredItems.length === 0 ? (
+        ) : filteredItems.length === 0 &&
+          ((personalView === "new" && profile.newItems.length === 0) ||
+            (personalView === "saved" && profile.savedItems.length === 0)) ? null : filteredItems.length === 0 ? (
           <div className="dashboard-empty">
             <Search size={22} />
             <h3>{emptyState.title}</h3>
