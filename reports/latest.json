@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "date": "2026-12-01",
-  "collected_at": "2026-12-01T04:44:26.407657+00:00",
-  "total": 41,
+  "collected_at": "2026-12-01T04:46:53.508074+00:00",
+  "total": 43,
   "sources_unavailable": [],
   "score_max": 65,
   "top_discoveries": [
@@ -25,9 +25,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 485043,
-      "forks": 117598,
-      "watchers": 485043,
+      "stars": 485045,
+      "forks": 117599,
+      "watchers": 485045,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -61,24 +61,24 @@
       "created_at": "2026-04-14T00:51:32Z",
       "pushed_at": "2026-12-01T04:37:38Z",
       "default_branch": "main",
-      "meta": "★ 485,043 · TypeScript · updated 2026-12-01",
+      "meta": "★ 485,045 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
           "Open issues and pull requests: 1111",
-          "Latest published release: rea-agents-7.0.0 (2026-11-30, 0 days ago)"
+          "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
         ],
         "founders": [
-          "Community signals: 485,043 stars and 117,598 forks",
+          "Community signals: 485,045 stars and 117,599 forks",
           "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (0 days ago); inspect what changed",
+          "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indones…",
+          "Research starting point: One MCP for reverse engineering across binaries, applications, and runtime behavior. Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools …",
           "Primary source: https://github.com/morluto/rea",
           "Project/demo homepage: https://rea.tools",
           "Latest release to inspect: rea-agents-7.0.0 (2026-11-30) — https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
@@ -90,11 +90,11 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indonesia · Italiano · Ελληνικά · മലയാളം · Roman Urdu · Română · Български See a feature you like. Understand how it works, down to the binary level.",
+      "readme_summary": "One MCP for reverse engineering across binaries, applications, and runtime behavior. Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools · Releases · Showcases",
       "release_lookup_status": "found",
       "latest_release_tag": "rea-agents-7.0.0",
       "latest_release_published_at": "2026-11-30T04:45:17Z",
-      "latest_release_age_days": 0,
+      "latest_release_age_days": 1,
       "latest_release_url": "https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
       "latest_release_prerelease": false
     },
@@ -117,9 +117,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 395490,
+      "stars": 395491,
       "forks": 83040,
-      "watchers": 395490,
+      "watchers": 395491,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -133,24 +133,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 9489,
+      "open_issues_count": 9486,
       "homepage": "https://openclaw.ai",
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T04:44:26Z",
+      "pushed_at": "2026-12-01T04:46:02Z",
       "default_branch": "main",
-      "meta": "★ 395,490 · TypeScript · updated 2026-12-01",
+      "meta": "★ 395,491 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 9489",
+          "Open issues and pull requests: 9486",
           "Latest published release: v2026.11.13 (2026-12-01, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 395,490 stars and 83,040 forks",
+          "Community signals: 395,491 stars and 83,040 forks",
           "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2026.11.13 published 2026-12-01 (0 days ago); inspect what changed",
@@ -170,7 +170,7 @@
         "Recently active projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference. Yours, with no catch. State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you ca…",
+      "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference. Website · Docs · Getting started · Why OpenClaw · FAQ · Vision · DeepWiki",
       "release_lookup_status": "found",
       "latest_release_tag": "v2026.11.13",
       "latest_release_published_at": "2026-12-01T01:34:06Z",
@@ -262,7 +262,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. AI-Native Automation Platform: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools Model Flexibility, No Lock-In: Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your archi…",
+      "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. Try n8n instantly with our install script (requires Docker):",
       "release_lookup_status": "found",
       "latest_release_tag": "n8n@2.49.9",
       "latest_release_published_at": "2026-11-30T08:18:25Z",
@@ -333,7 +333,7 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details. …",
+          "Research starting point: Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Expe…",
           "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
           "Project/demo homepage: https://agpt.co",
           "Latest release to inspect: autogpt-platform-beta-v0.12.1 (2026-11-26) — https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.1",
@@ -345,7 +345,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details. Each Expert has a role you can shape with your instructions, context, skills, and connected apps. Start with a ready-made specialist or create your own.",
+      "readme_summary": "Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details.",
       "release_lookup_status": "found",
       "latest_release_tag": "autogpt-platform-beta-v0.12.1",
       "latest_release_published_at": "2026-11-26T09:11:17Z",
@@ -422,7 +422,7 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: A curated collection of prompts for AI chat models. Originally created for ChatGPT, these prompts work great with any modern AI assistant. Want to contribute? Add prompts at prompt…",
+          "Research starting point: The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more formerly known as Awesome ChatGPT Prompts 🏆 Featured in · ❤️ on H…",
           "Primary source: https://github.com/f/prompts.chat",
           "Project/demo homepage: https://prompts.chat",
           "Date to verify in coverage: 2026-11-30",
@@ -433,7 +433,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "A curated collection of prompts for AI chat models. Originally created for ChatGPT, these prompts work great with any modern AI assistant. Want to contribute? Add prompts at prompts.chat/prompts/new — they sync here automatically.",
+      "readme_summary": "The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more formerly known as Awesome ChatGPT Prompts 🏆 Featured in · ❤️ on Hugging Face ⭐ 143k+ GitHub stars · 🏅 · 🚀 First prompt library (Dec 2022)",
       "release_lookup_status": "no_published_release"
     },
     {
@@ -456,7 +456,7 @@
         "penalty": 0
       },
       "stars": 213892,
-      "forks": 11374,
+      "forks": 11375,
       "watchers": 213892,
       "language": "TypeScript",
       "license": "AGPL-3.0",
@@ -483,12 +483,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 851,
+      "open_issues_count": 852,
       "homepage": "https://firecrawl.dev",
       "created": "2024-04-15",
       "updated": "2026-12-01",
       "created_at": "2024-04-15T21:02:29Z",
-      "pushed_at": "2026-12-01T04:44:01Z",
+      "pushed_at": "2026-12-01T04:46:04Z",
       "default_branch": "main",
       "meta": "★ 213,892 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -496,11 +496,11 @@
           "Primary language: TypeScript",
           "License: AGPL-3.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 851",
+          "Open issues and pull requests: 852",
           "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
         ],
         "founders": [
-          "Community signals: 213,892 stars and 11,374 forks",
+          "Community signals: 213,892 stars and 11,375 forks",
           "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -517,15 +517,90 @@
       },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.",
+      "readme_summary": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted …",
       "release_lookup_status": "found",
       "latest_release_tag": "v2.11.0",
       "latest_release_published_at": "2026-06-19T15:09:30Z",
       "latest_release_age_days": 164,
       "latest_release_url": "https://github.com/firecrawl/firecrawl/releases/tag/v2.11.0",
+      "latest_release_prerelease": false
+    },
+    {
+      "title": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "category": "Recently active projects",
+      "score": 57,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 85246,
+      "forks": 14899,
+      "watchers": 85246,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "agent-orchestration",
+        "agents",
+        "ai",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "code",
+        "vibe-coding"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 3986,
+      "homepage": "https://t3.codes",
+      "created": "2026-02-08",
+      "updated": "2026-12-01",
+      "created_at": "2026-02-08T23:46:22Z",
+      "pushed_at": "2026-12-01T04:43:47Z",
+      "default_branch": "main",
+      "meta": "★ 85,246 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 3986",
+          "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
+        ],
+        "founders": [
+          "Community signals: 85,246 stars and 14,899 forks",
+          "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code…",
+          "Primary source: https://github.com/pingdotgg/t3code",
+          "Project/demo homepage: https://t3.codes",
+          "Latest release to inspect: v0.1.13 (2026-11-26) — https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent. If an agent is set up on your computer, T3 Code can control it.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "v0.1.13",
+      "latest_release_published_at": "2026-11-26T19:32:24Z",
+      "latest_release_age_days": 4,
+      "latest_release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
       "latest_release_prerelease": false
     },
     {
@@ -576,7 +651,7 @@
       "created": "2025-12-03",
       "updated": "2026-12-01",
       "created_at": "2025-12-03T01:40:05Z",
-      "pushed_at": "2026-12-01T04:42:46Z",
+      "pushed_at": "2026-12-01T04:46:51Z",
       "default_branch": "dev",
       "meta": "★ 71,232 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -595,7 +670,7 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano ![GitHub Release]( ![downloads]( ![GitHub Contributors]( ![GitHub Stars]( ![Lice…",
+          "Research starting point: English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano OmO is one omo command that turns your tokens into finished work: research acros…",
           "Primary source: https://github.com/code-yeongyu/oh-my-openagent",
           "Project/demo homepage: https://omo.dev",
           "Latest release to inspect: v5.1.90 (2026-11-30) — https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.90",
@@ -603,7 +678,7 @@
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano ![GitHub Release]( ![downloads]( ![GitHub Contributors]( ![GitHub Stars]( ![License]( ![Docs](",
+      "readme_summary": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano OmO is one omo command that turns your tokens into finished work: research across ten thousand sources, a deck people actually get, backends, frontends, code. It runs on senpi, our fork of pi, with everything below built in.",
       "release_lookup_status": "found",
       "latest_release_tag": "v5.1.90",
       "latest_release_published_at": "2026-11-30T14:15:05Z",
@@ -631,7 +706,7 @@
         "penalty": 0
       },
       "stars": 267342,
-      "forks": 60805,
+      "forks": 60806,
       "watchers": 267342,
       "language": "Python",
       "license": "MIT",
@@ -652,12 +727,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 54162,
+      "open_issues_count": 54163,
       "homepage": "https://hermes-agent.nousresearch.com",
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T04:44:10Z",
+      "pushed_at": "2026-12-01T04:46:02Z",
       "default_branch": "main",
       "meta": "★ 267,342 · Python · updated 2026-12-01",
       "audience_evidence": {
@@ -665,18 +740,18 @@
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 54162",
+          "Open issues and pull requests: 54163",
           "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
         ],
         "founders": [
-          "Community signals: 267,342 stars and 60,805 forks",
+          "Community signals: 267,342 stars and 60,806 forks",
           "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.23.5 published 2026-11-28 (3 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself t…",
+          "Research starting point: Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in. A real terminal interface Full…",
           "Primary source: https://github.com/NousResearch/hermes-agent",
           "Project/demo homepage: https://hermes-agent.nousresearch.com",
           "Latest release to inspect: v0.23.5 (2026-11-28) — https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
@@ -689,94 +764,13 @@
         "Recently active projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM. Use any model you want — Nous Port…",
+      "readme_summary": "Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in. A real terminal interface Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Lives where you do Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform c…",
       "release_lookup_status": "found",
       "latest_release_tag": "v0.23.5",
       "latest_release_published_at": "2026-11-28T03:20:13Z",
       "latest_release_age_days": 3,
       "latest_release_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
       "latest_release_prerelease": false
-    },
-    {
-      "title": "shanraisshan/claude-code-best-practice",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
-      "category": "Recently active projects",
-      "score": 56,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 15/20",
-        "fork activity: 6/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 15,
-        "fork_activity": 6,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 69559,
-      "forks": 6896,
-      "watchers": 69559,
-      "language": "HTML",
-      "license": "MIT",
-      "topics": [
-        "agentic-ai",
-        "agentic-coding",
-        "agentic-engineering",
-        "agentic-workflow",
-        "ai",
-        "ai-agents",
-        "anthropic",
-        "best-practices",
-        "boris",
-        "claude",
-        "claude-ai",
-        "claude-code",
-        "claude-code-agents",
-        "claude-code-best-practices",
-        "claude-code-commands",
-        "claude-code-skills",
-        "context-engineering",
-        "pakistan",
-        "pakistani-developer",
-        "vibe-coding"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 39,
-      "homepage": "https://linkedin.com/in/shanraisshan",
-      "created": "2025-10-31",
-      "updated": "2026-12-01",
-      "created_at": "2025-10-31T14:15:28Z",
-      "pushed_at": "2026-12-01T04:40:26Z",
-      "default_branch": "main",
-      "meta": "★ 69,559 · HTML · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: HTML",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 39",
-          "No published latest release is listed by GitHub; tags may still exist"
-        ],
-        "founders": [
-          "Community signals: 69,559 stars and 6,896 forks",
-          "Explore adjacent areas: agentic-ai, agentic-coding, agentic-engineering, agentic-workflow, ai, ai-agents",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: ![Best Practice](best-practice/) ![Implemented](implementation/) ![Orchestration Workflow](orchestration-workflow/orchestration-workflow.md) ![Claude]( ![Boris](#-tips-and-tricks) …",
-          "Primary source: https://github.com/shanraisshan/claude-code-best-practice",
-          "Project/demo homepage: https://linkedin.com/in/shanraisshan",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "![Best Practice](best-practice/) ![Implemented](implementation/) ![Orchestration Workflow](orchestration-workflow/orchestration-workflow.md) ![Claude]( ![Boris](#-tips-and-tricks) ![Community](#-subscribe) Click on these badges below to see the actual sources = Agents · = Commands · = Skills See orchestration-workflow for implementation details of Command → Agent → Skill pattern.",
-      "release_lookup_status": "no_published_release"
     },
     {
       "title": "obra/superpowers",
@@ -797,9 +791,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 330972,
+      "stars": 330973,
       "forks": 29496,
-      "watchers": 330972,
+      "watchers": 330973,
       "language": "Shell",
       "license": "MIT",
       "topics": [
@@ -821,7 +815,7 @@
       "created_at": "2025-10-09T19:45:18Z",
       "pushed_at": "2026-11-28T05:13:56Z",
       "default_branch": "main",
-      "meta": "★ 330,972 · Shell · updated 2026-11-28",
+      "meta": "★ 330,973 · Shell · updated 2026-11-28",
       "audience_evidence": {
         "developers": [
           "Primary language: Shell",
@@ -831,7 +825,7 @@
           "Latest published release: v7.0.2 (2026-11-03, 27 days ago)"
         ],
         "founders": [
-          "Community signals: 330,972 stars and 29,496 forks",
+          "Community signals: 330,973 stars and 29,496 forks",
           "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
           "Latest recorded release: v7.0.2 published 2026-11-03 (27 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -848,7 +842,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. How it works Commercial Services Getting Started Claude Code Antigravity Codex App Codex CLI Cursor Devin CLI Factory Droid Gemini CLI GitHub Copilot CLI Grok Build CLI Kimi Code OpenCode Pi Qwen Code Hermes Agent Muse The Basic Workflow When Something Goes Wrong Community What's Inside Philosophy Contributing Updating Licens…",
+      "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it doesn't just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do.",
       "release_lookup_status": "found",
       "latest_release_tag": "v7.0.2",
       "latest_release_published_at": "2026-11-03T22:17:54Z",
@@ -938,14 +932,14 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: New since launch (0.3.0 to 0.3.5, release notes · changelog): One command to install, with no clone and no compiler, and openset-llm update to move to the next release. A prebuilt …",
+              "Research starting point: Fast LLM inference on the hardware you already own. No GPU. 8 GB of RAM. First model: a 27B LLM at 17–20 tokens per second on a CPU-only machine with 8 cores and 8 GB of RAM, about…",
               "Primary source: https://github.com/opensetlabs/openset-llm",
               "Latest release to inspect: v0.3.5 (2026-11-30) — https://github.com/opensetlabs/openset-llm/releases/tag/v0.3.5",
               "Date to verify in coverage: 2026-11-30",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "New since launch (0.3.0 to 0.3.5, release notes · changelog): One command to install, with no clone and no compiler, and openset-llm update to move to the next release. A prebuilt engine on every release, checked against its checksum (./install.sh --prebuilt in a clone). A container image on every release: ghcr.io/opensetlabs/openset-llm, see Run it locally. Laptops and desktops without AVX-512 (Intel Core, AMD Zen 1 to 3) run on new 256-bit kernels, 3.5× the old path there (measured). 25 fixes from the community i…",
+          "readme_summary": "Fast LLM inference on the hardware you already own. No GPU. 8 GB of RAM. First model: a 27B LLM at 17–20 tokens per second on a CPU-only machine with 8 cores and 8 GB of RAM, about 4× the next-fastest engine we tested.",
           "release_lookup_status": "found",
           "latest_release_tag": "v0.3.5",
           "latest_release_published_at": "2026-11-30T13:38:28Z",
@@ -972,9 +966,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 6164,
+          "stars": 6165,
           "forks": 467,
-          "watchers": 6164,
+          "watchers": 6165,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "topics": [
@@ -1008,7 +1002,7 @@
           "created_at": "2026-11-10T17:54:07Z",
           "pushed_at": "2026-11-26T23:12:00Z",
           "default_branch": "main",
-          "meta": "★ 6,164 · TypeScript · updated 2026-11-26",
+          "meta": "★ 6,165 · TypeScript · updated 2026-11-26",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -1018,14 +1012,14 @@
               "Latest published release: v0.1.9 (2026-11-26, 4 days ago)"
             ],
             "founders": [
-              "Community signals: 6,164 stars and 467 forks",
+              "Community signals: 6,165 stars and 467 forks",
               "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.1.9 published 2026-11-26 (4 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: MR Office is an AI office suite for real files: Word, Excel, PowerPoint and PDF, on the web and in a free desktop app, with an AI beside every document and live co-editing. This re…",
+              "Research starting point: 🌐 English · English (UK) · 简体中文 · 繁體中文 · 日本語 · 한국어 · Deutsch · Français · Español · Español (Latinoamérica) · Português (Brasil) · Italiano · Nederlands · Svenska · Dansk · Norsk ·…",
               "Primary source: https://github.com/XinaTian/MROffice",
               "Project/demo homepage: https://mroffice.ai",
               "Latest release to inspect: v0.1.9 (2026-11-26) — https://github.com/XinaTian/MROffice/releases/tag/v0.1.9",
@@ -1033,7 +1027,7 @@
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "MR Office is an AI office suite for real files: Word, Excel, PowerPoint and PDF, on the web and in a free desktop app, with an AI beside every document and live co-editing. This repository publishes the source code of its editors: the same editors MR Office runs, which you can build, run and embed on your own. MR Office online and the desktop app — free: real Word, Excel, PowerPoint and PDF editing, live co-editing and sharing, on the web, on phones and offline on your computer. The AI comes with a free daily allow…",
+          "readme_summary": "🌐 English · English (UK) · 简体中文 · 繁體中文 · 日本語 · 한국어 · Deutsch · Français · Español · Español (Latinoamérica) · Português (Brasil) · Italiano · Nederlands · Svenska · Dansk · Norsk · Suomi · Bahasa Indonesia · ไทย · Tiếng Việt The open-source editors of MR Office, the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser, and an AI that edits real Word, Excel and PowerPoint files with you.",
           "release_lookup_status": "found",
           "latest_release_tag": "v0.1.9",
           "latest_release_published_at": "2026-11-26T19:59:36Z",
@@ -1105,13 +1099,13 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Gemma 3 — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio Gemma 3 is a pre-configured, self-contained Windows 10/11 (x8664) distribution bundled with CUDA 12.8, Tr…",
+              "Research starting point: 1. Open the Release Portal: Click Open Gemma 3 Setup & Download Portal (v3.6.3) at the top of this page. 2. Choose Setup Method: 3. Configure & Launch: Review your local settings i…",
               "Primary source: https://github.com/chunkbuffer/gemma-3-local-ai-win64",
               "Date to verify in coverage: 2026-11-30",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "Gemma 3 — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio Gemma 3 is a pre-configured, self-contained Windows 10/11 (x8664) distribution bundled with CUDA 12.8, Triton, FlashAttention-2, and GGUF/FP8 quantization runtimes. It launches directly without global Python environment conflicts or manual C++ wheel compilation.",
+          "readme_summary": "1. Open the Release Portal: Click Open Gemma 3 Setup & Download Portal (v3.6.3) at the top of this page. 2. Choose Setup Method: 3. Configure & Launch: Review your local settings in config/settings.json and run the application. { \"studio\": \"Gemma 3\", \"version\": \"v3.6.3\", \"buildId\": \"1230ab73\", \"cudaBackend\": \"cuda-12.8-x64\", \"quantization\": \"GGUFQ4KM / FP8\", \"attention\": \"sageattentiontriton\", \"server\": { \"host\": \"127.0.0.1\", \"port\": 7860, \"openBrowser\": t…",
           "release_lookup_status": "no_published_release"
         },
         {
@@ -1160,8 +1154,7 @@
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-11-30",
-              "Open issues and pull requests: 2",
-              "No published latest release is listed by GitHub; tags may still exist"
+              "Open issues and pull requests: 2"
             ],
             "founders": [
               "Community signals: 536 stars and 65 forks",
@@ -1170,15 +1163,14 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Connect your databases and tools, ask a question in plain words, and get a live, interactive dashboard that pulls from all of them. Filter it, drill down, and edit one chart withou…",
+              "Research starting point: Ask any question. Get a live dashboard. The open-source alternative to Claude Dashboards. Connect your databases and tools, ask a question in plain words, and get a live, interacti…",
               "Primary source: https://github.com/thesysdev/opendashboards",
               "Project/demo homepage: https://opendashboards.com",
               "Date to verify in coverage: 2026-11-30",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "Connect your databases and tools, ask a question in plain words, and get a live, interactive dashboard that pulls from all of them. Filter it, drill down, and edit one chart without touching the rest. OpenDashboards is open source (MIT). It builds dashboards with the OpenUI Dashboards API, so you can use any model and host it anywhere: at opendashboards.com, or on your own servers.",
-          "release_lookup_status": "no_published_release"
+          "readme_summary": "Ask any question. Get a live dashboard. The open-source alternative to Claude Dashboards. Connect your databases and tools, ask a question in plain words, and get a live, interactive dashboard that pulls from all of them. Filter it, drill down, and edit one chart without touching the rest."
         },
         {
           "title": "google-deepmind/robotics-antigravity-plugin",
@@ -1242,7 +1234,7 @@
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "The Robotics plugin brings frontier spatial reasoning, multimodal perception, and code generation directly into the real-time robot loop. Your agent writes the controller, tests it in MuJoCo simulation, and runs the same code on a real robot arm. You can also work in simulation only, with no robot hardware. This makes closed-loop control, rapid hardware bring-up, and continuous robotics applications fast and affordable enough for everyday use. An I2RT YAM Pro arm sorts cookies from a moving conveyor belt into two b…"
+          "readme_summary": "The Robotics plugin brings frontier spatial reasoning, multimodal perception, and code generation directly into the real-time robot loop. Your agent writes the controller, tests it in MuJoCo simulation, and runs the same code on a real robot arm. You can also work in simulation only, with no robot hardware. This makes closed-loop control, rapid hardware bring-up, and continuous robotics applications fast and affordable enough for everyday use. An I2RT YAM …"
         },
         {
           "title": "TIGER-AI-Lab/WebsiteBench",
@@ -1314,14 +1306,14 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: ![Project Page]( ![Leaderboard]( ![Tasks]( ![Harbor Hub]( Paper Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation",
+              "Research starting point: Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation Given a production-level website they can explore through a browser, agents must reverse-engineer a full-stack versio…",
               "Primary source: https://github.com/TIGER-AI-Lab/WebsiteBench",
               "Project/demo homepage: https://website-bench.com/",
               "Date to verify in coverage: 2026-11-17",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "![Project Page]( ![Leaderboard]( ![Tasks]( ![Harbor Hub]( Paper Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation"
+          "readme_summary": "Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation Given a production-level website they can explore through a browser, agents must reverse-engineer a full-stack version that matches its appearance and behavior as closely as possible."
         },
         {
           "title": "beiwocaishijia/gezhi-sheets",
@@ -1378,13 +1370,13 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: ![License: MIT](LICENSE) ![JavaScript](package.json) ![Models](#模型由你选择) ![Tests](docs/VALIDATION.md) 客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。",
+              "Research starting point: 客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。 一列资料，批量处理 提取信息、分类、摘要、翻译。输出多个字段，逐行对应原文；默认新增列，方便核对。 一段文字，变成记录 把订单、清单和留言拆成表格。列名与内容可以在预览中编辑，再新建工作表或映射追加。 用中文，表达计算 说“数…",
               "Primary source: https://github.com/beiwocaishijia/gezhi-sheets",
               "Date to verify in coverage: 2026-11-18",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "![License: MIT](LICENSE) ![JavaScript](package.json) ![Models](#模型由你选择) ![Tests](docs/VALIDATION.md) 客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。"
+          "readme_summary": "客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。 一列资料，批量处理 提取信息、分类、摘要、翻译。输出多个字段，逐行对应原文；默认新增列，方便核对。 一段文字，变成记录 把订单、清单和留言拆成表格。列名与内容可以在预览中编辑，再新建工作表或映射追加。 用中文，表达计算 说“数量乘单价”，生成公式并逐行试算。支持解释与排错，计算交给程序完成。 每一次修改，都看得见 对照原值、建议值与目标位置。应用后可以一次撤销；数据变动时，过期预览会被阻止。"
         },
         {
           "title": "mrhlaingbwardev/agentic-hacking-skills",
@@ -1445,13 +1437,13 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: ဒီ repo က \"Agentic Hacking\" ebook ရဲ့ bonus material ပါ။ ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။",
+              "Research starting point: ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။ စာအုပ်အပြည့်အစုံ (Module ၆ ခု) + SKILL.md template ၂၈ ခု ပါဝင်ပါတယ်။",
               "Primary source: https://github.com/mrhlaingbwardev/agentic-hacking-skills",
               "Date to verify in coverage: 2026-11-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "ဒီ repo က \"Agentic Hacking\" ebook ရဲ့ bonus material ပါ။ ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။"
+          "readme_summary": "ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။ စာအုပ်အပြည့်အစုံ (Module ၆ ခု) + SKILL.md template ၂၈ ခု ပါဝင်ပါတယ်။"
         }
       ]
     },
@@ -1459,78 +1451,78 @@
       "name": "Emerging AI projects (1–500 stars, active in the last 30 days)",
       "items": [
         {
-          "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+          "title": "daniel3303/Equibles",
+          "url": "https://github.com/daniel3303/Equibles",
+          "description": "Self-hosted, open-source financial data MCP server for AI agents — SEC filings, XBRL financials, 13F holdings, insider & congressional trades, short interest, FRED, CFTC/CBOE and daily prices across 64 MCP tools. Equibles Cloud adds earnings call transcripts, …",
           "category": "Emerging AI projects (1–500 stars)",
-          "score": 42,
+          "score": 45,
           "signals": [
             "activity: 25/25",
-            "star adoption: 6/20",
-            "fork activity: 1/10",
+            "star adoption: 8/20",
+            "fork activity: 2/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 6,
-            "fork_activity": 1,
+            "adoption": 8,
+            "fork_activity": 2,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 94,
-          "forks": 3,
-          "watchers": 94,
-          "language": "HTML",
-          "license": null,
+          "stars": 251,
+          "forks": 33,
+          "watchers": 251,
+          "language": "C#",
+          "license": "AGPL-3.0",
           "topics": [
-            "2027",
             "ai",
-            "applications",
-            "college",
-            "data",
-            "data-analyst",
-            "data-science",
-            "early-career",
-            "hiring",
-            "intern",
-            "job-search",
-            "jobboard",
-            "jobs",
-            "jobs-2027",
-            "junior",
-            "machine-learning",
-            "new-grad",
-            "new-grad-jobs",
-            "newgrad",
-            "quant"
+            "ai-agents",
+            "artificial-intelligence",
+            "claude",
+            "earnings-calls",
+            "finance",
+            "financial-data",
+            "fintech",
+            "insider-trading",
+            "llm",
+            "market-data",
+            "mcp",
+            "mcp-server",
+            "model-context-protocol",
+            "options-trading",
+            "quantitative-finance",
+            "sec",
+            "sec-filings",
+            "self-hosted",
+            "stock-market"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 0,
-          "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-          "created": "2025-08-13",
+          "open_issues_count": 46,
+          "homepage": "https://equibles.com",
+          "created": "2026-03-24",
           "updated": "2026-12-01",
-          "created_at": "2025-08-13T19:44:57Z",
-          "pushed_at": "2026-12-01T04:40:52Z",
+          "created_at": "2026-03-24T23:46:49Z",
+          "pushed_at": "2026-12-01T04:46:48Z",
           "default_branch": "main",
-          "meta": "★ 94 · HTML · updated 2026-12-01",
+          "meta": "★ 251 · C# · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: HTML",
-              "License: not listed in the collected data; verify before use",
+              "Primary language: C#",
+              "License: AGPL-3.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0"
+              "Open issues and pull requests: 46"
             ],
             "founders": [
-              "Community signals: 94 stars and 3 forks",
-              "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
+              "Community signals: 251 stars and 33 forks",
+              "Explore adjacent areas: ai, ai-agents, artificial-intelligence, claude, earnings-calls, finance",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Our Chrome extension, which autofills job applications in seconds. A dedicated job board featuring the latest openings across various roles. User accounts with multiple profiles fo…",
-              "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-              "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+              "Research starting point: Everything marked Self-hosted is scraped, stored, and served by this repo — 70 MCP tools, no account, no key. Equibles Cloud runs this exact core over the same protocol with the sa…",
+              "Primary source: https://github.com/daniel3303/Equibles",
+              "Project/demo homepage: https://equibles.com",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
@@ -1539,88 +1531,7 @@
             "Emerging AI projects (1–500 stars)",
             "Recently active projects"
           ],
-          "readme_summary": "Our Chrome extension, which autofills job applications in seconds. A dedicated job board featuring the latest openings across various roles. User accounts with multiple profiles for different resume types and roles. Job application tracking with streaks and commitment awards. Connect and seek advice from a growing network of fellow students and new grads."
-        },
-        {
-          "title": "HatsyRei/maid-native",
-          "url": "https://github.com/HatsyRei/maid-native",
-          "description": "Lightweight native Android application which connects directly to any OpenAI-compatible API endpoint (such as OpenAI, OpenRouter, or local llama.cpp instances).",
-          "category": "Emerging AI projects (1–500 stars)",
-          "score": 40,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 4/20",
-            "fork activity: 1/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 4,
-            "fork_activity": 1,
-            "completeness": 10,
-            "penalty": 0
-          },
-          "stars": 23,
-          "forks": 4,
-          "watchers": 23,
-          "language": "Kotlin",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "ai-chat",
-            "android",
-            "artificial-intelligence",
-            "chatbot",
-            "chatgpt",
-            "claude",
-            "deepseek",
-            "gemini",
-            "jetpack-compose",
-            "kotlin",
-            "llama-cpp",
-            "llm",
-            "local-llm",
-            "mcp",
-            "ollama",
-            "openai",
-            "openai-compatible-api",
-            "openrouter",
-            "privacy"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": null,
-          "created": "2026-07-27",
-          "updated": "2026-12-01",
-          "created_at": "2026-07-27T03:20:42Z",
-          "pushed_at": "2026-12-01T04:39:56Z",
-          "default_branch": "main",
-          "meta": "★ 23 · Kotlin · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: Kotlin",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0"
-            ],
-            "founders": [
-              "Community signals: 23 stars and 4 forks",
-              "Explore adjacent areas: ai, ai-chat, android, artificial-intelligence, chatbot, chatgpt",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: A lightweight, Material 3 themed native Android client for OpenAI-compatible endpoints. No account, no telemetry, no ads — just a 2.0 MB APK and your own server. ![Android]( ![Kotl…",
-              "Primary source: https://github.com/HatsyRei/maid-native",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          },
-          "categories": [
-            "Emerging AI projects (1–500 stars)",
-            "Recently active projects"
-          ],
-          "readme_summary": "A lightweight, Material 3 themed native Android client for OpenAI-compatible endpoints. No account, no telemetry, no ads — just a 2.0 MB APK and your own server. ![Android]( ![Kotlin]( ![Jetpack Compose]( ![License: MIT](LICENSE) ![Latest Release]("
+          "readme_summary": "Everything marked Self-hosted is scraped, stored, and served by this repo — 70 MCP tools, no account, no key. Equibles Cloud runs this exact core over the same protocol with the same tool names, and adds more tools on top. Nothing above is held back from this repo. The cloud-only rows are data whose production needs infrastructure you would not stand up at home:"
         },
         {
           "title": "ErBharatMalhotra/open-source-ai-radar",
@@ -1699,9 +1610,9 @@
           "readme_summary": "Open Source AI Radar is a continuously updated intelligence platform that discovers, analyzes, scores, and tracks emerging open-source AI projects on GitHub. Unlike traditional star-count leaderboards, Radar uses three-axis scoring (Impact, Velocity, Health) to find projects that are becoming important — not just ones that already are."
         },
         {
-          "title": "dozimple-labs/abap-adt-dozimple",
-          "url": "https://github.com/dozimple-labs/abap-adt-dozimple",
-          "description": "MCP de DoZimple para SAP ABAP: 61 tools para que la IA revise código, órdenes de transporte, ATC e incidentes en ECC y S/4HANA, con seguridad desde el diseño.",
+          "title": "Fikri-20/ai-engineering-field-map",
+          "url": "https://github.com/Fikri-20/ai-engineering-field-map",
+          "description": "Interactive Field Atlas of Modern AI Engineering — 128 topics on canonical taxonomy bases, 717 papers across 16 lineages, 61 pioneers with portraits/socials/papers, and 391 curated resources (74 book covers)",
           "category": "Emerging AI projects (1–500 stars)",
           "score": 37,
           "signals": [
@@ -1720,60 +1631,56 @@
           "stars": 3,
           "forks": 0,
           "watchers": 3,
-          "language": "TypeScript",
-          "license": "Apache-2.0",
+          "language": "HTML",
+          "license": "MIT",
           "topics": [
-            "abap",
-            "adt",
+            "agents",
             "ai",
-            "atc",
-            "claude",
-            "claude-code",
-            "dozimple",
-            "mcp",
-            "model-context-protocol",
-            "s4hana",
-            "sap",
-            "sap-abap",
-            "transport-management"
+            "ai-engineering",
+            "llm",
+            "machine-learning",
+            "papers",
+            "rag",
+            "resources",
+            "roadmap"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 19,
-          "homepage": "https://dozimple.cl",
-          "created": "2026-09-11",
+          "open_issues_count": 0,
+          "homepage": "https://fikri-20.github.io/ai-engineering-field-map/",
+          "created": "2026-11-26",
           "updated": "2026-12-01",
-          "created_at": "2026-09-11T04:26:42Z",
-          "pushed_at": "2026-12-01T04:43:22Z",
+          "created_at": "2026-11-26T18:07:01Z",
+          "pushed_at": "2026-12-01T04:46:40Z",
           "default_branch": "main",
-          "meta": "★ 3 · TypeScript · updated 2026-12-01",
+          "meta": "★ 3 · HTML · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: TypeScript",
-              "License: Apache-2.0",
+              "Primary language: HTML",
+              "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 19"
+              "Open issues and pull requests: 0"
             ],
             "founders": [
               "Community signals: 3 stars and 0 forks",
-              "Explore adjacent areas: abap, adt, ai, atc, claude, claude-code",
+              "Explore adjacent areas: agents, ai, ai-engineering, llm, machine-learning, papers",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: ![CI](../../actions/workflows/ci.yml) ![OpenSSF Best Practices]( Node 22+ MCP SAP License AI that works on your SAP system with the rules of a senior consultant.",
-              "Primary source: https://github.com/dozimple-labs/abap-adt-dozimple",
-              "Project/demo homepage: https://dozimple.cl",
+              "Research starting point: An interactive, self-contained atlas and field map of modern AI & AI engineering — mapping 131 topics anchored in canonical textbooks and landmark papers, 717 papers across 16 line…",
+              "Primary source: https://github.com/Fikri-20/ai-engineering-field-map",
+              "Project/demo homepage: https://fikri-20.github.io/ai-engineering-field-map/",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "![CI](../../actions/workflows/ci.yml) ![OpenSSF Best Practices]( Node 22+ MCP SAP License AI that works on your SAP system with the rules of a senior consultant."
+          "readme_summary": "An interactive, self-contained atlas and field map of modern AI & AI engineering — mapping 131 topics anchored in canonical textbooks and landmark papers, 717 papers across 16 lineages, 61 pioneers (with portraits, verified social links & clickable research papers), and 717 curated resources (380 courses, 170 books & tutorials with 74 real covers, and 167 guides & feeds), read through four lenses — Intuition · Rigor · Build · Applications — plus a Build vi…"
         },
         {
-          "title": "Hou-mingyuan/ai-assistant-sdk",
-          "url": "https://github.com/Hou-mingyuan/ai-assistant-sdk",
-          "description": "Embeddable enterprise AI assistant SDK — Spring Boot Starter + Vue 3 widget · 16 LLM providers · RAG · Agent · Docker demo",
+          "title": "vaszuevvas-coder/antigravity-model-router",
+          "url": "https://github.com/vaszuevvas-coder/antigravity-model-router",
+          "description": "The Tunnel — 3D AI Autopilot, Interactive Project Map (WebGL2), Modular In-RAM MCP, CPU/Ollama GPU Coprocessor & 59 Guardrails for Google Antigravity",
           "category": "Emerging AI projects (1–500 stars)",
           "score": 37,
           "signals": [
@@ -1792,47 +1699,47 @@
           "stars": 3,
           "forks": 0,
           "watchers": 3,
-          "language": "Java",
-          "license": "MIT",
+          "language": "JavaScript",
+          "license": null,
           "topics": [
-            "agent",
             "ai",
-            "llm",
+            "antigravity",
+            "gemini",
             "mcp",
-            "rag",
-            "spring-boot",
-            "vue"
+            "model-router",
+            "nodejs",
+            "ollama"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 3,
+          "open_issues_count": 0,
           "homepage": null,
-          "created": "2026-04-06",
+          "created": "2026-11-22",
           "updated": "2026-12-01",
-          "created_at": "2026-04-06T07:47:34Z",
-          "pushed_at": "2026-12-01T04:39:57Z",
+          "created_at": "2026-11-22T23:00:30Z",
+          "pushed_at": "2026-12-01T04:45:34Z",
           "default_branch": "main",
-          "meta": "★ 3 · Java · updated 2026-12-01",
+          "meta": "★ 3 · JavaScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: Java",
-              "License: MIT",
+              "Primary language: JavaScript",
+              "License: not listed in the collected data; verify before use",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 3"
+              "Open issues and pull requests: 0"
             ],
             "founders": [
               "Community signals: 3 stars and 0 forks",
-              "Explore adjacent areas: agent, ai, llm, mcp, rag, spring-boot",
+              "Explore adjacent areas: ai, antigravity, gemini, mcp, model-router, nodejs",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: 面向 Java 21 / Spring Boot 3 与 Vue 3 的可嵌入 AI 助手 SDK。仓库同时提供 Spring Boot Starter、独立服务、Java Client、Vue 组件、Web Component、Playground 和部署模板。 ![License: MIT](./LICENSE) ![Java]( ![Spring Bo…",
-              "Primary source: https://github.com/Hou-mingyuan/ai-assistant-sdk",
+              "Research starting point: Watch full 30s 1080p HD Video with Sound & FX: · Repo MP4 · Interactive Web Player (Web Audio SFX & Lens Switcher) 🗺️ Interactive Project Map (?view=graph · Live Engine Capture)",
+              "Primary source: https://github.com/vaszuevvas-coder/antigravity-model-router",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "面向 Java 21 / Spring Boot 3 与 Vue 3 的可嵌入 AI 助手 SDK。仓库同时提供 Spring Boot Starter、独立服务、Java Client、Vue 组件、Web Component、Playground 和部署模板。 ![License: MIT](./LICENSE) ![Java]( ![Spring Boot]( ![Vue]( ![CI]("
+          "readme_summary": "Watch full 30s 1080p HD Video with Sound & FX: · Repo MP4 · Interactive Web Player (Web Audio SFX & Lens Switcher) 🗺️ Interactive Project Map (?view=graph · Live Engine Capture)"
         },
         {
           "title": "ThzxxArt/metona-ollama-desktop",
@@ -1901,13 +1808,13 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: 本地优先的桌面 AI Agent：Ollama 本地 / 远程 / Cloud + OpenAI / Anthropic 兼容接口，18 个内置工具，数据留在自己手里。 ![Release]( ![CI]( ![License](LICENSE) ![Electron]( ![TypeScript]( ![Ollama]( ![Platform](#下载安装…",
+              "Research starting point: 每个 Release 附带 SHA256SUMS.txt。macOS 首次打开如被拦截，可在“系统设置 → 隐私与安全性”中允许，或执行： xattr -dr com.apple.quarantine \"/Applications/Metona Ollama.app\"",
               "Primary source: https://github.com/ThzxxArt/metona-ollama-desktop",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "本地优先的桌面 AI Agent：Ollama 本地 / 远程 / Cloud + OpenAI / Anthropic 兼容接口，18 个内置工具，数据留在自己手里。 ![Release]( ![CI]( ![License](LICENSE) ![Electron]( ![TypeScript]( ![Ollama]( ![Platform](#下载安装) ![Downloads]( ![Stars]("
+          "readme_summary": "每个 Release 附带 SHA256SUMS.txt。macOS 首次打开如被拦截，可在“系统设置 → 隐私与安全性”中允许，或执行： xattr -dr com.apple.quarantine \"/Applications/Metona Ollama.app\""
         },
         {
           "title": "qqsis1/ai-senses-kit",
@@ -1975,6 +1882,75 @@
           "readme_summary": "1. 独立验收：先写死条件、至少一个信号不在被验方手里、结论带证据指针；上下界怎么记；字幕/画面/音频三向核对。 2. 听觉：本地转写、节拍、和弦、结构分析，以及哪些数字不能信； 3. 短片：用 ffmpeg + TTS + 自算配乐，把一堆素材剪成 20–60 秒的成片； 4. 记忆：一个 append-only 的账本，让\"判断\"可以被以后对质； 5. 插件：同包合并可行、跨包聚合会死锁的实测结论； 6. 失败清单：脱敏后的十条规则。 这几个模块都不是\"能力\"，是接口：模型听不到声音、看不见画面、记不住昨天。接口做对了，能力才有地方落地。而接口做得对不对，只能靠可复核的验收来判断。"
         },
         {
+          "title": "hypernewbie/phi",
+          "url": "https://github.com/hypernewbie/phi",
+          "description": "Φ phi — a terminal multiplexer and browser-based control center for AI coding assistants (OpenCode, Claude Code, Antigravity, Pi Coder).",
+          "category": "Emerging AI projects (1–500 stars)",
+          "score": 35,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 3/20",
+            "fork activity: 1/10",
+            "repository completeness: 6/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 3,
+            "fork_activity": 1,
+            "completeness": 6,
+            "penalty": 0
+          },
+          "stars": 10,
+          "forks": 2,
+          "watchers": 10,
+          "language": "TypeScript",
+          "license": null,
+          "topics": [
+            "ai",
+            "antigravity",
+            "claude-code",
+            "coding-assistant",
+            "developer-tools",
+            "golang",
+            "multiplexer",
+            "opencode",
+            "pty",
+            "terminal",
+            "websocket",
+            "xterm-js"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 3,
+          "homepage": null,
+          "created": "2026-05-31",
+          "updated": "2026-12-01",
+          "created_at": "2026-05-31T09:37:34Z",
+          "pushed_at": "2026-12-01T04:46:11Z",
+          "default_branch": "main",
+          "meta": "★ 10 · TypeScript · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: TypeScript",
+              "License: not listed in the collected data; verify before use",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 3"
+            ],
+            "founders": [
+              "Community signals: 10 stars and 2 forks",
+              "Explore adjacent areas: ai, antigravity, claude-code, coding-assistant, developer-tools, golang",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: A terminal multiplexer and browser-based control center for AI coding assistants. Phi runs OpenCode, Claude Code, Antigravity, Pi Coder, and plain shells in real PTYs, behind one w…",
+              "Primary source: https://github.com/hypernewbie/phi",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          },
+          "readme_summary": "A terminal multiplexer and browser-based control center for AI coding assistants. Phi runs OpenCode, Claude Code, Antigravity, Pi Coder, and plain shells in real PTYs, behind one web UI with tabs, session resume, and a live git diff of your work."
+        },
+        {
           "title": "securezeron/cve_reports",
           "url": "https://github.com/securezeron/cve_reports",
           "description": "An AI-powered overview of CVEs",
@@ -2011,7 +1987,7 @@
           "created": "2024-09-06",
           "updated": "2026-12-01",
           "created_at": "2024-09-06T03:50:26Z",
-          "pushed_at": "2026-12-01T04:44:26Z",
+          "pushed_at": "2026-12-01T04:46:42Z",
           "default_branch": "master",
           "meta": "★ 4 · Not listed · updated 2026-12-01",
           "audience_evidence": {
@@ -2061,9 +2037,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 485043,
-          "forks": 117598,
-          "watchers": 485043,
+          "stars": 485045,
+          "forks": 117599,
+          "watchers": 485045,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2097,24 +2073,24 @@
           "created_at": "2026-04-14T00:51:32Z",
           "pushed_at": "2026-12-01T04:37:38Z",
           "default_branch": "main",
-          "meta": "★ 485,043 · TypeScript · updated 2026-12-01",
+          "meta": "★ 485,045 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
               "Open issues and pull requests: 1111",
-              "Latest published release: rea-agents-7.0.0 (2026-11-30, 0 days ago)"
+              "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
             ],
             "founders": [
-              "Community signals: 485,043 stars and 117,598 forks",
+              "Community signals: 485,045 stars and 117,599 forks",
               "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
               "Project homepage is available; investigate product positioning and alternatives",
-              "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (0 days ago); inspect what changed",
+              "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indones…",
+              "Research starting point: One MCP for reverse engineering across binaries, applications, and runtime behavior. Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools …",
               "Primary source: https://github.com/morluto/rea",
               "Project/demo homepage: https://rea.tools",
               "Latest release to inspect: rea-agents-7.0.0 (2026-11-30) — https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
@@ -2126,11 +2102,11 @@
             "Established AI projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indonesia · Italiano · Ελληνικά · മലയാളം · Roman Urdu · Română · Български See a feature you like. Understand how it works, down to the binary level.",
+          "readme_summary": "One MCP for reverse engineering across binaries, applications, and runtime behavior. Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools · Releases · Showcases",
           "release_lookup_status": "found",
           "latest_release_tag": "rea-agents-7.0.0",
           "latest_release_published_at": "2026-11-30T04:45:17Z",
-          "latest_release_age_days": 0,
+          "latest_release_age_days": 1,
           "latest_release_url": "https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
           "latest_release_prerelease": false
         },
@@ -2153,9 +2129,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395490,
+          "stars": 395491,
           "forks": 83040,
-          "watchers": 395490,
+          "watchers": 395491,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2169,24 +2145,24 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9489,
+          "open_issues_count": 9486,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T04:44:26Z",
+          "pushed_at": "2026-12-01T04:46:02Z",
           "default_branch": "main",
-          "meta": "★ 395,490 · TypeScript · updated 2026-12-01",
+          "meta": "★ 395,491 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 9489",
+              "Open issues and pull requests: 9486",
               "Latest published release: v2026.11.13 (2026-12-01, 0 days ago)"
             ],
             "founders": [
-              "Community signals: 395,490 stars and 83,040 forks",
+              "Community signals: 395,491 stars and 83,040 forks",
               "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2026.11.13 published 2026-12-01 (0 days ago); inspect what changed",
@@ -2206,7 +2182,7 @@
             "Recently active projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference. Yours, with no catch. State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you ca…",
+          "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference. Website · Docs · Getting started · Why OpenClaw · FAQ · Vision · DeepWiki",
           "release_lookup_status": "found",
           "latest_release_tag": "v2026.11.13",
           "latest_release_published_at": "2026-12-01T01:34:06Z",
@@ -2298,7 +2274,7 @@
             "Established AI projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. AI-Native Automation Platform: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools Model Flexibility, No Lock-In: Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your archi…",
+          "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. Try n8n instantly with our install script (requires Docker):",
           "release_lookup_status": "found",
           "latest_release_tag": "n8n@2.49.9",
           "latest_release_published_at": "2026-11-30T08:18:25Z",
@@ -2369,7 +2345,7 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details. …",
+              "Research starting point: Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Expe…",
               "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
               "Project/demo homepage: https://agpt.co",
               "Latest release to inspect: autogpt-platform-beta-v0.12.1 (2026-11-26) — https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.1",
@@ -2381,7 +2357,7 @@
             "Established AI projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details. Each Expert has a role you can shape with your instructions, context, skills, and connected apps. Start with a ready-made specialist or create your own.",
+          "readme_summary": "Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details.",
           "release_lookup_status": "found",
           "latest_release_tag": "autogpt-platform-beta-v0.12.1",
           "latest_release_published_at": "2026-11-26T09:11:17Z",
@@ -2458,7 +2434,7 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: A curated collection of prompts for AI chat models. Originally created for ChatGPT, these prompts work great with any modern AI assistant. Want to contribute? Add prompts at prompt…",
+              "Research starting point: The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more formerly known as Awesome ChatGPT Prompts 🏆 Featured in · ❤️ on H…",
               "Primary source: https://github.com/f/prompts.chat",
               "Project/demo homepage: https://prompts.chat",
               "Date to verify in coverage: 2026-11-30",
@@ -2469,7 +2445,7 @@
             "Established AI projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "A curated collection of prompts for AI chat models. Originally created for ChatGPT, these prompts work great with any modern AI assistant. Want to contribute? Add prompts at prompts.chat/prompts/new — they sync here automatically.",
+          "readme_summary": "The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more formerly known as Awesome ChatGPT Prompts 🏆 Featured in · ❤️ on Hugging Face ⭐ 143k+ GitHub stars · 🏅 · 🚀 First prompt library (Dec 2022)",
           "release_lookup_status": "no_published_release"
         },
         {
@@ -2492,7 +2468,7 @@
             "penalty": 0
           },
           "stars": 213892,
-          "forks": 11374,
+          "forks": 11375,
           "watchers": 213892,
           "language": "TypeScript",
           "license": "AGPL-3.0",
@@ -2519,12 +2495,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 851,
+          "open_issues_count": 852,
           "homepage": "https://firecrawl.dev",
           "created": "2024-04-15",
           "updated": "2026-12-01",
           "created_at": "2024-04-15T21:02:29Z",
-          "pushed_at": "2026-12-01T04:44:01Z",
+          "pushed_at": "2026-12-01T04:46:04Z",
           "default_branch": "main",
           "meta": "★ 213,892 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -2532,11 +2508,11 @@
               "Primary language: TypeScript",
               "License: AGPL-3.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 851",
+              "Open issues and pull requests: 852",
               "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
             ],
             "founders": [
-              "Community signals: 213,892 stars and 11,374 forks",
+              "Community signals: 213,892 stars and 11,375 forks",
               "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -2553,10 +2529,9 @@
           },
           "categories": [
             "Established AI projects",
-            "Recently active projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.",
+          "readme_summary": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted …",
           "release_lookup_status": "found",
           "latest_release_tag": "v2.11.0",
           "latest_release_published_at": "2026-06-19T15:09:30Z",
@@ -2584,7 +2559,7 @@
             "penalty": 0
           },
           "stars": 267342,
-          "forks": 60805,
+          "forks": 60806,
           "watchers": 267342,
           "language": "Python",
           "license": "MIT",
@@ -2605,12 +2580,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54162,
+          "open_issues_count": 54163,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T04:44:10Z",
+          "pushed_at": "2026-12-01T04:46:02Z",
           "default_branch": "main",
           "meta": "★ 267,342 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -2618,18 +2593,18 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54162",
+              "Open issues and pull requests: 54163",
               "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
             ],
             "founders": [
-              "Community signals: 267,342 stars and 60,805 forks",
+              "Community signals: 267,342 stars and 60,806 forks",
               "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
               "Project homepage is available; investigate product positioning and alternatives",
               "Latest recorded release: v0.23.5 published 2026-11-28 (3 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself t…",
+              "Research starting point: Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in. A real terminal interface Full…",
               "Primary source: https://github.com/NousResearch/hermes-agent",
               "Project/demo homepage: https://hermes-agent.nousresearch.com",
               "Latest release to inspect: v0.23.5 (2026-11-28) — https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
@@ -2642,7 +2617,7 @@
             "Recently active projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM. Use any model you want — Nous Port…",
+          "readme_summary": "Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in. A real terminal interface Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Lives where you do Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform c…",
           "release_lookup_status": "found",
           "latest_release_tag": "v0.23.5",
           "latest_release_published_at": "2026-11-28T03:20:13Z",
@@ -2669,9 +2644,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 330972,
+          "stars": 330973,
           "forks": 29496,
-          "watchers": 330972,
+          "watchers": 330973,
           "language": "Shell",
           "license": "MIT",
           "topics": [
@@ -2693,7 +2668,7 @@
           "created_at": "2025-10-09T19:45:18Z",
           "pushed_at": "2026-11-28T05:13:56Z",
           "default_branch": "main",
-          "meta": "★ 330,972 · Shell · updated 2026-11-28",
+          "meta": "★ 330,973 · Shell · updated 2026-11-28",
           "audience_evidence": {
             "developers": [
               "Primary language: Shell",
@@ -2703,7 +2678,7 @@
               "Latest published release: v7.0.2 (2026-11-03, 27 days ago)"
             ],
             "founders": [
-              "Community signals: 330,972 stars and 29,496 forks",
+              "Community signals: 330,973 stars and 29,496 forks",
               "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
               "Latest recorded release: v7.0.2 published 2026-11-03 (27 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -2720,7 +2695,7 @@
             "Established AI projects",
             "Recently active watchlist"
           ],
-          "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. How it works Commercial Services Getting Started Claude Code Antigravity Codex App Codex CLI Cursor Devin CLI Factory Droid Gemini CLI GitHub Copilot CLI Grok Build CLI Kimi Code OpenCode Pi Qwen Code Hermes Agent Muse The Basic Workflow When Something Goes Wrong Community What's Inside Philosophy Contributing Updating Licens…",
+          "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it doesn't just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do.",
           "release_lookup_status": "found",
           "latest_release_tag": "v7.0.2",
           "latest_release_published_at": "2026-11-03T22:17:54Z",
@@ -2752,9 +2727,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395490,
+          "stars": 395491,
           "forks": 83040,
-          "watchers": 395490,
+          "watchers": 395491,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -2768,23 +2743,23 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9489,
+          "open_issues_count": 9487,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T04:44:26Z",
+          "pushed_at": "2026-12-01T04:46:02Z",
           "default_branch": "main",
-          "meta": "★ 395,490 · TypeScript · updated 2026-12-01",
+          "meta": "★ 395,491 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 9489"
+              "Open issues and pull requests: 9487"
             ],
             "founders": [
-              "Community signals: 395,490 stars and 83,040 forks",
+              "Community signals: 395,491 stars and 83,040 forks",
               "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -2799,81 +2774,80 @@
           }
         },
         {
-          "title": "firecrawl/firecrawl",
-          "url": "https://github.com/firecrawl/firecrawl",
-          "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "title": "pingdotgg/t3code",
+          "url": "https://github.com/pingdotgg/t3code",
+          "description": "The best way to control Claude Code, Codex and more from any computer or phone",
           "category": "Recently active projects",
-          "score": 58,
+          "score": 57,
           "signals": [
             "activity: 25/25",
-            "star adoption: 17/20",
+            "star adoption: 16/20",
             "fork activity: 6/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 17,
+            "adoption": 16,
             "fork_activity": 6,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 213892,
-          "forks": 11374,
-          "watchers": 213892,
+          "stars": 85246,
+          "forks": 14899,
+          "watchers": 85246,
           "language": "TypeScript",
-          "license": "AGPL-3.0",
+          "license": "MIT",
           "topics": [
+            "agent-orchestration",
+            "agents",
             "ai",
-            "ai-agents",
-            "ai-crawler",
-            "ai-scraping",
-            "ai-search",
-            "crawler",
-            "data-extraction",
-            "html-to-markdown",
-            "llm",
-            "markdown",
-            "scraper",
-            "scraping",
-            "web-crawler",
-            "web-data",
-            "web-data-extraction",
-            "web-scraper",
-            "web-scraping",
-            "web-search",
-            "webscraping"
+            "chatgpt",
+            "claude",
+            "claude-code",
+            "code",
+            "vibe-coding"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 851,
-          "homepage": "https://firecrawl.dev",
-          "created": "2024-04-15",
+          "open_issues_count": 3986,
+          "homepage": "https://t3.codes",
+          "created": "2026-02-08",
           "updated": "2026-12-01",
-          "created_at": "2024-04-15T21:02:29Z",
-          "pushed_at": "2026-12-01T04:44:01Z",
+          "created_at": "2026-02-08T23:46:22Z",
+          "pushed_at": "2026-12-01T04:43:47Z",
           "default_branch": "main",
-          "meta": "★ 213,892 · TypeScript · updated 2026-12-01",
+          "meta": "★ 85,246 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
-              "License: AGPL-3.0",
+              "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 851"
+              "Open issues and pull requests: 3986",
+              "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
             ],
             "founders": [
-              "Community signals: 213,892 stars and 11,374 forks",
-              "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
+              "Community signals: 85,246 stars and 14,899 forks",
+              "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
               "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-              "Primary source: https://github.com/firecrawl/firecrawl",
-              "Project/demo homepage: https://firecrawl.dev",
+              "Research starting point: T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code…",
+              "Primary source: https://github.com/pingdotgg/t3code",
+              "Project/demo homepage: https://t3.codes",
+              "Latest release to inspect: v0.1.13 (2026-11-26) — https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
-          }
+          },
+          "readme_summary": "T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent. If an agent is set up on your computer, T3 Code can control it.",
+          "release_lookup_status": "found",
+          "latest_release_tag": "v0.1.13",
+          "latest_release_published_at": "2026-11-26T19:32:24Z",
+          "latest_release_age_days": 4,
+          "latest_release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+          "latest_release_prerelease": false
         },
         {
           "title": "code-yeongyu/oh-my-openagent",
@@ -2923,7 +2897,7 @@
           "created": "2025-12-03",
           "updated": "2026-12-01",
           "created_at": "2025-12-03T01:40:05Z",
-          "pushed_at": "2026-12-01T04:42:46Z",
+          "pushed_at": "2026-12-01T04:46:51Z",
           "default_branch": "dev",
           "meta": "★ 71,232 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -2942,7 +2916,7 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano ![GitHub Release]( ![downloads]( ![GitHub Contributors]( ![GitHub Stars]( ![Lice…",
+              "Research starting point: English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano OmO is one omo command that turns your tokens into finished work: research acros…",
               "Primary source: https://github.com/code-yeongyu/oh-my-openagent",
               "Project/demo homepage: https://omo.dev",
               "Latest release to inspect: v5.1.90 (2026-11-30) — https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.90",
@@ -2950,7 +2924,7 @@
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano ![GitHub Release]( ![downloads]( ![GitHub Contributors]( ![GitHub Stars]( ![License]( ![Docs](",
+          "readme_summary": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano OmO is one omo command that turns your tokens into finished work: research across ten thousand sources, a deck people actually get, backends, frontends, code. It runs on senpi, our fork of pi, with everything below built in.",
           "release_lookup_status": "found",
           "latest_release_tag": "v5.1.90",
           "latest_release_published_at": "2026-11-30T14:15:05Z",
@@ -2978,7 +2952,7 @@
             "penalty": 0
           },
           "stars": 267342,
-          "forks": 60805,
+          "forks": 60806,
           "watchers": 267342,
           "language": "Python",
           "license": "MIT",
@@ -2999,12 +2973,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54162,
+          "open_issues_count": 54163,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T04:44:10Z",
+          "pushed_at": "2026-12-01T04:46:02Z",
           "default_branch": "main",
           "meta": "★ 267,342 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -3012,10 +2986,10 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54162"
+              "Open issues and pull requests: 54163"
             ],
             "founders": [
-              "Community signals: 267,342 stars and 60,805 forks",
+              "Community signals: 267,342 stars and 60,806 forks",
               "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3030,85 +3004,85 @@
           }
         },
         {
-          "title": "shanraisshan/claude-code-best-practice",
-          "url": "https://github.com/shanraisshan/claude-code-best-practice",
-          "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+          "title": "mastra-ai/mastra",
+          "url": "https://github.com/mastra-ai/mastra",
+          "description": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
           "category": "Recently active projects",
-          "score": 56,
+          "score": 54,
           "signals": [
             "activity: 25/25",
-            "star adoption: 15/20",
-            "fork activity: 6/10",
+            "star adoption: 14/20",
+            "fork activity: 5/10",
             "repository completeness: 10/10"
           ],
           "score_breakdown": {
             "activity": 25,
-            "adoption": 15,
-            "fork_activity": 6,
+            "adoption": 14,
+            "fork_activity": 5,
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 69559,
-          "forks": 6896,
-          "watchers": 69559,
-          "language": "HTML",
-          "license": "MIT",
+          "stars": 29929,
+          "forks": 3164,
+          "watchers": 29929,
+          "language": "TypeScript",
+          "license": null,
           "topics": [
-            "agentic-ai",
-            "agentic-coding",
-            "agentic-engineering",
-            "agentic-workflow",
+            "agents",
             "ai",
-            "ai-agents",
-            "anthropic",
-            "best-practices",
-            "boris",
-            "claude",
-            "claude-ai",
-            "claude-code",
-            "claude-code-agents",
-            "claude-code-best-practices",
-            "claude-code-commands",
-            "claude-code-skills",
-            "context-engineering",
-            "pakistan",
-            "pakistani-developer",
-            "vibe-coding"
+            "chatbots",
+            "evals",
+            "javascript",
+            "llm",
+            "mcp",
+            "nextjs",
+            "nodejs",
+            "reactjs",
+            "tts",
+            "typescript",
+            "workflows"
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 39,
-          "homepage": "https://linkedin.com/in/shanraisshan",
-          "created": "2025-10-31",
+          "open_issues_count": 892,
+          "homepage": "https://mastra.ai",
+          "created": "2024-08-06",
           "updated": "2026-12-01",
-          "created_at": "2025-10-31T14:15:28Z",
-          "pushed_at": "2026-12-01T04:40:26Z",
+          "created_at": "2024-08-06T20:44:31Z",
+          "pushed_at": "2026-12-01T04:45:51Z",
           "default_branch": "main",
-          "meta": "★ 69,559 · HTML · updated 2026-12-01",
+          "meta": "★ 29,929 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
-              "Primary language: HTML",
-              "License: MIT",
+              "Primary language: TypeScript",
+              "License: not listed in the collected data; verify before use",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 39",
-              "No published latest release is listed by GitHub; tags may still exist"
+              "Open issues and pull requests: 892",
+              "Latest published release: @mastra/core@1.86.0 (2026-11-25, 5 days ago)"
             ],
             "founders": [
-              "Community signals: 69,559 stars and 6,896 forks",
-              "Explore adjacent areas: agentic-ai, agentic-coding, agentic-engineering, agentic-workflow, ai, ai-agents",
+              "Community signals: 29,929 stars and 3,164 forks",
+              "Explore adjacent areas: agents, ai, chatbots, evals, javascript, llm",
               "Project homepage is available; investigate product positioning and alternatives",
+              "Latest recorded release: @mastra/core@1.86.0 published 2026-11-25 (5 days ago); inspect what changed",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: ![Best Practice](best-practice/) ![Implemented](implementation/) ![Orchestration Workflow](orchestration-workflow/orchestration-workflow.md) ![Claude]( ![Boris](#-tips-and-tricks) …",
-              "Primary source: https://github.com/shanraisshan/claude-code-best-practice",
-              "Project/demo homepage: https://linkedin.com/in/shanraisshan",
+              "Research starting point: Mastra is a framework for building AI-powered applications and agents with a modern TypeScript stack. It includes everything you need to go from early prototypes to production-read…",
+              "Primary source: https://github.com/mastra-ai/mastra",
+              "Project/demo homepage: https://mastra.ai",
+              "Latest release to inspect: @mastra/core@1.86.0 (2026-11-25) — https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "![Best Practice](best-practice/) ![Implemented](implementation/) ![Orchestration Workflow](orchestration-workflow/orchestration-workflow.md) ![Claude]( ![Boris](#-tips-and-tricks) ![Community](#-subscribe) Click on these badges below to see the actual sources = Agents · = Commands · = Skills See orchestration-workflow for implementation details of Command → Agent → Skill pattern.",
-          "release_lookup_status": "no_published_release"
+          "readme_summary": "Mastra is a framework for building AI-powered applications and agents with a modern TypeScript stack. It includes everything you need to go from early prototypes to production-ready applications. Mastra integrates with frontend and backend frameworks like React, Next.js, and Node, or you can deploy it anywhere as a standalone server. It's the easiest way to build, tune, and scale reliable AI products.",
+          "release_lookup_status": "found",
+          "latest_release_tag": "@mastra/core@1.86.0",
+          "latest_release_published_at": "2026-11-25T10:00:05Z",
+          "latest_release_age_days": 5,
+          "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
+          "latest_release_prerelease": false
         },
         {
           "title": "omnigent-ai/omnigent",
@@ -3159,7 +3133,7 @@
           "created": "2026-06-11",
           "updated": "2026-12-01",
           "created_at": "2026-06-11T12:18:13Z",
-          "pushed_at": "2026-12-01T04:41:33Z",
+          "pushed_at": "2026-12-01T04:45:48Z",
           "default_branch": "main",
           "meta": "★ 11,619 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -3186,13 +3160,91 @@
               "Test the workflow and verify claims before publishing"
             ]
           },
-          "readme_summary": "Omnigent is an open-source meta-harness that gives you a common orchestration layer over Claude Code, Codex, Cursor, OpenCode, Goose, Antigravity, GitHub Copilot, Devin, Kiro, Qwen Code, Kimi Code, Grok Build, Jcode, Hermes, Pi, OpenAI Agents / Open Responses, and the agents you write yourself: swap or combine harnesses without rewriting, enforce policies and sandboxing, and collaborate in real time from any device — terminal, browser, phone, or the native desktop app. ![PyPI version]( ![License: Apache 2.0]( ![Dis…",
+          "readme_summary": "Omnigent is an open-source meta-harness that gives you a common orchestration layer over Claude Code, Codex, Cursor, OpenCode, Goose, Antigravity, GitHub Copilot, Devin, Kiro, Qwen Code, Kimi Code, Grok Build, Jcode, Hermes, Pi, OpenAI Agents / Open Responses, and the agents you write yourself: swap or combine harnesses without rewriting, enforce policies and sandboxing, and collaborate in real time from any device — terminal, browser, phone, or the native…",
           "release_lookup_status": "found",
           "latest_release_tag": "v0.23.0",
           "latest_release_published_at": "2026-11-19T03:07:04Z",
           "latest_release_age_days": 12,
           "latest_release_url": "https://github.com/omnigent-ai/omnigent/releases/tag/v0.23.0",
           "latest_release_prerelease": false
+        },
+        {
+          "title": "daniel3303/Equibles",
+          "url": "https://github.com/daniel3303/Equibles",
+          "description": "Self-hosted, open-source financial data MCP server for AI agents — SEC filings, XBRL financials, 13F holdings, insider & congressional trades, short interest, FRED, CFTC/CBOE and daily prices across 64 MCP tools. Equibles Cloud adds earnings call transcripts, …",
+          "category": "Recently active projects",
+          "score": 45,
+          "signals": [
+            "activity: 25/25",
+            "star adoption: 8/20",
+            "fork activity: 2/10",
+            "repository completeness: 10/10"
+          ],
+          "score_breakdown": {
+            "activity": 25,
+            "adoption": 8,
+            "fork_activity": 2,
+            "completeness": 10,
+            "penalty": 0
+          },
+          "stars": 251,
+          "forks": 33,
+          "watchers": 251,
+          "language": "C#",
+          "license": "AGPL-3.0",
+          "topics": [
+            "ai",
+            "ai-agents",
+            "artificial-intelligence",
+            "claude",
+            "earnings-calls",
+            "finance",
+            "financial-data",
+            "fintech",
+            "insider-trading",
+            "llm",
+            "market-data",
+            "mcp",
+            "mcp-server",
+            "model-context-protocol",
+            "options-trading",
+            "quantitative-finance",
+            "sec",
+            "sec-filings",
+            "self-hosted",
+            "stock-market"
+          ],
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 46,
+          "homepage": "https://equibles.com",
+          "created": "2026-03-24",
+          "updated": "2026-12-01",
+          "created_at": "2026-03-24T23:46:49Z",
+          "pushed_at": "2026-12-01T04:46:48Z",
+          "default_branch": "main",
+          "meta": "★ 251 · C# · updated 2026-12-01",
+          "audience_evidence": {
+            "developers": [
+              "Primary language: C#",
+              "License: AGPL-3.0",
+              "Latest activity date: 2026-12-01",
+              "Open issues and pull requests: 46"
+            ],
+            "founders": [
+              "Community signals: 251 stars and 33 forks",
+              "Explore adjacent areas: ai, ai-agents, artificial-intelligence, claude, earnings-calls, finance",
+              "Project homepage is available; investigate product positioning and alternatives",
+              "Popularity and engagement do not establish customer demand or willingness to pay"
+            ],
+            "creators": [
+              "Research starting point: Self-hosted, open-source financial data MCP server for AI agents — SEC filings, XBRL financials, 13F holdings, insider & congressional trades, short interest, FRED, CFTC/CBOE and d…",
+              "Primary source: https://github.com/daniel3303/Equibles",
+              "Project/demo homepage: https://equibles.com",
+              "Date to verify in coverage: 2026-12-01",
+              "Test the workflow and verify claims before publishing"
+            ]
+          }
         },
         {
           "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
@@ -3264,89 +3316,14 @@
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
             "creators": [
-              "Research starting point: 2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
+              "Research starting point: 🚀 Data science, analytics, and ML jobs for new graduates, updated every 10 minutes. Connect and seek advice from a growing network of fellow students and new grads.",
               "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
               "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
               "Date to verify in coverage: 2026-12-01",
               "Test the workflow and verify claims before publishing"
             ]
-          }
-        },
-        {
-          "title": "HatsyRei/maid-native",
-          "url": "https://github.com/HatsyRei/maid-native",
-          "description": "Lightweight native Android application which connects directly to any OpenAI-compatible API endpoint (such as OpenAI, OpenRouter, or local llama.cpp instances).",
-          "category": "Recently active projects",
-          "score": 40,
-          "signals": [
-            "activity: 25/25",
-            "star adoption: 4/20",
-            "fork activity: 1/10",
-            "repository completeness: 10/10"
-          ],
-          "score_breakdown": {
-            "activity": 25,
-            "adoption": 4,
-            "fork_activity": 1,
-            "completeness": 10,
-            "penalty": 0
           },
-          "stars": 23,
-          "forks": 4,
-          "watchers": 23,
-          "language": "Kotlin",
-          "license": "MIT",
-          "topics": [
-            "ai",
-            "ai-chat",
-            "android",
-            "artificial-intelligence",
-            "chatbot",
-            "chatgpt",
-            "claude",
-            "deepseek",
-            "gemini",
-            "jetpack-compose",
-            "kotlin",
-            "llama-cpp",
-            "llm",
-            "local-llm",
-            "mcp",
-            "ollama",
-            "openai",
-            "openai-compatible-api",
-            "openrouter",
-            "privacy"
-          ],
-          "archived": false,
-          "disabled": false,
-          "open_issues_count": 0,
-          "homepage": null,
-          "created": "2026-07-27",
-          "updated": "2026-12-01",
-          "created_at": "2026-07-27T03:20:42Z",
-          "pushed_at": "2026-12-01T04:39:56Z",
-          "default_branch": "main",
-          "meta": "★ 23 · Kotlin · updated 2026-12-01",
-          "audience_evidence": {
-            "developers": [
-              "Primary language: Kotlin",
-              "License: MIT",
-              "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 0"
-            ],
-            "founders": [
-              "Community signals: 23 stars and 4 forks",
-              "Explore adjacent areas: ai, ai-chat, android, artificial-intelligence, chatbot, chatgpt",
-              "Popularity and engagement do not establish customer demand or willingness to pay"
-            ],
-            "creators": [
-              "Research starting point: Lightweight native Android application which connects directly to any OpenAI-compatible API endpoint (such as OpenAI, OpenRouter, or local llama.cpp instances).",
-              "Primary source: https://github.com/HatsyRei/maid-native",
-              "Date to verify in coverage: 2026-12-01",
-              "Test the workflow and verify claims before publishing"
-            ]
-          }
+          "readme_summary": "🚀 Data science, analytics, and ML jobs for new graduates, updated every 10 minutes. Connect and seek advice from a growing network of fellow students and new grads."
         }
       ]
     },
@@ -3372,9 +3349,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 485043,
-          "forks": 117598,
-          "watchers": 485043,
+          "stars": 485045,
+          "forks": 117599,
+          "watchers": 485045,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -3408,7 +3385,7 @@
           "created_at": "2026-04-14T00:51:32Z",
           "pushed_at": "2026-12-01T04:37:38Z",
           "default_branch": "main",
-          "meta": "★ 485,043 · TypeScript · updated 2026-12-01",
+          "meta": "★ 485,045 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
@@ -3417,7 +3394,7 @@
               "Open issues and pull requests: 1111"
             ],
             "founders": [
-              "Community signals: 485,043 stars and 117,598 forks",
+              "Community signals: 485,045 stars and 117,599 forks",
               "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3450,9 +3427,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 395490,
+          "stars": 395491,
           "forks": 83040,
-          "watchers": 395490,
+          "watchers": 395491,
           "language": "TypeScript",
           "license": "MIT",
           "topics": [
@@ -3466,23 +3443,23 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 9489,
+          "open_issues_count": 9487,
           "homepage": "https://openclaw.ai",
           "created": "2025-11-24",
           "updated": "2026-12-01",
           "created_at": "2025-11-24T10:16:47Z",
-          "pushed_at": "2026-12-01T04:44:26Z",
+          "pushed_at": "2026-12-01T04:46:02Z",
           "default_branch": "main",
-          "meta": "★ 395,490 · TypeScript · updated 2026-12-01",
+          "meta": "★ 395,491 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
             "developers": [
               "Primary language: TypeScript",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 9489"
+              "Open issues and pull requests: 9487"
             ],
             "founders": [
-              "Community signals: 395,490 stars and 83,040 forks",
+              "Community signals: 395,491 stars and 83,040 forks",
               "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3739,7 +3716,7 @@
             "penalty": 0
           },
           "stars": 213892,
-          "forks": 11374,
+          "forks": 11375,
           "watchers": 213892,
           "language": "TypeScript",
           "license": "AGPL-3.0",
@@ -3766,12 +3743,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 851,
+          "open_issues_count": 852,
           "homepage": "https://firecrawl.dev",
           "created": "2024-04-15",
           "updated": "2026-12-01",
           "created_at": "2024-04-15T21:02:29Z",
-          "pushed_at": "2026-12-01T04:44:01Z",
+          "pushed_at": "2026-12-01T04:46:04Z",
           "default_branch": "main",
           "meta": "★ 213,892 · TypeScript · updated 2026-12-01",
           "audience_evidence": {
@@ -3779,10 +3756,10 @@
               "Primary language: TypeScript",
               "License: AGPL-3.0",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 851"
+              "Open issues and pull requests: 852"
             ],
             "founders": [
-              "Community signals: 213,892 stars and 11,374 forks",
+              "Community signals: 213,892 stars and 11,375 forks",
               "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3816,7 +3793,7 @@
             "penalty": 0
           },
           "stars": 267342,
-          "forks": 60805,
+          "forks": 60806,
           "watchers": 267342,
           "language": "Python",
           "license": "MIT",
@@ -3837,12 +3814,12 @@
           ],
           "archived": false,
           "disabled": false,
-          "open_issues_count": 54162,
+          "open_issues_count": 54163,
           "homepage": "https://hermes-agent.nousresearch.com",
           "created": "2025-07-22",
           "updated": "2026-12-01",
           "created_at": "2025-07-22T22:22:28Z",
-          "pushed_at": "2026-12-01T04:44:10Z",
+          "pushed_at": "2026-12-01T04:46:02Z",
           "default_branch": "main",
           "meta": "★ 267,342 · Python · updated 2026-12-01",
           "audience_evidence": {
@@ -3850,10 +3827,10 @@
               "Primary language: Python",
               "License: MIT",
               "Latest activity date: 2026-12-01",
-              "Open issues and pull requests: 54162"
+              "Open issues and pull requests: 54163"
             ],
             "founders": [
-              "Community signals: 267,342 stars and 60,805 forks",
+              "Community signals: 267,342 stars and 60,806 forks",
               "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
               "Project homepage is available; investigate product positioning and alternatives",
               "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -3886,9 +3863,9 @@
             "completeness": 10,
             "penalty": 0
           },
-          "stars": 330972,
+          "stars": 330973,
           "forks": 29496,
-          "watchers": 330972,
+          "watchers": 330973,
           "language": "Shell",
           "license": "MIT",
           "topics": [
@@ -3910,7 +3887,7 @@
           "created_at": "2025-10-09T19:45:18Z",
           "pushed_at": "2026-11-28T05:13:56Z",
           "default_branch": "main",
-          "meta": "★ 330,972 · Shell · updated 2026-11-28",
+          "meta": "★ 330,973 · Shell · updated 2026-11-28",
           "audience_evidence": {
             "developers": [
               "Primary language: Shell",
@@ -3919,7 +3896,7 @@
               "Open issues and pull requests: 378"
             ],
             "founders": [
-              "Community signals: 330,972 stars and 29,496 forks",
+              "Community signals: 330,973 stars and 29,496 forks",
               "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
               "Popularity and engagement do not establish customer demand or willingness to pay"
             ],
@@ -4573,9 +4550,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 6164,
+      "stars": 6165,
       "forks": 467,
-      "watchers": 6164,
+      "watchers": 6165,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -4609,7 +4586,7 @@
       "created_at": "2026-11-10T17:54:07Z",
       "pushed_at": "2026-11-26T23:12:00Z",
       "default_branch": "main",
-      "meta": "★ 6,164 · TypeScript · updated 2026-11-26",
+      "meta": "★ 6,165 · TypeScript · updated 2026-11-26",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
@@ -4619,14 +4596,14 @@
           "Latest published release: v0.1.9 (2026-11-26, 4 days ago)"
         ],
         "founders": [
-          "Community signals: 6,164 stars and 467 forks",
+          "Community signals: 6,165 stars and 467 forks",
           "Explore adjacent areas: ai, ai-agent, claude-code, codex, copilot, cursor",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.1.9 published 2026-11-26 (4 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: MR Office is an AI office suite for real files: Word, Excel, PowerPoint and PDF, on the web and in a free desktop app, with an AI beside every document and live co-editing. This re…",
+          "Research starting point: 🌐 English · English (UK) · 简体中文 · 繁體中文 · 日本語 · 한국어 · Deutsch · Français · Español · Español (Latinoamérica) · Português (Brasil) · Italiano · Nederlands · Svenska · Dansk · Norsk ·…",
           "Primary source: https://github.com/XinaTian/MROffice",
           "Project/demo homepage: https://mroffice.ai",
           "Latest release to inspect: v0.1.9 (2026-11-26) — https://github.com/XinaTian/MROffice/releases/tag/v0.1.9",
@@ -4634,7 +4611,7 @@
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "MR Office is an AI office suite for real files: Word, Excel, PowerPoint and PDF, on the web and in a free desktop app, with an AI beside every document and live co-editing. This repository publishes the source code of its editors: the same editors MR Office runs, which you can build, run and embed on your own. MR Office online and the desktop app — free: real Word, Excel, PowerPoint and PDF editing, live co-editing and sharing, on the web, on phones and offline on your computer. The AI comes with a free daily allow…",
+      "readme_summary": "🌐 English · English (UK) · 简体中文 · 繁體中文 · 日本語 · 한국어 · Deutsch · Français · Español · Español (Latinoamérica) · Português (Brasil) · Italiano · Nederlands · Svenska · Dansk · Norsk · Suomi · Bahasa Indonesia · ไทย · Tiếng Việt The open-source editors of MR Office, the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser, and an AI that edits real Word, Excel and PowerPoint files with you.",
       "release_lookup_status": "found",
       "latest_release_tag": "v0.1.9",
       "latest_release_published_at": "2026-11-26T19:59:36Z",
@@ -4713,14 +4690,14 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: New since launch (0.3.0 to 0.3.5, release notes · changelog): One command to install, with no clone and no compiler, and openset-llm update to move to the next release. A prebuilt …",
+          "Research starting point: Fast LLM inference on the hardware you already own. No GPU. 8 GB of RAM. First model: a 27B LLM at 17–20 tokens per second on a CPU-only machine with 8 cores and 8 GB of RAM, about…",
           "Primary source: https://github.com/opensetlabs/openset-llm",
           "Latest release to inspect: v0.3.5 (2026-11-30) — https://github.com/opensetlabs/openset-llm/releases/tag/v0.3.5",
           "Date to verify in coverage: 2026-11-30",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "New since launch (0.3.0 to 0.3.5, release notes · changelog): One command to install, with no clone and no compiler, and openset-llm update to move to the next release. A prebuilt engine on every release, checked against its checksum (./install.sh --prebuilt in a clone). A container image on every release: ghcr.io/opensetlabs/openset-llm, see Run it locally. Laptops and desktops without AVX-512 (Intel Core, AMD Zen 1 to 3) run on new 256-bit kernels, 3.5× the old path there (measured). 25 fixes from the community i…",
+      "readme_summary": "Fast LLM inference on the hardware you already own. No GPU. 8 GB of RAM. First model: a 27B LLM at 17–20 tokens per second on a CPU-only machine with 8 cores and 8 GB of RAM, about 4× the next-fastest engine we tested.",
       "release_lookup_status": "found",
       "latest_release_tag": "v0.3.5",
       "latest_release_published_at": "2026-11-30T13:38:28Z",
@@ -4798,14 +4775,14 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: ![Project Page]( ![Leaderboard]( ![Tasks]( ![Harbor Hub]( Paper Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation",
+          "Research starting point: Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation Given a production-level website they can explore through a browser, agents must reverse-engineer a full-stack versio…",
           "Primary source: https://github.com/TIGER-AI-Lab/WebsiteBench",
           "Project/demo homepage: https://website-bench.com/",
           "Date to verify in coverage: 2026-11-17",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "![Project Page]( ![Leaderboard]( ![Tasks]( ![Harbor Hub]( Paper Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation"
+      "readme_summary": "Quickstart · Tasks · Run in the cloud · Docs · PyPI · Citation Given a production-level website they can explore through a browser, agents must reverse-engineer a full-stack version that matches its appearance and behavior as closely as possible."
     },
     {
       "title": "chunkbuffer/gemma-3-local-ai-win64",
@@ -4871,13 +4848,13 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: Gemma 3 — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio Gemma 3 is a pre-configured, self-contained Windows 10/11 (x8664) distribution bundled with CUDA 12.8, Tr…",
+          "Research starting point: 1. Open the Release Portal: Click Open Gemma 3 Setup & Download Portal (v3.6.3) at the top of this page. 2. Choose Setup Method: 3. Configure & Launch: Review your local settings i…",
           "Primary source: https://github.com/chunkbuffer/gemma-3-local-ai-win64",
           "Date to verify in coverage: 2026-11-30",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "Gemma 3 — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio Gemma 3 is a pre-configured, self-contained Windows 10/11 (x8664) distribution bundled with CUDA 12.8, Triton, FlashAttention-2, and GGUF/FP8 quantization runtimes. It launches directly without global Python environment conflicts or manual C++ wheel compilation.",
+      "readme_summary": "1. Open the Release Portal: Click Open Gemma 3 Setup & Download Portal (v3.6.3) at the top of this page. 2. Choose Setup Method: 3. Configure & Launch: Review your local settings in config/settings.json and run the application. { \"studio\": \"Gemma 3\", \"version\": \"v3.6.3\", \"buildId\": \"1230ab73\", \"cudaBackend\": \"cuda-12.8-x64\", \"quantization\": \"GGUFQ4KM / FP8\", \"attention\": \"sageattentiontriton\", \"server\": { \"host\": \"127.0.0.1\", \"port\": 7860, \"openBrowser\": t…",
       "release_lookup_status": "no_published_release"
     },
     {
@@ -4935,13 +4912,13 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: ![License: MIT](LICENSE) ![JavaScript](package.json) ![Models](#模型由你选择) ![Tests](docs/VALIDATION.md) 客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。",
+          "Research starting point: 客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。 一列资料，批量处理 提取信息、分类、摘要、翻译。输出多个字段，逐行对应原文；默认新增列，方便核对。 一段文字，变成记录 把订单、清单和留言拆成表格。列名与内容可以在预览中编辑，再新建工作表或映射追加。 用中文，表达计算 说“数…",
           "Primary source: https://github.com/beiwocaishijia/gezhi-sheets",
           "Date to verify in coverage: 2026-11-18",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "![License: MIT](LICENSE) ![JavaScript](package.json) ![Models](#模型由你选择) ![Tests](docs/VALIDATION.md) 客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。"
+      "readme_summary": "客户说的是原话，你需要的是可以跟进的记录。选中几条反馈，输入“提取需求类别和一句话摘要”，检查结果后，就能把两列信息写回原记录旁边。 一列资料，批量处理 提取信息、分类、摘要、翻译。输出多个字段，逐行对应原文；默认新增列，方便核对。 一段文字，变成记录 把订单、清单和留言拆成表格。列名与内容可以在预览中编辑，再新建工作表或映射追加。 用中文，表达计算 说“数量乘单价”，生成公式并逐行试算。支持解释与排错，计算交给程序完成。 每一次修改，都看得见 对照原值、建议值与目标位置。应用后可以一次撤销；数据变动时，过期预览会被阻止。"
     },
     {
       "title": "thesysdev/opendashboards",
@@ -4989,8 +4966,7 @@
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-11-30",
-          "Open issues and pull requests: 2",
-          "No published latest release is listed by GitHub; tags may still exist"
+          "Open issues and pull requests: 2"
         ],
         "founders": [
           "Community signals: 536 stars and 65 forks",
@@ -4999,15 +4975,14 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: Connect your databases and tools, ask a question in plain words, and get a live, interactive dashboard that pulls from all of them. Filter it, drill down, and edit one chart withou…",
+          "Research starting point: Ask any question. Get a live dashboard. The open-source alternative to Claude Dashboards. Connect your databases and tools, ask a question in plain words, and get a live, interacti…",
           "Primary source: https://github.com/thesysdev/opendashboards",
           "Project/demo homepage: https://opendashboards.com",
           "Date to verify in coverage: 2026-11-30",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "Connect your databases and tools, ask a question in plain words, and get a live, interactive dashboard that pulls from all of them. Filter it, drill down, and edit one chart without touching the rest. OpenDashboards is open source (MIT). It builds dashboards with the OpenUI Dashboards API, so you can use any model and host it anywhere: at opendashboards.com, or on your own servers.",
-      "release_lookup_status": "no_published_release"
+      "readme_summary": "Ask any question. Get a live dashboard. The open-source alternative to Claude Dashboards. Connect your databases and tools, ask a question in plain words, and get a live, interactive dashboard that pulls from all of them. Filter it, drill down, and edit one chart without touching the rest."
     },
     {
       "title": "google-deepmind/robotics-antigravity-plugin",
@@ -5071,7 +5046,7 @@
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "The Robotics plugin brings frontier spatial reasoning, multimodal perception, and code generation directly into the real-time robot loop. Your agent writes the controller, tests it in MuJoCo simulation, and runs the same code on a real robot arm. You can also work in simulation only, with no robot hardware. This makes closed-loop control, rapid hardware bring-up, and continuous robotics applications fast and affordable enough for everyday use. An I2RT YAM Pro arm sorts cookies from a moving conveyor belt into two b…"
+      "readme_summary": "The Robotics plugin brings frontier spatial reasoning, multimodal perception, and code generation directly into the real-time robot loop. Your agent writes the controller, tests it in MuJoCo simulation, and runs the same code on a real robot arm. You can also work in simulation only, with no robot hardware. This makes closed-loop control, rapid hardware bring-up, and continuous robotics applications fast and affordable enough for everyday use. An I2RT YAM …"
     },
     {
       "title": "mrhlaingbwardev/agentic-hacking-skills",
@@ -5132,13 +5107,13 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: ဒီ repo က \"Agentic Hacking\" ebook ရဲ့ bonus material ပါ။ ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။",
+          "Research starting point: ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။ စာအုပ်အပြည့်အစုံ (Module ၆ ခု) + SKILL.md template ၂၈ ခု ပါဝင်ပါတယ်။",
           "Primary source: https://github.com/mrhlaingbwardev/agentic-hacking-skills",
           "Date to verify in coverage: 2026-11-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "ဒီ repo က \"Agentic Hacking\" ebook ရဲ့ bonus material ပါ။ ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။"
+      "readme_summary": "ကျွန်တော် ကိုယ်တိုင် လက်တွေ့ သုံးနေတဲ့ skill.md တွေ၊ agent နဲ့ MCP config တွေ အကုန် ဒီမှာ ထည့်ပေးထားပါတယ်။ စာအုပ်အပြည့်အစုံ (Module ၆ ခု) + SKILL.md template ၂၈ ခု ပါဝင်ပါတယ်။"
     },
     {
       "title": "securezeron/cve_reports",
@@ -5177,7 +5152,7 @@
       "created": "2024-09-06",
       "updated": "2026-12-01",
       "created_at": "2024-09-06T03:50:26Z",
-      "pushed_at": "2026-12-01T04:44:26Z",
+      "pushed_at": "2026-12-01T04:46:42Z",
       "default_branch": "master",
       "meta": "★ 4 · Not listed · updated 2026-12-01",
       "audience_evidence": {
@@ -5202,6 +5177,207 @@
         ]
       },
       "readme_summary": "Made by Abhijeet Ingle (AI Integration) and Owais Shaikh (Deployment and automation)"
+    },
+    {
+      "title": "Fikri-20/ai-engineering-field-map",
+      "url": "https://github.com/Fikri-20/ai-engineering-field-map",
+      "description": "Interactive Field Atlas of Modern AI Engineering — 128 topics on canonical taxonomy bases, 717 papers across 16 lineages, 61 pioneers with portraits/socials/papers, and 391 curated resources (74 book covers)",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 37,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 2/20",
+        "fork activity: 0/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 2,
+        "fork_activity": 0,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 3,
+      "forks": 0,
+      "watchers": 3,
+      "language": "HTML",
+      "license": "MIT",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-engineering",
+        "llm",
+        "machine-learning",
+        "papers",
+        "rag",
+        "resources",
+        "roadmap"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 0,
+      "homepage": "https://fikri-20.github.io/ai-engineering-field-map/",
+      "created": "2026-11-26",
+      "updated": "2026-12-01",
+      "created_at": "2026-11-26T18:07:01Z",
+      "pushed_at": "2026-12-01T04:46:40Z",
+      "default_branch": "main",
+      "meta": "★ 3 · HTML · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: HTML",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 0"
+        ],
+        "founders": [
+          "Community signals: 3 stars and 0 forks",
+          "Explore adjacent areas: agents, ai, ai-engineering, llm, machine-learning, papers",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: An interactive, self-contained atlas and field map of modern AI & AI engineering — mapping 131 topics anchored in canonical textbooks and landmark papers, 717 papers across 16 line…",
+          "Primary source: https://github.com/Fikri-20/ai-engineering-field-map",
+          "Project/demo homepage: https://fikri-20.github.io/ai-engineering-field-map/",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "An interactive, self-contained atlas and field map of modern AI & AI engineering — mapping 131 topics anchored in canonical textbooks and landmark papers, 717 papers across 16 lineages, 61 pioneers (with portraits, verified social links & clickable research papers), and 717 curated resources (380 courses, 170 books & tutorials with 74 real covers, and 167 guides & feeds), read through four lenses — Intuition · Rigor · Build · Applications — plus a Build vi…"
+    },
+    {
+      "title": "hypernewbie/phi",
+      "url": "https://github.com/hypernewbie/phi",
+      "description": "Φ phi — a terminal multiplexer and browser-based control center for AI coding assistants (OpenCode, Claude Code, Antigravity, Pi Coder).",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 35,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 3/20",
+        "fork activity: 1/10",
+        "repository completeness: 6/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 3,
+        "fork_activity": 1,
+        "completeness": 6,
+        "penalty": 0
+      },
+      "stars": 10,
+      "forks": 2,
+      "watchers": 10,
+      "language": "TypeScript",
+      "license": null,
+      "topics": [
+        "ai",
+        "antigravity",
+        "claude-code",
+        "coding-assistant",
+        "developer-tools",
+        "golang",
+        "multiplexer",
+        "opencode",
+        "pty",
+        "terminal",
+        "websocket",
+        "xterm-js"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 3,
+      "homepage": null,
+      "created": "2026-05-31",
+      "updated": "2026-12-01",
+      "created_at": "2026-05-31T09:37:34Z",
+      "pushed_at": "2026-12-01T04:46:11Z",
+      "default_branch": "main",
+      "meta": "★ 10 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 3"
+        ],
+        "founders": [
+          "Community signals: 10 stars and 2 forks",
+          "Explore adjacent areas: ai, antigravity, claude-code, coding-assistant, developer-tools, golang",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: A terminal multiplexer and browser-based control center for AI coding assistants. Phi runs OpenCode, Claude Code, Antigravity, Pi Coder, and plain shells in real PTYs, behind one w…",
+          "Primary source: https://github.com/hypernewbie/phi",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "A terminal multiplexer and browser-based control center for AI coding assistants. Phi runs OpenCode, Claude Code, Antigravity, Pi Coder, and plain shells in real PTYs, behind one web UI with tabs, session resume, and a live git diff of your work."
+    },
+    {
+      "title": "vaszuevvas-coder/antigravity-model-router",
+      "url": "https://github.com/vaszuevvas-coder/antigravity-model-router",
+      "description": "The Tunnel — 3D AI Autopilot, Interactive Project Map (WebGL2), Modular In-RAM MCP, CPU/Ollama GPU Coprocessor & 59 Guardrails for Google Antigravity",
+      "category": "Emerging AI projects (1–500 stars)",
+      "score": 37,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 2/20",
+        "fork activity: 0/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 2,
+        "fork_activity": 0,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 3,
+      "forks": 0,
+      "watchers": 3,
+      "language": "JavaScript",
+      "license": null,
+      "topics": [
+        "ai",
+        "antigravity",
+        "gemini",
+        "mcp",
+        "model-router",
+        "nodejs",
+        "ollama"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 0,
+      "homepage": null,
+      "created": "2026-11-22",
+      "updated": "2026-12-01",
+      "created_at": "2026-11-22T23:00:30Z",
+      "pushed_at": "2026-12-01T04:45:34Z",
+      "default_branch": "main",
+      "meta": "★ 3 · JavaScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: JavaScript",
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 0"
+        ],
+        "founders": [
+          "Community signals: 3 stars and 0 forks",
+          "Explore adjacent areas: ai, antigravity, gemini, mcp, model-router, nodejs",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Watch full 30s 1080p HD Video with Sound & FX: · Repo MP4 · Interactive Web Player (Web Audio SFX & Lens Switcher) 🗺️ Interactive Project Map (?view=graph · Live Engine Capture)",
+          "Primary source: https://github.com/vaszuevvas-coder/antigravity-model-router",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "Watch full 30s 1080p HD Video with Sound & FX: · Repo MP4 · Interactive Web Player (Web Audio SFX & Lens Switcher) 🗺️ Interactive Project Map (?view=graph · Live Engine Capture)"
     },
     {
       "title": "ErBharatMalhotra/open-source-ai-radar",
@@ -5346,13 +5522,13 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: 本地优先的桌面 AI Agent：Ollama 本地 / 远程 / Cloud + OpenAI / Anthropic 兼容接口，18 个内置工具，数据留在自己手里。 ![Release]( ![CI]( ![License](LICENSE) ![Electron]( ![TypeScript]( ![Ollama]( ![Platform](#下载安装…",
+          "Research starting point: 每个 Release 附带 SHA256SUMS.txt。macOS 首次打开如被拦截，可在“系统设置 → 隐私与安全性”中允许，或执行： xattr -dr com.apple.quarantine \"/Applications/Metona Ollama.app\"",
           "Primary source: https://github.com/ThzxxArt/metona-ollama-desktop",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "本地优先的桌面 AI Agent：Ollama 本地 / 远程 / Cloud + OpenAI / Anthropic 兼容接口，18 个内置工具，数据留在自己手里。 ![Release]( ![CI]( ![License](LICENSE) ![Electron]( ![TypeScript]( ![Ollama]( ![Platform](#下载安装) ![Downloads]( ![Stars]("
+      "readme_summary": "每个 Release 附带 SHA256SUMS.txt。macOS 首次打开如被拦截，可在“系统设置 → 隐私与安全性”中允许，或执行： xattr -dr com.apple.quarantine \"/Applications/Metona Ollama.app\""
     },
     {
       "title": "qqsis1/ai-senses-kit",
@@ -5420,231 +5596,78 @@
       "readme_summary": "1. 独立验收：先写死条件、至少一个信号不在被验方手里、结论带证据指针；上下界怎么记；字幕/画面/音频三向核对。 2. 听觉：本地转写、节拍、和弦、结构分析，以及哪些数字不能信； 3. 短片：用 ffmpeg + TTS + 自算配乐，把一堆素材剪成 20–60 秒的成片； 4. 记忆：一个 append-only 的账本，让\"判断\"可以被以后对质； 5. 插件：同包合并可行、跨包聚合会死锁的实测结论； 6. 失败清单：脱敏后的十条规则。 这几个模块都不是\"能力\"，是接口：模型听不到声音、看不见画面、记不住昨天。接口做对了，能力才有地方落地。而接口做得对不对，只能靠可复核的验收来判断。"
     },
     {
-      "title": "dozimple-labs/abap-adt-dozimple",
-      "url": "https://github.com/dozimple-labs/abap-adt-dozimple",
-      "description": "MCP de DoZimple para SAP ABAP: 61 tools para que la IA revise código, órdenes de transporte, ATC e incidentes en ECC y S/4HANA, con seguridad desde el diseño.",
+      "title": "daniel3303/Equibles",
+      "url": "https://github.com/daniel3303/Equibles",
+      "description": "Self-hosted, open-source financial data MCP server for AI agents — SEC filings, XBRL financials, 13F holdings, insider & congressional trades, short interest, FRED, CFTC/CBOE and daily prices across 64 MCP tools. Equibles Cloud adds earnings call transcripts, …",
       "category": "Emerging AI projects (1–500 stars)",
-      "score": 37,
+      "score": 45,
       "signals": [
         "activity: 25/25",
-        "star adoption: 2/20",
-        "fork activity: 0/10",
+        "star adoption: 8/20",
+        "fork activity: 2/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 2,
-        "fork_activity": 0,
+        "adoption": 8,
+        "fork_activity": 2,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 3,
-      "forks": 0,
-      "watchers": 3,
-      "language": "TypeScript",
-      "license": "Apache-2.0",
-      "topics": [
-        "abap",
-        "adt",
-        "ai",
-        "atc",
-        "claude",
-        "claude-code",
-        "dozimple",
-        "mcp",
-        "model-context-protocol",
-        "s4hana",
-        "sap",
-        "sap-abap",
-        "transport-management"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 19,
-      "homepage": "https://dozimple.cl",
-      "created": "2026-09-11",
-      "updated": "2026-12-01",
-      "created_at": "2026-09-11T04:26:42Z",
-      "pushed_at": "2026-12-01T04:43:22Z",
-      "default_branch": "main",
-      "meta": "★ 3 · TypeScript · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: TypeScript",
-          "License: Apache-2.0",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 19"
-        ],
-        "founders": [
-          "Community signals: 3 stars and 0 forks",
-          "Explore adjacent areas: abap, adt, ai, atc, claude, claude-code",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: ![CI](../../actions/workflows/ci.yml) ![OpenSSF Best Practices]( Node 22+ MCP SAP License AI that works on your SAP system with the rules of a senior consultant.",
-          "Primary source: https://github.com/dozimple-labs/abap-adt-dozimple",
-          "Project/demo homepage: https://dozimple.cl",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "![CI](../../actions/workflows/ci.yml) ![OpenSSF Best Practices]( Node 22+ MCP SAP License AI that works on your SAP system with the rules of a senior consultant."
-    },
-    {
-      "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-      "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-      "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 42,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 6/20",
-        "fork activity: 1/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 6,
-        "fork_activity": 1,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 94,
-      "forks": 3,
-      "watchers": 94,
-      "language": "HTML",
-      "license": null,
-      "topics": [
-        "2027",
-        "ai",
-        "applications",
-        "college",
-        "data",
-        "data-analyst",
-        "data-science",
-        "early-career",
-        "hiring",
-        "intern",
-        "job-search",
-        "jobboard",
-        "jobs",
-        "jobs-2027",
-        "junior",
-        "machine-learning",
-        "new-grad",
-        "new-grad-jobs",
-        "newgrad",
-        "quant"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 0,
-      "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-      "created": "2025-08-13",
-      "updated": "2026-12-01",
-      "created_at": "2025-08-13T19:44:57Z",
-      "pushed_at": "2026-12-01T04:40:52Z",
-      "default_branch": "main",
-      "meta": "★ 94 · HTML · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: HTML",
-          "License: not listed in the collected data; verify before use",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 0"
-        ],
-        "founders": [
-          "Community signals: 94 stars and 3 forks",
-          "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
-          "Project homepage is available; investigate product positioning and alternatives",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: Our Chrome extension, which autofills job applications in seconds. A dedicated job board featuring the latest openings across various roles. User accounts with multiple profiles fo…",
-          "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
-          "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "categories": [
-        "Emerging AI projects (1–500 stars)",
-        "Recently active projects"
-      ],
-      "readme_summary": "Our Chrome extension, which autofills job applications in seconds. A dedicated job board featuring the latest openings across various roles. User accounts with multiple profiles for different resume types and roles. Job application tracking with streaks and commitment awards. Connect and seek advice from a growing network of fellow students and new grads."
-    },
-    {
-      "title": "HatsyRei/maid-native",
-      "url": "https://github.com/HatsyRei/maid-native",
-      "description": "Lightweight native Android application which connects directly to any OpenAI-compatible API endpoint (such as OpenAI, OpenRouter, or local llama.cpp instances).",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 40,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 4/20",
-        "fork activity: 1/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 4,
-        "fork_activity": 1,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 23,
-      "forks": 4,
-      "watchers": 23,
-      "language": "Kotlin",
-      "license": "MIT",
+      "stars": 251,
+      "forks": 33,
+      "watchers": 251,
+      "language": "C#",
+      "license": "AGPL-3.0",
       "topics": [
         "ai",
-        "ai-chat",
-        "android",
+        "ai-agents",
         "artificial-intelligence",
-        "chatbot",
-        "chatgpt",
         "claude",
-        "deepseek",
-        "gemini",
-        "jetpack-compose",
-        "kotlin",
-        "llama-cpp",
+        "earnings-calls",
+        "finance",
+        "financial-data",
+        "fintech",
+        "insider-trading",
         "llm",
-        "local-llm",
+        "market-data",
         "mcp",
-        "ollama",
-        "openai",
-        "openai-compatible-api",
-        "openrouter",
-        "privacy"
+        "mcp-server",
+        "model-context-protocol",
+        "options-trading",
+        "quantitative-finance",
+        "sec",
+        "sec-filings",
+        "self-hosted",
+        "stock-market"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 0,
-      "homepage": null,
-      "created": "2026-07-27",
+      "open_issues_count": 46,
+      "homepage": "https://equibles.com",
+      "created": "2026-03-24",
       "updated": "2026-12-01",
-      "created_at": "2026-07-27T03:20:42Z",
-      "pushed_at": "2026-12-01T04:39:56Z",
+      "created_at": "2026-03-24T23:46:49Z",
+      "pushed_at": "2026-12-01T04:46:48Z",
       "default_branch": "main",
-      "meta": "★ 23 · Kotlin · updated 2026-12-01",
+      "meta": "★ 251 · C# · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
-          "Primary language: Kotlin",
-          "License: MIT",
+          "Primary language: C#",
+          "License: AGPL-3.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 0"
+          "Open issues and pull requests: 46"
         ],
         "founders": [
-          "Community signals: 23 stars and 4 forks",
-          "Explore adjacent areas: ai, ai-chat, android, artificial-intelligence, chatbot, chatgpt",
+          "Community signals: 251 stars and 33 forks",
+          "Explore adjacent areas: ai, ai-agents, artificial-intelligence, claude, earnings-calls, finance",
+          "Project homepage is available; investigate product positioning and alternatives",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: A lightweight, Material 3 themed native Android client for OpenAI-compatible endpoints. No account, no telemetry, no ads — just a 2.0 MB APK and your own server. ![Android]( ![Kotl…",
-          "Primary source: https://github.com/HatsyRei/maid-native",
+          "Research starting point: Everything marked Self-hosted is scraped, stored, and served by this repo — 70 MCP tools, no account, no key. Equibles Cloud runs this exact core over the same protocol with the sa…",
+          "Primary source: https://github.com/daniel3303/Equibles",
+          "Project/demo homepage: https://equibles.com",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
@@ -5653,71 +5676,7 @@
         "Emerging AI projects (1–500 stars)",
         "Recently active projects"
       ],
-      "readme_summary": "A lightweight, Material 3 themed native Android client for OpenAI-compatible endpoints. No account, no telemetry, no ads — just a 2.0 MB APK and your own server. ![Android]( ![Kotlin]( ![Jetpack Compose]( ![License: MIT](LICENSE) ![Latest Release]("
-    },
-    {
-      "title": "Hou-mingyuan/ai-assistant-sdk",
-      "url": "https://github.com/Hou-mingyuan/ai-assistant-sdk",
-      "description": "Embeddable enterprise AI assistant SDK — Spring Boot Starter + Vue 3 widget · 16 LLM providers · RAG · Agent · Docker demo",
-      "category": "Emerging AI projects (1–500 stars)",
-      "score": 37,
-      "signals": [
-        "activity: 25/25",
-        "star adoption: 2/20",
-        "fork activity: 0/10",
-        "repository completeness: 10/10"
-      ],
-      "score_breakdown": {
-        "activity": 25,
-        "adoption": 2,
-        "fork_activity": 0,
-        "completeness": 10,
-        "penalty": 0
-      },
-      "stars": 3,
-      "forks": 0,
-      "watchers": 3,
-      "language": "Java",
-      "license": "MIT",
-      "topics": [
-        "agent",
-        "ai",
-        "llm",
-        "mcp",
-        "rag",
-        "spring-boot",
-        "vue"
-      ],
-      "archived": false,
-      "disabled": false,
-      "open_issues_count": 3,
-      "homepage": null,
-      "created": "2026-04-06",
-      "updated": "2026-12-01",
-      "created_at": "2026-04-06T07:47:34Z",
-      "pushed_at": "2026-12-01T04:39:57Z",
-      "default_branch": "main",
-      "meta": "★ 3 · Java · updated 2026-12-01",
-      "audience_evidence": {
-        "developers": [
-          "Primary language: Java",
-          "License: MIT",
-          "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 3"
-        ],
-        "founders": [
-          "Community signals: 3 stars and 0 forks",
-          "Explore adjacent areas: agent, ai, llm, mcp, rag, spring-boot",
-          "Popularity and engagement do not establish customer demand or willingness to pay"
-        ],
-        "creators": [
-          "Research starting point: 面向 Java 21 / Spring Boot 3 与 Vue 3 的可嵌入 AI 助手 SDK。仓库同时提供 Spring Boot Starter、独立服务、Java Client、Vue 组件、Web Component、Playground 和部署模板。 ![License: MIT](./LICENSE) ![Java]( ![Spring Bo…",
-          "Primary source: https://github.com/Hou-mingyuan/ai-assistant-sdk",
-          "Date to verify in coverage: 2026-12-01",
-          "Test the workflow and verify claims before publishing"
-        ]
-      },
-      "readme_summary": "面向 Java 21 / Spring Boot 3 与 Vue 3 的可嵌入 AI 助手 SDK。仓库同时提供 Spring Boot Starter、独立服务、Java Client、Vue 组件、Web Component、Playground 和部署模板。 ![License: MIT](./LICENSE) ![Java]( ![Spring Boot]( ![Vue]( ![CI]("
+      "readme_summary": "Everything marked Self-hosted is scraped, stored, and served by this repo — 70 MCP tools, no account, no key. Equibles Cloud runs this exact core over the same protocol with the same tool names, and adds more tools on top. Nothing above is held back from this repo. The cloud-only rows are data whose production needs infrastructure you would not stand up at home:"
     },
     {
       "title": "morluto/rea",
@@ -5738,9 +5697,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 485043,
-      "forks": 117598,
-      "watchers": 485043,
+      "stars": 485045,
+      "forks": 117599,
+      "watchers": 485045,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -5774,24 +5733,24 @@
       "created_at": "2026-04-14T00:51:32Z",
       "pushed_at": "2026-12-01T04:37:38Z",
       "default_branch": "main",
-      "meta": "★ 485,043 · TypeScript · updated 2026-12-01",
+      "meta": "★ 485,045 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
           "Open issues and pull requests: 1111",
-          "Latest published release: rea-agents-7.0.0 (2026-11-30, 0 days ago)"
+          "Latest published release: rea-agents-7.0.0 (2026-11-30, 1 days ago)"
         ],
         "founders": [
-          "Community signals: 485,043 stars and 117,598 forks",
+          "Community signals: 485,045 stars and 117,599 forks",
           "Explore adjacent areas: agent-skills, ai, android, claude-code, cli, cpp",
           "Project homepage is available; investigate product positioning and alternatives",
-          "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (0 days ago); inspect what changed",
+          "Latest recorded release: rea-agents-7.0.0 published 2026-11-30 (1 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indones…",
+          "Research starting point: One MCP for reverse engineering across binaries, applications, and runtime behavior. Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools …",
           "Primary source: https://github.com/morluto/rea",
           "Project/demo homepage: https://rea.tools",
           "Latest release to inspect: rea-agents-7.0.0 (2026-11-30) — https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
@@ -5803,11 +5762,11 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indonesia · Italiano · Ελληνικά · മലയാളം · Roman Urdu · Română · Български See a feature you like. Understand how it works, down to the binary level.",
+      "readme_summary": "One MCP for reverse engineering across binaries, applications, and runtime behavior. Join the Reverse Engineering Community Discord · Q&A · Show and Tell Follow REA on X @reatools · Releases · Showcases",
       "release_lookup_status": "found",
       "latest_release_tag": "rea-agents-7.0.0",
       "latest_release_published_at": "2026-11-30T04:45:17Z",
-      "latest_release_age_days": 0,
+      "latest_release_age_days": 1,
       "latest_release_url": "https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
       "latest_release_prerelease": false
     },
@@ -5830,9 +5789,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 395490,
+      "stars": 395491,
       "forks": 83040,
-      "watchers": 395490,
+      "watchers": 395491,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -5846,24 +5805,24 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 9489,
+      "open_issues_count": 9486,
       "homepage": "https://openclaw.ai",
       "created": "2025-11-24",
       "updated": "2026-12-01",
       "created_at": "2025-11-24T10:16:47Z",
-      "pushed_at": "2026-12-01T04:44:26Z",
+      "pushed_at": "2026-12-01T04:46:02Z",
       "default_branch": "main",
-      "meta": "★ 395,490 · TypeScript · updated 2026-12-01",
+      "meta": "★ 395,491 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: TypeScript",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 9489",
+          "Open issues and pull requests: 9486",
           "Latest published release: v2026.11.13 (2026-12-01, 0 days ago)"
         ],
         "founders": [
-          "Community signals: 395,490 stars and 83,040 forks",
+          "Community signals: 395,491 stars and 83,040 forks",
           "Explore adjacent areas: ai, assistant, crustacean, molty, openclaw, own-your-data",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2026.11.13 published 2026-12-01 (0 days ago); inspect what changed",
@@ -5883,7 +5842,7 @@
         "Recently active projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference. Yours, with no catch. State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you ca…",
+      "readme_summary": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference. Website · Docs · Getting started · Why OpenClaw · FAQ · Vision · DeepWiki",
       "release_lookup_status": "found",
       "latest_release_tag": "v2026.11.13",
       "latest_release_published_at": "2026-12-01T01:34:06Z",
@@ -5910,9 +5869,9 @@
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 330972,
+      "stars": 330973,
       "forks": 29496,
-      "watchers": 330972,
+      "watchers": 330973,
       "language": "Shell",
       "license": "MIT",
       "topics": [
@@ -5934,7 +5893,7 @@
       "created_at": "2025-10-09T19:45:18Z",
       "pushed_at": "2026-11-28T05:13:56Z",
       "default_branch": "main",
-      "meta": "★ 330,972 · Shell · updated 2026-11-28",
+      "meta": "★ 330,973 · Shell · updated 2026-11-28",
       "audience_evidence": {
         "developers": [
           "Primary language: Shell",
@@ -5944,7 +5903,7 @@
           "Latest published release: v7.0.2 (2026-11-03, 27 days ago)"
         ],
         "founders": [
-          "Community signals: 330,972 stars and 29,496 forks",
+          "Community signals: 330,973 stars and 29,496 forks",
           "Explore adjacent areas: ai, brainstorming, coding, obra, sdlc, skills",
           "Latest recorded release: v7.0.2 published 2026-11-03 (27 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
@@ -5961,7 +5920,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. How it works Commercial Services Getting Started Claude Code Antigravity Codex App Codex CLI Cursor Devin CLI Factory Droid Gemini CLI GitHub Copilot CLI Grok Build CLI Kimi Code OpenCode Pi Qwen Code Hermes Agent Muse The Basic Workflow When Something Goes Wrong Community What's Inside Philosophy Contributing Updating Licens…",
+      "readme_summary": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it doesn't just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do.",
       "release_lookup_status": "found",
       "latest_release_tag": "v7.0.2",
       "latest_release_published_at": "2026-11-03T22:17:54Z",
@@ -5989,7 +5948,7 @@
         "penalty": 0
       },
       "stars": 267342,
-      "forks": 60805,
+      "forks": 60806,
       "watchers": 267342,
       "language": "Python",
       "license": "MIT",
@@ -6010,12 +5969,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 54162,
+      "open_issues_count": 54163,
       "homepage": "https://hermes-agent.nousresearch.com",
       "created": "2025-07-22",
       "updated": "2026-12-01",
       "created_at": "2025-07-22T22:22:28Z",
-      "pushed_at": "2026-12-01T04:44:10Z",
+      "pushed_at": "2026-12-01T04:46:02Z",
       "default_branch": "main",
       "meta": "★ 267,342 · Python · updated 2026-12-01",
       "audience_evidence": {
@@ -6023,18 +5982,18 @@
           "Primary language: Python",
           "License: MIT",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 54162",
+          "Open issues and pull requests: 54163",
           "Latest published release: v0.23.5 (2026-11-28, 3 days ago)"
         ],
         "founders": [
-          "Community signals: 267,342 stars and 60,805 forks",
+          "Community signals: 267,342 stars and 60,806 forks",
           "Explore adjacent areas: ai, ai-agent, ai-agents, anthropic, chatgpt, claude",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v0.23.5 published 2026-11-28 (3 days ago); inspect what changed",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself t…",
+          "Research starting point: Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in. A real terminal interface Full…",
           "Primary source: https://github.com/NousResearch/hermes-agent",
           "Project/demo homepage: https://hermes-agent.nousresearch.com",
           "Latest release to inspect: v0.23.5 (2026-11-28) — https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
@@ -6047,7 +6006,7 @@
         "Recently active projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM. Use any model you want — Nous Port…",
+      "readme_summary": "Use any model you want — Nous Portal, OpenRouter, OpenAI, your own endpoint, and many others. Switch with hermes model — no code changes, no lock-in. A real terminal interface Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Lives where you do Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform c…",
       "release_lookup_status": "found",
       "latest_release_tag": "v0.23.5",
       "latest_release_published_at": "2026-11-28T03:20:13Z",
@@ -6075,7 +6034,7 @@
         "penalty": 0
       },
       "stars": 213892,
-      "forks": 11374,
+      "forks": 11375,
       "watchers": 213892,
       "language": "TypeScript",
       "license": "AGPL-3.0",
@@ -6102,12 +6061,12 @@
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 851,
+      "open_issues_count": 852,
       "homepage": "https://firecrawl.dev",
       "created": "2024-04-15",
       "updated": "2026-12-01",
       "created_at": "2024-04-15T21:02:29Z",
-      "pushed_at": "2026-12-01T04:44:01Z",
+      "pushed_at": "2026-12-01T04:46:04Z",
       "default_branch": "main",
       "meta": "★ 213,892 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -6115,11 +6074,11 @@
           "Primary language: TypeScript",
           "License: AGPL-3.0",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 851",
+          "Open issues and pull requests: 852",
           "Latest published release: v2.11.0 (2026-06-19, 164 days ago)"
         ],
         "founders": [
-          "Community signals: 213,892 stars and 11,374 forks",
+          "Community signals: 213,892 stars and 11,375 forks",
           "Explore adjacent areas: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler",
           "Project homepage is available; investigate product positioning and alternatives",
           "Latest recorded release: v2.11.0 published 2026-06-19 (164 days ago); inspect what changed",
@@ -6136,10 +6095,9 @@
       },
       "categories": [
         "Established AI projects",
-        "Recently active projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.",
+      "readme_summary": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted …",
       "release_lookup_status": "found",
       "latest_release_tag": "v2.11.0",
       "latest_release_published_at": "2026-06-19T15:09:30Z",
@@ -6231,7 +6189,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. AI-Native Automation Platform: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools Model Flexibility, No Lock-In: Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your archi…",
+      "readme_summary": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. Try n8n instantly with our install script (requires Docker):",
       "release_lookup_status": "found",
       "latest_release_tag": "n8n@2.49.9",
       "latest_release_published_at": "2026-11-30T08:18:25Z",
@@ -6302,7 +6260,7 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details. …",
+          "Research starting point: Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Expe…",
           "Primary source: https://github.com/Significant-Gravitas/AutoGPT",
           "Project/demo homepage: https://agpt.co",
           "Latest release to inspect: autogpt-platform-beta-v0.12.1 (2026-11-26) — https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.1",
@@ -6314,7 +6272,7 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details. Each Expert has a role you can shape with your instructions, context, skills, and connected apps. Start with a ready-made specialist or create your own.",
+      "readme_summary": "Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details.",
       "release_lookup_status": "found",
       "latest_release_tag": "autogpt-platform-beta-v0.12.1",
       "latest_release_published_at": "2026-11-26T09:11:17Z",
@@ -6391,7 +6349,7 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: A curated collection of prompts for AI chat models. Originally created for ChatGPT, these prompts work great with any modern AI assistant. Want to contribute? Add prompts at prompt…",
+          "Research starting point: The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more formerly known as Awesome ChatGPT Prompts 🏆 Featured in · ❤️ on H…",
           "Primary source: https://github.com/f/prompts.chat",
           "Project/demo homepage: https://prompts.chat",
           "Date to verify in coverage: 2026-11-30",
@@ -6402,8 +6360,165 @@
         "Established AI projects",
         "Recently active watchlist"
       ],
-      "readme_summary": "A curated collection of prompts for AI chat models. Originally created for ChatGPT, these prompts work great with any modern AI assistant. Want to contribute? Add prompts at prompts.chat/prompts/new — they sync here automatically.",
+      "readme_summary": "The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more formerly known as Awesome ChatGPT Prompts 🏆 Featured in · ❤️ on Hugging Face ⭐ 143k+ GitHub stars · 🏅 · 🚀 First prompt library (Dec 2022)",
       "release_lookup_status": "no_published_release"
+    },
+    {
+      "title": "mastra-ai/mastra",
+      "url": "https://github.com/mastra-ai/mastra",
+      "description": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
+      "category": "Recently active projects",
+      "score": 54,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 14/20",
+        "fork activity: 5/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 14,
+        "fork_activity": 5,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 29929,
+      "forks": 3164,
+      "watchers": 29929,
+      "language": "TypeScript",
+      "license": null,
+      "topics": [
+        "agents",
+        "ai",
+        "chatbots",
+        "evals",
+        "javascript",
+        "llm",
+        "mcp",
+        "nextjs",
+        "nodejs",
+        "reactjs",
+        "tts",
+        "typescript",
+        "workflows"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 892,
+      "homepage": "https://mastra.ai",
+      "created": "2024-08-06",
+      "updated": "2026-12-01",
+      "created_at": "2024-08-06T20:44:31Z",
+      "pushed_at": "2026-12-01T04:45:51Z",
+      "default_branch": "main",
+      "meta": "★ 29,929 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: not listed in the collected data; verify before use",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 892",
+          "Latest published release: @mastra/core@1.86.0 (2026-11-25, 5 days ago)"
+        ],
+        "founders": [
+          "Community signals: 29,929 stars and 3,164 forks",
+          "Explore adjacent areas: agents, ai, chatbots, evals, javascript, llm",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: @mastra/core@1.86.0 published 2026-11-25 (5 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: Mastra is a framework for building AI-powered applications and agents with a modern TypeScript stack. It includes everything you need to go from early prototypes to production-read…",
+          "Primary source: https://github.com/mastra-ai/mastra",
+          "Project/demo homepage: https://mastra.ai",
+          "Latest release to inspect: @mastra/core@1.86.0 (2026-11-25) — https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "Mastra is a framework for building AI-powered applications and agents with a modern TypeScript stack. It includes everything you need to go from early prototypes to production-ready applications. Mastra integrates with frontend and backend frameworks like React, Next.js, and Node, or you can deploy it anywhere as a standalone server. It's the easiest way to build, tune, and scale reliable AI products.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "@mastra/core@1.86.0",
+      "latest_release_published_at": "2026-11-25T10:00:05Z",
+      "latest_release_age_days": 5,
+      "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
+      "latest_release_prerelease": false
+    },
+    {
+      "title": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "category": "Recently active projects",
+      "score": 57,
+      "signals": [
+        "activity: 25/25",
+        "star adoption: 16/20",
+        "fork activity: 6/10",
+        "repository completeness: 10/10"
+      ],
+      "score_breakdown": {
+        "activity": 25,
+        "adoption": 16,
+        "fork_activity": 6,
+        "completeness": 10,
+        "penalty": 0
+      },
+      "stars": 85246,
+      "forks": 14899,
+      "watchers": 85246,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "agent-orchestration",
+        "agents",
+        "ai",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "code",
+        "vibe-coding"
+      ],
+      "archived": false,
+      "disabled": false,
+      "open_issues_count": 3986,
+      "homepage": "https://t3.codes",
+      "created": "2026-02-08",
+      "updated": "2026-12-01",
+      "created_at": "2026-02-08T23:46:22Z",
+      "pushed_at": "2026-12-01T04:43:47Z",
+      "default_branch": "main",
+      "meta": "★ 85,246 · TypeScript · updated 2026-12-01",
+      "audience_evidence": {
+        "developers": [
+          "Primary language: TypeScript",
+          "License: MIT",
+          "Latest activity date: 2026-12-01",
+          "Open issues and pull requests: 3986",
+          "Latest published release: v0.1.13 (2026-11-26, 4 days ago)"
+        ],
+        "founders": [
+          "Community signals: 85,246 stars and 14,899 forks",
+          "Explore adjacent areas: agent-orchestration, agents, ai, chatgpt, claude, claude-code",
+          "Project homepage is available; investigate product positioning and alternatives",
+          "Latest recorded release: v0.1.13 published 2026-11-26 (4 days ago); inspect what changed",
+          "Popularity and engagement do not establish customer demand or willingness to pay"
+        ],
+        "creators": [
+          "Research starting point: T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code…",
+          "Primary source: https://github.com/pingdotgg/t3code",
+          "Project/demo homepage: https://t3.codes",
+          "Latest release to inspect: v0.1.13 (2026-11-26) — https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+          "Date to verify in coverage: 2026-12-01",
+          "Test the workflow and verify claims before publishing"
+        ]
+      },
+      "readme_summary": "T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent. If an agent is set up on your computer, T3 Code can control it.",
+      "release_lookup_status": "found",
+      "latest_release_tag": "v0.1.13",
+      "latest_release_published_at": "2026-11-26T19:32:24Z",
+      "latest_release_age_days": 4,
+      "latest_release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+      "latest_release_prerelease": false
     },
     {
       "title": "code-yeongyu/oh-my-openagent",
@@ -6453,7 +6568,7 @@
       "created": "2025-12-03",
       "updated": "2026-12-01",
       "created_at": "2025-12-03T01:40:05Z",
-      "pushed_at": "2026-12-01T04:42:46Z",
+      "pushed_at": "2026-12-01T04:46:51Z",
       "default_branch": "dev",
       "meta": "★ 71,232 · TypeScript · updated 2026-12-01",
       "audience_evidence": {
@@ -6472,7 +6587,7 @@
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano ![GitHub Release]( ![downloads]( ![GitHub Contributors]( ![GitHub Stars]( ![Lice…",
+          "Research starting point: English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano OmO is one omo command that turns your tokens into finished work: research acros…",
           "Primary source: https://github.com/code-yeongyu/oh-my-openagent",
           "Project/demo homepage: https://omo.dev",
           "Latest release to inspect: v5.1.90 (2026-11-30) — https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.90",
@@ -6480,7 +6595,7 @@
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano ![GitHub Release]( ![downloads]( ![GitHub Contributors]( ![GitHub Stars]( ![License]( ![Docs](",
+      "readme_summary": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano OmO is one omo command that turns your tokens into finished work: research across ten thousand sources, a deck people actually get, backends, frontends, code. It runs on senpi, our fork of pi, with everything below built in.",
       "release_lookup_status": "found",
       "latest_release_tag": "v5.1.90",
       "latest_release_published_at": "2026-11-30T14:15:05Z",
@@ -6537,7 +6652,7 @@
       "created": "2026-06-11",
       "updated": "2026-12-01",
       "created_at": "2026-06-11T12:18:13Z",
-      "pushed_at": "2026-12-01T04:41:33Z",
+      "pushed_at": "2026-12-01T04:45:48Z",
       "default_branch": "main",
       "meta": "★ 11,619 · Python · updated 2026-12-01",
       "audience_evidence": {
@@ -6564,7 +6679,7 @@
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "Omnigent is an open-source meta-harness that gives you a common orchestration layer over Claude Code, Codex, Cursor, OpenCode, Goose, Antigravity, GitHub Copilot, Devin, Kiro, Qwen Code, Kimi Code, Grok Build, Jcode, Hermes, Pi, OpenAI Agents / Open Responses, and the agents you write yourself: swap or combine harnesses without rewriting, enforce policies and sandboxing, and collaborate in real time from any device — terminal, browser, phone, or the native desktop app. ![PyPI version]( ![License: Apache 2.0]( ![Dis…",
+      "readme_summary": "Omnigent is an open-source meta-harness that gives you a common orchestration layer over Claude Code, Codex, Cursor, OpenCode, Goose, Antigravity, GitHub Copilot, Devin, Kiro, Qwen Code, Kimi Code, Grok Build, Jcode, Hermes, Pi, OpenAI Agents / Open Responses, and the agents you write yourself: swap or combine harnesses without rewriting, enforce policies and sandboxing, and collaborate in real time from any device — terminal, browser, phone, or the native…",
       "release_lookup_status": "found",
       "latest_release_tag": "v0.23.0",
       "latest_release_published_at": "2026-11-19T03:07:04Z",
@@ -6573,85 +6688,83 @@
       "latest_release_prerelease": false
     },
     {
-      "title": "shanraisshan/claude-code-best-practice",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "title": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "url": "https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "description": "2027 entry-level data science & ML jobs — analytics, AI, quant & machine learning US roles",
       "category": "Recently active projects",
-      "score": 56,
+      "score": 42,
       "signals": [
         "activity: 25/25",
-        "star adoption: 15/20",
-        "fork activity: 6/10",
+        "star adoption: 6/20",
+        "fork activity: 1/10",
         "repository completeness: 10/10"
       ],
       "score_breakdown": {
         "activity": 25,
-        "adoption": 15,
-        "fork_activity": 6,
+        "adoption": 6,
+        "fork_activity": 1,
         "completeness": 10,
         "penalty": 0
       },
-      "stars": 69559,
-      "forks": 6896,
-      "watchers": 69559,
+      "stars": 94,
+      "forks": 3,
+      "watchers": 94,
       "language": "HTML",
-      "license": "MIT",
+      "license": null,
       "topics": [
-        "agentic-ai",
-        "agentic-coding",
-        "agentic-engineering",
-        "agentic-workflow",
+        "2027",
         "ai",
-        "ai-agents",
-        "anthropic",
-        "best-practices",
-        "boris",
-        "claude",
-        "claude-ai",
-        "claude-code",
-        "claude-code-agents",
-        "claude-code-best-practices",
-        "claude-code-commands",
-        "claude-code-skills",
-        "context-engineering",
-        "pakistan",
-        "pakistani-developer",
-        "vibe-coding"
+        "applications",
+        "college",
+        "data",
+        "data-analyst",
+        "data-science",
+        "early-career",
+        "hiring",
+        "intern",
+        "job-search",
+        "jobboard",
+        "jobs",
+        "jobs-2027",
+        "junior",
+        "machine-learning",
+        "new-grad",
+        "new-grad-jobs",
+        "newgrad",
+        "quant"
       ],
       "archived": false,
       "disabled": false,
-      "open_issues_count": 39,
-      "homepage": "https://linkedin.com/in/shanraisshan",
-      "created": "2025-10-31",
+      "open_issues_count": 0,
+      "homepage": "https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
+      "created": "2025-08-13",
       "updated": "2026-12-01",
-      "created_at": "2025-10-31T14:15:28Z",
-      "pushed_at": "2026-12-01T04:40:26Z",
+      "created_at": "2025-08-13T19:44:57Z",
+      "pushed_at": "2026-12-01T04:40:52Z",
       "default_branch": "main",
-      "meta": "★ 69,559 · HTML · updated 2026-12-01",
+      "meta": "★ 94 · HTML · updated 2026-12-01",
       "audience_evidence": {
         "developers": [
           "Primary language: HTML",
-          "License: MIT",
+          "License: not listed in the collected data; verify before use",
           "Latest activity date: 2026-12-01",
-          "Open issues and pull requests: 39",
-          "No published latest release is listed by GitHub; tags may still exist"
+          "Open issues and pull requests: 0"
         ],
         "founders": [
-          "Community signals: 69,559 stars and 6,896 forks",
-          "Explore adjacent areas: agentic-ai, agentic-coding, agentic-engineering, agentic-workflow, ai, ai-agents",
+          "Community signals: 94 stars and 3 forks",
+          "Explore adjacent areas: 2027, ai, applications, college, data, data-analyst",
           "Project homepage is available; investigate product positioning and alternatives",
           "Popularity and engagement do not establish customer demand or willingness to pay"
         ],
         "creators": [
-          "Research starting point: ![Best Practice](best-practice/) ![Implemented](implementation/) ![Orchestration Workflow](orchestration-workflow/orchestration-workflow.md) ![Claude]( ![Boris](#-tips-and-tricks) …",
-          "Primary source: https://github.com/shanraisshan/claude-code-best-practice",
-          "Project/demo homepage: https://linkedin.com/in/shanraisshan",
+          "Research starting point: 🚀 Data science, analytics, and ML jobs for new graduates, updated every 10 minutes. Connect and seek advice from a growing network of fellow students and new grads.",
+          "Primary source: https://github.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+          "Project/demo homepage: https://zapplyjobs.github.io/New-Grad-Data-Science-Jobs-2027/",
           "Date to verify in coverage: 2026-12-01",
           "Test the workflow and verify claims before publishing"
         ]
       },
-      "readme_summary": "![Best Practice](best-practice/) ![Implemented](implementation/) ![Orchestration Workflow](orchestration-workflow/orchestration-workflow.md) ![Claude]( ![Boris](#-tips-and-tricks) ![Community](#-subscribe) Click on these badges below to see the actual sources = Agents · = Commands · = Skills See orchestration-workflow for implementation details of Command → Agent → Skill pattern.",
-      "release_lookup_status": "no_published_release"
+      "readme_summary": "🚀 Data science, analytics, and ML jobs for new graduates, updated every 10 minutes. Connect and seek advice from a growing network of fellow students and new grads."
     },
     {
       "title": "Show HN: Cubebot – self-hosted AI agents with their own memory and computer",
