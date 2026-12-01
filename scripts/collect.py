@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """Collect public AI/developer discoveries without paid APIs or API keys."""
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-import json
 import html
+import json
+import os
 import re
 
 UTC = timezone.utc
 NOW = datetime.now(UTC)
-HEADERS = {"User-Agent": "ai-tech-radar/1.0 (personal open-source project)", "Accept": "application/json"}
+HEADERS = {
+    "User-Agent": "ai-tech-radar/1.0 (personal open-source project)",
+    "Accept": "application/vnd.github+json",
+}
+# GitHub Actions provides this short-lived token automatically.
+# Local runs remain anonymous unless GITHUB_TOKEN is set in the environment.
+if os.environ.get("GITHUB_TOKEN"):
+    HEADERS["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
 TIMEOUT = 20
 
 
@@ -23,7 +30,7 @@ def get_json(url):
 
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
-    value = re.sub(r"\s+", " ", value).strip()
+    value = re.sub(r"\\s+", " ", value).strip()
     return value[:limit] + ("…" if len(value) > limit else "")
 
 
@@ -44,7 +51,8 @@ def github_repos():
 
 def hacker_news():
     params = urlencode({
-        "tags": "story", "numericFilters": "created_at_i>" + str(int((NOW - timedelta(hours=24)).timestamp())),
+        "tags": "story",
+        "numericFilters": "created_at_i>" + str(int((NOW - timedelta(hours=24)).timestamp())),
         "query": "AI OR LLM OR agent OR open source",
         "hitsPerPage": 12,
     })
@@ -136,13 +144,13 @@ def main():
     ])
     output = Path("reports")
     output.mkdir(exist_ok=True)
-    report = "\n".join(sections)
+    report = "\\n".join(sections)
     (output / f"{date}.md").write_text(report, encoding="utf-8")
     (output / "latest.md").write_text(report, encoding="utf-8")
     print(f"Created reports/{date}.md with {total} items.")
     if failures:
         print("Some sources failed:")
-        print("\n".join(failures))
+        print("\\n".join(failures))
 
 
 if __name__ == "__main__":
