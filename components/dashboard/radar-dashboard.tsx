@@ -85,6 +85,7 @@ function searchText(item: RadarItem) {
     item.language,
     item.license,
     ...(item.topics ?? []),
+    ...(item.tags ?? []),
     ...(item.audience_evidence?.developers ?? []),
     ...(item.audience_evidence?.founders ?? []),
     ...(item.audience_evidence?.creators ?? []),
