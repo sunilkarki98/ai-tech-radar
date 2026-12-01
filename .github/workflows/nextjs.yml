@@ -9,6 +9,7 @@ on:
       - "lib/**"
       - "types/**"
       - "package.json"
+      - "pnpm-lock.yaml"
       - "tsconfig.json"
       - "next.config.ts"
       - "eslint.config.mjs"
@@ -21,35 +22,66 @@ on:
       - "lib/**"
       - "types/**"
       - "package.json"
+      - "pnpm-lock.yaml"
       - "tsconfig.json"
       - "next.config.ts"
       - "eslint.config.mjs"
       - ".github/workflows/nextjs.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.25.1
+          run_install: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
+          package-manager-cache: false
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Commit initial pnpm lockfile
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1; then
+            echo "pnpm lockfile is already tracked."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          if git diff --cached --quiet; then
+            echo "No lockfile changes to commit."
+          else
+            git commit -m "chore: add pnpm lockfile"
+            git push
+          fi
 
       - name: Check TypeScript
-        run: npm run typecheck
+        run: pnpm typecheck
 
       - name: Check lint
-        run: npm run lint
+        run: pnpm lint
 
       - name: Build production app
-        run: npm run build
+        run: pnpm build
