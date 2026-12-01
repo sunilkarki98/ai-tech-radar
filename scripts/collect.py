@@ -30,23 +30,53 @@ def get_json(url):
 
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
-    value = re.sub(r"\\s+", " ", value).strip()
+    value = re.sub(r"\s+", " ", value).strip()
     return value[:limit] + ("…" if len(value) > limit else "")
 
 
-def github_repos():
-    since = (NOW - timedelta(days=7)).date().isoformat()
+def github_repos(query, sort="stars", limit=8):
     params = urlencode({
-        "q": f"topic:ai pushed:>={since} stars:>10",
-        "sort": "stars", "order": "desc", "per_page": 12,
+        "q": query,
+        "sort": sort,
+        "order": "desc",
+        "per_page": limit,
     })
     data = get_json("https://api.github.com/search/repositories?" + params)
-    return [{
-        "title": item["full_name"],
-        "url": item["html_url"],
-        "description": clean(item.get("description")),
-        "meta": f"★ {item.get('stargazers_count', 0):,} · {item.get('language') or 'language not listed'}",
-    } for item in data.get("items", [])]
+    results = []
+    for item in data.get("items", []):
+        created = (item.get("created_at") or "")[:10]
+        updated = (item.get("pushed_at") or "")[:10]
+        results.append({
+            "title": item["full_name"],
+            "url": item["html_url"],
+            "description": clean(item.get("description")) or "No description provided.",
+            "meta": (
+                f"★ {item.get('stargazers_count', 0):,} · "
+                f"{item.get('language') or 'language not listed'} · "
+                f"created {created or 'unknown'} · updated {updated or 'unknown'}"
+            ),
+        })
+    return results
+
+
+def new_ai_repos():
+    since = (NOW - timedelta(days=30)).date().isoformat()
+    return github_repos(f"topic:ai created:>={since} stars:>5", sort="stars")
+
+
+def established_ai_repos():
+    # Older, widely adopted projects are included even when they are not new.
+    return github_repos("topic:ai stars:>1000", sort="stars")
+
+
+def recently_active_ai_repos():
+    since = (NOW - timedelta(days=30)).date().isoformat()
+    return github_repos(f"topic:ai pushed:>={since} stars:>20", sort="updated")
+
+
+def rising_ai_repos():
+    since = (NOW - timedelta(days=7)).date().isoformat()
+    return github_repos(f"topic:ai pushed:>={since} stars:>50", sort="stars")
 
 
 def hacker_news():
@@ -96,7 +126,10 @@ def huggingface_spaces():
 
 
 SOURCES = [
-    ("GitHub AI repositories", github_repos),
+    ("New AI projects (created in the last 30 days)", new_ai_repos),
+    ("Established AI projects (1,000+ stars)", established_ai_repos),
+    ("Recently active AI projects (updated in the last 30 days)", recently_active_ai_repos),
+    ("Rising AI repositories (active in the last 7 days)", rising_ai_repos),
     ("Hacker News discussions", hacker_news),
     ("Hugging Face demos", huggingface_spaces),
 ]
@@ -112,13 +145,16 @@ def main():
     ]
     total = 0
     failures = []
+    seen_urls = set()
     for heading, collector in SOURCES:
         sections.extend([f"## {heading}", ""])
         try:
             items = collector()
-            if not items:
-                sections.extend(["_No matching items found in this run._", ""])
+            added = 0
             for item in items:
+                if item["url"] in seen_urls:
+                    continue
+                seen_urls.add(item["url"])
                 sections.append(f"### [{item['title']}]({item['url']})")
                 if item.get("meta"):
                     sections.append(f"*{item['meta']}*")
@@ -126,13 +162,16 @@ def main():
                     sections.append(item["description"])
                 sections.append("")
                 total += 1
+                added += 1
+            if not added:
+                sections.extend(["_No new matching items found in this category._", ""])
         except Exception as exc:
             failures.append(f"{heading}: {type(exc).__name__}: {exc}")
             sections.extend([f"_Source unavailable in this run: {type(exc).__name__}._", ""])
 
     sections.extend([
         "---", "",
-        f"**Collected:** {total} items · **Sources unavailable:** {len(failures)}",
+        f"**Collected:** {total} unique items · **Sources unavailable:** {len(failures)}",
         "",
         "## How to turn a find into useful content",
         "1. Open the original link and verify the feature yourself.",
@@ -144,13 +183,13 @@ def main():
     ])
     output = Path("reports")
     output.mkdir(exist_ok=True)
-    report = "\\n".join(sections)
+    report = "\n".join(sections)
     (output / f"{date}.md").write_text(report, encoding="utf-8")
     (output / "latest.md").write_text(report, encoding="utf-8")
-    print(f"Created reports/{date}.md with {total} items.")
+    print(f"Created reports/{date}.md with {total} unique items.")
     if failures:
         print("Some sources failed:")
-        print("\\n".join(failures))
+        print("\n".join(failures))
 
 
 if __name__ == "__main__":
