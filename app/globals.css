@@ -1534,6 +1534,13 @@ body {
   letter-spacing: .04em;
   text-transform: uppercase;
 }
+.security-ecosystem-filters > p {
+  flex-basis: 100%;
+  margin: 0;
+  color: #72424e;
+  font-size: 13px;
+  line-height: 1.5;
+}
 .security-ecosystem-filters button {
   min-height: 34px;
   display: inline-flex;
