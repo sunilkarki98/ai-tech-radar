@@ -45,6 +45,8 @@ export interface RadarItem {
   filter_tags?: string[];
   audience_evidence?: AudienceEvidence;
   categories?: string[];
+  agent_ecosystem?: boolean;
+  agent_type?: string;
 }
 
 export interface RadarSection {
