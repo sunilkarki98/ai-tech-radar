@@ -1,33 +1,57 @@
-"use client";
-
 import Link from "next/link";
-import { Github, Radio } from "lucide-react";
+import { ArrowUpRight, Github, Radar } from "lucide-react";
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  variant?: "marketing" | "dashboard";
+};
+
+export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
+  const isDashboard = variant === "dashboard";
+
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="AI Tech Radar home">
         <span className="brand-mark" aria-hidden="true">
-          <Radio size={19} strokeWidth={1.8} />
+          <Radar size={19} strokeWidth={1.8} />
         </span>
         <span className="brand-name">
           AI Tech <span>Radar</span>
         </span>
       </Link>
 
-      <nav className="header-nav" aria-label="Main navigation">
-        <a href="#discoveries">Discoveries</a>
-        <a href="#methodology">Methodology</a>
-        <a
-          className="github-link"
-          href="https://github.com/sunilkarki98/ai-tech-radar"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github size={15} />
-          <span>Source code</span>
-        </a>
-      </nav>
+      {isDashboard ? (
+        <nav className="header-nav" aria-label="Dashboard navigation">
+          <span className="header-location">DISCOVERY WORKSPACE</span>
+          <Link className="header-text-link" href="/">About the radar</Link>
+          <a
+            className="github-link"
+            href="https://github.com/sunilkarki98/ai-tech-radar"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github size={15} />
+            <span>Source code</span>
+            <ArrowUpRight size={13} />
+          </a>
+        </nav>
+      ) : (
+        <nav className="header-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#who-its-for">Who it helps</a>
+          <a
+            className="github-link"
+            href="https://github.com/sunilkarki98/ai-tech-radar"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github size={15} />
+            <span>Open source</span>
+          </a>
+          <Link className="header-cta" href="/dashboard">
+            Explore radar <ArrowUpRight size={14} />
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }
