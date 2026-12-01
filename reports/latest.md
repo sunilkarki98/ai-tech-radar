@@ -51,7 +51,7 @@ Signals: updated within 30 days · 330 stars · 47 forks · license detected · 
 ### [morluto/rea](https://github.com/morluto/rea)
 *Radar signals 100/100 · ★ 484,965 · TypeScript · created 2026-04-14 · updated 2026-12-01*
 Reverse engineer anything with agents, from app behavior down to native binaries.
-Signals: updated within 1 day · 484,965 stars · 117,578 forks · license detected · repository topics listed · project description provided
+Signals: updated within 1 day · 484,965 stars · 117,577 forks · license detected · repository topics listed · project description provided
 
 ### [openclaw/openclaw](https://github.com/openclaw/openclaw)
 *Radar signals 100/100 · ★ 395,490 · TypeScript · created 2025-11-24 · updated 2026-12-01*
@@ -59,9 +59,9 @@ The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
 Signals: updated within 1 day · 395,490 stars · 83,041 forks · license detected · repository topics listed · project description provided
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
-*Radar signals 95/100 · ★ 330,928 · Shell · created 2025-10-09 · updated 2026-11-28*
+*Radar signals 95/100 · ★ 330,929 · Shell · created 2025-10-09 · updated 2026-11-28*
 An agentic skills framework & software development methodology that works.
-Signals: updated within 7 days · 330,928 stars · 29,490 forks · license detected · repository topics listed · project description provided
+Signals: updated within 7 days · 330,929 stars · 29,490 forks · license detected · repository topics listed · project description provided
 
 ### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
 *Radar signals 90/100 · ★ 267,313 · Python · created 2025-07-22 · updated 2026-12-01*
@@ -69,9 +69,9 @@ The agent that grows with you
 Signals: updated within 1 day · 267,313 stars · 60,802 forks · license detected · repository topics listed
 
 ### [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
-*Radar signals 100/100 · ★ 213,844 · TypeScript · created 2024-04-15 · updated 2026-12-01*
+*Radar signals 100/100 · ★ 213,845 · TypeScript · created 2024-04-15 · updated 2026-12-01*
 Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
-Signals: updated within 1 day · 213,844 stars · 11,374 forks · license detected · repository topics listed · project description provided
+Signals: updated within 1 day · 213,845 stars · 11,374 forks · license detected · repository topics listed · project description provided
 
 ### [n8n-io/n8n](https://github.com/n8n-io/n8n)
 *Radar signals 100/100 · ★ 212,641 · TypeScript · created 2019-06-22 · updated 2026-12-01*
@@ -96,9 +96,9 @@ A curated collection of battle-tested prompts for agentic coding - Browse, copy,
 Signals: updated within 1 day · 120 stars · 14 forks · license detected · repository topics listed · project description provided
 
 ### [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
-*Radar signals 100/100 · ★ 119,682 · Rust · created 2025-11-16 · updated 2026-12-01*
+*Radar signals 100/100 · ★ 119,683 · Rust · created 2025-11-16 · updated 2026-12-01*
 The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.
-Signals: updated within 1 day · 119,682 stars · 7,184 forks · license detected · repository topics listed · project description provided
+Signals: updated within 1 day · 119,683 stars · 7,184 forks · license detected · repository topics listed · project description provided
 
 ### [hephaestus-build/Hephaestus](https://github.com/hephaestus-build/Hephaestus)
 *Radar signals 66/100 · ★ 23 · Java · created 2024-05-20 · updated 2026-12-01*
