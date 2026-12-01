@@ -122,7 +122,7 @@ class CollectorHelpersTests(unittest.TestCase):
             [], [], [], [], [], [], [], [], [], [],
         ]
         results = security_tools()
-        self.assertEqual(len(results), 8)
+        self.assertEqual(len(results), 9)
         self.assertEqual(mocked_repos.call_count, 11)
         self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
         self.assertTrue(all(item["security_ecosystem"] for item in results))
