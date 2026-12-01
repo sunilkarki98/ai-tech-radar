@@ -57,7 +57,7 @@ export function DiscoveryCard({
     sourceDescription?.toLowerCase() !== item.title.toLowerCase();
   const readmeNeedsContext =
     Boolean(readmeSummary) &&
-    /^(it|this|the app|the tool|the project)\\b/i.test(readmeSummary ?? "");
+    /^(it|this|the app|the tool|the project)\b/i.test(readmeSummary ?? "");
   const description = readmeSummary && !readmeNeedsContext
     ? readmeSummary
     : hasSourceDescription
