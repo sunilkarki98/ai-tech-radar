@@ -1,40 +1,56 @@
 # AI Tech Radar
 
-A free, automatically updated daily digest of interesting developer tools, AI projects, and open-source repositories.
+A free, automatically updated discovery feed for AI tools, open-source projects, developer discussions, and hands-on demos.
+
+**No paid APIs, API keys, subscriptions, or self-hosted server required.**
 
 ## What it collects
 
-- **GitHub:** recently created repositories gaining stars, across AI, agents, developer tools, automation, and web development.
-- **Hacker News:** recent stories with community discussion.
-- **Hugging Face:** popular Spaces and demos.
+| Source | What appears |
+| --- | --- |
+| GitHub Search API | AI-topic repositories pushed in the last 7 days, ranked by stars |
+| Hacker News Algolia API | AI, LLM, agent, and open-source stories from the last 24 hours |
+| Hugging Face Hub API | Recently updated Spaces (interactive demos), ranked by likes |
 
-Every daily run creates a Markdown report in `reports/YYYY-MM-DD.md`.
+The collector uses Python's standard library. Each item links to its original source. It does not generate AI-written summaries or claim that popularity equals quality.
 
-## Cost
+## Where to read the reports
 
-This project uses public endpoints, Python's standard library, and GitHub Actions. It requires no paid API, API key, database, or external hosting.
+- [Latest report](reports/latest.md)
+- [All dated reports](reports/)
 
-The scheduled workflow runs at 01:00 UTC (06:45 Nepal time). You can also run it manually from the Actions tab.
+A new dated report is created each run at `reports/YYYY-MM-DD.md`.
 
-## Setup
+## Automation
 
-1. Keep this repository **public** to use GitHub Actions' free public-repository runner allowance.
-2. Open **Settings → Actions → General → Workflow permissions** and select **Read and write permissions** if the workflow cannot commit reports.
-3. Open **Actions** and enable workflows if GitHub asks.
-4. Run **Daily AI Tech Radar** manually once to test it.
+GitHub Actions runs daily at **02:17 UTC (08:02 Nepal time)** and can also be started manually:
 
-## Project structure
+1. Open the repository's **Actions** tab.
+2. Select **Daily AI Tech Radar**.
+3. Click **Run workflow**.
 
-- `radar.py` — collects and formats discoveries.
-- `.github/workflows/daily-radar.yml` — schedules the daily run.
-- `reports/` — generated daily reports.
+The workflow commits the report using the repository's built-in `GITHUB_TOKEN`. No secret needs to be added. If scheduled runs do not start, check that Actions are enabled in the repository.
 
-## Important
+## Run locally (optional)
 
-The radar surfaces candidates, not endorsements. Check each project's README, license, recent activity, security posture, and actual usefulness before using or recommending it. Popularity is not proof of quality.
+Requires Python 3.10+; no packages to install.
 
-## Next improvements
+```bash
+python scripts/collect.py
+```
 
-- Add more official AI/company RSS feeds.
-- Add topic filters and a personal relevance score.
-- Add optional AI summaries only if a genuinely free model/API is available; the core workflow will remain usable without one.
+## Turn discoveries into useful content
+
+Don't repost a headline. For each promising find:
+
+1. Open the original link and verify the details.
+2. Try the tool or inspect the repository.
+3. Note the problem it solves, who benefits, and one limitation.
+4. Create a short faceless explainer showing the real result.
+
+## Scope and limitations
+
+- This is a discovery shortlist, not a complete index of the internet.
+- Search APIs can change, rate-limit requests, or return no results.
+- Hugging Face Spaces are demos; some may be sleeping, gated, or require hardware.
+- Reports preserve source links and available descriptions rather than inventing summaries.
