@@ -1,7 +1,19 @@
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import MagicMock, patch
+from urllib.error import URLError
+from urllib.parse import parse_qs, urlsplit
 
-from scripts.collect import clean, parse_datetime, repo_signal_score, retry_delay, safe_int
+from scripts.collect import (
+    clean,
+    get_json,
+    github_repos,
+    huggingface_spaces,
+    parse_datetime,
+    repo_signal_score,
+    retry_delay,
+    safe_int,
+)
 
 
 UTC = timezone.utc
@@ -28,6 +40,17 @@ class CollectorHelpersTests(unittest.TestCase):
 
     def test_retry_delay_is_bounded(self):
         self.assertEqual(retry_delay(2, {"Retry-After": "999"}), 15.0)
+
+    @patch("scripts.collect.time.sleep")
+    @patch("scripts.collect.urlopen")
+    def test_get_json_retries_temporary_network_error(self, mocked_urlopen, _sleep):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = b'{"ok": true}'
+        mocked_urlopen.side_effect = [URLError("temporary network issue"), response]
+
+        self.assertEqual(get_json("https://example.invalid/data"), {"ok": True})
+        self.assertEqual(mocked_urlopen.call_count, 2)
 
     def test_score_rewards_recent_activity_and_is_bounded(self):
         recent = {
@@ -64,6 +87,54 @@ class CollectorHelpersTests(unittest.TestCase):
         score, _, breakdown = repo_signal_score({"stargazers_count": 0}, now=NOW)
         self.assertEqual(breakdown["activity"], 0)
         self.assertGreaterEqual(score, 0)
+
+    @patch("scripts.collect.get_json")
+    def test_github_repo_exposes_decision_relevant_evidence(self, mocked_get_json):
+        mocked_get_json.return_value = {
+            "items": [{
+                "full_name": "example/useful-tool",
+                "html_url": "https://github.com/example/useful-tool",
+                "description": "A useful project description long enough for metadata.",
+                "created_at": NOW.isoformat(),
+                "pushed_at": NOW.isoformat(),
+                "stargazers_count": 120,
+                "forks_count": 25,
+                "language": "Python",
+                "license": {"spdx_id": "MIT", "name": "MIT License"},
+                "topics": ["ai", "automation"],
+                "archived": False,
+                "disabled": False,
+                "open_issues_count": 7,
+                "homepage": "https://example.com",
+                "default_branch": "main",
+            }]
+        }
+
+        result = github_repos("topic:ai", "Test category")[0]
+        self.assertEqual(result["license"], "MIT")
+        self.assertEqual(result["topics"], ["ai", "automation"])
+        self.assertEqual(result["open_issues_count"], 7)
+        self.assertEqual(result["homepage"], "https://example.com")
+        self.assertFalse(result["archived"])
+        self.assertEqual(result["default_branch"], "main")
+
+    @patch("scripts.collect.get_json")
+    def test_huggingface_spaces_fetches_most_recently_modified_first(self, mocked_get_json):
+        now = datetime.now(UTC)
+        mocked_get_json.return_value = [{
+            "id": "demo/recent-space",
+            "lastModified": (now - timedelta(days=1)).isoformat(),
+            "likes": 12,
+            "sdk": "gradio",
+            "tags": ["text-generation", "agents"],
+            "disabled": False,
+        }]
+
+        result = huggingface_spaces()
+        query = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)
+        self.assertEqual(query["sort"], ["lastModified"])
+        self.assertEqual(result[0]["sdk"], "gradio")
+        self.assertEqual(result[0]["tags"], ["text-generation", "agents"])
 
 
 if __name__ == "__main__":
