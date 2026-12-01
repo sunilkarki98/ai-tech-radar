@@ -106,6 +106,7 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Web & API security", "web-audit", "An open-source web application security scanner for HTTP apps."),
             ("Penetration testing frameworks", "pentest-framework", "An automated penetration testing framework for authorized security assessments."),
             ("Practice labs & sandboxes", "vulnerable-lab", "An intentionally vulnerable web application for CTF practice and security training."),
+            ("Password & authentication auditing", "hashcat", "Advanced password recovery utility for security auditing."),
             ("Vulnerability assessment", "vuln-scan", "A vulnerability scanner for network and application assets."),
             ("Code & dependency security", "code-audit", "Static application security testing and secret scanning for code."),
             ("Cloud & container security", "cloud-guard", "Cloud security posture and Kubernetes misconfiguration scanner."),
@@ -121,11 +122,11 @@ class CollectorHelpersTests(unittest.TestCase):
 
         mocked_repos.side_effect = [
             [repo(name, description) for _, name, description in categories],
-            [], [], [], [], [], [], [], [], [], [], [],
+            [], [], [], [], [], [], [], [], [], [], [], [],
         ]
         results = security_tools()
-        self.assertEqual(len(results), 11)
-        self.assertEqual(mocked_repos.call_count, 12)
+        self.assertEqual(len(results), 12)
+        self.assertEqual(mocked_repos.call_count, 13)
         self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
         self.assertTrue(all(item["security_ecosystem"] for item in results))
 
@@ -157,7 +158,7 @@ class CollectorHelpersTests(unittest.TestCase):
         }, "Network discovery & analysis"))
         self.assertFalse(_security_category_relevant({
             "title": "rehan-remade/universal-modder",
-            "description": "Tools that help mod PC games with reverse engineering.",
+            "description": "Point Claude at any game. Tools that mod almost any PC game with reverse engineering.",
             "topics": ["reverse-engineering"],
         }, "Digital forensics & reverse engineering"))
 
@@ -165,6 +166,7 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Wireless & device security", {"title": "aircrack-ng", "description": "WiFi security auditing suite.", "topics": []}),
             ("Web & API security", {"title": "zaproxy", "description": "An integrated penetration testing tool for finding vulnerabilities in web applications.", "topics": []}),
             ("Penetration testing frameworks", {"title": "metasploit-framework", "description": "A penetration testing framework for offensive security assessments.", "topics": []}),
+            ("Password & authentication auditing", {"title": "hashcat", "description": "Advanced password recovery utility for security auditing.", "topics": []}),
             ("Network discovery & analysis", {"title": "nmap", "description": "A utility for network discovery and security auditing.", "topics": []}),
             ("Digital forensics & reverse engineering", {"title": "ghidra", "description": "A software reverse engineering framework with disassembly and decompilation.", "topics": []}),
         ]
