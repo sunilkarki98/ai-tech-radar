@@ -628,14 +628,16 @@ def huggingface_spaces():
 
 def agent_ecosystem():
     """Collect open-source components used to build and operate AI agents."""
-    since = (NOW - timedelta(days=365)).date().isoformat()
+    # Search by plain GitHub keywords rather than relying on repositories to use
+    # a narrow topic taxonomy. Do not impose a recent-push cutoff: foundational
+    # agent infrastructure can remain useful even when it is not newly updated.
     searches = [
-        ("Agent skills", f'(topic:agent-skills OR topic:claude-code-skills OR "agent skills" in:name,description,readme) pushed:>={since} stars:>2'),
-        ("Agent frameworks", f'(topic:agent-framework OR topic:ai-agents OR topic:llm-agent) pushed:>={since} stars:>5'),
-        ("Agent tools & integrations", f'(topic:agent-tools OR topic:llm-tools OR topic:browser-automation) pushed:>={since} stars:>2'),
-        ("MCP servers & integrations", f'(topic:mcp-server OR topic:model-context-protocol OR topic:mcp) pushed:>={since} stars:>2'),
-        ("Agent memory & retrieval", f'(topic:agent-memory OR topic:memory-management OR topic:context-management) pushed:>={since} stars:>2'),
-        ("Agent evaluation & observability", f'(topic:agent-evaluation OR topic:llm-evaluation OR topic:llm-observability) pushed:>={since} stars:>2'),
+        ("Agent skills", '"agent skills" in:name,description,readme'),
+        ("Agent frameworks", 'topic:ai-agents'),
+        ("Agent tools & integrations", '"agent tools" in:name,description,readme'),
+        ("MCP servers & integrations", '"mcp server" in:name,description,readme'),
+        ("Agent memory & retrieval", '"agent memory" in:name,description,readme'),
+        ("Agent evaluation & observability", '"agent evaluation" in:name,description,readme'),
     ]
     by_url = {}
     for category, query in searches:
