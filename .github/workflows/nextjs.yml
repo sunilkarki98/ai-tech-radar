@@ -6,7 +6,9 @@ on:
     paths:
       - "app/**"
       - "components/**"
+      - "hooks/**"
       - "lib/**"
+      - "tests/personal-radar-updates.test.mjs"
       - "types/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -57,6 +59,9 @@ jobs:
 
       - name: Check TypeScript
         run: pnpm typecheck
+
+      - name: Test personal radar change detection
+        run: pnpm test:personal
 
       - name: Check lint
         run: pnpm lint
