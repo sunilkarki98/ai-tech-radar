@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from scripts.collect import (
     build_audience_evidence,
+    agent_ecosystem,
     clean,
     get_json,
     github_latest_release,
@@ -25,6 +26,27 @@ NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
 
 
 class CollectorHelpersTests(unittest.TestCase):
+
+    @patch("scripts.collect.github_repos")
+    def test_agent_ecosystem_collects_roles_and_deduplicates(self, mocked_repos):
+        mocked_repos.side_effect = [
+            [{"title": "owner/skill", "url": "https://github.com/owner/skill", "category": "Agent skills", "score": 10, "updated": "2026-12-01", "stars": 10, "topics": ["skills"]}],
+            [{"title": "owner/framework", "url": "https://github.com/owner/framework", "category": "Agent frameworks", "score": 20, "updated": "2026-12-01", "stars": 20, "topics": ["agents"]}],
+            [{"title": "owner/tool", "url": "https://github.com/owner/tool", "category": "Agent tools & integrations", "score": 15, "updated": "2026-12-01", "stars": 15, "topics": ["tools"]}],
+            [{"title": "owner/mcp", "url": "https://github.com/owner/mcp", "category": "MCP servers & integrations", "score": 12, "updated": "2026-12-01", "stars": 12, "topics": ["mcp"]}],
+            [{"title": "owner/shared", "url": "https://github.com/owner/shared", "category": "Agent memory & retrieval", "score": 11, "updated": "2026-12-01", "stars": 11, "topics": ["memory"]}],
+            [{"title": "owner/shared", "url": "https://github.com/owner/shared", "category": "Agent evaluation & observability", "score": 11, "updated": "2026-12-01", "stars": 11, "topics": ["evaluation"]}],
+        ]
+        results = agent_ecosystem()
+        self.assertEqual(len(results), 5)
+        shared = next(item for item in results if item["url"].endswith("/shared"))
+        self.assertEqual(shared["category"], "Agent memory & retrieval")
+        self.assertIn("Agent evaluation & observability", shared["categories"])
+        self.assertEqual(set(shared["topics"]), {"memory", "evaluation"})
+        self.assertTrue(all(item["agent_ecosystem"] for item in results))
+        self.assertEqual(mocked_repos.call_count, 6)
+
+
     def test_parse_datetime_normalizes_z_timestamp(self):
         parsed = parse_datetime("2026-12-01T10:30:00Z")
         self.assertEqual(parsed, datetime(2026, 12, 1, 10, 30, tzinfo=UTC))
