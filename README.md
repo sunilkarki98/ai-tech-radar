@@ -88,6 +88,7 @@ Public sources:
 - **GitHub Releases API** — latest published release evidence for leading repository candidates
 - **Hacker News Algolia API** — discussions and community engagement
 - **Hugging Face Hub API** — recently updated Spaces filtered by AI task tags such as text generation, image generation, speech, agents, and MCP
+- **GitHub agent ecosystem searches** — agent skills, frameworks, tool integrations, MCP servers, memory/retrieval, and evaluation/observability projects
 
 GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and supports manual runs. Each successful collection updates:
 - `reports/YYYY-MM-DD.md`
@@ -97,7 +98,7 @@ GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and 
 
 The dated JSON snapshots preserve daily stars, forks, releases, and metadata so future trend comparisons can be based on observed changes rather than a one-day ranking.
 
-The latest report contains unique discoveries from the configured source queries. The web application reads the published JSON; the collector remains the source of truth. For leading GitHub repositories, the collector also extracts an opening overview from the repository README. This is maintainer-written source text, not an AI-generated product summary; the GitHub description remains available as a fallback.
+The latest report contains unique discoveries from the configured source queries. A dedicated AI agent ecosystem lane distinguishes reusable agent skills (instructions and workflows), frameworks (orchestration and execution), tools/integrations (actions exposed to agents), MCP servers (protocol-based integrations), memory/retrieval, and evaluation/observability. These categories are separate because they solve different engineering problems. The web application reads the published JSON; the collector remains the source of truth. For leading GitHub repositories, the collector also extracts an opening overview from the repository README. This is maintainer-written source text, not an AI-generated product summary; the GitHub description remains available as a fallback.
 
 Run the collector locally:
 
