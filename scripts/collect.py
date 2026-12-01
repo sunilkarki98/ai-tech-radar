@@ -30,8 +30,77 @@ def get_json(url):
 
 def clean(value, limit=260):
     value = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
-    value = re.sub(r"\s+", " ", value).strip()
+    value = re.sub(r"\\s+", " ", value).strip()
     return value[:limit] + ("…" if len(value) > limit else "")
+
+
+def repo_signal_score(item):
+    """Transparent repository signals; this is not an AI quality judgement."""
+    score = 0
+    signals = []
+
+    pushed = item.get("pushed_at")
+    try:
+        days_since_push = (NOW - datetime.fromisoformat(
+            pushed.replace("Z", "+00:00")
+        )).days
+    except (AttributeError, ValueError):
+        days_since_push = 9999
+
+    if days_since_push <= 1:
+        score += 30
+        signals.append("updated within 1 day")
+    elif days_since_push <= 7:
+        score += 25
+        signals.append("updated within 7 days")
+    elif days_since_push <= 30:
+        score += 18
+        signals.append("updated within 30 days")
+    elif days_since_push <= 90:
+        score += 9
+        signals.append("updated within 90 days")
+
+    stars = item.get("stargazers_count", 0)
+    if stars >= 100000:
+        score += 25
+    elif stars >= 10000:
+        score += 21
+    elif stars >= 1000:
+        score += 16
+    elif stars >= 100:
+        score += 11
+    elif stars >= 10:
+        score += 6
+    if stars >= 100:
+        signals.append(f"{stars:,} stars")
+
+    forks = item.get("forks_count", 0)
+    if forks >= 5000:
+        score += 15
+    elif forks >= 1000:
+        score += 12
+    elif forks >= 100:
+        score += 8
+    elif forks >= 10:
+        score += 4
+    if forks >= 10:
+        signals.append(f"{forks:,} forks")
+
+    if item.get("license"):
+        score += 10
+        signals.append("license detected")
+    if item.get("topics"):
+        score += 10
+        signals.append("repository topics listed")
+    if item.get("description") and len(item["description"]) >= 40:
+        score += 10
+        signals.append("project description provided")
+
+    if item.get("archived") or item.get("disabled"):
+        score = max(0, score - 20)
+        signals.append("archived or disabled (-20)")
+
+    return min(score, 100), signals
 
 
 def github_repos(query, sort="stars", limit=8):
@@ -46,15 +115,18 @@ def github_repos(query, sort="stars", limit=8):
     for item in data.get("items", []):
         created = (item.get("created_at") or "")[:10]
         updated = (item.get("pushed_at") or "")[:10]
+        score, signals = repo_signal_score(item)
         results.append({
             "title": item["full_name"],
             "url": item["html_url"],
             "description": clean(item.get("description")) or "No description provided.",
             "meta": (
+                f"Radar signals {score}/100 · "
                 f"★ {item.get('stargazers_count', 0):,} · "
                 f"{item.get('language') or 'language not listed'} · "
                 f"created {created or 'unknown'} · updated {updated or 'unknown'}"
             ),
+            "signals": signals,
         })
     return results
 
@@ -142,6 +214,8 @@ def main():
         "",
         f"> Automatically collected at {NOW.strftime('%H:%M UTC')}. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.",
         "",
+        "> **Radar signals (0–100)** are a transparent heuristic based on recent updates, stars, forks, license, topics, and description availability. They are not a quality, safety, or usefulness rating; star growth is not measured.",
+        "",
     ]
     total = 0
     failures = []
@@ -160,6 +234,8 @@ def main():
                     sections.append(f"*{item['meta']}*")
                 if item.get("description"):
                     sections.append(item["description"])
+                if item.get("signals"):
+                    sections.append("Signals: " + " · ".join(item["signals"]))
                 sections.append("")
                 total += 1
                 added += 1
@@ -183,13 +259,13 @@ def main():
     ])
     output = Path("reports")
     output.mkdir(exist_ok=True)
-    report = "\n".join(sections)
+    report = "\\n".join(sections)
     (output / f"{date}.md").write_text(report, encoding="utf-8")
     (output / "latest.md").write_text(report, encoding="utf-8")
     print(f"Created reports/{date}.md with {total} unique items.")
     if failures:
         print("Some sources failed:")
-        print("\n".join(failures))
+        print("\\n".join(failures))
 
 
 if __name__ == "__main__":
