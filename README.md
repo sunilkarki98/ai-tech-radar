@@ -12,7 +12,9 @@ A free, automatically updated technology discovery feed for **developers, startu
 | Startup founders | Does this technology point to a new opportunity, an underserved problem, or a useful building block? |
 | Tech content creators | Is this development worth researching, testing, demonstrating, or explaining? |
 
-The same discovery engine serves all three audiences. It collects source-linked evidence and useful signals; it does not pretend that popularity alone proves quality or market opportunity.
+The same discovery engine serves all three audiences. Repository records preserve source-backed details such as language, license, topics, maintenance timestamps, archive status, open-issue count, stars, and forks. Hacker News records include a discussion link and engagement counts; Hugging Face records include its SDK, tags, likes, and modification date.
+
+These fields support different evaluations: developers can assess maintenance and licensing, founders can investigate a technology and its ecosystem, and creators can verify a real workflow and cite both the project and its discussion. The data does not prove market demand, product quality, or whether a demo works.
 
 ## What it discovers
 
