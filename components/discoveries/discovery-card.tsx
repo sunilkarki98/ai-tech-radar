@@ -18,7 +18,7 @@ export function DiscoveryCard({
 }: DiscoveryCardProps) {
   const evidence = audience === "all" ? [] : item.audience_evidence?.[audience] ?? [];
   const scoreAvailable = typeof item.score === "number";
-  const topics = (item.topics ?? []).slice(0, 4);
+  const topics = (item.topics ?? item.tags ?? []).slice(0, 4);
   const activityDate = item.updated ?? item.pushed_at?.slice(0, 10) ?? item.published_at?.slice(0, 10);
 
   return (
@@ -52,7 +52,7 @@ export function DiscoveryCard({
         {item.forks !== undefined && <span>⑂ {formatNumber(item.forks)} forks</span>}
         {item.watchers !== undefined && item.watchers > 0 && <span>{formatNumber(item.watchers)} watchers</span>}
         {item.sdk && <span>{item.sdk}</span>}
-        {item.latest_release_tag && <span>Release {item.latest_release_tag}</span>}
+        {item.latest_release_tag && <span>Release {item.latest_release_tag}{item.latest_release_age_days !== undefined ? ` · ${item.latest_release_age_days}d ago` : ""}</span>}
         {item.points !== undefined && <span>▲ {formatNumber(item.points)} points</span>}
         {item.comments !== undefined && <span>{formatNumber(item.comments)} comments</span>}
         {item.likes !== undefined && <span>♥ {formatNumber(item.likes)} likes</span>}
@@ -70,7 +70,7 @@ export function DiscoveryCard({
                 : "Evaluation notes"}
           </div>
           <ul>
-            {evidence.slice(0, 4).map((note, index) => (
+            {evidence.slice(0, 6).map((note, index) => (
               <li key={`${item.url}-${index}`}>{note}</li>
             ))}
           </ul>
