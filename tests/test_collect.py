@@ -8,8 +8,10 @@ from scripts.collect import (
     build_audience_evidence,
     clean,
     get_json,
+    github_latest_release,
     github_repos,
     huggingface_spaces,
+    emerging_ai_repos,
     parse_datetime,
     repo_signal_score,
     retry_delay,
@@ -52,6 +54,28 @@ class CollectorHelpersTests(unittest.TestCase):
         self.assertTrue(any("120 stars" in value for value in evidence["founders"]))
         self.assertTrue(any("do not establish customer demand" in value for value in evidence["founders"]))
         self.assertTrue(any("Primary source:" in value for value in evidence["creators"]))
+
+    def test_release_evidence_is_added_without_claiming_quality_or_demand(self):
+        evidence = build_audience_evidence({
+            "url": "https://github.com/example/tool",
+            "title": "example/tool",
+            "description": "A useful tool for building agents.",
+            "language": "Python",
+            "license": "MIT",
+            "latest_release_tag": "v1.2.0",
+            "latest_release_published_at": "2026-11-30T10:00:00Z",
+            "latest_release_url": "https://github.com/example/tool/releases/tag/v1.2.0",
+        })
+        self.assertTrue(any("v1.2.0" in value for value in evidence["developers"]))
+        self.assertTrue(any("Recent shipping signal" in value for value in evidence["founders"]))
+        self.assertTrue(any("Latest release to inspect" in value for value in evidence["creators"]))
+
+    def test_no_published_release_is_not_treated_as_no_tags(self):
+        evidence = build_audience_evidence({
+            "url": "https://github.com/example/tool",
+            "release_lookup_status": "no_published_release",
+        })
+        self.assertTrue(any("tags may still exist" in value for value in evidence["developers"]))
 
     def test_clean_strips_markup_and_normalizes_whitespace(self):
         self.assertEqual(clean("<b>AI</b>   tool &amp; demo"), "AI tool & demo")
@@ -136,6 +160,61 @@ class CollectorHelpersTests(unittest.TestCase):
         self.assertFalse(result["archived"])
         self.assertEqual(result["default_branch"], "main")
 
+    @patch("scripts.collect.get_json")
+    def test_emerging_ai_query_includes_small_repositories(self, mocked_get_json):
+        mocked_get_json.return_value = {"items": []}
+        emerging_ai_repos()
+        query = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)
+        self.assertIn("stars:1..500", query["q"][0])
+        self.assertIn("pushed:>=", query["q"][0])
+
+    @patch("scripts.collect.get_json")
+    def test_latest_release_fetch_returns_published_release_fields(self, mocked_get_json):
+        mocked_get_json.return_value = {
+            "tag_name": "v2.1.0",
+            "published_at": "2026-11-30T10:00:00Z",
+            "html_url": "https://github.com/example/tool/releases/tag/v2.1.0",
+            "prerelease": False,
+        }
+        result = github_latest_release("example/tool")
+        self.assertEqual(result["release_lookup_status"], "found")
+        self.assertEqual(result["latest_release_tag"], "v2.1.0")
+        self.assertEqual(result["latest_release_published_at"], "2026-11-30T10:00:00Z")
+
+    @patch("scripts.collect.get_json")
+    def test_latest_release_404_is_reported_as_no_published_release(self, mocked_get_json):
+        from urllib.error import HTTPError
+        mocked_get_json.side_effect = HTTPError(
+            "https://api.github.com/repos/example/tool/releases/latest", 404, "Not Found", {}, None
+        )
+        result = github_latest_release("example/tool")
+        self.assertEqual(result["release_lookup_status"], "no_published_release")
+
+    @patch("scripts.collect.get_json")
+    def test_huggingface_spaces_uses_relevant_task_tag_filters(self, mocked_get_json):
+        now = datetime.now(UTC)
+        mocked_get_json.return_value = [{
+            "id": "demo/recent-space",
+            "lastModified": (now - timedelta(days=1)).isoformat(),
+            "likes": 12,
+            "sdk": "gradio",
+            "tags": ["text-generation", "agents"],
+            "cardData": {"short_description": "A language model demo.", "license": "apache-2.0"},
+            "disabled": False,
+        }]
+
+        result = huggingface_spaces()
+        queries = [parse_qs(urlsplit(call.args[0]).query) for call in mocked_get_json.call_args_list]
+        self.assertEqual(len(queries), 6)
+        self.assertEqual({query["filter"][0] for query in queries}, {
+            "text-generation", "image-generation", "automatic-speech-recognition",
+            "text-to-speech", "agents", "mcp",
+        })
+        self.assertTrue(all(query["sort"] == ["lastModified"] for query in queries))
+        self.assertEqual(result[0]["sdk"], "gradio")
+        self.assertEqual(result[0]["tags"], ["text-generation", "agents"])
+        self.assertEqual(result[0]["license"], "apache-2.0")
+        self.assertEqual(result[0]["description"], "A language model demo.")
     @patch("scripts.collect.get_json")
     def test_huggingface_spaces_fetches_most_recently_modified_first(self, mocked_get_json):
         now = datetime.now(UTC)
