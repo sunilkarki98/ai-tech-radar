@@ -704,6 +704,9 @@ def _security_category_relevant(item, category):
     repository_slug = title.rsplit("/", 1)[-1].strip()
     is_awesome_directory = "awesome" in repository_slug
     is_roadmap_or_guide = any(term in repository_slug for term in ("roadmap", "study-plan", "guide"))
+    is_game_modding_project = "game" in primary and any(
+        term in primary for term in ("modder", "modding", "mod almost", "mod pc")
+    )
     prohibited_or_noisy = (
         "wifi jammer", "wi-fi jammer", "network jammer", "deauthentication jammer",
         "keylogger", "ransomware", "password harvester", "credential harvester",
@@ -716,6 +719,7 @@ def _security_category_relevant(item, category):
     if (
         is_awesome_directory
         or is_roadmap_or_guide
+        or is_game_modding_project
         or any(marker in primary for marker in resource_only_markers)
         or any(marker in primary for marker in prohibited_or_noisy)
         or any(marker in primary for marker in research_only_markers)
@@ -757,6 +761,12 @@ def _security_category_relevant(item, category):
              "vulnerable application", "penetration testing lab", "security lab",
              "ctf platform", "training platform"),
             ("lab", "training", "ctf", "practice", "web application", "kubernetes"),
+        ),
+        "Password & authentication auditing": (
+            ("password auditing", "password audit", "password recovery",
+             "password hash", "password cracking", "password strength",
+             "hashcat", "john the ripper"),
+            ("password", "hash", "authentication", "security", "audit", "recovery"),
         ),
         "Vulnerability assessment": (
             ("vulnerability scanner", "vulnerability scanning", "vulnerability assessment",
@@ -847,6 +857,7 @@ def security_tools():
     categories = [
         "Recon & OSINT",
         "Practice labs & sandboxes",
+        "Password & authentication auditing",
         "Web & API security",
         "Penetration testing frameworks",
         "Network discovery & analysis",
@@ -867,6 +878,7 @@ def security_tools():
         "topic:web-security",
         "topic:owasp",
         "topic:penetration-testing",
+        "topic:password-cracking",
         "topic:devsecops",
         '"network discovery" in:name,description,readme',
         '"network protocol analyzer" in:name,description,readme',
@@ -901,7 +913,7 @@ def security_tools():
             key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
             reverse=True,
         )
-        selected.extend(category_items[:10])
+        selected.extend(category_items[:8])
     return sorted(
         selected,
         key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
