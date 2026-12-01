@@ -8,6 +8,7 @@ import {
   Bookmark,
   BookmarkCheck,
   BookOpen,
+  GitCompareArrows,
 } from "lucide-react";
 import Link from "next/link";
 import type { AudienceFilter, RadarItem } from "@/types/radar";
@@ -22,6 +23,8 @@ interface DiscoveryCardProps {
   scoreMax: number;
   isSaved: boolean;
   onToggleSaved: () => void;
+  isCompared: boolean;
+  onToggleCompared: () => void;
 }
 
 function formatNumber(value?: number) {
@@ -54,6 +57,8 @@ export function DiscoveryCard({
   scoreMax,
   isSaved,
   onToggleSaved,
+  isCompared,
+  onToggleCompared,
 }: DiscoveryCardProps) {
   const evidence = getEvidence(item, audience)
     .filter((entry) => !entry.startsWith("Primary source:"))
@@ -215,6 +220,16 @@ export function DiscoveryCard({
               Discussion <ExternalLink size={13} />
             </a>
           )}
+          <button
+            type="button"
+            className={`compare-card-toggle ${isCompared ? "is-selected" : ""}`}
+            onClick={onToggleCompared}
+            aria-pressed={isCompared}
+            aria-label={isCompared ? `Remove ${item.title} from comparison` : `Add ${item.title} to comparison`}
+          >
+            <GitCompareArrows size={13} />
+            {isCompared ? "Selected" : "Compare"}
+          </button>
           <Link href={`/tools/${getProjectSlug(item.title)}`} className="tool-details-link">
             <BookOpen size={13} /> Tool details
           </Link>
