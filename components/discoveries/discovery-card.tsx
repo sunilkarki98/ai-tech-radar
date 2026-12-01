@@ -16,8 +16,7 @@ export function DiscoveryCard({
   audience,
   scoreMax,
 }: DiscoveryCardProps) {
-  const evidenceKey = audience === "all" ? "developers" : audience;
-  const evidence = item.audience_evidence?.[evidenceKey] ?? [];
+  const evidence = audience === "all" ? [] : item.audience_evidence?.[audience] ?? [];
   const scoreAvailable = typeof item.score === "number";
   const topics = (item.topics ?? []).slice(0, 4);
   const activityDate = item.updated ?? item.pushed_at?.slice(0, 10) ?? item.published_at?.slice(0, 10);
