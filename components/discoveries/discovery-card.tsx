@@ -7,6 +7,7 @@ import {
   Star,
 } from "lucide-react";
 import type { AudienceFilter, RadarItem } from "@/types/radar";
+import { getCategoryTone } from "@/lib/category-theme";
 
 interface DiscoveryCardProps {
   item: RadarItem;
@@ -48,6 +49,7 @@ export function DiscoveryCard({
     .slice(0, 4);
   const topics = (item.topics ?? item.tags ?? []).slice(0, 5);
   const date = itemDate(item);
+  const tone = getCategoryTone(item.category);
   const isHuggingFace = item.category.toLowerCase().includes("hugging face");
   const isHackerNews = item.category.toLowerCase().includes("hacker news");
   const readmeSummary = item.readme_summary?.trim();
@@ -77,7 +79,7 @@ export function DiscoveryCard({
       : "No project overview is available from the source yet. Open the repository to inspect its documentation and examples.";
 
   return (
-    <article className="discovery-card">
+    <article className="discovery-card" data-tone={tone}>
       <div className="card-topline">
         <span className="source-label">{item.category}</span>
         {typeof item.score === "number" ? (
