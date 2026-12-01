@@ -627,64 +627,53 @@ def huggingface_spaces():
     return results[:12]
 
 def _agent_category_relevant(item, category):
-    """Validate a GitHub search candidate against the purpose of its agent lane."""
+    """Validate candidates using purpose signals and reject misleading keyword overlap."""
     title = str(item.get("title") or "").casefold().replace("-", " ").replace("_", " ")
     description = str(item.get("description") or "").casefold()
     topics = " ".join(str(topic).casefold().replace("-", " ") for topic in item.get("topics") or [])
     text = f"{title} {description} {topics}"
 
     rules = {
-        "Agent skills": (
-            ("skill",),
-            ("agent", "claude", "codex", "cursor", "copilot", "openclaw", "llm"),
-        ),
-        "Agent frameworks": (
-            ("framework", "orchestrat", "agent runtime", "agent sdk", "multi agent", "multi-agent"),
-            ("agent", "llm"),
-        ),
-        "Agent tools & integrations": (
-            ("tool calling", "tool-calling", "function calling", "function-calling",
-             "agent tool", "tools for agents", "browser use", "computer use",
-             "agent integration", "agent action"),
-            ("agent", "llm"),
-        ),
-        "MCP servers & integrations": (
-            ("mcp server", "model context protocol", "mcp-server"),
-            ("mcp", "model context protocol"),
-        ),
-        "Agent memory & retrieval": (
-            ("memory", "retrieval", "context management", "long term context"),
-            ("agent", "llm", "language model"),
-        ),
-        "Agent evaluation & observability": (
-            ("evaluation", "evals", "benchmark", "observability", "tracing", "monitoring"),
-            ("agent", "llm", "language model"),
-        ),
+        "Agent skills": (("agent skill", "coding agent skill", "claude skill", "codex skill", "skill.md", "skills for", "skill library"), ("agent", "llm", "claude", "codex", "copilot", "cursor")),
+        "Agent frameworks": (("framework", "orchestrat", "agent runtime", "agent sdk", "multi agent", "multi-agent", "agent development platform"), ("agent", "llm", "language model")),
+        "Agent tools & integrations": (("tool calling", "tool-calling", "function calling", "function-calling", "tools for agents", "agent tool", "browser use", "browser automation", "computer use", "agent integration", "agent action", "tool integration"), ("agent", "llm", "language model", "claude", "codex")),
+        "MCP servers & integrations": (("mcp server", "model context protocol", "mcp-server"), ("mcp", "model context protocol")),
+        "Agent memory & retrieval": (("agent memory", "memory for agents", "llm memory", "long term memory", "long-term memory", "conversation memory", "memory layer", "retrieval augmented", "context management"), ("agent", "llm", "language model")),
+        "Agent evaluation & observability": (("evaluation", "evals", "benchmark", "observability", "tracing", "monitoring", "reliability testing", "agent testing"), ("agent", "llm", "language model")),
     }
     required, context = rules[category]
     has_purpose = any(term in text for term in required)
     has_context = any(term in text for term in context)
+
     if category == "MCP servers & integrations":
         return has_purpose and ("server" in text or "protocol" in text or "mcp-server" in text)
+    if category == "Agent memory & retrieval":
+        security_terms = ("security testing", "security scanner", "penetration test", "pentest", "authorization", "access control", "tenant isolation", "cross tenant", "idor", "bola", "vulnerability", "guardrail", "firewall")
+        return has_purpose and has_context and not any(term in text for term in security_terms)
     return has_purpose and has_context
 
 
 def agent_ecosystem():
     """Collect and validate open-source components used to build and operate AI agents."""
-    # Search broadly enough to find projects that do not use a specific topic,
-    # then validate each result against category-specific purpose and context.
-    # No push-date cutoff: foundational infrastructure can remain useful.
+    # Multiple focused searches improve recall; relevance validation limits noise.
+    # Star sorting retains established infrastructure, not just newly created repos.
     searches = [
+        ("Agent skills", "topic:agent-skills"),
         ("Agent skills", '"agent skills" in:name,description,readme'),
-        ("Agent frameworks", 'topic:ai-agents'),
-        ("Agent tools & integrations", '"agent tools" in:name,description,readme'),
-        ("MCP servers & integrations", '"mcp server" in:name,description,readme'),
+        ("Agent frameworks", '"agent framework" in:name,description,readme'),
+        ("Agent frameworks", '"agent orchestration" in:name,description,readme'),
+        ("Agent tools & integrations", '"tool calling" in:name,description,readme'),
+        ("Agent tools & integrations", '"browser use" in:name,description,readme'),
+        ("MCP servers & integrations", "topic:mcp-server"),
+        ("MCP servers & integrations", '"model context protocol" in:name,description,readme'),
+        ("Agent memory & retrieval", "topic:agent-memory"),
         ("Agent memory & retrieval", '"agent memory" in:name,description,readme'),
         ("Agent evaluation & observability", '"agent evaluation" in:name,description,readme'),
+        ("Agent evaluation & observability", '"agent observability" in:name,description,readme'),
     ]
     by_url = {}
     for category, query in searches:
-        for item in github_repos(query, category, "updated", limit=8):
+        for item in github_repos(query, category, "stars", limit=10):
             if not _agent_category_relevant(item, category):
                 continue
             item["agent_ecosystem"] = True
@@ -697,8 +686,11 @@ def agent_ecosystem():
                 existing["topics"] = sorted(set(existing.get("topics") or []) | set(item.get("topics") or []))
                 continue
             by_url[item["url"]] = item
-    return sorted(by_url.values(), key=lambda item: (item.get("score", -1), item.get("updated", ""), item.get("stars", 0)), reverse=True)
-
+    return sorted(
+        by_url.values(),
+        key=lambda item: (item.get("stars", 0), item.get("score", -1), item.get("updated", "")),
+        reverse=True,
+    )
 
 SOURCES = [
     ("New AI projects (created in the last 30 days)", new_ai_repos),
