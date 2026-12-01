@@ -707,7 +707,7 @@ def _security_category_relevant(item, category):
     prohibited_or_noisy = (
         "wifi jammer", "wi-fi jammer", "network jammer", "deauthentication jammer",
         "keylogger", "ransomware", "password harvester", "credential harvester",
-        "download and execute", "game modder", "game modding",
+        "download and execute", "game modder", "game modding", "mod pc games",
     )
     research_only_markers = (
         "based on various machine learning", "kddcup", "nsl-kdd", "unsw-nb15",
