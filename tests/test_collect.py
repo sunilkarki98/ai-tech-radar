@@ -104,6 +104,7 @@ class CollectorHelpersTests(unittest.TestCase):
             ("Network discovery & analysis", "netwatch", "A network protocol analyzer and packet capture utility."),
             ("Wireless & device security", "wifi-audit", "A WiFi security auditing suite for wireless networks."),
             ("Web & API security", "web-audit", "An open-source web application security scanner for HTTP apps."),
+            ("Penetration testing frameworks", "pentest-framework", "An automated penetration testing framework for authorized security assessments."),
             ("Vulnerability assessment", "vuln-scan", "A vulnerability scanner for network and application assets."),
             ("Code & dependency security", "code-audit", "Static application security testing and secret scanning for code."),
             ("Cloud & container security", "cloud-guard", "Cloud security posture and Kubernetes misconfiguration scanner."),
@@ -119,11 +120,11 @@ class CollectorHelpersTests(unittest.TestCase):
 
         mocked_repos.side_effect = [
             [repo(name, description) for _, name, description in categories],
-            [], [], [], [], [], [], [], [], [], [],
+            [], [], [], [], [], [], [], [], [], [], [],
         ]
         results = security_tools()
-        self.assertEqual(len(results), 9)
-        self.assertEqual(mocked_repos.call_count, 11)
+        self.assertEqual(len(results), 10)
+        self.assertEqual(mocked_repos.call_count, 12)
         self.assertEqual({item["security_type"] for item in results}, {category for category, _, _ in categories})
         self.assertTrue(all(item["security_ecosystem"] for item in results))
 
@@ -138,10 +139,16 @@ class CollectorHelpersTests(unittest.TestCase):
             "description": "A comprehensive list of OSINT tools and resources.",
             "topics": ["osint"],
         }, "Recon & OSINT"))
+        self.assertFalse(_security_category_relevant({
+            "title": "The-Art-of-Hacking/h4cker",
+            "description": "A collection of learning resources, tutorials and tools.",
+            "topics": ["cybersecurity"],
+        }, "Recon & OSINT"))
 
         representative_tools = [
             ("Wireless & device security", {"title": "aircrack-ng", "description": "WiFi security auditing suite.", "topics": []}),
             ("Web & API security", {"title": "zaproxy", "description": "An integrated penetration testing tool for finding vulnerabilities in web applications.", "topics": []}),
+            ("Penetration testing frameworks", {"title": "metasploit-framework", "description": "A penetration testing framework for offensive security assessments.", "topics": []}),
             ("Network discovery & analysis", {"title": "nmap", "description": "A utility for network discovery and security auditing.", "topics": []}),
             ("Digital forensics & reverse engineering", {"title": "ghidra", "description": "A software reverse engineering framework with disassembly and decompilation.", "topics": []}),
         ]
