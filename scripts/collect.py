@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Collect public AI/developer discoveries without paid APIs or API keys."""
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import html
@@ -9,6 +11,7 @@ import json
 import math
 import os
 import re
+import time
 
 UTC = timezone.utc
 NOW = datetime.now(UTC)
@@ -18,10 +21,75 @@ if os.environ.get("GITHUB_TOKEN"):
 TIMEOUT = 20
 
 
+MAX_ATTEMPTS = 3
+RETRYABLE_HTTP_STATUS = {429, 500, 502, 503, 504}
+
+
+def retry_delay(attempt, headers=None):
+    """Calculate a bounded retry delay, honoring Retry-After and rate-limit reset."""
+    headers = headers or {}
+    retry_after = headers.get("Retry-After")
+    if retry_after:
+        try:
+            return min(15.0, max(0.0, float(retry_after)))
+        except (TypeError, ValueError):
+            try:
+                retry_at = parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=UTC)
+                return min(15.0, max(0.0, (retry_at - datetime.now(UTC)).total_seconds()))
+            except (TypeError, ValueError, OverflowError):
+                pass
+
+    reset_at = headers.get("X-RateLimit-Reset")
+    if reset_at:
+        try:
+            return min(15.0, max(0.0, float(reset_at) - datetime.now(UTC).timestamp()))
+        except (TypeError, ValueError):
+            pass
+    return min(2 ** attempt, 8)
+
+
 def get_json(url):
-    req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=TIMEOUT) as response:
-        return json.loads(response.read().decode("utf-8"))
+    """Fetch JSON with bounded retries for temporary network/API failures."""
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            req = Request(url, headers=HEADERS)
+            with urlopen(req, timeout=TIMEOUT) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            rate_limited = (
+                exc.code == 403
+                and exc.headers
+                and exc.headers.get("X-RateLimit-Remaining") == "0"
+            )
+            if (exc.code not in RETRYABLE_HTTP_STATUS and not rate_limited) or attempt == MAX_ATTEMPTS - 1:
+                raise
+            time.sleep(retry_delay(attempt, exc.headers))
+        except (URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError):
+            if attempt == MAX_ATTEMPTS - 1:
+                raise
+            time.sleep(retry_delay(attempt))
+    raise RuntimeError("Request failed without returning a response.")
+
+
+def parse_datetime(value):
+    """Parse an API timestamp safely and normalize it to UTC."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed
+
+
+def safe_int(value, default=0):
+    """Convert untrusted API values to a non-negative integer."""
+    try:
+        return max(0, int(value))
+    except (TypeError, ValueError, OverflowError):
+        return default
 
 
 def clean(value, limit=260):
@@ -30,33 +98,31 @@ def clean(value, limit=260):
     return value[:limit] + ("…" if len(value) > limit else "")
 
 
-def repo_signal_score(item):
-    """Return a transparent 0–90 discovery score and its component breakdown.
+def repo_signal_score(item, now=None):
+    """Return a transparent 0–65 discovery score and its component breakdown.
 
     This is a sorting heuristic, not a measure of software quality, safety, or fit.
     """
-    pushed = item.get("pushed_at")
-    try:
-        days = max(0, (NOW - datetime.fromisoformat(pushed.replace("Z", "+00:00"))).days)
-    except (AttributeError, ValueError):
-        days = 9999
+    current_time = now or NOW
+    pushed = parse_datetime(item.get("pushed_at"))
+    days = max(0, (current_time - pushed).days) if pushed else 9999
 
-    # Recent project activity matters, but old projects are not automatically excluded.
-    activity = 35 if days <= 1 else 28 if days <= 7 else 20 if days <= 30 else 10 if days <= 90 else 4 if days <= 180 else 0
+    # Activity rewards recent work without allowing a single recent commit to decide the ranking.
+    activity = 25 if days <= 1 else 20 if days <= 7 else 14 if days <= 30 else 8 if days <= 90 else 3 if days <= 180 else 0
 
-    stars = max(0, int(item.get("stargazers_count") or 0))
-    forks = max(0, int(item.get("forks_count") or 0))
+    stars = safe_int(item.get("stargazers_count"))
+    forks = safe_int(item.get("forks_count"))
 
-    # Logarithmic values reward adoption without allowing huge repositories to dominate.
-    adoption = min(25, round(math.log10(stars + 1) * 5))
-    fork_activity = min(10, round(math.log10(forks + 1) * 2.5))
+    # Logarithmic adoption and fork signals reduce popularity's dominance.
+    adoption = min(20, round(math.log10(stars + 1) * 3.2))
+    fork_activity = min(10, round(math.log10(forks + 1) * 1.5))
 
-    completeness = 8 if item.get("license") else 0
-    completeness += 6 if item.get("topics") else 0
+    completeness = 4 if item.get("license") else 0
+    completeness += 3 if item.get("topics") else 0
     description = item.get("description") or ""
-    completeness += 6 if len(description.strip()) >= 40 else 0
+    completeness += 3 if len(description.strip()) >= 40 else 0
 
-    penalty = 30 if item.get("archived") or item.get("disabled") else 0
+    penalty = 25 if item.get("archived") or item.get("disabled") else 0
     score = max(0, activity + adoption + fork_activity + completeness - penalty)
 
     breakdown = {
@@ -67,32 +133,39 @@ def repo_signal_score(item):
         "penalty": penalty,
     }
     signals = [
-        f"activity: {activity}/35",
-        f"star adoption: {adoption}/25",
+        f"activity: {activity}/25",
+        f"star adoption: {adoption}/20",
         f"fork activity: {fork_activity}/10",
-        f"repository completeness: {completeness}/20",
+        f"repository completeness: {completeness}/10",
     ]
     if penalty:
-        signals.append("archived/disabled penalty: -30")
+        signals.append("archived/disabled penalty: -25")
     return score, signals, breakdown
-
 
 def github_repos(query, category, sort="stars", limit=8):
     params = urlencode({"q": query, "sort": sort, "order": "desc", "per_page": limit})
     data = get_json("https://api.github.com/search/repositories?" + params)
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        raise ValueError("GitHub Search API returned an unexpected response.")
+
     results = []
-    for item in data.get("items", []):
+    for item in data["items"]:
+        if not isinstance(item, dict) or not item.get("full_name") or not item.get("html_url"):
+            continue
         created = (item.get("created_at") or "")[:10]
         updated = (item.get("pushed_at") or "")[:10]
+        stars = safe_int(item.get("stargazers_count"))
+        forks = safe_int(item.get("forks_count"))
         score, signals, score_breakdown = repo_signal_score(item)
+        language = item.get("language") or "Not listed"
         results.append({
             "title": item["full_name"], "url": item["html_url"],
             "description": clean(item.get("description")) or "No description provided.",
             "category": category, "score": score, "signals": signals, "score_breakdown": score_breakdown,
-            "stars": item.get("stargazers_count", 0), "forks": item.get("forks_count", 0),
-            "language": item.get("language") or "Not listed",
+            "stars": stars, "forks": forks,
+            "language": language,
             "created": created, "updated": updated,
-            "meta": f"★ {item.get('stargazers_count', 0):,} · {item.get('language') or 'language not listed'} · updated {updated or 'unknown'}",
+            "meta": f"★ {stars:,} · {language} · updated {updated or 'unknown'}",
         })
     return results
 
@@ -111,9 +184,9 @@ def recently_active_ai_repos():
     return github_repos(f"topic:ai pushed:>={since} stars:>20", "Recently active projects", "updated")
 
 
-def rising_ai_repos():
+def recently_active_watchlist():
     since = (NOW - timedelta(days=7)).date().isoformat()
-    return github_repos(f"topic:ai pushed:>={since} stars:>50", "Rising repositories", "stars")
+    return github_repos(f"topic:ai pushed:>={since} stars:>50", "Recently active watchlist", "stars")
 
 
 def hacker_news():
@@ -123,37 +196,50 @@ def hacker_news():
         "query": "AI OR LLM OR agent OR open source", "hitsPerPage": 12,
     })
     data = get_json("https://hn.algolia.com/api/v1/search_by_date?" + params)
+    if not isinstance(data, dict) or not isinstance(data.get("hits"), list):
+        raise ValueError("Hacker News API returned an unexpected response.")
     results = []
-    for item in data.get("hits", []):
-        url = item.get("url") or f"https://news.ycombinator.com/item?id={item.get('objectID')}"
+    for item in data["hits"]:
+        if not isinstance(item, dict) or not item.get("title"):
+            continue
+        url = item.get("url") or (
+            f"https://news.ycombinator.com/item?id={item.get('objectID')}"
+            if item.get("objectID") else None
+        )
+        if not url:
+            continue
+        points = safe_int(item.get("points"))
+        comments = safe_int(item.get("num_comments"))
         results.append({
             "title": clean(item.get("title"), 180), "url": url,
             "description": clean(item.get("story_text") or item.get("title")),
             "category": "Hacker News discussions", "score": None,
-            "meta": f"▲ {item.get('points') or 0} points · {item.get('num_comments') or 0} comments",
-            "points": item.get("points") or 0,
+            "meta": f"▲ {points} points · {comments} comments",
+            "points": points,
         })
     return results
 
 
 def huggingface_spaces():
     data = get_json("https://huggingface.co/api/spaces?" + urlencode({"sort": "likes", "direction": "-1", "limit": 40}))
+    if not isinstance(data, list):
+        raise ValueError("Hugging Face Spaces API returned an unexpected response.")
     cutoff = NOW - timedelta(days=7)
     results = []
     for item in data:
-        try:
-            when = datetime.fromisoformat(item["lastModified"].replace("Z", "+00:00"))
-        except (KeyError, AttributeError, ValueError):
+        if not isinstance(item, dict) or not item.get("id"):
             continue
-        if when < cutoff:
+        when = parse_datetime(item.get("lastModified"))
+        if not when or when < cutoff:
             continue
-        ident = item.get("id", "")
+        ident = item["id"]
+        likes = safe_int(item.get("likes"))
         results.append({
             "title": ident, "url": "https://huggingface.co/spaces/" + ident,
             "description": "Recently updated Hugging Face Space. Open the demo to inspect what it does.",
             "category": "Hugging Face demos", "score": None,
-            "meta": f"♥ {item.get('likes', 0):,} likes · updated {when.date().isoformat()}",
-            "likes": item.get("likes", 0), "updated": when.date().isoformat(),
+            "meta": f"♥ {likes:,} likes · updated {when.date().isoformat()}",
+            "likes": likes, "updated": when.date().isoformat(),
         })
         if len(results) == 10:
             break
@@ -164,7 +250,7 @@ SOURCES = [
     ("New AI projects (created in the last 30 days)", new_ai_repos),
     ("Established AI projects (1,000+ stars)", established_ai_repos),
     ("Recently active AI projects (updated in the last 30 days)", recently_active_ai_repos),
-    ("Rising AI repositories (active in the last 7 days)", rising_ai_repos),
+    ("Recently active watchlist (pushed in the last 7 days)", recently_active_watchlist),
     ("Hacker News discussions", hacker_news),
     ("Hugging Face demos", huggingface_spaces),
 ]
@@ -176,44 +262,56 @@ def main():
         f"# AI Tech Radar — {date}", "",
         f"> Automatically collected at {NOW.strftime('%H:%M UTC')}. These are discovery leads, not endorsements. Open the source before sharing or relying on a claim.",
         "",
-        "> **Radar signal score (0–90)** combines recent activity (35), star adoption (25), fork activity (10), and repository completeness (20), with a 30-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.",
+        "> **Radar signal score (0–65)** combines recent activity (25), star adoption (20), fork activity (10), and repository completeness (10), with a 25-point penalty for archived or disabled repositories. The score is a sorting heuristic—not a quality, safety, or usefulness rating.",
         "",
     ]
-    total = 0
     failures = []
-    seen_urls = set()
     json_sections = []
-    all_items = []
+    unique_items = {}
 
-    for heading, collector in SOURCES:
+    for heading, source_collector in SOURCES:
         sections.extend([f"## {heading}", ""])
         category_items = []
         try:
-            items = collector()
+            items = source_collector()
             for item in items:
-                if item["url"] in seen_urls:
+                if not isinstance(item, dict) or not item.get("url") or not item.get("title"):
                     continue
-                seen_urls.add(item["url"])
                 category_items.append(item)
-            category_items.sort(key=lambda x: (x.get("score") if x.get("score") is not None else -1, x.get("stars", x.get("points", x.get("likes", 0)))), reverse=True)
+                existing = unique_items.get(item["url"])
+                if existing is None:
+                    unique_items[item["url"]] = item
+                else:
+                    categories = existing.setdefault("categories", [existing.get("category")])
+                    if item.get("category") not in categories:
+                        categories.append(item.get("category"))
+
+            category_items.sort(
+                key=lambda x: (
+                    x.get("score") if x.get("score") is not None else -1,
+                    safe_int(x.get("stars", x.get("points", x.get("likes", 0)))),
+                ),
+                reverse=True,
+            )
             if not category_items:
-                sections.extend(["_No new matching items found in this category._", ""])
+                sections.extend(["_No matching items found in this category._", ""])
             for item in category_items:
                 sections.append(f"### [{item['title']}]({item['url']})")
                 if item.get("score") is not None:
-                    sections.append(f"*Signal score {item['score']}/90 · {item['meta']}*")
+                    sections.append(f"*Signal score {item['score']}/65 · {item['meta']}*")
                     sections.append(item["description"])
                     sections.append("Signals: " + " · ".join(item.get("signals", [])))
                 else:
                     sections.append(f"*{item.get('meta', '')}*")
                     sections.append(item.get("description", ""))
                 sections.append("")
-                total += 1
-                all_items.append(item)
         except Exception as exc:
             failures.append(f"{heading}: {type(exc).__name__}: {exc}")
             sections.extend([f"_Source unavailable in this run: {type(exc).__name__}._", ""])
         json_sections.append({"name": heading, "items": category_items})
+
+    all_items = list(unique_items.values())
+    total = len(all_items)
 
     ranked_repos = sorted(
         (item for item in all_items if item.get("score") is not None),
@@ -225,16 +323,16 @@ def main():
         for rank, item in enumerate(ranked_repos[:10], start=1):
             sections.append(
                 f"{rank}. [{item['title']}]({item['url']}) — "
-                f"**{item['score']}/90** · {item.get('stars', 0):,} stars"
+                f"**{item['score']}/65** · {item.get('stars', 0):,} stars"
             )
         sections.append("")
 
     sections.extend([
         "---", "", f"**Collected:** {total} unique items · **Sources unavailable:** {len(failures)}", "",
-        "## How to turn a find into useful content",
-        "1. Open the original link and verify the feature yourself.",
-        "2. Try it or inspect its code; record one real use case and one limitation.",
-        "3. Make a short faceless explainer: problem → demo → who benefits → honest takeaway.", "",
+        "## How to evaluate a discovery",
+        "1. Developers: inspect the documentation, license, maintenance, and integration fit.",
+        "2. Founders: investigate the underlying problem, alternatives, and evidence of demand.",
+        "3. Creators: verify the original claims and test the tool before planning a tutorial or explainer.", "",
         "Sources: [GitHub Search API](https://docs.github.com/en/rest/search/search), [Hacker News Algolia API](https://hn.algolia.com/api), [Hugging Face Hub API](https://huggingface.co/docs/hub/api).", "",
     ])
     output = Path("reports")
@@ -242,7 +340,7 @@ def main():
     report = "\n".join(sections)
     payload = {
         "date": date, "collected_at": NOW.isoformat(), "total": total,
-        "sources_unavailable": failures, "score_max": 90, "top_discoveries": ranked_repos[:10], "score_note": "Signal score 0–90 combines activity (35), star adoption (25), fork activity (10), and repository completeness (20), less an archived/disabled penalty (30). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
+        "sources_unavailable": failures, "score_max": 65, "top_discoveries": ranked_repos[:10], "score_note": "Signal score 0–65 combines activity (25), star adoption (20), fork activity (10), and repository completeness (10), less an archived/disabled penalty (25). It is a discovery sorting heuristic, not a quality, safety, or usefulness rating.",
         "sections": json_sections, "items": all_items,
     }
     (output / f"{date}.md").write_text(report, encoding="utf-8")
