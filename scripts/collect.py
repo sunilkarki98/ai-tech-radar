@@ -718,8 +718,10 @@ def main():
             item["readme_summary"] = summary
         item["audience_evidence"] = build_audience_evidence(item)
 
-    # Release history is an optional second-stage evidence lookup.
-    for item in ranked_repos[:15]:
+    # Release history supports the personal watchlist update feed.
+    # The daily workflow uses an authenticated GitHub token, so cover the
+    # leading 30 repositories while keeping optional lookups bounded.
+    for item in ranked_repos[:30]:
         item.update(github_latest_release(item.get("title")))
         item["audience_evidence"] = build_audience_evidence(item)
 

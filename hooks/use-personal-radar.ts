@@ -2,6 +2,11 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type { RadarItem } from "@/types/radar";
+import {
+  detectSavedProjectUpdates,
+  isSavedProjectUpdate,
+  type SavedProjectUpdate,
+} from "@/lib/personal-radar-updates";
 
 const STORAGE_KEY = "ai-tech-radar:personal:v1";
 
@@ -63,6 +68,7 @@ export interface PersonalRadarState {
   interests: RadarInterestId[];
   savedItems: RadarItem[];
   newItems: RadarItem[];
+  savedProjectUpdates: SavedProjectUpdate[];
   seenItemUrls: string[];
   lastVisitAt: string | null;
 }
@@ -77,6 +83,7 @@ const EMPTY_PROFILE: PersonalRadarState = {
   interests: [],
   savedItems: [],
   newItems: [],
+  savedProjectUpdates: [],
   seenItemUrls: [],
   lastVisitAt: null,
 };
@@ -156,6 +163,9 @@ function readStoredProfile(): PersonalRadarState | null {
         : [],
       newItems: Array.isArray(stored.newItems)
         ? uniqueItems(stored.newItems.filter(isRadarItem))
+        : [],
+      savedProjectUpdates: Array.isArray(stored.savedProjectUpdates)
+        ? stored.savedProjectUpdates.filter(isSavedProjectUpdate)
         : [],
       seenItemUrls: Array.isArray(stored.seenItemUrls)
         ? [...new Set(stored.seenItemUrls.filter((url): url is string => typeof url === "string"))]
@@ -252,18 +262,37 @@ export function usePersonalRadar(items: RadarItem[]) {
       if (!previouslySeen.has(item.url)) alreadyNew.set(item.url, item);
     }
 
-    // Keep saved/new cards useful when a project is still in the latest report.
+    // Compare saved project snapshots before replacing them with current metadata.
+    // This is how the watchlist can report changes without treating every star
+    // increase or metadata edit as an important update.
+    const savedProjectUpdates = new Map(
+      stored.savedProjectUpdates.map((update) => [update.id, update]),
+    );
+    for (const savedItem of stored.savedItems) {
+      const currentItem = currentByUrl.get(savedItem.url);
+      if (!currentItem) continue;
+      for (const update of detectSavedProjectUpdates(savedItem, currentItem)) {
+        if (!savedProjectUpdates.has(update.id)) {
+          savedProjectUpdates.set(update.id, update);
+        }
+      }
+    }
+
     const savedItems = uniqueItems(
       stored.savedItems.map((item) => currentByUrl.get(item.url) ?? item),
     );
     const newItems = uniqueItems(
       [...alreadyNew.values()].map((item) => currentByUrl.get(item.url) ?? item),
     );
+    const orderedSavedUpdates = [...savedProjectUpdates.values()]
+      .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+      .slice(0, 100);
 
     const next: PersonalRadarState = {
       ...stored,
       savedItems,
       newItems,
+      savedProjectUpdates: orderedSavedUpdates,
       seenItemUrls: [...new Set([...stored.seenItemUrls, ...items.map((item) => item.url)])],
       lastVisitAt: now,
     };
@@ -286,12 +315,26 @@ export function usePersonalRadar(items: RadarItem[]) {
       const savedItems = exists
         ? profile.savedItems.filter((saved) => saved.url !== item.url)
         : [item, ...profile.savedItems];
-      return { ...profile, savedItems };
+      const savedProjectUpdates = exists
+        ? profile.savedProjectUpdates.filter((update) => update.item.url !== item.url)
+        : profile.savedProjectUpdates;
+      return { ...profile, savedItems, savedProjectUpdates };
     });
   }, []);
 
   const markNewItemsReviewed = useCallback(() => {
     updateProfile((profile) => ({ ...profile, newItems: [] }));
+  }, []);
+
+  const markSavedUpdateReviewed = useCallback((id: string) => {
+    updateProfile((profile) => ({
+      ...profile,
+      savedProjectUpdates: profile.savedProjectUpdates.filter((update) => update.id !== id),
+    }));
+  }, []);
+
+  const markSavedUpdatesReviewed = useCallback(() => {
+    updateProfile((profile) => ({ ...profile, savedProjectUpdates: [] }));
   }, []);
 
   return {
@@ -301,5 +344,7 @@ export function usePersonalRadar(items: RadarItem[]) {
     saveInterests,
     toggleSaved,
     markNewItemsReviewed,
+    markSavedUpdateReviewed,
+    markSavedUpdatesReviewed,
   };
 }

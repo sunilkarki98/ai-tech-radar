@@ -130,6 +130,16 @@ GitHub repository entries receive a **0–65 discovery sorting score**:
 
 The score is a bounded heuristic to prioritize inspection. It is **not** a software quality, safety, security, market-potential, or usefulness rating. Hacker News and Hugging Face entries use their available engagement metadata and are not assigned the GitHub repository score.
 
+### Personal Radar and watchlist
+
+The discovery workspace includes browser-local personal views:
+- **For you:** match discoveries against selected topic interests.
+- **New projects:** keep newly discovered repository and demo entries for review.
+- **Project updates:** compare saved GitHub project snapshots and surface a newer published release (when release metadata is available) or a newer `pushed_at` timestamp.
+- **Saved:** keep a browser-local project shortlist.
+
+Personal preferences and saved snapshots are stored in the current browser's local storage. They are not synced across devices and are not sent to a personal account. The first visit creates a baseline instead of marking the entire existing feed as new. Star-count and generic metadata changes are deliberately excluded from the project update feed to reduce noise. Release metadata is collected for the top 30 ranked GitHub repositories per run; repository activity comparisons use GitHub's push timestamp.
+
 ## Search visibility and analytics
 
 The public site includes a technical SEO baseline:
