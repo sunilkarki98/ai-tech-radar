@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { detectSavedProjectUpdates, isSavedProjectUpdate } from "../lib/personal-radar-updates.ts";
+
+const previousItem = {
+  title: "example/tool",
+  url: "https://github.com/example/tool",
+  category: "Established AI projects",
+  description: "An example developer tool.",
+  stars: 100,
+  forks: 20,
+  updated: "2026-11-20T09:00:00Z",
+  pushed_at: "2026-11-18T12:00:00Z",
+  latest_release_tag: "v1.0.0",
+  latest_release_published_at: "2026-11-10T10:00:00Z",
+  latest_release_url: "https://github.com/example/tool/releases/tag/v1.0.0",
+  release_lookup_status: "found",
+};
+
+test("detects a newer published release", () => {
+  const current = {
+    ...previousItem,
+    latest_release_tag: "v1.1.0",
+    latest_release_published_at: "2026-11-25T10:00:00Z",
+    latest_release_url: "https://github.com/example/tool/releases/tag/v1.1.0",
+  };
+
+  const updates = detectSavedProjectUpdates(previousItem, current);
+  assert.equal(updates.length, 1);
+  assert.equal(updates[0].kind, "release");
+  assert.equal(updates[0].message, "Published a new release: v1.1.0.");
+  assert.equal(updates[0].linkUrl, current.latest_release_url);
+});
+
+test("detects newer Git push activity without claiming a release", () => {
+  const current = {
+    ...previousItem,
+    pushed_at: "2026-11-29T14:30:00Z",
+  };
+
+  const updates = detectSavedProjectUpdates(previousItem, current);
+  assert.equal(updates.length, 1);
+  assert.equal(updates[0].kind, "activity");
+  assert.match(updates[0].message, /2026-11-29/);
+});
+
+test("does not report star counts, descriptions or generic metadata edits", () => {
+  const current = {
+    ...previousItem,
+    stars: 500,
+    description: "A changed repository description.",
+    updated: "2026-11-30T09:00:00Z",
+  };
+
+  assert.deepEqual(detectSavedProjectUpdates(previousItem, current), []);
+});
+
+test("does not report a release unless the source confirms a published release", () => {
+  const current = {
+    ...previousItem,
+    latest_release_tag: "v1.1.0",
+    latest_release_published_at: "2026-11-25T10:00:00Z",
+    release_lookup_status: "unavailable",
+  };
+
+  assert.deepEqual(detectSavedProjectUpdates(previousItem, current), []);
+});
+
+test("does not report a release whose published date has not advanced", () => {
+  const current = {
+    ...previousItem,
+    latest_release_tag: "v1.1.0",
+    latest_release_published_at: "2026-11-10T10:00:00Z",
+  };
+
+  assert.deepEqual(detectSavedProjectUpdates(previousItem, current), []);
+});
+
+test("does not compare different repositories", () => {
+  const current = {
+    ...previousItem,
+    url: "https://github.com/another/tool",
+    latest_release_tag: "v2.0.0",
+  };
+
+  assert.deepEqual(detectSavedProjectUpdates(previousItem, current), []);
+});
+
+test("validates saved update records read from browser storage", () => {
+  const update = {
+    id: "https://github.com/example/tool::release::v1.1.0",
+    kind: "release",
+    item: previousItem,
+    message: "Published a new release: v1.1.0.",
+    occurredAt: "2026-11-25T10:00:00Z",
+    linkUrl: "https://github.com/example/tool/releases/tag/v1.1.0",
+  };
+
+  assert.equal(isSavedProjectUpdate(update), true);
+  assert.equal(isSavedProjectUpdate({ ...update, kind: "unknown" }), false);
+  assert.equal(isSavedProjectUpdate({ ...update, item: null }), false);
+});
