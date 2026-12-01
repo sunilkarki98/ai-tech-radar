@@ -173,6 +173,8 @@ export function DiscoveryCard({
             ? `Release ${item.latest_release_age_days} days ago`
             : isHuggingFace
               ? "Open and test the demo"
+              : item.security_ecosystem
+              ? "Authorized testing only"
               : isHackerNews
                 ? "Read the discussion"
                 : "Inspect before adopting"}
