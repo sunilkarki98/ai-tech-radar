@@ -232,7 +232,7 @@ export function ToolsDirectory({ report }: { report: ToolDiscoveryReport | null 
                         </span>
                       </div>
                       <h2>
-                        <Link href={"/tools/" + getProjectSlug(tool.name)}>{tool.name}</Link>
+                        <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>{tool.name}</Link>
                       </h2>
                       <p className="tool-card-description">{tool.description}</p>
                       <div className="tool-card-signals">
@@ -264,7 +264,7 @@ export function ToolsDirectory({ report }: { report: ToolDiscoveryReport | null 
                           <span className="tool-source-label">{sourceLabel(tool)}</span>
                         </span>
                         <div className="tool-card-actions">
-                          <Link href={"/tools/" + getProjectSlug(tool.name)}>Details</Link>
+                          <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>Details</Link>
                           <a href={externalSourceUrl(tool)} target="_blank" rel="noreferrer" aria-label={"Open source for " + tool.name}>
                             <ArrowUpRight size={14} aria-hidden="true" />
                           </a>
