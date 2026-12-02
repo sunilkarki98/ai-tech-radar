@@ -40,6 +40,7 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
     !Array.isArray(value.categories) ||
     !value.categories.every((entry) => typeof entry === "string") ||
     !Array.isArray(value.discovery_sources) ||
+    value.discovery_sources.length === 0 ||
     !value.discovery_sources.every(isDiscoverySource) ||
     !isRecord(value.verification) ||
     value.verification.status !== "verified" ||
@@ -56,7 +57,28 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
     return false;
   }
 
-  if (value.signals !== undefined && !isRecord(value.signals)) return false;
+  if (value.signals !== undefined) {
+    if (!isRecord(value.signals)) return false;
+    if (
+      ["stars", "forks", "points", "comments"].some(
+        (key) => value.signals && value.signals[key] !== undefined && typeof value.signals[key] !== "number",
+      ) ||
+      (value.signals.updated_at !== undefined && typeof value.signals.updated_at !== "string") ||
+      (value.signals.topics !== undefined &&
+        (!Array.isArray(value.signals.topics) ||
+          !value.signals.topics.every((topic) => typeof topic === "string")))
+    ) {
+      return false;
+    }
+  }
+
+  for (const dateField of ["published_at", "repository_created_at"]) {
+    const dateValue = value[dateField];
+    if (dateValue !== undefined && dateValue !== null && typeof dateValue !== "string") {
+      return false;
+    }
+  }
+
   return true;
 }
 
