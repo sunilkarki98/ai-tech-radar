@@ -33,10 +33,8 @@ export async function generateMetadata({ params }: DiscoveredToolPageProps): Pro
 
 export default async function DiscoveredToolPage({ params }: DiscoveredToolPageProps) {
   const { slug } = await params;
-  const [tool, report] = await Promise.all([
-    findDiscoveredTool(slug),
-    getToolsReport(),
-  ]);
+  const report = await getToolsReport();
+  const tool = report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
 
   if (!tool) notFound();
 
