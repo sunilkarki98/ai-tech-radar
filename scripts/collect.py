@@ -1071,7 +1071,12 @@ def security_tools():
     selected = []
     for category_items in by_category.values():
         category_items.sort(
-            key=lambda item: (security_maintenance_rank(item), item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
+            key=lambda item: (
+                security_maintenance_rank(item),
+                -item.get("score", -1),
+                -item.get("stars", 0),
+                item.get("updated", ""),
+            ),
         )
         selected.extend(category_items[:8])
     return sorted(
