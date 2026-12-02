@@ -104,6 +104,8 @@ export interface RadarItem {
   security_ecosystem?: boolean;
   security_type?: string;
   security_types?: string[];
+  maintenance_status?: "Recently active" | "Low recent activity" | "Stale (1y+)" | "Unknown" | "Archived";
+  maintenance_days?: number | null;
   duplicate_review?: DuplicateReview;
 }
 
