@@ -498,6 +498,10 @@ documented in the full README for users who want to explore them.
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["title"], "example/tiny-llm")
         self.assertIn("inference", result[0]["ai_relevance_evidence"])
+        summary = result[0]["ai_relevance_filter_summary"]
+        self.assertEqual(summary["candidates_checked"], 2)
+        self.assertEqual(summary["rejected_candidates"], 1)
+        self.assertIn("No concrete AI capability found", next(iter(summary["rejection_reasons"])))
 
     @patch("scripts.collect.get_json")
     def test_emerging_ai_query_includes_small_repositories(self, mocked_get_json):
@@ -555,6 +559,82 @@ documented in the full README for users who want to explore them.
         self.assertEqual(result[0]["tags"], ["text-generation", "agents"])
         self.assertEqual(result[0]["license"], "apache-2.0")
         self.assertEqual(result[0]["description"], "A language model demo.")
+
+
+    def test_ai_relevance_explains_recruitment_false_positives(self):
+        from scripts.collect import ai_repo_relevance_decision
+
+        listing = {
+            "full_name": "example/New-Grad-Data-Science-Jobs-2027",
+            "description": "2027 entry-level data science and machine learning jobs.",
+            "topics": ["ai", "machine-learning", "data-science"],
+        }
+        relevant, evidence, reason = ai_repo_relevance_decision(listing)
+        self.assertFalse(relevant)
+        self.assertEqual(evidence, [])
+        self.assertIn("Recruitment", reason)
+
+    def test_ai_relevance_explains_missing_capability(self):
+        from scripts.collect import ai_repo_relevance_decision
+
+        irrelevant = {
+            "full_name": "example/ai-community",
+            "description": "A community website for people interested in technology.",
+            "topics": ["ai"],
+        }
+        relevant, evidence, reason = ai_repo_relevance_decision(irrelevant)
+        self.assertFalse(relevant)
+        self.assertEqual(evidence, [])
+        self.assertIn("No concrete AI capability", reason)
+
+    def test_duplicate_review_flags_near_identical_repositories_without_removing_them(self):
+        from scripts.collect import find_duplicate_groups
+
+        description = (
+            "A chain region scanner that finds proxy configurations for Google AI Studio "
+            "and Gemini across Windows macOS Linux and Android platforms."
+        )
+        first = {"title": "owner/Gemini-Config-Checker", "description": description, "url": "https://github.com/owner/Gemini-Config-Checker"}
+        second = {"title": "another-owner/Gemini-Config-Checker-", "description": description, "url": "https://github.com/another-owner/Gemini-Config-Checker-"}
+        unrelated = {"title": "owner/local-llm-runtime", "description": "A local inference runtime for quantized language models on CPU devices.", "url": "https://github.com/owner/local-llm-runtime"}
+
+        groups = find_duplicate_groups([first, second, unrelated])
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(len(groups[0]["repositories"]), 2)
+        self.assertIn("duplicate_review", first)
+        self.assertIn("duplicate_review", second)
+        self.assertNotIn("duplicate_review", unrelated)
+        self.assertEqual(len([first, second, unrelated]), 3)
+
+    def test_duplicate_review_does_not_flag_same_name_with_different_purpose(self):
+        from scripts.collect import find_duplicate_groups
+
+        first = {
+            "title": "owner/agent-toolkit",
+            "description": "A toolkit for building and evaluating autonomous AI agents with reproducible benchmarks.",
+        }
+        second = {
+            "title": "other/agent-toolkit",
+            "description": "A collection of reusable browser automation utilities for frontend testing and QA workflows.",
+        }
+        self.assertEqual(find_duplicate_groups([first, second]), [])
+        self.assertNotIn("duplicate_review", first)
+        self.assertNotIn("duplicate_review", second)
+
+    def test_duplicate_review_keeps_forks_visible_for_human_review(self):
+        from scripts.collect import find_duplicate_groups
+
+        description = (
+            "A local language model inference server with OpenAI-compatible endpoints "
+            "for running quantized models on ordinary CPU hardware."
+        )
+        original = {"title": "owner/local-llm-server", "description": description, "is_fork": False}
+        fork = {"title": "contributor/local-llm-server", "description": description, "is_fork": True}
+        groups = find_duplicate_groups([original, fork])
+        self.assertEqual(len(groups), 1)
+        self.assertIn("duplicate_review", fork)
+        self.assertIn("duplicate_review", original)
+
 
 
 if __name__ == "__main__":
