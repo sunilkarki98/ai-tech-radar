@@ -22,6 +22,11 @@ export function getCategoryTone(category: string): CategoryTone {
     value.includes("threat detection") || value.includes("vulnerability assessment")
   ) return "security";
   if (value.includes("agent") || value.includes("mcp")) return "agent";
+  if (value.includes("model apis") || value.includes("inference")) return "established";
+  if (value.includes("speech & audio") || value.includes("speech")) return "demo";
+  if (value.includes("generative media")) return "discussion";
+  if (value.includes("automation & integrations")) return "active";
+  if (value.includes("developer tools & infrastructure")) return "new";
   if (value.includes("hacker news")) return "discussion";
   if (value.includes("hugging face")) return "demo";
   if (value.includes("emerging")) return "emerging";
