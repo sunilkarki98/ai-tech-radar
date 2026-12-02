@@ -644,7 +644,7 @@ documented in the full README for users who want to explore them.
         cases = [
             ({"pushed_at": "2026-11-30T00:00:00Z"}, ("Recently active", 2)),
             ({"pushed_at": "2026-06-01T00:00:00Z"}, ("Low recent activity", 184)),
-            ({"pushed_at": "2025-01-01T00:00:00Z"}, ("Stale (1y+)", 335)),
+            ({"pushed_at": "2025-01-01T00:00:00Z"}, ("Stale (1y+)", 700)),
             ({"pushed_at": None}, ("Unknown", None)),
             ({"pushed_at": "2026-12-01T00:00:00Z", "archived": True}, ("Archived", None)),
             ({"pushed_at": "2026-12-01T00:00:00Z", "disabled": True}, ("Archived", None)),
