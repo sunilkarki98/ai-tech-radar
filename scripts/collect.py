@@ -434,13 +434,20 @@ def repo_signal_score(item, now=None):
     return score, signals, breakdown
 
 AI_RELEVANCE_CAPABILITIES = (
-    "agent", "llm", "large language model", "inference", "fine-tun",
+    # Require an AI-specific capability in the repository name or description.
+    # Generic terms such as "agent", "benchmark", "dataset", "GPU", or "CUDA"
+    # are intentionally excluded because they create unrelated topic matches.
+    "llm", "large language model", "language model", "inference", "fine-tun",
     "model training", "machine learning", "deep learning", "neural network",
-    "transformer", "embedding", "vector search", "retrieval augmented",
-    "rag", "prompt", "tokenizer", "computer vision", "image generation",
-    "text generation", "speech recognition", "text to speech", "multimodal",
-    "model evaluation", "benchmark", "dataset", "gpu", "cuda", "mcp",
-    "generative ai", "ai assistant", "ai-powered", "ai powered",
+    "transformer", "embedding", "vector search", "retrieval augmented", "rag",
+    "prompt", "tokenizer", "computer vision", "image generation", "text generation",
+    "speech recognition", "text to speech", "multimodal", "model evaluation",
+    "generative ai", "ai assistant", "ai-powered", "ai powered", "ai agent",
+    "ai agents", "agentic", "agent framework", "agent runtime", "coding agent",
+    "claude code", "codex", "gemini cli", "copilot", "mcp",
+    "model context protocol", "ai mentor", "ai workspace", "ai office",
+    "ai automation", "ai workflow", "model serving", "llm benchmark",
+    "ai benchmark", "ai dataset", "training dataset",
 )
 
 
@@ -449,10 +456,12 @@ def ai_repo_relevance_decision(item):
     title = str(item.get("full_name") or item.get("title") or "")
     description = str(item.get("description") or "")
     topics = item.get("topics") if isinstance(item.get("topics"), list) else []
-    text = " ".join([title, description, " ".join(str(topic) for topic in topics)]).casefold()
+    # Topics help explain an already relevant project, but cannot establish
+    # relevance on their own: broad labels like "ai" and "agent" are noisy.
+    text = " ".join([title, description]).casefold()
     matched = [term for term in AI_RELEVANCE_CAPABILITIES if term in text]
     if not matched:
-        return False, [], "No concrete AI capability found in repository name, description, or topics."
+        return False, [], "No concrete AI capability found in repository name or description; topics alone are insufficient."
 
     exclusion_patterns = (
         (r"\b(internships?|job boards?|job listings?|job openings?|career opportunities|vacancies)\b",
