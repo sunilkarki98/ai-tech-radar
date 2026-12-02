@@ -36,6 +36,7 @@ GITHUB_QUERIES = (
     '"OpenAI-compatible" in:description',
 )
 HACKER_NEWS_QUERIES = ("AI", "LLM", "agent", "inference", "MCP")
+HUGGING_FACE_FILTERS = ("text-generation", "image-generation", "automatic-speech-recognition", "text-to-speech", "agents", "mcp")
 
 TOOL_EVIDENCE_TERMS = (
     "agent", "mcp", "llm", "inference", "ai api", "sdk", "automation",
@@ -411,6 +412,80 @@ def hacker_news_candidates(now=None):
     return candidates, failures
 
 
+
+def huggingface_space_candidates(now=None):
+    """Discover recent AI Spaces from Hugging Face's public API.
+
+    Task tags are discovery hints only: every Space still needs a concrete
+    capability description and a reachable public page before publication.
+    """
+    current = now or datetime.now(UTC)
+    cutoff = current - timedelta(days=30)
+    candidates = []
+    failures = []
+    seen = set()
+
+    for filter_tag in HUGGING_FACE_FILTERS:
+        params = urlencode({
+            "filter": filter_tag,
+            "sort": "lastModified",
+            "direction": "-1",
+            "limit": 40,
+            "full": "true",
+        })
+        url = "https://huggingface.co/api/spaces?" + params
+        try:
+            data = get_public_json(url)
+            if not isinstance(data, list):
+                raise ValueError("Hugging Face Spaces API returned an unexpected response.")
+            for space in data:
+                if not isinstance(space, dict) or not isinstance(space.get("id"), str):
+                    continue
+                ident = space["id"]
+                if ident in seen or space.get("disabled"):
+                    continue
+                card = space.get("cardData") if isinstance(space.get("cardData"), dict) else {}
+                description = clean(
+                    card.get("short_description") or space.get("description"), 500
+                )
+                if not has_useful_description(description):
+                    continue
+                if not is_tool_candidate(ident, description):
+                    continue
+                modified = space.get("lastModified")
+                try:
+                    modified_at = datetime.fromisoformat(str(modified).replace("Z", "+00:00"))
+                    if modified_at.tzinfo is None:
+                        modified_at = modified_at.replace(tzinfo=UTC)
+                except (TypeError, ValueError):
+                    continue
+                if modified_at < cutoff:
+                    continue
+                tags = space.get("tags") if isinstance(space.get("tags"), list) else []
+                seen.add(ident)
+                page_url = "https://huggingface.co/spaces/" + ident
+                candidates.append({
+                    "name": clean(card.get("title") or ident.rsplit("/", 1)[-1], 120),
+                    "description": description,
+                    "url": page_url,
+                    "source_url": page_url,
+                    "source_type": "huggingface",
+                    "published_at": modified_at.isoformat(),
+                    "signals": {
+                        "likes": safe_int(space.get("likes")),
+                        "updated_at": modified_at.isoformat(),
+                        "topics": [clean(tag, 60) for tag in tags if isinstance(tag, str)][:12],
+                    },
+                    "homepage_needs_verification": True,
+                })
+        except Exception as exc:
+            failures.append(
+                f"Hugging Face Spaces ({filter_tag}): {type(exc).__name__}: {exc}"
+            )
+
+    return candidates, failures
+
+
 def merge_candidates(candidates):
     """Merge repeated source mentions by canonical product URL."""
     merged = {}
@@ -466,9 +541,10 @@ def discover_tools(now=None):
     current = now or datetime.now(UTC)
     github, github_failures = github_candidates(current)
     hacker_news, hn_failures = hacker_news_candidates(current)
-    failures = github_failures + hn_failures
+    huggingface, hf_failures = huggingface_space_candidates(current)
+    failures = github_failures + hn_failures + hf_failures
 
-    combined = merge_candidates(github + hacker_news)
+    combined = merge_candidates(github + hacker_news + huggingface)
     combined.sort(
         key=lambda item: (
             safe_int((item.get("signals") or {}).get("points"))
@@ -487,12 +563,13 @@ def discover_tools(now=None):
         source_types = candidate.get("source_types", [])
         is_github = "github" in source_types
         is_hacker_news = "hacker_news" in source_types
+        is_huggingface = "huggingface" in source_types
         homepage_needs_verification = bool(candidate.get("homepage_needs_verification"))
-        if (is_hacker_news or homepage_needs_verification) and page_checks < MAX_PAGE_VERIFICATIONS:
+        if (is_hacker_news or is_huggingface or homepage_needs_verification) and page_checks < MAX_PAGE_VERIFICATIONS:
             page_checks += 1
             page = verify_product_page(candidate.get("url"))
 
-        if is_hacker_news and page is None and not is_github:
+        if (is_hacker_news or is_huggingface) and page is None and not is_github:
             continue
 
         name = candidate.get("name") or "Unnamed tool"
@@ -504,13 +581,13 @@ def discover_tools(now=None):
             final_url = page.get("url") or candidate["url"]
             verification_method = "public_product_page_http"
             verified_at = page.get("verified_at")
-        elif is_github:
+        elif is_github or is_huggingface:
             github_sources = [
                 source_url for source_url in candidate.get("source_urls", [])
                 if "github.com/" in source_url
             ]
             final_url = github_sources[0] if homepage_needs_verification and github_sources else candidate["url"]
-            verification_method = "github_repository_api"
+            verification_method = "github_repository_api" if is_github else "huggingface_space_api"
             verified_at = current.isoformat()
         else:
             continue
@@ -589,11 +666,12 @@ def discover_tools(now=None):
         "sources": [
             {"name": "GitHub Repository Search API", "status": "available" if not github_failures else "partial"},
             {"name": "Hacker News Algolia Show HN", "status": "available" if not hn_failures else "partial"},
+            {"name": "Hugging Face Spaces API", "status": "available" if not hf_failures else "partial"},
         ],
         "sources_unavailable": failures,
         "verification_note": (
             "Verified means the candidate was returned by a public source API and, "
-            "for Show HN submissions, its public product page was reachable. "
+            "for Show HN submissions and Hugging Face Spaces, the public product page was reachable. "
             "It is not an endorsement or a security audit."
         ),
         "items": items,
