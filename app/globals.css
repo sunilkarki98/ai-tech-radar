@@ -1738,6 +1738,41 @@ h3 {
   color: #92400e !important;
 }
 
+.duplicate-review {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.duplicate-review summary {
+  width: fit-content;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.duplicate-review ul {
+  display: grid;
+  gap: 4px;
+  margin: 7px 0 0;
+  padding-left: 18px;
+}
+
+.duplicate-review a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.duplicate-review a:hover {
+  text-decoration: underline;
+}
+
+.duplicate-review p {
+  margin: 6px 0 0;
+  color: var(--soft);
+  font-size: 12px;
+}
+
 .discovery-card-footer {
   display: flex;
   align-items: center;

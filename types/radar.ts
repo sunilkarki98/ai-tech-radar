@@ -54,6 +54,12 @@ export interface RadarTrendsReport {
   projects: RadarProjectTrend[];
 }
 
+export interface DuplicateReview {
+  group: string;
+  reason: string;
+  related_repositories: string[];
+}
+
 export interface RadarItem {
   title: string;
   url: string;
@@ -98,6 +104,7 @@ export interface RadarItem {
   security_ecosystem?: boolean;
   security_type?: string;
   security_types?: string[];
+  duplicate_review?: DuplicateReview;
 }
 
 export interface RadarSection {

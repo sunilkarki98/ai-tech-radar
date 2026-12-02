@@ -33,6 +33,7 @@ import {
   type RadarInterestId,
 } from "@/hooks/use-personal-radar";
 import { getCategoryTone } from "@/lib/category-theme";
+import { collapsePossibleDuplicates } from "@/lib/duplicate-review";
 import { formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import {
   AGENT_CATEGORY,
@@ -310,7 +311,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return audienceItems
+    const sortedItems = audienceItems
       .filter((item) => {
         const matchesCat = matchesCategory(item, category);
         const matchesAgent =
@@ -324,6 +325,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
         if (sort === "name") return a.title.localeCompare(b.title);
         return sortValue(b, sort, audience) - sortValue(a, sort, audience);
       });
+    return normalizedQuery ? sortedItems : collapsePossibleDuplicates(sortedItems);
   }, [audienceItems, audience, category, agentType, securityType, query, sort]);
 
   const visibleItems = useMemo(
