@@ -1602,6 +1602,27 @@ h3 {
   background: var(--category-accent, var(--muted));
 }
 
+
+.maintenance-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid var(--border-subtle, rgba(128, 128, 128, 0.28));
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--text-secondary, inherit);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.maintenance-recently-active {
+  color: var(--status-success, #247a55);
+  border-color: color-mix(in srgb, var(--status-success, #247a55) 35%, transparent);
+}
+.maintenance-archived,
+.maintenance-stale-1y- {
+  color: var(--text-muted, #777);
+}
 .security-tool-role {
   display: inline-flex;
   align-items: center;
