@@ -230,7 +230,7 @@ class SourceCollectorTests(unittest.TestCase):
         candidates, failures = huggingface_space_candidates(now=NOW)
 
         self.assertEqual(failures, [])
-        self.assertEqual(mocked_get_json.call_count, 6)
+        self.assertEqual(mocked_get_json.call_count, 7)
         self.assertEqual(len(candidates), 1)
         self.assertEqual(candidates[0]["name"], "Speech Recognition Demo")
         self.assertEqual(candidates[0]["source_type"], "huggingface")

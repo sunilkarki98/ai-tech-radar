@@ -36,7 +36,7 @@ GITHUB_QUERIES = (
     '"OpenAI-compatible" in:description',
 )
 HACKER_NEWS_QUERIES = ("AI", "LLM", "agent", "inference", "MCP")
-HUGGING_FACE_FILTERS = ("text-generation", "image-generation", "automatic-speech-recognition", "text-to-speech", "agents", "mcp")
+HUGGING_FACE_FILTERS = ("text-generation", "image-generation", "automatic-speech-recognition", "text-to-speech", "agents", "mcp", "mcp-server")
 
 TOOL_EVIDENCE_TERMS = (
     "agent", "mcp", "llm", "inference", "ai api", "sdk", "automation",
