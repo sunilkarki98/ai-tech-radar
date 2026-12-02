@@ -549,10 +549,11 @@ documented in the full README for users who want to explore them.
 
         result = huggingface_spaces()
         queries = [parse_qs(urlsplit(call.args[0]).query) for call in mocked_get_json.call_args_list]
-        self.assertEqual(len(queries), 6)
+        self.assertEqual(len(queries), 7)
         self.assertEqual({query["filter"][0] for query in queries}, {
             "text-generation", "image-generation", "automatic-speech-recognition",
-            "text-to-speech", "agents", "mcp",
+            "text-to-speech", "text-to-video", "image-to-video",
+            "visual-question-answering",
         })
         self.assertTrue(all(query["sort"] == ["lastModified"] for query in queries))
         self.assertEqual(result[0]["sdk"], "gradio")
@@ -560,6 +561,52 @@ documented in the full README for users who want to explore them.
         self.assertEqual(result[0]["license"], "apache-2.0")
         self.assertEqual(result[0]["description"], "A language model demo.")
 
+
+
+    @patch("scripts.collect.get_json")
+    def test_huggingface_spaces_excludes_mcp_only_and_keeps_concrete_ai_demos(self, mocked_get_json):
+        now = datetime.now(UTC)
+        mocked_get_json.return_value = [
+            {
+                "id": "copytop/hyperliquid-trading-mcp",
+                "lastModified": (now - timedelta(days=1)).isoformat(),
+                "likes": 30,
+                "tags": ["mcp", "crypto", "trading"],
+                "cardData": {"short_description": "MCP server for Hyperliquid trading."},
+                "disabled": False,
+            },
+            {
+                "id": "espnet/spoken-dialogue",
+                "lastModified": (now - timedelta(days=2)).isoformat(),
+                "likes": 10,
+                "tags": ["automatic-speech-recognition", "text-to-speech", "agents"],
+                "cardData": {"short_description": "Speech recognition and synthesis demo."},
+                "disabled": False,
+            },
+            {
+                "id": "demo/video-generation",
+                "lastModified": (now - timedelta(days=3)).isoformat(),
+                "likes": 8,
+                "tags": ["text-to-video"],
+                "cardData": {"short_description": "Generate short videos from text prompts."},
+                "disabled": False,
+            },
+            {
+                "id": "demo/image-generation",
+                "lastModified": (now - timedelta(days=4)).isoformat(),
+                "likes": 5,
+                "tags": ["image-generation"],
+                "cardData": {"short_description": "Generate images from text prompts."},
+                "disabled": False,
+            },
+        ]
+
+        results = huggingface_spaces()
+        ids = {item["title"] for item in results}
+        self.assertNotIn("copytop/hyperliquid-trading-mcp", ids)
+        self.assertIn("espnet/spoken-dialogue", ids)
+        self.assertIn("demo/video-generation", ids)
+        self.assertIn("demo/image-generation", ids)
 
     def test_ai_relevance_explains_recruitment_false_positives(self):
         from scripts.collect import ai_repo_relevance_decision
