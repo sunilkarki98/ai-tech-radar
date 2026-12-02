@@ -450,6 +450,31 @@ documented in the full README for users who want to explore them.
         self.assertFalse(relevant)
         self.assertEqual(evidence, [])
 
+    def test_ai_repo_relevance_rejects_generic_project_with_ai_topics_only(self):
+        from scripts.collect import ai_repo_relevance_decision
+
+        project = {
+            "full_name": "example/paxeer-monorepo",
+            "description": "A distributed system for payments, code execution, and intent routing.",
+            "topics": ["ai", "ai-agents", "machine-learning", "mcp"],
+        }
+        relevant, evidence, reason = ai_repo_relevance_decision(project)
+        self.assertFalse(relevant)
+        self.assertEqual(evidence, [])
+        self.assertIn("topics alone are insufficient", reason)
+
+    def test_ai_repo_relevance_accepts_explicit_ai_agent_capabilities(self):
+        from scripts.collect import ai_repo_relevance
+
+        project = {
+            "full_name": "example/agent-runtime",
+            "description": "An open agentic runtime for running coding agents in the background.",
+            "topics": ["typescript"],
+        }
+        relevant, evidence = ai_repo_relevance(project)
+        self.assertTrue(relevant)
+        self.assertIn("agentic", evidence)
+
     def test_ai_repo_relevance_accepts_low_star_technical_projects(self):
         from scripts.collect import ai_repo_relevance
 
