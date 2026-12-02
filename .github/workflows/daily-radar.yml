@@ -49,6 +49,10 @@ jobs:
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
 
+      - name: Check direct collector imports
+        working-directory: scripts
+        run: python -c "import discover_tools"
+
   collect:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
