@@ -8,16 +8,20 @@ on:
     branches: [main]
     paths:
       - "scripts/collect.py"
+      - "scripts/discover_tools.py"
       - "scripts/build_trends.py"
       - "tests/test_collect.py"
+      - "tests/test_discover_tools.py"
       - "tests/test_build_trends.py"
       - ".github/workflows/daily-radar.yml"
   pull_request:
     branches: [main]
     paths:
       - "scripts/collect.py"
+      - "scripts/discover_tools.py"
       - "scripts/build_trends.py"
       - "tests/test_collect.py"
+      - "tests/test_discover_tools.py"
       - "tests/test_build_trends.py"
       - ".github/workflows/daily-radar.yml"
 
@@ -65,6 +69,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/collect.py
+
+      - name: Discover developer tools
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/discover_tools.py
 
       - name: Build historical trends
         run: python scripts/build_trends.py
