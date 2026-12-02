@@ -50,7 +50,10 @@ TOOL_EVIDENCE_TERMS = (
 EXCLUSION_TERMS = (
     "job board", "job listing", "internship", "hiring", "resume template",
     "wallpaper", "course", "tutorial", "awesome list", "curated list",
-    "roadmap", "newsletter", "podcast",
+    "roadmap", "newsletter", "podcast", "awesome list", "awesome-list",
+    "awesome reverse-engineered", "provider list", "list of providers",
+    "free proxy list", "proxy list", "exchange rates", "used cars",
+    "rental listings", "architecture pattern", "design pattern",
 )
 BLOCKED_HOSTS = {
     "news.ycombinator.com", "twitter.com", "x.com", "reddit.com",
@@ -214,27 +217,74 @@ def verify_product_page(url):
 
 
 def tool_category(text):
-    """Classify a candidate from explicit capability language in source metadata."""
+    """Classify by the tool's primary capability before broad integration signals."""
     value = str(text or "").casefold()
     if any(term in value for term in (
-        "agent", "mcp", "tool calling", "function calling", "browser use",
+        "speech recognition", "speech synthesis", "text to speech",
+        "voice generation", "voice cloning", "transcription", "audio generation",
     )):
-        return "Agent tools & integrations"
+        return "Speech & audio"
+    if any(term in value for term in (
+        "image generation", "video generation", "generative media",
+        "image editing", "video editing",
+    )):
+        return "Generative media"
     if any(term in value for term in (
         "inference", "model serving", "model api", "llm api", "gateway",
         "router", "embedding", "vector search",
     )):
         return "Model APIs & inference"
     if any(term in value for term in (
-        "image generation", "video generation", "text to speech",
-        "speech generation", "voice generation", "generative media",
+        "agent", "mcp", "tool calling", "function calling", "browser use",
     )):
-        return "Generative media"
+        return "Agent tools & integrations"
     if any(term in value for term in (
         "workflow", "automation", "integration platform",
     )):
         return "Automation & integrations"
     return "Developer tools & infrastructure"
+
+
+GENERIC_PAGE_NAMES = {
+    "github", "gitlab", "your account", "account", "sign in", "log in",
+    "login", "home", "welcome", "not found", "page not found",
+    "access denied", "forbidden", "error", "404",
+}
+
+
+def _is_generic_page_name(value):
+    normalized = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+    return not normalized or normalized in GENERIC_PAGE_NAMES
+
+
+def select_product_name(page, fallback):
+    """Prefer a real site name, then the source title over generic page chrome."""
+    for value in (page.get("site_name"), fallback, page.get("page_title")):
+        candidate = clean(value, 120)
+        if candidate and not _is_generic_page_name(candidate):
+            return candidate
+    return clean(fallback or "Unnamed tool", 120)
+
+
+def has_useful_description(value):
+    """Reject empty metadata and link-only snippets scraped from documentation pages."""
+    candidate = clean(value, 500)
+    without_links = re.sub(r"!?[[^\]]*\]\([^)]*\)", "", candidate).strip()
+    without_urls = re.sub(r"https?://\S+", "", without_links).strip()
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9+._-]*", without_urls)
+    return len(without_urls) >= 35 and len(words) >= 5
+
+
+def candidate_freshness(item):
+    """Use observed activity or an actual launch-post date, never repository creation as discovery."""
+    signals = item.get("signals") or {}
+    dates = [signals.get("updated_at"), item.get("published_at")]
+    dates.extend(
+        source.get("published_at")
+        for source in item.get("discovery_sources", [])
+        if source.get("published_at")
+    )
+    return max((str(value) for value in dates if value), default="")
 
 
 def _contains_phrase(text, phrase):
@@ -297,7 +347,7 @@ def github_candidates(now=None):
                     "url": homepage or repo_url,
                     "source_url": repo_url,
                     "source_type": "github",
-                    "discovered_at": repo.get("created_at") or repo.get("updated_at"),
+                    "repository_created_at": repo.get("created_at"),
                     "signals": {
                         "stars": safe_int(repo.get("stargazers_count")),
                         "forks": safe_int(repo.get("forks_count")),
@@ -349,7 +399,7 @@ def hacker_news_candidates(now=None):
                         if story.get("objectID") else None
                     ),
                     "source_type": "hacker_news",
-                    "discovered_at": story.get("created_at"),
+                    "published_at": story.get("created_at"),
                     "signals": {
                         "points": safe_int(story.get("points")),
                         "comments": safe_int(story.get("num_comments")),
@@ -372,7 +422,8 @@ def merge_candidates(candidates):
         source = {
             "type": candidate.get("source_type"),
             "url": candidate.get("source_url"),
-            "discovered_at": candidate.get("discovered_at"),
+            "published_at": candidate.get("published_at"),
+            "repository_created_at": candidate.get("repository_created_at"),
         }
         if current is None:
             current = {
@@ -423,7 +474,7 @@ def discover_tools(now=None):
             safe_int((item.get("signals") or {}).get("points"))
             + 3 * safe_int((item.get("signals") or {}).get("comments"))
             + safe_int((item.get("signals") or {}).get("stars")),
-            item.get("discovered_at") or "",
+            candidate_freshness(item),
         ),
         reverse=True,
     )
@@ -447,8 +498,9 @@ def discover_tools(now=None):
         name = candidate.get("name") or "Unnamed tool"
         description = candidate.get("description") or ""
         if page:
-            name = page.get("site_name") or page.get("page_title") or name
-            description = page.get("page_description") or description
+            name = select_product_name(page, name)
+            if has_useful_description(page.get("page_description")):
+                description = page["page_description"]
             final_url = page.get("url") or candidate["url"]
             verification_method = "public_product_page_http"
             verified_at = page.get("verified_at")
@@ -469,18 +521,24 @@ def discover_tools(now=None):
                 continue
 
         categories = [tool_category(f"{name} {description}")]
-        discovered_dates = [
-            source.get("discovered_at")
-            for source in candidate.get("discovery_sources", [])
-            if source.get("discovered_at")
+        source_records = candidate.get("discovery_sources", [])
+        published_dates = [
+            source.get("published_at")
+            for source in source_records
+            if source.get("published_at")
         ]
-        published = max(discovered_dates) if discovered_dates else None
+        repository_created_dates = [
+            source.get("repository_created_at")
+            for source in source_records
+            if source.get("repository_created_at")
+        ]
         verified.append({
             "name": clean(name, 120),
             "description": clean(description, 500),
             "url": final_url,
             "categories": categories,
-            "discovered_at": published,
+            "published_at": max(published_dates) if published_dates else None,
+            "repository_created_at": max(repository_created_dates) if repository_created_dates else None,
             "discovery_sources": candidate.get("discovery_sources", []),
             "source_urls": candidate.get("source_urls", []),
             "signals": candidate.get("signals", {}),
@@ -503,11 +561,11 @@ def discover_tools(now=None):
             continue
         merged_sources = list(existing["discovery_sources"])
         seen_sources = {
-            (source.get("type"), source.get("url"), source.get("discovered_at"))
+            (source.get("type"), source.get("url"), source.get("published_at"), source.get("repository_created_at"))
             for source in merged_sources
         }
         for source in item["discovery_sources"]:
-            key = (source.get("type"), source.get("url"), source.get("discovered_at"))
+            key = (source.get("type"), source.get("url"), source.get("published_at"), source.get("repository_created_at"))
             if key not in seen_sources:
                 merged_sources.append(source)
                 seen_sources.add(key)
@@ -520,12 +578,12 @@ def discover_tools(now=None):
             safe_int(item.get("signals", {}).get("points"))
             + 3 * safe_int(item.get("signals", {}).get("comments"))
             + safe_int(item.get("signals", {}).get("stars")),
-            item.get("discovered_at") or "",
+            candidate_freshness(item),
         ),
         reverse=True,
     )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": current.isoformat(),
         "total": len(items),
         "sources": [
