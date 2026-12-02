@@ -982,6 +982,34 @@ def agent_ecosystem():
     )
 
 
+def security_maintenance(item, now=None):
+    """Classify repository maintenance from its latest pushed date, not popularity."""
+    if item.get("archived") or item.get("disabled"):
+        return "Archived", None
+    pushed = parse_datetime(item.get("pushed_at"))
+    if not pushed:
+        return "Unknown", None
+    current_time = now or NOW
+    days = max(0, (current_time - pushed).days)
+    if days <= 90:
+        return "Recently active", days
+    if days <= 365:
+        return "Low recent activity", days
+    return "Stale (1y+)", days
+
+
+def security_maintenance_rank(item):
+    """Order active projects ahead of stale ones without removing any project."""
+    status = item.get("maintenance_status", "Unknown")
+    return {
+        "Recently active": 0,
+        "Low recent activity": 1,
+        "Stale (1y+)": 2,
+        "Unknown": 3,
+        "Archived": 4,
+    }.get(status, 3)
+
+
 def security_tools():
     """Collect security projects from broad topic pools, then classify by purpose."""
     categories = [
@@ -1024,6 +1052,9 @@ def security_tools():
             ]
             if not matches:
                 continue
+            status, maintenance_days = security_maintenance(item)
+            item["maintenance_status"] = status
+            item["maintenance_days"] = maintenance_days
             item["security_ecosystem"] = True
             item["security_type"] = matches[0]
             item["security_types"] = matches
@@ -1040,14 +1071,17 @@ def security_tools():
     selected = []
     for category_items in by_category.values():
         category_items.sort(
-            key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
-            reverse=True,
+            key=lambda item: (
+                security_maintenance_rank(item),
+                -item.get("score", -1),
+                -item.get("stars", 0),
+                item.get("updated", ""),
+            ),
         )
         selected.extend(category_items[:8])
     return sorted(
         selected,
-        key=lambda item: (item.get("score", -1), item.get("stars", 0), item.get("updated", "")),
-        reverse=True,
+        key=lambda item: (security_maintenance_rank(item), -item.get("score", -1), -item.get("stars", 0), item.get("updated", "")),
     )
 
 

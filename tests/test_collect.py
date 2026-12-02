@@ -637,5 +637,37 @@ documented in the full README for users who want to explore them.
 
 
 
+    def test_security_maintenance_status_uses_push_date_and_archive_flag(self):
+        from scripts.collect import security_maintenance
+
+        now = datetime(2026, 12, 2, tzinfo=UTC)
+        cases = [
+            ({"pushed_at": "2026-11-30T00:00:00Z"}, ("Recently active", 2)),
+            ({"pushed_at": "2026-06-01T00:00:00Z"}, ("Low recent activity", 184)),
+            ({"pushed_at": "2025-01-01T00:00:00Z"}, ("Stale (1y+)", 700)),
+            ({"pushed_at": None}, ("Unknown", None)),
+            ({"pushed_at": "2026-12-01T00:00:00Z", "archived": True}, ("Archived", None)),
+            ({"pushed_at": "2026-12-01T00:00:00Z", "disabled": True}, ("Archived", None)),
+        ]
+        for item, expected in cases:
+            with self.subTest(item=item):
+                self.assertEqual(security_maintenance(item, now=now), expected)
+
+    def test_security_maintenance_rank_prioritizes_freshness_without_deleting_items(self):
+        from scripts.collect import security_maintenance_rank
+
+        items = [
+            {"title": "owner/old", "maintenance_status": "Stale (1y+)", "score": 65},
+            {"title": "owner/active", "maintenance_status": "Recently active", "score": 10},
+            {"title": "owner/archived", "maintenance_status": "Archived", "score": 65},
+            {"title": "owner/unknown", "maintenance_status": "Unknown", "score": 20},
+        ]
+        ordered = sorted(items, key=lambda item: (security_maintenance_rank(item), -item["score"]))
+        self.assertEqual([item["title"] for item in ordered], [
+            "owner/active", "owner/old", "owner/unknown", "owner/archived",
+        ])
+        self.assertEqual(len(items), 4)
+
+
 if __name__ == "__main__":
     unittest.main()
