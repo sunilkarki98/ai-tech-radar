@@ -8,7 +8,6 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 import ipaddress
 import json
-import os
 from pathlib import Path
 import re
 import socket
@@ -16,7 +15,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-from scripts.collect import clean, get_json, parse_datetime, safe_int
+from scripts.collect import clean, get_json, safe_int
 
 UTC = timezone.utc
 USER_AGENT = "ai-tech-radar-tool-discovery/1.0"
@@ -218,6 +217,16 @@ def is_tool_candidate(name, description):
     return any(term in text for term in TOOL_EVIDENCE_TERMS)
 
 
+def get_public_json(url):
+    """Fetch a public JSON API without forwarding GitHub credentials to third parties."""
+    request = Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    with urlopen(request, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
 def github_candidates(now=None):
     """Collect repositories from broad capability-based searches, not named products."""
     current = now or datetime.now(UTC)
@@ -290,7 +299,7 @@ def hacker_news_candidates(now=None):
         })
         url = "https://hn.algolia.com/api/v1/search_by_date?" + params
         try:
-            data = get_json(url)
+            data = get_public_json(url)
             if not isinstance(data, dict) or not isinstance(data.get("hits"), list):
                 raise ValueError("Hacker News Algolia API returned an unexpected response.")
             for story in data["hits"]:
