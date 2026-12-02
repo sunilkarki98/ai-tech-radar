@@ -47,6 +47,11 @@ function toolDate(tool: DiscoveredTool) {
   );
 }
 
+function dateRank(value?: string | null) {
+  const parsed = Date.parse(value ?? "");
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
 function sourceLabel(tool: DiscoveredTool) {
   const hasGithub = tool.discovery_sources.some((source) => source.type === "github");
   const hasHackerNews = tool.discovery_sources.some((source) => source.type === "hacker_news");
@@ -92,9 +97,9 @@ export function ToolsDirectory({ report }: { report: ToolDiscoveryReport | null 
 
     return filtered.sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name);
-      if (sort === "updated") return Date.parse(toolDate(b)) - Date.parse(toolDate(a));
+      if (sort === "updated") return dateRank(toolDate(b)) - dateRank(toolDate(a));
       if (sort === "launched") {
-        return Date.parse(b.published_at ?? "") - Date.parse(a.published_at ?? "");
+        return dateRank(b.published_at) - dateRank(a.published_at);
       }
       return signalScore(b) - signalScore(a);
     });
