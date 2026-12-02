@@ -3474,3 +3474,5 @@ h3 {
     text-align: left;
   }
 }
+
+.workspace-sidebar a.sidebar-item { text-decoration: none; }
