@@ -9,12 +9,14 @@ from scripts.discover_tools import (
     PublicRedirectHandler,
     _contains_phrase,
     discover_tools,
+    has_useful_description,
     github_candidates,
     hacker_news_candidates,
     is_public_host,
     is_tool_candidate,
     merge_candidates,
     normalize_url,
+    select_product_name,
     tool_category,
 )
 
@@ -82,13 +84,17 @@ class DiscoveryNormalizationTests(unittest.TestCase):
         self.assertIsNone(redirected)
         mocked_public_host.assert_not_called()
 
-    def test_relevance_gate_rejects_resource_lists(self):
+    def test_relevance_gate_rejects_lists_and_off_topic_mcp_wrappers(self):
         self.assertFalse(is_tool_candidate("Awesome AI tools", "A curated list of AI tools and APIs."))
+        self.assertFalse(is_tool_candidate("Awesome Reverse-Engineered", "Search 17,000+ tools built by reverse engineering closed apps and games."))
+        self.assertFalse(is_tool_candidate("All AI Provider List", "A list of AI and LLM providers, APIs, model endpoints and pricing."))
+        self.assertFalse(is_tool_candidate("Free Proxy List", "Free proxy list with a keyless API and MCP server."))
+        self.assertFalse(is_tool_candidate("Cambio Uruguay", "Uruguay exchange rates, rentals, used cars, public API and remote MCP server."))
 
     def test_relevance_gate_accepts_concrete_software_capabilities(self):
         self.assertTrue(is_tool_candidate("Model Gateway", "A model inference API and routing gateway."))
 
-    def test_category_classifier_uses_capability_evidence(self):
+    def test_category_classifier_prioritizes_primary_capability(self):
         self.assertEqual(
             tool_category("Agent browser tool with MCP integration"),
             "Agent tools & integrations",
@@ -98,8 +104,36 @@ class DiscoveryNormalizationTests(unittest.TestCase):
             "Model APIs & inference",
         )
         self.assertEqual(
+            tool_category("Speech recognition toolkit with MCP serving"),
+            "Speech & audio",
+        )
+        self.assertEqual(
             tool_category("Workflow automation platform"),
             "Automation & integrations",
+        )
+
+    def test_generic_page_chrome_does_not_replace_source_product_name(self):
+        self.assertEqual(
+            select_product_name(
+                {"site_name": "GitHub", "page_title": "GitHub"},
+                "Open LLM inference engine for AWS Trainium",
+            ),
+            "Open LLM inference engine for AWS Trainium",
+        )
+        self.assertEqual(
+            select_product_name(
+                {"site_name": "Example Product", "page_title": "Documentation"},
+                "repo-name",
+            ),
+            "Example Product",
+        )
+
+    def test_link_only_page_descriptions_are_not_useful(self):
+        self.assertFalse(
+            has_useful_description("[](https://npm-compare.com/package) [](https://npmjs.com/package)")
+        )
+        self.assertTrue(
+            has_useful_description("A coding assistant that edits code, runs tests, and manages tasks.")
         )
 
 
@@ -127,6 +161,7 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertEqual(mocked_get_json.call_count, 5)
         self.assertEqual(len(candidates), 5)
         self.assertEqual(candidates[0]["source_url"], "https://github.com/sample/model-router")
+        self.assertEqual(candidates[0]["repository_created_at"], NOW.isoformat())
         self.assertEqual(candidates[0]["url"], "https://example.com/router")
         self.assertTrue(candidates[0]["homepage_needs_verification"])
         query = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)["q"][0]
@@ -157,6 +192,7 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertEqual(params["tags"], ["show_hn"])
         self.assertIn("created_at_i>", params["numericFilters"][0])
         self.assertEqual(candidates[0]["source_url"], "https://news.ycombinator.com/item?id=12345")
+        self.assertEqual(candidates[0]["published_at"], NOW.isoformat())
 
     @patch("scripts.discover_tools.urlopen")
     def test_public_json_does_not_forward_github_authorization(self, mocked_urlopen):
@@ -179,7 +215,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "url": "https://www.example.com/router?utm_source=github",
                 "source_url": "https://github.com/sample/router",
                 "source_type": "github",
-                "discovered_at": NOW.isoformat(),
+                "repository_created_at": NOW.isoformat(),
                 "signals": {"stars": 42},
             },
             {
@@ -188,7 +224,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "url": "https://example.com/router#pricing",
                 "source_url": "https://news.ycombinator.com/item?id=123",
                 "source_type": "hacker_news",
-                "discovered_at": NOW.isoformat(),
+                "published_at": NOW.isoformat(),
                 "signals": {"points": 8, "comments": 3},
             },
         ]
@@ -201,6 +237,8 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertEqual(merged[0]["signals"]["stars"], 42)
         self.assertEqual(merged[0]["signals"]["points"], 8)
         self.assertIn("gateway", merged[0]["description"])
+        self.assertEqual(merged[0]["discovery_sources"][0]["repository_created_at"], NOW.isoformat())
+        self.assertEqual(merged[0]["discovery_sources"][1]["published_at"], NOW.isoformat())
 
     @patch("scripts.discover_tools.verify_product_page")
     @patch("scripts.discover_tools.hacker_news_candidates")
@@ -215,7 +253,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "url": "https://example.com/router",
                 "source_url": "https://github.com/sample/router",
                 "source_type": "github",
-                "discovered_at": NOW.isoformat(),
+                "repository_created_at": NOW.isoformat(),
                 "signals": {"stars": 42},
                 "homepage_needs_verification": True,
             }
@@ -227,7 +265,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "url": "https://example.com/router",
                 "source_url": "https://news.ycombinator.com/item?id=123",
                 "source_type": "hacker_news",
-                "discovered_at": NOW.isoformat(),
+                "published_at": NOW.isoformat(),
                 "signals": {"points": 8},
             }
         ], [])
@@ -245,6 +283,9 @@ class SourceCollectorTests(unittest.TestCase):
         item = report["items"][0]
         self.assertEqual(item["name"], "Example Router")
         self.assertEqual(item["categories"], ["Model APIs & inference"])
+        self.assertEqual(item["published_at"], NOW.isoformat())
+        self.assertEqual(item["repository_created_at"], NOW.isoformat())
+        self.assertNotIn("discovered_at", item)
         self.assertEqual(item["verification"]["status"], "verified")
         self.assertEqual(len(item["discovery_sources"]), 2)
         mocked_verify.assert_called_once_with("https://example.com/router")
@@ -263,7 +304,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "url": "https://example.com/agent-tool",
                 "source_url": "https://news.ycombinator.com/item?id=456",
                 "source_type": "hacker_news",
-                "discovered_at": NOW.isoformat(),
+                "published_at": NOW.isoformat(),
                 "signals": {"points": 2},
             }
         ], [])
