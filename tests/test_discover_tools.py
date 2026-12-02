@@ -2,9 +2,12 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request
 
 from scripts.discover_tools import (
     PageMetadataParser,
+    PublicRedirectHandler,
+    _contains_phrase,
     discover_tools,
     github_candidates,
     hacker_news_candidates,
@@ -54,6 +57,30 @@ class DiscoveryNormalizationTests(unittest.TestCase):
         self.assertEqual(result["page_description"], "Route model API requests.")
         self.assertEqual(result["site_name"], "Example AI")
         self.assertEqual(result["canonical"], "/products/router")
+
+    def test_phrase_matching_avoids_substring_false_positives(self):
+        self.assertFalse(_contains_phrase("capital projects", "api"))
+        self.assertTrue(_contains_phrase("an api gateway", "api"))
+
+    @patch("scripts.discover_tools.is_public_host", return_value=False)
+    def test_redirect_handler_rejects_private_destinations(self, mocked_public_host):
+        handler = PublicRedirectHandler()
+        request = Request("https://public.example/product")
+        redirected = handler.redirect_request(
+            request, MagicMock(), 302, "Found", {}, "https://127.0.0.1/admin"
+        )
+        self.assertIsNone(redirected)
+        mocked_public_host.assert_called_once_with("127.0.0.1")
+
+    @patch("scripts.discover_tools.is_public_host", return_value=True)
+    def test_redirect_handler_rejects_https_downgrades(self, mocked_public_host):
+        handler = PublicRedirectHandler()
+        request = Request("https://public.example/product")
+        redirected = handler.redirect_request(
+            request, MagicMock(), 302, "Found", {}, "http://other.example/product"
+        )
+        self.assertIsNone(redirected)
+        mocked_public_host.assert_not_called()
 
     def test_relevance_gate_rejects_resource_lists(self):
         self.assertFalse(is_tool_candidate("Awesome AI tools", "A curated list of AI tools and APIs."))
