@@ -140,6 +140,10 @@ function isPersonalView(value: string | null): value is PersonalView {
   );
 }
 
+function isMaintenanceFilter(value: string | null): value is MaintenanceFilter {
+  return value === "all" || MAINTENANCE_FILTERS.includes(value as Exclude<MaintenanceFilter, "all">);
+}
+
 function isSortOption(value: string | null): value is SortOption {
   return value === "signal" || value === "recent" || value === "engagement" || value === "name";
 }
@@ -184,6 +188,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const initialLayout = searchParams.get("layout");
   const initialAgent = searchParams.get("agent") ?? "all";
   const initialSecurity = searchParams.get("security") ?? "all";
+  const initialMaintenance = searchParams.get("maintenance");
   const initialSource = searchParams.get("source");
 
   const resolvedInitialCategory =
@@ -191,7 +196,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
       ? initialSource
       : initialAgent !== "all"
         ? AGENT_CATEGORY
-        : initialSecurity !== "all"
+        : initialSecurity !== "all" || (initialMaintenance && initialMaintenance !== "all")
           ? SECURITY_CATEGORY
           : "all";
 
@@ -207,7 +212,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [agentType, setAgentType] = useState(initialAgent);
   const [securityType, setSecurityType] = useState(initialSecurity);
   const [maintenanceStatus, setMaintenanceStatus] = useState<MaintenanceFilter>(
-    (searchParams.get("maintenance") as MaintenanceFilter | null) ?? "all",
+    isMaintenanceFilter(initialMaintenance) ? initialMaintenance : "all",
   );
   const [sort, setSort] = useState<SortOption>(
     isSortOption(initialSort) ? initialSort : "signal",
@@ -723,7 +728,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                             <span className="sidebar-item-count">{sub.count}</span>
                           </button>
                         ))}
-                        <div className="sidebar-subsection-label">Maintenance</div>
+                        <div className="sidebar-section-label">Maintenance</div>
                         <button
                           type="button"
                           className={`sidebar-subitem ${maintenanceStatus === "all" ? "is-active" : ""}`}
