@@ -67,7 +67,7 @@ class DiscoveryNormalizationTests(unittest.TestCase):
         handler = PublicRedirectHandler()
         request = Request("https://public.example/product")
         redirected = handler.redirect_request(
-            request, MagicMock(), 302, "Found", {}, "http://127.0.0.1/admin"
+            request, MagicMock(), 302, "Found", {}, "https://127.0.0.1/admin"
         )
         self.assertIsNone(redirected)
         mocked_public_host.assert_called_once_with("127.0.0.1")
