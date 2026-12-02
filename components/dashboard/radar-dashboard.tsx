@@ -96,6 +96,15 @@ const audienceOptions: {
 type SortOption = "signal" | "recent" | "engagement" | "name";
 type PersonalView = "discover" | "for-you" | "new" | "updates" | "saved";
 type LayoutMode = "card" | "list";
+type MaintenanceFilter = "all" | "Recently active" | "Low recent activity" | "Stale (1y+)" | "Unknown" | "Archived";
+
+const MAINTENANCE_FILTERS: Exclude<MaintenanceFilter, "all">[] = [
+  "Recently active",
+  "Low recent activity",
+  "Stale (1y+)",
+  "Archived",
+  "Unknown",
+];
 
 const personalViews: {
   id: PersonalView;
@@ -197,6 +206,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [category, setCategory] = useState(resolvedInitialCategory);
   const [agentType, setAgentType] = useState(initialAgent);
   const [securityType, setSecurityType] = useState(initialSecurity);
+  const [maintenanceStatus, setMaintenanceStatus] = useState<MaintenanceFilter>(
+    (searchParams.get("maintenance") as MaintenanceFilter | null) ?? "all",
+  );
   const [sort, setSort] = useState<SortOption>(
     isSortOption(initialSort) ? initialSort : "signal",
   );
@@ -218,12 +230,13 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     if (category !== "all") params.set("source", category);
     if (agentType !== "all") params.set("agent", agentType);
     if (securityType !== "all") params.set("security", securityType);
+    if (maintenanceStatus !== "all") params.set("maintenance", maintenanceStatus);
     if (sort !== "signal") params.set("sort", sort);
 
     const qs = params.toString();
     const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, "", targetUrl);
-  }, [audience, personalView, layout, query, category, agentType, securityType, sort]);
+  }, [audience, personalView, layout, query, category, agentType, securityType, maintenanceStatus, sort]);
 
   const items = useMemo(() => initialReport?.items ?? [], [initialReport]);
   const {
@@ -309,6 +322,16 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     [audienceItems],
   );
 
+  const maintenanceFilterCounts = useMemo(() => {
+    const securityItems = audienceItems.filter(
+      (item) => item.security_ecosystem || matchesCategory(item, SECURITY_CATEGORY),
+    );
+    return MAINTENANCE_FILTERS.map((status) => ({
+      status,
+      count: securityItems.filter((item) => (item.maintenance_status ?? "Unknown") === status).length,
+    })).filter((entry) => entry.count > 0);
+  }, [audienceItems]);
+
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     const sortedItems = audienceItems
@@ -318,15 +341,18 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           agentType === "all" || matchesAgentSubcategory(item, agentType);
         const matchesSec =
           securityType === "all" || matchesSecuritySubcategory(item, securityType);
+        const matchesMaintenance =
+          maintenanceStatus === "all" ||
+          (item.maintenance_status ?? "Unknown") === maintenanceStatus;
         const matchesQ = !normalizedQuery || searchableText(item).includes(normalizedQuery);
-        return matchesCat && matchesAgent && matchesSec && matchesQ;
+        return matchesCat && matchesAgent && matchesSec && matchesMaintenance && matchesQ;
       })
       .sort((a, b) => {
         if (sort === "name") return a.title.localeCompare(b.title);
         return sortValue(b, sort, audience) - sortValue(a, sort, audience);
       });
     return normalizedQuery ? sortedItems : collapsePossibleDuplicates(sortedItems);
-  }, [audienceItems, audience, category, agentType, securityType, query, sort]);
+  }, [audienceItems, audience, category, agentType, securityType, maintenanceStatus, query, sort]);
 
   const visibleItems = useMemo(
     () => filteredItems.slice(0, visibleLimit),
@@ -366,6 +392,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     category !== "all" ||
     agentType !== "all" ||
     securityType !== "all" ||
+    maintenanceStatus !== "all" ||
     sort !== "signal";
 
   const activeCategoryLabel =
@@ -385,6 +412,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
       setCategory("all");
       setAgentType("all");
       setSecurityType("all");
+      setMaintenanceStatus("all");
     } else if (
       agentType !== "all" &&
       !nextAudienceItems.some((item) => matchesAgentSubcategory(item, agentType))
@@ -403,6 +431,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setCategory("all");
     setAgentType("all");
     setSecurityType("all");
+    setMaintenanceStatus("all");
     setSort("signal");
     setVisibleLimit(PAGE_SIZE);
   }
@@ -418,6 +447,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setCategory(nextCategory);
     setAgentType("all");
     setSecurityType("all");
+    setMaintenanceStatus("all");
     setVisibleLimit(PAGE_SIZE);
   }
 
@@ -425,6 +455,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setCategory(AGENT_CATEGORY);
     setAgentType(sub);
     setSecurityType("all");
+    setMaintenanceStatus("all");
     setVisibleLimit(PAGE_SIZE);
   }
 
@@ -432,6 +463,15 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     setCategory(SECURITY_CATEGORY);
     setSecurityType(sub);
     setAgentType("all");
+    setMaintenanceStatus("all");
+    setVisibleLimit(PAGE_SIZE);
+  }
+
+  function selectMaintenanceStatus(status: MaintenanceFilter) {
+    setCategory(SECURITY_CATEGORY);
+    setSecurityType("all");
+    setAgentType("all");
+    setMaintenanceStatus(status);
     setVisibleLimit(PAGE_SIZE);
   }
 
@@ -681,6 +721,28 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                           >
                             <span>{sub.label}</span>
                             <span className="sidebar-item-count">{sub.count}</span>
+                          </button>
+                        ))}
+                        <div className="sidebar-subsection-label">Maintenance</div>
+                        <button
+                          type="button"
+                          className={`sidebar-subitem ${maintenanceStatus === "all" ? "is-active" : ""}`}
+                          aria-pressed={maintenanceStatus === "all"}
+                          onClick={() => selectMaintenanceStatus("all")}
+                        >
+                          <span>All maintenance statuses</span>
+                          <span className="sidebar-item-count">{securityCount}</span>
+                        </button>
+                        {maintenanceFilterCounts.map(({ status, count }) => (
+                          <button
+                            key={status}
+                            type="button"
+                            className={`sidebar-subitem ${maintenanceStatus === status ? "is-active" : ""}`}
+                            aria-pressed={maintenanceStatus === status}
+                            onClick={() => selectMaintenanceStatus(maintenanceStatus === status ? "all" : status)}
+                          >
+                            <span>{status === "Stale (1y+)" ? "Stale" : status}</span>
+                            <span className="sidebar-item-count">{count}</span>
                           </button>
                         ))}
                       </div>
