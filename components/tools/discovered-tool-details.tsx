@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { formatCount, formatDisplayDate } from "@/lib/format";
+import { getCategoryTone } from "@/lib/category-theme";
 import type { DiscoveredTool } from "@/types/radar";
 
 export function DiscoveredToolDetails({
@@ -67,7 +68,7 @@ export function DiscoveredToolDetails({
           </nav>
           <div className="tool-detail-labels">
             {tool.categories.map((category) => (
-              <span className="tool-detail-category" key={category}>{category}</span>
+              <span className="tool-detail-category" data-tone={getCategoryTone(category)} key={category}>{category}</span>
             ))}
             <span className="tool-detail-role">Source verified</span>
           </div>
