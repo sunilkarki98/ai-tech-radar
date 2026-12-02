@@ -670,15 +670,36 @@ def hacker_news():
     return results
 
 
+def _huggingface_space_has_ai_task(tags):
+    """Require a concrete model task; ecosystem labels such as agents/MCP are insufficient."""
+    concrete_tasks = {
+        "text-generation",
+        "image-generation",
+        "text-to-image",
+        "text-to-video",
+        "image-to-video",
+        "automatic-speech-recognition",
+        "text-to-speech",
+        "visual-question-answering",
+    }
+    normalized = {
+        str(tag).strip().casefold().replace("_", "-")
+        for tag in tags if isinstance(tag, str)
+    }
+    return bool(normalized.intersection(concrete_tasks))
+
+
 def huggingface_spaces():
-    """Collect recently updated AI-related Spaces using explicit task-tag filters."""
+    """Collect recently updated Spaces that advertise a concrete AI model task."""
+    # Broad ecosystem labels do not establish that a Space is an AI demo.
     filter_tags = [
         "text-generation",
         "image-generation",
         "automatic-speech-recognition",
         "text-to-speech",
-        "agents",
-        "mcp",
+        "text-to-video",
+        "image-to-video",
+        "visual-question-answering",
     ]
     cutoff = NOW - timedelta(days=7)
     by_id = {}
@@ -710,12 +731,15 @@ def huggingface_spaces():
             normalized_tags = list(dict.fromkeys(
                 clean(tag, 80) for tag in (tags + card_tags) if isinstance(tag, str)
             ))
+            if not _huggingface_space_has_ai_task(normalized_tags):
+                continue
+
             likes = safe_int(item.get("likes"))
             description = (
                 card_data.get("short_description")
                 or card_data.get("title")
                 or item.get("description")
-                or f"Recently updated AI Space tagged for {filter_tag}."
+                or f"Recently updated Space tagged for {filter_tag}."
             )
 
             candidate = {
