@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
 
 from scripts.discover_tools import (
@@ -106,7 +106,7 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertIn("pushed:>=2026-08-04", query)
         self.assertNotIn("sample/model-router", query)
 
-    @patch("scripts.discover_tools.get_json")
+    @patch("scripts.discover_tools.get_public_json")
     def test_hacker_news_collector_only_uses_show_hn_launches(self, mocked_get_json):
         mocked_get_json.return_value = {
             "hits": [{
@@ -130,6 +130,19 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertEqual(params["tags"], ["show_hn"])
         self.assertIn("created_at_i>", params["numericFilters"][0])
         self.assertEqual(candidates[0]["source_url"], "https://news.ycombinator.com/item?id=12345")
+
+    @patch("scripts.discover_tools.urlopen")
+    def test_public_json_does_not_forward_github_authorization(self, mocked_urlopen):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"hits": []}'
+        mocked_urlopen.return_value = response
+
+        from scripts.discover_tools import get_public_json
+        result = get_public_json("https://hn.algolia.com/api/v1/search_by_date")
+
+        self.assertEqual(result, {"hits": []})
+        request = mocked_urlopen.call_args.args[0]
+        self.assertNotIn("Authorization", request.headers)
 
     def test_merge_candidates_deduplicates_product_urls_and_keeps_both_sources(self):
         candidates = [
