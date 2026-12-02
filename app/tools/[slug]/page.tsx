@@ -19,8 +19,6 @@ import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/form
 import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
-import { getToolsReport } from "@/lib/tool-discovery";
-import { DiscoveredToolDetails } from "@/components/tools/discovered-tool-details";
 
 type ToolPageProps = {
   params: Promise<{ slug: string }>;
@@ -31,27 +29,8 @@ async function findTool(slug: string) {
   return report?.items.find((item) => getProjectSlug(item.title) === slug) ?? null;
 }
 
-async function findDiscoveredTool(slug: string) {
-  const report = await getToolsReport();
-  return report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
-}
-
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const discoveredTool = await findDiscoveredTool(slug);
-  if (discoveredTool) {
-    return {
-      title: discoveredTool.name,
-      description: discoveredTool.description,
-      alternates: { canonical: "/tools/" + slug },
-      openGraph: {
-        title: discoveredTool.name + " — AI Tech Radar",
-        description: discoveredTool.description,
-        type: "website",
-      },
-    };
-  }
-
   const item = await findTool(slug);
 
   if (!item) {
@@ -78,21 +57,6 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
 
 export default async function ToolDetailsPage({ params }: ToolPageProps) {
   const { slug } = await params;
-  const discoveredTool = await findDiscoveredTool(slug);
-
-  if (discoveredTool) {
-    const toolsReport = await getToolsReport();
-    return (
-      <DiscoveredToolDetails
-        tool={discoveredTool}
-        verificationNote={
-          toolsReport?.verification_note ??
-          "Verification confirms the public source was reachable; it is not an endorsement or security review."
-        }
-      />
-    );
-  }
-
   const [item, report] = await Promise.all([findTool(slug), getRadarReport()]);
 
   if (!item) notFound();
