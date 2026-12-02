@@ -132,6 +132,12 @@ class DiscoveryNormalizationTests(unittest.TestCase):
         self.assertFalse(
             has_useful_description("[](https://npm-compare.com/package) [](https://npmjs.com/package)")
         )
+        self.assertFalse(
+            has_useful_description(
+                "[Read more about the complete API guide](https://example.com/api/docs) "
+                "[Download the complete project and source](https://example.com/source)"
+            )
+        )
         self.assertTrue(
             has_useful_description("A coding assistant that edits code, runs tests, and manages tasks.")
         )
