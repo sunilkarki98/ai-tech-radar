@@ -337,10 +337,14 @@ def merge_candidates(candidates):
                 "url": url,
                 "source_urls": [],
                 "discovery_sources": [],
+                "source_types": [],
                 "signals": {},
                 "categories": [],
             }
             merged[url] = current
+        source_type = candidate.get("source_type")
+        if source_type and source_type not in current["source_types"]:
+            current["source_types"].append(source_type)
         if source not in current["discovery_sources"]:
             current["discovery_sources"].append(source)
         if candidate.get("source_url") and candidate["source_url"] not in current["source_urls"]:
@@ -369,7 +373,7 @@ def discover_tools(now=None):
     hacker_news, hn_failures = hacker_news_candidates(current)
     failures = github_failures + hn_failures
 
-    combined = github + hacker_news
+    combined = merge_candidates(github + hacker_news)
     combined.sort(
         key=lambda item: (
             safe_int((item.get("signals") or {}).get("points"))
@@ -385,13 +389,15 @@ def discover_tools(now=None):
     page_checks = 0
     for candidate in combined:
         page = None
-        is_github = candidate.get("source_type") == "github"
+        source_types = candidate.get("source_types", [])
+        is_github = "github" in source_types
+        is_hacker_news = "hacker_news" in source_types
         homepage_needs_verification = bool(candidate.get("homepage_needs_verification"))
-        if (not is_github or homepage_needs_verification) and page_checks < MAX_PAGE_VERIFICATIONS:
+        if (is_hacker_news or homepage_needs_verification) and page_checks < MAX_PAGE_VERIFICATIONS:
             page_checks += 1
             page = verify_product_page(candidate.get("url"))
 
-        if not is_github and page is None:
+        if is_hacker_news and page is None and not is_github:
             continue
 
         name = candidate.get("name") or "Unnamed tool"
@@ -403,7 +409,11 @@ def discover_tools(now=None):
             verification_method = "public_product_page_http"
             verified_at = page.get("verified_at")
         elif is_github:
-            final_url = candidate.get("source_urls", [candidate["url"]])[0]
+            github_sources = [
+                source_url for source_url in candidate.get("source_urls", [])
+                if "github.com/" in source_url
+            ]
+            final_url = github_sources[0] if homepage_needs_verification and github_sources else candidate["url"]
             verification_method = "github_repository_api"
             verified_at = current.isoformat()
         else:
