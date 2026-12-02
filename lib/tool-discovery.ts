@@ -59,14 +59,15 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
 
   if (value.signals !== undefined) {
     if (!isRecord(value.signals)) return false;
+    const signals = value.signals;
     if (
       ["stars", "forks", "points", "comments"].some(
-        (key) => value.signals && value.signals[key] !== undefined && typeof value.signals[key] !== "number",
+        (key) => signals[key] !== undefined && typeof signals[key] !== "number",
       ) ||
-      (value.signals.updated_at !== undefined && typeof value.signals.updated_at !== "string") ||
-      (value.signals.topics !== undefined &&
-        (!Array.isArray(value.signals.topics) ||
-          !value.signals.topics.every((topic) => typeof topic === "string")))
+      (signals.updated_at !== undefined && typeof signals.updated_at !== "string") ||
+      (signals.topics !== undefined &&
+        (!Array.isArray(signals.topics) ||
+          !signals.topics.every((topic) => typeof topic === "string")))
     ) {
       return false;
     }
