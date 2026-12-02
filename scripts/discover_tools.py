@@ -50,7 +50,7 @@ TOOL_EVIDENCE_TERMS = (
 EXCLUSION_TERMS = (
     "job board", "job listing", "internship", "hiring", "resume template",
     "wallpaper", "course", "tutorial", "awesome list", "curated list",
-    "roadmap", "newsletter", "podcast", "awesome list", "awesome-list",
+    "roadmap", "newsletter", "podcast", "awesome-list",
     "awesome reverse-engineered", "provider list", "list of providers",
     "free proxy list", "proxy list", "exchange rates", "used cars",
     "rental listings", "architecture pattern", "design pattern",
@@ -269,7 +269,7 @@ def select_product_name(page, fallback):
 def has_useful_description(value):
     """Reject empty metadata and link-only snippets scraped from documentation pages."""
     candidate = clean(value, 500)
-    without_links = re.sub(r"!?[[^\]]*\]\([^)]*\)", "", candidate).strip()
+    without_links = re.sub(r"!?\[[^\]]*\]\([^)]*\)", "", candidate).strip()
     without_urls = re.sub(r"https?://\S+", "", without_links).strip()
     words = re.findall(r"[A-Za-z0-9][A-Za-z0-9+._-]*", without_urls)
     return len(without_urls) >= 35 and len(words) >= 5
