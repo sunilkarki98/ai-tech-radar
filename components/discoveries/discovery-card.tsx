@@ -48,6 +48,32 @@ function getAudienceHeading(audience: AudienceFilter) {
   return "Creator angles";
 }
 
+function DuplicateReview({ item }: { item: RadarItem }) {
+  const related = item.duplicate_review?.related_repositories ?? [];
+  if (related.length === 0) return null;
+
+  return (
+    <details className="duplicate-review">
+      <summary>Review {related.length} similar {related.length === 1 ? "repository" : "repositories"}</summary>
+      <ul>
+        {related.map((repository) => {
+          const safeRepository = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository);
+          return (
+            <li key={repository}>
+              {safeRepository ? (
+                <a href={`https://github.com/${repository}`} target="_blank" rel="noreferrer">
+                  {repository}
+                </a>
+              ) : repository}
+            </li>
+          );
+        })}
+      </ul>
+      <p>Similarity is a review signal, not proof of copying.</p>
+    </details>
+  );
+}
+
 function shortLaneLabel(item: RadarItem): string {
   if (item.security_ecosystem) {
     return item.security_type || "Security tool";
@@ -149,6 +175,7 @@ export function DiscoveryCard({
             </h4>
           </div>
           <p className="discovery-row-summary">{summary}</p>
+          <DuplicateReview item={item} />
         </div>
 
         <div className="discovery-row-meta">
@@ -235,6 +262,7 @@ export function DiscoveryCard({
       </h4>
 
       <p className="discovery-description">{summary}</p>
+      <DuplicateReview item={item} />
 
       {audienceChecks.length > 0 && (
         <div className="card-audience-checks">
