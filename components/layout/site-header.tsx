@@ -22,6 +22,7 @@ export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
       {isDashboard ? (
         <nav className="header-nav" aria-label="Dashboard navigation">
           <span className="header-location">Discovery workspace</span>
+          <Link className="header-text-link" href="/tools">Tools directory</Link>
           <Link className="header-text-link" href="/">About the radar</Link>
           <Link className="header-text-link" href="/trends">Historical trends</Link>
           <a
@@ -39,6 +40,7 @@ export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#how-it-works">How it works</a>
           <a href="#who-its-for">Who it helps</a>
+          <Link className="header-text-link" href="/tools">Tools directory</Link>
           <Link className="header-text-link" href="/trends">Project trends</Link>
           <a
             className="github-link"
