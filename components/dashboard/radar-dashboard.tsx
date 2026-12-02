@@ -580,6 +580,19 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
           </div>
 
           <div className="sidebar-section">
+            <span className="sidebar-section-label">Explore</span>
+            <nav className="sidebar-nav-list" aria-label="More discovery">
+              <Link className="sidebar-item" href="/tools">
+                <span className="sidebar-item-label">
+                  <Sparkles size={15} aria-hidden="true" />
+                  <span>Developer tools</span>
+                </span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </nav>
+          </div>
+
+          <div className="sidebar-section">
             <span className="sidebar-section-label">Views</span>
             <div className="sidebar-nav-list" role="tablist" aria-label="Personal radar views">
               {personalViews.map((view, index) => {

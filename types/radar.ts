@@ -127,3 +127,49 @@ export interface RadarReport {
   items: RadarItem[];
   trends?: RadarTrendsReport | null;
 }
+
+export type ToolDiscoverySourceType = "github" | "hacker_news";
+
+export interface ToolDiscoverySource {
+  type: ToolDiscoverySourceType;
+  url?: string | null;
+  published_at?: string;
+  repository_created_at?: string;
+}
+
+export interface DiscoveredTool {
+  name: string;
+  description: string;
+  url: string;
+  categories: string[];
+  published_at?: string | null;
+  repository_created_at?: string | null;
+  discovery_sources: ToolDiscoverySource[];
+  source_urls?: string[];
+  signals?: {
+    stars?: number;
+    forks?: number;
+    points?: number;
+    comments?: number;
+    updated_at?: string;
+    topics?: string[];
+  };
+  verification: {
+    status: "verified";
+    method: string;
+    verified_at: string;
+  };
+}
+
+export interface ToolDiscoveryReport {
+  schema_version: number;
+  generated_at: string;
+  total: number;
+  sources: {
+    name: string;
+    status: "available" | "partial";
+  }[];
+  sources_unavailable: string[];
+  verification_note: string;
+  items: DiscoveredTool[];
+}

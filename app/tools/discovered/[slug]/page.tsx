@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { DiscoveredToolDetails } from "@/components/tools/discovered-tool-details";
+import { getProjectSlug } from "@/lib/project-slug";
+import { getToolsReport } from "@/lib/tool-discovery";
+
+type DiscoveredToolPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+async function findDiscoveredTool(slug: string) {
+  const report = await getToolsReport();
+  return report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
+}
+
+export async function generateMetadata({ params }: DiscoveredToolPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const tool = await findDiscoveredTool(slug);
+
+  if (!tool) return { title: "Tool not found" };
+
+  return {
+    title: tool.name,
+    description: tool.description,
+    alternates: { canonical: "/tools/discovered/" + slug },
+    openGraph: {
+      title: tool.name + " — AI Tech Radar",
+      description: tool.description,
+      type: "website",
+    },
+  };
+}
+
+export default async function DiscoveredToolPage({ params }: DiscoveredToolPageProps) {
+  const { slug } = await params;
+  const report = await getToolsReport();
+  const tool = report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
+
+  if (!tool) notFound();
+
+  return (
+    <DiscoveredToolDetails
+      tool={tool}
+      verificationNote={
+        report?.verification_note ??
+        "Verification confirms the public source was reachable; it is not an endorsement or security review."
+      }
+    />
+  );
+}
