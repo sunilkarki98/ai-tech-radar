@@ -2,6 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request
 
 from scripts.discover_tools import (
     PageMetadataParser,
