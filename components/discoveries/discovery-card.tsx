@@ -170,6 +170,11 @@ export function DiscoveryCard({
               {laneLabel}
             </span>
             {securityToolRole && <span className="security-tool-role">{securityToolRole}</span>}
+            {item.security_ecosystem && item.maintenance_status && (
+              <span className={`maintenance-status maintenance-${item.maintenance_status.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} title={typeof item.maintenance_days === "number" ? `Last pushed ${item.maintenance_days} days ago` : "Maintenance status based on available repository metadata"}>
+                {item.maintenance_status}
+              </span>
+            )}
             <h4 className="discovery-row-title">
               <Link href={`/tools/${getProjectSlug(item.title)}`}>{cleanTitle}</Link>
             </h4>
