@@ -18,8 +18,10 @@ on:
     branches: [main]
     paths:
       - "scripts/collect.py"
+      - "scripts/discover_tools.py"
       - "scripts/build_trends.py"
       - "tests/test_collect.py"
+      - "tests/test_discover_tools.py"
       - "tests/test_build_trends.py"
       - ".github/workflows/daily-radar.yml"
 
