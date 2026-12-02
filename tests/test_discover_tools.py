@@ -12,6 +12,7 @@ from scripts.discover_tools import (
     has_useful_description,
     github_candidates,
     hacker_news_candidates,
+    huggingface_space_candidates,
     is_public_host,
     is_tool_candidate,
     merge_candidates,
@@ -200,6 +201,46 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertEqual(candidates[0]["source_url"], "https://news.ycombinator.com/item?id=12345")
         self.assertEqual(candidates[0]["published_at"], NOW.isoformat())
 
+    @patch("scripts.discover_tools.get_public_json")
+    def test_huggingface_spaces_require_real_capability_description(self, mocked_get_json):
+        mocked_get_json.return_value = [{
+            "id": "sample/speech-recognition-demo",
+            "lastModified": NOW.isoformat(),
+            "likes": 23,
+            "disabled": False,
+            "description": None,
+            "cardData": {
+                "title": "Speech Recognition Demo",
+                "short_description": (
+                    "A speech recognition demo that transcribes audio into searchable text "
+                    "using an open source AI model."
+                ),
+            },
+            "tags": ["automatic-speech-recognition", "audio"],
+        }, {
+            "id": "sample/empty-demo",
+            "lastModified": NOW.isoformat(),
+            "likes": 1,
+            "disabled": False,
+            "description": None,
+            "cardData": {},
+            "tags": ["agents"],
+        }]
+
+        candidates, failures = huggingface_space_candidates(now=NOW)
+
+        self.assertEqual(failures, [])
+        self.assertEqual(mocked_get_json.call_count, 6)
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(candidates[0]["name"], "Speech Recognition Demo")
+        self.assertEqual(candidates[0]["source_type"], "huggingface")
+        self.assertEqual(candidates[0]["published_at"], NOW.isoformat())
+        self.assertEqual(candidates[0]["signals"]["likes"], 23)
+        self.assertEqual(
+            candidates[0]["url"],
+            "https://huggingface.co/spaces/sample/speech-recognition-demo",
+        )
+
     @patch("scripts.discover_tools.urlopen")
     def test_public_json_does_not_forward_github_authorization(self, mocked_urlopen):
         response = MagicMock()
@@ -247,10 +288,11 @@ class SourceCollectorTests(unittest.TestCase):
         self.assertEqual(merged[0]["discovery_sources"][1]["published_at"], NOW.isoformat())
 
     @patch("scripts.discover_tools.verify_product_page")
+    @patch("scripts.discover_tools.huggingface_space_candidates")
     @patch("scripts.discover_tools.hacker_news_candidates")
     @patch("scripts.discover_tools.github_candidates")
     def test_discovery_verifies_and_merges_cross_source_candidates(
-        self, mocked_github, mocked_hn, mocked_verify
+        self, mocked_github, mocked_hn, mocked_hf, mocked_verify
     ):
         mocked_github.return_value = ([
             {
@@ -275,6 +317,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "signals": {"points": 8},
             }
         ], [])
+        mocked_hf.return_value = ([], [])
         mocked_verify.return_value = {
             "site_name": "Example Router",
             "page_title": "Model Router",
@@ -297,10 +340,11 @@ class SourceCollectorTests(unittest.TestCase):
         mocked_verify.assert_called_once_with("https://example.com/router")
 
     @patch("scripts.discover_tools.verify_product_page")
+    @patch("scripts.discover_tools.huggingface_space_candidates")
     @patch("scripts.discover_tools.hacker_news_candidates")
     @patch("scripts.discover_tools.github_candidates")
     def test_unreachable_show_hn_product_is_not_published(
-        self, mocked_github, mocked_hn, mocked_verify
+        self, mocked_github, mocked_hn, mocked_hf, mocked_verify
     ):
         mocked_github.return_value = ([], [])
         mocked_hn.return_value = ([
@@ -314,6 +358,7 @@ class SourceCollectorTests(unittest.TestCase):
                 "signals": {"points": 2},
             }
         ], [])
+        mocked_hf.return_value = ([], [])
         mocked_verify.return_value = None
 
         report = discover_tools(now=NOW)
