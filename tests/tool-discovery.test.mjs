@@ -61,4 +61,6 @@ test("rejects unsupported schema versions", () => {
 
 test("rejects tool records with missing source provenance", () => {
   assert.equal(isDiscoveredTool({ ...validTool, discovery_sources: [] }), false);
+  assert.equal(isDiscoveredTool({ ...validTool, discovery_sources: [{ type: "github", url: "javascript:alert(1)" }] }), false);
+  assert.equal(isDiscoveredTool({ ...validTool, signals: { stars: "many" } }), false);
 });
