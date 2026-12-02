@@ -117,7 +117,8 @@ def normalize_url(value):
         if host.startswith("www."):
             host = host[4:]
         port = parsed.port
-        netloc = host if port in (None, 80, 443) else f"{host}:{port}"
+        default_port = 80 if parsed.scheme.casefold() == "http" else 443
+        netloc = host if port in (None, default_port) else f"{host}:{port}"
         path = re.sub(r"/{2,}", "/", parsed.path or "/")
         if path != "/":
             path = path.rstrip("/")
@@ -457,9 +458,17 @@ def discover_tools(now=None):
         if existing is None:
             by_url[key] = item
             continue
-        existing["discovery_sources"] = list(dict.fromkeys(
-            existing["discovery_sources"] + item["discovery_sources"]
-        ))
+        merged_sources = list(existing["discovery_sources"])
+        seen_sources = {
+            (source.get("type"), source.get("url"), source.get("discovered_at"))
+            for source in merged_sources
+        }
+        for source in item["discovery_sources"]:
+            key = (source.get("type"), source.get("url"), source.get("discovered_at"))
+            if key not in seen_sources:
+                merged_sources.append(source)
+                seen_sources.add(key)
+        existing["discovery_sources"] = merged_sources
         existing["source_urls"] = sorted(set(existing["source_urls"] + item["source_urls"]))
 
     items = list(by_url.values())
