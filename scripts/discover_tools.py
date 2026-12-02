@@ -13,7 +13,7 @@ import re
 import socket
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from scripts.collect import clean, get_json, safe_int
 
@@ -34,12 +34,14 @@ GITHUB_QUERIES = (
 HACKER_NEWS_QUERIES = ("AI", "LLM", "agent", "inference", "MCP")
 
 TOOL_EVIDENCE_TERMS = (
-    "agent", "mcp", "model", "llm", "inference", "ai api", "api",
-    "sdk", "automation", "workflow", "browser", "image generation",
-    "video generation", "voice", "speech", "embedding", "vector",
-    "observability", "monitoring", "hosting", "deployment", "gateway",
-    "router", "developer tool", "developer platform", "tool calling",
+    "agent", "mcp", "llm", "inference", "ai api", "sdk", "automation",
+    "workflow", "browser automation", "browser use", "image generation",
+    "video generation", "voice generation", "speech recognition",
+    "speech synthesis", "embedding", "vector search", "observability",
+    "monitoring", "hosting", "deployment", "gateway", "router",
+    "developer tool", "developer platform", "tool calling",
     "text to speech", "transcription", "fine-tuning", "fine tuning",
+    "generative ai", "model serving", "model api",
 )
 EXCLUSION_TERMS = (
     "job board", "job listing", "internship", "hiring", "resume template",
@@ -145,6 +147,22 @@ def is_public_host(hostname):
     return bool(addresses) and all(address.is_global for address in addresses)
 
 
+class PublicRedirectHandler(HTTPRedirectHandler):
+    """Reject redirects to private hosts and HTTPS downgrade destinations."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        destination = urljoin(req.full_url, newurl)
+        parsed = urlsplit(destination)
+        original = urlsplit(req.full_url)
+        if parsed.scheme.casefold() not in {"http", "https"}:
+            return None
+        if original.scheme.casefold() == "https" and parsed.scheme.casefold() != "https":
+            return None
+        if parsed.username or parsed.password or not is_public_host(parsed.hostname):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, destination)
+
+
 def verify_product_page(url):
     """Fetch a bounded public HTML page and return its published metadata."""
     normalized = normalize_url(url)
@@ -162,7 +180,8 @@ def verify_product_page(url):
         },
     )
     try:
-        with urlopen(request, timeout=PAGE_TIMEOUT) as response:
+        opener = build_opener(PublicRedirectHandler())
+        with opener.open(request, timeout=PAGE_TIMEOUT) as response:
             status = response.getcode()
             content_type = response.headers.get("Content-Type", "").casefold()
             if status < 200 or status >= 300:
@@ -178,6 +197,11 @@ def verify_product_page(url):
             metadata = parser.result()
             final_url = normalize_url(response.geturl())
             canonical = normalize_url(urljoin(response.geturl(), metadata.get("canonical") or ""))
+            if canonical and final_url:
+                canonical_host = urlsplit(canonical).hostname
+                final_host = urlsplit(final_url).hostname
+                if canonical_host != final_host:
+                    canonical = None
             metadata["url"] = canonical or final_url or normalized
             metadata["verified_at"] = datetime.now(UTC).isoformat()
             return metadata
@@ -209,12 +233,18 @@ def tool_category(text):
     return "Developer tools & infrastructure"
 
 
+def _contains_phrase(text, phrase):
+    """Match complete words/phrases so terms like 'api' do not match 'capital'."""
+    pattern = rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])"
+    return re.search(pattern, text) is not None
+
+
 def is_tool_candidate(name, description):
     """Require concrete software capability evidence and reject resource lists."""
     text = f"{name or ''} {description or ''}".casefold()
-    if any(term in text for term in EXCLUSION_TERMS):
+    if any(_contains_phrase(text, term) for term in EXCLUSION_TERMS):
         return False
-    return any(term in text for term in TOOL_EVIDENCE_TERMS)
+    return any(_contains_phrase(text, term) for term in TOOL_EVIDENCE_TERMS)
 
 
 def get_public_json(url):
