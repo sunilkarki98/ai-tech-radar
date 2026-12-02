@@ -1,0 +1,239 @@
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
+
+from scripts.discover_tools import (
+    PageMetadataParser,
+    discover_tools,
+    github_candidates,
+    hacker_news_candidates,
+    is_public_host,
+    is_tool_candidate,
+    merge_candidates,
+    normalize_url,
+    tool_category,
+)
+
+UTC = timezone.utc
+NOW = datetime(2026, 12, 2, 3, 0, tzinfo=UTC)
+
+
+class DiscoveryNormalizationTests(unittest.TestCase):
+    def test_normalize_url_removes_tracking_and_fragments(self):
+        self.assertEqual(
+            normalize_url("HTTPS://WWW.Example.com:443/products/router/?utm_source=hn#pricing"),
+            "https://example.com/products/router",
+        )
+
+    def test_normalize_url_preserves_non_default_port(self):
+        self.assertEqual(
+            normalize_url("https://example.com:8443/tool"),
+            "https://example.com:8443/tool",
+        )
+
+    def test_normalize_url_rejects_non_http_and_credentials(self):
+        self.assertIsNone(normalize_url("javascript:alert(1)"))
+        self.assertIsNone(normalize_url("https://user:secret@example.com/tool"))
+
+    def test_private_and_local_hosts_are_not_fetchable(self):
+        self.assertFalse(is_public_host("127.0.0.1"))
+        self.assertFalse(is_public_host("localhost"))
+        self.assertFalse(is_public_host("metadata.google.internal"))
+
+    def test_html_metadata_parser_reads_title_description_and_canonical(self):
+        parser = PageMetadataParser()
+        parser.feed(
+            '<html><head><title>Model Router</title>'
+            '<meta property="og:description" content="Route model API requests.">'
+            '<meta property="og:site_name" content="Example AI">'
+            '<link rel="canonical" href="/products/router"></head></html>'
+        )
+        result = parser.result()
+        self.assertEqual(result["page_title"], "Model Router")
+        self.assertEqual(result["page_description"], "Route model API requests.")
+        self.assertEqual(result["site_name"], "Example AI")
+        self.assertEqual(result["canonical"], "/products/router")
+
+    def test_relevance_gate_rejects_resource_lists(self):
+        self.assertFalse(is_tool_candidate("Awesome AI tools", "A curated list of AI tools and APIs."))
+
+    def test_relevance_gate_accepts_concrete_software_capabilities(self):
+        self.assertTrue(is_tool_candidate("Model Gateway", "A model inference API and routing gateway."))
+
+    def test_category_classifier_uses_capability_evidence(self):
+        self.assertEqual(
+            tool_category("Agent browser tool with MCP integration"),
+            "Agent tools & integrations",
+        )
+        self.assertEqual(
+            tool_category("Hosted model inference API"),
+            "Model APIs & inference",
+        )
+        self.assertEqual(
+            tool_category("Workflow automation platform"),
+            "Automation & integrations",
+        )
+
+
+class SourceCollectorTests(unittest.TestCase):
+    @patch("scripts.discover_tools.get_json")
+    def test_github_collector_uses_broad_search_queries_and_preserves_repo_source(self, mocked_get_json):
+        mocked_get_json.return_value = {
+            "items": [{
+                "full_name": "sample/model-router",
+                "html_url": "https://github.com/sample/model-router",
+                "homepage": "https://example.com/router",
+                "description": "A model inference gateway with an OpenAI-compatible API.",
+                "created_at": NOW.isoformat(),
+                "updated_at": NOW.isoformat(),
+                "pushed_at": NOW.isoformat(),
+                "stargazers_count": 42,
+                "forks_count": 7,
+                "topics": ["llm", "inference"],
+            }]
+        }
+
+        candidates, failures = github_candidates(now=NOW)
+
+        self.assertEqual(failures, [])
+        self.assertEqual(mocked_get_json.call_count, 5)
+        self.assertEqual(len(candidates), 5)
+        self.assertEqual(candidates[0]["source_url"], "https://github.com/sample/model-router")
+        self.assertEqual(candidates[0]["url"], "https://example.com/router")
+        self.assertTrue(candidates[0]["homepage_needs_verification"])
+        query = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)["q"][0]
+        self.assertIn("pushed:>=2026-08-04", query)
+        self.assertNotIn("sample/model-router", query)
+
+    @patch("scripts.discover_tools.get_json")
+    def test_hacker_news_collector_only_uses_show_hn_launches(self, mocked_get_json):
+        mocked_get_json.return_value = {
+            "hits": [{
+                "title": "Show HN: Agent Browser Runtime",
+                "url": "https://example.com/agent-browser",
+                "objectID": "12345",
+                "created_at": NOW.isoformat(),
+                "points": 12,
+                "num_comments": 4,
+                "story_text": "An agent browser and tool-calling runtime.",
+            }]
+        }
+
+        candidates, failures = hacker_news_candidates(now=NOW)
+
+        self.assertEqual(failures, [])
+        self.assertEqual(mocked_get_json.call_count, 5)
+        self.assertEqual(len(candidates), 5)
+        self.assertEqual(candidates[0]["name"], "Agent Browser Runtime")
+        params = parse_qs(urlsplit(mocked_get_json.call_args.args[0]).query)
+        self.assertEqual(params["tags"], ["show_hn"])
+        self.assertIn("created_at_i>", params["numericFilters"][0])
+        self.assertEqual(candidates[0]["source_url"], "https://news.ycombinator.com/item?id=12345")
+
+    def test_merge_candidates_deduplicates_product_urls_and_keeps_both_sources(self):
+        candidates = [
+            {
+                "name": "Model Router",
+                "description": "A model inference API.",
+                "url": "https://www.example.com/router?utm_source=github",
+                "source_url": "https://github.com/sample/router",
+                "source_type": "github",
+                "discovered_at": NOW.isoformat(),
+                "signals": {"stars": 42},
+            },
+            {
+                "name": "Show HN: Model Router",
+                "description": "A model inference API and gateway product.",
+                "url": "https://example.com/router#pricing",
+                "source_url": "https://news.ycombinator.com/item?id=123",
+                "source_type": "hacker_news",
+                "discovered_at": NOW.isoformat(),
+                "signals": {"points": 8, "comments": 3},
+            },
+        ]
+
+        merged = merge_candidates(candidates)
+
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(set(merged[0]["source_types"]), {"github", "hacker_news"})
+        self.assertEqual(len(merged[0]["discovery_sources"]), 2)
+        self.assertEqual(merged[0]["signals"]["stars"], 42)
+        self.assertEqual(merged[0]["signals"]["points"], 8)
+        self.assertIn("gateway", merged[0]["description"])
+
+    @patch("scripts.discover_tools.verify_product_page")
+    @patch("scripts.discover_tools.hacker_news_candidates")
+    @patch("scripts.discover_tools.github_candidates")
+    def test_discovery_verifies_and_merges_cross_source_candidates(
+        self, mocked_github, mocked_hn, mocked_verify
+    ):
+        mocked_github.return_value = ([
+            {
+                "name": "Model Router",
+                "description": "A model inference gateway.",
+                "url": "https://example.com/router",
+                "source_url": "https://github.com/sample/router",
+                "source_type": "github",
+                "discovered_at": NOW.isoformat(),
+                "signals": {"stars": 42},
+                "homepage_needs_verification": True,
+            }
+        ], [])
+        mocked_hn.return_value = ([
+            {
+                "name": "Show HN: Model Router",
+                "description": "A model inference API.",
+                "url": "https://example.com/router",
+                "source_url": "https://news.ycombinator.com/item?id=123",
+                "source_type": "hacker_news",
+                "discovered_at": NOW.isoformat(),
+                "signals": {"points": 8},
+            }
+        ], [])
+        mocked_verify.return_value = {
+            "site_name": "Example Router",
+            "page_title": "Model Router",
+            "page_description": "A hosted model inference API and routing gateway.",
+            "url": "https://example.com/router",
+            "verified_at": NOW.isoformat(),
+        }
+
+        report = discover_tools(now=NOW)
+
+        self.assertEqual(report["total"], 1)
+        item = report["items"][0]
+        self.assertEqual(item["name"], "Example Router")
+        self.assertEqual(item["categories"], ["Model APIs & inference"])
+        self.assertEqual(item["verification"]["status"], "verified")
+        self.assertEqual(len(item["discovery_sources"]), 2)
+        mocked_verify.assert_called_once_with("https://example.com/router")
+
+    @patch("scripts.discover_tools.verify_product_page")
+    @patch("scripts.discover_tools.hacker_news_candidates")
+    @patch("scripts.discover_tools.github_candidates")
+    def test_unreachable_show_hn_product_is_not_published(
+        self, mocked_github, mocked_hn, mocked_verify
+    ):
+        mocked_github.return_value = ([], [])
+        mocked_hn.return_value = ([
+            {
+                "name": "Show HN: Agent Tool",
+                "description": "An agent tool integration.",
+                "url": "https://example.com/agent-tool",
+                "source_url": "https://news.ycombinator.com/item?id=456",
+                "source_type": "hacker_news",
+                "discovered_at": NOW.isoformat(),
+                "signals": {"points": 2},
+            }
+        ], [])
+        mocked_verify.return_value = None
+
+        report = discover_tools(now=NOW)
+
+        self.assertEqual(report["total"], 0)
+        self.assertEqual(report["items"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
