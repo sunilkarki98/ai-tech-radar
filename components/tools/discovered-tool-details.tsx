@@ -130,7 +130,7 @@ export function DiscoveredToolDetails({
                 ))}
               </div>
               <p className="tool-detail-note">
-                Dates distinguish launch discussion publication from repository creation. A repository's age is not presented as the date this radar first discovered it.
+                Dates distinguish launch discussion publication from repository creation. A repository&apos;s age is not presented as the date this radar first discovered it.
               </p>
             </section>
 
