@@ -184,62 +184,60 @@ export function ProjectHistory({ url, trends }: ProjectHistoryProps) {
   const observations = project?.observations ?? [];
   const latest = observations[observations.length - 1];
 
+  if (!project || !latest || observations.length < 2) {
+    return null;
+  }
+
+  const hasWindows = Boolean(project.change_7d || project.change_30d);
+
   return (
     <section className={styles.panel} aria-label="Historical project activity">
       <div className={styles.heading}>
         <div>
-          <span className={styles.kicker}>History over time</span>
-          <h2>How this project is changing</h2>
+          <span className={styles.kicker}>Snapshot activity</span>
+          <h2>Star &amp; fork changes</h2>
           <p>Daily GitHub observations compared with earlier recorded snapshots.</p>
         </div>
-        <span className={styles.badge}>GitHub history</span>
+        <span className={styles.badge}>{observations.length} snapshots</span>
       </div>
 
-      {project && latest ? (
-        <>
-          <div className={styles.currentStats}>
-            <div>
-              <Star className={styles.symbol} size={18} fill="currentColor" aria-hidden="true" />
-              <strong>{formatCount(latest.stars ?? undefined) ?? "—"}</strong>
-              <span>Latest stars</span>
-            </div>
-            <div>
-              <GitFork className={styles.symbol} size={18} aria-hidden="true" />
-              <strong>{formatCount(latest.forks ?? undefined) ?? "—"}</strong>
-              <span>Latest forks</span>
-            </div>
-            <div>
-              <CalendarDays className={styles.symbol} size={18} aria-hidden="true" />
-              <strong>{observations.length}</strong>
-              <span>Recorded snapshots</span>
-            </div>
-          </div>
-          <StarHistoryChart observations={observations} />
-          <div className={styles.changes}>
-            <ChangeCard label="7-day star change" metric={project.change_7d?.stars} window={project.change_7d} />
-            <ChangeCard label="7-day fork change" metric={project.change_7d?.forks} window={project.change_7d} />
-            <ChangeCard label="30-day star change" metric={project.change_30d?.stars} window={project.change_30d} />
-            <ChangeCard label="30-day fork change" metric={project.change_30d?.forks} window={project.change_30d} />
-          </div>
-          <p className={styles.note}>
-            First observed {formatDisplayDate(project.first_observed) ?? project.first_observed}. Comparisons use actual snapshots on or before each window cutoff; missing days are never estimated.
-          </p>
-        </>
-      ) : (
-        <div className={styles.empty}>
-          <CalendarDays className={styles.symbol} size={19} aria-hidden="true" />
-          <div>
-            <strong>
-              {trends
-                ? "Waiting for this repository’s first saved observation."
-                : "Historical data is being prepared."}
-            </strong>
-            <p>
-              This chart will show star and fork changes once daily snapshots record this repository. A single snapshot sets a baseline; it cannot show growth.
-            </p>
-          </div>
+      <div className={styles.currentStats}>
+        <div>
+          <Star className={styles.symbol} size={18} fill="currentColor" aria-hidden="true" />
+          <strong>{formatCount(latest.stars ?? undefined) ?? "—"}</strong>
+          <span>Latest stars</span>
+        </div>
+        <div>
+          <GitFork className={styles.symbol} size={18} aria-hidden="true" />
+          <strong>{formatCount(latest.forks ?? undefined) ?? "—"}</strong>
+          <span>Latest forks</span>
+        </div>
+        <div>
+          <CalendarDays className={styles.symbol} size={18} aria-hidden="true" />
+          <strong>{observations.length}</strong>
+          <span>Recorded snapshots</span>
+        </div>
+      </div>
+      <StarHistoryChart observations={observations} />
+      {hasWindows && (
+        <div className={styles.changes}>
+          {project.change_7d && (
+            <>
+              <ChangeCard label="7-day star change" metric={project.change_7d.stars} window={project.change_7d} />
+              <ChangeCard label="7-day fork change" metric={project.change_7d.forks} window={project.change_7d} />
+            </>
+          )}
+          {project.change_30d && (
+            <>
+              <ChangeCard label="30-day star change" metric={project.change_30d.stars} window={project.change_30d} />
+              <ChangeCard label="30-day fork change" metric={project.change_30d.forks} window={project.change_30d} />
+            </>
+          )}
         </div>
       )}
+      <p className={styles.note}>
+        First observed {formatDisplayDate(project.first_observed) ?? project.first_observed}. Comparisons use actual snapshots; missing days are never estimated.
+      </p>
       <p className={styles.disclaimer}>
         Stars and forks measure public GitHub attention and participation, not quality, safety, or product usefulness.
       </p>

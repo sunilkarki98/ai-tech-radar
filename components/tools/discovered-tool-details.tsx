@@ -22,6 +22,7 @@ const SOURCE_TYPE_LABELS: Record<ToolDiscoverySourceType, string> = {
   github: "GitHub repository",
   hacker_news: "Hacker News Show HN",
   huggingface: "Hugging Face Space",
+  product_hunt: "Product Hunt launch",
 };
 
 export function DiscoveredToolDetails({
@@ -39,8 +40,11 @@ export function DiscoveredToolDetails({
     tool.discovery_sources.find((source) => source.type === "hacker_news")?.url ?? null;
   const huggingfaceUrl =
     tool.discovery_sources.find((source) => source.type === "huggingface")?.url ?? null;
+  const productHuntUrl =
+    tool.discovery_sources.find((source) => source.type === "product_hunt")?.url ?? null;
   const isRepositoryUrl = tool.url.includes("github.com/");
   const isHuggingFaceUrl = tool.url.includes("huggingface.co/spaces/");
+  const isProductHuntUrl = tool.url.includes("producthunt.com/");
   const topics = tool.signals?.topics ?? [];
   const facts = [
     typeof tool.signals?.stars === "number"
@@ -97,7 +101,9 @@ export function DiscoveredToolDetails({
                 ? "Open GitHub repository"
                 : isHuggingFaceUrl
                   ? "Open Hugging Face Space"
-                  : "Visit tool website"}
+                  : isProductHuntUrl
+                    ? "Open on Product Hunt"
+                    : "Visit tool website"}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             {githubUrl && githubUrl !== tool.url && (
@@ -108,6 +114,11 @@ export function DiscoveredToolDetails({
             {hackerNewsUrl && (
               <a className="button-secondary" href={hackerNewsUrl} target="_blank" rel="noreferrer">
                 Show HN discussion <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            {productHuntUrl && productHuntUrl !== tool.url && (
+              <a className="button-secondary" href={productHuntUrl} target="_blank" rel="noreferrer">
+                Product Hunt launch <ExternalLink size={14} aria-hidden="true" />
               </a>
             )}
             {huggingfaceUrl && huggingfaceUrl !== tool.url && (

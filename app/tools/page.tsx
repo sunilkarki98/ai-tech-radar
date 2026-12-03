@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ToolsDirectory } from "@/components/tools/tools-directory";
 import { getTrendsReport } from "@/lib/radar";
@@ -19,5 +20,9 @@ export const metadata: Metadata = {
 
 export default async function ToolsPage() {
   const [report, trends] = await Promise.all([getToolsReport(), getTrendsReport()]);
-  return <ToolsDirectory report={report} trends={trends} />;
+  return (
+    <Suspense fallback={null}>
+      <ToolsDirectory report={report} trends={trends} />
+    </Suspense>
+  );
 }

@@ -1,5 +1,5 @@
 export type CoreHeroRole = "developers" | "founders" | "creators";
-export type ExtendedAudienceKey = "researchers";
+export type ExtendedAudienceKey = "researchers" | "designers" | "marketers";
 export type AudienceKey = CoreHeroRole | ExtendedAudienceKey;
 export type AudienceFilter = "all" | AudienceKey;
 
@@ -8,6 +8,8 @@ export interface AudienceEvidence {
   founders?: string[];
   creators?: string[];
   researchers?: string[];
+  designers?: string[];
+  marketers?: string[];
 }
 
 export interface RadarTrendObservation {
@@ -163,7 +165,7 @@ export interface RadarReport {
   trends?: RadarTrendsReport | null;
 }
 
-export type ToolDiscoverySourceType = "github" | "hacker_news" | "huggingface";
+export type ToolDiscoverySourceType = "github" | "hacker_news" | "huggingface" | "product_hunt";
 
 export interface ToolDiscoverySource {
   type: ToolDiscoverySourceType;

@@ -56,6 +56,8 @@ const AUDIENCE_HEADINGS: Record<Exclude<AudienceFilter, "all">, string> = {
   founders: "Validation notes",
   creators: "Creator angles",
   researchers: "Research fit",
+  designers: "Design fit",
+  marketers: "Marketing fit",
 };
 
 function getAudienceHeading(audience: AudienceFilter) {
@@ -255,7 +257,7 @@ export function DiscoveryCard({
         <div className="discovery-row-meta">
           {typeof trendDelta === "number" && trendDelta > 0 && (
             <span className="trend-delta-pill" title="Observed star gain across recorded snapshots">
-              +{formatCompactCount(trendDelta)} ★
+              +{formatCompactCount(trendDelta)} stars
             </span>
           )}
           {primaryMetric && MetricIcon && (

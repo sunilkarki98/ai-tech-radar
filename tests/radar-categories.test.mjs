@@ -3,11 +3,13 @@ import test from "node:test";
 import {
   AGENT_CATEGORY,
   AGENT_SUBCATEGORIES,
+  AI_SECURITY_CATEGORY,
   EXTENDED_ROLE_DEFINITIONS,
   audienceSignalValue,
   matchesAgentSubcategory,
   matchesAudience,
   matchesCategory,
+  matchesToolAudience,
   matchesToolWorkflow,
 } from "../lib/radar-categories.ts";
 
@@ -45,10 +47,10 @@ test("matchesAgentSubcategory checks agent_types array in addition to primary ag
   assert.ok(AGENT_SUBCATEGORIES.includes("Agent security & guardrails"));
 });
 
-test("EXTENDED_ROLE_DEFINITIONS is narrowed to verified researcher fit only", () => {
+test("EXTENDED_ROLE_DEFINITIONS includes researchers, designers, and marketers", () => {
   assert.deepEqual(
     EXTENDED_ROLE_DEFINITIONS.map((role) => role.id),
-    ["researchers"],
+    ["researchers", "designers", "marketers"],
   );
 });
 
@@ -235,4 +237,100 @@ test("matchesAudience('founders') keeps Show HN launches, excludes non-product H
   assert.ok(
     audienceSignalValue(breakoutRepo, "founders") > audienceSignalValue(showHnLaunch, "founders"),
   );
+});
+
+test("AI_SECURITY_CATEGORY surfaces AI-focused security items and excludes non-AI security & unrelated repos", () => {
+  const aiGuardrailRepo = {
+    title: "protectai/llm-guard",
+    url: "https://github.com/protectai/llm-guard",
+    description: "The Security Toolkit for LLM Interactions with prompt injection and PII guardrails",
+    category: "New AI projects",
+    topics: ["llm-security", "guardrails"],
+  };
+  const nonAiPentestRepo = {
+    title: "acme/net-scanner",
+    url: "https://github.com/acme/net-scanner",
+    description: "Fast TCP/UDP port scanner and network vulnerability auditor",
+    category: "Security & Ethical Hacking",
+    security_ecosystem: true,
+    topics: ["network-security", "pentest"],
+  };
+  const unrelatedRepo = {
+    title: "vercel/next.js",
+    url: "https://github.com/vercel/next.js",
+    description: "The React Framework for the Web",
+    category: "Established AI projects",
+    topics: ["react", "framework"],
+  };
+
+  assert.equal(matchesCategory(aiGuardrailRepo, AI_SECURITY_CATEGORY), true);
+  assert.equal(matchesCategory(nonAiPentestRepo, AI_SECURITY_CATEGORY), false);
+  assert.equal(matchesCategory(unrelatedRepo, AI_SECURITY_CATEGORY), false);
+});
+
+test("matchesAudience and matchesToolAudience support designers and marketers without backend false positives", () => {
+  const uiDesignRepo = {
+    title: "acme/design-system-mcp",
+    url: "https://github.com/acme/design-system-mcp",
+    description: "Figma to React UI component generator and design system token studio",
+    category: "AI Agents & Skills",
+    topics: ["figma", "design-system", "ui-ux"],
+  };
+  const marketingRepo = {
+    title: "acme/seo-content-agent",
+    url: "https://github.com/acme/seo-content-agent",
+    description: "Automated SEO copywriting, campaign analytics, and newsletter growth toolkit",
+    category: "AI Agents & Skills",
+    topics: ["seo", "marketing", "copywriting"],
+  };
+  const backendInferenceTool = {
+    name: "vllm-project/vllm",
+    slug: "vllm",
+    description: "High-throughput CUDA tensorrt-llm inference engine server for serving LLMs",
+    categories: ["Model APIs & inference"],
+    discovery_sources: [{ type: "github", name: "GitHub", url: "https://github.com/vllm-project/vllm" }],
+    verification: { method: "github_repo_http" },
+    signals: { topics: ["cuda", "inference", "vllm", "tensorrt"] },
+  };
+  const guardTool = {
+    name: "protectai/llm-guard",
+    slug: "llm-guard",
+    description: "Prompt injection detection and AI security guardrails proxy for LLM apps",
+    categories: ["AI Security & Guardrails"],
+    discovery_sources: [{ type: "github", name: "GitHub", url: "https://github.com/protectai/llm-guard" }],
+    verification: { method: "github_repo_http" },
+    signals: { topics: ["llm-security", "guardrails", "prompt-injection"] },
+  };
+
+  assert.equal(matchesAudience(uiDesignRepo, "designers"), true);
+  assert.equal(matchesAudience(marketingRepo, "marketers"), true);
+  assert.equal(matchesAudience(uiDesignRepo, "marketers"), false);
+
+  assert.equal(matchesToolAudience(guardTool, "all"), true);
+  assert.equal(matchesToolAudience(guardTool, "developers"), true);
+  assert.equal(matchesToolAudience(backendInferenceTool, "designers"), false);
+  assert.equal(matchesToolAudience(backendInferenceTool, "marketers"), false);
+
+  const phDesignTool = {
+    name: "Canvas Studio",
+    slug: "canvas-studio",
+    description: "Collaborative AI wireframe and UI design system builder.",
+    categories: ["Design & UI/UX"],
+    discovery_sources: [{ type: "product_hunt", url: "https://www.producthunt.com/products/canvas-studio" }],
+    verification: { method: "product_hunt_atom_feed" },
+    signals: { topics: ["design-tools"] },
+  };
+  const phMarketingTool = {
+    name: "GrowthCopy",
+    slug: "growthcopy",
+    description: "SEO brief generator and landing page copywriting suite.",
+    categories: ["Marketing & growth"],
+    discovery_sources: [{ type: "product_hunt", url: "https://www.producthunt.com/products/growthcopy" }],
+    verification: { method: "product_hunt_atom_feed" },
+    signals: { topics: ["marketing"] },
+  };
+  assert.equal(matchesToolAudience(phDesignTool, "designers"), true);
+  assert.equal(matchesToolAudience(phDesignTool, "founders"), true);
+  assert.equal(matchesToolAudience(phMarketingTool, "marketers"), true);
+  assert.equal(matchesToolAudience(phMarketingTool, "founders"), true);
 });

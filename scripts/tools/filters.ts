@@ -45,10 +45,15 @@ export const TOOL_EVIDENCE_TERMS = [
   "developer tool", "developer platform", "tool calling",
   "text to speech", "transcription", "fine-tuning", "fine tuning",
   "generative ai", "model serving", "model api",
+  "llm security", "ai security", "agent security", "prompt injection",
+  "guardrail", "guardrails", "ai red team",
   "ui design", "design system", "wireframe", "figma", "prototype",
   "ui builder", "ui component", "video editor", "3d modeling",
+  "image editing", "video editing", "face swap", "outpaint",
+  "text to image", "image to video", "3d",
   "seo", "copywriting", "marketing automation", "landing page",
   "lead generation", "content creation", "social media",
+  "newsletter", "brand", "analytics", "presentation", "diagram",
 ] as const;
 
 export const EXCLUSION_TERMS = [
@@ -88,8 +93,17 @@ export function toolCategory(text: string | null | undefined): string {
   const value = String(text ?? "").toLowerCase();
   if (
     [
+      "llm security", "ai security", "agent security", "prompt injection",
+      "guardrail", "ai red team", "ai firewall",
+    ].some((term) => value.includes(term))
+  ) {
+    return "AI Security & Guardrails";
+  }
+  if (
+    [
       "speech recognition", "speech synthesis", "text to speech",
       "voice generation", "voice cloning", "transcription", "audio generation",
+      "voice assistant",
     ].some((term) => value.includes(term))
   ) {
     return "Speech & audio";
@@ -97,7 +111,8 @@ export function toolCategory(text: string | null | undefined): string {
   if (
     [
       "image generation", "video generation", "generative media",
-      "image editing", "video editing",
+      "image editing", "video editing", "face swap", "outpaint",
+      "text to image", "image to video", "3d", "animate",
     ].some((term) => value.includes(term))
   ) {
     return "Generative media";
@@ -114,7 +129,7 @@ export function toolCategory(text: string | null | undefined): string {
     [
       "figma", "wireframe", "design system", "ui builder", "ui component",
       "ui design", "prototyping", "prototype", "3d modeling", "canvas editor",
-      "video editor",
+      "video editor", "design-tools", "ui/ux",
     ].some((term) => value.includes(term))
   ) {
     return "Design & UI/UX";
@@ -123,6 +138,7 @@ export function toolCategory(text: string | null | undefined): string {
     [
       "seo", "copywriting", "email campaign", "landing page",
       "lead generation", "marketing automation", "social media", "growth analytics",
+      "newsletter", "conversion", "outreach", "marketing",
     ].some((term) => value.includes(term))
   ) {
     return "Marketing & growth";

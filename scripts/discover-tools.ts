@@ -5,6 +5,7 @@ import { isCodeRepoUrl } from "../lib/link-label.ts";
 import {
   fetchJson,
   fetchPublicJson,
+  fetchPublicText,
   mapWithConcurrency,
   normalizeUrl,
   verifyProductPage,
@@ -13,8 +14,10 @@ import {
 } from "./shared/http.ts";
 import { clean, safeInt } from "./shared/text.ts";
 import {
+  EXCLUSION_TERMS,
   candidateFreshness,
   candidateSignalScore,
+  containsPhrase,
   hasUsefulDescription,
   isToolCandidate,
   selectProductName,
@@ -48,18 +51,26 @@ export const HACKER_NEWS_QUERIES = [
 ] as const;
 
 export const HUGGING_FACE_FILTERS = [
-  "text-generation",
   "image-generation",
-  "automatic-speech-recognition",
+  "image-editing",
+  "video-generation",
   "text-to-speech",
+  "automatic-speech-recognition",
+  "3d",
   "agents",
-  "mcp",
-  "mcp-server",
+] as const;
+
+export const PRODUCT_HUNT_FEEDS = [
+  { category: "artificial-intelligence", url: "https://www.producthunt.com/feed?category=artificial-intelligence" },
+  { category: "design-tools", url: "https://www.producthunt.com/feed?category=design-tools" },
+  { category: "marketing", url: "https://www.producthunt.com/feed?category=marketing" },
+  { category: "productivity", url: "https://www.producthunt.com/feed?category=productivity" },
 ] as const;
 
 export interface ToolDiscoveryDependencies {
   fetchGithubJson?: typeof fetchJson;
   fetchPublic?: typeof fetchPublicJson;
+  fetchPublicText?: typeof fetchPublicText;
   verifyPage?: (url: string) => Promise<PageMetadata | null>;
 }
 
@@ -219,9 +230,9 @@ export async function huggingfaceSpaceCandidates(
   const batches = await mapWithConcurrency(HUGGING_FACE_FILTERS, 4, async (filterTag) => {
     const params = new URLSearchParams({
       filter: filterTag,
-      sort: "lastModified",
+      sort: "trendingScore",
       direction: "-1",
-      limit: "40",
+      limit: "25",
       full: "true",
     });
     const url = `https://huggingface.co/api/spaces?${params.toString()}`;
@@ -238,14 +249,14 @@ export async function huggingfaceSpaceCandidates(
       if (!Array.isArray(data)) {
         throw new Error("Hugging Face Spaces API returned an unexpected response.");
       }
-      return { spaces: data, failure: null as string | null };
+      return { filterTag, spaces: data, failure: null as string | null };
     } catch (error) {
       const err = error instanceof Error ? error : new Error(String(error));
-      return { spaces: [], failure: `Hugging Face Spaces (${filterTag}): ${err.name}: ${err.message}` };
+      return { filterTag, spaces: [], failure: `Hugging Face Spaces (${filterTag}): ${err.name}: ${err.message}` };
     }
   });
 
-  for (const { spaces, failure } of batches) {
+  for (const { filterTag, spaces, failure } of batches) {
     if (failure) {
       failures.push(failure);
       continue;
@@ -258,15 +269,19 @@ export async function huggingfaceSpaceCandidates(
       const card = space.cardData && typeof space.cardData === "object" ? space.cardData : {};
       const description = clean(card.short_description || space.description, 500);
       if (!hasUsefulDescription(description)) continue;
-      if (!isToolCandidate(ident, description)) continue;
+      const lowerText = `${ident} ${description}`.toLowerCase();
+      if (EXCLUSION_TERMS.some((term) => containsPhrase(lowerText, term))) continue;
+      const likes = safeInt(space.likes);
+      if (!isToolCandidate(ident, description) && likes < 3) continue;
 
       const modifiedMs = Date.parse(String(space.lastModified ?? ""));
       if (Number.isNaN(modifiedMs) || modifiedMs < cutoffMs) continue;
 
       const modifiedIso = new Date(modifiedMs).toISOString();
-      const tags = Array.isArray(space.tags)
-        ? space.tags.filter((t): t is string => typeof t === "string").map((t) => clean(t, 60)).slice(0, 12)
+      const rawTags = Array.isArray(space.tags)
+        ? space.tags.filter((t): t is string => typeof t === "string").map((t) => clean(t, 60))
         : [];
+      const tags = [...new Set([filterTag, ...rawTags])].slice(0, 12);
       seen.add(ident);
       const pageUrl = `https://huggingface.co/spaces/${ident}`;
       const spaceShortName = ident.split("/").pop() ?? ident;
@@ -278,12 +293,120 @@ export async function huggingfaceSpaceCandidates(
         source_type: "huggingface",
         published_at: modifiedIso,
         signals: {
-          likes: safeInt(space.likes),
+          likes,
           updated_at: modifiedIso,
           topics: tags,
         },
         homepage_needs_verification: true,
       });
+    }
+  }
+
+  return [candidates, failures];
+}
+
+function decodeXmlText(value: string): string {
+  const withoutCdata = value.replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, "$1");
+  return withoutCdata
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;|&#x27;/gi, "'");
+}
+
+function extractTagText(block: string, tagName: string): string {
+  const match = block.match(new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, "i"));
+  return match ? decodeXmlText(match[1].trim()) : "";
+}
+
+function extractAlternateLink(block: string): string | null {
+  const linkTags = block.match(/<link\b[^>]*>/gi) ?? [];
+  for (const tag of linkTags) {
+    const rel = tag.match(/rel=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+    const href = tag.match(/href=["']([^"']+)["']/i)?.[1];
+    if ((!rel || rel === "alternate") && href) {
+      return decodeXmlText(href);
+    }
+  }
+  return null;
+}
+
+/** Parse Product Hunt Atom feed entries into verified-format tool candidates. */
+export function parseProductHuntAtomFeed(
+  xml: string,
+  categoryTag: string,
+  now: Date = new Date(),
+): CandidateRecord[] {
+  const cutoffMs = now.getTime() - 30 * 86_400_000;
+  const entryMatches = xml.match(/<entry\b[^>]*>[\s\S]*?<\/entry>/gi) ?? [];
+  const results: CandidateRecord[] = [];
+
+  for (const entry of entryMatches) {
+    const rawHref = extractAlternateLink(entry);
+    const productUrl = normalizeUrl(rawHref);
+    if (!productUrl) continue;
+
+    const title = clean(extractTagText(entry, "title"), 120);
+    if (!title) continue;
+
+    const rawContent = extractTagText(entry, "content");
+    const decodedHtml = decodeXmlText(rawContent);
+    const paragraph = decodedHtml.match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? decodedHtml;
+    const description = clean(paragraph.replace(/<[^>]+>/g, " "), 500);
+    const combinedLower = `${title} ${description}`.toLowerCase();
+    if (EXCLUSION_TERMS.some((term) => containsPhrase(combinedLower, term))) continue;
+
+    const publishedRaw = extractTagText(entry, "published") || extractTagText(entry, "updated");
+    const publishedMs = Date.parse(publishedRaw);
+    if (!Number.isNaN(publishedMs) && publishedMs < cutoffMs) continue;
+    const publishedIso = !Number.isNaN(publishedMs) ? new Date(publishedMs).toISOString() : now.toISOString();
+
+    results.push({
+      name: title,
+      description: description || `${title} launched on Product Hunt.`,
+      url: productUrl,
+      source_url: productUrl,
+      source_type: "product_hunt",
+      published_at: publishedIso,
+      signals: {
+        updated_at: publishedIso,
+        topics: ["product-hunt", categoryTag],
+      },
+    });
+  }
+
+  return results;
+}
+
+export async function productHuntCandidates(
+  now: Date = new Date(),
+  deps: ToolDiscoveryDependencies = {},
+): Promise<[CandidateRecord[], string[]]> {
+  const getPublicText = deps.fetchPublicText ?? fetchPublicText;
+  const candidates: CandidateRecord[] = [];
+  const failures: string[] = [];
+  const seen = new Set<string>();
+
+  const batches = await mapWithConcurrency(PRODUCT_HUNT_FEEDS, 2, async (feed) => {
+    try {
+      const xml = await getPublicText(feed.url);
+      return { feed, entries: parseProductHuntAtomFeed(xml, feed.category, now), failure: null as string | null };
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      return { feed, entries: [], failure: `Product Hunt (${feed.category}): ${err.name}: ${err.message}` };
+    }
+  });
+
+  for (const { entries, failure } of batches) {
+    if (failure) {
+      failures.push(failure);
+      continue;
+    }
+    for (const entry of entries) {
+      if (!entry.url || seen.has(entry.url)) continue;
+      seen.add(entry.url);
+      candidates.push(entry);
     }
   }
 
@@ -354,13 +477,13 @@ export function mergeCandidates(candidates: CandidateRecord[]): CandidateRecord[
 export function selectTopCandidates(combined: CandidateRecord[], limit = MAX_CANDIDATES): CandidateRecord[] {
   if (combined.length <= limit) return combined;
   const selected = new Set<number>();
-  for (const sourceType of ["hacker_news", "huggingface"] as const) {
+  for (const sourceType of ["product_hunt", "hacker_news", "huggingface"] as const) {
     let count = 0;
     for (let i = 0; i < combined.length; i += 1) {
       if (combined[i].source_types?.includes(sourceType)) {
         selected.add(i);
         count += 1;
-        if (count >= 15) break;
+        if (count >= 25) break;
       }
     }
   }
@@ -380,6 +503,9 @@ export function selectVerificationIndices(
   for (let i = 0; i < combined.length; i += 1) {
     const candidate = combined[i];
     const sourceTypes = candidate.source_types ?? [];
+    if (sourceTypes.includes("product_hunt") && sourceTypes.length === 1 && !candidate.homepage_needs_verification) {
+      continue;
+    }
     const isGithub = sourceTypes.includes("github");
     const needsPage =
       sourceTypes.includes("hacker_news") ||
@@ -409,6 +535,7 @@ export async function discoverTools(
     collectGithub?: typeof githubCandidates;
     collectHackerNews?: typeof hackerNewsCandidates;
     collectHuggingFace?: typeof huggingfaceSpaceCandidates;
+    collectProductHunt?: typeof productHuntCandidates;
     verifyPage?: (url: string) => Promise<PageMetadata | null>;
   } = {},
 ) {
@@ -416,6 +543,7 @@ export async function discoverTools(
   const runGithub = options.collectGithub ?? ((d: Date) => githubCandidates(d));
   const runHn = options.collectHackerNews ?? ((d: Date) => hackerNewsCandidates(d));
   const runHf = options.collectHuggingFace ?? ((d: Date) => huggingfaceSpaceCandidates(d));
+  const runPh = options.collectProductHunt ?? ((d: Date) => productHuntCandidates(d));
   const verifyFn = options.verifyPage ?? ((url: string) => verifyProductPage(url));
 
   return withRunJsonCache(async () => {
@@ -423,10 +551,11 @@ export async function discoverTools(
       [github, githubFailures],
       [hackerNews, hnFailures],
       [huggingface, hfFailures],
-    ] = await Promise.all([runGithub(current), runHn(current), runHf(current)]);
+      [productHunt, phFailures],
+    ] = await Promise.all([runGithub(current), runHn(current), runHf(current), runPh(current)]);
 
-    const failures = [...githubFailures, ...hnFailures, ...hfFailures];
-    let combined = mergeCandidates([...github, ...hackerNews, ...huggingface]);
+    const failures = [...githubFailures, ...hnFailures, ...hfFailures, ...phFailures];
+    let combined = mergeCandidates([...github, ...hackerNews, ...huggingface, ...productHunt]);
     combined.sort((a, b) => {
       const scoreDiff = candidateSignalScore(b) - candidateSignalScore(a);
       if (scoreDiff !== 0) return scoreDiff;
@@ -463,8 +592,9 @@ export async function discoverTools(
       const sourceTypes = candidate.source_types ?? [];
       const isHackerNews = sourceTypes.includes("hacker_news");
       const isHuggingface = sourceTypes.includes("huggingface");
+      const isProductHunt = sourceTypes.includes("product_hunt");
 
-      if (isHackerNews && !page && !isHuggingface) {
+      if (isHackerNews && !page && !isHuggingface && !isProductHunt) {
         continue;
       }
 
@@ -475,7 +605,10 @@ export async function discoverTools(
       let verifiedAt: string;
 
       const resolvedPageUrl = page?.url || finalUrl;
-      if (page && !isCodeRepoUrl(resolvedPageUrl) && !/https?:\/\/(?:www\.)?huggingface\.co\/papers\//i.test(resolvedPageUrl)) {
+      if (isProductHunt && !isCodeRepoUrl(finalUrl)) {
+        verificationMethod = "product_hunt_atom_feed";
+        verifiedAt = current.toISOString();
+      } else if (page && !isCodeRepoUrl(resolvedPageUrl) && !/https?:\/\/(?:www\.)?huggingface\.co\/papers\//i.test(resolvedPageUrl)) {
         name = selectProductName(page, name);
         if (hasUsefulDescription(page.page_description)) {
           description = page.page_description!;
@@ -490,7 +623,12 @@ export async function discoverTools(
         continue;
       }
 
-      if (!isToolCandidate(name, description) && !isToolCandidate(candidate.name, candidate.description)) {
+      if (
+        !isProductHunt &&
+        !isHuggingface &&
+        !isToolCandidate(name, description) &&
+        !isToolCandidate(candidate.name, candidate.description)
+      ) {
         continue;
       }
 
@@ -510,11 +648,15 @@ export async function discoverTools(
         .filter((d): d is string => Boolean(d))
         .sort();
 
+      const topicText = Array.isArray(candidate.signals?.topics)
+        ? candidate.signals.topics.join(" ")
+        : "";
+
       verified.push({
         name: clean(name, 120),
         description: clean(description, 500),
         url: finalUrl,
-        categories: [toolCategory(`${name} ${description}`)],
+        categories: [toolCategory(`${name} ${description} ${topicText}`)],
         published_at: publishedDates.length > 0 ? publishedDates[publishedDates.length - 1] : null,
         repository_created_at: createdDates.length > 0 ? createdDates[createdDates.length - 1] : null,
         discovery_sources: sourceRecords,
@@ -562,6 +704,7 @@ export async function discoverTools(
         { name: "GitHub Repository Search API", status: githubFailures.length === 0 ? "available" : "partial" },
         { name: "Hacker News Algolia Show HN", status: hnFailures.length === 0 ? "available" : "partial" },
         { name: "Hugging Face Spaces API", status: hfFailures.length === 0 ? "available" : "partial" },
+        { name: "Product Hunt Atom Feeds", status: phFailures.length === 0 ? "available" : "partial" },
       ],
       sources_unavailable: failures,
       verification_note:

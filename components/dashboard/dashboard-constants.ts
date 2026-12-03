@@ -1,11 +1,12 @@
 import {
-  BellRing,
   Bookmark,
   Clock3,
   Code2,
   Compass,
   Lightbulb,
+  Megaphone,
   Microscope,
+  Palette,
   Sparkles,
   Video,
 } from "lucide-react";
@@ -16,11 +17,13 @@ export const PAGE_SIZE = 24;
 export const MAX_COMPARE_ITEMS = 4;
 
 export type SortOption = "signal" | "rising" | "recent" | "engagement" | "name";
-export type PersonalView = "discover" | "for-you" | "new" | "updates" | "saved";
+export type PersonalView = "discover" | "for-you" | "new" | "saved";
 export type LayoutMode = "card" | "list";
 
 const EXTENDED_ROLE_ICONS: Record<ExtendedAudienceKey, typeof Code2> = {
   researchers: Microscope,
+  designers: Palette,
+  marketers: Megaphone,
 };
 
 export const AUDIENCE_OPTIONS: {
@@ -74,18 +77,19 @@ export const PERSONAL_VIEWS: {
 }[] = [
   { id: "discover", label: "Discover", icon: Compass },
   { id: "for-you", label: "For you", icon: Sparkles },
+  { id: "saved", label: "Watchlist", icon: Bookmark },
   { id: "new", label: "New", icon: Clock3 },
-  { id: "updates", label: "Updates", icon: BellRing },
-  { id: "saved", label: "Saved", icon: Bookmark },
 ];
 
 export const SHORT_CATEGORY_NAMES: Record<string, string> = {
-  "Emerging AI projects (1–500 stars)": "Emerging (1–500 stars)",
-  "Established AI projects": "Established",
-  "Recently active projects": "Recently active",
-  "Hacker News discussions": "HN code & papers",
-  "Hugging Face AI demos": "HF AI demos",
-  "Hugging Face AI papers": "HF AI papers",
+  "New AI projects": "New this week",
+  "Emerging AI projects (1–500 stars)": "Early breakouts",
+  "Established AI projects": "Popular staples",
+  "Recently active projects": "Active updates",
+  "Hacker News discussions": "HN discussions",
+  "Hugging Face AI demos": "HF demos",
+  "Hugging Face AI papers": "AI papers",
+  "AI Security & Guardrails": "AI security",
 };
 
 export function isAudienceFilter(value: string | null): value is AudienceFilter {
@@ -97,7 +101,6 @@ export function isPersonalView(value: string | null): value is PersonalView {
     value === "discover" ||
     value === "for-you" ||
     value === "new" ||
-    value === "updates" ||
     value === "saved"
   );
 }
@@ -152,17 +155,10 @@ export function getDashboardEmptyState(personalView: PersonalView, hasInterests:
       action: "Browse discoveries",
     };
   }
-  if (personalView === "updates") {
-    return {
-      title: "No saved-project changes yet.",
-      description: "When a watched project publishes a new release or has new push activity, it appears here.",
-      action: "View saved projects",
-    };
-  }
   if (personalView === "saved") {
     return {
       title: "Your watchlist is empty.",
-      description: "Click Save on any project to keep a shortlist in this browser.",
+      description: "Search above to pin repos you use, or click Save on any card to track releases and commits.",
       action: "Explore discoveries",
     };
   }

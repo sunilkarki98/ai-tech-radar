@@ -23,6 +23,8 @@ import {
   hackerNewsCandidates,
   huggingfaceSpaceCandidates,
   mergeCandidates,
+  parseProductHuntAtomFeed,
+  productHuntCandidates,
   saveToolSnapshot,
 } from "../scripts/discover-tools.ts";
 
@@ -74,7 +76,9 @@ test("phrase matching, relevance gate, category classifier, and product naming w
   assert.equal(toolCategory("Speech recognition toolkit with MCP serving"), "Speech & audio");
   assert.equal(toolCategory("Workflow automation platform"), "Automation & integrations");
   assert.equal(toolCategory("Figma wireframe and UI component builder"), "Design & UI/UX");
+  assert.equal(toolCategory("Brand studio product-hunt design-tools"), "Design & UI/UX");
   assert.equal(toolCategory("SEO content brief and landing page optimization tool"), "Marketing & growth");
+  assert.equal(toolCategory("Interactive product demo for customers product-hunt marketing"), "Marketing & growth");
   assert.equal(toolCategory("AI API gateway relay for 307 models ($0.0085/image)"), "Model APIs & inference");
 
   assert.equal(
@@ -291,6 +295,7 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
       signals: { points: 8 },
     }], []],
     collectHuggingFace: async () => [[], []],
+    collectProductHunt: async () => [[], []],
     verifyPage: async (url) => {
       verifiedUrls.push(url);
       return {
@@ -320,6 +325,7 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
       signals: { points: 2 },
     }], []],
     collectHuggingFace: async () => [[], []],
+    collectProductHunt: async () => [[], []],
     verifyPage: async () => null,
   });
   assert.equal(report2.total, 0);
@@ -348,6 +354,7 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
       signals: { likes: 18, topics: ["mcp"] },
       homepage_needs_verification: true,
     }], []],
+    collectProductHunt: async () => [[], []],
     verifyPage: async (url) => ({
       site_name: null,
       page_title: url,
@@ -384,6 +391,7 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
       signals: { likes: 12, topics: ["image-generation"] },
       homepage_needs_verification: true,
     }], []],
+    collectProductHunt: async () => [[], []],
     verifyPage: async (url) => ({
       site_name: null,
       page_title: url,
@@ -422,6 +430,7 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
     ], []],
     collectHackerNews: async () => [[], []],
     collectHuggingFace: async () => [[], []],
+    collectProductHunt: async () => [[], []],
     verifyPage: async (url) => {
       if (url.includes("redirect.example.com")) {
         return {
@@ -459,4 +468,164 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("parseProductHuntAtomFeed decodes Atom entries, ignores unsafe URLs, and extracts taglines", () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>tag:www.producthunt.com,2005:Post/1341333</id>
+    <published>2026-12-01T22:56:55Z</published>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/clipzo"/>
+    <title>CLIPZO &amp; Studio</title>
+    <content type="html">&lt;p&gt;Animate anything with one sentence&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:www.producthunt.com,2005:Post/999</id>
+    <published>2026-12-01T10:00:00Z</published>
+    <link rel="alternate" type="text/html" href="javascript:alert(1)"/>
+    <title>Bad Scheme</title>
+    <content type="html">&lt;p&gt;Unsafe link&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:www.producthunt.com,2005:Post/1000</id>
+    <published>2026-12-01T10:00:00Z</published>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/job-board"/>
+    <title>AI Job Board</title>
+    <content type="html">&lt;p&gt;Job listing board for remote roles&lt;/p&gt;</content>
+  </entry>
+</feed>`;
+
+  const entries = parseProductHuntAtomFeed(xml, "design-tools", NOW);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].name, "CLIPZO & Studio");
+  assert.equal(entries[0].url, "https://producthunt.com/products/clipzo");
+  assert.equal(entries[0].description, "Animate anything with one sentence");
+  assert.equal(entries[0].source_type, "product_hunt");
+  assert.deepEqual(entries[0].signals?.topics, ["product-hunt", "design-tools"]);
+});
+
+test("productHuntCandidates fetches Product Hunt category feeds cleanly without hitting redirect links", async () => {
+  const fetched = [];
+  const [candidates, failures] = await productHuntCandidates(NOW, {
+    fetchPublicText: async (url) => {
+      fetched.push(url);
+      return `<feed xmlns="http://www.w3.org/2005/Atom">
+        <entry>
+          <published>2026-12-02T01:00:00Z</published>
+          <link rel="alternate" href="https://www.producthunt.com/products/brand-flow" />
+          <title>BrandFlow AI</title>
+          <content type="html">&lt;p&gt;SEO landing page and campaign copy studio&lt;/p&gt;</content>
+        </entry>
+      </feed>`;
+    },
+  });
+  assert.deepEqual(failures, []);
+  assert.ok(fetched.length >= 3);
+  assert.ok(fetched.every((url) => url.includes("producthunt.com/feed")));
+  assert.equal(candidates.length, 1);
+  assert.equal(candidates[0].url, "https://producthunt.com/products/brand-flow");
+});
+
+test("huggingfaceSpaceCandidates uses sort=trendingScore and accepts interactive media Spaces", async () => {
+  const urls = [];
+  const [candidates, failures] = await huggingfaceSpaceCandidates(NOW, {
+    fetchPublic: async (url) => {
+      urls.push(url);
+      return [
+        {
+          id: "studio/face-swap-outpaint",
+          lastModified: NOW.toISOString(),
+          likes: 95,
+          disabled: false,
+          description: null,
+          cardData: {
+            title: "Qwen Image Edit Studio",
+            short_description: "Interactive outpaint and image editing playground for designers and visual creators.",
+          },
+          tags: ["image-editing", "gradio"],
+        },
+      ];
+    },
+  });
+
+  assert.deepEqual(failures, []);
+  assert.equal(new URL(urls[0]).searchParams.get("sort"), "trendingScore");
+  assert.equal(candidates.length, 1);
+  assert.equal(candidates[0].name, "Qwen Image Edit Studio");
+});
+
+test("discoverTools preserves Product Hunt, Show HN, and Hugging Face quotas under mega-star GitHub flood", async () => {
+  const githubMegaFlood = Array.from({ length: 120 }, (_, i) => ({
+    name: `Mega Agent ${i}`,
+    description: "An AI agent runtime and SDK for developer workflows.",
+    url: `https://mega-${i}.example.com`,
+    source_url: `https://github.com/mega/tool-${i}`,
+    source_type: "github",
+    repository_created_at: NOW.toISOString(),
+    signals: { stars: 50_000 + i },
+    homepage_needs_verification: true,
+  }));
+
+  const report = await discoverTools({
+    now: NOW,
+    collectGithub: async () => [githubMegaFlood, []],
+    collectHackerNews: async () => [[{
+      name: "Show HN: Wireframe Studio",
+      description: "Browser UI wireframe and prototype generator.",
+      url: "https://wireframe.example.com",
+      source_url: "https://news.ycombinator.com/item?id=777",
+      source_type: "hacker_news",
+      published_at: NOW.toISOString(),
+      signals: { points: 5, comments: 2 },
+    }], []],
+    collectHuggingFace: async () => [[{
+      name: "Audio Dubbing Studio",
+      description: "Interactive speech synthesis and audio studio.",
+      url: "https://huggingface.co/spaces/demo/dubbing",
+      source_url: "https://huggingface.co/spaces/demo/dubbing",
+      source_type: "huggingface",
+      published_at: NOW.toISOString(),
+      signals: { likes: 15, topics: ["text-to-speech"] },
+      homepage_needs_verification: true,
+    }], []],
+    collectProductHunt: async () => [[{
+      name: "PageCraft AI",
+      description: "Landing page copywriting and conversion workflow tool.",
+      url: "https://www.producthunt.com/products/pagecraft-ai",
+      source_url: "https://www.producthunt.com/products/pagecraft-ai",
+      source_type: "product_hunt",
+      published_at: NOW.toISOString(),
+      signals: { topics: ["product-hunt", "marketing"] },
+    }], []],
+    verifyPage: async (url) => {
+      if (url.includes("wireframe.example.com")) {
+        return {
+          site_name: "Wireframe Studio",
+          page_title: "Wireframe Studio",
+          page_description: "Browser UI wireframe and prototype generator for teams.",
+          canonical: null,
+          url,
+          verified_at: NOW.toISOString(),
+        };
+      }
+      if (url.includes("huggingface.co")) return null;
+      return {
+        site_name: null,
+        page_title: url,
+        page_description: "An AI agent runtime and SDK for developer workflows.",
+        canonical: null,
+        url,
+        verified_at: NOW.toISOString(),
+      };
+    },
+  });
+
+  const srcTypes = new Set(report.items.flatMap((it) => it.discovery_sources.map((s) => s.type)));
+  assert.equal(srcTypes.has("product_hunt"), true);
+  assert.equal(srcTypes.has("hacker_news"), true);
+  assert.equal(srcTypes.has("huggingface"), true);
+  const ph = report.items.find((it) => it.url.includes("producthunt.com/products/pagecraft-ai"));
+  assert.equal(ph?.verification.method, "product_hunt_atom_feed");
+  assert.equal(ph?.categories[0], "Marketing & growth");
 });

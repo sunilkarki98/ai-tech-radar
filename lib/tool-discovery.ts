@@ -29,7 +29,8 @@ function isDiscoverySource(value: unknown): value is ToolDiscoverySource {
   if (
     value.type !== "github" &&
     value.type !== "hacker_news" &&
-    value.type !== "huggingface"
+    value.type !== "huggingface" &&
+    value.type !== "product_hunt"
   ) {
     return false;
   }
@@ -129,7 +130,19 @@ export function validateToolsReport(value: unknown): ToolDiscoveryReport {
   };
 }
 
+async function readLocalToolsReport(): Promise<ToolDiscoveryReport | null> {
+  try {
+    const localPath = path.join(process.cwd(), "reports", "tools.json");
+    const raw = await readFile(localPath, "utf8");
+    return validateToolsReport(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
 export async function getToolsReport(): Promise<ToolDiscoveryReport | null> {
+  const localReport = await readLocalToolsReport();
+
   try {
     const response = await fetch(TOOLS_REPORT_URL, {
       next: { revalidate: 300 },
@@ -141,20 +154,23 @@ export async function getToolsReport(): Promise<ToolDiscoveryReport | null> {
       throw new Error("Tool discovery report request failed: " + response.status);
     }
 
-    return validateToolsReport(await response.json());
+    const remoteReport = validateToolsReport(await response.json());
+    if (localReport) {
+      const localTs = Date.parse(localReport.generated_at);
+      const remoteTs = Date.parse(remoteReport.generated_at);
+      if (!Number.isNaN(localTs) && (Number.isNaN(remoteTs) || localTs > remoteTs)) {
+        return localReport;
+      }
+    }
+    return remoteReport;
   } catch (error) {
     console.warn(
       "Remote tool discovery report unavailable; falling back to local reports/tools.json.",
       error,
     );
 
-    try {
-      const localPath = path.join(process.cwd(), "reports", "tools.json");
-      const raw = await readFile(localPath, "utf8");
-      return validateToolsReport(JSON.parse(raw));
-    } catch (localError) {
-      console.error("Unable to load the tool discovery report.", localError);
-      return null;
-    }
+    if (localReport) return localReport;
+    console.error("Unable to load the tool discovery report.");
+    return null;
   }
 }

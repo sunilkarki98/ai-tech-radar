@@ -16,6 +16,7 @@ export const CORE_CATEGORIES = [
 
 export const AGENT_CATEGORY = "AI agent ecosystem";
 export const SECURITY_CATEGORY = "Security & Ethical Hacking";
+export const AI_SECURITY_CATEGORY = "AI Security & Guardrails";
 
 export const AGENT_SUBCATEGORIES = [
   "Agent skills",
@@ -71,10 +72,32 @@ export function isSecurityItem(item: RadarItem): boolean {
   return Boolean(item.security_ecosystem) || getItemCategories(item).includes(SECURITY_CATEGORY);
 }
 
+const AI_SECURITY_RE =
+  /\b(ai|llm|agent|model|prompt|rag|mcp|guardrail|jailbreak|red[- ]?team)\b/i;
+
+const AI_SECURITY_EXPLICIT_RE =
+  /\b(llm[- ]security|ai[- ]security|agent[- ]security|prompt[- ]injection|guardrails?|jailbreaks?|ai[- ]firewall|llm[- ]red[- ]?team)\b/i;
+
+export function isAiSecurityItem(item: RadarItem): boolean {
+  if (getItemAgentTypes(item).includes("Agent security & guardrails")) return true;
+  if (getItemCategories(item).includes(AI_SECURITY_CATEGORY)) return true;
+  const text = buildRadarItemText(item);
+  if (AI_SECURITY_EXPLICIT_RE.test(text)) return true;
+  return isSecurityItem(item) && AI_SECURITY_RE.test(text);
+}
+
+export function isAiSecurityTool(tool: DiscoveredTool): boolean {
+  if (tool.categories.includes(AI_SECURITY_CATEGORY)) return true;
+  return /\b(llm\s+security|ai\s+security|agent\s+security|prompt\s+injection|guardrail|jailbreak|ai\s+firewall|red[- ]?team)\b/i.test(
+    buildToolText(tool),
+  );
+}
+
 export function matchesCategory(item: RadarItem, category: string): boolean {
   if (category === "all") return true;
   if (category === AGENT_CATEGORY) return isAgentItem(item);
   if (category === SECURITY_CATEGORY) return isSecurityItem(item);
+  if (category === AI_SECURITY_CATEGORY) return isAiSecurityItem(item);
   return getItemCategories(item).includes(category);
 }
 
@@ -116,6 +139,28 @@ export const EXTENDED_ROLE_DEFINITIONS: readonly RoleFilterDefinition[] = [
     pattern:
       /\b(research|paper|arxiv|literature|scientific|science|benchmark|eval(?:uation)?|study|rag|knowledge(?:\s+base|\s+graph)?|citation|synthesi[sz]e|biology|chemistry|academic|experiment|scholar|semantic\s+search|reasoning)\b/i,
   },
+  {
+    id: "designers",
+    label: "For UI/UX designers",
+    shortLabel: "Designers",
+    description: "UI builders, Figma workflows, prototyping, and generative media.",
+    checkHeading: "Design fit",
+    excludeSecurity: true,
+    excludeCuratedList: true,
+    pattern:
+      /\b(figma|wireframe|design\s+system|ui\s+builder|ui\s+component|ui\s+design|ux|prototyp(?:e|ing)|canvas\s+editor|3d\s+model|image\s+edit|video\s+edit|generative\s+media|visual\s+studio)\b/i,
+  },
+  {
+    id: "marketers",
+    label: "For marketers",
+    shortLabel: "Marketers",
+    description: "SEO, copywriting, landing pages, campaigns, and growth workflows.",
+    checkHeading: "Marketing fit",
+    excludeSecurity: true,
+    excludeCuratedList: true,
+    pattern:
+      /\b(seo|copywriting|landing\s+page|email\s+campaign|lead\s+generation|marketing\s+automation|content\s+marketing|social\s+media|conversion\s+analy|growth\s+analy|outreach|marketing)\b/i,
+  },
 ] as const;
 
 const ROLE_DEF_MAP = new Map<ExtendedAudienceKey, RoleFilterDefinition>(
@@ -144,7 +189,7 @@ function buildToolText(tool: DiscoveredTool): string {
   return [
     tool.name,
     tool.description,
-    ...tool.categories,
+    ...(tool.categories ?? []),
     ...(tool.signals?.topics ?? []),
   ]
     .filter(Boolean)
@@ -160,6 +205,9 @@ function matchesExtendedRole(
   if (!def) return false;
   if (def.excludeSecurity && flags.isSecurity) return false;
   if (def.excludeCuratedList && flags.isList) return false;
+  if ((roleId === "designers" || roleId === "marketers") && BACKEND_INFRA_EXCLUSION_RE.test(text)) {
+    return false;
+  }
   return def.pattern.test(text);
 }
 
@@ -209,7 +257,8 @@ const CREATOR_INTENT_RE =
 export function matchesToolWorkflow(tool: DiscoveredTool, workflow: ToolWorkflowKey): boolean {
   const hasLiveSurface =
     tool.verification.method === "public_product_page_http" ||
-    tool.verification.method === "huggingface_space_api";
+    tool.verification.method === "huggingface_space_api" ||
+    tool.verification.method === "product_hunt_atom_feed";
   if (!hasLiveSurface) return false;
 
   const text = buildToolText(tool);
@@ -243,6 +292,68 @@ export function matchesToolRole(tool: DiscoveredTool, roleId: ExtendedAudienceKe
   const text = buildToolText(tool);
   const isList = /\bawesome[- ]/i.test(tool.name) || /\bcurated list\b/i.test(tool.description);
   return matchesExtendedRole(text, roleId, { isList });
+}
+
+/** Filters Live Apps & Demos using the unified audience perspective lenses. */
+export function matchesToolAudience(tool: DiscoveredTool, audience: AudienceFilter): boolean {
+  if (audience === "all") return true;
+
+  const text = buildToolText(tool);
+  const isBackend = BACKEND_INFRA_EXCLUSION_RE.test(text);
+
+  if (audience === "developers") {
+    return (
+      tool.discovery_sources.some((src) => src.type === "github") ||
+      tool.categories.includes("Developer tools & infrastructure") ||
+      tool.categories.includes("Model APIs & inference") ||
+      tool.categories.includes("Agent tools & integrations") ||
+      isAiSecurityTool(tool)
+    );
+  }
+
+  if (audience === "founders") {
+    if (isBackend) return false;
+    return (
+      tool.verification.method === "public_product_page_http" ||
+      tool.verification.method === "product_hunt_atom_feed" ||
+      tool.discovery_sources.some((src) => src.type === "hacker_news" || src.type === "product_hunt") ||
+      tool.categories.includes("Automation & integrations") ||
+      tool.categories.includes("Marketing & growth") ||
+      tool.categories.includes("Agent tools & integrations")
+    );
+  }
+
+  if (audience === "creators") {
+    return matchesToolWorkflow(tool, "creators");
+  }
+
+  if (audience === "researchers") {
+    return (
+      tool.discovery_sources.some((src) => src.type === "huggingface") ||
+      matchesToolRole(tool, "researchers")
+    );
+  }
+
+  if (audience === "designers") {
+    if (isBackend) return false;
+    return (
+      matchesToolWorkflow(tool, "designers") ||
+      tool.categories.includes("Design & UI/UX") ||
+      tool.categories.includes("Generative media") ||
+      DESIGNER_INTENT_RE.test(text)
+    );
+  }
+
+  if (audience === "marketers") {
+    if (isBackend) return false;
+    return (
+      matchesToolWorkflow(tool, "marketers") ||
+      tool.categories.includes("Marketing & growth") ||
+      MARKETER_INTENT_RE.test(text)
+    );
+  }
+
+  return false;
 }
 
 function isHnLaunchItem(item: RadarItem): boolean {

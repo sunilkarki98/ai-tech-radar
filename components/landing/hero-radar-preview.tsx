@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, GitBranch, PackageCheck, Star } from "lucide-react";
-import { formatCompactCount } from "@/lib/format";
+import { formatCompactCount, stripDecorativeEmoji } from "@/lib/format";
+import { getProjectSlug } from "@/lib/project-slug";
 import type { CoreHeroRole, RadarItem } from "@/types/radar";
 
 type PreviewRole = CoreHeroRole;
@@ -64,30 +65,35 @@ export function HeroRadarPreview({
       (line) => !line.startsWith("Primary source:") && !line.startsWith("Research starting point:"),
     ).slice(0, 3) ?? [];
 
-  const title = featured?.title ?? "firecrawl/firecrawl";
+  const title = stripDecorativeEmoji(featured?.title) || "firecrawl/firecrawl";
   const category = featured?.agent_type ?? featured?.category ?? "Established AI projects";
   const signalText =
     featured && typeof (featured.breakout_score ?? featured.score) === "number"
       ? `Breakout ${featured.breakout_score ?? featured.score}`
       : "Signal 58/65";
   const summary =
-    featured?.readme_summary ||
-    featured?.description ||
+    stripDecorativeEmoji(featured?.readme_summary) ||
+    stripDecorativeEmoji(featured?.description) ||
     "Turns entire websites into LLM-ready markdown or structured data for AI agents and RAG pipelines.";
   const license = featured?.license || "AGPL-3.0 / MIT";
   const stars = formatCompactCount(featured?.stars ?? 214016);
   const forks = formatCompactCount(featured?.forks ?? 11390);
-  const checks = liveChecks.length > 0 ? liveChecks : current.checks;
+  const checks = (liveChecks.length > 0 ? liveChecks : current.checks).map((line) =>
+    stripDecorativeEmoji(line) || line,
+  );
+  const detailHref = featured?.title ? `/tools/${getProjectSlug(featured.title)}` : "/dashboard";
 
   return (
     <aside className="hero-preview" data-ui aria-label="Interactive radar perspective preview">
       <div className="hero-preview-header">
         <div>
           <span className="hero-preview-badge">{category}</span>
-          <strong>{title}</strong>
+          <Link href={detailHref} className="hero-preview-title-link">
+            <strong>{title}</strong>
+          </Link>
         </div>
         <span className="hero-preview-signal">
-          {deltaStars && deltaStars > 0 ? `+${formatCompactCount(deltaStars)} ★` : signalText}
+          {deltaStars && deltaStars > 0 ? `+${formatCompactCount(deltaStars)} stars` : signalText}
         </span>
       </div>
 

@@ -5,8 +5,11 @@ import {
   Bookmark,
   Check,
   CheckCircle2,
+  ExternalLink,
+  Plus,
   Search,
   Sparkles,
+  X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -17,22 +20,32 @@ import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TrendingCarousel } from "@/components/ui/trending-carousel";
 import {
+  ROLE_DEFAULT_INTERESTS,
   matchesRadarInterests,
+  resolveEffectiveInterests,
   usePersonalRadar,
   type RadarInterestId,
 } from "@/hooks/use-personal-radar";
+import { getProjectSlug } from "@/lib/project-slug";
 import { getCategoryTone } from "@/lib/category-theme";
 import { isGeneralHnDiscussion, splitRadarFeed } from "@/lib/community-pulse";
 import { collapsePossibleDuplicates } from "@/lib/duplicate-review";
 import { formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
-import { mapReposToCarouselItems, selectFrontPageHighlights } from "@/lib/front-page";
-import { canonicalGithubUrl, getObservedStarChange } from "@/lib/trends";
+import {
+  RISING_MAX_STARS,
+  mapReposToCarouselItems,
+  risingVelocityScore,
+  selectFrontPageHighlights,
+} from "@/lib/front-page";
+import { canonicalGithubUrl, getObservedGrowthPercent, getObservedStarChange } from "@/lib/trends";
 import {
   AGENT_CATEGORY,
   AGENT_SUBCATEGORIES,
+  AI_SECURITY_CATEGORY,
   CORE_CATEGORIES,
   SECURITY_CATEGORY,
   getItemCategories,
+  isAiSecurityItem,
   matchesAgentSubcategory,
   matchesAudience,
   matchesCategory,
@@ -56,7 +69,7 @@ import {
   type SortOption,
 } from "./dashboard-constants";
 import { DashboardControls } from "./dashboard-controls";
-import { DashboardSidebar } from "./dashboard-sidebar";
+import { DashboardWorkspaceNav } from "./dashboard-workspace-nav";
 import { InterestEditor } from "./interest-editor";
 import { SavedUpdatesPanel } from "./saved-updates-panel";
 
@@ -80,23 +93,32 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
         ? AGENT_CATEGORY
         : "all";
 
-  const [audience, setAudience] = useState<AudienceFilter>(
-    isAudienceFilter(initialAudience) ? initialAudience : "all",
-  );
-  const [personalView, setPersonalView] = useState<PersonalView>(
-    isPersonalView(initialView) ? initialView : "discover",
-  );
+  const initialSetup = searchParams.get("setup") === "1";
+  const resolvedAudience = isAudienceFilter(initialAudience) ? initialAudience : "all";
+  const resolvedInitialView: PersonalView =
+    initialView === "updates"
+      ? "saved"
+      : isPersonalView(initialView)
+        ? initialView
+        : initialSetup
+          ? "for-you"
+          : "discover";
+
+  const [audience, setAudience] = useState<AudienceFilter>(resolvedAudience);
+  const [personalView, setPersonalView] = useState<PersonalView>(resolvedInitialView);
   const [layout, setLayout] = useState<LayoutMode>(initialLayout === "list" ? "list" : "card");
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
+  const [watchlistQuery, setWatchlistQuery] = useState("");
   const [category, setCategory] = useState(resolvedInitialCategory);
   const [agentType, setAgentType] = useState(initialAgent);
   const [sort, setSort] = useState<SortOption>(
     isSortOption(initialSort) ? initialSort : "signal",
   );
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
-  const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
+  const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(initialSetup);
+  const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>(
+    initialSetup ? ROLE_DEFAULT_INTERESTS[resolvedAudience] : [],
+  );
   const [confirmClearNew, setConfirmClearNew] = useState(false);
   const [confirmClearUpdates, setConfirmClearUpdates] = useState(false);
   const [compareUrls, setCompareUrls] = useState<string[]>([]);
@@ -127,6 +149,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     previousVisitAt,
     saveInterests,
     toggleSaved,
+    toggleSavedTool,
     markNewItemsReviewed,
     markSavedUpdateReviewed,
     markSavedUpdatesReviewed,
@@ -187,18 +210,36 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     }, 30);
   }
 
+  const effectiveInterests = useMemo(
+    () =>
+      resolveEffectiveInterests({
+        preferencesSet: profile.preferencesSet,
+        savedInterests: profile.interests,
+        audience,
+      }),
+    [audience, profile.interests, profile.preferencesSet],
+  );
+
   const forYouItems = useMemo(() => {
-    if (profile.interests.length === 0) return [];
-    return items.filter((item) => matchesRadarInterests(item, profile.interests));
-  }, [items, profile.interests]);
+    if (effectiveInterests.length === 0) return [];
+    return items.filter((item) => matchesRadarInterests(item, effectiveInterests));
+  }, [effectiveInterests, items]);
 
   const viewItems = useMemo(() => {
     if (personalView === "for-you") return forYouItems;
     if (personalView === "new") return profile.newItems;
-    if (personalView === "updates") return [];
     if (personalView === "saved") return profile.savedItems;
     return items;
   }, [forYouItems, items, personalView, profile.newItems, profile.savedItems]);
+
+  const quickTrackSuggestions = useMemo(() => {
+    const term = watchlistQuery.trim().toLowerCase();
+    if (term.length < 2) return [];
+    const savedUrls = new Set(profile.savedItems.map((saved) => saved.url));
+    return items
+      .filter((item) => !savedUrls.has(item.url) && searchableText(item).includes(term))
+      .slice(0, 6);
+  }, [items, profile.savedItems, watchlistQuery]);
 
   const audienceItems = useMemo(
     () => viewItems.filter((item) => matchesAudience(item, audience)),
@@ -212,6 +253,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
         if (
           cat !== AGENT_CATEGORY &&
           cat !== SECURITY_CATEGORY &&
+          cat !== AI_SECURITY_CATEGORY &&
           cat !== "Recently active watchlist" &&
           !(CORE_CATEGORIES as readonly string[]).includes(cat)
         ) {
@@ -219,13 +261,23 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
         }
       }
     }
-    return [...CORE_CATEGORIES, ...[...extraCategories].sort()]
+    const base = [...CORE_CATEGORIES, ...[...extraCategories].sort()]
       .map((name) => ({
         name,
         label: SHORT_CATEGORY_NAMES[name] ?? name,
         count: audienceItems.filter((item) => matchesCategory(item, name)).length,
       }))
       .filter((entry) => entry.count > 0);
+
+    const aiSecurityCount = audienceItems.filter((item) => isAiSecurityItem(item)).length;
+    if (aiSecurityCount > 0) {
+      base.push({
+        name: AI_SECURITY_CATEGORY,
+        label: SHORT_CATEGORY_NAMES[AI_SECURITY_CATEGORY] ?? AI_SECURITY_CATEGORY,
+        count: aiSecurityCount,
+      });
+    }
+    return base;
   }, [audienceItems]);
 
   const agentCount = useMemo(
@@ -243,16 +295,29 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     [audienceItems],
   );
 
-  const trendDeltaByUrl = useMemo(() => {
-    const map = new Map<string, number>();
+  const trendByUrl = useMemo(() => {
+    const map = new Map<string, { delta: number; growthPercent: number | null }>();
     for (const project of initialReport?.trends?.projects ?? []) {
       const key = canonicalGithubUrl(project.url);
       if (!key) continue;
       const change = getObservedStarChange(project);
-      if (change && change.delta > 0) map.set(key, change.delta);
+      if (change && change.delta > 0) {
+        map.set(key, {
+          delta: change.delta,
+          growthPercent: getObservedGrowthPercent(project),
+        });
+      }
     }
     return map;
   }, [initialReport]);
+
+  const trendDeltaByUrl = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const [key, value] of trendByUrl.entries()) {
+      map.set(key, value.delta);
+    }
+    return map;
+  }, [trendByUrl]);
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -266,14 +331,19 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
       .sort((a, b) => {
         if (sort === "name") return a.title.localeCompare(b.title);
         if (sort === "rising") {
-          const deltaA = trendDeltaByUrl.get(canonicalGithubUrl(a.url) ?? "") ?? -1;
-          const deltaB = trendDeltaByUrl.get(canonicalGithubUrl(b.url) ?? "") ?? -1;
-          if (deltaB !== deltaA) return deltaB - deltaA;
+          const trendA = trendByUrl.get(canonicalGithubUrl(a.url) ?? "");
+          const trendB = trendByUrl.get(canonicalGithubUrl(b.url) ?? "");
+          const risingA = risingVelocityScore(a.stars, trendA?.delta ?? null, trendA?.growthPercent ?? null);
+          const risingB = risingVelocityScore(b.stars, trendB?.delta ?? null, trendB?.growthPercent ?? null);
+          if (risingB !== risingA) return risingB - risingA;
+          const isMegaA = (a.stars ?? 0) > RISING_MAX_STARS || a.category.toLowerCase().includes("established");
+          const isMegaB = (b.stars ?? 0) > RISING_MAX_STARS || b.category.toLowerCase().includes("established");
+          if (isMegaA !== isMegaB) return isMegaA ? 1 : -1;
         }
         return sortValue(b, sort, audience) - sortValue(a, sort, audience);
       });
     return normalizedQuery ? sortedItems : collapsePossibleDuplicates(sortedItems);
-  }, [audienceItems, audience, category, agentType, query, sort, trendDeltaByUrl]);
+  }, [audienceItems, audience, category, agentType, query, sort, trendByUrl]);
 
   const { projectItems, discussionPulse } = useMemo(() => {
     if (personalView !== "discover") {
@@ -350,21 +420,24 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   }
 
   function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    const visibleTabs = PERSONAL_VIEWS.filter(
+      (view) => view.id !== "new" || profile.newItems.length > 0 || personalView === "new",
+    );
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     let nextIndex = index;
-    if (event.key === "ArrowRight") nextIndex = (index + 1) % PERSONAL_VIEWS.length;
-    if (event.key === "ArrowLeft") nextIndex = (index - 1 + PERSONAL_VIEWS.length) % PERSONAL_VIEWS.length;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % visibleTabs.length;
+    if (event.key === "ArrowLeft") nextIndex = (index - 1 + visibleTabs.length) % visibleTabs.length;
     if (event.key === "Home") nextIndex = 0;
-    if (event.key === "End") nextIndex = PERSONAL_VIEWS.length - 1;
-    const nextView = PERSONAL_VIEWS[nextIndex];
+    if (event.key === "End") nextIndex = visibleTabs.length - 1;
+    const nextView = visibleTabs[nextIndex];
     if (nextView) {
       changePersonalView(nextView.id);
       tabRefs.current[nextIndex]?.focus();
     }
   }
 
-  const emptyState = getDashboardEmptyState(personalView, profile.interests.length > 0);
+  const emptyState = getDashboardEmptyState(personalView, effectiveInterests.length > 0);
   const formattedCollectionDate = formatDisplayDate(initialReport?.date) ?? "Unavailable";
   const remainingCount = Math.max(0, projectItems.length - visibleItems.length);
   const formattedLastVisit = formatDisplayDate(previousVisitAt);
@@ -372,51 +445,9 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
   return (
     <main className="dashboard-shell" id="main-content">
-      <SiteHeader variant="dashboard" />
+      <SiteHeader variant="dashboard" audience={audience} />
 
       <div className="workspace-layout">
-        <DashboardSidebar
-          activeCategoryLabel={activeCategoryLabel}
-          isMobileSidebarOpen={isMobileSidebarOpen}
-          onToggleMobileSidebar={() => setIsMobileSidebarOpen((open) => !open)}
-          personalView={personalView}
-          viewCounts={{
-            discover: items.length,
-            "for-you": forYouItems.length,
-            new: profile.newItems.length,
-            updates: profile.savedProjectUpdates.length,
-            saved: profile.savedItems.length,
-          }}
-          isReady={isReady}
-          tabRefs={tabRefs}
-          onChangePersonalView={changePersonalView}
-          onTabKeyDown={handleTabKeyDown}
-          totalCategoryCount={audienceItems.length}
-          category={category}
-          agentType={agentType}
-          coreCategoriesWithCounts={coreCategoriesWithCounts}
-          agentCount={agentCount}
-          agentSubcategoryCounts={agentSubcategoryCounts}
-          isAgentExpanded={isAgentExpanded}
-          onSelectCategory={(nextCategory) => {
-            setCategory(nextCategory);
-            setAgentType("all");
-            setVisibleLimit(PAGE_SIZE);
-          }}
-          onSelectAgentSubcategory={(sub) => {
-            setCategory(AGENT_CATEGORY);
-            setAgentType(sub);
-            setVisibleLimit(PAGE_SIZE);
-          }}
-          preferencesSet={profile.preferencesSet}
-          interestsCount={profile.interests.length}
-          isInterestEditorOpen={isInterestEditorOpen}
-          onToggleInterestEditor={() => {
-            setInterestDraft(profile.interests);
-            setIsInterestEditorOpen((open) => !open);
-          }}
-        />
-
         <div className="workspace-main">
           <section className="workspace-topbar">
             <div className="workspace-topbar-title">
@@ -435,7 +466,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               </p>
             </div>
 
-            {personalView !== "updates" && (
+            {personalView !== "saved" && (
               <div className="audience-tabs" role="group" aria-label="Audience lens">
                 {AUDIENCE_OPTIONS.map((option) => {
                   const Icon = option.icon;
@@ -457,6 +488,50 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               </div>
             )}
           </section>
+
+          <DashboardWorkspaceNav
+            audience={audience}
+            personalView={personalView}
+            viewCounts={{
+              discover: items.length,
+              "for-you": forYouItems.length,
+              new: profile.newItems.length,
+              saved: profile.savedItems.length + profile.savedTools.length,
+            }}
+            updatesCount={profile.savedProjectUpdates.length}
+            isReady={isReady}
+            tabRefs={tabRefs}
+            onChangePersonalView={changePersonalView}
+            onTabKeyDown={handleTabKeyDown}
+            totalCategoryCount={audienceItems.length}
+            category={category}
+            agentType={agentType}
+            coreCategoriesWithCounts={coreCategoriesWithCounts}
+            agentCount={agentCount}
+            agentSubcategoryCounts={agentSubcategoryCounts}
+            isAgentExpanded={isAgentExpanded}
+            onSelectCategory={(nextCategory) => {
+              setCategory(nextCategory);
+              setAgentType("all");
+              setVisibleLimit(PAGE_SIZE);
+            }}
+            onSelectAgentSubcategory={(sub) => {
+              setCategory(AGENT_CATEGORY);
+              setAgentType(sub);
+              setVisibleLimit(PAGE_SIZE);
+            }}
+            preferencesSet={profile.preferencesSet}
+            interestsCount={profile.interests.length}
+            isInterestEditorOpen={isInterestEditorOpen}
+            onToggleInterestEditor={() => {
+              setInterestDraft(
+                profile.preferencesSet
+                  ? profile.interests
+                  : ROLE_DEFAULT_INTERESTS[audience],
+              );
+              setIsInterestEditorOpen((open) => !open);
+            }}
+          />
 
           {isReady && isInterestEditorOpen && (
             <InterestEditor
@@ -540,47 +615,158 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               </div>
             )}
 
-            {personalView === "updates" && (
-              <SavedUpdatesPanel
-                updates={profile.savedProjectUpdates}
-                confirmClearUpdates={confirmClearUpdates}
-                onConfirmClearChange={setConfirmClearUpdates}
-                onMarkAllReviewed={() => {
-                  const count = profile.savedProjectUpdates.length;
-                  markSavedUpdatesReviewed();
-                  setConfirmClearUpdates(false);
-                  setLiveStatus(`Cleared ${count} saved project updates.`);
-                }}
-                onDismissUpdate={markSavedUpdateReviewed}
-                onViewWatchlist={() => changePersonalView("saved")}
-              />
-            )}
-
-            {personalView === "for-you" && profile.interests.length === 0 && (
+            {personalView === "for-you" && effectiveInterests.length === 0 && (
               <div className="personal-empty-prompt">
                 <Sparkles size={18} aria-hidden="true" />
                 <div>
-                  <strong>Choose topics for your For you feed.</strong>
-                  <p>Pick interests like AI agents, local LLMs, or RAG &amp; search to populate this view.</p>
+                  <strong>Tell us what you want to follow.</strong>
+                  <p>Pick a role above or choose topics (including AI agents, Marketing, Design, Papers, or AI Security) to build your custom feed.</p>
                 </div>
-                <button type="button" onClick={() => setIsInterestEditorOpen(true)}>
-                  Choose interests
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInterestDraft(ROLE_DEFAULT_INTERESTS[audience]);
+                    setIsInterestEditorOpen(true);
+                  }}
+                >
+                  Choose topics
                 </button>
               </div>
             )}
 
-            {personalView === "saved" && profile.savedItems.length === 0 && (
-              <div className="personal-empty-prompt">
-                <Bookmark size={18} aria-hidden="true" />
-                <div>
-                  <strong>Your shortlist is empty.</strong>
-                  <p>Click Save on any project to keep a shortlist in this browser.</p>
-                </div>
-                <button type="button" onClick={() => changePersonalView("discover")}>
-                  Open-Source Radar
+            {personalView === "for-you" && !profile.preferencesSet && effectiveInterests.length > 0 && (
+              <div className="new-items-review-bar">
+                <span>
+                  <Sparkles size={15} aria-hidden="true" /> Suggested feed for <strong>{selectedAudience.shortLabel}</strong> ({effectiveInterests.length} default topics).
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInterestDraft(effectiveInterests);
+                    setIsInterestEditorOpen(true);
+                  }}
+                >
+                  Customize topics
                 </button>
               </div>
             )}
+
+            {personalView === "saved" && (
+              <div className="watchlist-workspace-top">
+                {profile.savedProjectUpdates.length > 0 ? (
+                  <SavedUpdatesPanel
+                    updates={profile.savedProjectUpdates}
+                    confirmClearUpdates={confirmClearUpdates}
+                    onConfirmClearChange={setConfirmClearUpdates}
+                    onMarkAllReviewed={() => {
+                      const count = profile.savedProjectUpdates.length;
+                      markSavedUpdatesReviewed();
+                      setConfirmClearUpdates(false);
+                      setLiveStatus(`Cleared ${count} saved project updates.`);
+                    }}
+                    onDismissUpdate={markSavedUpdateReviewed}
+                    onViewWatchlist={() => changePersonalView("saved")}
+                  />
+                ) : profile.savedItems.length > 0 ? (
+                  <div className="new-items-review-bar">
+                    <span>
+                      <CheckCircle2 size={15} aria-hidden="true" /> All caught up — no new release or commit alerts since your last visit across {profile.savedItems.length} watched repo{profile.savedItems.length === 1 ? "" : "s"}.
+                    </span>
+                  </div>
+                ) : null}
+
+                <div className="watchlist-quick-add">
+                  <div className="watchlist-quick-add-header">
+                    <strong>Track a project you already use</strong>
+                    <span>Pin any repository from the radar feed to monitor releases &amp; recent commits here.</span>
+                  </div>
+                  <div className="watchlist-quick-search">
+                    <Search size={15} aria-hidden="true" />
+                    <input
+                      type="search"
+                      value={watchlistQuery}
+                      onChange={(event) => setWatchlistQuery(event.target.value)}
+                      placeholder="Type a project name or topic to track (e.g. n8n, mcp, ollama, firecrawl)…"
+                      aria-label="Search projects to add to watchlist"
+                    />
+                    {watchlistQuery && (
+                      <button type="button" aria-label="Clear quick add search" onClick={() => setWatchlistQuery("")}>
+                        <X size={14} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                  {quickTrackSuggestions.length > 0 && (
+                    <div className="watchlist-suggestions">
+                      {quickTrackSuggestions.map((candidate) => (
+                        <div className="watchlist-suggestion-row" key={candidate.url}>
+                          <div className="watchlist-suggestion-copy">
+                            <strong>{stripDecorativeEmoji(candidate.title) || candidate.title}</strong>
+                            <span>{stripDecorativeEmoji(candidate.description || candidate.category)}</span>
+                          </div>
+                          <button
+                            type="button"
+                            className="watchlist-add-btn"
+                            onClick={() => {
+                              toggleSaved(candidate);
+                              setWatchlistQuery("");
+                              setLiveStatus(`Added ${candidate.title} to your watchlist.`);
+                            }}
+                          >
+                            <Plus size={14} aria-hidden="true" /> Track
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {profile.savedTools.length > 0 && (
+                  <div className="watchlist-saved-tools">
+                    <div className="discovery-group-heading">
+                      <span className="group-dot" aria-hidden="true" />
+                      <h3>Watched Live Apps &amp; Demos</h3>
+                      <span className="group-count">
+                        {profile.savedTools.length} {profile.savedTools.length === 1 ? "app" : "apps"}
+                      </span>
+                    </div>
+                    <div className="watchlist-tools-strip">
+                      {profile.savedTools.map((tool) => (
+                        <article className="watchlist-tool-chip" key={tool.url}>
+                          <div>
+                            <strong>{stripDecorativeEmoji(tool.name) || tool.name}</strong>
+                            <span>{tool.categories[0] ?? "Live app"}</span>
+                          </div>
+                          <div className="watchlist-tool-actions">
+                            <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>Details</Link>
+                            <a href={tool.url} target="_blank" rel="noreferrer">
+                              Try live <ExternalLink size={12} aria-hidden="true" />
+                            </a>
+                            <button type="button" onClick={() => toggleSavedTool(tool)} aria-label={`Remove ${tool.name} from watchlist`}>
+                              Remove
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {personalView === "saved" &&
+              profile.savedItems.length === 0 &&
+              profile.savedTools.length === 0 && (
+                <div className="personal-empty-prompt">
+                  <Bookmark size={18} aria-hidden="true" />
+                  <div>
+                    <strong>Your watchlist is empty.</strong>
+                    <p>Use the search box above or click Save on any card in Open-Source Radar or Live Apps &amp; Demos.</p>
+                  </div>
+                  <button type="button" onClick={() => changePersonalView("discover")}>
+                    Browse Discover
+                  </button>
+                </div>
+              )}
 
             {personalView === "new" && profile.newItems.length === 0 && (
               <div className="personal-empty-prompt">
@@ -595,34 +781,34 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
               </div>
             )}
 
-            {personalView !== "updates" && !(personalView === "for-you" && profile.interests.length === 0) && (
-              <DashboardControls
-                query={query}
-                onQueryChange={(value) => {
-                  setQuery(value);
-                  setVisibleLimit(PAGE_SIZE);
-                }}
-                sort={sort}
-                onSortChange={(value) => {
-                  setSort(value);
-                  setVisibleLimit(PAGE_SIZE);
-                }}
-                layout={layout}
-                onLayoutChange={setLayout}
-                audience={audience}
-                audienceLabel={selectedAudience.label}
-                audienceDescription={selectedAudience.description}
-                visibleCount={visibleItems.length}
-                filteredCount={projectItems.length}
-                category={category}
-                activeCategoryLabel={activeCategoryLabel}
-                hasActiveFilters={hasActiveFilters}
-                onResetFilters={resetFilters}
-              />
-            )}
+            {!(personalView === "for-you" && effectiveInterests.length === 0) &&
+              !(personalView === "saved" && profile.savedItems.length === 0) && (
+                <DashboardControls
+                  query={query}
+                  onQueryChange={(value) => {
+                    setQuery(value);
+                    setVisibleLimit(PAGE_SIZE);
+                  }}
+                  sort={sort}
+                  onSortChange={(value) => {
+                    setSort(value);
+                    setVisibleLimit(PAGE_SIZE);
+                  }}
+                  layout={layout}
+                  onLayoutChange={setLayout}
+                  audience={audience}
+                  audienceLabel={selectedAudience.label}
+                  audienceDescription={selectedAudience.description}
+                  visibleCount={visibleItems.length}
+                  filteredCount={projectItems.length}
+                  category={category}
+                  activeCategoryLabel={activeCategoryLabel}
+                  hasActiveFilters={hasActiveFilters}
+                  onResetFilters={resetFilters}
+                />
+              )}
 
-            {personalView === "updates" ||
-            (personalView === "for-you" && profile.interests.length === 0) ? null : !initialReport &&
+            {personalView === "for-you" && effectiveInterests.length === 0 ? null : !initialReport &&
               personalView !== "saved" ? (
               <div className="dashboard-empty">
                 <Search size={22} aria-hidden="true" />
@@ -662,6 +848,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                   initialReport && (
                     <TrendingCarousel
                       compact
+                      variant="explore"
                       kicker="New & trending"
                       title="Rising open-source AI projects"
                       subtitle="New, emerging, and breakout GitHub repositories showing active momentum."

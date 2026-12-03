@@ -2,8 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Flame,
+  Radar,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 import { TechIcon } from "@/components/ui/tech-icon";
+import { getCategoryTone } from "@/lib/category-theme";
+import { stripDecorativeEmoji } from "@/lib/format";
+
+export type TrendingCarouselVariant = "apps" | "repos" | "explore" | "tools";
 
 export interface CarouselCardItem {
   key: string;
@@ -13,6 +26,7 @@ export interface CarouselCardItem {
   externalUrl: string;
   externalLabel: string;
   badge: string;
+  tone?: string;
   velocityText?: string | null;
   secondaryMetric?: string | null;
   metaText?: string | null;
@@ -26,6 +40,7 @@ export interface CarouselCardItem {
 
 interface TrendingCarouselProps {
   id?: string;
+  variant?: TrendingCarouselVariant;
   kicker: string;
   title: string;
   subtitle?: string;
@@ -35,8 +50,16 @@ interface TrendingCarouselProps {
   items: CarouselCardItem[];
 }
 
+function VariantKickerIcon({ variant }: { variant: TrendingCarouselVariant }) {
+  if (variant === "tools") return <Zap size={13} aria-hidden="true" />;
+  if (variant === "explore") return <Flame size={13} aria-hidden="true" />;
+  if (variant === "repos") return <Radar size={13} aria-hidden="true" />;
+  return <Sparkles size={13} aria-hidden="true" />;
+}
+
 export function TrendingCarousel({
   id,
+  variant = "apps",
   kicker,
   title,
   subtitle,
@@ -80,13 +103,17 @@ export function TrendingCarousel({
 
   return (
     <section
-      className={`trending-carousel-section ${compact ? "is-compact" : ""}`}
+      className={`trending-carousel-section is-variant-${variant} ${compact ? "is-compact" : ""}`}
+      data-variant={variant}
       id={id}
       aria-label={title}
     >
       <div className="trending-carousel-head">
         <div className="trending-carousel-copy">
-          <span className="trending-carousel-kicker">{kicker}</span>
+          <span className="trending-carousel-kicker">
+            <VariantKickerIcon variant={variant} />
+            <span>{kicker}</span>
+          </span>
           <h2>{title}</h2>
           {subtitle && <p>{subtitle}</p>}
         </div>
@@ -121,12 +148,26 @@ export function TrendingCarousel({
       </div>
 
       <div className="trending-carousel-track" ref={trackRef} tabIndex={0}>
-        {items.map((item) => (
-          <article className="trending-carousel-card" key={item.key}>
+        {items.map((item, index) => (
+          <article
+            className="trending-carousel-card"
+            data-tone={item.tone ?? getCategoryTone(item.badge)}
+            key={item.key}
+          >
             <div className="trending-carousel-card-top">
-              <span className="trending-carousel-badge">{item.badge}</span>
+              <div className="trending-carousel-card-labels">
+                <span className="trending-carousel-rank" aria-label={`Trending rank ${index + 1}`}>
+                  #{index + 1}
+                </span>
+                <span className="trending-carousel-badge" title={item.badge}>
+                  {item.badge}
+                </span>
+              </div>
               {item.velocityText ? (
-                <span className="trending-carousel-velocity">{item.velocityText}</span>
+                <span className="trending-carousel-velocity">
+                  <TrendingUp size={12} aria-hidden="true" />
+                  <span>{item.velocityText}</span>
+                </span>
               ) : item.secondaryMetric ? (
                 <span className="trending-carousel-metric">{item.secondaryMetric}</span>
               ) : null}
@@ -135,15 +176,17 @@ export function TrendingCarousel({
             <div className="trending-carousel-card-body">
               <h3>
                 <Link href={item.detailHref} className="title-with-tech-icon">
-                  <TechIcon size={15} {...item.iconProps} />
-                  <span>{item.title}</span>
+                  <TechIcon size={16} {...item.iconProps} />
+                  <span>{stripDecorativeEmoji(item.title) || item.title}</span>
                 </Link>
               </h3>
-              <p>{item.description}</p>
+              <p>{stripDecorativeEmoji(item.description) || item.description}</p>
             </div>
 
             <div className="trending-carousel-card-footer">
-              <span className="trending-carousel-meta">{item.metaText || "\u00a0"}</span>
+              <span className="trending-carousel-meta" title={item.metaText ?? undefined}>
+                {item.metaText || "\u00a0"}
+              </span>
               <div className="trending-carousel-card-links">
                 <Link href={item.detailHref} className="trending-carousel-details">
                   Details

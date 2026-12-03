@@ -1,72 +1,37 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import type { RadarItem } from "@/types/radar";
+import type { DiscoveredTool, RadarItem } from "@/types/radar";
+import {
+  RADAR_INTERESTS,
+  ROLE_DEFAULT_INTERESTS,
+  matchesRadarInterests,
+  matchesToolInterests,
+  resolveEffectiveInterests,
+  type RadarInterestId,
+} from "@/lib/radar-interests";
 import {
   detectSavedProjectUpdates,
   isSavedProjectUpdate,
   type SavedProjectUpdate,
 } from "@/lib/personal-radar-updates";
 
+export {
+  RADAR_INTERESTS,
+  ROLE_DEFAULT_INTERESTS,
+  matchesRadarInterests,
+  matchesToolInterests,
+  resolveEffectiveInterests,
+  type RadarInterestId,
+};
+
 const STORAGE_KEY = "ai-tech-radar:personal:v1";
-
-export const RADAR_INTERESTS = [
-  {
-    id: "agents-mcp",
-    label: "AI agents & MCP",
-    description: "Agent frameworks, tool use and MCP servers",
-    keywords: ["agent", "agents", "mcp", "tool calling", "openclaw", "orchestration"],
-  },
-  {
-    id: "ai-coding",
-    label: "AI coding tools",
-    description: "Coding assistants, code agents and developer workflows",
-    keywords: ["coding", "code assistant", "code editor", "copilot", "software engineering", "autogpt"],
-  },
-  {
-    id: "local-llms",
-    label: "Local AI & LLMs",
-    description: "Run models locally, inference engines and quantization",
-    keywords: ["local llm", "local model", "inference", "ollama", "gguf", "llama", "quantization", "cpu-only"],
-  },
-  {
-    id: "rag-search",
-    label: "RAG & search",
-    description: "Retrieval, embeddings, vector databases and knowledge systems",
-    keywords: ["rag", "retrieval", "vector database", "embedding", "semantic search", "knowledge base"],
-  },
-  {
-    id: "automation",
-    label: "Automation & workflows",
-    description: "Workflow builders, integrations and business automation",
-    keywords: ["automation", "workflow", "n8n", "integration", "orchestration"],
-  },
-  {
-    id: "models-inference",
-    label: "Models & inference",
-    description: "Open models, model serving and AI infrastructure",
-    keywords: ["model", "llm", "inference", "model serving", "transformer", "hugging face"],
-  },
-  {
-    id: "developer-tools",
-    label: "Developer tools",
-    description: "Libraries, frameworks, APIs and open-source infrastructure",
-    keywords: ["developer tool", "sdk", "library", "framework", "api", "typescript", "python", "open source"],
-  },
-  {
-    id: "ai-apps",
-    label: "AI apps & demos",
-    description: "Useful AI applications and things you can try",
-    keywords: ["demo", "space", "ai app", "image generation", "speech", "text generation", "text-to"],
-  },
-] as const;
-
-export type RadarInterestId = (typeof RADAR_INTERESTS)[number]["id"];
 
 export interface PersonalRadarState {
   preferencesSet: boolean;
   interests: RadarInterestId[];
   savedItems: RadarItem[];
+  savedTools: DiscoveredTool[];
   newItems: RadarItem[];
   savedProjectUpdates: SavedProjectUpdate[];
   seenItemUrls: string[];
@@ -82,6 +47,7 @@ const EMPTY_PROFILE: PersonalRadarState = {
   preferencesSet: false,
   interests: [],
   savedItems: [],
+  savedTools: [],
   newItems: [],
   savedProjectUpdates: [],
   seenItemUrls: [],
@@ -135,7 +101,18 @@ function isRadarItem(value: unknown): value is RadarItem {
   );
 }
 
-function uniqueItems(items: RadarItem[]) {
+function isDiscoveredToolItem(value: unknown): value is DiscoveredTool {
+  if (!value || typeof value !== "object") return false;
+  const tool = value as Record<string, unknown>;
+  return (
+    typeof tool.name === "string" &&
+    typeof tool.url === "string" &&
+    Array.isArray(tool.categories) &&
+    Array.isArray(tool.discovery_sources)
+  );
+}
+
+function uniqueByUrl<T extends { url: string }>(items: T[]) {
   return [...new Map(items.map((item) => [item.url, item])).values()];
 }
 
@@ -159,10 +136,13 @@ function readStoredProfile(): PersonalRadarState | null {
           )
         : [],
       savedItems: Array.isArray(stored.savedItems)
-        ? uniqueItems(stored.savedItems.filter(isRadarItem))
+        ? uniqueByUrl(stored.savedItems.filter(isRadarItem))
+        : [],
+      savedTools: Array.isArray(stored.savedTools)
+        ? uniqueByUrl(stored.savedTools.filter(isDiscoveredToolItem))
         : [],
       newItems: Array.isArray(stored.newItems)
-        ? uniqueItems(stored.newItems.filter(isRadarItem))
+        ? uniqueByUrl(stored.newItems.filter(isRadarItem))
         : [],
       savedProjectUpdates: Array.isArray(stored.savedProjectUpdates)
         ? stored.savedProjectUpdates.filter(isSavedProjectUpdate)
@@ -209,28 +189,6 @@ function getCollectionSignature(items: RadarItem[]) {
   );
 }
 
-export function matchesRadarInterests(item: RadarItem, interests: RadarInterestId[]) {
-  if (interests.length === 0) return true;
-
-  const searchable = [
-    item.title,
-    item.description,
-    item.readme_summary,
-    item.category,
-    item.language,
-    item.license,
-    ...(item.topics ?? []),
-    ...(item.tags ?? []),
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return RADAR_INTERESTS
-    .filter((interest) => interests.includes(interest.id))
-    .some((interest) => interest.keywords.some((keyword) => searchable.includes(keyword)));
-}
-
 export function usePersonalRadar(items: RadarItem[]) {
   const processedSignature = useRef<string | null>(null);
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -240,8 +198,17 @@ export function usePersonalRadar(items: RadarItem[]) {
     if (processedSignature.current === signature) return;
     processedSignature.current = signature;
 
-    const now = new Date().toISOString();
     const stored = readStoredProfile() ?? (currentSnapshot.isReady ? currentProfile() : null);
+
+    // Non-feed views (such as /tools) hydrate existing profile state without
+    // advancing dashboard visit baselines when items is empty.
+    if (items.length === 0) {
+      const hydrated = stored ?? EMPTY_PROFILE;
+      notify({ ...hydrated, isReady: true, previousVisitAt: stored?.lastVisitAt ?? null });
+      return;
+    }
+
+    const now = new Date().toISOString();
 
     // First use establishes a baseline. Existing discoveries are not falsely
     // presented as new; future collections can be compared with this visit.
@@ -280,10 +247,10 @@ export function usePersonalRadar(items: RadarItem[]) {
       }
     }
 
-    const savedItems = uniqueItems(
+    const savedItems = uniqueByUrl(
       stored.savedItems.map((item) => currentByUrl.get(item.url) ?? item),
     );
-    const newItems = uniqueItems(
+    const newItems = uniqueByUrl(
       [...alreadyNew.values()].map((item) => currentByUrl.get(item.url) ?? item),
     );
     const orderedSavedUpdates = [...savedProjectUpdates.values()]
@@ -324,6 +291,16 @@ export function usePersonalRadar(items: RadarItem[]) {
     });
   }, []);
 
+  const toggleSavedTool = useCallback((tool: DiscoveredTool) => {
+    updateProfile((profile) => {
+      const exists = profile.savedTools.some((saved) => saved.url === tool.url);
+      const savedTools = exists
+        ? profile.savedTools.filter((saved) => saved.url !== tool.url)
+        : [tool, ...profile.savedTools];
+      return { ...profile, savedTools };
+    });
+  }, []);
+
   const markNewItemsReviewed = useCallback(() => {
     updateProfile((profile) => ({ ...profile, newItems: [] }));
   }, []);
@@ -345,6 +322,7 @@ export function usePersonalRadar(items: RadarItem[]) {
     previousVisitAt: snapshot.previousVisitAt,
     saveInterests,
     toggleSaved,
+    toggleSavedTool,
     markNewItemsReviewed,
     markSavedUpdateReviewed,
     markSavedUpdatesReviewed,

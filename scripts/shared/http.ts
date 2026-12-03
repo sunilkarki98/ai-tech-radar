@@ -132,9 +132,11 @@ async function paceGithubSearch(url: string, sleepImpl: (ms: number) => Promise<
   }
 }
 
-export async function fetchJson<T = unknown>(
+async function fetchWithRetry<T>(
   url: string,
-  options: FetchJsonOptions = {},
+  options: FetchJsonOptions,
+  acceptDefault: string,
+  parseBody: (response: Response) => Promise<T>,
 ): Promise<T> {
   const useCache = options.useRunCache ?? true;
   if (useCache && activeRunCache?.has(url)) {
@@ -148,7 +150,7 @@ export async function fetchJson<T = unknown>(
 
   const headers: Record<string, string> = {
     "User-Agent": DEFAULT_USER_AGENT,
-    Accept: sendGitHubAuth ? "application/vnd.github+json" : "application/json",
+    Accept: acceptDefault,
     ...(options.headers ?? {}),
   };
   if (sendGitHubAuth && process.env.GITHUB_TOKEN && !headers.Authorization) {
@@ -165,7 +167,7 @@ export async function fetchJson<T = unknown>(
       if (!response.ok) {
         throw new HttpStatusError(url, response.status, response.statusText, response.headers);
       }
-      const data = (await response.json()) as T;
+      const data = await parseBody(response);
       if (useCache && activeRunCache) {
         activeRunCache.set(url, data);
       }
@@ -187,6 +189,19 @@ export async function fetchJson<T = unknown>(
   throw new Error("Request failed without returning a response.");
 }
 
+export async function fetchJson<T = unknown>(
+  url: string,
+  options: FetchJsonOptions = {},
+): Promise<T> {
+  const sendGitHubAuth = options.sendGitHubAuth ?? true;
+  return fetchWithRetry(
+    url,
+    options,
+    sendGitHubAuth ? "application/vnd.github+json" : "application/json",
+    (response) => response.json() as Promise<T>,
+  );
+}
+
 export async function fetchPublicJson<T = unknown>(
   url: string,
   options: Omit<FetchJsonOptions, "sendGitHubAuth"> = {},
@@ -200,6 +215,25 @@ export async function fetchPublicJson<T = unknown>(
       ...(options.headers ?? {}),
     },
   });
+}
+
+export async function fetchPublicText(
+  url: string,
+  options: Omit<FetchJsonOptions, "sendGitHubAuth"> = {},
+): Promise<string> {
+  return fetchWithRetry(
+    url,
+    {
+      ...options,
+      sendGitHubAuth: false,
+      headers: {
+        "User-Agent": DISCOVERY_USER_AGENT,
+        ...(options.headers ?? {}),
+      },
+    },
+    "application/atom+xml,application/rss+xml,application/xml,text/xml;q=0.9,*/*;q=0.8",
+    (response) => response.text(),
+  );
 }
 
 /** Return a canonical HTTP(S) URL without credentials, tracking queries, or fragments. */

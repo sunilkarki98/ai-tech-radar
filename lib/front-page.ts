@@ -52,6 +52,7 @@ export interface MappedCarouselItem {
   externalUrl: string;
   externalLabel: string;
   badge: string;
+  tone?: string;
   velocityText: string | null;
   secondaryMetric: string | null;
   metaText: string | null;
@@ -69,20 +70,39 @@ function compactMetricCount(value: number): string {
   return String(value);
 }
 
+function shortCarouselCategory(category: string): string {
+  const lower = category.toLowerCase();
+  if (lower.includes("established")) return "Established";
+  if (lower.includes("emerging")) return "Emerging";
+  if (lower.includes("new ai")) return "New AI";
+  if (lower.includes("recently active")) return "Active";
+  if (lower.includes("security")) return "Security";
+  if (lower.includes("agent tools & integrations")) return "Agent tools";
+  if (lower.includes("hugging face") && lower.includes("paper")) return "AI paper";
+  if (lower.includes("hugging face")) return "HF Space";
+  return category;
+}
+
 export function mapAppsToCarouselItems(apps: FrontPageAppHighlight[]): MappedCarouselItem[] {
   return apps.map((app) => {
     const velocityText =
       app.deltaStars !== null && app.deltaStars > 0
-        ? `+${compactMetricCount(app.deltaStars)} ★`
+        ? `+${compactMetricCount(app.deltaStars)}`
         : null;
     const secondaryMetric =
       typeof app.likes === "number"
         ? `${compactMetricCount(app.likes)} likes`
         : typeof app.points === "number"
-          ? `▲ ${compactMetricCount(app.points)} pts`
+          ? `${compactMetricCount(app.points)} pts`
           : typeof app.stars === "number"
-            ? `${compactMetricCount(app.stars)} ★`
+            ? `${compactMetricCount(app.stars)} stars`
             : null;
+    const tone =
+      app.surfaceLabel === "HF Space"
+        ? "demo"
+        : app.surfaceLabel === "SaaS / Web App"
+          ? "established"
+          : "new";
     return {
       key: app.liveUrl,
       title: app.name,
@@ -91,6 +111,7 @@ export function mapAppsToCarouselItems(apps: FrontPageAppHighlight[]): MappedCar
       externalUrl: app.liveUrl,
       externalLabel: "Try live",
       badge: app.surfaceLabel,
+      tone,
       velocityText,
       secondaryMetric,
       metaText: app.category,
@@ -106,12 +127,12 @@ export function mapReposToCarouselItems(repos: FrontPageRepoHighlight[]): Mapped
   return repos.map((repo) => {
     const velocityText =
       repo.deltaStars !== null && repo.deltaStars > 0
-        ? `+${compactMetricCount(repo.deltaStars)} ★${
+        ? `+${compactMetricCount(repo.deltaStars)}${
             repo.growthPercent !== null ? ` (${repo.growthPercent > 0 ? `+${repo.growthPercent}` : repo.growthPercent}%)` : ""
           }`
         : null;
     const secondaryMetric =
-      typeof repo.stars === "number" ? `${compactMetricCount(repo.stars)} ★` : null;
+      typeof repo.stars === "number" ? `${compactMetricCount(repo.stars)} stars` : null;
     const metaParts = [
       typeof repo.stars === "number" ? `${compactMetricCount(repo.stars)} stars` : null,
       repo.language,
@@ -124,7 +145,7 @@ export function mapReposToCarouselItems(repos: FrontPageRepoHighlight[]): Mapped
       detailHref: repo.detailHref,
       externalUrl: repo.url,
       externalLabel: "GitHub",
-      badge: repo.category,
+      badge: shortCarouselCategory(repo.category),
       velocityText,
       secondaryMetric,
       metaText: metaParts.join(" · ") || null,
@@ -197,12 +218,45 @@ function buildTrendDeltaMap(
   return map;
 }
 
+export const RISING_MAX_STARS = 25_000;
+
+export function isRisingRepoCandidate(item: RadarItem): boolean {
+  if (
+    item.url.includes("huggingface.co/papers/") ||
+    item.url.includes("news.ycombinator.com/")
+  ) {
+    return false;
+  }
+  const category = item.category.toLowerCase();
+  if (category.includes("established")) return false;
+  if (typeof item.stars === "number" && item.stars > RISING_MAX_STARS) return false;
+  return true;
+}
+
+export function risingVelocityScore(
+  stars: number | undefined,
+  delta: number | null,
+  growthPercent: number | null,
+): number {
+  if (typeof delta !== "number" || delta <= 0) return 0;
+  if (typeof stars === "number" && stars > RISING_MAX_STARS) return 0;
+  const pctBoost =
+    typeof growthPercent === "number" && growthPercent > 0
+      ? Math.min(growthPercent, 300) * 1.4
+      : 0;
+  const deltaBoost = Math.min(delta, 400) * 0.25;
+  return pctBoost + deltaBoost;
+}
+
 function resolveAppSurfaceLabel(
   liveUrl: string,
   sourceTypes: string[],
 ): FrontPageAppHighlight["surfaceLabel"] {
   if (liveUrl.includes("huggingface.co/spaces/") || sourceTypes.includes("huggingface")) {
     return "HF Space";
+  }
+  if (sourceTypes.includes("product_hunt") || sourceTypes.includes("hacker_news")) {
+    return "SaaS / Web App";
   }
   if (sourceTypes.includes("github")) return "Open-Source App";
   return "SaaS / Web App";
@@ -217,19 +271,21 @@ export function selectFrontPageHighlights(
   const items = report?.items ?? [];
 
   const repoCandidates = items
-    .filter((item) => !item.url.includes("huggingface.co/papers/") && !item.url.includes("news.ycombinator.com/"))
+    .filter((item) => isRisingRepoCandidate(item))
     .map((item) => {
       const ghKey = normalizeGithubKey(item.url);
       const trend = ghKey ? deltaByGithub.get(ghKey) : undefined;
+      const deltaStars = trend?.delta ?? null;
+      const growthPercent = trend?.growthPercent ?? null;
       const isNewOrEmerging =
         item.category.includes("New AI") || item.category.includes("Emerging AI");
       return {
         item,
-        deltaStars: trend?.delta ?? null,
-        growthPercent: trend?.growthPercent ?? null,
+        deltaStars,
+        growthPercent,
         rankValue:
           (isNewOrEmerging ? 25 : 0) +
-          (trend && trend.delta > 0 ? Math.min(trend.delta, 500) * 0.4 + (trend.growthPercent ?? 0) : 0) +
+          risingVelocityScore(item.stars, deltaStars, growthPercent) +
           (item.breakout_score ?? item.score ?? 0),
       };
     })
@@ -261,17 +317,32 @@ export function selectFrontPageHighlights(
         .find((entry): entry is string => Boolean(entry));
       const trend = ghKey ? deltaByGithub.get(ghKey) : undefined;
       const deltaStars = trend?.delta ?? null;
+      const growthPercent = trend?.growthPercent ?? null;
       const sourceTypes = tool.discovery_sources.map((src) => src.type);
+      const isMegaRepo = (tool.signals?.stars ?? 0) > RISING_MAX_STARS;
+      const platformBoost =
+        sourceTypes.includes("product_hunt")
+          ? 900
+          : sourceTypes.includes("hacker_news")
+            ? 750
+            : sourceTypes.includes("huggingface")
+              ? 650
+              : 0;
+      const breakoutBoost =
+        !isMegaRepo && deltaStars && deltaStars > 0
+          ? 900 + risingVelocityScore(tool.signals?.stars, deltaStars, growthPercent)
+          : 0;
       const sourceScore =
-        (deltaStars && deltaStars > 0 ? 1000 + deltaStars : 0) +
+        platformBoost +
+        breakoutBoost +
         (tool.signals?.likes ?? 0) * 3 +
         (tool.signals?.points ?? 0) * 2 +
-        Math.min(tool.signals?.stars ?? 0, 50_000) * 0.005;
+        Math.min(tool.signals?.stars ?? 0, RISING_MAX_STARS) * 0.005;
 
       return {
         tool,
         sourceTypes,
-        deltaStars,
+        deltaStars: isMegaRepo ? null : deltaStars,
         sourceScore,
       };
     })

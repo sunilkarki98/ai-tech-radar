@@ -22,7 +22,7 @@ const audiences = [
     title: "Developers",
     question: "Find tools you could actually use.",
     description:
-      "Inspect language, license, recent commits, and published releases before adopting a dependency.",
+      "Inspect language, license, recent commits, and published releases before adopting a dependency or MCP integration.",
     cta: "Open developer view",
   },
   {
@@ -30,7 +30,7 @@ const audiences = [
     title: "Startup founders",
     question: "Spot capabilities worth validating.",
     description:
-      "Notice emerging workflows and problem spaces. Treat signals as research leads, not demand proof.",
+      "Notice emerging workflows, Show HN launches, and problem spaces. Treat signals as research leads, not demand proof.",
     cta: "Open founder view",
   },
   {
@@ -41,20 +41,44 @@ const audiences = [
       "Compare releases, discussions, and interactive Spaces you can verify firsthand before publishing.",
     cta: "Open creator view",
   },
+  {
+    id: "researchers",
+    title: "Researchers",
+    question: "Track papers, models, and benchmarks.",
+    description:
+      "Follow Hugging Face Daily Papers, linked code repositories, and evaluation harnesses with daily snapshot history.",
+    cta: "Open researcher view",
+  },
+  {
+    id: "designers",
+    title: "UI/UX designers",
+    question: "Explore UI builders and generative media.",
+    description:
+      "Surface verified Figma integrations, prototyping studios, 3D/canvas tools, and visual AI workflows.",
+    cta: "Open designer view",
+  },
+  {
+    id: "marketers",
+    title: "Marketers",
+    question: "Spot content, SEO, and growth tools.",
+    description:
+      "Find AI products built for landing pages, copywriting, outreach, and growth workflows without backend noise.",
+    cta: "Open marketer view",
+  },
 ] as const;
 
 const sources = [
   {
     name: "GitHub",
-    description: "Open-source repositories, release history, license metadata, and recent push activity.",
+    description: "Open-source AI repositories, agent ecosystem tools, release history, license metadata, and daily star velocity.",
   },
   {
     name: "Hacker News",
-    description: "Technical launches and practitioner discussions linked directly to their threads.",
+    description: "Show HN product launches and technical AI discussions cross-linked directly to their source repositories.",
   },
   {
     name: "Hugging Face",
-    description: "Interactive AI Spaces and model demos you can open and test immediately.",
+    description: "Interactive AI Spaces you can open immediately alongside Hugging Face Daily Papers and model demos.",
   },
 ] as const;
 
@@ -70,22 +94,28 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
 
       <section className="landing-hero">
         <div className="landing-hero-copy">
-          <h1>Tech worth a closer look.</h1>
+          <h1>Track AI tools, GitHub releases, and updates built for your role.</h1>
           <p className="landing-lede">
-            Discover ready-to-use AI apps, SaaS launches, and interactive demos first — alongside new &amp; trending open-source repositories. Inspect live products and source evidence before diving in.
+            Get daily updates on new AI products and open-source projects matching your preferences, and monitor releases and activity on the tools you already use — without logins or hype.
           </p>
           <div className="landing-actions">
-            <Link className="button-primary" href="/tools">
-              Live Apps &amp; Demos <ArrowRight size={16} aria-hidden="true" />
+            <Link className="button-primary" href="/dashboard?setup=1">
+              Personalize your feed <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link className="button-secondary" href="/dashboard">
-              Open-Source Radar
+            <Link className="button-secondary" href="/tools">
+              Browse Live Apps
             </Link>
           </div>
           <p className="landing-trust-line">
-            <span>{highlights ? `${highlights.totalApps} verified live apps & SaaS` : "Verified live apps"}</span>
-            <span>{highlights ? `${highlights.totalRepos} open-source projects` : "Open-source repositories"}</span>
-            <span>{highlights && updatedLabel ? `Updated ${updatedLabel}` : "Free, no account required"}</span>
+            <span>{highlights ? `${highlights.totalApps} verified live apps & demos` : "Verified live apps"}</span>
+            <span>{highlights ? `${highlights.totalRepos} open-source projects & papers` : "Open-source repositories"}</span>
+            <span>
+              {highlights && highlights.trackedTrends > 0
+                ? `${highlights.trackedTrends} repos tracked · ${updatedLabel ? `Updated ${updatedLabel}` : "Daily snapshots"}`
+                : updatedLabel
+                  ? `Updated ${updatedLabel}`
+                  : "Free, no account required"}
+            </span>
           </p>
         </div>
 
@@ -95,9 +125,10 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
       {appCarouselItems.length > 0 && (
         <TrendingCarousel
           id="trending-apps"
-          kicker="Live Apps & SaaS"
-          title="Trending tools, SaaS & live demos"
-          subtitle="Browser-runnable AI products, Show HN launches, and interactive Hugging Face Spaces."
+          variant="apps"
+          kicker="Live Apps & Demos"
+          title="Trending AI tools & live demos"
+          subtitle="Browser-runnable open-source apps, Show HN product launches, and interactive Hugging Face Spaces."
           viewAllHref="/tools"
           viewAllLabel={`Browse all ${highlights?.totalApps ?? appCarouselItems.length} live apps`}
           items={appCarouselItems}
@@ -107,9 +138,10 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
       {repoCarouselItems.length > 0 && (
         <TrendingCarousel
           id="trending-repos"
+          variant="repos"
           kicker="Open-Source Radar"
           title="New & trending open-source projects"
-          subtitle="Rising GitHub repositories ranked by recent star velocity and breakout signals."
+          subtitle="Rising GitHub repositories ranked by breakout score, cross-source signals, and observed star velocity."
           viewAllHref="/dashboard"
           viewAllLabel={`Explore all ${highlights?.totalRepos ?? repoCarouselItems.length} repos`}
           items={repoCarouselItems}
@@ -119,14 +151,14 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
       <section className="purpose-strip" aria-label="Core purpose">
         <strong>Spend less time hunting across feeds. More time verifying what matters.</strong>
         <p>
-          One shared discovery workspace with role-based evidence for developers, founders, and technology creators.
+          One shared discovery workspace with role-based evidence, side-by-side project comparison, and daily snapshot momentum.
         </p>
       </section>
 
       <section className="audience-section" id="who-its-for">
         <div className="section-heading">
-          <h2>One radar, three ways to use it.</h2>
-          <p>The underlying sources stay identical. Switch the lens to match what you need to verify.</p>
+          <h2>One radar, six ways to use it.</h2>
+          <p>The underlying sources stay identical. Switch the lens across both Live Apps &amp; Demos and Open-Source Radar.</p>
         </div>
         <div className="audience-list">
           {audiences.map((item) => (
@@ -136,9 +168,14 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
                 <strong>{item.question}</strong>
               </div>
               <p>{item.description}</p>
-              <Link className="text-link" href={`/dashboard?audience=${item.id}`}>
-                {item.cta} <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
+              <div className="audience-row-links">
+                <Link className="text-link" href={`/tools?audience=${item.id}`}>
+                  Live apps <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+                <Link className="text-link" href={`/dashboard?audience=${item.id}`}>
+                  {item.cta} <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -148,24 +185,29 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
         <div className="process-intro">
           <h2>Discover, check, decide.</h2>
           <p>
-            Public signals are gathered daily with direct links back to each repository, discussion, or demo.
+            Public signals are gathered daily with direct links back to each repository, discussion, paper, or live demo.
           </p>
-          <Link className="text-link" href="/dashboard">
-            Open the discovery workspace <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          <div className="process-intro-links">
+            <Link className="text-link" href="/dashboard">
+              Open Open-Source Radar <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+            <Link className="text-link" href="/tools">
+              Browse Live Apps &amp; Demos <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <ol className="process-steps">
           <li className="process-step">
-            <h3>Separate code from live products</h3>
-            <p>Track open-source repositories and papers in Open-Source Radar, and verified live web apps and interactive Spaces in Live Apps &amp; Demos.</p>
+            <h3>Separate live apps from code &amp; papers</h3>
+            <p>Browse verified browser-runnable products in Live Apps &amp; Demos, and open-source repositories, agent tooling, and HF papers in Open-Source Radar.</p>
           </li>
           <li className="process-step">
-            <h3>Surface verifiable project metadata</h3>
-            <p>Show license status, release tags, recent activity, stars, and source links upfront.</p>
+            <h3>Track real momentum &amp; verifiable metadata</h3>
+            <p>Inspect license status, release recency, cross-source mentions, and daily snapshot star velocity right on each card.</p>
           </li>
           <li className="process-step">
-            <h3>Review through your perspective</h3>
-            <p>Filter by role or ecosystem, save projects to your local watchlist, and inspect the source.</p>
+            <h3>Filter by role, compare, or subscribe</h3>
+            <p>Switch perspectives, compare up to four projects side by side, keep a local shortlist, or follow updates via RSS.</p>
           </li>
         </ol>
       </section>
@@ -200,7 +242,7 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
       <section className="final-cta">
         <div>
           <h2>See what is worth exploring today.</h2>
-          <p>Try verified live apps &amp; SaaS launches, or inspect open-source repositories and papers.</p>
+          <p>Try verified live apps &amp; demos, explore open-source breakouts, or inspect daily star velocity.</p>
         </div>
         <div className="landing-actions">
           <Link className="button-primary" href="/tools">
@@ -220,9 +262,12 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
           AI Tech Radar
         </Link>
         <span>Public technology discovery with verifiable source context.</span>
-        <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
-          Open-source repository <ExternalLink size={14} aria-hidden="true" />
-        </a>
+        <div className="marketing-footer-links">
+          <a href="/rss.xml">RSS Feed</a>
+          <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
+            Open-source repository <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </div>
       </footer>
     </main>
   );
