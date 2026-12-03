@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  Activity,
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
@@ -9,13 +10,17 @@ import {
   Code2,
   ExternalLink,
   GitBranch,
+  Layers,
   PackageCheck,
   ShieldCheck,
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { BadgeEmbed } from "@/components/tools/badge-embed";
 import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
+import { getCategoryTone } from "@/lib/category-theme";
+import { getProjectIdentity } from "@/lib/project-identity";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
@@ -62,7 +67,10 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
   if (!item) notFound();
 
   const isSecurityTool = Boolean(item.security_ecosystem);
-  const role = getSecurityToolRole(item);
+  const securityRole = getSecurityToolRole(item);
+  const projectIdentity = getProjectIdentity(item);
+  const role = securityRole ?? projectIdentity?.role ?? null;
+  const relatedRepositories = item.duplicate_review?.related_repositories ?? [];
   const readmeSummary = stripDecorativeEmoji(item.readme_summary);
   const sourceDescription = stripDecorativeEmoji(item.description);
   const heroSummary =
@@ -80,6 +88,10 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
   const updated = formatDisplayDate(item.updated ?? item.pushed_at);
   const released = formatDisplayDate(item.latest_release_published_at);
   const collected = formatDisplayDate(report?.date);
+  const isGithubRepo =
+    item.url.includes("github.com/") || Boolean(item.external_url?.includes("github.com/"));
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ai-tech-radar-murex.vercel.app";
 
   const facts = [
     item.language && item.language !== "Not listed"
@@ -95,6 +107,16 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
       ? { label: "Forks", value: formatCount(item.forks) ?? "—", icon: GitBranch }
       : null,
     updated ? { label: "Last repository update", value: updated, icon: CalendarDays } : null,
+    item.maintenance_status
+      ? {
+          label: "Maintenance activity",
+          value:
+            typeof item.maintenance_days === "number"
+              ? `${item.maintenance_status} (${item.maintenance_days}d since push)`
+              : item.maintenance_status,
+          icon: Activity,
+        }
+      : null,
     item.latest_release_tag
       ? { label: "Latest published release", value: item.latest_release_tag, icon: BookOpen }
       : null,
@@ -111,12 +133,15 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
         <header className="tool-detail-hero">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/dashboard">Discovery workspace</Link>
+            <Link href="/dashboard">Open-Source Radar</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{isSecurityTool ? "Security tools" : "Project details"}</span>
+            <span aria-current="page">{isSecurityTool ? "Agent security" : "Project details"}</span>
           </nav>
           <div className="tool-detail-labels">
-            <span className="tool-detail-category">
+            <span
+              className="tool-detail-category"
+              data-tone={getCategoryTone(isSecurityTool ? item.security_type ?? item.category : item.category)}
+            >
               {isSecurityTool ? item.security_type : item.category}
             </span>
             {role && <span className="tool-detail-role">{role}</span>}
@@ -147,7 +172,24 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
         <div className="tool-detail-grid">
           <div className="tool-detail-main-column">
-            <ProjectHistory url={item.url} trends={report?.trends ?? null} />
+            {projectIdentity && (
+              <section className="tool-detail-panel" aria-labelledby="project-role-heading">
+                <h2 id="project-role-heading">
+                  <Layers size={17} aria-hidden="true" /> What you can build with it
+                </h2>
+                <p>
+                  <strong>{projectIdentity.role}.</strong>{" "}
+                  Matched from repository metadata ({projectIdentity.evidence.join(" · ")}).
+                </p>
+                {projectIdentity.useCases.length > 0 && (
+                  <ul className="tool-detail-evidence tool-detail-usecases">
+                    {projectIdentity.useCases.map((useCase) => (
+                      <li key={useCase}>{useCase}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
 
             {hasDistinctReadme && (
               <section className="tool-detail-panel">
@@ -181,6 +223,29 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
               </section>
             )}
 
+            {relatedRepositories.length > 0 && (
+              <section className="tool-detail-panel" aria-labelledby="similar-repos-heading">
+                <h2 id="similar-repos-heading">Similar repositories flagged for review</h2>
+                <p>{item.duplicate_review?.reason}</p>
+                <ul className="tool-detail-evidence tool-detail-usecases">
+                  {relatedRepositories.map((repository) => {
+                    const safeRepository = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository);
+                    return (
+                      <li key={repository}>
+                        {safeRepository ? (
+                          <a href={`https://github.com/${repository}`} target="_blank" rel="noreferrer">
+                            {repository}
+                          </a>
+                        ) : (
+                          repository
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
             <section className="tool-detail-panel tool-detail-checklist">
               <h2>Before you adopt it</h2>
               <ul>
@@ -192,6 +257,8 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                 )}
               </ul>
             </section>
+
+            <ProjectHistory url={item.url} trends={report?.trends ?? null} />
           </div>
 
           <aside className="tool-detail-side">
@@ -202,7 +269,7 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                 return (
                   <div className="tool-detail-fact" key={fact.label}>
                     <span>
-                      <Icon size={15} aria-hidden="true" /> {fact.label}
+                      <Icon size={15} fill={Icon === Star ? "currentColor" : "none"} aria-hidden="true" /> {fact.label}
                     </span>
                     <strong>{fact.value}</strong>
                   </div>
@@ -217,6 +284,10 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                 </div>
               )}
             </section>
+
+            {isGithubRepo && (
+              <BadgeEmbed slug={slug} title={item.title} siteUrl={siteUrl} />
+            )}
 
             {isSecurityTool && (
               <section className="tool-detail-safety">

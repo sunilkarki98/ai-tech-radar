@@ -10,7 +10,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json --noEmit",
+    "collect:radar": "node --experimental-strip-types scripts/collect.ts",
+    "collect:tools": "node --experimental-strip-types scripts/discover-tools.ts",
+    "collect:trends": "node --experimental-strip-types scripts/build-trends.ts",
     "test:personal": "node --experimental-strip-types --test tests/personal-radar-updates.test.mjs",
     "test:unit": "node --experimental-strip-types --test tests/*.test.mjs"
   },

@@ -63,4 +63,22 @@ test("rejects tool records with missing source provenance", () => {
   assert.equal(isDiscoveredTool({ ...validTool, discovery_sources: [] }), false);
   assert.equal(isDiscoveredTool({ ...validTool, discovery_sources: [{ type: "github", url: "javascript:alert(1)" }] }), false);
   assert.equal(isDiscoveredTool({ ...validTool, signals: { stars: "many" } }), false);
+  assert.equal(isDiscoveredTool({ ...validTool, signals: { likes: "many" } }), false);
+});
+
+test("accepts Hugging Face Spaces tools with numeric likes signals", () => {
+  const hfTool = {
+    ...validTool,
+    url: "https://huggingface.co/spaces/sample/speech-demo",
+    discovery_sources: [
+      {
+        type: "huggingface",
+        url: "https://huggingface.co/spaces/sample/speech-demo",
+        published_at: "2026-12-01T10:00:00Z",
+      },
+    ],
+    source_urls: ["https://huggingface.co/spaces/sample/speech-demo"],
+    signals: { likes: 24, updated_at: "2026-12-01T10:00:00Z", topics: ["mcp"] },
+  };
+  assert.equal(isDiscoveredTool(hfTool), true);
 });

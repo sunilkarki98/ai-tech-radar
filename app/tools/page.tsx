@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import { ToolsDirectory } from "@/components/tools/tools-directory";
+import { getTrendsReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const metadata: Metadata = {
-  title: "AI developer tools directory",
+  title: "Live Apps & Demos — Ready-to-use AI products",
   description:
-    "Explore automatically discovered AI agents, model APIs, inference tools, speech systems and developer infrastructure with links to their original public sources.",
+    "Browse verified browser-runnable AI web apps, product launches, and interactive Hugging Face Spaces with links to their original live surfaces.",
   alternates: { canonical: "/tools" },
   openGraph: {
-    title: "AI Tech Radar — Developer tools",
+    title: "AI Tech Radar — Live Apps & Demos",
     description:
-      "A source-linked discovery feed of AI and developer tools, automatically collected from public repositories and launch discussions.",
+      "A verified discovery feed of browser-runnable AI products, launched web apps, and interactive demos.",
     url: "/tools",
     type: "website",
   },
 };
 
 export default async function ToolsPage() {
-  const report = await getToolsReport();
-  return <ToolsDirectory report={report} />;
+  const [report, trends] = await Promise.all([getToolsReport(), getTrendsReport()]);
+  return <ToolsDirectory report={report} trends={trends} />;
 }

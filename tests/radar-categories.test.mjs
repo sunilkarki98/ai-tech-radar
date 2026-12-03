@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   AGENT_CATEGORY,
-  SECURITY_CATEGORY,
+  AGENT_SUBCATEGORIES,
+  EXTENDED_ROLE_DEFINITIONS,
+  audienceSignalValue,
   matchesAgentSubcategory,
   matchesAudience,
   matchesCategory,
-  matchesSecuritySubcategory,
+  matchesToolWorkflow,
 } from "../lib/radar-categories.ts";
 
 test("matchesCategory checks both primary category and multi-category array", () => {
@@ -23,7 +25,7 @@ test("matchesCategory checks both primary category and multi-category array", ()
 
   assert.equal(matchesCategory(multiCatItem, "Established AI projects"), true);
   assert.equal(matchesCategory(multiCatItem, AGENT_CATEGORY), true);
-  assert.equal(matchesCategory(multiCatItem, SECURITY_CATEGORY), false);
+  assert.equal(matchesCategory(multiCatItem, "Nonexistent category"), false);
 });
 
 test("matchesAgentSubcategory checks agent_types array in addition to primary agent_type", () => {
@@ -40,32 +42,17 @@ test("matchesAgentSubcategory checks agent_types array in addition to primary ag
   assert.equal(matchesAgentSubcategory(mcpAndToolItem, "Agent tools & integrations"), true);
   assert.equal(matchesAgentSubcategory(mcpAndToolItem, "MCP servers & integrations"), true);
   assert.equal(matchesAgentSubcategory(mcpAndToolItem, "Agent skills"), false);
+  assert.ok(AGENT_SUBCATEGORIES.includes("Agent security & guardrails"));
 });
 
-test("matchesSecuritySubcategory checks security_types array in addition to primary security_type", () => {
-  const secItem = {
-    title: "example/scanner",
-    url: "https://github.com/example/scanner",
-    category: SECURITY_CATEGORY,
-    security_ecosystem: true,
-    security_type: "Web & API security",
-    security_types: ["Web & API security", "Vulnerability assessment"],
-  };
-
-  assert.equal(matchesSecuritySubcategory(secItem, "all"), true);
-  assert.equal(matchesSecuritySubcategory(secItem, "Web & API security"), true);
-  assert.equal(matchesSecuritySubcategory(secItem, "Vulnerability assessment"), true);
-  assert.equal(matchesSecuritySubcategory(secItem, "Recon & OSINT"), false);
+test("EXTENDED_ROLE_DEFINITIONS is narrowed to verified researcher fit only", () => {
+  assert.deepEqual(
+    EXTENDED_ROLE_DEFINITIONS.map((role) => role.id),
+    ["researchers"],
+  );
 });
 
-test("matchesAudience differentiates Developers, Founders, and Creators", () => {
-  const secTool = {
-    title: "NationalSecurityAgency/ghidra",
-    url: "https://github.com/NationalSecurityAgency/ghidra",
-    category: SECURITY_CATEGORY,
-    security_ecosystem: true,
-    security_type: "Digital forensics & reverse engineering",
-  };
+test("matchesAudience differentiates Developers, Founders, Creators, and Researchers", () => {
   const hfDemo = {
     title: "example/image-studio",
     url: "https://huggingface.co/spaces/example/image-studio",
@@ -80,10 +67,14 @@ test("matchesAudience differentiates Developers, Founders, and Creators", () => 
     agent_type: "Agent skills",
     description: "A curated collection of 1000+ agent skills.",
   };
-
-  assert.equal(matchesAudience(secTool, "developers"), true);
-  assert.equal(matchesAudience(secTool, "founders"), false);
-  assert.equal(matchesAudience(secTool, "creators"), false);
+  const researchItem = {
+    title: "example/deep-paper-agent",
+    url: "https://github.com/example/deep-paper-agent",
+    category: AGENT_CATEGORY,
+    agent_ecosystem: true,
+    agent_type: "Agent memory & retrieval",
+    description: "Synthesize arXiv literature and research citations with RAG.",
+  };
 
   assert.equal(matchesAudience(hfDemo, "developers"), false);
   assert.equal(matchesAudience(hfDemo, "founders"), true);
@@ -92,4 +83,156 @@ test("matchesAudience differentiates Developers, Founders, and Creators", () => 
   assert.equal(matchesAudience(awesomeList, "developers"), true);
   assert.equal(matchesAudience(awesomeList, "founders"), false);
   assert.equal(matchesAudience(awesomeList, "creators"), false);
+
+  assert.equal(matchesAudience(researchItem, "researchers"), true);
+});
+
+test("audienceSignalValue uses breakout_score when present to prevent legacy star dominance", () => {
+  const emergingBreakout = {
+    title: "emerging/mcp-router",
+    url: "https://github.com/emerging/mcp-router",
+    category: "Emerging AI projects (1–500 stars)",
+    score: 48,
+    breakout_score: 72,
+  };
+  const legacyGiant = {
+    title: "mega/legacy-ai",
+    url: "https://github.com/mega/legacy-ai",
+    category: "Established AI projects",
+    score: 60,
+    breakout_score: 48,
+  };
+
+  assert.ok(
+    audienceSignalValue(emergingBreakout, "all") > audienceSignalValue(legacyGiant, "all"),
+  );
+  assert.ok(
+    audienceSignalValue(emergingBreakout, "developers") > audienceSignalValue(legacyGiant, "developers"),
+  );
+});
+
+test("matchesToolWorkflow strictly gates Designers, Marketers, and Creators on verified live surfaces and rejects backend engines", () => {
+  const verifiedUiTool = {
+    name: "FrameCraft UI",
+    description: "Interactive Figma wireframe and React UI component prototyping studio.",
+    url: "https://framecraft.example.com",
+    categories: ["Design & UI/UX"],
+    discovery_sources: [{ type: "hacker_news" }],
+    verification: {
+      status: "verified",
+      method: "public_product_page_http",
+      verified_at: "2026-12-03T00:00:00Z",
+    },
+  };
+  const verifiedMarketingTool = {
+    name: "RankBrief SEO",
+    description: "Automated SEO content brief and landing page conversion analyzer.",
+    url: "https://rankbrief.example.com",
+    categories: ["Marketing & growth"],
+    discovery_sources: [{ type: "hacker_news" }],
+    verification: {
+      status: "verified",
+      method: "public_product_page_http",
+      verified_at: "2026-12-03T00:00:00Z",
+    },
+  };
+  const verifiedMediaSpace = {
+    name: "VoiceClip Studio",
+    description: "Create narrated video clips and voiceovers in the browser.",
+    url: "https://huggingface.co/spaces/demo/voiceclip",
+    categories: ["Speech & audio"],
+    discovery_sources: [{ type: "huggingface" }],
+    verification: {
+      status: "verified",
+      method: "huggingface_space_api",
+      verified_at: "2026-12-03T00:00:00Z",
+    },
+  };
+  const backendFalsePositive1 = {
+    name: "Rapid-MLX",
+    description: "Up to 4x faster than Apple MLX (mlx-lm), same weights, local image and LLM inference.",
+    url: "https://github.com/example/rapid-mlx",
+    categories: ["Model APIs & inference"],
+    discovery_sources: [{ type: "github" }],
+    verification: {
+      status: "verified",
+      method: "github_repository_api",
+      verified_at: "2026-12-03T00:00:00Z",
+    },
+  };
+  const backendFalsePositive2 = {
+    name: "Spice.ai OSS",
+    description: "Open-source SQL query and AI compute engine written in Rust for search and analytics.",
+    url: "https://spice.example.com",
+    categories: ["Developer tools & infrastructure"],
+    discovery_sources: [{ type: "github" }],
+    verification: {
+      status: "verified",
+      method: "public_product_page_http",
+      verified_at: "2026-12-03T00:00:00Z",
+    },
+  };
+  const backendFalsePositive3 = {
+    name: "llm api gateway guide",
+    description: "AI API gateway relay: 307 models behind one OpenAI-compatible key. $0.0085/image.",
+    url: "https://gateway.example.com",
+    categories: ["Model APIs & inference"],
+    discovery_sources: [{ type: "github" }],
+    verification: {
+      status: "verified",
+      method: "public_product_page_http",
+      verified_at: "2026-12-03T00:00:00Z",
+    },
+  };
+
+  assert.equal(matchesToolWorkflow(verifiedUiTool, "designers"), true);
+  assert.equal(matchesToolWorkflow(verifiedUiTool, "creators"), true);
+  assert.equal(matchesToolWorkflow(verifiedUiTool, "marketers"), false);
+
+  assert.equal(matchesToolWorkflow(verifiedMarketingTool, "marketers"), true);
+  assert.equal(matchesToolWorkflow(verifiedMarketingTool, "designers"), false);
+
+  assert.equal(matchesToolWorkflow(verifiedMediaSpace, "creators"), true);
+
+  for (const falsePositive of [backendFalsePositive1, backendFalsePositive2, backendFalsePositive3]) {
+    assert.equal(matchesToolWorkflow(falsePositive, "marketers"), false, falsePositive.name);
+    assert.equal(matchesToolWorkflow(falsePositive, "designers"), false, falsePositive.name);
+  }
+});
+
+test("matchesAudience('founders') keeps Show HN launches, excludes non-product HN essays, and ranks breakouts above low-point HN links", () => {
+  const showHnLaunch = {
+    title: "Show HN: Pump Up – Build agentic workflows to grow your startup",
+    url: "https://pumpup.com",
+    external_url: "https://pumpup.com",
+    discussion_url: "https://news.ycombinator.com/item?id=50733032",
+    category: "Hacker News discussions",
+    points: 12,
+    comments: 9,
+  };
+  const hnEssay = {
+    title: "The Rights Monster Legal, Ethical, and Scientific Problems with AI Personhood",
+    url: "https://therightsmonster.org/",
+    external_url: "https://therightsmonster.org/",
+    discussion_url: "https://news.ycombinator.com/item?id=50736019",
+    category: "Hacker News discussions",
+    points: 127,
+    comments: 10,
+  };
+  const breakoutRepo = {
+    title: "XinaTian/MROffice",
+    url: "https://github.com/XinaTian/MROffice",
+    category: "New AI projects",
+    score: 51,
+    breakout_score: 77,
+    stars: 4983,
+  };
+
+  assert.equal(matchesAudience(showHnLaunch, "founders"), true);
+  assert.equal(matchesAudience(hnEssay, "founders"), false);
+  assert.equal(matchesAudience(hnEssay, "all"), true);
+
+  assert.ok(
+    audienceSignalValue(breakoutRepo, "founders") > audienceSignalValue(showHnLaunch, "founders"),
+  );
 });

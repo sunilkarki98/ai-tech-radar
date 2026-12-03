@@ -6,27 +6,41 @@ import {
   ExternalLink,
   GitBranch,
   Github,
+  Heart,
   MessageSquare,
   ShieldCheck,
+  Sparkles,
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate } from "@/lib/format";
 import { getCategoryTone } from "@/lib/category-theme";
-import type { DiscoveredTool } from "@/types/radar";
+import type { DiscoveredTool, RadarTrendsReport, ToolDiscoverySourceType } from "@/types/radar";
+
+const SOURCE_TYPE_LABELS: Record<ToolDiscoverySourceType, string> = {
+  github: "GitHub repository",
+  hacker_news: "Hacker News Show HN",
+  huggingface: "Hugging Face Space",
+};
 
 export function DiscoveredToolDetails({
   tool,
+  trends = null,
   verificationNote,
 }: {
   tool: DiscoveredTool;
+  trends?: RadarTrendsReport | null;
   verificationNote: string;
 }) {
   const githubUrl =
     tool.source_urls?.find((url) => url.includes("github.com/")) ?? null;
   const hackerNewsUrl =
     tool.discovery_sources.find((source) => source.type === "hacker_news")?.url ?? null;
+  const huggingfaceUrl =
+    tool.discovery_sources.find((source) => source.type === "huggingface")?.url ?? null;
   const isRepositoryUrl = tool.url.includes("github.com/");
+  const isHuggingFaceUrl = tool.url.includes("huggingface.co/spaces/");
   const topics = tool.signals?.topics ?? [];
   const facts = [
     typeof tool.signals?.stars === "number"
@@ -40,6 +54,9 @@ export function DiscoveredToolDetails({
       : null,
     typeof tool.signals?.comments === "number"
       ? { label: "Hacker News comments", value: formatCount(tool.signals.comments), icon: MessageSquare }
+      : null,
+    typeof tool.signals?.likes === "number"
+      ? { label: "Hugging Face likes", value: formatCount(tool.signals.likes), icon: Heart }
       : null,
     tool.signals?.updated_at
       ? { label: "Last repository activity", value: formatDisplayDate(tool.signals.updated_at), icon: CalendarDays }
@@ -62,9 +79,9 @@ export function DiscoveredToolDetails({
 
         <header className="tool-detail-hero">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/tools">Developer tools</Link>
+            <Link href="/tools">Tools &amp; apps</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Tool profile</span>
+            <span aria-current="page">App &amp; tool profile</span>
           </nav>
           <div className="tool-detail-labels">
             {tool.categories.map((category) => (
@@ -76,7 +93,11 @@ export function DiscoveredToolDetails({
           <p>{tool.description}</p>
           <div className="tool-detail-actions">
             <a className="button-primary" href={tool.url} target="_blank" rel="noreferrer">
-              {isRepositoryUrl ? "Open GitHub repository" : "Visit tool website"}
+              {isRepositoryUrl
+                ? "Open GitHub repository"
+                : isHuggingFaceUrl
+                  ? "Open Hugging Face Space"
+                  : "Visit tool website"}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             {githubUrl && githubUrl !== tool.url && (
@@ -87,6 +108,11 @@ export function DiscoveredToolDetails({
             {hackerNewsUrl && (
               <a className="button-secondary" href={hackerNewsUrl} target="_blank" rel="noreferrer">
                 Show HN discussion <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            {huggingfaceUrl && huggingfaceUrl !== tool.url && (
+              <a className="button-secondary" href={huggingfaceUrl} target="_blank" rel="noreferrer">
+                Hugging Face Space <Sparkles size={14} aria-hidden="true" />
               </a>
             )}
           </div>
@@ -109,7 +135,7 @@ export function DiscoveredToolDetails({
               <div className="tool-discovery-sources">
                 {tool.discovery_sources.map((source, index) => (
                   <div className="tool-discovery-source-row" key={source.type + "-" + (source.url ?? String(index))}>
-                    <span>{source.type === "github" ? "GitHub repository" : "Hacker News Show HN"}</span>
+                    <span>{SOURCE_TYPE_LABELS[source.type] ?? "Public discovery source"}</span>
                     {source.url ? (
                       <a href={source.url} target="_blank" rel="noreferrer">
                         Open original source <ArrowUpRight size={13} aria-hidden="true" />
@@ -143,6 +169,8 @@ export function DiscoveredToolDetails({
                 <li>Review permissions, integrations, data access and security practices before connecting it to your systems.</li>
               </ul>
             </section>
+
+            {githubUrl && <ProjectHistory url={githubUrl} trends={trends} />}
           </div>
 
           <aside className="tool-detail-side">
@@ -152,7 +180,7 @@ export function DiscoveredToolDetails({
                 const Icon = fact.icon;
                 return (
                   <div className="tool-detail-fact" key={fact.label}>
-                    <span><Icon size={15} aria-hidden="true" /> {fact.label}</span>
+                    <span><Icon size={15} fill={Icon === Star ? "currentColor" : "none"} aria-hidden="true" /> {fact.label}</span>
                     <strong>{fact.value ?? "—"}</strong>
                   </div>
                 );

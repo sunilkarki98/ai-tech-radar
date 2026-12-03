@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Github, Radar } from "lucide-react";
 
 type SiteHeaderProps = {
@@ -7,6 +10,12 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
   const isDashboard = variant === "dashboard";
+  const pathname = usePathname() ?? "";
+
+  const isExplore =
+    pathname.startsWith("/dashboard") ||
+    (pathname.startsWith("/tools/") && !pathname.startsWith("/tools/discovered"));
+  const isTools = pathname === "/tools" || pathname.startsWith("/tools/discovered");
 
   return (
     <header className="site-header">
@@ -20,11 +29,24 @@ export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
       </Link>
 
       {isDashboard ? (
-        <nav className="header-nav" aria-label="Dashboard navigation">
-          <span className="header-location">Discovery workspace</span>
-          <Link className="header-text-link" href="/">About the radar</Link>
-          <Link className="header-text-link" href="/tools">Developer tools</Link>
-          <Link className="header-text-link" href="/trends">Historical trends</Link>
+        <nav className="header-nav" aria-label="Primary navigation">
+          <Link
+            className={`header-text-link ${isTools ? "is-active" : ""}`}
+            href="/tools"
+            aria-current={isTools ? "page" : undefined}
+          >
+            Live Apps &amp; Demos
+          </Link>
+          <Link
+            className={`header-text-link ${isExplore ? "is-active" : ""}`}
+            href="/dashboard"
+            aria-current={isExplore ? "page" : undefined}
+          >
+            Open-Source Radar
+          </Link>
+          <Link className="header-text-link header-secondary-link" href="/">
+            About
+          </Link>
           <a
             className="github-link"
             href="https://github.com/sunilkarki98/ai-tech-radar"
@@ -32,16 +54,21 @@ export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
             rel="noreferrer"
           >
             <Github size={15} aria-hidden="true" />
-            <span>Source code</span>
+            <span>GitHub</span>
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </nav>
       ) : (
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="#how-it-works">How it works</a>
-          <a href="#who-its-for">Who it helps</a>
-          <Link className="header-text-link" href="/tools">Developer tools</Link>
-          <Link className="header-text-link" href="/trends">Project trends</Link>
+          <a className="header-secondary-link" href="#trending-apps">
+            Apps &amp; SaaS
+          </a>
+          <a className="header-secondary-link" href="#trending-repos">
+            Open Source
+          </a>
+          <Link className="header-text-link" href="/dashboard">
+            Open-Source Radar
+          </Link>
           <a
             className="github-link"
             href="https://github.com/sunilkarki98/ai-tech-radar"
@@ -49,10 +76,10 @@ export function SiteHeader({ variant = "marketing" }: SiteHeaderProps) {
             rel="noreferrer"
           >
             <Github size={15} aria-hidden="true" />
-            <span>Open source</span>
+            <span>GitHub</span>
           </a>
-          <Link className="header-cta" href="/dashboard">
-            Explore radar <ArrowUpRight size={14} aria-hidden="true" />
+          <Link className="header-cta" href="/tools">
+            Live Apps &amp; Demos <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </nav>
       )}

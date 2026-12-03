@@ -1,4 +1,9 @@
-import type { AudienceFilter, RadarItem } from "@/types/radar";
+import type {
+  AudienceFilter,
+  DiscoveredTool,
+  ExtendedAudienceKey,
+  RadarItem,
+} from "@/types/radar";
 
 export const CORE_CATEGORIES = [
   "New AI projects",
@@ -6,7 +11,7 @@ export const CORE_CATEGORIES = [
   "Established AI projects",
   "Recently active projects",
   "Hacker News discussions",
-  "Hugging Face AI demos",
+  "Hugging Face AI papers",
 ] as const;
 
 export const AGENT_CATEGORY = "AI agent ecosystem";
@@ -19,6 +24,7 @@ export const AGENT_SUBCATEGORIES = [
   "MCP servers & integrations",
   "Agent memory & retrieval",
   "Agent evaluation & observability",
+  "Agent security & guardrails",
 ] as const;
 
 export const SECURITY_SUBCATEGORIES = [
@@ -89,12 +95,164 @@ function isCuratedList(item: RadarItem): boolean {
   );
 }
 
+export interface RoleFilterDefinition {
+  id: ExtendedAudienceKey;
+  label: string;
+  shortLabel: string;
+  description: string;
+  checkHeading: string;
+  pattern: RegExp;
+  excludeSecurity?: boolean;
+  excludeCuratedList?: boolean;
+}
+
+export const EXTENDED_ROLE_DEFINITIONS: readonly RoleFilterDefinition[] = [
+  {
+    id: "researchers",
+    label: "For researchers",
+    shortLabel: "Researchers",
+    description: "Papers, benchmarks, retrieval, and scientific workflows.",
+    checkHeading: "Research fit",
+    pattern:
+      /\b(research|paper|arxiv|literature|scientific|science|benchmark|eval(?:uation)?|study|rag|knowledge(?:\s+base|\s+graph)?|citation|synthesi[sz]e|biology|chemistry|academic|experiment|scholar|semantic\s+search|reasoning)\b/i,
+  },
+] as const;
+
+const ROLE_DEF_MAP = new Map<ExtendedAudienceKey, RoleFilterDefinition>(
+  EXTENDED_ROLE_DEFINITIONS.map((role) => [role.id, role]),
+);
+
+function buildRadarItemText(item: RadarItem): string {
+  return [
+    item.title,
+    item.description,
+    item.readme_summary,
+    ...(item.topics ?? []),
+    ...(item.tags ?? []),
+    item.category,
+    ...(item.categories ?? []),
+    item.agent_type,
+    ...(item.agent_types ?? []),
+    item.security_type,
+    ...(item.security_types ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function buildToolText(tool: DiscoveredTool): string {
+  return [
+    tool.name,
+    tool.description,
+    ...tool.categories,
+    ...(tool.signals?.topics ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function matchesExtendedRole(
+  text: string,
+  roleId: ExtendedAudienceKey,
+  flags: { isSecurity?: boolean; isList?: boolean } = {},
+): boolean {
+  const def = ROLE_DEF_MAP.get(roleId);
+  if (!def) return false;
+  if (def.excludeSecurity && flags.isSecurity) return false;
+  if (def.excludeCuratedList && flags.isList) return false;
+  return def.pattern.test(text);
+}
+
+export type ToolWorkflowKey = "creators" | "designers" | "marketers";
+
+export interface ToolWorkflowDefinition {
+  id: ToolWorkflowKey;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export const TOOL_WORKFLOW_DEFINITIONS: readonly ToolWorkflowDefinition[] = [
+  {
+    id: "creators",
+    label: "For content creators",
+    shortLabel: "Content creators",
+    description: "Verified interactive demos, media studios, voice, video, and writing apps.",
+  },
+  {
+    id: "designers",
+    label: "For UI/UX designers",
+    shortLabel: "UI/UX designers",
+    description: "Verified web apps and Spaces for Figma, wireframes, design systems, and media.",
+  },
+  {
+    id: "marketers",
+    label: "For marketers",
+    shortLabel: "Marketers",
+    description: "Verified product pages for SEO, landing pages, campaigns, and growth workflows.",
+  },
+] as const;
+
+const BACKEND_INFRA_EXCLUSION_RE =
+  /\b(inference(?:\s+engine|\s+runtime)?|mlx|sql\s+query|compute\s+engine|api\s+gateway|model\s+serving|kubernetes|vector\s+database|open-?ai[- ]compatible\s+key)\b/i;
+
+const DESIGNER_INTENT_RE =
+  /\b(figma|wireframe|design\s+system|ui\s+builder|ui\s+component|ui\s+design|prototyp(?:e|ing)|3d\s+model|video\s+edit|image\s+edit|canvas\s+editor|generative\s+media)\b/i;
+
+const MARKETER_INTENT_RE =
+  /\b(seo|copywriting|landing\s+page|email\s+campaign|lead\s+generation|marketing\s+automation|social\s+media|conversion\s+analy|growth\s+analy|outreach)\b/i;
+
+const CREATOR_INTENT_RE =
+  /\b(video|audio|voice|speech|image\s+gen|image\s+edit|generative\s+media|figma|wireframe|prototype|writing|story|content\s+creat|podcast|screencast|studio|design)\b/i;
+
+/** Strictly gate non-dev workflow filters on live verified apps and non-backend intent. */
+export function matchesToolWorkflow(tool: DiscoveredTool, workflow: ToolWorkflowKey): boolean {
+  const hasLiveSurface =
+    tool.verification.method === "public_product_page_http" ||
+    tool.verification.method === "huggingface_space_api";
+  if (!hasLiveSurface) return false;
+
+  const text = buildToolText(tool);
+  if (BACKEND_INFRA_EXCLUSION_RE.test(text)) return false;
+
+  if (workflow === "designers") {
+    if (tool.categories.includes("Model APIs & inference")) return false;
+    return (
+      tool.categories.includes("Design & UI/UX") ||
+      tool.categories.includes("Generative media") ||
+      DESIGNER_INTENT_RE.test(text)
+    );
+  }
+
+  if (workflow === "marketers") {
+    if (tool.categories.includes("Model APIs & inference")) return false;
+    return tool.categories.includes("Marketing & growth") || MARKETER_INTENT_RE.test(text);
+  }
+
+  return (
+    tool.categories.includes("Generative media") ||
+    tool.categories.includes("Speech & audio") ||
+    tool.categories.includes("Design & UI/UX") ||
+    tool.categories.includes("Marketing & growth") ||
+    tool.discovery_sources.some((src) => src.type === "huggingface") ||
+    CREATOR_INTENT_RE.test(text)
+  );
+}
+
+export function matchesToolRole(tool: DiscoveredTool, roleId: ExtendedAudienceKey): boolean {
+  const text = buildToolText(tool);
+  const isList = /\bawesome[- ]/i.test(tool.name) || /\bcurated list\b/i.test(tool.description);
+  return matchesExtendedRole(text, roleId, { isList });
+}
+
+function isHnLaunchItem(item: RadarItem): boolean {
+  const title = item.title.trim();
+  if (/^show hn\b/i.test(title)) return true;
+  return Boolean(item.external_url?.includes("github.com/") || item.url.includes("github.com/"));
+}
+
 /**
  * Filters items to those matching the selected audience perspective.
- * - all: every collected discovery
- * - developers: code repositories, SDKs, MCP servers, and security/engineering tools
- * - founders: new capabilities, productized workflows, launches, and discussions (excludes offensive security & curated lists)
- * - creators: live AI demos, community discussions, new launches, and recent releases to test and cover
  */
 export function matchesAudience(item: RadarItem, audience: AudienceFilter): boolean {
   if (audience === "all") return true;
@@ -116,7 +274,8 @@ export function matchesAudience(item: RadarItem, audience: AudienceFilter): bool
 
   if (audience === "founders") {
     if (isSecurityItem(item) || isCuratedList(item)) return false;
-    if (isNewOrEmerging || isHN || isHF) return true;
+    if (isHN) return isHnLaunchItem(item);
+    if (isNewOrEmerging || isHF) return true;
     if (isAgentItem(item)) {
       const types = getItemAgentTypes(item);
       return types.some(
@@ -138,24 +297,56 @@ export function matchesAudience(item: RadarItem, audience: AudienceFilter): bool
     return Boolean(item.homepage && isEstablishedOrActive);
   }
 
-  return true;
+  const text = buildRadarItemText(item);
+  if (audience === "researchers" && isAgentItem(item)) {
+    const types = getItemAgentTypes(item);
+    if (
+      types.includes("Agent memory & retrieval") ||
+      types.includes("Agent evaluation & observability")
+    ) {
+      return true;
+    }
+  }
+
+  return matchesExtendedRole(text, audience, {
+    isSecurity: isSecurityItem(item),
+    isList: isCuratedList(item),
+  });
 }
 
 export function audienceSignalValue(item: RadarItem, audience: AudienceFilter): number {
-  const base = item.score ?? -1;
+  const base = item.breakout_score ?? item.score ?? -1;
   const cat = item.category.toLowerCase();
 
   if (audience === "creators") {
     if (cat.includes("hugging face")) return 70 + Math.min(20, (item.likes ?? 0) / 5);
-    if (cat.includes("hacker news")) return 68 + Math.min(20, (item.points ?? 0) / 10);
-    if (cat.includes("new ai")) return Math.max(base, 55);
+    if (cat.includes("hacker news")) {
+      const engagement = (item.points ?? 0) + 2 * (item.comments ?? 0);
+      return 48 + Math.min(24, Math.round(engagement / 10));
+    }
+    const creatorMediaMatch =
+      /\b(video|audio|voice|image|ui|figma|design|studio|browser|demo|coding\s+agent)\b/i.test(
+        `${item.title} ${item.description ?? ""}`,
+      );
+    const releaseBonus =
+      typeof item.latest_release_age_days === "number" && item.latest_release_age_days <= 7 ? 8 : 0;
+    const demoBonus = item.homepage && creatorMediaMatch ? 10 : 0;
+    if (cat.includes("new ai")) return Math.max(base, 55) + releaseBonus + demoBonus;
+    return base + releaseBonus + demoBonus;
   }
 
   if (audience === "founders") {
-    if (cat.includes("hacker news")) return 66 + Math.min(20, (item.points ?? 0) / 10);
+    if (cat.includes("hacker news")) {
+      const engagement = (item.points ?? 0) + 2 * (item.comments ?? 0);
+      return 44 + Math.min(22, Math.round(engagement / 10));
+    }
     if (cat.includes("new ai")) return Math.max(base, 58);
     if (cat.includes("emerging")) return Math.max(base, 54);
     if (cat.includes("hugging face")) return 52 + Math.min(15, (item.likes ?? 0) / 10);
+  }
+
+  if (audience === "researchers") {
+    if (cat.includes("hugging face")) return 62 + Math.min(20, (item.likes ?? 0) / 8);
   }
 
   return base;

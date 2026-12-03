@@ -5,16 +5,16 @@ import { RadarDashboard } from "@/components/dashboard/radar-dashboard";
 import { getRadarReport } from "@/lib/radar";
 
 export const metadata: Metadata = {
-  title: "AI tools and open-source project discovery",
+  title: "Open-Source Radar — AI repositories and research papers",
   description:
-    "Explore useful AI tools, open-source projects, recent releases, technical discussions and live demos. Compare source-backed signals for developers, founders and creators.",
+    "Explore open-source AI repositories, recent releases, MCP servers, agent security projects, and daily papers with source-backed engineering signals.",
   alternates: {
     canonical: "/dashboard",
   },
   openGraph: {
-    title: "AI Tech Radar — Discovery workspace",
+    title: "AI Tech Radar — Open-Source Radar",
     description:
-      "Explore AI tools, open-source projects, releases, technical discussions and demos from their original sources.",
+      "Explore open-source AI repositories, releases, repo-linked discussions, and daily research papers from their original sources.",
     url: "/dashboard",
     type: "website",
   },

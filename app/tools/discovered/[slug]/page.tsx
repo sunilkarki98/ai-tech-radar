@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DiscoveredToolDetails } from "@/components/tools/discovered-tool-details";
 import { getProjectSlug } from "@/lib/project-slug";
+import { getTrendsReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 type DiscoveredToolPageProps = {
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: DiscoveredToolPageProps): Pro
 
 export default async function DiscoveredToolPage({ params }: DiscoveredToolPageProps) {
   const { slug } = await params;
-  const report = await getToolsReport();
+  const [report, trends] = await Promise.all([getToolsReport(), getTrendsReport()]);
   const tool = report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
 
   if (!tool) notFound();
@@ -41,6 +42,7 @@ export default async function DiscoveredToolPage({ params }: DiscoveredToolPageP
   return (
     <DiscoveredToolDetails
       tool={tool}
+      trends={trends}
       verificationNote={
         report?.verification_note ??
         "Verification confirms the public source was reachable; it is not an endorsement or security review."

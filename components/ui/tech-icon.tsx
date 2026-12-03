@@ -1,0 +1,115 @@
+import {
+  AudioLines,
+  BookOpen,
+  Bot,
+  Code2,
+  Cpu,
+  Megaphone,
+  Palette,
+  Sparkles,
+  Terminal,
+  Wand2,
+} from "lucide-react";
+import { resolveTechIconKind, type TechIconInput, type TechIconKind } from "@/lib/tech-icon-kind";
+
+interface TechIconProps extends TechIconInput {
+  size?: number;
+}
+
+const KIND_LABELS: Record<TechIconKind, string> = {
+  huggingface: "Hugging Face Space",
+  hackernews: "Hacker News",
+  paper: "Research paper",
+  mcp: "MCP server",
+  agent: "AI agent",
+  design: "UI/UX & design",
+  marketing: "Marketing & growth",
+  audio: "Speech & audio",
+  media: "Generative media",
+  typescript: "TypeScript / JavaScript",
+  python: "Python",
+  rust: "Rust",
+  go: "Go",
+  terminal: "CLI / Shell",
+  code: "Open-source project",
+};
+
+function renderGlyph(kind: TechIconKind, glyphSize: number) {
+  switch (kind) {
+    case "typescript":
+      return (
+        <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+            TS
+          </text>
+        </svg>
+      );
+    case "python":
+      return (
+        <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+            Py
+          </text>
+        </svg>
+      );
+    case "rust":
+      return (
+        <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+            Rs
+          </text>
+        </svg>
+      );
+    case "go":
+      return (
+        <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+            Go
+          </text>
+        </svg>
+      );
+    case "hackernews":
+      return (
+        <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
+          <text x="8" y="11.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+            Y
+          </text>
+        </svg>
+      );
+    case "huggingface":
+      return <Sparkles size={glyphSize - 1} aria-hidden="true" />;
+    case "paper":
+      return <BookOpen size={glyphSize - 1} aria-hidden="true" />;
+    case "mcp":
+      return <Cpu size={glyphSize - 1} aria-hidden="true" />;
+    case "agent":
+      return <Bot size={glyphSize - 1} aria-hidden="true" />;
+    case "design":
+      return <Palette size={glyphSize - 1} aria-hidden="true" />;
+    case "marketing":
+      return <Megaphone size={glyphSize - 1} aria-hidden="true" />;
+    case "audio":
+      return <AudioLines size={glyphSize - 1} aria-hidden="true" />;
+    case "media":
+      return <Wand2 size={glyphSize - 1} aria-hidden="true" />;
+    case "terminal":
+      return <Terminal size={glyphSize - 1} aria-hidden="true" />;
+    default:
+      return <Code2 size={glyphSize - 1} aria-hidden="true" />;
+  }
+}
+
+export function TechIcon({ size = 16, ...input }: TechIconProps) {
+  const kind = resolveTechIconKind(input);
+  const label = input.language || KIND_LABELS[kind];
+  return (
+    <span className="tech-icon-badge" data-tech={kind} title={label} aria-hidden="true">
+      {renderGlyph(kind, size)}
+    </span>
+  );
+}

@@ -8,6 +8,13 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
+import { TrendingCarousel } from "@/components/ui/trending-carousel";
+import { formatDisplayDate } from "@/lib/format";
+import {
+  mapAppsToCarouselItems,
+  mapReposToCarouselItems,
+  type FrontPageHighlights,
+} from "@/lib/front-page";
 
 const audiences = [
   {
@@ -51,7 +58,12 @@ const sources = [
   },
 ] as const;
 
-export function LandingPage() {
+export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }) {
+  const updatedLabel = formatDisplayDate(highlights?.updatedDate);
+  const featuredDelta = highlights?.trendingRepos?.[0]?.deltaStars ?? null;
+  const appCarouselItems = highlights ? mapAppsToCarouselItems(highlights.trendingApps) : [];
+  const repoCarouselItems = highlights ? mapReposToCarouselItems(highlights.trendingRepos) : [];
+
   return (
     <main className="marketing-shell" id="main-content">
       <SiteHeader variant="marketing" />
@@ -60,25 +72,49 @@ export function LandingPage() {
         <div className="landing-hero-copy">
           <h1>Tech worth a closer look.</h1>
           <p className="landing-lede">
-            AI Tech Radar collects open-source AI tools, technical discussions, and working demos in one workspace. Inspect the source evidence first, then decide what deserves your time.
+            Discover ready-to-use AI apps, SaaS launches, and interactive demos first — alongside new &amp; trending open-source repositories. Inspect live products and source evidence before diving in.
           </p>
           <div className="landing-actions">
-            <Link className="button-primary" href="/dashboard">
-              Explore discoveries <ArrowRight size={16} aria-hidden="true" />
+            <Link className="button-primary" href="/tools">
+              Live Apps &amp; Demos <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <a className="button-secondary" href="#how-it-works">
-              How it works
-            </a>
+            <Link className="button-secondary" href="/dashboard">
+              Open-Source Radar
+            </Link>
           </div>
           <p className="landing-trust-line">
-            <span>Public sources</span>
-            <span>Original links preserved</span>
-            <span>Free, no account required</span>
+            <span>{highlights ? `${highlights.totalApps} verified live apps & SaaS` : "Verified live apps"}</span>
+            <span>{highlights ? `${highlights.totalRepos} open-source projects` : "Open-source repositories"}</span>
+            <span>{highlights && updatedLabel ? `Updated ${updatedLabel}` : "Free, no account required"}</span>
           </p>
         </div>
 
-        <HeroRadarPreview />
+        <HeroRadarPreview featured={highlights?.featuredRepo} deltaStars={featuredDelta} />
       </section>
+
+      {appCarouselItems.length > 0 && (
+        <TrendingCarousel
+          id="trending-apps"
+          kicker="Live Apps & SaaS"
+          title="Trending tools, SaaS & live demos"
+          subtitle="Browser-runnable AI products, Show HN launches, and interactive Hugging Face Spaces."
+          viewAllHref="/tools"
+          viewAllLabel={`Browse all ${highlights?.totalApps ?? appCarouselItems.length} live apps`}
+          items={appCarouselItems}
+        />
+      )}
+
+      {repoCarouselItems.length > 0 && (
+        <TrendingCarousel
+          id="trending-repos"
+          kicker="Open-Source Radar"
+          title="New & trending open-source projects"
+          subtitle="Rising GitHub repositories ranked by recent star velocity and breakout signals."
+          viewAllHref="/dashboard"
+          viewAllLabel={`Explore all ${highlights?.totalRepos ?? repoCarouselItems.length} repos`}
+          items={repoCarouselItems}
+        />
+      )}
 
       <section className="purpose-strip" aria-label="Core purpose">
         <strong>Spend less time hunting across feeds. More time verifying what matters.</strong>
@@ -120,8 +156,8 @@ export function LandingPage() {
         </div>
         <ol className="process-steps">
           <li className="process-step">
-            <h3>Collect public launches and repositories</h3>
-            <p>Gather active projects, releases, discussions, and live demos from public feeds.</p>
+            <h3>Separate code from live products</h3>
+            <p>Track open-source repositories and papers in Open-Source Radar, and verified live web apps and interactive Spaces in Live Apps &amp; Demos.</p>
           </li>
           <li className="process-step">
             <h3>Surface verifiable project metadata</h3>
@@ -164,11 +200,16 @@ export function LandingPage() {
       <section className="final-cta">
         <div>
           <h2>See what is worth exploring today.</h2>
-          <p>Open the feed, filter by role or topic, and follow the original source.</p>
+          <p>Try verified live apps &amp; SaaS launches, or inspect open-source repositories and papers.</p>
         </div>
-        <Link className="button-primary" href="/dashboard">
-          Explore the radar <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        <div className="landing-actions">
+          <Link className="button-primary" href="/tools">
+            Live Apps &amp; Demos <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <Link className="button-secondary" href="/dashboard">
+            Open-Source Radar
+          </Link>
+        </div>
       </section>
 
       <footer className="marketing-footer">

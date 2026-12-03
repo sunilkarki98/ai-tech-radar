@@ -2,32 +2,20 @@
 
 import Link from "next/link";
 import { ArrowUpRight, GitCompareArrows, X } from "lucide-react";
-import type { RadarItem } from "@/types/radar";
-import { getProjectSlug } from "@/lib/project-slug";
+import type { RadarItem, RadarTrendsReport } from "@/types/radar";
+import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import { getProjectIdentity } from "@/lib/project-identity";
+import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
+import { findProjectTrend, formatTrendSummary } from "@/lib/trends";
 
 interface ProjectComparisonProps {
   items: RadarItem[];
   scoreMax: number;
+  trends?: RadarTrendsReport | null;
   onRemove: (url: string) => void;
   onClear: () => void;
   onClose: () => void;
-}
-
-function formatNumber(value: number) {
-  return new Intl.NumberFormat("en").format(value);
-}
-
-function formatDate(value?: string) {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
 }
 
 function getProjectRole(item: RadarItem) {
@@ -35,15 +23,15 @@ function getProjectRole(item: RadarItem) {
 }
 
 function getCommunitySignal(item: RadarItem) {
-  if (typeof item.stars === "number") return `${formatNumber(item.stars)} GitHub stars`;
-  if (typeof item.points === "number") return `${formatNumber(item.points)} Hacker News points`;
-  if (typeof item.likes === "number") return `${formatNumber(item.likes)} likes`;
+  if (typeof item.stars === "number") return `${formatCount(item.stars)} GitHub stars`;
+  if (typeof item.points === "number") return `${formatCount(item.points)} Hacker News points`;
+  if (typeof item.likes === "number") return `${formatCount(item.likes)} likes`;
   return "No community metric in source";
 }
 
 function getRelease(item: RadarItem) {
   if (item.latest_release_tag) {
-    const date = formatDate(item.latest_release_published_at);
+    const date = formatDisplayDate(item.latest_release_published_at);
     return date ? `${item.latest_release_tag} · ${date}` : item.latest_release_tag;
   }
   if (item.release_lookup_status === "no_published_release") return "No published release found";
@@ -51,9 +39,18 @@ function getRelease(item: RadarItem) {
   return "Not collected";
 }
 
+function getMaintenanceLabel(item: RadarItem) {
+  if (!item.maintenance_status) return "Not classified";
+  if (typeof item.maintenance_days === "number") {
+    return `${item.maintenance_status} (${item.maintenance_days}d since push)`;
+  }
+  return item.maintenance_status;
+}
+
 export function ProjectComparison({
   items,
   scoreMax,
+  trends,
   onRemove,
   onClear,
   onClose,
@@ -89,8 +86,18 @@ export function ProjectComparison({
     },
     {
       label: "Last repository update",
-      values: items.map((item) => formatDate(item.pushed_at ?? item.updated) ?? "Not available"),
+      values: items.map(
+        (item) => formatDisplayDate(item.pushed_at ?? item.updated) ?? "Not available",
+      ),
     },
+    ...(items.some((item) => Boolean(item.maintenance_status))
+      ? [
+          {
+            label: "Maintenance activity",
+            values: items.map(getMaintenanceLabel),
+          },
+        ]
+      : []),
     {
       label: "Latest published release",
       values: items.map(getRelease),
@@ -98,6 +105,13 @@ export function ProjectComparison({
     {
       label: "Community signal",
       values: items.map(getCommunitySignal),
+    },
+    {
+      label: "Observed history",
+      values: items.map((item) => {
+        const summary = formatTrendSummary(findProjectTrend(trends, item.url));
+        return summary.detail ? `${summary.text} · ${summary.detail}` : summary.text;
+      }),
     },
     {
       label: "Radar signal",
@@ -117,46 +131,64 @@ export function ProjectComparison({
     <section className="project-comparison-panel" aria-labelledby="project-comparison-title">
       <div className="project-comparison-heading">
         <div>
-          <div className="section-kicker">SIDE-BY-SIDE REVIEW</div>
+          <span className="comparison-eyebrow">Side-by-side review</span>
           <h2 id="project-comparison-title">
-            <GitCompareArrows size={20} />
-            Compare projects
+            <GitCompareArrows size={19} aria-hidden="true" />
+            Compare {items.length} projects
           </h2>
-          <p>Use source-backed details to decide what is worth investigating further.</p>
+          <p>Source-backed metadata to help you decide what is worth investigating or adopting.</p>
         </div>
         <div className="project-comparison-actions">
           <button type="button" className="comparison-clear-button" onClick={onClear}>
             Clear selection
           </button>
-          <button type="button" className="comparison-close-button" onClick={onClose} aria-label="Close comparison">
-            <X size={17} />
+          <button
+            type="button"
+            className="comparison-close-button"
+            onClick={onClose}
+            aria-label="Close comparison"
+          >
+            <X size={17} aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      <div className="project-comparison-table-scroll" role="region" aria-label="Project comparison table" tabIndex={0}>
+      <div
+        className="project-comparison-table-scroll"
+        role="region"
+        aria-label="Project comparison table"
+        tabIndex={0}
+      >
         <table className="project-comparison-table">
           <thead>
             <tr>
-              <th className="comparison-dimension-heading" scope="col">Compare by</th>
-              {items.map((item) => (
-                <th scope="col" key={item.url}>
-                  <div className="comparison-project-heading">
-                    <strong>{item.title}</strong>
-                    <div>
-                      <Link href={`/tools/${getProjectSlug(item.title)}`}>
-                        Details
-                      </Link>
-                      <a href={item.url} target="_blank" rel="noreferrer">
-                        Source <ArrowUpRight size={12} />
-                      </a>
+              <th className="comparison-dimension-heading" scope="col">
+                Compare by
+              </th>
+              {items.map((item) => {
+                const displayTitle = stripDecorativeEmoji(item.title) || item.title;
+                return (
+                  <th scope="col" key={item.url}>
+                    <div className="comparison-project-heading">
+                      <strong>{displayTitle}</strong>
+                      <div className="comparison-project-links">
+                        <Link href={`/tools/${getProjectSlug(item.title)}`}>Details</Link>
+                        <a href={item.url} target="_blank" rel="noreferrer">
+                          Source <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                      </div>
+                      <button
+                        type="button"
+                        className="comparison-remove-button"
+                        onClick={() => onRemove(item.url)}
+                        aria-label={`Remove ${displayTitle} from comparison`}
+                      >
+                        <X size={13} aria-hidden="true" /> Remove
+                      </button>
                     </div>
-                    <button type="button" onClick={() => onRemove(item.url)} aria-label={`Remove ${item.title} from comparison`}>
-                      <X size={13} /> Remove
-                    </button>
-                  </div>
-                </th>
-              ))}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -167,14 +199,33 @@ export function ProjectComparison({
                   <td key={items[index].url}>
                     {Array.isArray(value) ? (
                       value.length > 0 ? (
-                        <div className="comparison-topic-list">
-                          {value.map((entry) => <span key={entry}>{entry}</span>)}
-                        </div>
+                        row.label === "Topics" ? (
+                          <div className="comparison-topic-list">
+                            {value.map((entry) => (
+                              <span key={entry}>{entry}</span>
+                            ))}
+                          </div>
+                        ) : (
+                          <ul className="comparison-usecase-list">
+                            {value.map((entry) => (
+                              <li key={entry}>{entry}</li>
+                            ))}
+                          </ul>
+                        )
                       ) : (
-                        <span className="comparison-muted">Not available</span>
+                        <span className="comparison-muted">Not enough source evidence</span>
                       )
                     ) : (
-                      <span className={String(value).startsWith("Not ") ? "comparison-muted" : ""}>
+                      <span
+                        className={
+                          String(value).startsWith("Not ") ||
+                          String(value).startsWith("No ") ||
+                          String(value).startsWith("Release data") ||
+                          String(value).startsWith("Baseline recorded")
+                            ? "comparison-muted"
+                            : ""
+                        }
+                      >
                         {value}
                       </span>
                     )}
@@ -187,9 +238,7 @@ export function ProjectComparison({
       </div>
 
       <p className="project-comparison-note">
-        Data comes from the latest available collection. Missing details are not assumptions: check the original source.
-        GitHub stars, Hacker News points and likes are different signals and should not be treated as equivalent.
-        Radar signal is a discovery sorting hint, not a quality or safety rating. Always review license terms before reuse.
+        Data comes from the latest collection. Missing details are not filled in: inspect the original source. GitHub stars, Hacker News points, and likes are distinct signals and not equivalent. Radar signal is a discovery sorting hint, not a quality or safety rating.
       </p>
     </section>
   );

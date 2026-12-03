@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, GitBranch, PackageCheck, Star } from "lucide-react";
-import type { AudienceFilter } from "@/types/radar";
+import { formatCompactCount } from "@/lib/format";
+import type { CoreHeroRole, RadarItem } from "@/types/radar";
 
-type PreviewRole = Exclude<AudienceFilter, "all">;
+type PreviewRole = CoreHeroRole;
 
 const rolePreviews: Record<
   PreviewRole,
@@ -48,28 +49,54 @@ const rolePreviews: Record<
   },
 };
 
-export function HeroRadarPreview() {
+export function HeroRadarPreview({
+  featured,
+  deltaStars,
+}: {
+  featured?: RadarItem | null;
+  deltaStars?: number | null;
+} = {}) {
   const [role, setRole] = useState<PreviewRole>("developers");
   const current = rolePreviews[role];
+
+  const liveChecks =
+    featured?.audience_evidence?.[role]?.filter(
+      (line) => !line.startsWith("Primary source:") && !line.startsWith("Research starting point:"),
+    ).slice(0, 3) ?? [];
+
+  const title = featured?.title ?? "firecrawl/firecrawl";
+  const category = featured?.agent_type ?? featured?.category ?? "Established AI projects";
+  const signalText =
+    featured && typeof (featured.breakout_score ?? featured.score) === "number"
+      ? `Breakout ${featured.breakout_score ?? featured.score}`
+      : "Signal 58/65";
+  const summary =
+    featured?.readme_summary ||
+    featured?.description ||
+    "Turns entire websites into LLM-ready markdown or structured data for AI agents and RAG pipelines.";
+  const license = featured?.license || "AGPL-3.0 / MIT";
+  const stars = formatCompactCount(featured?.stars ?? 214016);
+  const forks = formatCompactCount(featured?.forks ?? 11390);
+  const checks = liveChecks.length > 0 ? liveChecks : current.checks;
 
   return (
     <aside className="hero-preview" data-ui aria-label="Interactive radar perspective preview">
       <div className="hero-preview-header">
         <div>
-          <span className="hero-preview-badge">Established AI projects</span>
-          <strong>firecrawl/firecrawl</strong>
+          <span className="hero-preview-badge">{category}</span>
+          <strong>{title}</strong>
         </div>
-        <span className="hero-preview-signal">Signal 58/65</span>
+        <span className="hero-preview-signal">
+          {deltaStars && deltaStars > 0 ? `+${formatCompactCount(deltaStars)} ★` : signalText}
+        </span>
       </div>
 
-      <p className="hero-preview-summary">
-        Turns entire websites into LLM-ready markdown or structured data for AI agents and RAG pipelines.
-      </p>
+      <p className="hero-preview-summary">{summary}</p>
 
       <div className="hero-preview-meta">
-        <span><PackageCheck size={14} aria-hidden="true" /> AGPL-3.0 / MIT</span>
-        <span><Star size={14} aria-hidden="true" /> 214,016 stars</span>
-        <span><GitBranch size={14} aria-hidden="true" /> 11,390 forks</span>
+        <span><PackageCheck size={15} aria-hidden="true" /> {license}</span>
+        <span><Star size={15} fill="currentColor" aria-hidden="true" /> {stars} stars</span>
+        <span><GitBranch size={15} aria-hidden="true" /> {forks} forks</span>
       </div>
 
       <div className="hero-preview-roles" role="group" aria-label="Preview by perspective">
@@ -89,14 +116,14 @@ export function HeroRadarPreview() {
       <div className="hero-preview-evidence">
         <strong>{current.heading}</strong>
         <ul>
-          {current.checks.map((line) => (
+          {checks.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
       </div>
 
       <div className="hero-preview-footer">
-        <span>Sample card from the live workspace</span>
+        <span>{featured ? "Top live signal from today's radar" : "Sample card from the live workspace"}</span>
         <Link href={`/dashboard?audience=${role}`}>
           {current.ctaLabel} <ArrowUpRight size={14} aria-hidden="true" />
         </Link>

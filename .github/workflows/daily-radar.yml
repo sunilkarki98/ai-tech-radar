@@ -7,22 +7,18 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/collect.py"
-      - "scripts/discover_tools.py"
-      - "scripts/build_trends.py"
-      - "tests/test_collect.py"
-      - "tests/test_discover_tools.py"
-      - "tests/test_build_trends.py"
+      - "scripts/**"
+      - "tests/collect.test.mjs"
+      - "tests/discover-tools.test.mjs"
+      - "tests/build-trends.test.mjs"
       - ".github/workflows/daily-radar.yml"
   pull_request:
     branches: [main]
     paths:
-      - "scripts/collect.py"
-      - "scripts/discover_tools.py"
-      - "scripts/build_trends.py"
-      - "tests/test_collect.py"
-      - "tests/test_discover_tools.py"
-      - "tests/test_build_trends.py"
+      - "scripts/**"
+      - "tests/collect.test.mjs"
+      - "tests/discover-tools.test.mjs"
+      - "tests/build-trends.test.mjs"
       - ".github/workflows/daily-radar.yml"
 
 permissions:
@@ -33,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify-python:
+  verify-collectors:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -41,17 +37,13 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: 24
 
-      - name: Run Python unit tests
-        run: python -m unittest discover -s tests -v
-
-      - name: Check direct collector imports
-        working-directory: scripts
-        run: python -c "import discover_tools"
+      - name: Run collector unit tests
+        run: node --experimental-strip-types --test tests/collect.test.mjs tests/discover-tools.test.mjs tests/build-trends.test.mjs
 
   collect:
     if: github.event_name != 'pull_request'
@@ -61,26 +53,26 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: 24
 
       - name: Run collector unit tests
-        run: python -m unittest discover -s tests -v
+        run: node --experimental-strip-types --test tests/collect.test.mjs tests/discover-tools.test.mjs tests/build-trends.test.mjs
 
       - name: Collect discoveries
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/collect.py
+        run: node --experimental-strip-types scripts/collect.ts
 
       - name: Discover developer tools
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/discover_tools.py
+        run: node --experimental-strip-types scripts/discover-tools.ts
 
       - name: Build historical trends
-        run: python scripts/build_trends.py
+        run: node --experimental-strip-types scripts/build-trends.ts
 
       - name: Save report and historical trend data
         run: |

@@ -26,7 +26,13 @@ export function isHttpUrl(value: unknown): value is string {
 
 function isDiscoverySource(value: unknown): value is ToolDiscoverySource {
   if (!isRecord(value)) return false;
-  if (value.type !== "github" && value.type !== "hacker_news") return false;
+  if (
+    value.type !== "github" &&
+    value.type !== "hacker_news" &&
+    value.type !== "huggingface"
+  ) {
+    return false;
+  }
   return value.url === null || value.url === undefined || isHttpUrl(value.url);
 }
 
@@ -61,7 +67,7 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
     if (!isRecord(value.signals)) return false;
     const signals = value.signals;
     if (
-      ["stars", "forks", "points", "comments"].some(
+      ["stars", "forks", "points", "comments", "likes"].some(
         (key) => signals[key] !== undefined && typeof signals[key] !== "number",
       ) ||
       (signals.updated_at !== undefined && typeof signals.updated_at !== "string") ||

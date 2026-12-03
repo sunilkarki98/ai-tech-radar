@@ -45,22 +45,21 @@ Audience evidence is generated from fields returned by the collector. It is not 
 │   └── layout/                   # Shared navigation and shell
 ├── lib/                          # Server-side data access and utilities
 ├── types/                        # Shared TypeScript data contracts
-├── scripts/                      # Python collection pipeline
-├── tests/                        # Collector unit tests
+├── scripts/                      # TypeScript collection and trends pipeline
+├── tests/                        # Collector and app unit tests
 ├── reports/                      # Dated Markdown and JSON reports
 ├── .github/workflows/            # Collector, tests, and Next.js checks
 ├── package.json                  # Next.js application dependencies
 └── README.md
 ```
 
-The folders have separate responsibilities: `app/` owns routes, `components/` owns reusable UI, `lib/` owns data access, and `types/` owns shared contracts. The Python collector remains an independent pipeline alongside the web application.
+The folders have separate responsibilities: `app/` owns routes, `components/` owns reusable UI, `lib/` owns data access, and `types/` owns shared contracts. The TypeScript collector remains an independent pipeline alongside the web application.
 
 ## Run the app locally
 
 Requirements:
-- Node.js 20.9 or newer
+- Node.js 24 or newer (recommended for `--experimental-strip-types` collector runs)
 - pnpm 12.25.1 (pinned in `package.json`)
-- Python 3.10 or newer for the collector only
 
 Install and start the Next.js app from the repository root:
 
@@ -101,11 +100,13 @@ The dated JSON snapshots preserve daily stars, forks, releases, and metadata so 
 
 The latest report contains unique discoveries from the configured source queries. A dedicated AI agent ecosystem lane distinguishes reusable agent skills (instructions and workflows), frameworks (orchestration and execution), tools/integrations (actions exposed to agents), MCP servers (protocol-based integrations), memory/retrieval, and evaluation/observability. These categories are separate because they solve different engineering problems. Agent discovery runs multiple focused GitHub searches per category, then validates the repository name and description against the category purpose; topic tags are discovery hints, not sufficient evidence on their own. Security-testing projects that only mention agent memory are excluded from the memory lane. Search results remain discovery leads and should be checked at the original repository. A separate Security & Ethical Hacking lane covers GitHub-hosted tools and research projects for authorized testing, defense and investigation, grouped by practical security workflow. Check each repository's license before adopting it; a missing license is not permission to reuse the code. Tools that perform active scans should only be used on systems you own or have explicit permission to assess. The web application reads the published JSON; the collector remains the source of truth. For leading GitHub repositories, the collector also extracts an opening overview from the repository README. This is maintainer-written source text, not an AI-generated product summary; the GitHub description remains available as a fallback.
 
-Run the collector locally:
+Run the collector and unit tests locally:
 
 ```bash
-python -m unittest discover -s tests -v
-python scripts/collect.py
+pnpm test:unit
+pnpm collect:radar
+pnpm collect:tools
+pnpm collect:trends
 ```
 
 ## Audience perspectives
