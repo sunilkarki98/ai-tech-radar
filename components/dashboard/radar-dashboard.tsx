@@ -5,10 +5,14 @@ import {
   Bookmark,
   Check,
   CheckCircle2,
+  Download,
   ExternalLink,
+  Mail,
   Plus,
+  RefreshCw,
   Search,
   Sparkles,
+  Upload,
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -38,6 +42,7 @@ import {
   selectFrontPageHighlights,
 } from "@/lib/front-page";
 import { canonicalGithubUrl, getObservedGrowthPercent, getObservedStarChange } from "@/lib/trends";
+import { parseWatchlistTarget } from "@/lib/watchlist-checker";
 import {
   AGENT_CATEGORY,
   AGENT_SUBCATEGORIES,
@@ -50,7 +55,13 @@ import {
   matchesAudience,
   matchesCategory,
 } from "@/lib/radar-categories";
-import type { AudienceFilter, RadarItem, RadarReport } from "@/types/radar";
+import type {
+  AudienceFilter,
+  DiscoveredTool,
+  RadarItem,
+  RadarReport,
+  ToolDiscoveryReport,
+} from "@/types/radar";
 import { CompareTray } from "./compare-tray";
 import {
   AUDIENCE_OPTIONS,
@@ -75,9 +86,13 @@ import { SavedUpdatesPanel } from "./saved-updates-panel";
 
 interface RadarDashboardProps {
   initialReport: RadarReport | null;
+  initialToolsReport?: ToolDiscoveryReport | null;
 }
 
-export function RadarDashboard({ initialReport }: RadarDashboardProps) {
+export function RadarDashboard({
+  initialReport,
+  initialToolsReport = null,
+}: RadarDashboardProps) {
   const searchParams = useSearchParams();
   const initialAudience = searchParams.get("audience");
   const initialView = searchParams.get("view");
@@ -109,6 +124,10 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   const [layout, setLayout] = useState<LayoutMode>(initialLayout === "list" ? "list" : "card");
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const [watchlistQuery, setWatchlistQuery] = useState("");
+  const [watchlistError, setWatchlistError] = useState<string | null>(null);
+  const [isAddingCustomTarget, setIsAddingCustomTarget] = useState(false);
+  const [isCheckingWatchlist, setIsCheckingWatchlist] = useState(false);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
   const [category, setCategory] = useState(resolvedInitialCategory);
   const [agentType, setAgentType] = useState(initialAgent);
   const [sort, setSort] = useState<SortOption>(
@@ -143,6 +162,7 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
   }, [audience, personalView, layout, query, category, agentType, sort]);
 
   const items = useMemo(() => initialReport?.items ?? [], [initialReport]);
+  const tools = useMemo(() => initialToolsReport?.items ?? [], [initialToolsReport]);
   const {
     profile,
     isReady,
@@ -150,10 +170,12 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     saveInterests,
     toggleSaved,
     toggleSavedTool,
+    applyLiveCheckResults,
+    importWatchlistSnapshot,
     markNewItemsReviewed,
     markSavedUpdateReviewed,
     markSavedUpdatesReviewed,
-  } = usePersonalRadar(items);
+  } = usePersonalRadar(items, tools);
 
   const itemsByUrl = useMemo(() => {
     const map = new Map<string, RadarItem>();
@@ -232,14 +254,149 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
     return items;
   }, [forYouItems, items, personalView, profile.newItems, profile.savedItems]);
 
+  const customWatchTarget = useMemo(
+    () => parseWatchlistTarget(watchlistQuery),
+    [watchlistQuery],
+  );
+
   const quickTrackSuggestions = useMemo(() => {
     const term = watchlistQuery.trim().toLowerCase();
     if (term.length < 2) return [];
-    const savedUrls = new Set(profile.savedItems.map((saved) => saved.url));
-    return items
-      .filter((item) => !savedUrls.has(item.url) && searchableText(item).includes(term))
-      .slice(0, 6);
-  }, [items, profile.savedItems, watchlistQuery]);
+    const savedRepoUrls = new Set(profile.savedItems.map((saved) => saved.url));
+    const savedToolUrls = new Set(profile.savedTools.map((saved) => saved.url));
+    const matchingRepos = items
+      .filter((item) => !savedRepoUrls.has(item.url) && searchableText(item).includes(term))
+      .slice(0, 4)
+      .map((item) => ({ kind: "repo" as const, item }));
+    const matchingTools = tools
+      .filter((tool) => {
+        if (savedToolUrls.has(tool.url)) return false;
+        const text = `${tool.name} ${tool.description} ${tool.categories.join(" ")} ${(tool.signals?.topics ?? []).join(" ")}`.toLowerCase();
+        return text.includes(term);
+      })
+      .slice(0, 4)
+      .map((tool) => ({ kind: "tool" as const, tool }));
+    return [...matchingRepos, ...matchingTools].slice(0, 6);
+  }, [items, profile.savedItems, profile.savedTools, tools, watchlistQuery]);
+
+  async function handleTrackCustomTarget() {
+    const raw = watchlistQuery.trim();
+    if (!raw || isAddingCustomTarget) return;
+    setWatchlistError(null);
+    setIsAddingCustomTarget(true);
+    try {
+      const response = await fetch("/api/watchlist/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target: raw }),
+      });
+      const payload = (await response.json()) as {
+        error?: string;
+        results?: Array<{
+          ok: boolean;
+          item?: RadarItem;
+          tool?: DiscoveredTool;
+          error?: string;
+        }>;
+      };
+      if (!response.ok || !payload.results?.[0]) {
+        setWatchlistError(payload.error ?? "Unable to check this target right now.");
+        return;
+      }
+      const entry = payload.results[0];
+      if (!entry.ok || (!entry.item && !entry.tool)) {
+        setWatchlistError(entry.error ?? "Could not resolve this repository or app URL.");
+        return;
+      }
+      applyLiveCheckResults([entry], { addNew: true });
+      const label = entry.item?.title ?? entry.tool?.name ?? raw;
+      setWatchlistQuery("");
+      setLiveStatus(`Checked and added ${label} to your watchlist.`);
+    } catch {
+      setWatchlistError("Network error while checking this target.");
+    } finally {
+      setIsAddingCustomTarget(false);
+    }
+  }
+
+  async function handleRefreshWatchlist() {
+    if (isCheckingWatchlist) return;
+    const targetUrls = [
+      ...profile.savedItems.map((item) => item.url),
+      ...profile.savedTools.map((tool) => tool.url),
+    ].slice(0, 20);
+    if (targetUrls.length === 0) return;
+
+    setWatchlistError(null);
+    setIsCheckingWatchlist(true);
+    try {
+      const response = await fetch("/api/watchlist/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targets: targetUrls }),
+      });
+      const payload = (await response.json()) as {
+        error?: string;
+        results?: Array<{
+          ok: boolean;
+          item?: RadarItem;
+          tool?: DiscoveredTool;
+        }>;
+      };
+      if (!response.ok || !Array.isArray(payload.results)) {
+        setWatchlistError(payload.error ?? "Live update check failed.");
+        return;
+      }
+      const valid = payload.results.filter((entry) => entry.ok && (entry.item || entry.tool));
+      const summary = applyLiveCheckResults(valid);
+      setLiveStatus(
+        summary.alertsAdded > 0
+          ? `Checked ${summary.checked} watched items — ${summary.alertsAdded} new update${summary.alertsAdded === 1 ? "" : "s"} found.`
+          : `Checked ${summary.checked} watched item${summary.checked === 1 ? "" : "s"} — everything is up to date.`,
+      );
+    } catch {
+      setWatchlistError("Network error while checking watched items.");
+    } finally {
+      setIsCheckingWatchlist(false);
+    }
+  }
+
+  function handleExportWatchlist() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      interests: profile.interests,
+      savedItems: profile.savedItems,
+      savedTools: profile.savedTools,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = "ai-tech-radar-watchlist.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(href);
+    setLiveStatus("Exported watchlist JSON backup.");
+  }
+
+  async function handleImportWatchlistFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setWatchlistError(null);
+    try {
+      const text = await file.text();
+      const result = importWatchlistSnapshot(text);
+      setLiveStatus(
+        `Imported ${result.addedRepos} repo${result.addedRepos === 1 ? "" : "s"} and ${result.addedTools} app${result.addedTools === 1 ? "" : "s"}.`,
+      );
+    } catch (error) {
+      setWatchlistError(
+        error instanceof Error ? error.message : "Could not read watchlist JSON file.",
+      );
+    }
+  }
 
   const audienceItems = useMemo(
     () => viewItems.filter((item) => matchesAudience(item, audience)),
@@ -653,6 +810,53 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
             {personalView === "saved" && (
               <div className="watchlist-workspace-top">
+                <div className="watchlist-controls-bar">
+                  <div className="watchlist-controls-meta">
+                    <strong>
+                      {profile.savedItems.length + profile.savedTools.length} tracked
+                    </strong>
+                    <span>
+                      {profile.lastLiveCheckAt
+                        ? `Last live check: ${formatDisplayDate(profile.lastLiveCheckAt) ?? profile.lastLiveCheckAt}`
+                        : "Checks GitHub releases, commits, HF Spaces & app changelogs on demand."}
+                    </span>
+                  </div>
+                  <div className="watchlist-controls-actions">
+                    {(profile.savedItems.length > 0 || profile.savedTools.length > 0) && (
+                      <button
+                        type="button"
+                        className="watchlist-check-btn"
+                        disabled={isCheckingWatchlist}
+                        onClick={handleRefreshWatchlist}
+                      >
+                        <RefreshCw
+                          size={14}
+                          className={isCheckingWatchlist ? "spin-icon" : undefined}
+                          aria-hidden="true"
+                        />
+                        {isCheckingWatchlist ? "Checking live..." : "Check updates now"}
+                      </button>
+                    )}
+                    <button type="button" className="watchlist-io-btn" onClick={handleExportWatchlist}>
+                      <Download size={14} aria-hidden="true" /> Export
+                    </button>
+                    <button
+                      type="button"
+                      className="watchlist-io-btn"
+                      onClick={() => importInputRef.current?.click()}
+                    >
+                      <Upload size={14} aria-hidden="true" /> Import
+                    </button>
+                    <input
+                      ref={importInputRef}
+                      type="file"
+                      accept="application/json,.json"
+                      className="sr-only"
+                      onChange={handleImportWatchlistFile}
+                    />
+                  </div>
+                </div>
+
                 {profile.savedProjectUpdates.length > 0 ? (
                   <SavedUpdatesPanel
                     updates={profile.savedProjectUpdates}
@@ -667,55 +871,119 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                     onDismissUpdate={markSavedUpdateReviewed}
                     onViewWatchlist={() => changePersonalView("saved")}
                   />
-                ) : profile.savedItems.length > 0 ? (
+                ) : profile.savedItems.length > 0 || profile.savedTools.length > 0 ? (
                   <div className="new-items-review-bar">
                     <span>
-                      <CheckCircle2 size={15} aria-hidden="true" /> All caught up — no new release or commit alerts since your last visit across {profile.savedItems.length} watched repo{profile.savedItems.length === 1 ? "" : "s"}.
+                      <CheckCircle2 size={15} aria-hidden="true" /> All caught up across {profile.savedItems.length} watched repo{profile.savedItems.length === 1 ? "" : "s"} and {profile.savedTools.length} app{profile.savedTools.length === 1 ? "" : "s"}.
                     </span>
                   </div>
                 ) : null}
 
                 <div className="watchlist-quick-add">
                   <div className="watchlist-quick-add-header">
-                    <strong>Track a project you already use</strong>
-                    <span>Pin any repository from the radar feed to monitor releases &amp; recent commits here.</span>
+                    <strong>Track any project or app you use</strong>
+                    <span>
+                      Search radar repos &amp; apps, or paste any GitHub <code>owner/repo</code>, Hugging Face Space, or app changelog/RSS URL.
+                    </span>
                   </div>
                   <div className="watchlist-quick-search">
                     <Search size={15} aria-hidden="true" />
                     <input
                       type="search"
                       value={watchlistQuery}
-                      onChange={(event) => setWatchlistQuery(event.target.value)}
-                      placeholder="Type a project name or topic to track (e.g. n8n, mcp, ollama, firecrawl)…"
-                      aria-label="Search projects to add to watchlist"
+                      onChange={(event) => {
+                        setWatchlistQuery(event.target.value);
+                        if (watchlistError) setWatchlistError(null);
+                      }}
+                      placeholder="Search n8n, mcp — or paste vercel/ai or https://cursor.com/changelog..."
+                      aria-label="Search projects or paste a repository or app URL to track"
                     />
                     {watchlistQuery && (
-                      <button type="button" aria-label="Clear quick add search" onClick={() => setWatchlistQuery("")}>
+                      <button
+                        type="button"
+                        aria-label="Clear quick add search"
+                        onClick={() => {
+                          setWatchlistQuery("");
+                          setWatchlistError(null);
+                        }}
+                      >
                         <X size={14} aria-hidden="true" />
                       </button>
                     )}
                   </div>
-                  {quickTrackSuggestions.length > 0 && (
+                  {watchlistError && <p className="watchlist-inline-error">{watchlistError}</p>}
+                  {(customWatchTarget || quickTrackSuggestions.length > 0) && (
                     <div className="watchlist-suggestions">
-                      {quickTrackSuggestions.map((candidate) => (
-                        <div className="watchlist-suggestion-row" key={candidate.url}>
+                      {customWatchTarget && (
+                        <div className="watchlist-suggestion-row is-custom-target">
                           <div className="watchlist-suggestion-copy">
-                            <strong>{stripDecorativeEmoji(candidate.title) || candidate.title}</strong>
-                            <span>{stripDecorativeEmoji(candidate.description || candidate.category)}</span>
+                            <strong>
+                              Check &amp; track {customWatchTarget.kind === "github"
+                                ? `${customWatchTarget.owner}/${customWatchTarget.repo}`
+                                : customWatchTarget.canonicalUrl}
+                            </strong>
+                            <span>
+                              {customWatchTarget.kind === "github"
+                                ? "Fetch live releases & commits directly from GitHub"
+                                : customWatchTarget.kind === "huggingface_space"
+                                  ? "Monitor Hugging Face Space updates live"
+                                  : "Check public app changelog / RSS / feed updates live"}
+                            </span>
                           </div>
                           <button
                             type="button"
                             className="watchlist-add-btn"
-                            onClick={() => {
-                              toggleSaved(candidate);
-                              setWatchlistQuery("");
-                              setLiveStatus(`Added ${candidate.title} to your watchlist.`);
-                            }}
+                            disabled={isAddingCustomTarget}
+                            onClick={handleTrackCustomTarget}
                           >
-                            <Plus size={14} aria-hidden="true" /> Track
+                            <Plus size={14} aria-hidden="true" />{" "}
+                            {isAddingCustomTarget ? "Checking..." : "Track URL"}
                           </button>
                         </div>
-                      ))}
+                      )}
+                      {quickTrackSuggestions.map((candidate) =>
+                        candidate.kind === "repo" ? (
+                          <div className="watchlist-suggestion-row" key={candidate.item.url}>
+                            <div className="watchlist-suggestion-copy">
+                              <strong>{stripDecorativeEmoji(candidate.item.title) || candidate.item.title}</strong>
+                              <span>
+                                Repo · {stripDecorativeEmoji(candidate.item.description || candidate.item.category)}
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              className="watchlist-add-btn"
+                              onClick={() => {
+                                toggleSaved(candidate.item);
+                                setWatchlistQuery("");
+                                setLiveStatus(`Added ${candidate.item.title} to your watchlist.`);
+                              }}
+                            >
+                              <Plus size={14} aria-hidden="true" /> Track
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="watchlist-suggestion-row" key={candidate.tool.url}>
+                            <div className="watchlist-suggestion-copy">
+                              <strong>{stripDecorativeEmoji(candidate.tool.name) || candidate.tool.name}</strong>
+                              <span>
+                                Live app · {stripDecorativeEmoji(candidate.tool.description || candidate.tool.categories[0] || "App")}
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              className="watchlist-add-btn"
+                              onClick={() => {
+                                toggleSavedTool(candidate.tool);
+                                setWatchlistQuery("");
+                                setLiveStatus(`Added ${candidate.tool.name} to your watchlist.`);
+                              }}
+                            >
+                              <Plus size={14} aria-hidden="true" /> Track
+                            </button>
+                          </div>
+                        ),
+                      )}
                     </div>
                   )}
                 </div>
@@ -724,29 +992,47 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
                   <div className="watchlist-saved-tools">
                     <div className="discovery-group-heading">
                       <span className="group-dot" aria-hidden="true" />
-                      <h3>Watched Live Apps &amp; Demos</h3>
+                      <h3>Watched Live Apps &amp; Changelogs</h3>
                       <span className="group-count">
                         {profile.savedTools.length} {profile.savedTools.length === 1 ? "app" : "apps"}
                       </span>
                     </div>
                     <div className="watchlist-tools-strip">
-                      {profile.savedTools.map((tool) => (
-                        <article className="watchlist-tool-chip" key={tool.url}>
-                          <div>
-                            <strong>{stripDecorativeEmoji(tool.name) || tool.name}</strong>
-                            <span>{tool.categories[0] ?? "Live app"}</span>
-                          </div>
-                          <div className="watchlist-tool-actions">
-                            <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>Details</Link>
-                            <a href={tool.url} target="_blank" rel="noreferrer">
-                              Try live <ExternalLink size={12} aria-hidden="true" />
-                            </a>
-                            <button type="button" onClick={() => toggleSavedTool(tool)} aria-label={`Remove ${tool.name} from watchlist`}>
-                              Remove
-                            </button>
-                          </div>
-                        </article>
-                      ))}
+                      {profile.savedTools.map((tool) => {
+                        const isCustomTracked =
+                          tool.verification?.method === "watchlist_live_check";
+                        return (
+                          <article className="watchlist-tool-chip" key={tool.url}>
+                            <div>
+                              <strong>{stripDecorativeEmoji(tool.name) || tool.name}</strong>
+                              <span>
+                                {tool.signals?.latest_update
+                                  ? tool.signals.latest_update
+                                  : tool.categories[0] ?? "Live app"}
+                              </span>
+                            </div>
+                            <div className="watchlist-tool-actions">
+                              {!isCustomTracked && (
+                                <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>Details</Link>
+                              )}
+                              <a
+                                href={tool.signals?.latest_update_url || tool.url}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {isCustomTracked ? "Open" : "Try live"} <ExternalLink size={12} aria-hidden="true" />
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => toggleSavedTool(tool)}
+                                aria-label={`Remove ${tool.name} from watchlist`}
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          </article>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -951,9 +1237,14 @@ export function RadarDashboard({ initialReport }: RadarDashboardProps) {
 
       <footer className="dashboard-footer">
         <span>AI Tech Radar — Open-Source Radar</span>
-        <Link href="/">
-          About AI Tech Radar <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
+        <div className="marketing-footer-links">
+          <a href="mailto:cosmicsoul1998@gmail.com">
+            <Mail size={13} aria-hidden="true" /> cosmicsoul1998@gmail.com
+          </a>
+          <Link href="/">
+            About AI Tech Radar <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
       </footer>
     </main>
   );

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import DashboardLoading from "@/app/dashboard/loading";
 import { RadarDashboard } from "@/components/dashboard/radar-dashboard";
 import { getRadarReport } from "@/lib/radar";
+import { getToolsReport } from "@/lib/tool-discovery";
 
 export const metadata: Metadata = {
   title: "Open-Source Radar — AI repositories and research papers",
@@ -21,11 +22,14 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  const report = await getRadarReport();
+  const [report, toolsReport] = await Promise.all([
+    getRadarReport(),
+    getToolsReport(),
+  ]);
 
   return (
     <Suspense fallback={<DashboardLoading />}>
-      <RadarDashboard initialReport={report} />
+      <RadarDashboard initialReport={report} initialToolsReport={toolsReport} />
     </Suspense>
   );
 }

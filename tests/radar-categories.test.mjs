@@ -6,6 +6,7 @@ import {
   AI_SECURITY_CATEGORY,
   EXTENDED_ROLE_DEFINITIONS,
   audienceSignalValue,
+  computeRoleCounts,
   matchesAgentSubcategory,
   matchesAudience,
   matchesCategory,
@@ -333,4 +334,42 @@ test("matchesAudience and matchesToolAudience support designers and marketers wi
   assert.equal(matchesToolAudience(phDesignTool, "founders"), true);
   assert.equal(matchesToolAudience(phMarketingTool, "marketers"), true);
   assert.equal(matchesToolAudience(phMarketingTool, "founders"), true);
+});
+
+test("computeRoleCounts computes live repo and app totals for every role", () => {
+  const counts = computeRoleCounts(
+    [
+      {
+        title: "acme/agent-sdk",
+        url: "https://github.com/acme/agent-sdk",
+        category: "New AI projects",
+        description: "Agent SDK for software engineers.",
+      },
+      {
+        title: "acme/seo-agent",
+        url: "https://github.com/acme/seo-agent",
+        category: "AI Agents & Skills",
+        description: "Automated SEO copywriting and newsletter marketing agent.",
+        topics: ["seo", "marketing"],
+      },
+    ],
+    [
+      {
+        name: "BrandCopy",
+        description: "SEO landing page copywriting suite.",
+        url: "https://producthunt.com/products/brandcopy",
+        categories: ["Marketing & growth"],
+        discovery_sources: [{ type: "product_hunt", url: "https://producthunt.com/products/brandcopy" }],
+        verification: { status: "verified", method: "product_hunt_atom_feed", verified_at: "2026-12-04T00:00:00Z" },
+        signals: { topics: ["marketing"] },
+      },
+    ],
+  );
+
+  assert.equal(counts.developers.repos, 2);
+  assert.equal(counts.marketers.repos, 1);
+  assert.equal(counts.marketers.apps, 1);
+  assert.equal(counts.founders.apps, 1);
+  assert.deepEqual(counts.marketers.sampleRepos, ["acme/seo-agent"]);
+  assert.deepEqual(counts.marketers.sampleApps, ["BrandCopy"]);
 });

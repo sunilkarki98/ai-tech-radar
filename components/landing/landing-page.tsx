@@ -4,11 +4,15 @@ import {
   ArrowUpRight,
   BookOpenCheck,
   ExternalLink,
+  Mail,
   Radio,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
+import { HeroLaunchRadar } from "@/components/landing/hero-launch-radar";
 import { TrendingCarousel } from "@/components/ui/trending-carousel";
+import type { HeroShippedFeed } from "@/lib/hero-launches";
+import type { RadarItem } from "@/types/radar";
 import { formatDisplayDate } from "@/lib/format";
 import {
   mapAppsToCarouselItems,
@@ -82,7 +86,15 @@ const sources = [
   },
 ] as const;
 
-export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }) {
+export function LandingPage({
+  highlights,
+  shippedFeed,
+  radarItems = [],
+}: {
+  highlights?: FrontPageHighlights;
+  shippedFeed?: HeroShippedFeed;
+  radarItems?: RadarItem[];
+}) {
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
   const featuredDelta = highlights?.trendingRepos?.[0]?.deltaStars ?? null;
   const appCarouselItems = highlights ? mapAppsToCarouselItems(highlights.trendingApps) : [];
@@ -93,33 +105,36 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
       <SiteHeader variant="marketing" />
 
       <section className="landing-hero">
-        <div className="landing-hero-copy">
-          <h1>Track AI tools, GitHub releases, and updates built for your role.</h1>
-          <p className="landing-lede">
-            Get daily updates on new AI products and open-source projects matching your preferences, and monitor releases and activity on the tools you already use — without logins or hype.
-          </p>
-          <div className="landing-actions">
-            <Link className="button-primary" href="/dashboard?setup=1">
-              Personalize your feed <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link className="button-secondary" href="/tools">
-              Browse Live Apps
-            </Link>
-          </div>
-          <p className="landing-trust-line">
-            <span>{highlights ? `${highlights.totalApps} verified live apps & demos` : "Verified live apps"}</span>
-            <span>{highlights ? `${highlights.totalRepos} open-source projects & papers` : "Open-source repositories"}</span>
+        <header className="hero-masthead">
+          <div className="hero-masthead-topline">
             <span>
-              {highlights && highlights.trackedTrends > 0
-                ? `${highlights.trackedTrends} repos tracked · ${updatedLabel ? `Updated ${updatedLabel}` : "Daily snapshots"}`
-                : updatedLabel
-                  ? `Updated ${updatedLabel}`
-                  : "Free, no account required"}
+              {updatedLabel ? `Daily Edition · ${updatedLabel}` : "Daily Field Edition"} · Public Observatory
             </span>
-          </p>
-        </div>
+            <span>
+              {highlights
+                ? `${highlights.totalApps} live apps · ${highlights.totalRepos} repos & papers · Zero sign-up`
+                : "Free · Zero sign-up required"}
+            </span>
+          </div>
+          <div className="hero-masthead-headline-row">
+            <h1>New AI releases, apps &amp; stack tools.</h1>
+            <p className="hero-masthead-sub">
+              Daily release tags from GitHub alongside verified Product Hunt, Hugging Face Space, and Show HN launches.
+            </p>
+          </div>
+        </header>
 
-        <HeroRadarPreview featured={highlights?.featuredRepo} deltaStars={featuredDelta} />
+        <div className="hero-broadsheet-grid">
+          {shippedFeed ? (
+            <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
+          ) : null}
+
+          <HeroRadarPreview
+            featured={highlights?.featuredRepo}
+            featuredApp={highlights?.trendingApps?.[0] ?? null}
+            deltaStars={featuredDelta}
+          />
+        </div>
       </section>
 
       {appCarouselItems.length > 0 && (
@@ -263,6 +278,9 @@ export function LandingPage({ highlights }: { highlights?: FrontPageHighlights }
         </Link>
         <span>Public technology discovery with verifiable source context.</span>
         <div className="marketing-footer-links">
+          <a href="mailto:cosmicsoul1998@gmail.com">
+            <Mail size={14} aria-hidden="true" /> cosmicsoul1998@gmail.com
+          </a>
           <a href="/rss.xml">RSS Feed</a>
           <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
             Open-source repository <ExternalLink size={14} aria-hidden="true" />

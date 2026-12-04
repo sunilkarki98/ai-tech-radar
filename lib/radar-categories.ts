@@ -1,5 +1,6 @@
 import type {
   AudienceFilter,
+  AudienceKey,
   DiscoveredTool,
   ExtendedAudienceKey,
   RadarItem,
@@ -461,4 +462,43 @@ export function audienceSignalValue(item: RadarItem, audience: AudienceFilter): 
   }
 
   return base;
+}
+
+const ROLE_KEYS: readonly AudienceKey[] = [
+  "developers",
+  "founders",
+  "creators",
+  "researchers",
+  "designers",
+  "marketers",
+];
+
+export type RoleCountsMap = Record<
+  AudienceKey,
+  {
+    repos: number;
+    apps: number;
+    sampleRepos: string[];
+    sampleApps: string[];
+  }
+>;
+
+export function computeRoleCounts(
+  items: RadarItem[],
+  tools: DiscoveredTool[],
+): RoleCountsMap {
+  const counts = {} as RoleCountsMap;
+  for (const role of ROLE_KEYS) {
+    const matchedRepos = items
+      .filter((item) => matchesAudience(item, role))
+      .sort((a, b) => audienceSignalValue(b, role) - audienceSignalValue(a, role));
+    const matchedApps = tools.filter((tool) => matchesToolAudience(tool, role));
+    counts[role] = {
+      repos: matchedRepos.length,
+      apps: matchedApps.length,
+      sampleRepos: matchedRepos.slice(0, 2).map((item) => item.title),
+      sampleApps: matchedApps.slice(0, 2).map((tool) => tool.name),
+    };
+  }
+  return counts;
 }

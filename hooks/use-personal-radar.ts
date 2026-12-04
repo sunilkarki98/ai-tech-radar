@@ -12,6 +12,7 @@ import {
 } from "@/lib/radar-interests";
 import {
   detectSavedProjectUpdates,
+  detectSavedToolUpdates,
   isSavedProjectUpdate,
   type SavedProjectUpdate,
 } from "@/lib/personal-radar-updates";
@@ -36,6 +37,7 @@ export interface PersonalRadarState {
   savedProjectUpdates: SavedProjectUpdate[];
   seenItemUrls: string[];
   lastVisitAt: string | null;
+  lastLiveCheckAt?: string | null;
 }
 
 interface PersonalRadarSnapshot extends PersonalRadarState {
@@ -52,6 +54,7 @@ const EMPTY_PROFILE: PersonalRadarState = {
   savedProjectUpdates: [],
   seenItemUrls: [],
   lastVisitAt: null,
+  lastLiveCheckAt: null,
 };
 
 const EMPTY_SNAPSHOT: PersonalRadarSnapshot = {
@@ -151,6 +154,7 @@ function readStoredProfile(): PersonalRadarState | null {
         ? [...new Set(stored.seenItemUrls.filter((url): url is string => typeof url === "string"))]
         : [],
       lastVisitAt: typeof stored.lastVisitAt === "string" ? stored.lastVisitAt : null,
+      lastLiveCheckAt: typeof stored.lastLiveCheckAt === "string" ? stored.lastLiveCheckAt : null,
     };
   } catch {
     return null;
@@ -177,8 +181,8 @@ function updateProfile(
   });
 }
 
-function getCollectionSignature(items: RadarItem[]) {
-  return JSON.stringify(
+function getCollectionSignature(items: RadarItem[], tools: DiscoveredTool[]) {
+  return JSON.stringify([
     items.map((item) => [
       item.url,
       item.updated,
@@ -186,25 +190,65 @@ function getCollectionSignature(items: RadarItem[]) {
       item.latest_release_tag,
       item.description,
     ]),
-  );
+    tools.map((tool) => [
+      tool.url,
+      tool.published_at,
+      tool.signals?.updated_at,
+      tool.signals?.latest_update,
+    ]),
+  ]);
 }
 
-export function usePersonalRadar(items: RadarItem[]) {
+function mergeOrderedUpdates(updates: SavedProjectUpdate[]): SavedProjectUpdate[] {
+  return [...updates]
+    .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+    .slice(0, 100);
+}
+
+export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = []) {
   const processedSignature = useRef<string | null>(null);
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const signature = getCollectionSignature(items);
+    const signature = getCollectionSignature(items, tools);
     if (processedSignature.current === signature) return;
     processedSignature.current = signature;
 
     const stored = readStoredProfile() ?? (currentSnapshot.isReady ? currentProfile() : null);
 
     // Non-feed views (such as /tools) hydrate existing profile state without
-    // advancing dashboard visit baselines when items is empty.
+    // advancing dashboard visit baselines when items is empty, while still
+    // detecting updates for watched tools if tools data is provided.
     if (items.length === 0) {
-      const hydrated = stored ?? EMPTY_PROFILE;
-      notify({ ...hydrated, isReady: true, previousVisitAt: stored?.lastVisitAt ?? null });
+      if (!stored) {
+        notify({ ...EMPTY_PROFILE, isReady: true, previousVisitAt: null });
+        return;
+      }
+
+      if (tools.length === 0) {
+        notify({ ...stored, isReady: true, previousVisitAt: stored.lastVisitAt ?? null });
+        return;
+      }
+
+      const currentToolByUrl = new Map(tools.map((tool) => [tool.url, tool]));
+      const updatesMap = new Map(stored.savedProjectUpdates.map((u) => [u.id, u]));
+      for (const savedTool of stored.savedTools) {
+        const currentTool = currentToolByUrl.get(savedTool.url);
+        if (!currentTool) continue;
+        for (const update of detectSavedToolUpdates(savedTool, currentTool)) {
+          if (!updatesMap.has(update.id)) updatesMap.set(update.id, update);
+        }
+      }
+      const nextTools = uniqueByUrl(
+        stored.savedTools.map((tool) => currentToolByUrl.get(tool.url) ?? tool),
+      );
+      const nextProfile: PersonalRadarState = {
+        ...stored,
+        savedTools: nextTools,
+        savedProjectUpdates: mergeOrderedUpdates([...updatesMap.values()]),
+      };
+      persistProfile(nextProfile);
+      notify({ ...nextProfile, isReady: true, previousVisitAt: stored.lastVisitAt ?? null });
       return;
     }
 
@@ -226,14 +270,13 @@ export function usePersonalRadar(items: RadarItem[]) {
     const previouslySeen = new Set(stored.seenItemUrls);
     const alreadyNew = new Map(stored.newItems.map((item) => [item.url, item]));
     const currentByUrl = new Map(items.map((item) => [item.url, item]));
+    const currentToolByUrl = new Map(tools.map((tool) => [tool.url, tool]));
 
     for (const item of items) {
       if (!previouslySeen.has(item.url)) alreadyNew.set(item.url, item);
     }
 
-    // Compare saved project snapshots before replacing them with current metadata.
-    // This is how the watchlist can report changes without treating every star
-    // increase or metadata edit as an important update.
+    // Compare saved project & tool snapshots before replacing them with current metadata.
     const savedProjectUpdates = new Map(
       stored.savedProjectUpdates.map((update) => [update.id, update]),
     );
@@ -246,20 +289,32 @@ export function usePersonalRadar(items: RadarItem[]) {
         }
       }
     }
+    for (const savedTool of stored.savedTools) {
+      const currentTool = currentToolByUrl.get(savedTool.url);
+      if (!currentTool) continue;
+      for (const update of detectSavedToolUpdates(savedTool, currentTool)) {
+        if (!savedProjectUpdates.has(update.id)) {
+          savedProjectUpdates.set(update.id, update);
+        }
+      }
+    }
 
     const savedItems = uniqueByUrl(
       stored.savedItems.map((item) => currentByUrl.get(item.url) ?? item),
     );
+    const savedTools =
+      tools.length > 0
+        ? uniqueByUrl(stored.savedTools.map((tool) => currentToolByUrl.get(tool.url) ?? tool))
+        : stored.savedTools;
     const newItems = uniqueByUrl(
       [...alreadyNew.values()].map((item) => currentByUrl.get(item.url) ?? item),
     );
-    const orderedSavedUpdates = [...savedProjectUpdates.values()]
-      .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
-      .slice(0, 100);
+    const orderedSavedUpdates = mergeOrderedUpdates([...savedProjectUpdates.values()]);
 
     const next: PersonalRadarState = {
       ...stored,
       savedItems,
+      savedTools,
       newItems,
       savedProjectUpdates: orderedSavedUpdates,
       seenItemUrls: [...new Set([...stored.seenItemUrls, ...items.map((item) => item.url)])],
@@ -268,7 +323,7 @@ export function usePersonalRadar(items: RadarItem[]) {
 
     persistProfile(next);
     notify({ ...next, isReady: true, previousVisitAt: stored.lastVisitAt });
-  }, [items]);
+  }, [items, tools]);
 
   const saveInterests = useCallback((interests: RadarInterestId[]) => {
     updateProfile((profile) => ({
@@ -297,9 +352,120 @@ export function usePersonalRadar(items: RadarItem[]) {
       const savedTools = exists
         ? profile.savedTools.filter((saved) => saved.url !== tool.url)
         : [tool, ...profile.savedTools];
-      return { ...profile, savedTools };
+      const savedProjectUpdates = exists
+        ? profile.savedProjectUpdates.filter((update) => update.item.url !== tool.url)
+        : profile.savedProjectUpdates;
+      return { ...profile, savedTools, savedProjectUpdates };
     });
   }, []);
+
+  const applyLiveCheckResults = useCallback(
+    (
+      entries: Array<{ item?: RadarItem; tool?: DiscoveredTool }>,
+      options: { addNew?: boolean } = {},
+    ): { checked: number; alertsAdded: number } => {
+      let alertsAdded = 0;
+      let checked = 0;
+      updateProfile((profile) => {
+        const updatesMap = new Map(profile.savedProjectUpdates.map((u) => [u.id, u]));
+        const savedByUrl = new Map(profile.savedItems.map((item) => [item.url, item]));
+        const toolsByUrl = new Map(profile.savedTools.map((tool) => [tool.url, tool]));
+
+        for (const entry of entries) {
+          if (entry.item) {
+            checked += 1;
+            const existing = savedByUrl.get(entry.item.url);
+            if (existing) {
+              for (const update of detectSavedProjectUpdates(existing, entry.item)) {
+                if (!updatesMap.has(update.id)) {
+                  updatesMap.set(update.id, update);
+                  alertsAdded += 1;
+                }
+              }
+              savedByUrl.set(entry.item.url, entry.item);
+            } else if (options.addNew) {
+              savedByUrl.set(entry.item.url, entry.item);
+            }
+          }
+
+          if (entry.tool) {
+            checked += 1;
+            const existing = toolsByUrl.get(entry.tool.url);
+            if (existing) {
+              for (const update of detectSavedToolUpdates(existing, entry.tool)) {
+                if (!updatesMap.has(update.id)) {
+                  updatesMap.set(update.id, update);
+                  alertsAdded += 1;
+                }
+              }
+              toolsByUrl.set(entry.tool.url, entry.tool);
+            } else if (options.addNew) {
+              toolsByUrl.set(entry.tool.url, entry.tool);
+            }
+          }
+        }
+
+        return {
+          ...profile,
+          savedItems: uniqueByUrl([...savedByUrl.values()]),
+          savedTools: uniqueByUrl([...toolsByUrl.values()]),
+          savedProjectUpdates: mergeOrderedUpdates([...updatesMap.values()]),
+          lastLiveCheckAt: new Date().toISOString(),
+        };
+      });
+      return { checked, alertsAdded };
+    },
+    [],
+  );
+
+  const importWatchlistSnapshot = useCallback(
+    (rawJson: string): { addedRepos: number; addedTools: number } => {
+      const parsed: unknown = JSON.parse(rawJson);
+      if (!parsed || typeof parsed !== "object") {
+        throw new Error("Invalid watchlist backup format.");
+      }
+      const doc = parsed as Record<string, unknown>;
+      const importedItems = Array.isArray(doc.savedItems)
+        ? doc.savedItems.filter(isRadarItem)
+        : [];
+      const importedTools = Array.isArray(doc.savedTools)
+        ? doc.savedTools.filter(isDiscoveredToolItem)
+        : [];
+      if (importedItems.length === 0 && importedTools.length === 0) {
+        throw new Error("No valid tracked repositories or apps found in this file.");
+      }
+
+      const knownInterests = new Set<string>(RADAR_INTERESTS.map((i) => i.id));
+      const importedInterests = Array.isArray(doc.interests)
+        ? doc.interests.filter(
+            (id): id is RadarInterestId => typeof id === "string" && knownInterests.has(id),
+          )
+        : [];
+
+      let addedRepos = 0;
+      let addedTools = 0;
+      updateProfile((profile) => {
+        const existingItemUrls = new Set(profile.savedItems.map((i) => i.url));
+        const existingToolUrls = new Set(profile.savedTools.map((t) => t.url));
+        addedRepos = importedItems.filter((i) => !existingItemUrls.has(i.url)).length;
+        addedTools = importedTools.filter((t) => !existingToolUrls.has(t.url)).length;
+
+        return {
+          ...profile,
+          savedItems: uniqueByUrl([...importedItems, ...profile.savedItems]),
+          savedTools: uniqueByUrl([...importedTools, ...profile.savedTools]),
+          interests:
+            importedInterests.length > 0
+              ? [...new Set([...profile.interests, ...importedInterests])]
+              : profile.interests,
+          preferencesSet: profile.preferencesSet || importedInterests.length > 0,
+        };
+      });
+
+      return { addedRepos, addedTools };
+    },
+    [],
+  );
 
   const markNewItemsReviewed = useCallback(() => {
     updateProfile((profile) => ({ ...profile, newItems: [] }));
@@ -323,6 +489,8 @@ export function usePersonalRadar(items: RadarItem[]) {
     saveInterests,
     toggleSaved,
     toggleSavedTool,
+    applyLiveCheckResults,
+    importWatchlistSnapshot,
     markNewItemsReviewed,
     markSavedUpdateReviewed,
     markSavedUpdatesReviewed,

@@ -9,6 +9,7 @@ import {
   Clock3,
   Github,
   Heart,
+  Mail,
   MessageSquare,
   Rocket,
   Search,
@@ -132,7 +133,7 @@ export function ToolsDirectory({
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState<SortMode>("signal");
-  const { profile, isReady, toggleSavedTool } = usePersonalRadar([]);
+  const { profile, isReady, toggleSavedTool } = usePersonalRadar([], report?.items ?? []);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -581,6 +582,18 @@ export function ToolsDirectory({
           A reachable page or public repository confirms a source exists; it is not a product endorsement,
           security review or quality certification. Check permissions, pricing and documentation before adopting a tool.
         </p>
+
+        <footer className="dashboard-footer">
+          <span>AI Tech Radar — Live Apps &amp; Demos</span>
+          <div className="marketing-footer-links">
+            <a href="mailto:cosmicsoul1998@gmail.com">
+              <Mail size={13} aria-hidden="true" /> cosmicsoul1998@gmail.com
+            </a>
+            <Link href="/">
+              About AI Tech Radar <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+          </div>
+        </footer>
       </div>
     </main>
   );

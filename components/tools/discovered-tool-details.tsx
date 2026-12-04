@@ -13,6 +13,7 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
 import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate } from "@/lib/format";
 import { getCategoryTone } from "@/lib/category-theme";
@@ -23,15 +24,18 @@ const SOURCE_TYPE_LABELS: Record<ToolDiscoverySourceType, string> = {
   hacker_news: "Hacker News Show HN",
   huggingface: "Hugging Face Space",
   product_hunt: "Product Hunt launch",
+  web: "Web app / changelog",
 };
 
 export function DiscoveredToolDetails({
   tool,
   trends = null,
+  radarSlug = null,
   verificationNote,
 }: {
   tool: DiscoveredTool;
   trends?: RadarTrendsReport | null;
+  radarSlug?: string | null;
   verificationNote: string;
 }) {
   const githubUrl =
@@ -106,6 +110,12 @@ export function DiscoveredToolDetails({
                     : "Visit tool website"}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
+            <WatchlistToggleButton tool={tool} />
+            {radarSlug && (
+              <Link className="button-secondary" href={`/tools/${radarSlug}`}>
+                Open-Source Radar profile <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            )}
             {githubUrl && githubUrl !== tool.url && (
               <a className="button-secondary" href={githubUrl} target="_blank" rel="noreferrer">
                 GitHub source <Github size={14} aria-hidden="true" />

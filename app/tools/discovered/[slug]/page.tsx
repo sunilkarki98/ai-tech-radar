@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DiscoveredToolDetails } from "@/components/tools/discovered-tool-details";
 import { getProjectSlug } from "@/lib/project-slug";
-import { getTrendsReport } from "@/lib/radar";
+import { getRadarReport, getTrendsReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 type DiscoveredToolPageProps = {
@@ -34,15 +34,26 @@ export async function generateMetadata({ params }: DiscoveredToolPageProps): Pro
 
 export default async function DiscoveredToolPage({ params }: DiscoveredToolPageProps) {
   const { slug } = await params;
-  const [report, trends] = await Promise.all([getToolsReport(), getTrendsReport()]);
+  const [report, trends, radar] = await Promise.all([
+    getToolsReport(),
+    getTrendsReport(),
+    getRadarReport(),
+  ]);
   const tool = report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
 
   if (!tool) notFound();
+
+  const repoUrls = new Set<string>(
+    [tool.url, ...(tool.source_urls ?? [])].map((entry) => entry.toLowerCase().replace(/\.git$/i, "")),
+  );
+  const matchedRadarItem =
+    radar?.items.find((entry) => repoUrls.has(entry.url.toLowerCase().replace(/\.git$/i, ""))) ?? null;
 
   return (
     <DiscoveredToolDetails
       tool={tool}
       trends={trends}
+      radarSlug={matchedRadarItem ? getProjectSlug(matchedRadarItem.title) : null}
       verificationNote={
         report?.verification_note ??
         "Verification confirms the public source was reachable; it is not an endorsement or security review."

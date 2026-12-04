@@ -1,19 +1,23 @@
 {
- "url": "http://localhost:3100/dashboard?view=saved",
- "at": "2026-12-03T12:33:11.697Z",
+ "url": "http://localhost:3100/",
+ "at": "2026-12-04T11:39:59.925Z",
  "allow": [],
  "viewports": [
   {
    "width": 1440,
    "height": 900,
    "load": "load",
-   "screens": 1,
+   "screens": 5,
    "filled": [
-    0.38
+    0.41,
+    0.52,
+    0.61,
+    0.58,
+    0.56
    ],
    "motion": {
-    "elements": 0,
-    "css": 0,
+    "elements": 2,
+    "css": 2,
     "transitions": 0,
     "scripted": 0,
     "videos": 0,
@@ -25,64 +29,170 @@
      "h": 900
     },
     "page": {
-     "height": 900,
-     "screens": 1,
-     "words": 137,
+     "height": 4156,
+     "screens": 4.6,
+     "words": 1229,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 12,
-     "sections": 3,
+     "svg": 80,
+     "sections": 9,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
-     "uiFragments": 0,
+     "uiFragments": 1,
      "uiAbuse": false,
      "realPictures": 0,
      "videoCount": 0,
-     "uiPictures": 0,
+     "uiPictures": 1,
      "pictureSamples": [],
      "blendText": 0,
-     "sideScrollers": 0,
+     "sideScrollers": 2,
      "brokenImages": [],
      "emoji": [],
      "videosNoPoster": 0
     },
     "hero": {
-     "text": "Open-Source Radar",
-     "words": 2,
-     "chars": 17,
-     "lines": 1,
-     "size": 26,
-     "vw": 1.8,
+     "text": "Track AI tools, GitHub releases, and updates built for your role.",
+     "words": 11,
+     "chars": 65,
+     "lines": 3,
+     "size": 56,
+     "vw": 3.9,
      "font": "Inter",
-     "weight": 700,
-     "tracking": -0.03,
-     "leading": 1.2,
+     "weight": 760,
+     "tracking": -0.045,
+     "leading": 1.06,
      "upper": false,
      "italic": false,
      "mono": false,
      "align": "left",
      "position": "left",
-     "widthRatio": 0.24,
-     "top": 94,
+     "widthRatio": 0.39,
+     "top": 211,
      "tag": "h1",
      "kind": "heading"
     },
     "h1": {
-     "text": "Open-Source Radar",
-     "words": 2,
-     "lines": 1,
-     "size": 26,
+     "text": "Track AI tools, GitHub releases, and updates built for your role.",
+     "words": 11,
+     "lines": 3,
+     "size": 56,
      "font": "Inter"
     },
-    "headings": [],
+    "headings": [
+     {
+      "text": "Track AI tools, GitHub releases, and updates built for your role.",
+      "words": 11,
+      "chars": 65,
+      "lines": 3,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Inter",
+      "weight": 760,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 211,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "One radar, six ways to use it.",
+      "words": 7,
+      "chars": 30,
+      "lines": 1,
+      "size": 38,
+      "vw": 2.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 1781,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Discover, check, decide.",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 38,
+      "vw": 2.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.29,
+      "top": 2795,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Built from public information.",
+      "words": 4,
+      "chars": 30,
+      "lines": 1,
+      "size": 38,
+      "vw": 2.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 3277,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "See what is worth exploring today.",
+      "words": 6,
+      "chars": 34,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 3866,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
     "headingSummary": {
-     "count": 0,
-     "maxLines": 0,
-     "over2Lines": 0,
+     "count": 5,
+     "maxLines": 3,
+     "over2Lines": 1,
      "statements": 0,
      "centered": 0,
-     "medianWords": null,
+     "medianWords": 6,
      "mixedFontHeadings": 0
     },
     "type": {
@@ -95,29 +205,35 @@
      ],
      "familyCount": 1,
      "sizes": [
+      12,
       13,
       14,
       15,
       16,
       17,
-      26
+      18,
+      20,
+      24,
+      32,
+      38,
+      56
      ],
-     "sizeCount": 6,
+     "sizeCount": 12,
      "notLoaded": [],
      "body": {
       "font": "Inter",
-      "size": 13,
+      "size": 13.5,
       "leading": 1.6,
       "weight": 400,
       "tracking": 0,
-      "contrast": 16.7
+      "contrast": null
      },
-     "measureChars": 88,
+     "measureChars": 50,
      "max": {
-      "size": 26,
-      "vw": 1.8,
+      "size": 56,
+      "vw": 3.9,
       "font": "Inter",
-      "text": "Open-Source Radar"
+      "text": "Track AI tools, GitHub releases, and upd"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -126,11 +242,22 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0,
-     "centerShare": 0.08,
-     "smallText": 0
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 5
     },
-    "eyebrows": [],
+    "eyebrows": [
+     {
+      "text": "Edition Dec 4, 2026",
+      "above": "Track AI tools, GitHub releases, and upd",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 178
+     }
+    ],
     "numbered": [],
     "color": {
      "bodyBg": "#f6f7f5",
@@ -140,84 +267,122 @@
       "l": 0.96
      },
      "dark": false,
-     "sectionBgs": [],
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 2751,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
      "textColors": [
       {
        "color": "#16201b",
-       "share": 0.59
+       "share": 0.35
       },
       {
        "color": "#29362f",
-       "share": 0.27
+       "share": 0.22
+      },
+      {
+       "color": "#c8d8cf",
+       "share": 0.19
       },
       {
        "color": "#1f5c40",
-       "share": 0.06
-      },
-      {
-       "color": "#16442f",
-       "share": 0.06
+       "share": 0.08
       },
       {
        "color": "#ffffff",
-       "share": 0.03
+       "share": 0.05
       }
      ],
      "button": {
-      "bg": "#eaf3ed",
+      "bg": "#1f5c40",
       "hsl": {
-       "h": 140,
-       "s": 0.27,
-       "l": 0.94
+       "h": 152,
+       "s": 0.5,
+       "l": 0.24
       },
-      "fg": "#16442f"
+      "fg": "#ffffff"
      },
      "lowContrast": []
     },
     "buttons": {
-     "count": 4,
-     "inHero": 4,
+     "count": 24,
+     "inHero": 6,
      "radius": 6,
-     "height": 34,
+     "height": 31,
      "withShadow": 0,
      "withGradient": 0,
      "mono": 0,
      "upper": 0,
      "heroLabels": [
       "Skip to main content",
-      "Open-Source Radar",
-      "Personalize For you",
-      "Browse Discover"
+      "Overview",
+      "Live Apps & Demos",
+      "Open developer feed",
+      "Track tools I use"
      ]
     },
     "surfaces": {
      "shadowStatic": 0,
-     "shadowOverlay": 0,
+     "shadowOverlay": 1,
      "shadowSamples": [],
      "gradients": 0,
-     "scrims": 0,
+     "scrims": 1,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 3,
+     "hairlines": 26,
      "hairlineSamples": [
-      "header.site-header 1360px",
-      "div.workspace-tabs-row 1360px",
-      "footer.dashboard-footer 1360px"
+      "div.hero-role-dispatch 569px",
+      "div.hero-role-tabs 569px",
+      "article.trending-carousel-card 286px",
+      "div.trending-carousel-card-footer 256px",
+      "article.trending-carousel-card 286px"
      ],
-     "outlinedBoxes": 2,
+     "outlinedBoxes": 8,
      "dashed": 0,
      "blurred": 0,
-     "roundedBoxes": 1,
+     "roundedBoxes": 31,
      "boxRadius": 10,
      "squareMedia": 0,
      "roundedMedia": 0,
      "mediaRadius": 0,
      "textShadow": 0,
-     "cardRows": []
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1559
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 939
+      },
+      {
+       "count": 6,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1915
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3385
+      }
+     ]
     },
     "heroMedia": [],
     "nav": {
-     "links": 5,
+     "links": 6,
      "fixed": false,
      "height": 72,
      "floatingPill": false,
@@ -230,25 +395,29 @@
      "w": 1440,
      "h": 900
     },
-    "pageH": 900,
+    "pageH": 4156,
     "margins": {
-     "left": 40,
-     "right": 58
+     "left": 150,
+     "right": 154
     },
     "sections": [
      {
-      "sel": "section#discoveries.workspace-section",
+      "sel": "section.landing-hero",
       "tag": "section",
-      "top": 224,
-      "height": 244,
-      "words": 45,
+      "top": 72,
+      "height": 731,
+      "words": 165,
       "media": 0,
-      "middle": 0,
-      "heading": null,
-      "left": 59,
-      "right": 57,
-      "textLeft": 59,
-      "textRight": 59,
+      "middle": 72,
+      "heading": {
+       "text": "Track AI tools, GitHub releases, and updates built",
+       "size": 56,
+       "tag": "h1"
+      },
+      "left": 150,
+      "right": 152,
+      "textLeft": 150,
+      "textRight": 154,
       "fullBleed": false,
       "footer": false,
       "hero": true,
@@ -256,22 +425,160 @@
       "pinned": false
      },
      {
-      "sel": "section.score-explanation",
+      "sel": "section#trending-apps.trending-carousel-section.is-variant-a",
       "tag": "section",
-      "top": 482,
-      "height": 125,
-      "words": 44,
+      "top": 825,
+      "height": 340,
+      "words": 120,
       "media": 0,
-      "middle": 456,
+      "middle": 25,
       "heading": {
-       "text": "Radar signal: a sorting hint, not a quality rating",
-       "size": 17,
+       "text": "Trending AI tools & live demos",
+       "size": 24,
        "tag": "h2"
       },
-      "left": 61,
-      "right": 96,
-      "textLeft": 61,
-      "textRight": 96,
+      "left": 150,
+      "right": 150,
+      "textLeft": 150,
+      "textRight": 150,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#trending-repos.trending-carousel-section.is-variant-",
+      "tag": "section",
+      "top": 1203,
+      "height": 318,
+      "words": 222,
+      "media": 0,
+      "middle": 46,
+      "heading": {
+       "text": "New & trending open-source projects",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 150,
+      "right": 150,
+      "textLeft": 150,
+      "textRight": 150,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#who-its-for.audience-section",
+      "tag": "section",
+      "top": 1669,
+      "height": 970,
+      "words": 198,
+      "media": 0,
+      "middle": 13,
+      "heading": {
+       "text": "One radar, six ways to use it.",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 150,
+      "right": 199,
+      "textLeft": 150,
+      "textRight": 199,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how-it-works.process-section",
+      "tag": "section",
+      "top": 2751,
+      "height": 414,
+      "words": 107,
+      "media": 0,
+      "middle": 90,
+      "heading": {
+       "text": "Discover, check, decide.",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 194,
+      "right": 201,
+      "textLeft": 194,
+      "textRight": 201,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.sources-section",
+      "tag": "section",
+      "top": 3165,
+      "height": 382,
+      "words": 73,
+      "media": 0,
+      "middle": 69,
+      "heading": {
+       "text": "Built from public information.",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 150,
+      "right": 215,
+      "textLeft": 150,
+      "textRight": 215,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.honesty-section",
+      "tag": "section",
+      "top": 3619,
+      "height": 145,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A signal is not a recommendation.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 232,
+      "right": 203,
+      "textLeft": 232,
+      "textRight": 203,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.final-cta",
+      "tag": "section",
+      "top": 3820,
+      "height": 200,
+      "words": 27,
+      "media": 0,
+      "middle": 94,
+      "heading": {
+       "text": "See what is worth exploring today.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 186,
+      "right": 404,
+      "textLeft": 186,
+      "textRight": 404,
       "fullBleed": false,
       "footer": true,
       "hero": false,
@@ -282,34 +589,74 @@
     "gaps": [],
     "h1s": [
      {
-      "text": "Open-Source Radar",
-      "size": 26,
-      "top": 94,
+      "text": "Track AI tools, GitHub releases, and updates built for your role.",
+      "size": 56,
+      "top": 211,
       "firstScreen": true
      }
     ],
     "edgeText": [],
     "edges": [
      {
-      "x": 61,
+      "x": 150,
+      "n": 10
+     },
+     {
+      "x": 174,
+      "n": 8
+     },
+     {
+      "x": 466,
+      "n": 6
+     },
+     {
+      "x": 186,
+      "n": 4
+     },
+     {
+      "x": 938,
+      "n": 3
+     },
+     {
+      "x": 197,
       "n": 2
      },
      {
-      "x": 40,
+      "x": 232,
+      "n": 2
+     },
+     {
+      "x": 561,
+      "n": 2
+     },
+     {
+      "x": 495,
+      "n": 1
+     },
+     {
+      "x": 535,
+      "n": 1
+     },
+     {
+      "x": 736,
+      "n": 1
+     },
+     {
+      "x": 793,
       "n": 1
      }
     ],
-    "leftBlocks": 3,
-    "bodySize": 13,
+    "leftBlocks": 42,
+    "bodySize": 16,
     "stage": false,
     "explains": false,
     "slivers": [],
-    "voidShare": 0.21,
+    "voidShare": 0.1,
     "voidBox": {
-     "x": 300,
-     "y": 600,
-     "w": 900,
-     "h": 300
+     "x": 360,
+     "y": 720,
+     "w": 1080,
+     "h": 120
     }
    },
    "app": null,
@@ -319,13 +666,18 @@
    "width": 768,
    "height": 1024,
    "load": "load",
-   "screens": 1,
+   "screens": 6,
    "filled": [
-    0.59
+    0.52,
+    0.51,
+    0.73,
+    0.79,
+    0.66,
+    0.64
    ],
    "motion": {
-    "elements": 0,
-    "css": 0,
+    "elements": 2,
+    "css": 2,
     "transitions": 0,
     "scripted": 0,
     "videos": 0,
@@ -337,64 +689,149 @@
      "h": 1024
     },
     "page": {
-     "height": 1024,
-     "screens": 1,
-     "words": 143,
+     "height": 5662,
+     "screens": 5.5,
+     "words": 1229,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 12,
-     "sections": 3,
+     "svg": 80,
+     "sections": 9,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
-     "uiFragments": 0,
+     "uiFragments": 1,
      "uiAbuse": false,
      "realPictures": 0,
      "videoCount": 0,
-     "uiPictures": 0,
+     "uiPictures": 1,
      "pictureSamples": [],
      "blendText": 0,
-     "sideScrollers": 0,
+     "sideScrollers": 2,
      "brokenImages": [],
      "emoji": [],
      "videosNoPoster": 0
     },
     "hero": {
-     "text": "Open-Source Radar",
-     "words": 2,
-     "chars": 17,
-     "lines": 1,
-     "size": 22,
-     "vw": 2.9,
+     "text": "Track AI tools, GitHub releases, and updates built for your role.",
+     "words": 11,
+     "chars": 65,
+     "lines": 2,
+     "size": 38,
+     "vw": 4.9,
      "font": "Inter",
-     "weight": 700,
-     "tracking": -0.03,
-     "leading": 1.2,
+     "weight": 760,
+     "tracking": -0.045,
+     "leading": 1.06,
      "upper": false,
      "italic": false,
      "mono": false,
      "align": "left",
      "position": "left",
-     "widthRatio": 0.66,
-     "top": 88,
+     "widthRatio": 0.73,
+     "top": 186,
      "tag": "h1",
      "kind": "heading"
     },
     "h1": {
-     "text": "Open-Source Radar",
-     "words": 2,
-     "lines": 1,
-     "size": 22,
+     "text": "Track AI tools, GitHub releases, and updates built for your role.",
+     "words": 11,
+     "lines": 2,
+     "size": 38,
      "font": "Inter"
     },
-    "headings": [],
+    "headings": [
+     {
+      "text": "Track AI tools, GitHub releases, and updates built for your role.",
+      "words": 11,
+      "chars": 65,
+      "lines": 2,
+      "size": 38,
+      "vw": 4.9,
+      "font": "Inter",
+      "weight": 760,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.73,
+      "top": 186,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "One radar, six ways to use it.",
+      "words": 7,
+      "chars": 30,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 2317,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Discover, check, decide.",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 3845,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Built from public information.",
+      "words": 4,
+      "chars": 30,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 4483,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
     "headingSummary": {
-     "count": 0,
-     "maxLines": 0,
+     "count": 4,
+     "maxLines": 2,
      "over2Lines": 0,
      "statements": 0,
      "centered": 0,
-     "medianWords": null,
+     "medianWords": 4,
      "mixedFontHeadings": 0
     },
     "type": {
@@ -407,29 +844,34 @@
      ],
      "familyCount": 1,
      "sizes": [
+      12,
       13,
       14,
       15,
       16,
       17,
-      22
+      18,
+      20,
+      24,
+      28,
+      38
      ],
-     "sizeCount": 6,
+     "sizeCount": 11,
      "notLoaded": [],
      "body": {
       "font": "Inter",
-      "size": 13,
+      "size": 13.5,
       "leading": 1.6,
       "weight": 400,
       "tracking": 0,
-      "contrast": 16.7
+      "contrast": null
      },
-     "measureChars": 56,
+     "measureChars": 50,
      "max": {
-      "size": 22,
-      "vw": 2.9,
+      "size": 38,
+      "vw": 4.9,
       "font": "Inter",
-      "text": "Open-Source Radar"
+      "text": "Track AI tools, GitHub releases, and upd"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -438,11 +880,22 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0,
-     "centerShare": 0.08,
-     "smallText": 0
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 5
     },
-    "eyebrows": [],
+    "eyebrows": [
+     {
+      "text": "Edition Dec 4, 2026",
+      "above": "Track AI tools, GitHub releases, and upd",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 153
+     }
+    ],
     "numbered": [],
     "color": {
      "bodyBg": "#f6f7f5",
@@ -452,86 +905,106 @@
       "l": 0.96
      },
      "dark": false,
-     "sectionBgs": [],
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 3817,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
      "textColors": [
       {
        "color": "#16201b",
-       "share": 0.6
+       "share": 0.35
       },
       {
        "color": "#29362f",
-       "share": 0.26
+       "share": 0.22
+      },
+      {
+       "color": "#c8d8cf",
+       "share": 0.19
       },
       {
        "color": "#1f5c40",
-       "share": 0.06
-      },
-      {
-       "color": "#16442f",
-       "share": 0.05
+       "share": 0.08
       },
       {
        "color": "#ffffff",
-       "share": 0.03
+       "share": 0.05
       }
      ],
      "button": {
-      "bg": "#eaf3ed",
+      "bg": "#1f5c40",
       "hsl": {
-       "h": 140,
-       "s": 0.27,
-       "l": 0.94
+       "h": 152,
+       "s": 0.5,
+       "l": 0.24
       },
-      "fg": "#16442f"
+      "fg": "#ffffff"
      },
      "lowContrast": []
     },
     "buttons": {
-     "count": 4,
-     "inHero": 4,
+     "count": 24,
+     "inHero": 6,
      "radius": 6,
-     "height": 34,
+     "height": 31,
      "withShadow": 0,
      "withGradient": 0,
      "mono": 0,
      "upper": 0,
      "heroLabels": [
       "Skip to main content",
-      "Open-Source Radar",
-      "Personalize For you",
-      "Browse Discover"
+      "Overview",
+      "Live Apps & Demos",
+      "Open developer feed",
+      "Track tools I use"
      ]
     },
     "surfaces": {
      "shadowStatic": 0,
-     "shadowOverlay": 0,
+     "shadowOverlay": 1,
      "shadowSamples": [],
      "gradients": 0,
-     "scrims": 0,
+     "scrims": 1,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 3,
+     "hairlines": 26,
      "hairlineSamples": [
-      "header.site-header 720px",
-      "div.workspace-tabs-row 720px",
-      "footer.dashboard-footer 720px"
+      "div.hero-role-dispatch 720px",
+      "div.hero-role-tabs 720px",
+      "article.trending-carousel-card 286px",
+      "div.trending-carousel-card-footer 256px",
+      "article.trending-carousel-card 286px"
      ],
-     "outlinedBoxes": 3,
+     "outlinedBoxes": 8,
      "dashed": 0,
      "blurred": 0,
-     "roundedBoxes": 2,
+     "roundedBoxes": 31,
      "boxRadius": 10,
      "squareMedia": 0,
      "roundedMedia": 0,
      "mediaRadius": 0,
      "textShadow": 0,
-     "cardRows": []
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1386
+      }
+     ]
     },
     "heroMedia": [],
     "nav": {
-     "links": 5,
+     "links": 6,
      "fixed": false,
-     "height": 72,
+     "height": 105,
      "floatingPill": false,
      "blur": false
     },
@@ -542,25 +1015,29 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 1024,
+    "pageH": 5662,
     "margins": {
      "left": 24,
-     "right": 42
+     "right": 28
     },
     "sections": [
      {
-      "sel": "section#discoveries.workspace-section",
+      "sel": "section.landing-hero",
       "tag": "section",
-      "top": 265,
-      "height": 291,
-      "words": 45,
+      "top": 105,
+      "height": 1108,
+      "words": 165,
       "media": 0,
       "middle": 0,
-      "heading": null,
-      "left": 43,
-      "right": 41,
-      "textLeft": 43,
-      "textRight": 54,
+      "heading": {
+       "text": "Track AI tools, GitHub releases, and updates built",
+       "size": 38,
+       "tag": "h1"
+      },
+      "left": 24,
+      "right": 26,
+      "textLeft": 24,
+      "textRight": 28,
       "fullBleed": false,
       "footer": false,
       "hero": true,
@@ -568,22 +1045,179 @@
       "pinned": false
      },
      {
-      "sel": "section.score-explanation",
+      "sel": "section#trending-apps.trending-carousel-section.is-variant-a",
       "tag": "section",
-      "top": 571,
-      "height": 150,
-      "words": 44,
+      "top": 1235,
+      "height": 377,
+      "words": 99,
       "media": 0,
-      "middle": 49,
+      "middle": 0,
       "heading": {
-       "text": "Radar signal: a sorting hint, not a quality rating",
-       "size": 17,
+       "text": "Trending AI tools & live demos",
+       "size": 20,
        "tag": "h2"
       },
-      "left": 45,
-      "right": 80,
-      "textLeft": 45,
-      "textRight": 80,
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#trending-repos.trending-carousel-section.is-variant-",
+      "tag": "section",
+      "top": 1650,
+      "height": 356,
+      "words": 126,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "New & trending open-source projects",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 34,
+      "textLeft": 24,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.purpose-strip",
+      "tag": "section",
+      "top": 2044,
+      "height": 162,
+      "words": 31,
+      "media": 0,
+      "middle": 38,
+      "heading": null,
+      "left": 56,
+      "right": 63,
+      "textLeft": 56,
+      "textRight": 63,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#who-its-for.audience-section",
+      "tag": "section",
+      "top": 2205,
+      "height": 1500,
+      "words": 198,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "One radar, six ways to use it.",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 66,
+      "textLeft": 24,
+      "textRight": 66,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how-it-works.process-section",
+      "tag": "section",
+      "top": 3817,
+      "height": 554,
+      "words": 107,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Discover, check, decide.",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 52,
+      "right": 62,
+      "textLeft": 52,
+      "textRight": 62,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.sources-section",
+      "tag": "section",
+      "top": 4371,
+      "height": 657,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Built from public information.",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 74,
+      "textLeft": 24,
+      "textRight": 74,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.honesty-section",
+      "tag": "section",
+      "top": 5099,
+      "height": 171,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A signal is not a recommendation.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 106,
+      "right": 58,
+      "textLeft": 106,
+      "textRight": 58,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.final-cta",
+      "tag": "section",
+      "top": 5326,
+      "height": 200,
+      "words": 27,
+      "media": 0,
+      "middle": 56,
+      "heading": {
+       "text": "See what is worth exploring today.",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 60,
+      "right": 128,
+      "textLeft": 60,
+      "textRight": 128,
       "fullBleed": false,
       "footer": true,
       "hero": false,
@@ -594,25 +1228,49 @@
     "gaps": [],
     "h1s": [
      {
-      "text": "Open-Source Radar",
-      "size": 22,
-      "top": 88,
+      "text": "Track AI tools, GitHub releases, and updates built for your role.",
+      "size": 38,
+      "top": 186,
       "firstScreen": true
      }
     ],
     "edgeText": [],
     "edges": [
      {
-      "x": 45,
-      "n": 2
+      "x": 48,
+      "n": 20
      },
      {
       "x": 24,
+      "n": 10
+     },
+     {
+      "x": 60,
+      "n": 2
+     },
+     {
+      "x": 71,
+      "n": 2
+     },
+     {
+      "x": 106,
+      "n": 2
+     },
+     {
+      "x": 400,
+      "n": 2
+     },
+     {
+      "x": 369,
+      "n": 1
+     },
+     {
+      "x": 667,
       "n": 1
      }
     ],
-    "leftBlocks": 3,
-    "bodySize": 13,
+    "leftBlocks": 40,
+    "bodySize": 16,
     "stage": false,
     "explains": false,
     "slivers": [],
@@ -626,14 +1284,21 @@
    "width": 390,
    "height": 844,
    "load": "load",
-   "screens": 2,
+   "screens": 9,
    "filled": [
-    0.68,
+    0.35,
+    0.62,
+    0.7,
+    0.73,
+    0.92,
+    0.86,
+    0.72,
+    0.79,
     0.74
    ],
    "motion": {
-    "elements": 0,
-    "css": 0,
+    "elements": 2,
+    "css": 2,
     "transitions": 0,
     "scripted": 0,
     "videos": 0,
@@ -645,86 +1310,191 @@
      "h": 844
     },
     "page": {
-     "height": 1241,
-     "screens": 1.5,
-     "words": 141,
+     "height": 7063,
+     "screens": 8.4,
+     "words": 1227,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 12,
-     "sections": 3,
+     "svg": 80,
+     "sections": 9,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
-     "uiFragments": 0,
+     "uiFragments": 1,
      "uiAbuse": false,
      "realPictures": 0,
      "videoCount": 0,
-     "uiPictures": 0,
+     "uiPictures": 1,
      "pictureSamples": [],
      "blendText": 0,
-     "sideScrollers": 1,
+     "sideScrollers": 2,
      "brokenImages": [],
      "emoji": [],
      "videosNoPoster": 0
     },
     "hero": {
-     "text": "Open-Source Radar",
-     "words": 2,
-     "chars": 17,
-     "lines": 1,
-     "size": 22,
-     "vw": 5.6,
+     "text": "Track AI tools, GitHub releases, and updates built for your role.",
+     "words": 11,
+     "chars": 65,
+     "lines": 4,
+     "size": 37.1,
+     "vw": 9.5,
      "font": "Inter",
-     "weight": 700,
-     "tracking": -0.03,
-     "leading": 1.2,
+     "weight": 760,
+     "tracking": -0.045,
+     "leading": 1.06,
      "upper": false,
      "italic": false,
      "mono": false,
      "align": "left",
      "position": "center",
      "widthRatio": 0.92,
-     "top": 123,
+     "top": 229,
      "tag": "h1",
      "kind": "heading"
     },
     "h1": {
-     "text": "Open-Source Radar",
-     "words": 2,
-     "lines": 1,
-     "size": 22,
+     "text": "Track AI tools, GitHub releases, and updates built for your role.",
+     "words": 11,
+     "lines": 4,
+     "size": 37.1,
      "font": "Inter"
     },
     "headings": [
      {
-      "text": "Open-Source Radar",
-      "words": 2,
-      "chars": 17,
-      "lines": 1,
-      "size": 22,
-      "vw": 5.6,
+      "text": "Track AI tools, GitHub releases, and updates built for your role.",
+      "words": 11,
+      "chars": 65,
+      "lines": 4,
+      "size": 37.1,
+      "vw": 9.5,
       "font": "Inter",
-      "weight": 700,
-      "tracking": -0.03,
-      "leading": 1.2,
+      "weight": 760,
+      "tracking": -0.045,
+      "leading": 1.06,
       "upper": false,
       "italic": false,
       "mono": false,
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 123,
+      "top": 229,
       "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Trending today",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Inter",
+      "weight": 760,
+      "tracking": -0.03,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.61,
+      "top": 906,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "One radar, six ways to use it.",
+      "words": 7,
+      "chars": 30,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2782,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Discover, check, decide.",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 4529,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Built from public information.",
+      "words": 4,
+      "chars": 30,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 5389,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "See what is worth exploring today.",
+      "words": 6,
+      "chars": 34,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 6500,
+      "tag": "h2",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 1,
-     "maxLines": 1,
-     "over2Lines": 0,
+     "count": 6,
+     "maxLines": 4,
+     "over2Lines": 1,
      "statements": 0,
      "centered": 0,
-     "medianWords": null,
+     "medianWords": 4,
      "mixedFontHeadings": 0
     },
     "type": {
@@ -737,29 +1507,34 @@
      ],
      "familyCount": 1,
      "sizes": [
+      12,
       13,
       14,
       15,
       16,
       17,
-      22
+      18,
+      20,
+      24,
+      28,
+      37
      ],
-     "sizeCount": 6,
+     "sizeCount": 11,
      "notLoaded": [],
      "body": {
       "font": "Inter",
-      "size": 13,
+      "size": 13.5,
       "leading": 1.6,
       "weight": 400,
       "tracking": 0,
-      "contrast": 16.7
+      "contrast": null
      },
-     "measureChars": 41,
+     "measureChars": 50,
      "max": {
-      "size": 22,
-      "vw": 5.6,
+      "size": 37.1,
+      "vw": 9.5,
       "font": "Inter",
-      "text": "Open-Source Radar"
+      "text": "Track AI tools, GitHub releases, and upd"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -768,11 +1543,22 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0,
-     "centerShare": 0.08,
-     "smallText": 0
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 5
     },
-    "eyebrows": [],
+    "eyebrows": [
+     {
+      "text": "237 repos & papers",
+      "above": "Track AI tools, GitHub releases, and upd",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 195
+     }
+    ],
     "numbered": [],
     "color": {
      "bodyBg": "#f6f7f5",
@@ -785,93 +1571,120 @@
      "sectionBgs": [
       {
        "color": "#ffffff",
-       "top": 747,
+       "top": 4505,
        "hsl": {
         "h": 0,
         "s": 0,
         "l": 1
+       }
+      },
+      {
+       "color": "#eaf3ed",
+       "top": 6140,
+       "hsl": {
+        "h": 140,
+        "s": 0.27,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#16442f",
+       "top": 6476,
+       "hsl": {
+        "h": 153,
+        "s": 0.51,
+        "l": 0.18
        }
       }
      ],
      "textColors": [
       {
        "color": "#16201b",
-       "share": 0.61
+       "share": 0.35
       },
       {
        "color": "#29362f",
-       "share": 0.25
+       "share": 0.22
+      },
+      {
+       "color": "#c8d8cf",
+       "share": 0.19
       },
       {
        "color": "#1f5c40",
-       "share": 0.06
-      },
-      {
-       "color": "#16442f",
-       "share": 0.05
+       "share": 0.08
       },
       {
        "color": "#ffffff",
-       "share": 0.03
+       "share": 0.05
       }
      ],
      "button": {
-      "bg": "#eaf3ed",
+      "bg": "#1f5c40",
       "hsl": {
-       "h": 140,
-       "s": 0.27,
-       "l": 0.94
+       "h": 152,
+       "s": 0.5,
+       "l": 0.24
       },
-      "fg": "#16442f"
+      "fg": "#ffffff"
      },
      "lowContrast": []
     },
     "buttons": {
-     "count": 4,
+     "count": 23,
      "inHero": 4,
      "radius": 6,
-     "height": 34,
+     "height": 31,
      "withShadow": 0,
      "withGradient": 0,
      "mono": 0,
      "upper": 0,
      "heroLabels": [
       "Skip to main content",
-      "Open-Source Radar",
-      "Personalize For you",
-      "Browse Discover"
+      "Live Apps & Demos",
+      "Open developer feed",
+      "Track tools I use"
      ]
     },
     "surfaces": {
      "shadowStatic": 0,
-     "shadowOverlay": 0,
+     "shadowOverlay": 1,
      "shadowSamples": [],
      "gradients": 0,
-     "scrims": 0,
+     "scrims": 1,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 3,
+     "hairlines": 26,
      "hairlineSamples": [
-      "header.site-header 358px",
-      "div.workspace-tabs-row 358px",
-      "footer.dashboard-footer 358px"
+      "div.hero-role-dispatch 358px",
+      "div.hero-role-tabs 358px",
+      "article.trending-carousel-card 286px",
+      "div.trending-carousel-card-footer 256px",
+      "article.trending-carousel-card 286px"
      ],
-     "outlinedBoxes": 3,
+     "outlinedBoxes": 8,
      "dashed": 0,
      "blurred": 0,
-     "roundedBoxes": 2,
+     "roundedBoxes": 31,
      "boxRadius": 10,
      "squareMedia": 0,
      "roundedMedia": 0,
      "mediaRadius": 0,
      "textShadow": 0,
-     "cardRows": []
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1825
+      }
+     ]
     },
     "heroMedia": [],
     "nav": {
-     "links": 4,
+     "links": 5,
      "fixed": false,
-     "height": 91,
+     "height": 133,
      "floatingPill": false,
      "blur": false
     },
@@ -882,25 +1695,25 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 1241,
+    "pageH": 7063,
     "margins": {
      "left": 16,
-     "right": 18
+     "right": 16
     },
     "sections": [
      {
-      "sel": "section#discoveries.workspace-section",
-      "tag": "section",
-      "top": 336,
-      "height": 397,
-      "words": 45,
+      "sel": "header.site-header",
+      "tag": "header",
+      "top": 0,
+      "height": 133,
+      "words": 10,
       "media": 0,
-      "middle": 0,
+      "middle": 46,
       "heading": null,
-      "left": 35,
-      "right": 33,
-      "textLeft": 35,
-      "textRight": 46,
+      "left": 24,
+      "right": 59,
+      "textLeft": 24,
+      "textRight": 59,
       "fullBleed": false,
       "footer": false,
       "hero": true,
@@ -908,22 +1721,374 @@
       "pinned": false
      },
      {
-      "sel": "section.score-explanation",
-      "tag": "section",
-      "top": 747,
-      "height": 306,
-      "words": 44,
+      "sel": "div.landing-hero-copy",
+      "tag": "div",
+      "top": 169,
+      "height": 709,
+      "words": 82,
       "media": 0,
       "middle": 0,
       "heading": {
-       "text": "Radar signal: a sorting hint, not a quality rating",
-       "size": 17,
+       "text": "Track AI tools, GitHub releases, and updates built",
+       "size": 37,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 33,
+      "textLeft": 16,
+      "textRight": 33,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.hero-preview-stack",
+      "tag": "div",
+      "top": 906,
+      "height": 669,
+      "words": 81,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 18,
+      "right": 43,
+      "textLeft": 18,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#trending-apps.trending-carousel-section.is-variant-a",
+      "tag": "section",
+      "top": 1633,
+      "height": 418,
+      "words": 64,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Trending AI tools & live demos",
+       "size": 20,
        "tag": "h2"
       },
-      "left": 37,
-      "right": 39,
-      "textLeft": 37,
-      "textRight": 39,
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#trending-repos.trending-carousel-section.is-variant-",
+      "tag": "section",
+      "top": 2073,
+      "height": 376,
+      "words": 119,
+      "media": 0,
+      "middle": 3,
+      "heading": {
+       "text": "New & trending open-source projects",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.purpose-strip",
+      "tag": "section",
+      "top": 2469,
+      "height": 241,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 38,
+      "right": 46,
+      "textLeft": 38,
+      "textRight": 46,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.section-heading",
+      "tag": "div",
+      "top": 2782,
+      "height": 154,
+      "words": 18,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 28,
+      "textLeft": 16,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.audience-row",
+      "tag": "article",
+      "top": 2963,
+      "height": 252,
+      "words": 30,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Developers",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 44,
+      "right": 46,
+      "textLeft": 44,
+      "textRight": 46,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.audience-row",
+      "tag": "article",
+      "top": 3227,
+      "height": 252,
+      "words": 30,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Startup founders",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 44,
+      "right": 60,
+      "textLeft": 44,
+      "textRight": 60,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.audience-row",
+      "tag": "article",
+      "top": 3491,
+      "height": 226,
+      "words": 26,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Technology creators",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 44,
+      "right": 80,
+      "textLeft": 44,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.audience-row",
+      "tag": "article",
+      "top": 3729,
+      "height": 226,
+      "words": 30,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Researchers",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 44,
+      "right": 47,
+      "textLeft": 44,
+      "textRight": 47,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.audience-row",
+      "tag": "article",
+      "top": 3968,
+      "height": 226,
+      "words": 27,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "UI/UX designers",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 44,
+      "right": 53,
+      "textLeft": 44,
+      "textRight": 53,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.audience-row",
+      "tag": "article",
+      "top": 4206,
+      "height": 226,
+      "words": 30,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Marketers",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 44,
+      "right": 45,
+      "textLeft": 44,
+      "textRight": 45,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#how-it-works.process-section",
+      "tag": "section",
+      "top": 4505,
+      "height": 812,
+      "words": 107,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Discover, check, decide.",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 44,
+      "textLeft": 40,
+      "textRight": 44,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.sources-section",
+      "tag": "section",
+      "top": 5317,
+      "height": 752,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Built from public information.",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 22,
+      "textLeft": 16,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.honesty-section",
+      "tag": "section",
+      "top": 6140,
+      "height": 280,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A signal is not a recommendation.",
+       "size": 20,
+       "tag": "h2"
+      },
+      "left": 98,
+      "right": 55,
+      "textLeft": 98,
+      "textRight": 55,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.final-cta",
+      "tag": "section",
+      "top": 6476,
+      "height": 360,
+      "words": 27,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "See what is worth exploring today.",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 54,
+      "textLeft": 40,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.marketing-footer",
+      "tag": "footer",
+      "top": 6892,
+      "height": 171,
+      "words": 15,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 48,
+      "textLeft": 16,
+      "textRight": 48,
       "fullBleed": false,
       "footer": true,
       "hero": false,
@@ -934,25 +2099,37 @@
     "gaps": [],
     "h1s": [
      {
-      "text": "Open-Source Radar",
-      "size": 22,
-      "top": 123,
+      "text": "Track AI tools, GitHub releases, and updates built for your role.",
+      "size": 37,
+      "top": 229,
       "firstScreen": true
      }
     ],
     "edgeText": [],
     "edges": [
      {
-      "x": 37,
-      "n": 2
+      "x": 38,
+      "n": 23
      },
      {
       "x": 16,
+      "n": 10
+     },
+     {
+      "x": 63,
+      "n": 2
+     },
+     {
+      "x": 98,
+      "n": 2
+     },
+     {
+      "x": 361,
       "n": 1
      }
     ],
-    "leftBlocks": 3,
-    "bodySize": 13,
+    "leftBlocks": 38,
+    "bodySize": 16,
     "stage": false,
     "explains": false,
     "slivers": [],
@@ -966,9 +2143,38 @@
  "findings": [
   {
    "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"Track AI tools, GitHub releases, and updates bui\" → 3 lines (11 words, 56px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "hero-words",
+   "width": 1440,
+   "message": "Hero headline is 11 words (\"Track AI tools, GitHub releases, and updates built for your \"). Gallery median is 5.",
+   "fix": "Say the one thing. Move the rest to the supporting line.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "1 eyebrow/kicker label(s) above headings: \"Edition Dec 4, 2026\" above \"Track AI tools, GitHub releases, and upd\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
    "id": "hairline",
    "width": 1440,
-   "message": "3 thin rule(s)/divider line(s): header.site-header 1360px | div.workspace-tabs-row 1360px | footer.dashboard-footer 1360px",
+   "message": "26 thin rule(s)/divider line(s): div.hero-role-dispatch 569px | div.hero-role-tabs 569px | article.trending-carousel-card 286px | div.trending-carousel-card-footer 256px",
    "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
    "alsoAt": [
     768,
@@ -976,17 +2182,39 @@
    ]
   },
   {
-   "level": "WARN",
+   "level": "FAIL",
    "id": "outlined-box",
    "width": 1440,
-   "message": "2 box(es) drawn with a 1px outline.",
-   "fix": "Prefer a filled surface or no box."
+   "message": "8 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 1440,
+   "message": "2 row(s) of identical cards each topped with a small icon (4, 6 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item."
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "12 different font sizes (12, 13, 14, 15, 16, 17, 18, 20, 24, 32, 38, 56).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
   },
   {
    "level": "FAIL",
    "id": "body-size",
    "width": 1440,
-   "message": "Body text is 13px (the size most of the running text is set in).",
+   "message": "Body text is 13.5px (the size most of the running text is set in).",
    "fix": "Body copy 16–20px. Map small sizes from blueprints onto your body step.",
    "alsoAt": [
     768,
@@ -997,7 +2225,7 @@
    "level": "FAIL",
    "id": "few-pictures",
    "width": 1440,
-   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "message": "Only 1 picture(s) on the page (0 photographs, footage or raster images, 1 interface fragments). Drawings in SVG do not count.",
    "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
   },
   {
@@ -1008,31 +2236,22 @@
    "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
   },
   {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "2 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
    "level": "FAIL",
-   "id": "focal-point",
+   "id": "small-text",
    "width": 1440,
-   "message": "The first screen has no dominant element: the largest type is 26px (1.8vw) and no single picture holds a third of the viewport.",
-   "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw.",
-   "alsoAt": [
-    768
-   ]
-  },
-  {
-   "level": "WARN",
-   "id": "off-centre",
-   "width": 1440,
-   "message": "The margins differ: 40px on the left, 58px on the right, at 1440px.",
-   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page.",
-   "alsoAt": [
-    768
-   ]
-  },
-  {
-   "level": "WARN",
-   "id": "small-title",
-   "width": 1440,
-   "message": "The h1 is 26px (\"Open-Source Radar\").",
-   "fix": "Set the title at display size, or make the large text of the first screen the h1.",
+   "message": "5 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
    "alsoAt": [
     768,
     390
@@ -1040,38 +2259,31 @@
   },
   {
    "level": "WARN",
-   "id": "name-only-title",
+   "id": "ragged-edges",
    "width": 1440,
-   "message": "The h1 is a bare name (\"Open-Source Radar\") and nothing else on the first screen says what this is.",
-   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
-   "alsoAt": [
-    768,
-    390
-   ]
+   "message": "Left-aligned text starts at 12 different lines (150px, 174px, 466px, 186px, 938px, 197px, 232px); the three most used hold only 57% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them."
   },
   {
    "level": "FAIL",
    "id": "still-page",
    "width": 1440,
-   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "message": "Only 2 element(s) moved while the page loaded and scrolled.",
    "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
   },
   {
    "level": "FAIL",
-   "id": "outlined-box",
-   "width": 768,
-   "message": "3 boxes drawn with a 1px outline.",
-   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
-   "alsoAt": [
-    390
-   ]
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Track AI tools, GitHub releases, and updates bui\" → 4 lines (11 words, 37.1px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
   },
   {
    "level": "WARN",
-   "id": "side-scroll",
+   "id": "untitled-section",
    "width": 390,
-   "message": "1 row(s) scroll sideways with content past their edge.",
-   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid."
+   "message": "A section carries text but no heading: section.purpose-strip at 2469px.",
+   "fix": "Name it with a short heading unless it is the continuation of the section above."
   }
  ],
  "images": [
@@ -1080,7 +2292,8 @@
    "width": 1440,
    "fold": "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/desktop-fold.jpg",
    "pages": [
-    "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/desktop-page-01.jpg"
+    "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/desktop-page-01.jpg",
+    "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/desktop-page-02.jpg"
    ],
    "film": []
   },
@@ -1098,7 +2311,8 @@
    "width": 390,
    "fold": "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/mobile-fold.jpg",
    "pages": [
-    "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/mobile-page-01.jpg"
+    "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/mobile-page-01.jpg",
+    "/home/cosmic-soul/Desktop/ai-tech-radar/.taste-skill/inspect/mobile-page-02.jpg"
    ],
    "film": []
   }

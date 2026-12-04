@@ -30,7 +30,8 @@ function isDiscoverySource(value: unknown): value is ToolDiscoverySource {
     value.type !== "github" &&
     value.type !== "hacker_news" &&
     value.type !== "huggingface" &&
-    value.type !== "product_hunt"
+    value.type !== "product_hunt" &&
+    value.type !== "web"
   ) {
     return false;
   }

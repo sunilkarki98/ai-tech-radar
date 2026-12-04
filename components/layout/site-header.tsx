@@ -15,6 +15,7 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
   const pathname = usePathname() ?? "";
 
   const isHome = pathname === "/";
+  const isNews = pathname.startsWith("/news");
   const isExplore =
     pathname.startsWith("/dashboard") ||
     (pathname.startsWith("/tools/") && !pathname.startsWith("/tools/discovered"));
@@ -57,6 +58,13 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
           aria-current={isExplore ? "page" : undefined}
         >
           Open-Source Radar
+        </Link>
+        <Link
+          className={`header-text-link ${isNews ? "is-active" : ""}`}
+          href="/news"
+          aria-current={isNews ? "page" : undefined}
+        >
+          News
         </Link>
         <a
           className="github-link"

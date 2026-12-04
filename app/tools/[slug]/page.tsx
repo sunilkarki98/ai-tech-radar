@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BadgeEmbed } from "@/components/tools/badge-embed";
+import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
 import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import { getCategoryTone } from "@/lib/category-theme";
@@ -157,6 +158,7 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
             <a className="button-primary" href={item.url} target="_blank" rel="noreferrer">
               Open original repository <ArrowUpRight size={15} aria-hidden="true" />
             </a>
+            <WatchlistToggleButton item={item} />
             {item.homepage && (
               <a className="button-secondary" href={item.homepage} target="_blank" rel="noreferrer">
                 Project website <ExternalLink size={14} aria-hidden="true" />

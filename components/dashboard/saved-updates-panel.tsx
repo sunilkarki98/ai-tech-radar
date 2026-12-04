@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { ArrowUpRight, BellRing, Check, CheckCircle2 } from "lucide-react";
 import { formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
+import { getProjectSlug } from "@/lib/project-slug";
 import type { SavedProjectUpdate } from "@/lib/personal-radar-updates";
 
 interface SavedUpdatesPanelProps {
@@ -48,24 +50,38 @@ export function SavedUpdatesPanel({
               <article className="saved-update-card" data-kind={update.kind} key={update.id}>
                 <div className="saved-update-topline">
                   <span className={`saved-update-kind is-${update.kind}`}>
-                    {update.kind === "release" ? "New release" : "Push activity"}
+                    {update.kind === "release"
+                      ? "New release"
+                      : update.kind === "app_update"
+                        ? "App update"
+                        : "Push activity"}
                   </span>
                   <time dateTime={update.occurredAt}>
                     {formatDisplayDate(update.occurredAt) ?? update.occurredAt}
                   </time>
                 </div>
                 <h3>
-                  <a href={update.item.url} target="_blank" rel="noreferrer">
-                    {stripDecorativeEmoji(update.item.title)}{" "}
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                  {update.kind === "app_update" ||
+                  update.item.category === "Custom tracked repository" ? (
+                    <a href={update.linkUrl || update.item.url} target="_blank" rel="noreferrer">
+                      {stripDecorativeEmoji(update.item.title)}
+                    </a>
+                  ) : (
+                    <Link href={`/tools/${getProjectSlug(update.item.title)}`}>
+                      {stripDecorativeEmoji(update.item.title)}
+                    </Link>
+                  )}
                 </h3>
                 <p>{stripDecorativeEmoji(update.message)}</p>
                 <div className="saved-update-footer">
                   <span>{update.item.category}</span>
                   <div>
                     <a href={update.linkUrl} target="_blank" rel="noreferrer">
-                      {update.kind === "release" ? "View release" : "View repository"}
+                      {update.kind === "release"
+                        ? "View release"
+                        : update.kind === "app_update"
+                          ? "Open update"
+                          : "View repository"}
                       <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
                     <button type="button" onClick={() => onDismissUpdate(update.id)}>
