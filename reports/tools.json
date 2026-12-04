@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T00:25:18.353207+00:00",
-  "total": 63,
+  "generated_at": "2026-12-04T03:09:27.847022+00:00",
+  "total": 62,
   "sources": [
     {
       "name": "GitHub Repository Search API",
@@ -19,96 +19,6 @@
   "sources_unavailable": [],
   "verification_note": "Verified means the candidate was returned by a public source API and, for Show HN submissions and Hugging Face Spaces, the public product page was reachable. It is not an endorsement or a security audit.",
   "items": [
-    {
-      "name": "Hermes Agent",
-      "description": "The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skills. Download for Mac, Windows or Linux.",
-      "url": "https://hermes-agent.nousresearch.com/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-07-22T22:22:28Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/NousResearch/hermes-agent",
-          "published_at": null,
-          "repository_created_at": "2025-07-22T22:22:28Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/NousResearch/hermes-agent"
-      ],
-      "signals": {
-        "stars": 267802,
-        "forks": 60993,
-        "updated_at": "2026-12-03T00:23:23Z",
-        "topics": [
-          "ai",
-          "ai-agent",
-          "ai-agents",
-          "anthropic",
-          "chatgpt",
-          "claude",
-          "claude-code",
-          "codex",
-          "hermes",
-          "hermes-agent",
-          "llm",
-          "nous-research"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:28.392949+00:00"
-      }
-    },
-    {
-      "name": "n8n",
-      "description": "n8n is a workflow automation platform that uniquely combines AI capabilities with business process automation, giving technical teams the flexibility of code with the speed of no-code.",
-      "url": "https://n8n.io/",
-      "categories": [
-        "Automation & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2019-06-22T09:24:21Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/n8n-io/n8n",
-          "published_at": null,
-          "repository_created_at": "2019-06-22T09:24:21Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/n8n-io/n8n"
-      ],
-      "signals": {
-        "stars": 212893,
-        "forks": 61736,
-        "updated_at": "2026-12-03T00:19:57Z",
-        "topics": [
-          "ai",
-          "apis",
-          "automation",
-          "cli",
-          "data-flow",
-          "development",
-          "integration-framework",
-          "integrations",
-          "ipaas",
-          "low-code",
-          "low-code-platform",
-          "mcp"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:28.668641+00:00"
-      }
-    },
     {
       "name": "OmniRoute",
       "description": "OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible endpoint for 375 providers and 1,400+ models, with smart routing, quota-aware fallback, caching and token compression. Works with Claude Code, Codex, Cursor, Cline and Copilot. Created by Diego Souza.",
@@ -130,9 +40,9 @@
         "https://github.com/cheaper-inference/OmniRoute"
       ],
       "signals": {
-        "stars": 91863,
-        "forks": 14405,
-        "updated_at": "2026-12-03T00:13:36Z",
+        "stars": 92085,
+        "forks": 14457,
+        "updated_at": "2026-12-04T03:09:05Z",
         "topics": [
           "a2a",
           "ai-agents",
@@ -151,128 +61,140 @@
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "FreeLLMAPI",
-      "description": "A free LLM API: one OpenAI-compatible key for 1,300+ models across 87 providers, 10.1 billion free tokens per month, tracked in one live catalog.",
-      "url": "https://freellmapi.co/",
+      "name": "ego(lite)",
+      "description": "Always free, no set up. Claude Code or Codex runs 100+ browser automation tasks at the same time. The fastest agent browser in our open Real-World Bench.",
+      "url": "https://lite.ego.app/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-04-16T12:51:09Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/citrolabs/ego-lite",
+          "published_at": null,
+          "repository_created_at": "2026-04-16T12:51:09Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/citrolabs/ego-lite"
+      ],
+      "signals": {
+        "stars": 26150,
+        "forks": 1473,
+        "updated_at": "2026-12-04T02:59:37Z",
+        "topics": [
+          "agent-skills",
+          "ai-agent",
+          "automation",
+          "browser",
+          "browser-automation",
+          "claude-code",
+          "codex",
+          "hermes-agent",
+          "skills",
+          "skills-sh"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:36.028671+00:00"
+      }
+    },
+    {
+      "name": "autoclip",
+      "description": "Turn long videos & livestream replays into ready-to-post clips locally. Free & MIT open-source for macOS and Windows.",
+      "url": "https://autoclip.tv/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": null,
+      "repository_created_at": "2025-07-08T04:51:15Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/zhouxiaoka/autoclip",
+          "published_at": null,
+          "repository_created_at": "2025-07-08T04:51:15Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/zhouxiaoka/autoclip"
+      ],
+      "signals": {
+        "stars": 21652,
+        "forks": 2993,
+        "updated_at": "2026-12-04T03:04:28Z",
+        "topics": [
+          "ai-agent",
+          "ai-video-editor",
+          "claude-code",
+          "content-repurposing",
+          "desktop-app",
+          "douyin",
+          "instagram-reels",
+          "local-first",
+          "mcp",
+          "mcp-server",
+          "open-source",
+          "opusclip-alternative"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:36.380170+00:00"
+      }
+    },
+    {
+      "name": "opencodex",
+      "description": "One local gateway for your AI coding tools and models: use the providers you choose with Codex, Claude Code, Claude Desktop and Grok Build, and connect more tools through managed configs.",
+      "url": "https://opencodex.me/",
       "categories": [
         "Model APIs & inference"
       ],
       "published_at": null,
-      "repository_created_at": "2026-04-21T13:38:59Z",
+      "repository_created_at": "2026-06-18T23:03:18Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/tashfeenahmed/freellmapi",
+          "url": "https://github.com/lidge-jun/opencodex",
           "published_at": null,
-          "repository_created_at": "2026-04-21T13:38:59Z"
+          "repository_created_at": "2026-06-18T23:03:18Z"
         }
       ],
       "source_urls": [
-        "https://github.com/tashfeenahmed/freellmapi"
+        "https://github.com/lidge-jun/opencodex"
       ],
       "signals": {
-        "stars": 61510,
-        "forks": 8972,
-        "updated_at": "2026-12-02T22:24:28Z"
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:29.296725+00:00"
-      }
-    },
-    {
-      "name": "qwen code",
-      "description": "An open-source AI coding agent that lives in your terminal.",
-      "url": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-06-26T01:37:46Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/QwenLM/qwen-code",
-          "published_at": null,
-          "repository_created_at": "2025-06-26T01:37:46Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/QwenLM/qwen-code"
-      ],
-      "signals": {
-        "stars": 31097,
-        "forks": 3600,
-        "updated_at": "2026-12-03T00:24:37Z",
+        "stars": 18871,
+        "forks": 1542,
+        "updated_at": "2026-12-04T03:08:13Z",
         "topics": [
-          "agentic",
-          "ai",
-          "ai-agent",
-          "ai-coding",
-          "cli",
-          "coding-agent",
+          "ai-gateway",
+          "ai-tools",
+          "anthropic",
+          "chatgpt",
+          "claude",
+          "claude-code",
+          "codex",
+          "codex-cli",
+          "deepseek",
           "developer-tools",
-          "llm",
-          "mcp",
-          "qwen",
-          "terminal",
-          "typescript"
+          "gemini",
+          "grok"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:29.656969+00:00"
-      }
-    },
-    {
-      "name": "mcp for beginners",
-      "description": "This open-source curriculum introduces the fundamentals of Model Context Protocol (MCP) through real-world, cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Python. Designed for developers, it focuses on practical techniques for building modular, scalable, and secure AI workflows from session setup to service orchestration.",
-      "url": "https://github.com/microsoft/mcp-for-beginners",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-04-04T20:46:17Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/microsoft/mcp-for-beginners",
-          "published_at": null,
-          "repository_created_at": "2025-04-04T20:46:17Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/microsoft/mcp-for-beginners"
-      ],
-      "signals": {
-        "stars": 17793,
-        "forks": 5722,
-        "updated_at": "2026-12-03T00:13:19Z",
-        "topics": [
-          "csharp",
-          "java",
-          "javascript",
-          "javascript-applications",
-          "mcp",
-          "mcp-client",
-          "mcp-security",
-          "mcp-server",
-          "model",
-          "model-context-protocol",
-          "modelcontextprotocol",
-          "python"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:36.647356+00:00"
       }
     },
     {
@@ -296,9 +218,9 @@
         "https://github.com/openvinotoolkit/openvino"
       ],
       "signals": {
-        "stars": 13609,
-        "forks": 4038,
-        "updated_at": "2026-12-02T23:27:46Z",
+        "stars": 13760,
+        "forks": 4051,
+        "updated_at": "2026-12-04T02:48:39Z",
         "topics": [
           "ai",
           "computer-vision",
@@ -317,97 +239,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:30.793126+00:00"
-      }
-    },
-    {
-      "name": "cindy",
-      "description": "Cindy is an open-source AI agent for your computers and phone. Start on your computer and keep going from your phone with remote desktop, switch from Claude Code to Codex or Pi mid-task on your existing subscriptions, and lead parallel agents that follow pull requests.",
-      "url": "https://cindy.app/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-07-22T17:49:34Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/makecindy/cindy",
-          "published_at": null,
-          "repository_created_at": "2026-07-22T17:49:34Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/makecindy/cindy"
-      ],
-      "signals": {
-        "stars": 10923,
-        "forks": 1437,
-        "updated_at": "2026-12-03T00:23:39Z",
-        "topics": [
-          "agent",
-          "ai-agent",
-          "ai-assistant",
-          "android",
-          "claude-code",
-          "codex",
-          "electron",
-          "ios",
-          "llm",
-          "macos",
-          "react-native",
-          "typescript"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:32.243814+00:00"
-      }
-    },
-    {
-      "name": "Ryze AI",
-      "description": "Step-by-step guide to connecting Claude AI to Google Ads and Meta Ads via MCP. Takes under 5 minutes.",
-      "url": "https://get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-08-29T23:37:01Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
-          "published_at": null,
-          "repository_created_at": "2026-08-29T23:37:01Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills"
-      ],
-      "signals": {
-        "stars": 10784,
-        "forks": 408,
-        "updated_at": "2026-12-03T00:16:30Z",
-        "topics": [
-          "ai-seo",
-          "ai-visibility",
-          "backlinks",
-          "claude",
-          "claude-code",
-          "claude-skills",
-          "dataforseo",
-          "generative-engine-optimization",
-          "geo",
-          "geo-mcp",
-          "keyword-research",
-          "llm-seo"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:32.824466+00:00"
+        "verified_at": "2026-12-04T03:09:37.461270+00:00"
       }
     },
     {
@@ -431,9 +263,9 @@
         "https://github.com/maximhq/bifrost"
       ],
       "signals": {
-        "stars": 10167,
-        "forks": 1692,
-        "updated_at": "2026-12-02T23:53:14Z",
+        "stars": 10200,
+        "forks": 1704,
+        "updated_at": "2026-12-04T02:39:39Z",
         "topics": [
           "agent-gateway",
           "ai-gateway",
@@ -452,140 +284,397 @@
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "dynamo",
-      "description": "An open source inference framework for serving generative AI.",
-      "url": "https://docs.nvidia.com/dynamo",
+      "name": "ai infra book",
+      "description": "《深入理解 AI Infra：量化分析与系统设计》（李博杰 著）开源书稿：从硬件约束和模型架构出发，量化推导 LLM 推理与训练系统设计。含全书正文、PDF、配套计算工具与实验",
+      "url": "https://bojieli.github.io/ai-infra-book/index.html",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-08-22T15:30:41Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/bojieli/ai-infra-book",
+          "published_at": null,
+          "repository_created_at": "2026-08-22T15:30:41Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/bojieli/ai-infra-book"
+      ],
+      "signals": {
+        "stars": 8564,
+        "forks": 716,
+        "updated_at": "2026-12-04T02:47:10Z",
+        "topics": [
+          "accelerator",
+          "ai-infra",
+          "ai-infrastructure",
+          "book",
+          "datacenter-network",
+          "deepseek",
+          "distributed-systems",
+          "gpu",
+          "kv-cache",
+          "llm",
+          "llm-inference",
+          "llm-serving"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:38.036189+00:00"
+      }
+    },
+    {
+      "name": "FlashInfer",
+      "description": "Introduce Techniques to accelerate Large Language Model Deployment",
+      "url": "https://flashinfer.ai/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": null,
+      "repository_created_at": "2023-07-22T00:29:04Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/flashinfer-ai/flashinfer",
+          "published_at": null,
+          "repository_created_at": "2023-07-22T00:29:04Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer"
+      ],
+      "signals": {
+        "stars": 7056,
+        "forks": 1888,
+        "updated_at": "2026-12-04T03:00:11Z",
+        "topics": [
+          "attention",
+          "cuda",
+          "distributed-inference",
+          "gpu",
+          "jit",
+          "large-large-models",
+          "llm-inference",
+          "moe",
+          "nvidia",
+          "pytorch"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:38.338019+00:00"
+      }
+    },
+    {
+      "name": "Oh My Hermes",
+      "description": "⚚ The ultrawork agent with AI coworkers wired into you",
+      "url": "https://omher.app/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-06-03T13:00:34Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/rlaope/oh-my-hermes",
+          "published_at": null,
+          "repository_created_at": "2026-06-03T13:00:34Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/rlaope/oh-my-hermes"
+      ],
+      "signals": {
+        "stars": 6332,
+        "forks": 522,
+        "updated_at": "2026-12-04T03:06:01Z",
+        "topics": [
+          "agent",
+          "ai",
+          "ai-agent",
+          "ai-tools",
+          "claude-code",
+          "codex",
+          "hermes-agent",
+          "hermes-skill",
+          "skills"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:38.726513+00:00"
+      }
+    },
+    {
+      "name": "Linger",
+      "description": "An open-source personal agent workspace. Bring your tools, keep your context, and run AI on your own computer.",
+      "url": "https://heylinger.com/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-11-10T03:50:38Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/simplexai-labs/linger",
+          "published_at": null,
+          "repository_created_at": "2026-11-10T03:50:38Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/simplexai-labs/linger"
+      ],
+      "signals": {
+        "stars": 6018,
+        "forks": 544,
+        "updated_at": "2026-12-04T03:00:31Z",
+        "topics": [
+          "agent-teams",
+          "ai-agent",
+          "desktop-app",
+          "local-ai",
+          "local-llm",
+          "mcp",
+          "memory",
+          "open-source",
+          "personal-agent",
+          "polystrata",
+          "proactive-agent",
+          "proactive-ai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:39.287889+00:00"
+      }
+    },
+    {
+      "name": "Manina AI",
+      "description": "ESP32 iPhone Agent: plug a $7 ESP32 board into your iPhone and an AI can do tasks in your real apps for you, reading the screen and tapping, swiping and typing, with no jailbreak.",
+      "url": "https://manina.ai/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-11T19:10:25Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+          "published_at": null,
+          "repository_created_at": "2026-10-11T19:10:25Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/onehumanbeing/esp32-iphone-agent"
+      ],
+      "signals": {
+        "stars": 5854,
+        "forks": 802,
+        "updated_at": "2026-12-04T02:43:09Z",
+        "topics": [
+          "ai-agent",
+          "airplay",
+          "claude-code",
+          "computer-use",
+          "esp32",
+          "esp32-s3",
+          "ios",
+          "ios-automation",
+          "iphone",
+          "iphone-automation",
+          "llm",
+          "manina-ai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:39.597843+00:00"
+      }
+    },
+    {
+      "name": "api anything",
+      "description": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.",
+      "url": "https://github.com/goodnight000/api-anything",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-09-27T11:44:26Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/goodnight000/api-anything",
+          "published_at": null,
+          "repository_created_at": "2026-09-27T11:44:26Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/goodnight000/api-anything"
+      ],
+      "signals": {
+        "stars": 4221,
+        "forks": 537,
+        "updated_at": "2026-12-04T03:06:15Z",
+        "topics": [
+          "agent-tools",
+          "ai-agents",
+          "api",
+          "browser-automation",
+          "claude-code",
+          "cli",
+          "codex",
+          "cursor",
+          "mcp",
+          "mcp-server",
+          "model-context-protocol",
+          "reverse-engineering"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "Spice.ai OSS",
+      "description": "Spice is an open-source SQL query and AI compute engine, written in Rust, for data-driven applications and AI agents. Learn about data federation, acceleration, RAG, and building intelligent apps.",
+      "url": "https://spiceai.org/docs",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2021-08-08T23:26:13Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/spiceai/spiceai",
+          "published_at": null,
+          "repository_created_at": "2021-08-08T23:26:13Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/spiceai/spiceai"
+      ],
+      "signals": {
+        "stars": 3145,
+        "forks": 241,
+        "updated_at": "2026-12-04T03:08:44Z",
+        "topics": [
+          "artificial-intelligence",
+          "data",
+          "data-federation",
+          "developers",
+          "full-text-search",
+          "infrastructure",
+          "llm-inference",
+          "machine-learning",
+          "sql"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:40.135753+00:00"
+      }
+    },
+    {
+      "name": "Carbon Manufacturing Systems",
+      "description": "Carbon is an open-source manufacturing system for ERP, MRP, MES and QMS. Plan materials, run production, manage quality and track costs on one data model.",
+      "url": "https://carbon.ms/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": null,
+      "repository_created_at": "2024-06-03T10:43:24Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/crbnos/carbon",
+          "published_at": null,
+          "repository_created_at": "2024-06-03T10:43:24Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/crbnos/carbon"
+      ],
+      "signals": {
+        "stars": 2878,
+        "forks": 408,
+        "updated_at": "2026-12-04T03:08:08Z",
+        "topics": [
+          "ai-agents",
+          "bill-of-materials",
+          "erp",
+          "inventory-management",
+          "lean",
+          "manufacturing",
+          "manufacturing-execution-system",
+          "mcp-server",
+          "mes",
+          "mrp",
+          "open-source-erp",
+          "postgresql"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:42.058717+00:00"
+      }
+    },
+    {
+      "name": "mcphub",
+      "description": "MCPHub is an open-source, self-hosted MCP gateway. Connect MCP servers through one endpoint with access control, per-user credentials, and smart routing.",
+      "url": "https://mcphub.app/",
       "categories": [
         "Model APIs & inference"
       ],
       "published_at": null,
-      "repository_created_at": "2025-03-03T18:40:07Z",
+      "repository_created_at": "2025-03-31T07:39:22Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/ai-dynamo/dynamo",
+          "url": "https://github.com/samanhappy/mcphub",
           "published_at": null,
-          "repository_created_at": "2025-03-03T18:40:07Z"
+          "repository_created_at": "2025-03-31T07:39:22Z"
         }
       ],
       "source_urls": [
-        "https://github.com/ai-dynamo/dynamo"
+        "https://github.com/samanhappy/mcphub"
       ],
       "signals": {
-        "stars": 8616,
-        "forks": 1939,
-        "updated_at": "2026-12-03T00:03:03Z",
+        "stars": 2807,
+        "forks": 401,
+        "updated_at": "2026-12-04T02:57:25Z",
         "topics": [
-          "diffusion",
-          "disaggregated-serving",
-          "kubernetes",
-          "llm-inference",
-          "omni",
-          "routing-engine",
-          "rust",
-          "sglang",
-          "tensorrt-llm",
-          "vllm"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:35.296204+00:00"
-      }
-    },
-    {
-      "name": "KiCAD MCP Server",
-      "description": "An open-source MCP server for KiCad 9.0 and newer. 253 tools, MIT-licensed.",
-      "url": "https://kicad.orchis.ai/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-04-26T13:56:18Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/mixelpixx/KiCAD-MCP-Server",
-          "published_at": null,
-          "repository_created_at": "2025-04-26T13:56:18Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/mixelpixx/KiCAD-MCP-Server"
-      ],
-      "signals": {
-        "stars": 3676,
-        "forks": 491,
-        "updated_at": "2026-12-03T00:20:23Z",
-        "topics": [
-          "ai",
-          "claude",
-          "eda",
-          "electronics",
-          "hardware",
-          "kicad",
-          "llm",
           "mcp",
-          "mcp-server",
-          "model-context-protocol",
-          "pcb",
-          "pcb-design"
+          "mcp-gateway",
+          "mcp-hub",
+          "mcp-router",
+          "mcp-server"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:35.720400+00:00"
-      }
-    },
-    {
-      "name": "gortex",
-      "description": "Gortex indexes a repo into a persistent knowledge graph and serves it to coding agents over MCP, HTTP, and a web UI. A 21-tool MCP surface (100+ operations), 18 resources, 257 languages — one graph query replaces a stack of file reads, up to 50× fewer tokens per response.",
-      "url": "https://gortex.dev/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-04-06T13:47:15Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/zzet/gortex",
-          "published_at": null,
-          "repository_created_at": "2026-04-06T13:47:15Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/zzet/gortex"
-      ],
-      "signals": {
-        "stars": 2771,
-        "forks": 278,
-        "updated_at": "2026-12-03T00:16:37Z",
-        "topics": [
-          "ai-tools",
-          "claude-code",
-          "code-analysis",
-          "code-assistant",
-          "codex",
-          "context-window",
-          "context-window-optimization",
-          "context-window-optimizer",
-          "copilot",
-          "developer-tools",
-          "graphrag",
-          "knowledge-graph"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:35.942017+00:00"
+        "verified_at": "2026-12-04T03:09:43.017326+00:00"
       }
     },
     {
@@ -609,9 +698,9 @@
         "https://github.com/ashhart/TensorFold"
       ],
       "signals": {
-        "stars": 2586,
-        "forks": 566,
-        "updated_at": "2026-12-03T00:18:34Z",
+        "stars": 2599,
+        "forks": 551,
+        "updated_at": "2026-12-04T02:43:20Z",
         "topics": [
           "ai",
           "ai-tools",
@@ -623,482 +712,445 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:36.083520+00:00"
+        "verified_at": "2026-12-04T03:09:43.151346+00:00"
       }
     },
     {
-      "name": "GoModel",
-      "description": "Open-source AI gateway written in Go. One OpenAI- and Anthropic-compatible endpoint for 39 providers - aliases, scoped workflows, caching, failover, budgets, audit logs, and usage tracking.",
-      "url": "https://gomodel.enterpilot.io/",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": "2026-12-01T14:24:52Z",
-      "repository_created_at": "2025-12-05T21:26:31Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/ENTERPILOT/GoModel",
-          "published_at": null,
-          "repository_created_at": "2025-12-05T21:26:31Z"
-        },
-        {
-          "type": "hacker_news",
-          "url": "https://news.ycombinator.com/item?id=50715415",
-          "published_at": "2026-12-01T14:24:52Z",
-          "repository_created_at": null
-        }
-      ],
-      "source_urls": [
-        "https://github.com/ENTERPILOT/GoModel",
-        "https://news.ycombinator.com/item?id=50715415"
-      ],
-      "signals": {
-        "stars": 1429,
-        "forks": 149,
-        "updated_at": "2026-12-02T23:32:38Z",
-        "topics": [
-          "ai-gateway",
-          "anthropic",
-          "go",
-          "golang",
-          "groq",
-          "litellm",
-          "litellm-alternative",
-          "llm",
-          "llm-gateway",
-          "observability",
-          "ollama",
-          "openai"
-        ],
-        "points": 65,
-        "comments": 36
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:36.988029+00:00"
-      }
-    },
-    {
-      "name": "nanocode",
-      "description": "SDK for frontier embedded agents. Codex and Claude behind one durable runtime.",
-      "url": "https://nanocode.xyz/",
+      "name": "easy agent",
+      "description": "Production-ready open source terminal coding agent with readable, layered code: permission rules, OS sandboxing, MCP, skills, sub-agents, and Anthropic, OpenAI-compatible, Gemini, or local models.",
+      "url": "https://github.com/ConardLi/easy-agent",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-07-15T22:46:14Z",
+      "repository_created_at": "2026-04-10T14:25:59Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/nanocodexyz/nanocode",
+          "url": "https://github.com/ConardLi/easy-agent",
           "published_at": null,
-          "repository_created_at": "2026-07-15T22:46:14Z"
+          "repository_created_at": "2026-04-10T14:25:59Z"
         }
       ],
       "source_urls": [
-        "https://github.com/nanocodexyz/nanocode"
+        "https://github.com/ConardLi/easy-agent"
       ],
       "signals": {
-        "stars": 1020,
-        "forks": 123,
-        "updated_at": "2026-12-03T00:21:01Z",
+        "stars": 1031,
+        "forks": 143,
+        "updated_at": "2026-12-04T01:08:59Z",
         "topics": [
-          "agent-sdk",
-          "ai",
+          "agent",
           "ai-agent",
-          "ai-agents",
           "anthropic",
-          "chatgpt",
-          "claude",
-          "claude-code",
-          "code-mode",
-          "codex",
-          "durable-agents",
-          "hermes"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:37.359906+00:00"
-      }
-    },
-    {
-      "name": "pegainfer",
-      "description": "Pure Rust + CUDA LLM inference engine — no PyTorch, OpenAI-compatible, serving models from Qwen3 to the trillion-parameter Kimi-K2.",
-      "url": "https://pegainfer.org/",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-02-17T12:01:22Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/pegainfer-project/pegainfer",
-          "published_at": null,
-          "repository_created_at": "2026-02-17T12:01:22Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/pegainfer-project/pegainfer"
-      ],
-      "signals": {
-        "stars": 755,
-        "forks": 123,
-        "updated_at": "2026-12-02T21:55:07Z",
-        "topics": [
-          "cuda",
-          "cuda-kernels",
-          "deepseek",
-          "gpu",
-          "inference",
-          "inference-engine",
-          "kimi",
-          "kimi-k2",
-          "kv-cache",
-          "llm",
-          "llm-inference",
-          "llm-serving"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:37.526103+00:00"
-      }
-    },
-    {
-      "name": "AlphaCode",
-      "description": "AlphaCode is a free, open-source AI coding agent written in Rust. Edit code, run tests and automate your browser from the terminal. No API key needed.",
-      "url": "https://alphacli.github.io/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-09-01T09:57:03Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/dragonked2/alphacode",
-          "published_at": null,
-          "repository_created_at": "2026-09-01T09:57:03Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/dragonked2/alphacode"
-      ],
-      "signals": {
-        "stars": 719,
-        "forks": 47,
-        "updated_at": "2026-12-03T00:13:44Z",
-        "topics": [
-          "agentic-ai",
-          "ai",
-          "ai-agent",
-          "ai-agents",
-          "ai-coding",
-          "ai-coding-assistant",
-          "ai-tools",
-          "autonomous-agents",
           "cli",
-          "code-assistant",
           "coding-agent",
-          "developer-tools"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:37.700650+00:00"
-      }
-    },
-    {
-      "name": "token optimizer mcp",
-      "description": "91.5% fewer tokens on tool output on Headroom's own benchmark, where Headroom removes 61.4%. Separately, the same SWE-bench tasks resolved at 0.71x the cost of plain Claude Code. Plus memory across sessions and subscription quota pacing. Claude Code, Codex, Copilot, Gemini and 12 more. Local, MIT.",
-      "url": "https://github.com/ooples/token-optimizer-mcp",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-10-11T14:53:02Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/ooples/token-optimizer-mcp",
-          "published_at": null,
-          "repository_created_at": "2025-10-11T14:53:02Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/ooples/token-optimizer-mcp"
-      ],
-      "signals": {
-        "stars": 599,
-        "forks": 76,
-        "updated_at": "2026-12-03T00:15:06Z",
-        "topics": [
-          "ai",
-          "ai-agents",
-          "caching",
-          "claude",
-          "claude-code",
-          "codex",
-          "compression",
-          "context-engineering",
-          "cost-optimization",
           "developer-tools",
-          "gemini-cli-extension",
-          "github-copilot"
+          "gemini",
+          "llm",
+          "mcp",
+          "openai",
+          "sandbox",
+          "terminal"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "kivio",
-      "description": "Open-source desktop workspace for the coding CLIs you already use (Claude Code, Codex, OpenCode, and more), plus a Rust agent, translation, and screen Q&A.",
-      "url": "https://github.com/ZMGID/kivio",
+      "name": "kapitsa",
+      "description": "Kapitsa is a native inference engine for Apple silicon. 351 tok/s on Qwen3.6 35B-A3B on an M5 Max.",
+      "url": "https://kapitsa.vercel.app/",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-16T00:41:59Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/nace-ai/kapitsa",
+          "published_at": null,
+          "repository_created_at": "2026-10-16T00:41:59Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/nace-ai/kapitsa"
+      ],
+      "signals": {
+        "stars": 940,
+        "forks": 136,
+        "updated_at": "2026-12-04T01:56:48Z",
+        "topics": [
+          "apple-silicon",
+          "clover",
+          "coding-agents",
+          "decision-models",
+          "drex",
+          "drex-max",
+          "fast-local-inference",
+          "flint",
+          "llama-cpp",
+          "llm-inference",
+          "local-llm",
+          "macos"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:43.353571+00:00"
+      }
+    },
+    {
+      "name": "hipfire",
+      "description": "RDNA-native LLM inference engine in Rust.",
+      "url": "https://github.com/warpfront/hipfire",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-03-21T02:59:11Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/warpfront/hipfire",
+          "published_at": null,
+          "repository_created_at": "2026-03-21T02:59:11Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/warpfront/hipfire"
+      ],
+      "signals": {
+        "stars": 859,
+        "forks": 115,
+        "updated_at": "2026-12-04T02:40:38Z",
+        "topics": [
+          "amd-gpu",
+          "gpu-computing",
+          "hip",
+          "llm-inference",
+          "machine-learning",
+          "quantization",
+          "rdna",
+          "rocm",
+          "rust"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "Franklin Agent",
+      "description": "Other agents write code. Franklin Agent writes code and spends money to get things done. 70+ models, trading data, image gen, web search — one USDC wallet. Open source.",
+      "url": "https://franklin.run/",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2025-12-17T03:04:18Z",
+      "repository_created_at": "2026-03-22T05:57:55Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/ZMGID/kivio",
+          "url": "https://github.com/BlockRunAI/Franklin",
           "published_at": null,
-          "repository_created_at": "2025-12-17T03:04:18Z"
+          "repository_created_at": "2026-03-22T05:57:55Z"
         }
       ],
       "source_urls": [
-        "https://github.com/ZMGID/kivio"
+        "https://github.com/BlockRunAI/Franklin"
       ],
       "signals": {
-        "stars": 584,
-        "forks": 44,
-        "updated_at": "2026-12-03T00:24:37Z",
+        "stars": 569,
+        "forks": 61,
+        "updated_at": "2026-12-04T03:07:18Z",
         "topics": [
           "ai-agent",
-          "byok",
-          "claude-code",
-          "desktop-app",
-          "macos",
-          "mcp",
-          "ocr",
-          "openai-codex",
-          "opencode",
-          "rust",
-          "tauri",
-          "translation"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "EDDI",
-      "description": "EDDI v6: open-source, self-hosted AI agent management and orchestration. Config-as-code agents, 108 MCP tools, human approval gates, an audit ledger.",
-      "url": "https://eddi.technology/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2016-10-13T13:29:22Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/labsai/EDDI",
-          "published_at": null,
-          "repository_created_at": "2016-10-13T13:29:22Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/labsai/EDDI"
-      ],
-      "signals": {
-        "stars": 393,
-        "forks": 132,
-        "updated_at": "2026-12-02T23:53:58Z",
-        "topics": [
-          "a2a",
-          "ai-agents",
-          "ai-orchestration",
-          "chatbot",
-          "conversation-memory",
-          "conversational-ai",
-          "docker",
-          "enterprise-ai",
-          "java",
-          "langchain4j",
-          "llm",
-          "mcp-client"
+          "ai-marketing",
+          "ai-trading",
+          "autonomous-agent",
+          "autonomous-economic-agent",
+          "blockrun",
+          "crypto-native",
+          "franklin",
+          "llm-agent",
+          "micropayments",
+          "multi-model",
+          "pay-per-action"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:47.681147+00:00"
+        "verified_at": "2026-12-04T03:09:43.723726+00:00"
       }
     },
     {
-      "name": "Mirli",
-      "description": "Free, open-source alternative to ElevenLabs and Suno that runs on your own GPU: AI sound effects, music with lyrics, text-to-speech and voice cloning. No account, no credits, works offline, with an MCP server for Claude Code and Cursor.",
-      "url": "https://mirli.app/",
+      "name": "nextcloud mcp server",
+      "description": "Nextcloud MCP Server",
+      "url": "https://github.com/cbcoutinho/nextcloud-mcp-server",
       "categories": [
-        "Speech & audio"
+        "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-10-13T20:54:04Z",
+      "repository_created_at": "2025-05-04T21:25:13Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/HamSanders/soundbox",
+          "url": "https://github.com/cbcoutinho/nextcloud-mcp-server",
           "published_at": null,
-          "repository_created_at": "2026-10-13T20:54:04Z"
+          "repository_created_at": "2025-05-04T21:25:13Z"
         }
       ],
       "source_urls": [
-        "https://github.com/HamSanders/soundbox"
+        "https://github.com/cbcoutinho/nextcloud-mcp-server"
+      ],
+      "signals": {
+        "stars": 432,
+        "forks": 103,
+        "updated_at": "2026-12-04T03:02:13Z",
+        "topics": [
+          "mcp-server",
+          "model-context-protocol",
+          "nextcloud",
+          "nextcloud-deck",
+          "nextcloud-notes",
+          "rag"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "OrbitKV",
+      "description": "OrbitKV is a High Performance KV Cache System for LLM Inference.",
+      "url": "https://orbitinfra.github.io/OrbitKV",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2025-03-31T12:17:45Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/OrbitInfra/OrbitKV",
+          "published_at": null,
+          "repository_created_at": "2025-03-31T12:17:45Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/OrbitInfra/OrbitKV"
       ],
       "signals": {
         "stars": 285,
-        "forks": 26,
-        "updated_at": "2026-12-03T00:15:46Z",
+        "forks": 19,
+        "updated_at": "2026-12-04T01:47:46Z",
         "topics": [
-          "ai-music",
-          "ai-sound-effects",
-          "ai-voice",
-          "audio-generation",
-          "claude-code",
-          "elevenlabs-alternative",
-          "game-audio",
-          "local-ai",
-          "local-tts",
-          "mcp",
-          "mcp-server",
-          "music-generation"
+          "attention",
+          "kv-cache",
+          "kv-cache-offloading",
+          "llm-inference",
+          "llm-serving",
+          "memory-management",
+          "orbite",
+          "orbitkv",
+          "prefix-caching",
+          "rust",
+          "sglang",
+          "vllm"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:48.024179+00:00"
+        "verified_at": "2026-12-04T03:09:45.224352+00:00"
       }
     },
     {
-      "name": "plexus",
-      "description": "Unified API gateway for multiple AI providers (OpenAI, Anthropic, Gemini, etc.). Switch models and providers without changing client code. Features OAuth authentication, quota tracking, embeddings, transcriptions, and OpenAI-compatible endpoints.",
-      "url": "https://github.com/mcowger/plexus",
+      "name": "fastapi react admin",
+      "description": "AI-friendly monorepo admin foundation on FastAPI + React 19 + shadcn/ui — web, desktop and mobile in one repo; row-level permissions, approval workflow, permission-bound AI assistant; PostgreSQL / SQL Server / MySQL",
+      "url": "https://fra.wubunan.com/",
       "categories": [
-        "Speech & audio"
+        "Automation & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2025-12-01T07:49:35Z",
+      "repository_created_at": "2026-08-21T21:30:30Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/mcowger/plexus",
+          "url": "https://github.com/yile2020/fastapi-react-admin",
           "published_at": null,
-          "repository_created_at": "2025-12-01T07:49:35Z"
+          "repository_created_at": "2026-08-21T21:30:30Z"
         }
       ],
       "source_urls": [
-        "https://github.com/mcowger/plexus"
+        "https://github.com/yile2020/fastapi-react-admin"
       ],
       "signals": {
-        "stars": 242,
-        "forks": 61,
-        "updated_at": "2026-12-03T00:24:04Z"
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "Flide: Make Jev-like decision models up to 9.5x faster",
-      "description": "🔥🔥 The extremely fast inference engine for Jev-style decision models, up to 9.5x faster than vLLM and SGLang - OmniJev/Flide",
-      "url": "https://github.com/OmniJev/Flide",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": "2026-11-09T04:43:12Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "hacker_news",
-          "url": "https://news.ycombinator.com/item?id=50421155",
-          "published_at": "2026-11-09T04:43:12Z",
-          "repository_created_at": null
-        }
-      ],
-      "source_urls": [
-        "https://news.ycombinator.com/item?id=50421155"
-      ],
-      "signals": {
-        "points": 127,
-        "comments": 31
+        "stars": 263,
+        "forks": 226,
+        "updated_at": "2026-12-04T03:06:46Z",
+        "topics": [
+          "admin-dashboard",
+          "admin-template",
+          "ai-agent",
+          "approval-workflow",
+          "electron",
+          "fastapi",
+          "i18n",
+          "mcp",
+          "monorepo",
+          "playwright",
+          "postgresql",
+          "rbac"
+        ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:49.534981+00:00"
+        "verified_at": "2026-12-04T03:09:46.326214+00:00"
       }
     },
     {
-      "name": "Glyd",
-      "description": "Install, run, serve and connect Glyd's engine.",
-      "url": "https://surya-koritala.github.io/Glyd/guide",
+      "name": "poe2brain",
+      "description": "Stop PoE1 hallucinations. Live PoB2 dewatering audits, GPT-6.2-Sol grounded 0.5.5 Q&A, daily-synced sleeper builds, <=50c waystone regex, and 0-error loot filters.",
+      "url": "https://poe2brain.clifan.com/",
       "categories": [
         "Developer tools & infrastructure"
       ],
       "published_at": null,
-      "repository_created_at": "2026-09-19T03:34:15Z",
+      "repository_created_at": "2026-11-25T19:34:41Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/surya-koritala/Glyd",
+          "url": "https://github.com/lifan-builds/poe2brain",
           "published_at": null,
-          "repository_created_at": "2026-09-19T03:34:15Z"
+          "repository_created_at": "2026-11-25T19:34:41Z"
         }
       ],
       "source_urls": [
-        "https://github.com/surya-koritala/Glyd"
+        "https://github.com/lifan-builds/poe2brain"
       ],
       "signals": {
-        "stars": 187,
-        "forks": 2,
-        "updated_at": "2026-12-03T00:24:58Z",
+        "stars": 205,
+        "forks": 17,
+        "updated_at": "2026-12-04T03:08:27Z",
         "topics": [
-          "benchmark",
-          "cli",
-          "compression",
-          "cuda",
-          "gpu",
-          "inference",
-          "inference-engine",
-          "kv-cache",
-          "llm",
-          "llm-inference",
-          "lossless-compression",
-          "mixture-of-experts"
+          "ai-agent",
+          "loot-filter",
+          "mcp",
+          "mcp-server",
+          "path-of-building",
+          "path-of-exile-2",
+          "pob2",
+          "poe2",
+          "python"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:49.793735+00:00"
+        "verified_at": "2026-12-04T03:09:46.542763+00:00"
+      }
+    },
+    {
+      "name": "Local Code",
+      "description": "Serious AI work that never leaves your Mac. Frontier models and real tools, running on your own device.",
+      "url": "https://getlocalcode.app/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-21T18:58:08Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/drawthingsai/local-code-community",
+          "published_at": null,
+          "repository_created_at": "2026-10-21T18:58:08Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/drawthingsai/local-code-community"
+      ],
+      "signals": {
+        "stars": 183,
+        "forks": 13,
+        "updated_at": "2026-12-04T01:51:35Z",
+        "topics": [
+          "ai",
+          "ai-agent",
+          "apple-silicon",
+          "artificial-intelligence",
+          "coding-agent",
+          "deepseek",
+          "ios",
+          "llm",
+          "llm-agent",
+          "llm-inference",
+          "local-llm",
+          "macos"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:46.714209+00:00"
+      }
+    },
+    {
+      "name": "Pixelbolt",
+      "description": "A free, MIT-licensed pixel art toolkit with a local MCP server, a CLI and a browser studio: editable JSON recipes in, sprite sheets, atlases, APNGs and GIFs out, the same bytes every time.",
+      "url": "https://skulitom.github.io/Pixelbolt",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-09-27T00:00:46Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/skulitom/Pixelbolt",
+          "published_at": null,
+          "repository_created_at": "2026-09-27T00:00:46Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/skulitom/Pixelbolt"
+      ],
+      "signals": {
+        "stars": 161,
+        "forks": 11,
+        "updated_at": "2026-12-04T02:58:16Z",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude-code",
+          "claude-skill",
+          "game-assets",
+          "game-effects",
+          "gamedev",
+          "gemini-cli-extension",
+          "javascript",
+          "mcp",
+          "mcp-server",
+          "model-context-protocol"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:46.964833+00:00"
       }
     },
     {
@@ -1128,97 +1180,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:50.471017+00:00"
-      }
-    },
-    {
-      "name": "skill zoo",
-      "description": "Discover, install, edit, and maintain skills for 20+ AI coding agents. Skill Zoo brings local skill management, archives, and updates to your desktop.",
-      "url": "https://luochang.ink/skill-zoo",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-05-02T16:00:53Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/luochang212/skill-zoo",
-          "published_at": null,
-          "repository_created_at": "2026-05-02T16:00:53Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/luochang212/skill-zoo"
-      ],
-      "signals": {
-        "stars": 137,
-        "forks": 16,
-        "updated_at": "2026-12-02T23:48:39Z",
-        "topics": [
-          "agent-skills",
-          "ai-tools",
-          "codex",
-          "desktop-app",
-          "lightweight",
-          "open-code",
-          "opencode",
-          "rust",
-          "skill-management",
-          "skills",
-          "skills-manager",
-          "tauri"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:51.123061+00:00"
-      }
-    },
-    {
-      "name": "pasllm",
-      "description": "PasLLM - LLM inference engine in Object Pascal (synced from my private work repository)",
-      "url": "https://github.com/BeRo1985/pasllm",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-11-19T11:39:11Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/BeRo1985/pasllm",
-          "published_at": null,
-          "repository_created_at": "2025-11-19T11:39:11Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/BeRo1985/pasllm"
-      ],
-      "signals": {
-        "stars": 110,
-        "forks": 21,
-        "updated_at": "2026-12-02T23:46:04Z",
-        "topics": [
-          "chatbot",
-          "delphi",
-          "fpc",
-          "freepascal",
-          "lazarus",
-          "llama",
-          "llama3",
-          "llama3-1",
-          "llama3-2",
-          "llm",
-          "llm-inference",
-          "mixtral"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:47.590722+00:00"
       }
     },
     {
@@ -1242,9 +1204,9 @@
         "https://github.com/yunwei37/modelos"
       ],
       "signals": {
-        "stars": 93,
-        "forks": 9,
-        "updated_at": "2026-12-03T00:23:00Z",
+        "stars": 95,
+        "forks": 10,
+        "updated_at": "2026-12-04T02:58:55Z",
         "topics": [
           "bare-metal",
           "gpu",
@@ -1259,7 +1221,7 @@
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
@@ -1285,7 +1247,7 @@
       "signals": {
         "stars": 91,
         "forks": 23,
-        "updated_at": "2026-12-03T00:25:05Z",
+        "updated_at": "2026-12-04T03:01:11Z",
         "topics": [
           "agent-skills",
           "ai-agents",
@@ -1304,7 +1266,50 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:51.787404+00:00"
+        "verified_at": "2026-12-04T03:09:48.241629+00:00"
+      }
+    },
+    {
+      "name": "loxilb inference gateway",
+      "description": "Inference-aware L4/L7 load balancer for LLM serving fleets, forked from loxilb",
+      "url": "https://github.com/loxilb-io/loxilb-inference-gateway",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-07-20T11:24:13Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/loxilb-io/loxilb-inference-gateway",
+          "published_at": null,
+          "repository_created_at": "2026-07-20T11:24:13Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/loxilb-io/loxilb-inference-gateway"
+      ],
+      "signals": {
+        "stars": 91,
+        "forks": 15,
+        "updated_at": "2026-12-04T01:58:17Z",
+        "topics": [
+          "ai-gateway",
+          "ebpf",
+          "kubernetes",
+          "kv-cache",
+          "llm-inference",
+          "load-balancer",
+          "mcp",
+          "sglang",
+          "vllm",
+          "xdp"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
@@ -1334,7 +1339,49 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:52.552714+00:00"
+        "verified_at": "2026-12-04T03:09:48.906877+00:00"
+      }
+    },
+    {
+      "name": "reformed agent",
+      "description": "Reformed Agent: a Rust port of Hermes Agent that runs without Python or Node.js.",
+      "url": "https://github.com/yungSNAT/reformed-agent",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-11-09T10:47:38Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/yungSNAT/reformed-agent",
+          "published_at": null,
+          "repository_created_at": "2026-11-09T10:47:38Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/yungSNAT/reformed-agent"
+      ],
+      "signals": {
+        "stars": 74,
+        "forks": 0,
+        "updated_at": "2026-12-04T03:08:58Z",
+        "topics": [
+          "ai-agent",
+          "cli",
+          "coding-agents",
+          "developer-tools",
+          "hermes-agent",
+          "llm",
+          "mcp",
+          "rust",
+          "tui"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
@@ -1360,7 +1407,7 @@
       "signals": {
         "stars": 72,
         "forks": 12,
-        "updated_at": "2026-12-03T00:24:37Z",
+        "updated_at": "2026-12-04T03:06:46Z",
         "topics": [
           "ai",
           "inference",
@@ -1373,713 +1420,874 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:53.209284+00:00"
+        "verified_at": "2026-12-04T03:09:49.600426+00:00"
       }
     },
     {
-      "name": "ZettelForge Documentation",
-      "description": "ZettelForge documentation — tutorials, API reference, and architecture guides for the open-source CTI memory system with STIX knowledge graphs, alias resolution, and agent-native retrieval.",
-      "url": "https://docs.threatrecall.ai/",
+      "name": "Muapi",
+      "description": "Use MiniMax H3 API on Muapi for Hailuo text-to-video, image-to-video, and reference-to-video workflows.",
+      "url": "https://muapi.ai/minimax-h3",
       "categories": [
-        "Agent tools & integrations"
+        "Automation & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-04-06T20:26:58Z",
+      "repository_created_at": "2025-12-08T19:28:49Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/ThreatRecall/zettelforge",
+          "url": "https://github.com/Anil-matcha/MiniMax-H3-API",
           "published_at": null,
-          "repository_created_at": "2026-04-06T20:26:58Z"
+          "repository_created_at": "2025-12-08T19:28:49Z"
         }
       ],
       "source_urls": [
-        "https://github.com/ThreatRecall/zettelforge"
+        "https://github.com/Anil-matcha/MiniMax-H3-API"
       ],
       "signals": {
-        "stars": 69,
-        "forks": 10,
-        "updated_at": "2026-12-03T00:17:49Z",
+        "stars": 57,
+        "forks": 12,
+        "updated_at": "2026-12-04T03:08:17Z",
         "topics": [
-          "agentic-memory",
-          "ai-agent",
-          "claude-code",
-          "cti",
-          "cybersecurity",
-          "knowledge-graph",
-          "langchain",
-          "llm",
-          "llm-memory",
-          "mcp",
-          "mcp-server",
-          "mitre-attack"
+          "ai-image",
+          "ai-tools",
+          "ai-video",
+          "api",
+          "artificial-intelligence",
+          "generative-ai",
+          "image-api",
+          "image-generation",
+          "image-to-video",
+          "minimax",
+          "minimax-h3",
+          "minimax-h3-image"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:53.459546+00:00"
+        "verified_at": "2026-12-04T03:09:50.241688+00:00"
       }
     },
     {
-      "name": "crit",
-      "description": "A registry of tailored inference engines, by GPU and model.",
-      "url": "https://crit-hub.dev/",
+      "name": "DBine",
+      "description": "DBine is a free desktop database manager for 140+ engines: SQL Server, PostgreSQL, Oracle, MongoDB, Redis and more. Download it for Windows, macOS and Linux.",
+      "url": "https://dbine.com/en",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-09-28T10:58:41Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/addlayer-io/dbine",
+          "published_at": null,
+          "repository_created_at": "2026-09-28T10:58:41Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/addlayer-io/dbine"
+      ],
+      "signals": {
+        "stars": 54,
+        "forks": 3,
+        "updated_at": "2026-12-04T03:08:47Z",
+        "topics": [
+          "cassandra",
+          "clickhouse",
+          "database-client",
+          "database-gui",
+          "database-manager",
+          "databricks",
+          "duckdb",
+          "kdb",
+          "mcp-server",
+          "mongodb",
+          "mysql",
+          "oracle"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:50.544477+00:00"
+      }
+    },
+    {
+      "name": "arabic ai atlas",
+      "description": "The Arabic AI ecosystem as a map, a list, and a skill your agent can install.",
+      "url": "https://github.com/h9-tec/arabic-ai-atlas",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-04T13:01:36Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/h9-tec/arabic-ai-atlas",
+          "published_at": null,
+          "repository_created_at": "2026-10-04T13:01:36Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/h9-tec/arabic-ai-atlas"
+      ],
+      "signals": {
+        "stars": 52,
+        "forks": 8,
+        "updated_at": "2026-12-04T03:08:21Z",
+        "topics": [
+          "agent-skills",
+          "arabic",
+          "arabic-nlp",
+          "asr",
+          "awesome",
+          "awesome-list",
+          "claude-code",
+          "llm",
+          "mcp",
+          "mcp-server",
+          "speech",
+          "tts"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "FrankX",
+      "description": "Open-source AI operating system for Claude Code. 75+ auto-activating skills, 38 specialized agents, 35+ commands. Free to clone. Premium support available.",
+      "url": "https://frankx.ai/acos",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2025-10-25T01:53:09Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/frankxai/claude-skills-library",
+          "published_at": null,
+          "repository_created_at": "2025-10-25T01:53:09Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/frankxai/claude-skills-library"
+      ],
+      "signals": {
+        "stars": 51,
+        "forks": 7,
+        "updated_at": "2026-12-04T03:01:02Z",
+        "topics": [
+          "agentic-skills",
+          "ai-agents",
+          "ai-tools",
+          "anthropic",
+          "claude-code",
+          "context-engineering",
+          "developer-tools",
+          "llm",
+          "mcp",
+          "productivity",
+          "prompt-engineering",
+          "skills"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-04T03:09:51.366703+00:00"
+      }
+    },
+    {
+      "name": "strix halo engine lab",
+      "description": "C++ inference on AMD Strix Halo (one node or USB4 pair) and NVIDIA RTX PRO 6000. Engines for Qwen3.8-Flash-Next, Qwen3.8-27B, DeepSeek V4.1 Flash, GLM-5.3 Flash, Hy4-flash, MiniMax M3.1 Flash, MiniMax H3, MiniMax-H3-Image and Nemotron 3.5 Bolt E4B.",
+      "url": "https://github.com/hyukudan/strix-halo-engine-lab",
       "categories": [
         "Model APIs & inference"
       ],
       "published_at": null,
-      "repository_created_at": "2026-10-06T12:32:52Z",
+      "repository_created_at": "2026-09-29T08:05:32Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/crit-labs/crit",
+          "url": "https://github.com/hyukudan/strix-halo-engine-lab",
           "published_at": null,
-          "repository_created_at": "2026-10-06T12:32:52Z"
+          "repository_created_at": "2026-09-29T08:05:32Z"
         }
       ],
       "source_urls": [
-        "https://github.com/crit-labs/crit"
+        "https://github.com/hyukudan/strix-halo-engine-lab"
       ],
       "signals": {
-        "stars": 54,
-        "forks": 6,
-        "updated_at": "2026-12-02T23:22:43Z",
+        "stars": 44,
+        "forks": 9,
+        "updated_at": "2026-12-04T01:51:01Z",
         "topics": [
-          "claude-code",
-          "codex",
+          "amd",
           "cuda",
-          "inference-engine",
+          "deepseek",
+          "distributed-inference",
+          "gfx1151",
+          "gguf",
+          "hip",
           "llm-inference",
+          "mixture-of-experts",
+          "mtp",
+          "multi-node",
+          "qwen"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "ragon",
+      "description": "Frontier AI on hardware you own. Open-source coding agent that runs fully local on DGX Spark and compatible machines.",
+      "url": "https://github.com/dreamference/ragon",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-11-05T14:40:44Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/dreamference/ragon",
+          "published_at": null,
+          "repository_created_at": "2026-11-05T14:40:44Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/dreamference/ragon"
+      ],
+      "signals": {
+        "stars": 41,
+        "forks": 0,
+        "updated_at": "2026-12-04T03:00:07Z",
+        "topics": [
+          "ai-agent",
+          "ai-coding-assistant",
+          "air-gapped",
+          "coding-agent",
+          "confidential-ai",
+          "dgx-spark",
+          "gb10",
+          "llm-inference",
+          "local-ai",
+          "local-llm",
+          "nvidia-dgx-spark",
+          "nvidia-gb10"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "claude code plugins",
+      "description": "Claude Code plugin marketplace: repo-agnostic skills, hooks, agents, and MCP servers.",
+      "url": "https://github.com/melodic-software/claude-code-plugins",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-06-22T18:28:56Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/melodic-software/claude-code-plugins",
+          "published_at": null,
+          "repository_created_at": "2026-06-22T18:28:56Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/melodic-software/claude-code-plugins"
+      ],
+      "signals": {
+        "stars": 34,
+        "forks": 8,
+        "updated_at": "2026-12-04T03:08:23Z",
+        "topics": [
+          "agents",
+          "ai-tools",
+          "claude-code",
+          "marketplace",
+          "mcp",
+          "plugins"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "godspeed",
+      "description": "the ai agent you already use teaches you, and godspeed remembers where you got stuck. free and open source, runs on your claude or chatgpt plan with no api keys. mac, windows, linux.",
+      "url": "https://learnatgodspeed.com/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-27T00:24:01Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/bayshores/godspeed",
+          "published_at": null,
+          "repository_created_at": "2026-10-27T00:24:01Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/bayshores/godspeed"
+      ],
+      "signals": {
+        "stars": 30,
+        "forks": 4,
+        "updated_at": "2026-12-04T03:04:14Z",
+        "topics": [
+          "ai-education",
+          "ai-tutor",
+          "claude-code",
+          "claude-code-plugin",
+          "codex",
+          "desktop-app",
+          "edtech",
+          "education",
+          "knowledge-graph",
+          "learning-app",
+          "mcp",
           "mcp-server"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:53.619281+00:00"
+        "verified_at": "2026-12-04T03:09:52.166628+00:00"
       }
     },
     {
-      "name": "kitsune",
-      "description": "An MCP server and browser extension that lets coding agents work in background tabs of a recent Firefox-based browser.",
-      "url": "https://junyeong-nero.github.io/kitsune",
+      "name": "agentflow",
+      "description": "自托管 AI Agent 平台：拖拽式工作流 + 知识库 RAG + 27 个内置技能，默认 SQLite 单机可跑，一条 docker compose 私有化部署。Self-hosted, OpenAI-compatible.",
+      "url": "https://github.com/PHclaw/agentflow",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-10-16T11:02:51Z",
+      "repository_created_at": "2026-04-03T06:55:23Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/junyeong-nero/kitsune",
+          "url": "https://github.com/PHclaw/agentflow",
           "published_at": null,
-          "repository_created_at": "2026-10-16T11:02:51Z"
+          "repository_created_at": "2026-04-03T06:55:23Z"
         }
       ],
       "source_urls": [
-        "https://github.com/junyeong-nero/kitsune"
+        "https://github.com/PHclaw/agentflow"
       ],
       "signals": {
-        "stars": 50,
-        "forks": 6,
-        "updated_at": "2026-12-03T00:23:49Z",
+        "stars": 27,
+        "forks": 9,
+        "updated_at": "2026-12-04T02:09:11Z",
         "topics": [
-          "ai-agents",
-          "browser-automation",
-          "claude-code",
-          "firefox",
-          "firefox-extension",
-          "librewolf",
-          "mcp",
-          "mcp-server",
-          "model-context-protocol",
-          "zen-browser"
+          "agent-platform",
+          "ai-agent",
+          "docker",
+          "fastapi",
+          "knowledge-base",
+          "llm",
+          "low-code",
+          "openai-compatible",
+          "python",
+          "rag",
+          "react",
+          "self-hosted"
         ]
       },
       "verification": {
         "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:53.912986+00:00"
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "Glaze",
-      "description": "AI roleplay chat client. Local, novice-friendly, open-source.",
-      "url": "https://hydall.github.io/Glaze",
+      "name": "Moltskin Browser",
+      "description": "专注于社媒运营与 AI 多账号协同的自动化指纹浏览器 · AI-native fingerprint browser for social media operations & multi-account automation.",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "categories": [
+        "Automation & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-25T15:39:06Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/yushui2022/Moltskin-Browser",
+          "published_at": null,
+          "repository_created_at": "2026-10-25T15:39:06Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/yushui2022/Moltskin-Browser"
+      ],
+      "signals": {
+        "stars": 20,
+        "forks": 4,
+        "updated_at": "2026-12-04T03:04:17Z",
+        "topics": [
+          "ai-agent",
+          "anti-detect-browser",
+          "chromium",
+          "fingerprint-browser"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "Monica",
+      "description": "Modular .NET infrastructure for C# AI-era backends: Building Blocks, composable modules, built-in dashboards, and agent skills.",
+      "url": "https://github.com/Tairitsua/Monica",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2025-02-19T15:51:52Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/Tairitsua/Monica",
+          "published_at": null,
+          "repository_created_at": "2025-02-19T15:51:52Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/Tairitsua/Monica"
+      ],
+      "signals": {
+        "stars": 18,
+        "forks": 6,
+        "updated_at": "2026-12-04T03:01:56Z",
+        "topics": [
+          "ai-agent",
+          "blazor",
+          "ddd",
+          "dotnet",
+          "framework",
+          "job-scheduler",
+          "web-development"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "llamaMan",
+      "description": "A browser-based UI for launching, monitoring, clustering and managing multiple llama.cpp or Strata instances across your environments",
+      "url": "https://github.com/nullata/llamaMan",
       "categories": [
         "Developer tools & infrastructure"
       ],
       "published_at": null,
-      "repository_created_at": "2026-03-29T13:58:23Z",
+      "repository_created_at": "2026-03-22T01:44:27Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/hydall/Glaze",
+          "url": "https://github.com/nullata/llamaMan",
           "published_at": null,
-          "repository_created_at": "2026-03-29T13:58:23Z"
+          "repository_created_at": "2026-03-22T01:44:27Z"
         }
       ],
       "source_urls": [
-        "https://github.com/hydall/Glaze"
+        "https://github.com/nullata/llamaMan"
       ],
       "signals": {
-        "stars": 48,
-        "forks": 9,
-        "updated_at": "2026-12-02T23:15:26Z"
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:54.212811+00:00"
-      }
-    },
-    {
-      "name": "mcp logic",
-      "description": "Fully functional AI Logic Calculator utilizing Prover9/Mace4 via Python based Model Context Protocol (MCP-Server)- tool for Windows, Linux, Claude App etc",
-      "url": "https://github.com/angrysky56/mcp-logic",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-01-13T23:34:09Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/angrysky56/mcp-logic",
-          "published_at": null,
-          "repository_created_at": "2025-01-13T23:34:09Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/angrysky56/mcp-logic"
-      ],
-      "signals": {
-        "stars": 47,
-        "forks": 12,
-        "updated_at": "2026-12-03T00:24:01Z",
-        "topics": [
-          "ai",
-          "claude-3-5-sonnet",
-          "llm",
-          "logic",
-          "mcp-server",
-          "server",
-          "tool"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "TokenSafe",
-      "description": "Three tools, one loop: TokenSafe cuts what your agent reads, Sextant checks the running app, Review Gatekeeper routes every PR to the right reviewer.",
-      "url": "https://tokensafe.dev/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-11-08T00:30:49Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/tokensafe-dev/tokensafe",
-          "published_at": null,
-          "repository_created_at": "2026-11-08T00:30:49Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/tokensafe-dev/tokensafe"
-      ],
-      "signals": {
-        "stars": 47,
-        "forks": 3,
-        "updated_at": "2026-12-03T00:20:20Z",
-        "topics": [
-          "ai-agents",
-          "antigravity",
-          "claude",
-          "claude-code",
-          "claude-desktop",
-          "cli",
-          "codex",
-          "context-window",
-          "cursor",
-          "developer-tools",
-          "llm",
-          "mcp"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:54.513239+00:00"
-      }
-    },
-    {
-      "name": "Pump Up",
-      "description": "Describe an idea you want to automate. Pump Up turns it into a workflow which agents run and improve over time.",
-      "url": "https://pumpup.com/",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": "2026-12-02T18:12:40Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "hacker_news",
-          "url": "https://news.ycombinator.com/item?id=50733032",
-          "published_at": "2026-12-02T18:12:40Z",
-          "repository_created_at": null
-        }
-      ],
-      "source_urls": [
-        "https://news.ycombinator.com/item?id=50733032"
-      ],
-      "signals": {
-        "points": 14,
-        "comments": 11
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-03T00:25:54.743811+00:00"
-      }
-    },
-    {
-      "name": "verdict",
-      "description": "Claude Code QA agent with memory, plus a read-only MCP server (verdict-qa-mcp on PyPI): baseline → delta runs (NEW/REGRESSED), a fact harness so the model judges while the system measures, hash-chained run history, flaky quarantine with expiry, and an exit-code release gate for CI. Ships six scored eval fixtures — misses published.",
-      "url": "https://github.com/ArtJack/verdict",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-08-25T21:39:12Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/ArtJack/verdict",
-          "published_at": null,
-          "repository_created_at": "2026-08-25T21:39:12Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/ArtJack/verdict"
-      ],
-      "signals": {
-        "stars": 36,
-        "forks": 0,
-        "updated_at": "2026-12-03T00:15:03Z",
-        "topics": [
-          "ai-agents",
-          "claude-code",
-          "claude-code-plugin",
-          "flaky-tests",
-          "mcp",
-          "mcp-server",
-          "model-context-protocol",
-          "python",
-          "qa",
-          "release-gate",
-          "subagents",
-          "testing"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "piqc",
-      "description": "Free, read-only GPU waste scanner for Kubernetes inference clusters, by Paralleliq. Finds idle GPUs, oversized GPU tiers and wasted capacity in vLLM deployments.",
-      "url": "https://github.com/paralleliq/piqc",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2025-11-02T05:32:00Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/paralleliq/piqc",
-          "published_at": null,
-          "repository_created_at": "2025-11-02T05:32:00Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/paralleliq/piqc"
-      ],
-      "signals": {
-        "stars": 31,
+        "stars": 18,
         "forks": 2,
-        "updated_at": "2026-12-02T22:59:26Z",
+        "updated_at": "2026-12-04T02:06:02Z",
         "topics": [
-          "ai-infrastructure",
-          "cloud-native",
-          "cost-optimization",
-          "finops",
-          "gpu",
-          "gpu-utilization",
-          "gpu-waste",
-          "introspection",
-          "kubernetes",
+          "clustering",
+          "frontend",
+          "llamacpp",
           "llm",
           "llm-inference",
-          "mlops"
+          "llm-infrastructure",
+          "llm-manager",
+          "llm-proxy",
+          "mcp",
+          "proxy",
+          "rest-api",
+          "strata"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "self evolve",
-      "description": "Methodology and deterministic evaluation tools for iterative improvement of skills, repositories and agent workflows, with independent review and regression checks.",
-      "url": "https://github.com/DaizeDong/self-evolve",
+      "name": "sulla desktop",
+      "description": "Business-ready AI agent desktop app. Easy to install, free to run. Built with Electron and Lima VM.",
+      "url": "https://github.com/merchantprotocol/sulla-desktop",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-06-23T17:04:37Z",
+      "repository_created_at": "2026-01-28T19:35:55Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/DaizeDong/self-evolve",
+          "url": "https://github.com/merchantprotocol/sulla-desktop",
           "published_at": null,
-          "repository_created_at": "2026-06-23T17:04:37Z"
+          "repository_created_at": "2026-01-28T19:35:55Z"
         }
       ],
       "source_urls": [
-        "https://github.com/DaizeDong/self-evolve"
+        "https://github.com/merchantprotocol/sulla-desktop"
       ],
       "signals": {
-        "stars": 27,
-        "forks": 1,
-        "updated_at": "2026-12-03T00:17:54Z",
+        "stars": 15,
+        "forks": 2,
+        "updated_at": "2026-12-04T03:09:29Z",
         "topics": [
-          "agent",
-          "agent-evolution",
           "ai",
           "ai-agent",
-          "ai-safety",
-          "autonomous-agents",
-          "claude",
-          "claude-code",
-          "claude-plugin",
-          "claude-skill",
-          "evals",
+          "desktop-app",
+          "electron",
           "llm"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "saetta",
-      "description": "A fully native local coding agent in C, combining an inference engine and agent harness in a single runtime. A complete port of Pi, built for Apple Silicon (M1+ with 32 GB RAM or more), supporting Qwen3.8, Inkling 2 Mini, and a growing range of open coding models.",
-      "url": "https://github.com/antonellof/saetta",
+      "name": "OpenTallas",
+      "description": "Open research toward model-specific mask-ROM LLM inference silicon: analytical studies, an ABI 3.0 compiler/runtime and cycle model, synthesizable RTL, and open-PDK physical evidence — gated against itself by a 19-rung board that is deliberately mostly red.",
+      "url": "https://github.com/bojieli/OpenTallas",
       "categories": [
         "Model APIs & inference"
       ],
       "published_at": null,
-      "repository_created_at": "2026-11-19T15:13:32Z",
+      "repository_created_at": "2026-08-27T15:01:08Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/antonellof/saetta",
+          "url": "https://github.com/bojieli/OpenTallas",
           "published_at": null,
-          "repository_created_at": "2026-11-19T15:13:32Z"
+          "repository_created_at": "2026-08-27T15:01:08Z"
         }
       ],
       "source_urls": [
-        "https://github.com/antonellof/saetta"
-      ],
-      "signals": {
-        "stars": 24,
-        "forks": 0,
-        "updated_at": "2026-12-02T22:52:34Z",
-        "topics": [
-          "apple-silicon",
-          "c",
-          "claude-code",
-          "coding-agent",
-          "coding-agents",
-          "inference",
-          "inkling-2-mini",
-          "llm",
-          "llm-inference",
-          "local-llm",
-          "lora",
-          "macos"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "flowly",
-      "description": "Knows your world. Answers to you. — the open-source personal AI agent you own.",
-      "url": "https://github.com/Nocetic/flowly",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-06-25T02:15:29Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/Nocetic/flowly",
-          "published_at": null,
-          "repository_created_at": "2026-06-25T02:15:29Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/Nocetic/flowly"
-      ],
-      "signals": {
-        "stars": 18,
-        "forks": 1,
-        "updated_at": "2026-12-03T00:14:36Z",
-        "topics": [
-          "agent",
-          "ai-agent",
-          "ai-memory",
-          "byok",
-          "cli",
-          "knowledge-graph",
-          "llm",
-          "local-first",
-          "mcp",
-          "open-source",
-          "personal-ai",
-          "privacy"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "symgraph",
-      "description": "Semantic code intelligence MCP server - build knowledge graphs of codebases to enhance AI-assisted code exploration.",
-      "url": "https://github.com/grahambrooks/symgraph",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-02-01T17:56:08Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/grahambrooks/symgraph",
-          "published_at": null,
-          "repository_created_at": "2026-02-01T17:56:08Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/grahambrooks/symgraph"
-      ],
-      "signals": {
-        "stars": 16,
-        "forks": 2,
-        "updated_at": "2026-12-03T00:18:18Z",
-        "topics": [
-          "mcp-server"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "pi gemini auth",
-      "description": "A small local rotator that serves your Google Antigravity accounts to the Pi coding agent over an OpenAI-compatible API.",
-      "url": "https://github.com/fzn0x/pi-gemini-auth",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-11-10T04:03:10Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/fzn0x/pi-gemini-auth",
-          "published_at": null,
-          "repository_created_at": "2026-11-10T04:03:10Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/fzn0x/pi-gemini-auth"
+        "https://github.com/bojieli/OpenTallas"
       ],
       "signals": {
         "stars": 15,
-        "forks": 0,
-        "updated_at": "2026-12-02T22:03:24Z",
+        "forks": 3,
+        "updated_at": "2026-12-04T03:09:21Z",
         "topics": [
-          "antigravity",
-          "gemini",
-          "openai-compatible",
-          "pi",
-          "pi-agent",
-          "rotator"
+          "accelerator",
+          "asap7",
+          "computer-architecture",
+          "hardware-acceleration",
+          "llm-inference",
+          "mask-rom",
+          "open-source-eda",
+          "openroad",
+          "reproducible-research",
+          "systemverilog",
+          "verilator",
+          "yosys"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "bigbullui",
-      "description": "634 zero-dependency React 19 + Tailwind v4 components, 75 page blocks, 1,099 icons, CLI, local MCP, and SKILL.md. Ticket Stub design language, MIT.",
-      "url": "https://github.com/F0Rextasy/bigbullui",
+      "name": "AcruxCore",
+      "description": "Open-source LLMOps platform with prompt management, an OpenAI-compatible AI gateway, OpenTelemetry tracing, a versioned tool catalog, and LLM evaluation. Use hosted or self-host with TypeScript and Python SDKs.",
+      "url": "https://github.com/AcruxCore/AcruxCore",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-08-03T11:20:27Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/AcruxCore/AcruxCore",
+          "published_at": null,
+          "repository_created_at": "2026-08-03T11:20:27Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/AcruxCore/AcruxCore"
+      ],
+      "signals": {
+        "stars": 15,
+        "forks": 2,
+        "updated_at": "2026-12-04T02:09:15Z",
+        "topics": [
+          "ai-gateway",
+          "evaluation-framework",
+          "langfuse-alternative",
+          "langsmith-alternative",
+          "llm-agents",
+          "llm-evaluation",
+          "llm-gateway",
+          "llm-observability",
+          "llm-ops",
+          "llm-tools",
+          "llm-tracing",
+          "llmops"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "usbplus",
+      "description": "USB+ — Universal Systems Bridge. One skill format, every agent runtime: 529 skills, 16 target formats, Trust Layer (secscan + mcprobe), zero-dependency CLI, HTTP MCP server.",
+      "url": "https://github.com/PeepSick/usbplus",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-09-05T00:36:26Z",
+      "repository_created_at": "2026-10-15T19:25:52Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/F0Rextasy/bigbullui",
+          "url": "https://github.com/PeepSick/usbplus",
           "published_at": null,
-          "repository_created_at": "2026-09-05T00:36:26Z"
+          "repository_created_at": "2026-10-15T19:25:52Z"
         }
       ],
       "source_urls": [
-        "https://github.com/F0Rextasy/bigbullui"
+        "https://github.com/PeepSick/usbplus"
       ],
       "signals": {
         "stars": 13,
-        "forks": 0,
-        "updated_at": "2026-12-03T00:23:15Z",
+        "forks": 2,
+        "updated_at": "2026-12-04T02:25:57Z",
         "topics": [
-          "agent-skills",
-          "blocks",
+          "ai",
+          "ai-agents",
+          "ai-security",
+          "ai-tools",
+          "automation",
+          "bridge",
+          "claude",
           "cli",
-          "components",
-          "copy-paste",
-          "design-system",
-          "icons",
-          "mcp-server",
-          "model-context-protocol",
-          "react",
-          "react-19",
-          "shadcn-registry"
+          "developer-tools",
+          "llm",
+          "mcp",
+          "model-context-protocol"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "parcad",
-      "description": "Open-source CAD your AI can check. Parts are JavaScript on an exact B-rep kernel, measured before you print. Use the hosted MCP server or run it on your machine.",
-      "url": "https://github.com/ierehon1905/parcad",
+      "name": "llmx",
+      "description": "Dependency-free C++ LLM inference runtime written from scratch: CPU, Vulkan, ROCm and CUDA backends, GGUF and safetensors models, layer and tensor split across GPUs, and an OpenAI-compatible multi-user server.",
+      "url": "https://github.com/mxxm-t/llmx",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-09-18T22:08:17Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/mxxm-t/llmx",
+          "published_at": null,
+          "repository_created_at": "2026-09-18T22:08:17Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/mxxm-t/llmx"
+      ],
+      "signals": {
+        "stars": 12,
+        "forks": 0,
+        "updated_at": "2026-12-04T02:45:52Z",
+        "topics": [
+          "cpp",
+          "cuda",
+          "gguf",
+          "gguf-model-support",
+          "gguf-models",
+          "gguf-runner",
+          "inference",
+          "inference-api",
+          "inference-engine",
+          "inference-server",
+          "llm",
+          "llms"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "xuen",
+      "description": "随机灵感词 × 外部 agent 模拟研究者的 TUI 循环",
+      "url": "https://github.com/183600/xuen",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-08-06T01:23:16Z",
+      "repository_created_at": "2026-10-07T15:55:56Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/ierehon1905/parcad",
+          "url": "https://github.com/183600/xuen",
           "published_at": null,
-          "repository_created_at": "2026-08-06T01:23:16Z"
+          "repository_created_at": "2026-10-07T15:55:56Z"
         }
       ],
       "source_urls": [
-        "https://github.com/ierehon1905/parcad"
+        "https://github.com/183600/xuen"
       ],
       "signals": {
-        "stars": 10,
-        "forks": 2,
-        "updated_at": "2026-12-03T00:22:50Z",
+        "stars": 9,
+        "forks": 0,
+        "updated_at": "2026-12-04T02:54:30Z",
         "topics": [
-          "3d-printing",
-          "3mf",
-          "ai-agents",
-          "cad",
-          "claude",
-          "code-cad",
-          "mcp",
-          "mcp-server",
-          "model-context-protocol",
-          "opencascade",
-          "parametric-cad",
-          "step"
+          "ai-agent",
+          "cli",
+          "llm",
+          "python",
+          "tui"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "mlxl3",
-      "description": "Private local AI with EXL3 models on Apple Silicon (Rust + MLX + Metal) and Windows GPUs: agent, image generation, OpenAI-compatible server, CLI.",
-      "url": "https://github.com/0xZKnw/mlxl3",
+      "name": "youtube mcp",
+      "description": "YouTube MCP server: get YouTube video transcripts, search YouTube, browse channels and playlists from Claude, ChatGPT, Cursor and VS Code. Remote, free tier.",
+      "url": "https://github.com/tubeagentkit/youtube-mcp",
       "categories": [
-        "Generative media"
+        "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-09-01T16:53:02Z",
+      "repository_created_at": "2026-09-12T20:07:58Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/0xZKnw/mlxl3",
+          "url": "https://github.com/tubeagentkit/youtube-mcp",
           "published_at": null,
-          "repository_created_at": "2026-09-01T16:53:02Z"
+          "repository_created_at": "2026-09-12T20:07:58Z"
         }
       ],
       "source_urls": [
-        "https://github.com/0xZKnw/mlxl3"
+        "https://github.com/tubeagentkit/youtube-mcp"
       ],
       "signals": {
-        "stars": 10,
-        "forks": 4,
-        "updated_at": "2026-12-03T00:14:58Z",
+        "stars": 9,
+        "forks": 1,
+        "updated_at": "2026-12-04T02:53:21Z",
         "topics": [
           "ai-agent",
-          "apple-silicon",
-          "cuda",
-          "exl3",
-          "exllamav3",
-          "inference",
+          "ai-tools",
+          "chatgpt",
+          "claude",
+          "claude-desktop",
+          "cursor",
+          "gemini-cli-extension",
           "llm",
-          "local-ai",
-          "local-llm",
-          "macos",
-          "metal",
-          "mlx"
+          "mcp",
+          "mcp-server",
+          "model-context-protocol",
+          "remote-mcp-server"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "dravr embacle",
+      "description": "Rust library wrapping 12 AI CLI tools as pluggable LLM providers — with OpenAI API client, ACP headless mode, agent loop, MCP server, and OpenAI-compatible REST API",
+      "url": "https://github.com/dravr-ai/dravr-embacle",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-02-26T05:48:17Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/dravr-ai/dravr-embacle",
+          "published_at": null,
+          "repository_created_at": "2026-02-26T05:48:17Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/dravr-ai/dravr-embacle"
+      ],
+      "signals": {
+        "stars": 9,
+        "forks": 0,
+        "updated_at": "2026-12-04T02:16:48Z",
+        "topics": [
+          "acp",
+          "agent",
+          "agent-harness",
+          "claude-code",
+          "cline",
+          "codex",
+          "copilot",
+          "cursor",
+          "gemini",
+          "goose",
+          "kilo",
+          "kiro"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
@@ -2105,7 +2313,7 @@
       "signals": {
         "stars": 9,
         "forks": 0,
-        "updated_at": "2026-12-02T23:33:43Z",
+        "updated_at": "2026-12-04T01:02:50Z",
         "topics": [
           "apple-silicon",
           "inference",
@@ -2117,45 +2325,52 @@
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "Phaseo",
-      "description": "Open-source, OpenAI-compatible AI gateway with health-aware routing, failover, and live telemetry (cost, latency, errors). Built for production.",
-      "url": "https://github.com/phaseoteam/Phaseo",
+      "name": "ai shell desktop",
+      "description": "AI Shell Desktop — 基于 DeepSeek Harness 的跨平台桌面 AI Shell：SSH 终端、AI Agent、文件管理、插件生态与离线机器绑定 License。",
+      "url": "https://github.com/Alexliwenhao/ai-shell-desktop",
       "categories": [
-        "Model APIs & inference"
+        "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2025-06-12T08:58:58Z",
+      "repository_created_at": "2026-09-23T07:00:24Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/phaseoteam/Phaseo",
+          "url": "https://github.com/Alexliwenhao/ai-shell-desktop",
           "published_at": null,
-          "repository_created_at": "2025-06-12T08:58:58Z"
+          "repository_created_at": "2026-09-23T07:00:24Z"
         }
       ],
       "source_urls": [
-        "https://github.com/phaseoteam/Phaseo"
+        "https://github.com/Alexliwenhao/ai-shell-desktop"
       ],
       "signals": {
-        "stars": 9,
-        "forks": 4,
-        "updated_at": "2026-12-02T22:31:49Z",
+        "stars": 8,
+        "forks": 0,
+        "updated_at": "2026-12-04T02:53:42Z",
         "topics": [
-          "ai-gateway",
-          "database",
-          "llm",
-          "python",
-          "typescript"
+          "agent",
+          "ai-agent",
+          "ai-shell",
+          "cordis",
+          "deepseek-harness",
+          "desktop",
+          "dsh-plugin",
+          "electron",
+          "license-activation",
+          "machine-binding",
+          "macos",
+          "offline-license"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
@@ -2181,7 +2396,7 @@
       "signals": {
         "stars": 8,
         "forks": 1,
-        "updated_at": "2026-12-03T00:24:54Z",
+        "updated_at": "2026-12-04T02:35:08Z",
         "topics": [
           "anthropic-api",
           "apple-silicon",
@@ -2200,488 +2415,261 @@
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "jiyuu",
-      "description": "(1) A monorepo of tools, MCPs, and agent skills I use regularly as an AI software engineer. (2) Rigorous notes and solutions for core algorithms and computing fundamentals broken down for deliberate practice with Anki.",
-      "url": "https://github.com/Unique-Divine/jiyuu",
+      "name": "orinfer",
+      "description": "LLM and vision-language inference on NVIDIA Jetson, powered by Rust and TileLang.",
+      "url": "https://github.com/iMMIQ/orinfer",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-03T02:22:48Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/iMMIQ/orinfer",
+          "published_at": null,
+          "repository_created_at": "2026-10-03T02:22:48Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/iMMIQ/orinfer"
+      ],
+      "signals": {
+        "stars": 8,
+        "forks": 5,
+        "updated_at": "2026-12-04T01:57:56Z",
+        "topics": [
+          "jetson",
+          "llm-inference",
+          "rust",
+          "tilelang"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "github_repository_api",
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
+      }
+    },
+    {
+      "name": "telegram mcp kit",
+      "description": "Connect Claude (or any MCP client) to your own Telegram in ~15 minutes: setup prompt for Claude Code/Codex, production patches (shared daemon, extra tools, multi-account), watchdog, and every gotcha that cost us hours. On top of chigwell/telegram-mcp.",
+      "url": "https://github.com/tonydzi/telegram-mcp-kit",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2023-09-23T19:29:26Z",
+      "repository_created_at": "2026-08-10T14:39:10Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/Unique-Divine/jiyuu",
+          "url": "https://github.com/tonydzi/telegram-mcp-kit",
           "published_at": null,
-          "repository_created_at": "2023-09-23T19:29:26Z"
+          "repository_created_at": "2026-08-10T14:39:10Z"
         }
       ],
       "source_urls": [
-        "https://github.com/Unique-Divine/jiyuu"
+        "https://github.com/tonydzi/telegram-mcp-kit"
       ],
       "signals": {
-        "stars": 7,
+        "stars": 6,
         "forks": 1,
-        "updated_at": "2026-12-03T00:18:05Z",
+        "updated_at": "2026-12-04T02:55:55Z",
         "topics": [
           "agent-skills",
-          "ai-context",
-          "algorithms",
-          "anki-cards",
-          "code-graph",
-          "codebase-memory",
-          "dotfiles",
-          "go",
-          "golang",
-          "leetcode",
-          "leetcode-solutions",
-          "markdown-toc"
+          "ai-agents",
+          "claude",
+          "claude-code",
+          "claude-code-skills",
+          "claude-skills",
+          "codex",
+          "mcp",
+          "mcp-server",
+          "model-context-protocol",
+          "skill-md",
+          "telegram"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "aisathome",
-      "description": "Open-weight AI on volunteers' GPUs: a gateway and a node that serve open models (Qwen) through an OpenAI-compatible API and chat, plus volunteer science (Lean proofs). Non-commercial, Apache-2.0.",
-      "url": "https://github.com/aisathome/aisathome",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-10-10T08:28:59Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/aisathome/aisathome",
-          "published_at": null,
-          "repository_created_at": "2026-10-10T08:28:59Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/aisathome/aisathome"
-      ],
-      "signals": {
-        "stars": 7,
-        "forks": 0,
-        "updated_at": "2026-12-02T22:39:04Z",
-        "topics": [
-          "boinc",
-          "distributed-inference",
-          "go",
-          "gpu",
-          "gridcoin",
-          "lean4",
-          "llama-cpp",
-          "llm",
-          "open-weight-models",
-          "openai-api",
-          "qwen",
-          "self-hosted"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "newt agent",
-      "description": "An Experimental \"uplift\" harness ... making small models smarter.",
-      "url": "https://github.com/Gilamonster-Foundation/newt-agent",
+      "name": "shuita ai price",
+      "description": "MCP server + Agent Skill for AI subscription price comparison: live, verified prices for ChatGPT Plus/Pro, Claude Pro/Max, Gemini, Grok and Cursor across 130+ shops, updated hourly. AI 订阅比价 · 水獭 shuita.xyz",
+      "url": "https://github.com/gm365/shuita-ai-price",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-05-25T16:46:28Z",
+      "repository_created_at": "2026-10-15T11:36:37Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/Gilamonster-Foundation/newt-agent",
+          "url": "https://github.com/gm365/shuita-ai-price",
           "published_at": null,
-          "repository_created_at": "2026-05-25T16:46:28Z"
+          "repository_created_at": "2026-10-15T11:36:37Z"
         }
       ],
       "source_urls": [
-        "https://github.com/Gilamonster-Foundation/newt-agent"
+        "https://github.com/gm365/shuita-ai-price"
       ],
       "signals": {
         "stars": 6,
         "forks": 2,
-        "updated_at": "2026-12-03T00:24:27Z",
+        "updated_at": "2026-12-04T02:32:08Z",
         "topics": [
-          "ai-agent",
+          "agent-skills",
+          "ai-subscription",
           "ai-tools",
-          "dgx-spark",
-          "herdr",
-          "herdr-integration",
-          "ocap",
-          "pyo3",
-          "python",
-          "rust-library"
+          "chatgpt",
+          "chatgpt-plus",
+          "claude",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "cursor",
+          "gemini",
+          "grok"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "PwrSnap",
-      "description": "Screenshots and recording for macOS and Windows. Snap, annotate, blur, ship. Optional AI rides the agent you already have, enabling OCR search, automatic filenames, edit with chat, and accessing your snaps from other agents with MCP.",
-      "url": "https://github.com/pwrdrvr/PwrSnap",
+      "name": "deep research",
+      "description": "Deep research agent for the terminal and browser. Plans a question into sub-topics, researches them in parallel on the web, fact-checks every claim against the pages it read, and writes a cited, auditable report (Markdown/PDF/JSON) you can ask follow-ups about. Any OpenAI-compatible, local or Claude model; free by default via OpenRouter + SearXNG.",
+      "url": "https://github.com/juanhuttemann/deep-research",
       "categories": [
-        "Agent tools & integrations"
+        "Model APIs & inference"
       ],
       "published_at": null,
-      "repository_created_at": "2026-05-03T02:25:59Z",
+      "repository_created_at": "2026-09-25T02:37:41Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/pwrdrvr/PwrSnap",
+          "url": "https://github.com/juanhuttemann/deep-research",
           "published_at": null,
-          "repository_created_at": "2026-05-03T02:25:59Z"
+          "repository_created_at": "2026-09-25T02:37:41Z"
         }
       ],
       "source_urls": [
-        "https://github.com/pwrdrvr/PwrSnap"
+        "https://github.com/juanhuttemann/deep-research"
       ],
       "signals": {
         "stars": 6,
         "forks": 0,
-        "updated_at": "2026-12-03T00:12:55Z",
+        "updated_at": "2026-12-04T01:42:55Z",
         "topics": [
-          "acp",
-          "ai-tools",
-          "codex",
-          "grok-build",
-          "kimi",
-          "macos",
-          "mcp",
-          "qwen",
-          "screen-capture",
-          "screenshot",
-          "windows"
+          "ai-agent",
+          "citations",
+          "cli",
+          "deep-research",
+          "fact-checking",
+          "firecrawl",
+          "golang",
+          "llm",
+          "local-llm",
+          "multi-agent",
+          "openai-compatible",
+          "openrouter"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "MagNum",
-      "description": "An AI Agent Without an API",
-      "url": "https://github.com/mbbgreen/MagNum",
+      "name": "AgentRedactor",
+      "description": "Agent Redactor redacts sensitive information including PII sent to AI providers from AI agents by using regex, local AI model and keyword matching. It operates as a transparent proxy sitting between your agent and the AI provider.",
+      "url": "https://github.com/Negative-Star-Innovators/AgentRedactor",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-11-09T12:24:28Z",
+      "repository_created_at": "2026-07-24T01:03:04Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/mbbgreen/MagNum",
+          "url": "https://github.com/Negative-Star-Innovators/AgentRedactor",
           "published_at": null,
-          "repository_created_at": "2026-11-09T12:24:28Z"
+          "repository_created_at": "2026-07-24T01:03:04Z"
         }
       ],
       "source_urls": [
-        "https://github.com/mbbgreen/MagNum"
+        "https://github.com/Negative-Star-Innovators/AgentRedactor"
       ],
       "signals": {
         "stars": 5,
         "forks": 1,
-        "updated_at": "2026-12-03T00:16:59Z",
+        "updated_at": "2026-12-04T02:56:01Z",
         "topics": [
-          "agent",
-          "ai",
-          "ai-agent",
           "ai-agents",
-          "ai-assistant",
-          "chatbot",
-          "chatgpt",
-          "deepseek",
-          "gemini",
-          "glm",
-          "llm",
-          "magnum"
+          "ai-tools",
+          "anonymization",
+          "compliance",
+          "data-anonymization",
+          "data-privacy",
+          "gdpr",
+          "legal-tech",
+          "pii",
+          "pii-anonymization",
+          "pii-detection",
+          "pii-masking"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     },
     {
-      "name": "market intel",
-      "description": "Thin Claude Code skill for commercial/market research. Triages 15 specialized data domains, detects + auto-configures the right MCP sources, delegates heavy retrieval to deep-research. Curated source matrix, deterministic refresh pipeline (Discovery + adversarial verify + gh-api gate), companion-config auto-registration, citation guardrails.",
-      "url": "https://github.com/DaizeDong/market-intel",
+      "name": "blockrun llm",
+      "description": "Python SDK for BlockRun — every frontier model, pay-per-call with USDC. OpenAI-compatible. Zero rate limits.",
+      "url": "https://github.com/BlockRunAI/blockrun-llm",
       "categories": [
-        "Agent tools & integrations"
+        "Developer tools & infrastructure"
       ],
       "published_at": null,
-      "repository_created_at": "2026-06-01T05:43:59Z",
+      "repository_created_at": "2025-12-27T16:55:11Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/DaizeDong/market-intel",
+          "url": "https://github.com/BlockRunAI/blockrun-llm",
           "published_at": null,
-          "repository_created_at": "2026-06-01T05:43:59Z"
+          "repository_created_at": "2025-12-27T16:55:11Z"
         }
       ],
       "source_urls": [
-        "https://github.com/DaizeDong/market-intel"
+        "https://github.com/BlockRunAI/blockrun-llm"
       ],
       "signals": {
         "stars": 5,
-        "forks": 0,
-        "updated_at": "2026-12-03T00:15:13Z",
+        "forks": 4,
+        "updated_at": "2026-12-04T02:22:46Z",
         "topics": [
-          "agent",
-          "ai",
-          "ai-agent",
-          "claude",
-          "claude-code",
-          "claude-plugin",
-          "claude-skill",
-          "competitor-analysis",
-          "data-sources",
-          "deep-research",
-          "finance",
-          "llm"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "on munseo.github.io",
-      "description": "On 문서 — 한글(HWP·HWPX)·PDF·오피스 문서를 브라우저에서 열고 고치고, 공문서 꼴 한글을 만들고, 결재 전 점검까지. AI 채팅 MCP 연결 지원 · Korean HWP/HWPX viewer, editor & document checker",
-      "url": "https://github.com/on-munseo/on-munseo.github.io",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-11-19T13:08:25Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/on-munseo/on-munseo.github.io",
-          "published_at": null,
-          "repository_created_at": "2026-11-19T13:08:25Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/on-munseo/on-munseo.github.io"
-      ],
-      "signals": {
-        "stars": 5,
-        "forks": 0,
-        "updated_at": "2026-12-03T00:13:06Z",
-        "topics": [
-          "document",
-          "document-parser",
-          "docx",
-          "government",
-          "hancom",
-          "hangul",
-          "hwp",
-          "hwp-editor",
-          "hwp-viewer",
-          "hwpx",
-          "korean",
-          "korean-nlp"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "ii agent runtime",
-      "description": "Secure. Deploy. Measure. Open infrastructure for agent harnesses.",
-      "url": "https://github.com/intelligent-iterations/ii-agent-runtime",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-09-17T02:35:21Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/intelligent-iterations/ii-agent-runtime",
-          "published_at": null,
-          "repository_created_at": "2026-09-17T02:35:21Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/intelligent-iterations/ii-agent-runtime"
-      ],
-      "signals": {
-        "stars": 5,
-        "forks": 0,
-        "updated_at": "2026-12-02T23:55:26Z",
-        "topics": [
-          "ai-governance",
-          "ai-infrastructure",
-          "ai-safety",
-          "ai-tools"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "KeyHybrid",
-      "description": "Zero-knowledge vault + local OpenAI-compatible gateway for AI provider keys (Go, Rust, Tauri).",
-      "url": "https://github.com/in100tiva/KeyHybrid",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-10-26T01:27:46Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/in100tiva/KeyHybrid",
-          "published_at": null,
-          "repository_created_at": "2026-10-26T01:27:46Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/in100tiva/KeyHybrid"
-      ],
-      "signals": {
-        "stars": 5,
-        "forks": 0,
-        "updated_at": "2026-12-02T22:47:53Z",
-        "topics": [
-          "ai-gateway",
-          "go",
-          "llm",
-          "openai-proxy",
-          "rust",
-          "secrets",
-          "secrets-management",
-          "security",
-          "security-tools",
-          "svelte",
-          "tauri",
-          "zero-knowledge"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "Tisty",
-      "description": "Shared working memory for you and your AI agent: you see the whole, your agent every detail. Markdown notes, documents and tasks on your disk, with a local MCP server for GitHub Copilot, Claude Code, Codex and Cursor. Open source, no account.",
-      "url": "https://github.com/rgdevment/Tisty",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-11-26T04:35:45Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/rgdevment/Tisty",
-          "published_at": null,
-          "repository_created_at": "2026-11-26T04:35:45Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/rgdevment/Tisty"
-      ],
-      "signals": {
-        "stars": 4,
-        "forks": 2,
-        "updated_at": "2026-12-03T00:23:18Z",
-        "topics": [
-          "agent-memory",
-          "ai-agent-memory",
           "ai-agents",
-          "context-engineering",
-          "local-first",
-          "markdown",
-          "mcp",
-          "mcp-server",
-          "note-taking",
-          "notion-alternative",
-          "obsidian-alternative",
-          "persistent-memory"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
-      }
-    },
-    {
-      "name": "topology aware gpu scheduling",
-      "description": "Topology- and workload-aware GPU scheduling with Ray and NVIDIA Dynamo for distributed LLM inference across heterogeneous GPU clusters, evaluated using normalized Job Completion Time.",
-      "url": "https://github.com/LawrenceL05/topology-aware-gpu-scheduling",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-09-13T02:25:51Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/LawrenceL05/topology-aware-gpu-scheduling",
-          "published_at": null,
-          "repository_created_at": "2026-09-13T02:25:51Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/LawrenceL05/topology-aware-gpu-scheduling"
-      ],
-      "signals": {
-        "stars": 4,
-        "forks": 3,
-        "updated_at": "2026-12-03T00:01:52Z",
-        "topics": [
-          "distributed-computing",
-          "gpu-scheduling",
-          "heterogeneous-computing",
-          "large-language-models",
-          "llm-inference",
-          "machine-learning",
-          "nvidia-dynamo",
           "python",
-          "ray",
-          "topology-aware"
+          "usdc",
+          "x402"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "github_repository_api",
-        "verified_at": "2026-12-03T00:25:18.353207+00:00"
+        "verified_at": "2026-12-04T03:09:27.847022+00:00"
       }
     }
   ]
