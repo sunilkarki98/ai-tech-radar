@@ -129,7 +129,7 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
       <div className="tool-detail-main">
         <Link className="tool-detail-back" href="/open-source-radar">
-          <ArrowLeft size={15} aria-hidden="true" /> Back to discoveries
+          <ArrowLeft size={15} aria-hidden="true" /> Back to Open-Source Radar
         </Link>
 
         <header className="tool-detail-hero">
