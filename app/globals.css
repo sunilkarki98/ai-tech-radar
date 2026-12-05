@@ -6433,8 +6433,8 @@ h3 {
 }
 
 .hero-panel-filters button {
-  min-height: 33px;
-  padding: 6px 12px;
+  min-height: 30px;
+  padding: 5px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--surface-subtle);
@@ -6712,7 +6712,7 @@ body::-webkit-scrollbar {
   max-height: 560px;
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: auto;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
