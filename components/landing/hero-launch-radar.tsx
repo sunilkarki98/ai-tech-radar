@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Bookmark, Check } from "lucide-react";
+import { AppWindow, ArrowUpRight, Bookmark, Check, GitBranch } from "lucide-react";
 import type { RadarItem } from "@/types/radar";
 import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
@@ -70,8 +70,8 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
       </div>
 
       <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
-        <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}>Apps</button>
-        <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}>Repos</button>
+        <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}><AppWindow size={14} aria-hidden="true" /> Apps</button>
+        <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}><GitBranch size={14} aria-hidden="true" /> Repos</button>
       </div>
 
       {filtered.items.length === 0 ? (
