@@ -116,31 +116,36 @@ export function DiscoveredToolDetails({
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <WatchlistToggleButton tool={tool} />
-            {radarSlug && (
-              <Link className="button-secondary" href={`/tools/${radarSlug}`}>
-                Open-Source Radar profile <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-            )}
-            {githubUrl && githubUrl !== tool.url && (
-              <a className="button-secondary" href={githubUrl} target="_blank" rel="noreferrer">
-                GitHub source <Github size={14} aria-hidden="true" />
-              </a>
-            )}
-            {hackerNewsUrl && (
-              <a className="button-secondary" href={hackerNewsUrl} target="_blank" rel="noreferrer">
-                Show HN discussion <ExternalLink size={14} aria-hidden="true" />
-              </a>
-            )}
-            {productHuntUrl && productHuntUrl !== tool.url && (
-              <a className="button-secondary" href={productHuntUrl} target="_blank" rel="noreferrer">
-                Product Hunt launch <ExternalLink size={14} aria-hidden="true" />
-              </a>
-            )}
-            {huggingfaceUrl && huggingfaceUrl !== tool.url && (
-              <a className="button-secondary" href={huggingfaceUrl} target="_blank" rel="noreferrer">
-                Hugging Face Space <Sparkles size={14} aria-hidden="true" />
-              </a>
-            )}
+            <details className="tool-detail-links">
+              <summary>More links</summary>
+              <div className="tool-detail-links-content">
+              {radarSlug && (
+                <Link className="button-secondary" href={`/tools/${radarSlug}`}>
+                  Open-Source Radar profile <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              )}
+              {githubUrl && githubUrl !== tool.url && (
+                <a className="button-secondary" href={githubUrl} target="_blank" rel="noreferrer">
+                  GitHub source <Github size={14} aria-hidden="true" />
+                </a>
+              )}
+              {hackerNewsUrl && (
+                <a className="button-secondary" href={hackerNewsUrl} target="_blank" rel="noreferrer">
+                  Show HN discussion <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              )}
+              {productHuntUrl && productHuntUrl !== tool.url && (
+                <a className="button-secondary" href={productHuntUrl} target="_blank" rel="noreferrer">
+                  Product Hunt launch <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              )}
+              {huggingfaceUrl && huggingfaceUrl !== tool.url && (
+                <a className="button-secondary" href={huggingfaceUrl} target="_blank" rel="noreferrer">
+                  Hugging Face Space <Sparkles size={14} aria-hidden="true" />
+                </a>
+              )}
+              </div>
+            </details>
           </div>
         </header>
 
