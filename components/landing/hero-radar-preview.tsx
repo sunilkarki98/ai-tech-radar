@@ -28,45 +28,6 @@ export function HeroRadarPreview({ feed, activeAudience }: { feed?: HeroShippedF
       </div>
 
       <aside className="hero-preview" aria-label="Recent AI and technology events">
-        <div
-          role="tablist"
-          aria-label="Filter events by audience"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 7,
-            paddingBottom: 14,
-            borderBottom: "1px solid var(--line)",
-          }}
-        >
-          {audienceTabs.map((tab) => {
-            const active = activeAudience === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveAudience(tab.id)}
-                style={{
-                  minHeight: 34,
-                  padding: "6px 10px",
-                  border: `1px solid ${active ? "var(--accent-border)" : "var(--line)"}`,
-                  borderRadius: "var(--radius-control)",
-                  background: active ? "var(--accent-soft)" : "var(--surface-subtle)",
-                  color: active ? "var(--accent-dark)" : "var(--ink)",
-                  font: "inherit",
-                  fontSize: 13,
-                  fontWeight: active ? 700 : 600,
-                  cursor: "pointer",
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
         <div style={{ display: "grid", gap: 10, paddingTop: 14 }}>
           {events.length > 0 ? (
             events.map((entry) => (
