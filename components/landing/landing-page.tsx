@@ -10,15 +10,10 @@ import {
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
 import { HeroLaunchRadar } from "@/components/landing/hero-launch-radar";
-import { TrendingCarousel } from "@/components/ui/trending-carousel";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
 import type { RadarItem } from "@/types/radar";
 import { formatDisplayDate } from "@/lib/format";
-import {
-  mapAppsToCarouselItems,
-  mapReposToCarouselItems,
-  type FrontPageHighlights,
-} from "@/lib/front-page";
+import type { FrontPageHighlights } from "@/lib/front-page";
 
 const audiences = [
   {
@@ -96,8 +91,6 @@ export function LandingPage({
   radarItems?: RadarItem[];
 }) {
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
-  const appCarouselItems = highlights ? mapAppsToCarouselItems(highlights.trendingApps) : [];
-  const repoCarouselItems = highlights ? mapReposToCarouselItems(highlights.trendingRepos) : [];
 
   return (
     <main className="marketing-shell" id="main-content">
@@ -131,32 +124,6 @@ export function LandingPage({
           <HeroRadarPreview feed={shippedFeed} />
         </div>
       </section>
-
-      {appCarouselItems.length > 0 && (
-        <TrendingCarousel
-          id="trending-apps"
-          variant="apps"
-          kicker="Live Apps & Demos"
-          title="Trending AI tools & live demos"
-          subtitle="Browser-runnable open-source apps, Show HN product launches, and interactive Hugging Face Spaces."
-          viewAllHref="/tools"
-          viewAllLabel={`Browse all ${highlights?.totalApps ?? appCarouselItems.length} live apps`}
-          items={appCarouselItems}
-        />
-      )}
-
-      {repoCarouselItems.length > 0 && (
-        <TrendingCarousel
-          id="trending-repos"
-          variant="repos"
-          kicker="Open-Source Radar"
-          title="New & trending open-source projects"
-          subtitle="Rising GitHub repositories ranked by breakout score, cross-source signals, and observed star velocity."
-          viewAllHref="/dashboard"
-          viewAllLabel={`Explore all ${highlights?.totalRepos ?? repoCarouselItems.length} repos`}
-          items={repoCarouselItems}
-        />
-      )}
 
       <section className="purpose-strip" aria-label="Core purpose">
         <strong>One place to spot what’s new. The sources to verify what matters.</strong>
