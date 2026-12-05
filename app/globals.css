@@ -6669,3 +6669,49 @@ h3 {
   }
 }
 
+
+
+/* Keep the page scrollable without showing the browser-edge scrollbar. */
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll long feeds inside their own discovery panels. */
+.hero-shipped-list,
+.hero-preview-items {
+  max-height: min(62vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  padding-right: 6px;
+}
+
+.hero-shipped-list::-webkit-scrollbar,
+.hero-preview-items::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hero-shipped-list::-webkit-scrollbar-thumb,
+.hero-preview-items::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.hero-shipped-list::-webkit-scrollbar-track,
+.hero-preview-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 960px) {
+  .hero-shipped-list,
+  .hero-preview-items {
+    max-height: 520px;
+  }
+}
