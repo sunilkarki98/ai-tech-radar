@@ -7004,3 +7004,213 @@ body::-webkit-scrollbar {
     flex-basis: 100%;
   }
 }
+
+
+/* Focused cleanup: reduce competing metadata and keep advanced filters secondary. */
+.tools-directory-hero {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+.tools-directory-copy {
+  max-width: 860px;
+}
+.tools-directory-copy h1 {
+  max-width: 760px;
+  font-size: clamp(27px, 3vw, 36px);
+}
+.tools-directory-copy > p {
+  max-width: 760px;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.tools-directory-stats,
+.tools-hero-footnote {
+  display: none;
+}
+.tools-audience-bar {
+  margin: 4px 0 14px;
+}
+.tools-explorer {
+  padding: 14px;
+}
+.tools-advanced-filters {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.tools-advanced-filters > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 10px 2px 2px;
+  color: var(--accent-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.tools-advanced-filters > summary::-webkit-details-marker {
+  display: none;
+}
+.tools-advanced-filters > summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+}
+.tools-advanced-filters[open] > summary::before {
+  content: "−";
+}
+.tools-advanced-filters > summary span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.tools-advanced-filters .tools-surface-row {
+  margin-top: 10px;
+}
+.tools-results-heading {
+  margin-top: 22px;
+}
+
+/* Open-Source Radar: keep the main discovery controls readable and compact. */
+.workspace-topbar {
+  align-items: center;
+  gap: 14px 22px;
+}
+.workspace-freshness {
+  max-width: 720px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.workspace-categories-strip {
+  min-width: 0;
+}
+.workspace-category-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 5px;
+  scrollbar-width: none;
+}
+.workspace-category-pills::-webkit-scrollbar {
+  display: none;
+}
+.workspace-category-pills > * {
+  flex: 0 0 auto;
+}
+.workspace-subcategories {
+  padding-top: 8px;
+}
+
+/* Shared detail pages: one clear overview, with secondary evidence progressively disclosed. */
+.tool-detail-main {
+  max-width: 1160px;
+}
+.tool-detail-hero {
+  padding: 24px 26px;
+}
+.tool-detail-hero > p {
+  max-width: 780px;
+  line-height: 1.6;
+}
+.tool-detail-actions {
+  gap: 8px;
+}
+.tool-detail-grid {
+  align-items: start;
+  gap: 18px;
+}
+.tool-detail-main-column {
+  gap: 14px;
+}
+.tool-detail-side {
+  gap: 14px;
+}
+.tool-detail-disclosure {
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.tool-detail-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.tool-detail-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.tool-detail-disclosure > summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+}
+.tool-detail-disclosure[open] > summary::after {
+  content: "−";
+}
+.tool-detail-disclosure > summary span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.tool-detail-disclosure-content {
+  padding: 0 0 16px;
+  color: var(--ink);
+}
+.tool-detail-disclosure-content > .tool-detail-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.tool-detail-disclosure-content > .tool-detail-panel > h2 {
+  display: none;
+}
+.tool-detail-disclosure-content > .tool-detail-panel > p:first-of-type {
+  margin-top: 0;
+}
+.tool-discovered-topics {
+  margin-top: 12px;
+}
+.tool-detail-footer {
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .tools-directory-copy h1 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+  .tools-explorer {
+    padding: 12px;
+  }
+  .tool-detail-hero {
+    padding: 18px;
+  }
+  .tool-detail-disclosure {
+    padding: 0 14px;
+  }
+}
