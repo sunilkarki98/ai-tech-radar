@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  buildRadarItemFromGithubApi,
+  buildRadarItemFromGithubAtom,
+  extractWebAppSignal,
+  isSafePublicHttpUrl,
+  parseWatchlistTarget,
+} from "../lib/watchlist-checker.ts";
+
+test("isSafePublicHttpUrl blocks loopback, private ranges, metadata IPs, and non-HTTP schemes", () => {
+  assert.equal(isSafePublicHttpUrl("https://github.com/vercel/ai"), true);
+  assert.equal(isSafePublicHttpUrl("https://cursor.com/changelog"), true);
+  assert.equal(isSafePublicHttpUrl("http://localhost:3000/feed.xml"), false);
+  assert.equal(isSafePublicHttpUrl("http://127.0.0.1/status"), false);
+  assert.equal(isSafePublicHttpUrl("http://10.0.0.5/internal"), false);
+  assert.equal(isSafePublicHttpUrl("http://192.168.1.10/"), false);
+  assert.equal(isSafePublicHttpUrl("http://172.16.4.2/"), false);
+  assert.equal(isSafePublicHttpUrl("http://169.254.169.254/latest/meta-data"), false);
+  assert.equal(isSafePublicHttpUrl("http://[::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("file:///etc/passwd"), false);
+  assert.equal(isSafePublicHttpUrl("javascript:alert(1)"), false);
+});
+
+test("parseWatchlistTarget classifies GitHub shorthand, GitHub URLs, Hugging Face Spaces, and public web apps", () => {
+  assert.deepEqual(parseWatchlistTarget("vercel/ai"), {
+    kind: "github",
+    owner: "vercel",
+    repo: "ai",
+    canonicalUrl: "https://github.com/vercel/ai",
+  });
+
+  assert.deepEqual(parseWatchlistTarget("https://github.com/ollama/ollama/releases"), {
+    kind: "github",
+    owner: "ollama",
+    repo: "ollama",
+    canonicalUrl: "https://github.com/ollama/ollama",
+  });
+
+  assert.deepEqual(
+    parseWatchlistTarget("https://huggingface.co/spaces/open-llm/leaderboard?tab=main"),
+    {
+      kind: "huggingface_space",
+      owner: "open-llm",
+      space: "leaderboard",
+      canonicalUrl: "https://huggingface.co/spaces/open-llm/leaderboard",
+    },
+  );
+
+  assert.deepEqual(parseWatchlistTarget("https://cursor.com/changelog"), {
+    kind: "web_app",
+    canonicalUrl: "https://cursor.com/changelog",
+  });
+
+  assert.equal(parseWatchlistTarget("http://127.0.0.1:8080/changelog"), null);
+  assert.equal(parseWatchlistTarget("not a url or repo"), null);
+});
+
+test("buildRadarItemFromGithubApi maps repo metadata and published releases cleanly", () => {
+  const item = buildRadarItemFromGithubApi({
+    repoData: {
+      full_name: "vercel/ai",
+      html_url: "https://github.com/vercel/ai",
+      description: "Build AI-powered applications with TypeScript.",
+      stargazers_count: 14500,
+      forks_count: 2100,
+      language: "TypeScript",
+      license: { spdx_id: "Apache-2.0" },
+      pushed_at: "2026-12-04T09:15:00Z",
+      updated_at: "2026-12-04T09:20:00Z",
+      topics: ["ai", "sdk", "typescript"],
+    },
+    releaseData: {
+      tag_name: "ai@4.1.0",
+      published_at: "2026-12-04T09:00:00Z",
+      html_url: "https://github.com/vercel/ai/releases/tag/ai@4.1.0",
+      prerelease: false,
+    },
+    nowMs: Date.parse("2026-12-04T12:00:00Z"),
+  });
+
+  assert.equal(item.title, "vercel/ai");
+  assert.equal(item.url, "https://github.com/vercel/ai");
+  assert.equal(item.latest_release_tag, "ai@4.1.0");
+  assert.equal(item.latest_release_age_days, 0);
+  assert.equal(item.release_lookup_status, "found");
+  assert.equal(item.stars, 14500);
+  assert.equal(item.license, "Apache-2.0");
+});
+
+test("extractWebAppSignal extracts RSS/Atom entries or HTML title + alternate feed links", () => {
+  const rssResult = extractWebAppSignal({
+    url: "https://cursor.com/changelog.xml",
+    contentType: "application/rss+xml",
+    body: `<?xml version="1.0"?><rss version="2.0"><channel><title>Cursor Changelog</title><item><title>Cursor 0.48 Released</title><link>https://cursor.com/changelog/0-48</link><pubDate>Thu, 04 Dec 2026 08:00:00 GMT</pubDate><description>Faster composer agent edits.</description></item></channel></rss>`,
+    lastModifiedHeader: null,
+  });
+
+  assert.equal(rssResult.title, "Cursor Changelog");
+  assert.equal(rssResult.latestHeadline, "Cursor 0.48 Released");
+  assert.equal(rssResult.latestUrl, "https://cursor.com/changelog/0-48");
+  assert.ok(rssResult.updatedAt && rssResult.updatedAt.startsWith("2026-12-04"));
+
+  const htmlResult = extractWebAppSignal({
+    url: "https://example.ai/changelog",
+    contentType: "text/html",
+    body: `<html><head><title>Example AI — Product Updates</title><meta name="description" content="Weekly releases for Example AI."><link rel="alternate" type="application/rss+xml" href="/feed.xml"></head><body><h1>Updates</h1></body></html>`,
+    lastModifiedHeader: "Thu, 04 Dec 2026 06:00:00 GMT",
+  });
+
+  assert.equal(htmlResult.title, "Example AI");
+  assert.equal(htmlResult.description, "Weekly releases for Example AI.");
+  assert.equal(htmlResult.discoveredFeedUrl, "https://example.ai/feed.xml");
+  assert.ok(htmlResult.updatedAt && htmlResult.updatedAt.startsWith("2026-12-04"));
+});
+
+test("buildRadarItemFromGithubAtom decodes release tags and commit dates when API is rate-limited", () => {
+  const item = buildRadarItemFromGithubAtom({
+    owner: "vercel",
+    repo: "ai",
+    canonicalUrl: "https://github.com/vercel/ai",
+    releasesSignal: {
+      title: "Release notes from ai",
+      description: "",
+      updatedAt: "2026-12-04T09:00:00Z",
+      latestHeadline: "ai@4.1.0",
+      latestUrl: "https://github.com/vercel/ai/releases/tag/ai%404.1.0",
+      discoveredFeedUrl: null,
+    },
+    commitsSignal: {
+      title: "Recent Commits to ai:main",
+      description: "",
+      updatedAt: "2026-12-04T11:30:00Z",
+      latestHeadline: "feat: support structured outputs",
+      latestUrl: "https://github.com/vercel/ai/commit/abc123",
+      discoveredFeedUrl: null,
+    },
+    nowMs: Date.parse("2026-12-04T12:00:00Z"),
+  });
+
+  assert.equal(item.title, "vercel/ai");
+  assert.equal(item.latest_release_tag, "ai@4.1.0");
+  assert.equal(item.release_lookup_status, "found");
+  assert.equal(item.latest_release_age_days, 0);
+  assert.equal(item.pushed_at, "2026-12-04T11:30:00Z");
+});

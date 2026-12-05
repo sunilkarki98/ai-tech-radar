@@ -89,6 +89,10 @@ async function loadTrendsReport(): Promise<RadarTrendsReport | null> {
   }
 }
 
+export async function getTrendsReport(): Promise<RadarTrendsReport | null> {
+  return loadTrendsReport();
+}
+
 /**
  * The collector remains the source of truth. The Next.js app reads the latest
  * discovery and trend reports from GitHub Raw, with bundled report fallbacks

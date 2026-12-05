@@ -55,6 +55,13 @@ const agentIdentities: Record<string, Omit<ProjectIdentity, "evidence">> = {
       "Trace, monitor and debug agent workflows",
     ],
   },
+  "Agent security & guardrails": {
+    role: "AI & agent security guardrails",
+    useCases: [
+      "Defend LLM and agent workflows against prompt injection and jailbreaks",
+      "Audit agent tool permissions, sandboxes, and red-team safety",
+    ],
+  },
 };
 
 const identityRules: IdentityRule[] = [
@@ -62,8 +69,10 @@ const identityRules: IdentityRule[] = [
     role: "AI coding assistant & code generation",
     patterns: [
       /\bAI coding assistant\b/i,
-      /\bcoding agent\b/i,
+      /\bcoding agents?\b/i,
       /\bAI code editor\b/i,
+      /\bAI coding (?:TUI|CLI|IDE)\b/i,
+      /\bagentic development environment\b/i,
       /\bcode completion\b/i,
       /\bcode generation\b/i,
       /\bcode review\b/i,
@@ -71,6 +80,19 @@ const identityRules: IdentityRule[] = [
     useCases: [
       "Generate or complete application code",
       "Assist with code review, debugging or development tasks",
+    ],
+  },
+  {
+    role: "AI agent framework & runtime",
+    patterns: [
+      /\bagent runtime\b/i,
+      /\bmulti[- ]agent (?:framework|orchestration|shared context|system)\b/i,
+      /\bagentic (?:framework|orchestration|workflows?)\b/i,
+      /\bagent harness\b/i,
+    ],
+    useCases: [
+      "Run and coordinate single-agent or multi-agent applications",
+      "Manage agent state, shared context and tool execution",
     ],
   },
   {
@@ -140,6 +162,7 @@ const identityRules: IdentityRule[] = [
       /\bvector search\b/i,
       /\bsemantic search\b/i,
       /\bknowledge retrieval\b/i,
+      /\bpersistent memory\b.*\b(?:AI )?agents?\b/i,
     ],
     useCases: [
       "Search private or domain-specific knowledge",
@@ -169,8 +192,10 @@ const identityRules: IdentityRule[] = [
       /\bmodel evaluation\b/i,
       /\bagent evaluation\b/i,
       /\bprompt evaluation\b/i,
-      /\bLLM benchmark(?:ing)?\b/i,
-      /\bmodel benchmark(?:ing)?\b/i,
+      /\bLLM benchmark(?:ing|s)?\b/i,
+      /\bmodel benchmark(?:ing|s)?\b/i,
+      /\bagent benchmark(?:ing|s)?\b/i,
+      /\b(?:evaluate|benchmark) (?:AI |coding )?agents?\b/i,
     ],
     useCases: [
       "Compare model or prompt performance against test cases",
@@ -259,6 +284,15 @@ function sourceText(item: RadarItem): string {
     .join(" ");
 }
 
+function isResourceList(item: RadarItem): boolean {
+  const title = item.title ?? "";
+  const description = item.description ?? "";
+  return (
+    /\bawesome[- ]/i.test(title) ||
+    /\b(curated list|awesome list|collection of|reading list)\b/i.test(description)
+  );
+}
+
 /**
  * Return a narrow, source-backed description of a project's practical role.
  * Generic AI wording and category names alone are not enough to classify it.
@@ -266,17 +300,18 @@ function sourceText(item: RadarItem): string {
 export function getProjectIdentity(item: RadarItem): ProjectIdentity | null {
   if (item.category.toLowerCase().includes("hacker news")) return null;
 
-  if (item.agent_ecosystem && item.agent_type) {
-    const identity = agentIdentities[item.agent_type];
+  const agentType = item.agent_type || item.agent_types?.[0];
+  if (item.agent_ecosystem && agentType) {
+    const identity = agentIdentities[agentType];
     if (!identity) return null;
 
     return {
       ...identity,
-      evidence: [`Collector-validated agent category: ${item.agent_type}`],
+      evidence: [`Collector-validated agent category: ${agentType}`],
     };
   }
 
-  if (item.security_ecosystem) return null;
+  if (item.security_ecosystem || isResourceList(item)) return null;
 
   const searchable = sourceText(item);
   if (!searchable.trim()) return null;

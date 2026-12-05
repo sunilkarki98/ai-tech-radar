@@ -1,10 +1,15 @@
-export type AudienceKey = "developers" | "founders" | "creators";
+export type CoreHeroRole = "developers" | "founders" | "creators";
+export type ExtendedAudienceKey = "researchers" | "designers" | "marketers";
+export type AudienceKey = CoreHeroRole | ExtendedAudienceKey;
 export type AudienceFilter = "all" | AudienceKey;
 
 export interface AudienceEvidence {
   developers?: string[];
   founders?: string[];
   creators?: string[];
+  researchers?: string[];
+  designers?: string[];
+  marketers?: string[];
 }
 
 export interface RadarTrendObservation {
@@ -37,6 +42,29 @@ export interface RadarProjectTrend {
   change_30d: RadarTrendWindow | null;
 }
 
+export interface DemoTrendObservation {
+  date: string;
+  likes: number | null;
+}
+
+export interface DemoTrendWindow {
+  from_date: string;
+  to_date: string;
+  elapsed_days: number;
+  likes: RadarTrendMetricChange | null;
+}
+
+export interface DemoTrendRecord {
+  name: string;
+  url: string;
+  category: string;
+  first_observed: string;
+  latest_observed: string;
+  observations: DemoTrendObservation[];
+  change_7d: DemoTrendWindow | null;
+  change_30d: DemoTrendWindow | null;
+}
+
 export interface RadarTrendsReport {
   schema_version: number;
   generated_at: string;
@@ -52,6 +80,13 @@ export interface RadarTrendsReport {
     "30d": number;
   };
   projects: RadarProjectTrend[];
+  demo_trends?: {
+    snapshot_days: number;
+    start_date: string | null;
+    end_date: string | null;
+    demos_tracked: number;
+    demos: DemoTrendRecord[];
+  };
 }
 
 export interface DuplicateReview {
@@ -68,6 +103,8 @@ export interface RadarItem {
   /** Opening overview extracted from the project's own README. */
   readme_summary?: string;
   score?: number | null;
+  breakout_score?: number | null;
+  cross_source_signals?: string[];
   stars?: number;
   forks?: number;
   watchers?: number;
@@ -128,7 +165,12 @@ export interface RadarReport {
   trends?: RadarTrendsReport | null;
 }
 
-export type ToolDiscoverySourceType = "github" | "hacker_news";
+export type ToolDiscoverySourceType =
+  | "github"
+  | "hacker_news"
+  | "huggingface"
+  | "product_hunt"
+  | "web";
 
 export interface ToolDiscoverySource {
   type: ToolDiscoverySourceType;
@@ -151,7 +193,10 @@ export interface DiscoveredTool {
     forks?: number;
     points?: number;
     comments?: number;
+    likes?: number;
     updated_at?: string;
+    latest_update?: string;
+    latest_update_url?: string;
     topics?: string[];
   };
   verification: {
@@ -172,4 +217,50 @@ export interface ToolDiscoveryReport {
   sources_unavailable: string[];
   verification_note: string;
   items: DiscoveredTool[];
+}
+
+export type NewsCategory = "AI Labs" | "Engineering" | "Industry News" | "Community";
+
+export interface NewsArticle {
+  id: string;
+  title: string;
+  url: string;
+  summary: string;
+  published_at: string;
+  sourceId: string;
+  sourceName: string;
+  sourceUrl: string;
+  category: NewsCategory;
+  author?: string;
+  points?: number;
+  comments?: number;
+  discussionUrl?: string;
+}
+
+export interface NewsReport {
+  schema_version: number;
+  generated_at: string;
+  total: number;
+  sources: {
+    id: string;
+    name: string;
+    category: NewsCategory;
+    url: string;
+    status: "available" | "unavailable";
+  }[];
+  sources_unavailable: string[];
+  items: NewsArticle[];
+}
+
+export interface RadarDispatchItem {
+  title: string;
+  summary: string;
+  detailHref: string;
+  externalUrl: string;
+  kind: "repo" | "paper" | "discussion";
+  categoryLabel: string;
+  releaseTag?: string;
+  stars?: number;
+  likes?: number;
+  points?: number;
 }
