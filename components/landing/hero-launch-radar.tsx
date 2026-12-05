@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark, Check } from "lucide-react";
 import type { RadarItem } from "@/types/radar";
