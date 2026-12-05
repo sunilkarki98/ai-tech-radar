@@ -49,7 +49,7 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
           href={toolsHref}
           aria-current={isTools ? "page" : undefined}
         >
-          <span>Live Apps &amp; Demos</span>
+          <span>AI Products</span>
           {isMarketing && <ArrowUpRight size={14} aria-hidden="true" />}
         </Link>
         <Link
