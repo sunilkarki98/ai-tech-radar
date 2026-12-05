@@ -1,24 +1,22 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
-import { matchesHeroTimeFilter, isHeroTimestampToday, type HeroTimeFilter } from "@/lib/hero-time-filter";
+import { isHeroTimestampToday, type HeroTimeFilter } from "@/lib/hero-time-filter";
 import type { HeroShippedFeed, HeroShippedEntry } from "@/lib/hero-launches";
-import type { HeroContentType } from "@/lib/hero-content-filter";
 import type { NewsArticle } from "@/types/radar";
 
 type PreviewItem =
   | { type: "news"; article: NewsArticle; timestamp: number }
   | { type: "event"; entry: HeroShippedEntry; timestamp: number };
 
-export function HeroRadarPreview({ feed, newsItems, activeAudience, activeTimeFilter, activeContentType }: {
+export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
   feed?: HeroShippedFeed;
   newsItems: NewsArticle[];
   activeAudience: HeroAudience;
-  activeTimeFilter: HeroTimeFilter;
-  activeContentType: HeroContentType;
 }) {
+  const [timeFilter, setTimeFilter] = useState<HeroTimeFilter>("today");
   const events = useMemo<PreviewItem[]>(() => {
     const entries = (feed?.all ?? []).filter((entry) => {
       const audienceMatch = entry.radarItem
@@ -26,27 +24,30 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience, activeTimeFi
         : entry.discoveredTool
           ? matchesHeroToolAudience(entry.discoveredTool, activeAudience)
           : false;
-      const contentMatch = activeContentType === "all" || (activeContentType === "apps" ? entry.kind === "launch" : activeContentType === "repos" ? entry.kind === "release" : false);
-      return audienceMatch && contentMatch && matchesHeroTimeFilter(entry, activeTimeFilter);
+      return audienceMatch && isHeroTimestampToday(entry.sortTimestamp);
     }).map((entry) => ({ type: "event" as const, entry, timestamp: entry.sortTimestamp }));
 
-    const articles = (activeContentType === "all" || activeContentType === "news") && activeTimeFilter === "today"
+    const articles = timeFilter === "today"
       ? newsItems.filter((article) => isHeroTimestampToday(Date.parse(article.published_at)))
         .map((article) => ({ type: "news" as const, article, timestamp: Date.parse(article.published_at) }))
       : [];
 
-    return [...(activeContentType === "news" ? [] : entries), ...articles]
+    return timeFilter === "today" ? [...entries, ...articles]
       .sort((a, b) => b.timestamp - a.timestamp)
-      .slice(0, 4);
-  }, [feed, newsItems, activeAudience, activeTimeFilter, activeContentType]);
+      .slice(0, 4) : [];
+  }, [feed, newsItems, activeAudience, timeFilter]);
 
   return (
     <div className="hero-preview-stack" data-ui>
       <div className="hero-preview-kicker-bar">
         <div className="hero-preview-kicker-copy">
           <h2 className="hero-preview-kicker">New events</h2>
-          <p className="hero-preview-kicker-sub">News, product launches and repository releases from today</p>
+          <p className="hero-preview-kicker-sub">Today’s news and technology activity, plus confirmed upcoming events</p>
         </div>
+      </div>
+      <div className="hero-panel-filters" role="group" aria-label="Filter events by time">
+        <button type="button" className={timeFilter === "today" ? "is-active" : ""} aria-pressed={timeFilter === "today"} onClick={() => setTimeFilter("today")}>Today</button>
+        <button type="button" className={timeFilter === "upcoming" ? "is-active" : ""} aria-pressed={timeFilter === "upcoming"} onClick={() => setTimeFilter("upcoming")}>Upcoming</button>
       </div>
       <aside className="hero-preview" aria-label="Recent AI and technology news and events">
         <div style={{ display: "grid", gap: 10, paddingTop: 14 }}>
@@ -72,11 +73,9 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience, activeTimeFi
             </article>
           )) : (
             <div style={{ padding: "22px 14px", border: "1px dashed var(--line-strong)", borderRadius: "var(--radius-md)", color: "var(--ink-secondary)", fontSize: 14, lineHeight: 1.5 }}>
-              {activeTimeFilter === "upcoming"
-                ? "Upcoming needs confirmed scheduled dates. The current sources do not provide those dates yet."
-                : activeTimeFilter === "launching-today"
-                  ? "No products or tools with a confirmed launch today are in the current feed."
-                  : "No matching news, launches or releases for this audience today. Try another audience."}
+              {timeFilter === "upcoming"
+                ? "Upcoming events will appear here when a source provides a confirmed future date. The current feed has no confirmed event dates yet."
+                : "No news or technology events found for today."}
             </div>
           )}
         </div>
