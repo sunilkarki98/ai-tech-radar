@@ -5,6 +5,7 @@ import {
   Check,
   Code2,
   GitCompareArrows,
+  FolderKanban,
   MessageSquare,
   Play,
   Star,
@@ -431,6 +432,7 @@ export function DiscoveryCard({
       <div className="discovery-card-footer">
         <div className="discovery-footer-left">
           <Link href={`/tools/${getProjectSlug(item.title)}`} className="tool-details-link">
+            <FolderKanban size={13} aria-hidden="true" />
             Details
           </Link>
           {onToggleCompare && (
