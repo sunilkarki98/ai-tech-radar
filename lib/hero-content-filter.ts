@@ -1,1 +1,1 @@
-export type HeroContentType = "all" | "apps" | "repos";
+export type HeroContentType = "all" | "apps" | "repos" | "news";
