@@ -6,16 +6,47 @@ import { ArrowUpRight, GitBranch, Heart, MessageSquare, PackageCheck, Sparkles, 
 import { formatCompactCount, stripDecorativeEmoji } from "@/lib/format";
 import type { FrontPageAppHighlight } from "@/lib/front-page";
 import { getProjectSlug } from "@/lib/project-slug";
-import type { CoreHeroRole, RadarItem } from "@/types/radar";
+import { AGENT_CATEGORY, CORE_CATEGORIES } from "@/lib/radar-categories";
+import type { RadarItem } from "@/types/radar";
 
-type PreviewRole = CoreHeroRole;
 type PreviewMode = "repo" | "app";
 
-const rolePreviews: Record<PreviewRole, { label: string; heading: string; ctaLabel: string }> = {
-  developers: { label: "Developers", heading: "Developer evidence", ctaLabel: "Open developer feed" },
-  founders: { label: "Founders", heading: "Founder research signals", ctaLabel: "Open founder feed" },
-  creators: { label: "Creators", heading: "Creator research signals", ctaLabel: "Open creator feed" },
-};
+// Only include categories that the dashboard can initialize from its source query.
+const discoveryCategories = [...CORE_CATEGORIES, AGENT_CATEGORY];
+
+const categoryLinkStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 8,
+  minHeight: 38,
+  padding: "7px 11px",
+  border: "1px solid var(--line)",
+  borderRadius: "var(--radius-control)",
+  background: "var(--surface-subtle)",
+  color: "var(--ink)",
+  fontSize: 13.5,
+  fontWeight: 650,
+  lineHeight: 1.3,
+  textDecoration: "none",
+  transition: "background-color .15s ease, border-color .15s ease, color .15s ease",
+} as const;
+
+const actionLinkStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 6,
+  minHeight: 38,
+  padding: "7px 12px",
+  border: "1px solid var(--accent-border)",
+  borderRadius: "var(--radius-control)",
+  background: "var(--accent-soft)",
+  color: "var(--accent-dark)",
+  fontSize: 13.5,
+  fontWeight: 700,
+  textDecoration: "none",
+} as const;
 
 export function HeroRadarPreview({
   featured,
@@ -27,13 +58,6 @@ export function HeroRadarPreview({
   deltaStars?: number | null;
 } = {}) {
   const [mode, setMode] = useState<PreviewMode>("repo");
-  const [role, setRole] = useState<PreviewRole>("developers");
-  const current = rolePreviews[role];
-
-  const liveChecks =
-    featured?.audience_evidence?.[role]?.filter(
-      (line) => !line.startsWith("Primary source:") && !line.startsWith("Research starting point:"),
-    ).slice(0, 3) ?? [];
 
   const title = featured ? stripDecorativeEmoji(featured.title) : "";
   const category = featured?.agent_type ?? featured?.category ?? "";
@@ -48,7 +72,6 @@ export function HeroRadarPreview({
   const license = featured?.license || null;
   const stars = typeof featured?.stars === "number" ? formatCompactCount(featured.stars) : null;
   const forks = typeof featured?.forks === "number" ? formatCompactCount(featured.forks) : null;
-  const checks = liveChecks.map((line) => stripDecorativeEmoji(line) || line);
   const detailHref = featured?.title ? `/tools/${getProjectSlug(featured.title)}` : "/dashboard";
 
   const activeMode: PreviewMode = featuredApp && (mode === "app" || !featured) ? "app" : "repo";
@@ -59,13 +82,13 @@ export function HeroRadarPreview({
         : featuredApp.surfaceLabel === "SaaS / Web App"
           ? "Top SaaS launch & browser AI web app"
           : "Top open-source app with live product site"
-      : featured ? "Top rising open-source AI repository" : "Open-source discovery";
+      : featured ? "Top rising open-source AI repository" : "Explore the technology landscape";
 
   return (
     <div className="hero-preview-stack" data-ui>
       <div className="hero-preview-kicker-bar">
         <div className="hero-preview-kicker-copy">
-          <h2 className="hero-preview-kicker">Trending today</h2>
+          <h2 className="hero-preview-kicker">Explore the radar</h2>
           <p className="hero-preview-kicker-sub">{dynamicContextLabel}</p>
         </div>
         {featuredApp && (
@@ -76,8 +99,17 @@ export function HeroRadarPreview({
               aria-selected={activeMode === "repo"}
               className={activeMode === "repo" ? "is-active" : ""}
               onClick={() => setMode("repo")}
+              style={{
+                padding: "7px 10px",
+                border: "1px solid var(--line)",
+                borderRadius: "var(--radius-control)",
+                background: activeMode === "repo" ? "var(--accent-soft)" : "var(--surface)",
+                color: activeMode === "repo" ? "var(--accent-dark)" : "var(--ink)",
+                fontWeight: 650,
+                cursor: "pointer",
+              }}
             >
-              Open-source repo
+              Open-source
             </button>
             <button
               type="button"
@@ -85,14 +117,23 @@ export function HeroRadarPreview({
               aria-selected={activeMode === "app"}
               className={activeMode === "app" ? "is-active" : ""}
               onClick={() => setMode("app")}
+              style={{
+                padding: "7px 10px",
+                border: "1px solid var(--line)",
+                borderRadius: "var(--radius-control)",
+                background: activeMode === "app" ? "var(--accent-soft)" : "var(--surface)",
+                color: activeMode === "app" ? "var(--accent-dark)" : "var(--ink)",
+                fontWeight: 650,
+                cursor: "pointer",
+              }}
             >
-              Live app &amp; SaaS
+              Live apps
             </button>
           </div>
         )}
       </div>
 
-      <aside className="hero-preview" aria-label="Interactive radar perspective preview">
+      <aside className="hero-preview" aria-label="Featured discovery and technology categories">
         {activeMode === "app" && featuredApp ? (
           <>
             <div className="hero-preview-header">
@@ -131,19 +172,25 @@ export function HeroRadarPreview({
             </div>
 
             <div className="hero-preview-evidence">
-              <strong>What this live entry includes</strong>
-              <ul>
-                <li>Verified live product page or browser-runnable interactive demo</li>
-                <li>Dedicated profile page with capabilities &amp; watchlist tracking</li>
-                <li>Original launch source &amp; activity history linked directly</li>
-              </ul>
+              <strong>Explore by category</strong>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 11 }}>
+                {discoveryCategories.map((item) => (
+                  <Link
+                    key={item}
+                    href={`/dashboard?source=${encodeURIComponent(item)}`}
+                    style={categoryLinkStyle}
+                  >
+                    {item}<ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <div className="hero-preview-footer">
-              <Link href={featuredApp.detailHref}>
+              <Link href={featuredApp.detailHref} style={actionLinkStyle}>
                 View app profile <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
-              <a href={featuredApp.liveUrl} target="_blank" rel="noreferrer">
+              <a href={featuredApp.liveUrl} target="_blank" rel="noreferrer" style={actionLinkStyle}>
                 Try live <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -172,35 +219,27 @@ export function HeroRadarPreview({
               {forks ? <span><GitBranch size={15} aria-hidden="true" /> {forks} forks</span> : null}
             </div>
 
-            <div className="hero-preview-roles" role="group" aria-label="Preview by perspective">
-              {(Object.keys(rolePreviews) as PreviewRole[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={role === key ? "is-active" : ""}
-                  aria-pressed={role === key}
-                  onClick={() => setRole(key)}
-                >
-                  {rolePreviews[key].label}
-                </button>
-              ))}
-            </div>
-
             <div className="hero-preview-evidence">
-              <strong>{current.heading}</strong>
-              {checks.length > 0 ? (
-                <ul>{checks.map((line) => <li key={line}>{line}</li>)}</ul>
-              ) : (
-                <p className="hero-preview-no-evidence">Role-specific evidence is not available for this project yet. Open the source profile to inspect its available details.</p>
-              )}
+              <strong>Explore by category</strong>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 11 }}>
+                {discoveryCategories.map((item) => (
+                  <Link
+                    key={item}
+                    href={`/dashboard?source=${encodeURIComponent(item)}`}
+                    style={categoryLinkStyle}
+                  >
+                    {item}<ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <div className="hero-preview-footer">
-              <Link href={detailHref}>
+              <Link href={detailHref} style={actionLinkStyle}>
                 View full profile <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
-              <Link href={`/dashboard?audience=${role}`}>
-                {current.ctaLabel} <ArrowUpRight size={14} aria-hidden="true" />
+              <Link href="/dashboard" style={actionLinkStyle}>
+                Open-Source Radar <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
           </>
