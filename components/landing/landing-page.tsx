@@ -90,7 +90,8 @@ export function LandingPage({
 }: {
   highlights?: FrontPageHighlights;
   shippedFeed?: HeroShippedFeed;
-  radarItems?: RadarItem[];\n  newsItems?: NewsArticle[];
+  radarItems?: RadarItem[];
+  newsItems?: NewsArticle[];
 }) {
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
 
