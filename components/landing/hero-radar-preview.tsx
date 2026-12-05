@@ -2,21 +2,26 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import {
-  matchesHeroRadarAudience,
-  matchesHeroToolAudience,
-  type HeroAudience,
-} from "@/lib/radar-categories";
+import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
+import { matchesHeroTimeFilter, type HeroTimeFilter } from "@/lib/hero-time-filter";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
-export function HeroRadarPreview({ feed, activeAudience }: { feed?: HeroShippedFeed; activeAudience: HeroAudience }) {
+
+export function HeroRadarPreview({ feed, activeAudience, activeTimeFilter }: {
+  feed?: HeroShippedFeed;
+  activeAudience: HeroAudience;
+  activeTimeFilter: HeroTimeFilter;
+}) {
   const events = useMemo(() => {
     const entries = feed?.all ?? [];
     return entries.filter((entry) => {
-      if (entry.radarItem) return matchesHeroRadarAudience(entry.radarItem, activeAudience);
-      if (entry.discoveredTool) return matchesHeroToolAudience(entry.discoveredTool, activeAudience);
-      return false;
+      const audienceMatch = entry.radarItem
+        ? matchesHeroRadarAudience(entry.radarItem, activeAudience)
+        : entry.discoveredTool
+          ? matchesHeroToolAudience(entry.discoveredTool, activeAudience)
+          : false;
+      return audienceMatch && matchesHeroTimeFilter(entry, activeTimeFilter);
     }).slice(0, 3);
-  }, [feed, activeAudience]);
+  }, [feed, activeAudience, activeTimeFilter]);
 
   return (
     <div className="hero-preview-stack" data-ui>
@@ -26,88 +31,24 @@ export function HeroRadarPreview({ feed, activeAudience }: { feed?: HeroShippedF
           <p className="hero-preview-kicker-sub">Recent launches and releases, filtered by your work</p>
         </div>
       </div>
-
       <aside className="hero-preview" aria-label="Recent AI and technology events">
         <div style={{ display: "grid", gap: 10, paddingTop: 14 }}>
-          {events.length > 0 ? (
-            events.map((entry) => (
-              <article
-                key={entry.id}
-                style={{
-                  display: "grid",
-                  gap: 7,
-                  minWidth: 0,
-                  padding: "13px 14px",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-md)",
-                  background: "var(--surface-subtle)",
-                }}
-              >
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 8px" }}>
-                  <span
-                    style={{
-                      padding: "3px 7px",
-                      borderRadius: 4,
-                      background: "var(--accent-soft)",
-                      color: "var(--accent-dark)",
-                      fontSize: 11.5,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {entry.kind === "release" ? "Release" : "Launch"}
-                  </span>
-                  <span style={{ color: "var(--ink-secondary)", fontSize: 12.5, fontWeight: 600 }}>
-                    {entry.badgeText}
-                  </span>
-                  <span style={{ marginLeft: "auto", color: "var(--ink-muted)", fontSize: 12.5 }}>
-                    {entry.freshnessLabel}
-                  </span>
-                </div>
-                <Link
-                  href={entry.detailHref}
-                  style={{
-                    color: "var(--ink)",
-                    fontSize: 16,
-                    fontWeight: 720,
-                    lineHeight: 1.3,
-                    textDecoration: "none",
-                  }}
-                >
-                  {entry.title}
-                </Link>
-                <p
-                  style={{
-                    display: "-webkit-box",
-                    margin: 0,
-                    overflow: "hidden",
-                    color: "var(--ink-secondary)",
-                    fontSize: 13.5,
-                    lineHeight: 1.45,
-                    WebkitBoxOrient: "vertical",
-                    WebkitLineClamp: 2,
-                  }}
-                >
-                  {entry.description}
-                </p>
-                {entry.metricText ? (
-                  <span style={{ color: "var(--ink-muted)", fontSize: 12 }}>
-                    {entry.metricText}
-                  </span>
-                ) : null}
-              </article>
-            ))
-          ) : (
-            <div
-              style={{
-                padding: "22px 14px",
-                border: "1px dashed var(--line-strong)",
-                borderRadius: "var(--radius-md)",
-                color: "var(--ink-secondary)",
-                fontSize: 14,
-                lineHeight: 1.5,
-              }}
-            >
-              No matching recent events in this audience yet. Try another audience to explore the latest discoveries.
+          {events.length > 0 ? events.map((entry) => (
+            <article key={entry.id} style={{ display: "grid", gap: 7, minWidth: 0, padding: "13px 14px", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", background: "var(--surface-subtle)" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 8px" }}>
+                <span style={{ padding: "3px 7px", borderRadius: 4, background: "var(--accent-soft)", color: "var(--accent-dark)", fontSize: 11.5, fontWeight: 700 }}>{entry.kind === "release" ? "Release" : "Launch"}</span>
+                <span style={{ color: "var(--ink-secondary)", fontSize: 12.5, fontWeight: 600 }}>{entry.badgeText}</span>
+                <span style={{ marginLeft: "auto", color: "var(--ink-muted)", fontSize: 12.5 }}>{entry.freshnessLabel}</span>
+              </div>
+              <Link href={entry.detailHref} style={{ color: "var(--ink)", fontSize: 16, fontWeight: 720, lineHeight: 1.3, textDecoration: "none" }}>{entry.title}</Link>
+              <p style={{ display: "-webkit-box", margin: 0, overflow: "hidden", color: "var(--ink-secondary)", fontSize: 13.5, lineHeight: 1.45, WebkitBoxOrient: "vertical", WebkitLineClamp: 2 }}>{entry.description}</p>
+              {entry.metricText ? <span style={{ color: "var(--ink-muted)", fontSize: 12 }}>{entry.metricText}</span> : null}
+            </article>
+          )) : (
+            <div style={{ padding: "22px 14px", border: "1px dashed var(--line-strong)", borderRadius: "var(--radius-md)", color: "var(--ink-secondary)", fontSize: 14, lineHeight: 1.5 }}>
+              {activeTimeFilter === "upcoming"
+                ? "No scheduled launch dates are available in the current feed yet."
+                : "No matching recent events in this audience yet. Try another audience to explore the latest discoveries."}
             </div>
           )}
         </div>
