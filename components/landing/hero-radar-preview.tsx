@@ -26,16 +26,16 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience, activeTimeFi
         : entry.discoveredTool
           ? matchesHeroToolAudience(entry.discoveredTool, activeAudience)
           : false;
-      const contentMatch = activeContentType === "all" || (activeContentType === "apps" ? entry.kind === "launch" : entry.kind === "release");
+      const contentMatch = activeContentType === "all" || (activeContentType === "apps" ? entry.kind === "launch" : activeContentType === "repos" ? entry.kind === "release" : false);
       return audienceMatch && contentMatch && matchesHeroTimeFilter(entry, activeTimeFilter);
     }).map((entry) => ({ type: "event" as const, entry, timestamp: entry.sortTimestamp }));
 
-    const articles = activeContentType === "all" && activeTimeFilter === "today"
+    const articles = (activeContentType === "all" || activeContentType === "news") && activeTimeFilter === "today"
       ? newsItems.filter((article) => isHeroTimestampToday(Date.parse(article.published_at)))
         .map((article) => ({ type: "news" as const, article, timestamp: Date.parse(article.published_at) }))
       : [];
 
-    return [...entries, ...articles]
+    return [...(activeContentType === "news" ? [] : entries), ...articles]
       .sort((a, b) => b.timestamp - a.timestamp)
       .slice(0, 4);
   }, [feed, newsItems, activeAudience, activeTimeFilter, activeContentType]);
