@@ -109,7 +109,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
         <div className="hero-shipped-search-status">
           <span>
             {filtered.totalMatched} match{filtered.totalMatched === 1 ? "" : "es"} across{" "}
-            {feed.searchable.length} tracked repos &amp; apps
+            {audienceFeed.searchable.length} tracked repos &amp; apps
           </span>
           <button type="button" onClick={() => setQuery("")}>
             Reset filter
@@ -124,7 +124,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
             className={activeTab === "all" ? "is-active" : undefined}
             onClick={() => setActiveTab("all")}
           >
-            All ({feed.all.length})
+            All ({audienceFeed.all.length})
           </button>
           <button
             type="button"
@@ -133,7 +133,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
             className={activeTab === "releases" ? "is-active" : undefined}
             onClick={() => setActiveTab("releases")}
           >
-            Releases ({feed.releases.length})
+            Releases ({audienceFeed.releases.length})
           </button>
           <button
             type="button"
@@ -142,7 +142,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
             className={activeTab === "launches" ? "is-active" : undefined}
             onClick={() => setActiveTab("launches")}
           >
-            Launches ({feed.launches.length})
+            Launches ({audienceFeed.launches.length})
           </button>
         </div>
       )}
