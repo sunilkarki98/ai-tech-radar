@@ -54,7 +54,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
       <aside className="hero-preview" aria-label="Recent AI and technology news and events">
         <div className="hero-preview-items" style={{ display: "grid", gap: 10, paddingTop: 14 }}>
           {events.length > 0 ? events.map((item) => item.type === "news" ? (
-            <article key={item.article.id} style={{ display: "grid", gap: 7, minWidth: 0, padding: "13px 14px", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", background: "var(--surface-subtle)" }}>
+            <article key={item.article.id} style={{ display: "grid", gap: 7, minWidth: 0, padding: "13px 14px", border: "1px solid var(--line)", borderRadius: "var(--radius-md)" }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 8px" }}>
                 <span style={{ padding: "3px 7px", borderRadius: 4, background: "var(--accent-soft)", color: "var(--accent-dark)", fontSize: 11.5, fontWeight: 700 }}>News</span>
                 <span style={{ color: "var(--ink-secondary)", fontSize: 12.5, fontWeight: 600 }}>{item.article.sourceName}</span>
@@ -64,7 +64,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
               <p style={{ display: "-webkit-box", margin: 0, overflow: "hidden", color: "var(--ink-secondary)", fontSize: 13.5, lineHeight: 1.45, WebkitBoxOrient: "vertical", WebkitLineClamp: 2 }}>{item.article.summary}</p>
             </article>
           ) : (
-            <article key={item.entry.id} style={{ display: "grid", gap: 7, minWidth: 0, padding: "13px 14px", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", background: "var(--surface-subtle)" }}>
+            <article key={item.entry.id} style={{ display: "grid", gap: 7, minWidth: 0, padding: "13px 14px", border: "1px solid var(--line)", borderRadius: "var(--radius-md)" }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 8px" }}>
                 <span style={{ padding: "3px 7px", borderRadius: 4, background: "var(--accent-soft)", color: "var(--accent-dark)", fontSize: 11.5, fontWeight: 700 }}>{item.entry.kind === "release" ? "Release" : "Launch"}</span>
                 <span style={{ color: "var(--ink-secondary)", fontSize: 12.5, fontWeight: 600 }}>{item.entry.badgeText}</span>
