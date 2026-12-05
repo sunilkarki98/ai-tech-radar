@@ -19,7 +19,8 @@ export default async function HomePage() {
     <LandingPage
       highlights={highlights}
       shippedFeed={shippedFeed}
-      radarItems={report?.items ?? []}\n      newsItems={newsReport?.items ?? []}
+      radarItems={report?.items ?? []}
+      newsItems={newsReport?.items ?? []}
     />
   );
 }
