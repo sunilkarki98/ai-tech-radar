@@ -14,7 +14,6 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
   const isMarketing = variant === "marketing";
   const pathname = usePathname() ?? "";
 
-  const isHome = pathname === "/";
   const isNews = pathname.startsWith("/news");
   const isExplore =
     pathname.startsWith("/dashboard") ||
