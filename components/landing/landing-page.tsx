@@ -129,11 +129,7 @@ export function LandingPage({
             <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
           ) : null}
 
-          <HeroRadarPreview
-            featured={highlights?.featuredRepo}
-            featuredApp={highlights?.trendingApps?.[0] ?? null}
-            deltaStars={featuredDelta}
-          />
+          <HeroRadarPreview feed={shippedFeed} />
         </div>
       </section>
 
