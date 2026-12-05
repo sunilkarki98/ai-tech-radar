@@ -12,6 +12,7 @@ import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
 import { HeroLaunchRadar } from "@/components/landing/hero-launch-radar";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
 import type { RadarItem } from "@/types/radar";
+import { HeroBroadsheet } from "@/components/landing/hero-broadsheet";
 import { formatDisplayDate } from "@/lib/format";
 import type { FrontPageHighlights } from "@/lib/front-page";
 
@@ -116,13 +117,7 @@ export function LandingPage({
           </div>
         </header>
 
-        <div className="hero-broadsheet-grid">
-          {shippedFeed ? (
-            <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
-          ) : null}
-
-          <HeroRadarPreview feed={shippedFeed} />
-        </div>
+        <HeroBroadsheet shippedFeed={shippedFeed} radarItems={radarItems} />
       </section>
 
       <section className="purpose-strip" aria-label="Core purpose">

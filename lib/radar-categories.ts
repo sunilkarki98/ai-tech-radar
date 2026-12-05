@@ -296,6 +296,20 @@ export function matchesToolRole(tool: DiscoveredTool, roleId: ExtendedAudienceKe
 }
 
 /** Filters Live Apps & Demos using the unified audience perspective lenses. */
+export type HeroAudience = AudienceKey | "hackers";
+
+export function matchesHeroRadarAudience(item: RadarItem, audience: HeroAudience): boolean {
+  if (audience === "hackers") return isSecurityItem(item);
+  return matchesAudience(item, audience);
+}
+
+export function matchesHeroToolAudience(tool: DiscoveredTool, audience: HeroAudience): boolean {
+  if (audience === "hackers") {
+    return /\b(security|penetration|pentest|osint|ethical hacking|cybersecurity|vulnerability|forensics|red team)\b/i.test(buildToolText(tool));
+  }
+  return matchesToolAudience(tool, audience);
+}
+
 export function matchesToolAudience(tool: DiscoveredTool, audience: AudienceFilter): boolean {
   if (audience === "all") return true;
 
