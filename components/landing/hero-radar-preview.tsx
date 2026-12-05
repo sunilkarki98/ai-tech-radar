@@ -7,7 +7,7 @@ import {
   matchesHeroToolAudience,
   type HeroAudience,
 } from "@/lib/radar-categories";
-import type { HeroShippedEntry, HeroShippedFeed } from "@/lib/hero-launches";
+import type { HeroShippedFeed } from "@/lib/hero-launches";
 import type { AudienceKey } from "@/types/radar";
 
 const audienceTabs: { id: AudienceKey | "hackers"; label: string }[] = [
