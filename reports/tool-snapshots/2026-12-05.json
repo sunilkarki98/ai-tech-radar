@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T00:27:30.876Z",
+  "generated_at": "2026-12-05T10:39:09.550Z",
   "items": [
     {
       "name": "Hermes Agent",
@@ -22,9 +22,9 @@
         "https://github.com/NousResearch/hermes-agent"
       ],
       "signals": {
-        "stars": 268365,
-        "forks": 61153,
-        "updated_at": "2026-12-05T00:26:44Z",
+        "stars": 268438,
+        "forks": 61167,
+        "updated_at": "2026-12-05T10:29:49Z",
         "topics": [
           "ai",
           "ai-agent",
@@ -43,7 +43,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.832Z"
+        "verified_at": "2026-12-05T10:39:15.638Z"
       }
     },
     {
@@ -66,9 +66,9 @@
         "https://github.com/n8n-io/n8n"
       ],
       "signals": {
-        "stars": 213117,
-        "forks": 61746,
-        "updated_at": "2026-12-05T00:19:09Z",
+        "stars": 213152,
+        "forks": 61755,
+        "updated_at": "2026-12-05T10:28:17Z",
         "topics": [
           "ai",
           "apis",
@@ -87,7 +87,95 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.894Z"
+        "verified_at": "2026-12-05T10:39:15.656Z"
+      }
+    },
+    {
+      "name": "career-ops",
+      "description": "Open-source AI job search agent. Runs in your CLI. CLI-agnostic, MIT, local-first.",
+      "url": "https://career-ops.org/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-04-04T18:21:18Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/career-ops-hq/career-ops",
+          "repository_created_at": "2026-04-04T18:21:18Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/career-ops-hq/career-ops"
+      ],
+      "signals": {
+        "stars": 86549,
+        "forks": 15816,
+        "updated_at": "2026-12-05T10:38:33Z",
+        "topics": [
+          "agent-skills",
+          "ai-agent",
+          "ai-job-search",
+          "ats",
+          "career",
+          "career-ops",
+          "claude-code",
+          "claude-code-plugin",
+          "claude-plugin",
+          "cover-letter",
+          "cv",
+          "gemini-cli-extension"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-05T10:39:15.940Z"
+      }
+    },
+    {
+      "name": "XERJ.ai",
+      "description": "The search engine for AI agents, with a neurosymbolic model inside: millisecond search on your own CPU, local, MCP-ready, and answers with the evidence.",
+      "url": "https://xerj.org/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-06-30T04:32:45Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/xerj-org/xerj",
+          "repository_created_at": "2026-06-30T04:32:45Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/xerj-org/xerj"
+      ],
+      "signals": {
+        "stars": 23301,
+        "forks": 1396,
+        "updated_at": "2026-12-05T10:28:04Z",
+        "topics": [
+          "agent-memory",
+          "ai-agents",
+          "bm25",
+          "claude-code",
+          "cli",
+          "code-search",
+          "cursor",
+          "database",
+          "elasticsearch",
+          "full-text-search",
+          "hybrid-search",
+          "jsonl"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-05T10:39:15.854Z"
       }
     },
     {
@@ -110,9 +198,9 @@
         "https://github.com/1jehuang/jcode"
       ],
       "signals": {
-        "stars": 22308,
-        "forks": 2630,
-        "updated_at": "2026-12-05T00:21:59Z",
+        "stars": 22315,
+        "forks": 2632,
+        "updated_at": "2026-12-05T10:27:24Z",
         "topics": [
           "ai",
           "ai-agent",
@@ -131,93 +219,134 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.966Z"
+        "verified_at": "2026-12-05T10:39:16.412Z"
       }
     },
     {
-      "name": "dynamo",
-      "description": "An open source inference framework for serving generative AI.",
-      "url": "https://docs.nvidia.com/dynamo",
+      "name": "Modly",
+      "description": "Turn any photo or text prompt into a 3D model with local AI. Export as GLB, OBJ, STL or PLY. Free, open source, runs entirely on your GPU — no cloud, no credits.",
+      "url": "https://modly3d.app/",
       "categories": [
-        "Model APIs & inference"
+        "Generative media"
       ],
       "published_at": null,
-      "repository_created_at": "2025-03-03T18:40:07Z",
+      "repository_created_at": "2026-03-17T18:02:35Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/ai-dynamo/dynamo",
-          "repository_created_at": "2025-03-03T18:40:07Z"
+          "url": "https://github.com/lightningpixel/modly",
+          "repository_created_at": "2026-03-17T18:02:35Z"
         }
       ],
       "source_urls": [
-        "https://github.com/ai-dynamo/dynamo"
+        "https://github.com/lightningpixel/modly"
       ],
       "signals": {
-        "stars": 8627,
-        "forks": 1955,
-        "updated_at": "2026-12-05T00:26:40Z",
+        "stars": 8897,
+        "forks": 847,
+        "updated_at": "2026-12-05T10:33:44Z",
         "topics": [
-          "diffusion",
-          "disaggregated-serving",
-          "kubernetes",
-          "llm-inference",
-          "omni",
-          "routing-engine",
-          "rust",
-          "sglang",
-          "tensorrt-llm",
-          "vllm"
+          "3d",
+          "ai-local",
+          "ai-tools",
+          "desktop-app",
+          "modly",
+          "open-source",
+          "self-hosted"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:37.228Z"
+        "verified_at": "2026-12-05T10:39:16.152Z"
       }
     },
     {
-      "name": "Archestra",
-      "description": "Open-source, self-hosted secure AI platform adopted by Fortune 50 companies: guardrails, LLM and MCP gateways, cost controls, audit logs, and a runtime for agents in your Kubernetes.",
-      "url": "https://archestra.ai/",
+      "name": "Linger",
+      "description": "An open-source personal agent workspace. Bring your tools, keep your context, and run AI on your own computer.",
+      "url": "https://heylinger.com/",
       "categories": [
-        "AI Security & Guardrails"
+        "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2025-07-15T12:07:55Z",
+      "repository_created_at": "2026-11-10T03:50:38Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/archestra-ai/archestra",
-          "repository_created_at": "2025-07-15T12:07:55Z"
+          "url": "https://github.com/simplexai-labs/linger",
+          "repository_created_at": "2026-11-10T03:50:38Z"
         }
       ],
       "source_urls": [
-        "https://github.com/archestra-ai/archestra"
+        "https://github.com/simplexai-labs/linger"
       ],
       "signals": {
-        "stars": 4471,
-        "forks": 1234,
-        "updated_at": "2026-12-05T00:27:15Z",
+        "stars": 6144,
+        "forks": 553,
+        "updated_at": "2026-12-05T10:36:29Z",
         "topics": [
-          "a2a",
-          "a2a-mcp",
-          "acp",
-          "agent",
-          "ai",
-          "chatgpt",
-          "chatgpt-api",
-          "claude",
-          "deepseek",
-          "gemini",
-          "k8s",
-          "mcp"
+          "agent-teams",
+          "ai-agent",
+          "desktop-app",
+          "local-ai",
+          "local-llm",
+          "mcp",
+          "memory",
+          "open-source",
+          "personal-agent",
+          "polystrata",
+          "proactive-agent",
+          "proactive-ai"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:37.122Z"
+        "verified_at": "2026-12-05T10:39:16.581Z"
+      }
+    },
+    {
+      "name": "Manina AI",
+      "description": "ESP32 iPhone Agent: plug a $7 ESP32 board into your iPhone and an AI can do tasks in your real apps for you, reading the screen and tapping, swiping and typing, with no jailbreak.",
+      "url": "https://manina.ai/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-11T19:10:25Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+          "repository_created_at": "2026-10-11T19:10:25Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/onehumanbeing/esp32-iphone-agent"
+      ],
+      "signals": {
+        "stars": 5891,
+        "forks": 807,
+        "updated_at": "2026-12-05T10:19:02Z",
+        "topics": [
+          "ai-agent",
+          "airplay",
+          "claude-code",
+          "computer-use",
+          "esp32",
+          "esp32-s3",
+          "ios",
+          "ios-automation",
+          "iphone",
+          "iphone-automation",
+          "llm",
+          "manina-ai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-05T10:39:16.295Z"
       }
     },
     {
@@ -241,8 +370,8 @@
       ],
       "signals": {
         "stars": 4226,
-        "forks": 445,
-        "updated_at": "2026-12-04T23:59:30Z",
+        "forks": 444,
+        "updated_at": "2026-12-05T10:22:37Z",
         "topics": [
           "anthropic-api",
           "apple-silicon",
@@ -261,132 +390,51 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:37.101Z"
+        "verified_at": "2026-12-05T10:39:16.327Z"
       }
     },
     {
-      "name": "jcodemunch mcp",
-      "description": "Stop paying your AI agent to read whole files. jCodeMunch runs on your machine and lets Claude, GPT and Gemini fetch code by function or class, in 81 languages. 96.3% fewer tokens per lookup on average than grep-and-read on our 15-lookup benchmark.",
-      "url": "https://jcodemunch.com/",
+      "name": "gortex",
+      "description": "Gortex indexes a repo into a persistent knowledge graph and serves it to coding agents over MCP, HTTP, and a web UI. A 21-tool MCP surface (100+ operations), 18 resources, 257 languages — one graph query replaces a stack of file reads, up to 50× fewer tokens per response.",
+      "url": "https://gortex.dev/",
       "categories": [
         "Agent tools & integrations"
       ],
       "published_at": null,
-      "repository_created_at": "2026-02-09T01:58:27Z",
+      "repository_created_at": "2026-04-06T13:47:15Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/jgravelle/jcodemunch-mcp",
-          "repository_created_at": "2026-02-09T01:58:27Z"
+          "url": "https://github.com/zzet/gortex",
+          "repository_created_at": "2026-04-06T13:47:15Z"
         }
       ],
       "source_urls": [
-        "https://github.com/jgravelle/jcodemunch-mcp"
+        "https://github.com/zzet/gortex"
       ],
       "signals": {
-        "stars": 2896,
-        "forks": 381,
-        "updated_at": "2026-12-05T00:22:01Z",
+        "stars": 2816,
+        "forks": 289,
+        "updated_at": "2026-12-05T10:07:24Z",
         "topics": [
-          "ai-coding",
-          "ast",
-          "claude",
+          "ai-tools",
           "claude-code",
-          "cline",
-          "code-intelligence",
+          "code-analysis",
+          "code-assistant",
           "codex",
           "context-window",
+          "context-window-optimization",
+          "context-window-optimizer",
           "copilot",
-          "cursor",
           "developer-tools",
-          "gemini-cli"
+          "graphrag",
+          "knowledge-graph"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:37.408Z"
-      }
-    },
-    {
-      "name": "TensorFold",
-      "description": "Run LLMs fast on the GPUs you own with native Metal and CUDA inference.",
-      "url": "https://tensorfold.dev/",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-06-19T20:27:39Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/ashhart/TensorFold",
-          "repository_created_at": "2026-06-19T20:27:39Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/ashhart/TensorFold"
-      ],
-      "signals": {
-        "stars": 2608,
-        "forks": 558,
-        "updated_at": "2026-12-05T00:15:18Z",
-        "topics": [
-          "ai",
-          "ai-tools",
-          "llm",
-          "llm-inference",
-          "llm-tools"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:37.161Z"
-      }
-    },
-    {
-      "name": "Atomic Chat",
-      "description": "Run Gemma, Qwen, DeepSeek and 1,000+ AI models locally on your device. Fully private and offline. No cloud, no account, no rate limits. Free & open-source.",
-      "url": "https://atomic.chat/",
-      "categories": [
-        "Model APIs & inference"
-      ],
-      "published_at": null,
-      "repository_created_at": "2026-03-31T08:03:09Z",
-      "discovery_sources": [
-        {
-          "type": "github",
-          "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
-          "repository_created_at": "2026-03-31T08:03:09Z"
-        }
-      ],
-      "source_urls": [
-        "https://github.com/AtomicBot-ai/Atomic-Chat"
-      ],
-      "signals": {
-        "stars": 2198,
-        "forks": 261,
-        "updated_at": "2026-12-05T00:02:26Z",
-        "topics": [
-          "ai-chat",
-          "ai-tools",
-          "apple-silicon",
-          "chatgpt",
-          "deepseek",
-          "desktop-app",
-          "gemma",
-          "gguf",
-          "gpt-oss",
-          "llamacpp",
-          "llm",
-          "llm-inference"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:37.252Z"
+        "verified_at": "2026-12-05T10:39:16.480Z"
       }
     },
     {
@@ -426,7 +474,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:34.892Z"
+        "verified_at": "2026-12-05T10:39:13.281Z"
       }
     },
     {
@@ -449,7 +497,7 @@
         "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer"
       ],
       "signals": {
-        "likes": 210,
+        "likes": 211,
         "updated_at": "2026-12-02T09:41:33.000Z",
         "topics": [
           "image-editing",
@@ -469,7 +517,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:34.962Z"
+        "verified_at": "2026-12-05T10:39:13.344Z"
       }
     },
     {
@@ -492,7 +540,7 @@
         "https://huggingface.co/spaces/someone-in-the-world/FireRed-Experimental-Turbo"
       ],
       "signals": {
-        "likes": 206,
+        "likes": 207,
         "updated_at": "2026-11-26T03:33:21.000Z",
         "topics": [
           "image-generation",
@@ -508,7 +556,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:34.958Z"
+        "verified_at": "2026-12-05T10:39:13.551Z"
       }
     },
     {
@@ -531,7 +579,7 @@
         "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard"
       ],
       "signals": {
-        "likes": 139,
+        "likes": 140,
         "updated_at": "2026-12-03T21:02:36.000Z",
         "topics": [
           "text-to-speech",
@@ -544,7 +592,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.157Z"
+        "verified_at": "2026-12-05T10:39:13.427Z"
       }
     },
     {
@@ -581,7 +629,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.117Z"
+        "verified_at": "2026-12-05T10:39:13.549Z"
       }
     },
     {
@@ -610,7 +658,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.011Z"
+        "verified_at": "2026-12-05T10:39:13.571Z"
       }
     },
     {
@@ -639,7 +687,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.631Z"
+        "verified_at": "2026-12-05T10:39:14.052Z"
       }
     },
     {
@@ -649,21 +697,21 @@
       "categories": [
         "Developer tools & infrastructure"
       ],
-      "published_at": "2026-12-04T08:45:05.000Z",
+      "published_at": "2026-12-05T08:22:40.000Z",
       "repository_created_at": null,
       "discovery_sources": [
         {
           "type": "huggingface",
           "url": "https://huggingface.co/spaces/amisima/MiniMax-H3-Turbo-P-H3-Image-Studio",
-          "published_at": "2026-12-04T08:45:05.000Z"
+          "published_at": "2026-12-05T08:22:40.000Z"
         }
       ],
       "source_urls": [
         "https://huggingface.co/spaces/amisima/MiniMax-H3-Turbo-P-H3-Image-Studio"
       ],
       "signals": {
-        "likes": 57,
-        "updated_at": "2026-12-04T08:45:05.000Z",
+        "likes": 58,
+        "updated_at": "2026-12-05T08:22:40.000Z",
         "topics": [
           "image-generation",
           "gradio",
@@ -682,7 +730,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.240Z"
+        "verified_at": "2026-12-05T10:39:13.656Z"
       }
     },
     {
@@ -721,7 +769,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.269Z"
+        "verified_at": "2026-12-05T10:39:13.737Z"
       }
     },
     {
@@ -759,7 +807,36 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.378Z"
+        "verified_at": "2026-12-05T10:39:13.872Z"
+      }
+    },
+    {
+      "name": "OfflaneAI",
+      "description": "Transcribe audio and video, remove backgrounds and objects, text to speech, upscale, compress and convert images, OCR, video to GIF, QR codes — free AI tools that run on your device. No uploads, no sign-up, no limits.",
+      "url": "https://offlaneai.com/",
+      "categories": [
+        "Speech & audio"
+      ],
+      "published_at": "2026-12-04T20:58:12Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50766754",
+          "published_at": "2026-12-04T20:58:12Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50766754"
+      ],
+      "signals": {
+        "points": 33,
+        "comments": 17
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-05T10:39:13.718Z"
       }
     },
     {
@@ -788,36 +865,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.249Z"
-      }
-    },
-    {
-      "name": "OfflaneAI",
-      "description": "Transcribe audio and video, remove backgrounds and objects, text to speech, upscale, compress and convert images, OCR, video to GIF, QR codes — free AI tools that run on your device. No uploads, no sign-up, no limits.",
-      "url": "https://offlaneai.com/",
-      "categories": [
-        "Speech & audio"
-      ],
-      "published_at": "2026-12-04T20:58:12Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "hacker_news",
-          "url": "https://news.ycombinator.com/item?id=50766754",
-          "published_at": "2026-12-04T20:58:12Z"
-        }
-      ],
-      "source_urls": [
-        "https://news.ycombinator.com/item?id=50766754"
-      ],
-      "signals": {
-        "points": 20,
-        "comments": 11
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.379Z"
+        "verified_at": "2026-12-05T10:39:13.804Z"
       }
     },
     {
@@ -840,7 +888,7 @@
         "https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design"
       ],
       "signals": {
-        "likes": 21,
+        "likes": 23,
         "updated_at": "2026-11-26T16:23:00.000Z",
         "topics": [
           "image-generation",
@@ -855,7 +903,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.400Z"
+        "verified_at": "2026-12-05T10:39:13.921Z"
       }
     },
     {
@@ -884,7 +932,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.006Z"
+        "verified_at": "2026-12-05T10:39:14.851Z"
       }
     },
     {
@@ -925,7 +973,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.512Z"
+        "verified_at": "2026-12-05T10:39:14.024Z"
       }
     },
     {
@@ -961,7 +1009,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.529Z"
+        "verified_at": "2026-12-05T10:39:14.189Z"
       }
     },
     {
@@ -990,7 +1038,36 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.130Z"
+        "verified_at": "2026-12-05T10:39:15.028Z"
+      }
+    },
+    {
+      "name": "Drawdy",
+      "description": "A free online whiteboard where your team draws with Claude, ChatGPT or any MCP app on the same board. No built-in AI: bring the one you already use.",
+      "url": "https://drawdy.io/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-02T13:37:22Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50728873",
+          "published_at": "2026-12-02T13:37:22Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50728873"
+      ],
+      "signals": {
+        "points": 5,
+        "comments": 3
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-05T10:39:15.204Z"
       }
     },
     {
@@ -1019,36 +1096,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.621Z"
-      }
-    },
-    {
-      "name": "EggVerse",
-      "description": "Play free games with friends, together anywhere. Share a link or code and join from your phone, tablet or computer. No downloads or sign-up needed.",
-      "url": "https://eggverse.co/",
-      "categories": [
-        "Developer tools & infrastructure"
-      ],
-      "published_at": "2026-09-10T23:43:01Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "hacker_news",
-          "url": "https://news.ycombinator.com/item?id=49651638",
-          "published_at": "2026-09-10T23:43:01Z"
-        }
-      ],
-      "source_urls": [
-        "https://news.ycombinator.com/item?id=49651638"
-      ],
-      "signals": {
-        "points": 3,
-        "comments": 3
-      },
-      "verification": {
-        "status": "verified",
-        "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.923Z"
+        "verified_at": "2026-12-05T10:39:15.768Z"
       }
     },
     {
@@ -1090,7 +1138,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.628Z"
+        "verified_at": "2026-12-05T10:39:14.277Z"
       }
     },
     {
@@ -1133,7 +1181,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.693Z"
+        "verified_at": "2026-12-05T10:39:14.466Z"
       }
     },
     {
@@ -1176,7 +1224,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.873Z"
+        "verified_at": "2026-12-05T10:39:14.467Z"
       }
     },
     {
@@ -1213,7 +1261,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.786Z"
+        "verified_at": "2026-12-05T10:39:14.654Z"
       }
     },
     {
@@ -1256,7 +1304,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.901Z"
+        "verified_at": "2026-12-05T10:39:14.751Z"
       }
     },
     {
@@ -1295,7 +1343,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:35.996Z"
+        "verified_at": "2026-12-05T10:39:14.867Z"
       }
     },
     {
@@ -1334,7 +1382,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.005Z"
+        "verified_at": "2026-12-05T10:39:14.972Z"
       }
     },
     {
@@ -1374,7 +1422,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.116Z"
+        "verified_at": "2026-12-05T10:39:15.148Z"
       }
     },
     {
@@ -1413,7 +1461,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.191Z"
+        "verified_at": "2026-12-05T10:39:15.218Z"
       }
     },
     {
@@ -1455,7 +1503,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.246Z"
+        "verified_at": "2026-12-05T10:39:15.272Z"
       }
     },
     {
@@ -1496,7 +1544,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.344Z"
+        "verified_at": "2026-12-05T10:39:15.339Z"
       }
     },
     {
@@ -1539,7 +1587,103 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.752Z"
+        "verified_at": "2026-12-05T10:39:15.496Z"
+      }
+    },
+    {
+      "name": "Naksa",
+      "description": "Free self-hostable PDF signing, whiteboard & diagram studio",
+      "url": "https://producthunt.com/products/naksa",
+      "categories": [
+        "Design & UI/UX"
+      ],
+      "published_at": "2026-12-04T16:08:04.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/naksa",
+          "published_at": "2026-12-04T16:08:04.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/naksa"
+      ],
+      "signals": {
+        "updated_at": "2026-12-04T16:08:04.000Z",
+        "topics": [
+          "product-hunt",
+          "design-tools"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-05T10:39:09.550Z"
+      }
+    },
+    {
+      "name": "AsoX",
+      "description": "ASO with Apple Ads data for indie iOS & Android developers",
+      "url": "https://producthunt.com/products/asox",
+      "categories": [
+        "Marketing & growth"
+      ],
+      "published_at": "2026-12-04T10:20:40.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/asox",
+          "published_at": "2026-12-04T10:20:40.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/asox"
+      ],
+      "signals": {
+        "updated_at": "2026-12-04T10:20:40.000Z",
+        "topics": [
+          "product-hunt",
+          "marketing"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-05T10:39:09.550Z"
+      }
+    },
+    {
+      "name": "Personae",
+      "description": "Run multiple Claude accounts at once",
+      "url": "https://producthunt.com/products/personae-4",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-04T07:59:49.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/personae-4",
+          "published_at": "2026-12-04T07:59:49.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/personae-4"
+      ],
+      "signals": {
+        "updated_at": "2026-12-04T07:59:49.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1571,7 +1715,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1603,7 +1747,39 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
+      }
+    },
+    {
+      "name": "Molmo 3",
+      "description": "Open 4B/8B vision-language models with 3D grounding",
+      "url": "https://producthunt.com/products/allen-institute-of-artificial-intelligence",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-04T06:31:39.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/allen-institute-of-artificial-intelligence",
+          "published_at": "2026-12-04T06:31:39.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/allen-institute-of-artificial-intelligence"
+      ],
+      "signals": {
+        "updated_at": "2026-12-04T06:31:39.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1635,7 +1811,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1667,7 +1843,39 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
+      }
+    },
+    {
+      "name": "Writer Mode",
+      "description": "A calm, accessible workspace for writing, research & AI",
+      "url": "https://producthunt.com/products/writer-mode",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-04T02:05:02.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/writer-mode",
+          "published_at": "2026-12-04T02:05:02.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/writer-mode"
+      ],
+      "signals": {
+        "updated_at": "2026-12-04T02:05:02.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1699,7 +1907,39 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
+      }
+    },
+    {
+      "name": "arewepostquantum.com",
+      "description": "Check if your website uses post-quantum TLS",
+      "url": "https://producthunt.com/products/polylane",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-03T23:03:03.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/polylane",
+          "published_at": "2026-12-03T23:03:03.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/polylane"
+      ],
+      "signals": {
+        "updated_at": "2026-12-03T23:03:03.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1731,7 +1971,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1763,7 +2003,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1795,7 +2035,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1827,7 +2067,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1859,7 +2099,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1891,7 +2131,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1923,7 +2163,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1955,7 +2195,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -1987,7 +2227,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -2019,7 +2259,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -2051,7 +2291,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -2083,7 +2323,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -2115,7 +2355,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -2147,199 +2387,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
-      }
-    },
-    {
-      "name": "ArcDemo",
-      "description": "Turn your product into an interactive demo for customers",
-      "url": "https://producthunt.com/products/arcdemo",
-      "categories": [
-        "Marketing & growth"
-      ],
-      "published_at": "2026-12-02T23:39:29.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/arcdemo",
-          "published_at": "2026-12-02T23:39:29.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/arcdemo"
-      ],
-      "signals": {
-        "updated_at": "2026-12-02T23:39:29.000Z",
-        "topics": [
-          "product-hunt",
-          "marketing"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
-      }
-    },
-    {
-      "name": "Reverbot",
-      "description": "Voice assistant that answers in your earbuds, hands-free",
-      "url": "https://producthunt.com/products/reverbot",
-      "categories": [
-        "Speech & audio"
-      ],
-      "published_at": "2026-12-02T20:37:47.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/reverbot",
-          "published_at": "2026-12-02T20:37:47.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/reverbot"
-      ],
-      "signals": {
-        "updated_at": "2026-12-02T20:37:47.000Z",
-        "topics": [
-          "product-hunt",
-          "artificial-intelligence"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
-      }
-    },
-    {
-      "name": "Waku Agent",
-      "description": "Say it once on your phone, and every AI agent remembers",
-      "url": "https://producthunt.com/products/waku-one",
-      "categories": [
-        "Agent tools & integrations"
-      ],
-      "published_at": "2026-12-02T20:23:15.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/waku-one",
-          "published_at": "2026-12-02T20:23:15.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/waku-one"
-      ],
-      "signals": {
-        "updated_at": "2026-12-02T20:23:15.000Z",
-        "topics": [
-          "product-hunt",
-          "artificial-intelligence"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
-      }
-    },
-    {
-      "name": "Chui: AI Meeting Notes",
-      "description": "Meeting notes, plus scripts, live help and a voice keyboard",
-      "url": "https://producthunt.com/products/chui-ai-meeting-notes",
-      "categories": [
-        "Developer tools & infrastructure"
-      ],
-      "published_at": "2026-12-02T19:32:49.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/chui-ai-meeting-notes",
-          "published_at": "2026-12-02T19:32:49.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/chui-ai-meeting-notes"
-      ],
-      "signals": {
-        "updated_at": "2026-12-02T19:32:49.000Z",
-        "topics": [
-          "product-hunt",
-          "productivity"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
-      }
-    },
-    {
-      "name": "Google Search Console AI Insights",
-      "description": "Track your website's visibility in Google AI Search",
-      "url": "https://producthunt.com/products/google",
-      "categories": [
-        "Developer tools & infrastructure"
-      ],
-      "published_at": "2026-12-02T17:19:13.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/google",
-          "published_at": "2026-12-02T17:19:13.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/google"
-      ],
-      "signals": {
-        "updated_at": "2026-12-02T17:19:13.000Z",
-        "topics": [
-          "product-hunt",
-          "artificial-intelligence"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
-      }
-    },
-    {
-      "name": "VoxFusion Command Mode",
-      "description": "Voice commands in any app using your local AI CLIs",
-      "url": "https://producthunt.com/products/voxfusion",
-      "categories": [
-        "Developer tools & infrastructure"
-      ],
-      "published_at": "2026-12-02T16:22:38.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/voxfusion",
-          "published_at": "2026-12-02T16:22:38.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/voxfusion"
-      ],
-      "signals": {
-        "updated_at": "2026-12-02T16:22:38.000Z",
-        "topics": [
-          "product-hunt",
-          "artificial-intelligence"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-05T00:27:30.876Z"
+        "verified_at": "2026-12-05T10:39:09.550Z"
       }
     },
     {
@@ -2376,7 +2424,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-05T00:27:36.778Z"
+        "verified_at": "2026-12-05T10:39:15.522Z"
       }
     }
   ]
