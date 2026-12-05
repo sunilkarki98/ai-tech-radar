@@ -7217,3 +7217,52 @@ body::-webkit-scrollbar {
     padding: 0 14px;
   }
 }
+
+
+.tool-detail-links {
+  display: inline-block;
+  position: relative;
+}
+.tool-detail-links > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.tool-detail-links > summary::-webkit-details-marker {
+  display: none;
+}
+.tool-detail-links[open] > summary {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.tool-detail-links-content {
+  display: grid;
+  gap: 7px;
+  min-width: 210px;
+  margin-top: 7px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgb(20 40 30 / 12%);
+}
+.tool-detail-links-content > a {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.tool-detail-links-content > a:hover {
+  background: var(--surface-subtle);
+}
