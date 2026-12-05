@@ -33,8 +33,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
       : [];
 
     return timeFilter === "today" ? [...entries, ...articles]
-      .sort((a, b) => b.timestamp - a.timestamp)
-      .slice(0, 4) : [];
+      .sort((a, b) => b.timestamp - a.timestamp) : [];
   }, [feed, newsItems, activeAudience, timeFilter]);
 
   return (
