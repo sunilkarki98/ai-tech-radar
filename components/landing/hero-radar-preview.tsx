@@ -8,7 +8,7 @@ import {
   matchesToolAudience,
 } from "@/lib/radar-categories";
 import type { HeroShippedEntry, HeroShippedFeed } from "@/lib/hero-launches";
-import type { AudienceFilter, AudienceKey } from "@/types/radar";
+import type { AudienceKey } from "@/types/radar";
 
 const audienceTabs: { id: AudienceKey | "hackers"; label: string }[] = [
   { id: "developers", label: "Developers" },
@@ -36,8 +36,8 @@ function matchesHackers(entry: HeroShippedEntry): boolean {
 
 function matchesEventAudience(entry: HeroShippedEntry, audience: AudienceKey | "hackers"): boolean {
   if (audience === "hackers") return matchesHackers(entry);
-  if (entry.radarItem) return matchesAudience(entry.radarItem, audience as AudienceFilter);
-  if (entry.discoveredTool) return matchesToolAudience(entry.discoveredTool, audience as AudienceFilter);
+  if (entry.radarItem) return matchesAudience(entry.radarItem, audience);
+  if (entry.discoveredTool) return matchesToolAudience(entry.discoveredTool, audience);
   return false;
 }
 
