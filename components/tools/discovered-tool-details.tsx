@@ -147,7 +147,7 @@ export function DiscoveredToolDetails({
         <div className="tool-detail-grid">
           <div className="tool-detail-main-column">
                         <details className="tool-detail-disclosure">
-              <summary>Discovery sources <span>{tool.discovery_sources.length{"}"} sources</span></summary>
+              <summary>Discovery sources <span>{tool.discovery_sources.length} sources</span></summary>
               <div className="tool-detail-disclosure-content">
               <div className="tool-discovery-sources">
                 {tool.discovery_sources.map((source, index) => (
