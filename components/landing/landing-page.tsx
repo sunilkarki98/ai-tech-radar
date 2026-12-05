@@ -117,9 +117,9 @@ export function LandingPage({
             </span>
           </div>
           <div className="hero-masthead-headline-row">
-            <h1>New AI releases, apps &amp; stack tools.</h1>
+            <h1>Know what’s emerging in AI and technology.</h1>
             <p className="hero-masthead-sub">
-              Daily release tags from GitHub alongside verified Product Hunt, Hugging Face Space, and Show HN launches.
+              Discover new AI products, open-source projects, launches, and emerging trends — with direct links to the sources behind every signal.
             </p>
           </div>
         </header>
@@ -164,16 +164,16 @@ export function LandingPage({
       )}
 
       <section className="purpose-strip" aria-label="Core purpose">
-        <strong>Spend less time hunting across feeds. More time verifying what matters.</strong>
+        <strong>One place to spot what’s new. The sources to verify what matters.</strong>
         <p>
-          One shared discovery workspace with role-based evidence, side-by-side project comparison, and daily snapshot momentum.
+          Follow launches, compare emerging projects, and inspect public evidence before deciding what deserves your attention.
         </p>
       </section>
 
       <section className="audience-section" id="who-its-for">
         <div className="section-heading">
-          <h2>One radar, six ways to use it.</h2>
-          <p>The underlying sources stay identical. Switch the lens across both Live Apps &amp; Demos and Open-Source Radar.</p>
+          <h2>Explore through the lens of your work.</h2>
+          <p>Whether you build, research, create, design, or grow a business, find relevant signals without losing access to the original sources.</p>
         </div>
         <div className="audience-list">
           {audiences.map((item) => (
@@ -198,9 +198,9 @@ export function LandingPage({
 
       <section className="process-section" id="how-it-works">
         <div className="process-intro">
-          <h2>Discover, check, decide.</h2>
+          <h2>From discovery to informed decisions.</h2>
           <p>
-            Public signals are gathered daily with direct links back to each repository, discussion, paper, or live demo.
+            We collect public signals and connect them to the repositories, discussions, papers, and live demos where you can verify them.
           </p>
           <div className="process-intro-links">
             <Link className="text-link" href="/dashboard">
