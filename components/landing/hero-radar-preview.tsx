@@ -8,41 +8,7 @@ import {
   type HeroAudience,
 } from "@/lib/radar-categories";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
-import type { AudienceKey } from "@/types/radar";
-
-const audienceTabs: { id: AudienceKey | "hackers"; label: string }[] = [
-  { id: "developers", label: "Developers" },
-  { id: "marketers", label: "Marketing" },
-  { id: "founders", label: "Founders" },
-  { id: "creators", label: "Creators" },
-  { id: "researchers", label: "Researchers" },
-  { id: "designers", label: "Designers" },
-  { id: "hackers", label: "Hackers" },
-];
-
-function matchesHackers(entry: HeroShippedEntry): boolean {
-  if (entry.radarItem) return isSecurityItem(entry.radarItem);
-  if (entry.discoveredTool) {
-    const text = [
-      entry.discoveredTool.name,
-      entry.discoveredTool.description,
-      ...entry.discoveredTool.categories,
-      ...(entry.discoveredTool.signals?.topics ?? []),
-    ].join(" ");
-    return /\b(security|penetration|pentest|osint|ethical hacking|cybersecurity|vulnerability|forensics|red team)\b/i.test(text);
-  }
-  return false;
-}
-
-function matchesEventAudience(entry: HeroShippedEntry, audience: AudienceKey | "hackers"): boolean {
-  if (audience === "hackers") return matchesHackers(entry);
-  if (entry.radarItem) return matchesAudience(entry.radarItem, audience);
-  if (entry.discoveredTool) return matchesToolAudience(entry.discoveredTool, audience);
-  return false;
-}
-
 export function HeroRadarPreview({ feed, activeAudience }: { feed?: HeroShippedFeed; activeAudience: HeroAudience }) {
-
   const events = useMemo(() => {
     const entries = feed?.all ?? [];
     return entries.filter((entry) => {
