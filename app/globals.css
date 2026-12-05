@@ -6502,7 +6502,14 @@ h3 {
   gap: 28px;
 }
 
-/* Keep the individual news/event cards; remove the second, enclosing panel. */
+/* Keep the individual news/event cards; remove their enclosing panels. */
+.hero-preview-stack {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
 .hero-preview {
   padding: 0;
   border: 0;
