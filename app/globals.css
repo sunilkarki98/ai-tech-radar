@@ -6526,3 +6526,38 @@ h3 {
     padding: 18px;
   }
 }
+
+
+/* Small, local filter controls inside each landing panel. */
+.hero-panel-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 2px 0 4px;
+}
+
+.hero-panel-filters button {
+  min-height: 33px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.hero-panel-filters button:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.hero-panel-filters button.is-active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
