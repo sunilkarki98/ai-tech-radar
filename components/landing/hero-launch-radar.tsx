@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark, Check, Search, X } from "lucide-react";
 import type { RadarItem } from "@/types/radar";
+import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import {
   filterHeroShippedEntries,
@@ -15,9 +16,10 @@ import {
 interface HeroLaunchRadarProps {
   feed: HeroShippedFeed;
   radarItems: RadarItem[];
+  activeAudience: HeroAudience;
 }
 
-export function HeroLaunchRadar({ feed, radarItems }: HeroLaunchRadarProps) {
+export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunchRadarProps) {
   const [activeTab, setActiveTab] = useState<HeroShippedTab>("all");
   const [query, setQuery] = useState("");
   const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(radarItems);
@@ -33,9 +35,23 @@ export function HeroLaunchRadar({ feed, radarItems }: HeroLaunchRadarProps) {
 
   const savedCount = profile.savedItems.length + profile.savedTools.length;
 
+  const audienceFeed = useMemo(() => {
+    const matches = (entry: HeroShippedEntry) => {
+      if (entry.radarItem) return matchesHeroRadarAudience(entry.radarItem, activeAudience);
+      if (entry.discoveredTool) return matchesHeroToolAudience(entry.discoveredTool, activeAudience);
+      return false;
+    };
+    return {
+      all: feed.all.filter(matches),
+      releases: feed.releases.filter(matches),
+      launches: feed.launches.filter(matches),
+      searchable: feed.searchable.filter(matches),
+    };
+  }, [feed, activeAudience]);
+
   const filtered = useMemo(
-    () => filterHeroShippedEntries(feed, { tab: activeTab, query, limit: 5 }),
-    [feed, activeTab, query],
+    () => filterHeroShippedEntries(audienceFeed, { tab: activeTab, query, limit: 5 }),
+    [audienceFeed, activeTab, query],
   );
 
   function isEntrySaved(entry: HeroShippedEntry): boolean {
