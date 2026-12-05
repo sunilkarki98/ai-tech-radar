@@ -6341,3 +6341,101 @@ h3 {
 }
 
 
+
+
+/* Landing page refinement: clearer hierarchy and resilient hero panels */
+.landing-hero {
+  gap: 24px;
+}
+
+.hero-masthead-headline-row h1 {
+  max-width: 960px;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.052em;
+}
+
+.hero-masthead-sub {
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.hero-broadsheet-grid,
+.hero-preview-stack,
+.hero-shipped-panel {
+  min-width: 0;
+}
+
+.hero-broadsheet-grid {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(22px, 3vw, 40px);
+}
+
+.hero-preview-no-evidence {
+  margin: 8px 0 0;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.hero-shipped-desc {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .hero-broadsheet-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-masthead-headline-row h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+
+  .hero-masthead-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 11.5px;
+  }
+
+  .hero-shipped-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .hero-shipped-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-shipped-meta {
+    white-space: normal;
+  }
+
+  .hero-shipped-track-btn {
+    padding: 6px 9px;
+  }
+
+  .hero-preview {
+    padding: 18px;
+  }
+
+  .hero-preview-header {
+    flex-wrap: wrap;
+  }
+
+  .hero-preview-roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-preview-roles button {
+    font-size: 12.5px;
+  }
+}
