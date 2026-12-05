@@ -3016,11 +3016,6 @@ h3 {
     gap: 14px;
   }
 
-  .audience-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .process-section {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -3150,7 +3145,6 @@ h3 {
     padding: 22px;
   }
 
-  .audience-section,
   .sources-section {
     padding-top: 72px;
   }
