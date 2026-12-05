@@ -6491,3 +6491,174 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Landing page: wider discovery canvas and a 55/45 hero split. */
+.marketing-shell {
+  width: min(1360px, calc(100% - 48px));
+}
+
+.hero-broadsheet-grid {
+  grid-template-columns: minmax(0, 1.222fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+/* Keep the individual news/event cards; remove the second, enclosing panel. */
+.hero-preview {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+/* Compact the explanatory sections without removing their content. */
+.process-section {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 36px;
+  margin-top: 64px;
+  padding: 28px 32px;
+}
+
+.process-intro h2 {
+  font-size: clamp(25px, 2.6vw, 32px);
+  margin-bottom: 8px;
+}
+
+.process-intro p,
+.section-heading p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.process-intro p {
+  margin-bottom: 14px;
+}
+
+.process-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.text-link {
+  font-size: 13.5px;
+}
+
+.process-steps {
+  gap: 14px;
+  padding-left: 20px;
+}
+
+.process-step h3 {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.process-step p {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.sources-section {
+  padding-top: 64px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: clamp(25px, 2.6vw, 32px);
+  margin-bottom: 6px;
+}
+
+.source-band {
+  gap: 14px;
+}
+
+.source-item {
+  padding: 18px 20px;
+}
+
+.source-item h3 {
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.source-item p {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.honesty-section {
+  margin-top: 40px;
+  padding: 20px 22px;
+  gap: 12px;
+}
+
+.honesty-section h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.honesty-section p {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .hero-broadsheet-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .process-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 52px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .marketing-shell {
+    width: min(100% - 28px, 1360px);
+  }
+
+  .process-section {
+    padding: 20px 16px;
+  }
+
+  .process-intro-links {
+    display: grid;
+    justify-items: start;
+  }
+
+  .sources-section {
+    padding-top: 48px;
+  }
+
+  .source-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .source-item {
+    padding: 16px;
+  }
+
+  .honesty-section {
+    margin-top: 32px;
+    padding: 18px 16px;
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .honesty-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
