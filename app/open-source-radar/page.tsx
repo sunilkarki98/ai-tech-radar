@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "AI Tech Radar — Open-Source Radar",
     description:
       "Explore open-source AI repositories, releases, repo-linked discussions, and daily research papers from their original sources.",
-    url: "/dashboard",
+    url: "/open-source-radar",
     type: "website",
   },
 };
