@@ -11,7 +11,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
 import { HeroLaunchRadar } from "@/components/landing/hero-launch-radar";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
-import type { RadarItem } from "@/types/radar";
+import type { NewsArticle, RadarItem } from "@/types/radar";
 import { HeroBroadsheet } from "@/components/landing/hero-broadsheet";
 import { formatDisplayDate } from "@/lib/format";
 import type { FrontPageHighlights } from "@/lib/front-page";
@@ -86,10 +86,11 @@ export function LandingPage({
   highlights,
   shippedFeed,
   radarItems = [],
+  newsItems = [],
 }: {
   highlights?: FrontPageHighlights;
   shippedFeed?: HeroShippedFeed;
-  radarItems?: RadarItem[];
+  radarItems?: RadarItem[];\n  newsItems?: NewsArticle[];
 }) {
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
 
@@ -117,7 +118,7 @@ export function LandingPage({
           </div>
         </header>
 
-        <HeroBroadsheet shippedFeed={shippedFeed} radarItems={radarItems} />
+        <HeroBroadsheet shippedFeed={shippedFeed} radarItems={radarItems} newsItems={newsItems} />
       </section>
 
       <section className="purpose-strip" aria-label="Core purpose">
