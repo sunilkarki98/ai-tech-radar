@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,6 +18,7 @@ import type { NewsArticle, RadarItem } from "@/types/radar";
 import { HeroBroadsheet } from "@/components/landing/hero-broadsheet";
 import { formatDisplayDate } from "@/lib/format";
 import type { FrontPageHighlights } from "@/lib/front-page";
+import type { HeroAudience } from "@/lib/radar-categories";
 
 const audiences = [
   {
@@ -23,7 +27,6 @@ const audiences = [
     question: "Find tools you could actually use.",
     description:
       "Inspect language, license, recent commits, and published releases before adopting a dependency or MCP integration.",
-    cta: "Open developer view",
   },
   {
     id: "founders",
@@ -31,7 +34,6 @@ const audiences = [
     question: "Spot capabilities worth validating.",
     description:
       "Notice emerging workflows, Show HN launches, and problem spaces. Treat signals as research leads, not demand proof.",
-    cta: "Open founder view",
   },
   {
     id: "creators",
@@ -39,7 +41,6 @@ const audiences = [
     question: "Find your next research topic.",
     description:
       "Compare releases, discussions, and interactive Spaces you can verify firsthand before publishing.",
-    cta: "Open creator view",
   },
   {
     id: "researchers",
@@ -47,7 +48,6 @@ const audiences = [
     question: "Track papers, models, and benchmarks.",
     description:
       "Follow Hugging Face Daily Papers, linked code repositories, and evaluation harnesses with daily snapshot history.",
-    cta: "Open researcher view",
   },
   {
     id: "designers",
@@ -55,7 +55,6 @@ const audiences = [
     question: "Explore UI builders and generative media.",
     description:
       "Surface verified Figma integrations, prototyping studios, 3D/canvas tools, and visual AI workflows.",
-    cta: "Open designer view",
   },
   {
     id: "marketers",
@@ -63,7 +62,13 @@ const audiences = [
     question: "Spot content, SEO, and growth tools.",
     description:
       "Find AI products built for landing pages, copywriting, outreach, and growth workflows without backend noise.",
-    cta: "Open marketer view",
+  },
+  {
+    id: "hackers",
+    title: "Security researchers & hackers",
+    question: "Find security tools and attack-surface research.",
+    description:
+      "Explore ethical hacking, vulnerability research, security automation, and AI security projects with links to their source material.",
   },
 ] as const;
 
@@ -93,6 +98,7 @@ export function LandingPage({
   radarItems?: RadarItem[];
   newsItems?: NewsArticle[];
 }) {
+  const [activeAudience, setActiveAudience] = useState<HeroAudience>("developers");
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
 
   return (
@@ -119,7 +125,7 @@ export function LandingPage({
           </div>
         </header>
 
-        <HeroBroadsheet shippedFeed={shippedFeed} radarItems={radarItems} newsItems={newsItems} />
+        <div id="radar-explorer"><HeroBroadsheet shippedFeed={shippedFeed} radarItems={radarItems} newsItems={newsItems} activeAudience={activeAudience} onAudienceChange={setActiveAudience} /></div>
       </section>
 
       <section className="purpose-strip" aria-label="Core purpose">
@@ -142,14 +148,16 @@ export function LandingPage({
                 <strong>{item.question}</strong>
               </div>
               <p>{item.description}</p>
-              <div className="audience-row-links">
-                <Link className="text-link" href={`/tools?audience=${item.id}`}>
-                  Live apps <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <Link className="text-link" href={`/dashboard?audience=${item.id}`}>
-                  {item.cta} <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
+              <button
+                className="audience-explore-button"
+                type="button"
+                onClick={() => {
+                  setActiveAudience(item.id);
+                  document.getElementById("radar-explorer")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
+                Explore this lens <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
             </article>
           ))}
         </div>
