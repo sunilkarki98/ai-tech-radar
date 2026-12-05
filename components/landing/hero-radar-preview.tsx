@@ -50,7 +50,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
         <button type="button" className={timeFilter === "upcoming" ? "is-active" : ""} aria-pressed={timeFilter === "upcoming"} onClick={() => setTimeFilter("upcoming")}>Upcoming</button>
       </div>
       <aside className="hero-preview" aria-label="Recent AI and technology news and events">
-        <div style={{ display: "grid", gap: 10, paddingTop: 14 }}>
+        <div className="hero-preview-items" style={{ display: "grid", gap: 10, paddingTop: 14 }}>
           {events.length > 0 ? events.map((item) => item.type === "news" ? (
             <article key={item.article.id} style={{ display: "grid", gap: 7, minWidth: 0, padding: "13px 14px", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", background: "var(--surface-subtle)" }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 8px" }}>
