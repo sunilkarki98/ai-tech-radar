@@ -41,7 +41,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
     <div className="hero-preview-stack" data-ui>
       <div className="hero-preview-kicker-bar">
         <div className="hero-preview-kicker-copy">
-          <h2 className="hero-preview-kicker">New events</h2>
+          <h2 className="hero-preview-kicker">News &amp; Events</h2>
           <p className="hero-preview-kicker-sub">Today’s news and technology activity, plus confirmed upcoming events</p>
         </div>
       </div>
