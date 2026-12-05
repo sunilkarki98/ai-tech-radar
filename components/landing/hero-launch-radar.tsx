@@ -63,10 +63,6 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
           <h2 className="hero-shipped-kicker">Just shipped</h2>
           <p className="hero-shipped-kicker-sub">Fresh app launches and repository releases</p>
         </div>
-        <Link className="hero-shipped-watchlist-link" href="/dashboard?view=saved">
-          <span>{isReady && savedCount > 0 ? "Watchlist (" + savedCount + ")" : "Open Watchlist"}</span>
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </Link>
       </div>
 
       <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
@@ -108,9 +104,10 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
 
       <div className="hero-shipped-footer">
         <span>Showing {filtered.items.length} of {filtered.totalMatched}</span>
-        <div className="hero-shipped-footer-links">
+        <div className="hero-shipped-footer-links" aria-label="Explore more">
           <Link href="/dashboard">All repos <ArrowUpRight size={14} aria-hidden="true" /></Link>
           <Link href="/tools">All live apps <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <Link href="/dashboard?view=saved">Watchlist ({isReady ? savedCount : 0}) <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </div>
       </div>
     </div>
