@@ -38,13 +38,6 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
 
       <nav className="header-nav" aria-label="Primary navigation">
         <Link
-          className={`header-text-link header-secondary-link ${isHome ? "is-active" : ""}`}
-          href="/"
-          aria-current={isHome ? "page" : undefined}
-        >
-          Overview
-        </Link>
-        <Link
           className={`${isMarketing ? "header-cta" : "header-text-link"} ${!isMarketing && isTools ? "is-active" : ""}`}
           href={toolsHref}
           aria-current={isTools ? "page" : undefined}
