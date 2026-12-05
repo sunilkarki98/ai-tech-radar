@@ -305,7 +305,7 @@ export function matchesHeroRadarAudience(item: RadarItem, audience: HeroAudience
 
 export function matchesHeroToolAudience(tool: DiscoveredTool, audience: HeroAudience): boolean {
   if (audience === "hackers") {
-    return /\\b(security|penetration|pentest|osint|ethical hacking|cybersecurity|vulnerability|forensics|red team)\\b/i.test(buildToolText(tool));
+    return /\b(security|penetration|pentest|osint|ethical hacking|cybersecurity|vulnerability|forensics|red team)\b/i.test(buildToolText(tool));
   }
   return matchesToolAudience(tool, audience);
 }
