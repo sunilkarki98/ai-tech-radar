@@ -6693,12 +6693,16 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* Scroll long feeds inside their own discovery panels. */
+/* Keep each discovery feed in a bounded, independently scrollable area. */
 .hero-shipped-list,
 .hero-preview-items {
-  max-height: min(62vh, 560px);
+  height: min(62vh, 560px);
+  min-height: 260px;
+  max-height: 560px;
+  overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
   padding-right: 6px;
@@ -6723,6 +6727,8 @@ body::-webkit-scrollbar {
 @media (max-width: 960px) {
   .hero-shipped-list,
   .hero-preview-items {
+    height: min(58vh, 520px);
+    min-height: 240px;
     max-height: 520px;
   }
 }
