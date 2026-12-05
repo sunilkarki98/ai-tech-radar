@@ -20,58 +20,6 @@ import { formatDisplayDate } from "@/lib/format";
 import type { FrontPageHighlights } from "@/lib/front-page";
 import type { HeroAudience } from "@/lib/radar-categories";
 
-const audiences = [
-  {
-    id: "developers",
-    title: "Developers",
-    question: "Find tools you could actually use.",
-    description:
-      "Inspect language, license, recent commits, and published releases before adopting a dependency or MCP integration.",
-  },
-  {
-    id: "founders",
-    title: "Startup founders",
-    question: "Spot capabilities worth validating.",
-    description:
-      "Notice emerging workflows, Show HN launches, and problem spaces. Treat signals as research leads, not demand proof.",
-  },
-  {
-    id: "creators",
-    title: "Technology creators",
-    question: "Find your next research topic.",
-    description:
-      "Compare releases, discussions, and interactive Spaces you can verify firsthand before publishing.",
-  },
-  {
-    id: "researchers",
-    title: "Researchers",
-    question: "Track papers, models, and benchmarks.",
-    description:
-      "Follow Hugging Face Daily Papers, linked code repositories, and evaluation harnesses with daily snapshot history.",
-  },
-  {
-    id: "designers",
-    title: "UI/UX designers",
-    question: "Explore UI builders and generative media.",
-    description:
-      "Surface verified Figma integrations, prototyping studios, 3D/canvas tools, and visual AI workflows.",
-  },
-  {
-    id: "marketers",
-    title: "Marketers",
-    question: "Spot content, SEO, and growth tools.",
-    description:
-      "Find AI products built for landing pages, copywriting, outreach, and growth workflows without backend noise.",
-  },
-  {
-    id: "hackers",
-    title: "Security researchers & hackers",
-    question: "Find security tools and attack-surface research.",
-    description:
-      "Explore ethical hacking, vulnerability research, security automation, and AI security projects with links to their source material.",
-  },
-] as const;
-
 const sources = [
   {
     name: "GitHub",
