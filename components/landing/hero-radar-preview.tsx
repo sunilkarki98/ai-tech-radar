@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  isSecurityItem,
-  matchesAudience,
-  matchesToolAudience,
+  matchesHeroRadarAudience,
+  matchesHeroToolAudience,
+  type HeroAudience,
 } from "@/lib/radar-categories";
 import type { HeroShippedEntry, HeroShippedFeed } from "@/lib/hero-launches";
 import type { AudienceKey } from "@/types/radar";
@@ -41,12 +41,15 @@ function matchesEventAudience(entry: HeroShippedEntry, audience: AudienceKey | "
   return false;
 }
 
-export function HeroRadarPreview({ feed }: { feed?: HeroShippedFeed }) {
-  const [activeAudience, setActiveAudience] = useState<AudienceKey | "hackers">("developers");
+export function HeroRadarPreview({ feed, activeAudience }: { feed?: HeroShippedFeed; activeAudience: HeroAudience }) {
 
   const events = useMemo(() => {
     const entries = feed?.all ?? [];
-    return entries.filter((entry) => matchesEventAudience(entry, activeAudience)).slice(0, 3);
+    return entries.filter((entry) => {
+      if (entry.radarItem) return matchesHeroRadarAudience(entry.radarItem, activeAudience);
+      if (entry.discoveredTool) return matchesHeroToolAudience(entry.discoveredTool, activeAudience);
+      return false;
+    }).slice(0, 3);
   }, [feed, activeAudience]);
 
   return (
