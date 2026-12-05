@@ -11,45 +11,10 @@ import type { CoreHeroRole, RadarItem } from "@/types/radar";
 type PreviewRole = CoreHeroRole;
 type PreviewMode = "repo" | "app";
 
-const rolePreviews: Record<
-  PreviewRole,
-  {
-    label: string;
-    heading: string;
-    checks: string[];
-    ctaLabel: string;
-  }
-> = {
-  developers: {
-    label: "Developers",
-    heading: "Checks before you adopt it",
-    checks: [
-      "TypeScript · MIT license listed",
-      "Release v2.11.0 published recently",
-      "214,016 stars · 11,390 forks",
-    ],
-    ctaLabel: "Open developer feed",
-  },
-  founders: {
-    label: "Founders",
-    heading: "Things worth validating",
-    checks: [
-      "Workflow: web scraping & markdown retrieval for AI agents",
-      "Active open-source adoption — validate willingness to pay separately",
-      "Compare managed hosting vs self-hosted maintenance cost",
-    ],
-    ctaLabel: "Open founder feed",
-  },
-  creators: {
-    label: "Creators",
-    heading: "Useful research angles",
-    checks: [
-      "High community momentum on agentic web tooling",
-      "Live crawler demo & API workflow easy to walk through",
-      "Verify benchmark claims directly in the repository",
-    ],
-    ctaLabel: "Open creator feed",
-  },
+const rolePreviews: Record<PreviewRole, { label: string; heading: string; ctaLabel: string }> = {
+  developers: { label: "Developers", heading: "Developer evidence", ctaLabel: "Open developer feed" },
+  founders: { label: "Founders", heading: "Founder research signals", ctaLabel: "Open founder feed" },
+  creators: { label: "Creators", heading: "Creator research signals", ctaLabel: "Open creator feed" },
 };
 
 export function HeroRadarPreview({
@@ -70,22 +35,20 @@ export function HeroRadarPreview({
       (line) => !line.startsWith("Primary source:") && !line.startsWith("Research starting point:"),
     ).slice(0, 3) ?? [];
 
-  const title = stripDecorativeEmoji(featured?.title) || "firecrawl/firecrawl";
-  const category = featured?.agent_type ?? featured?.category ?? "Established AI projects";
+  const title = featured ? stripDecorativeEmoji(featured.title) : "";
+  const category = featured?.agent_type ?? featured?.category ?? "";
   const signalText =
     featured && typeof (featured.breakout_score ?? featured.score) === "number"
       ? `Breakout ${featured.breakout_score ?? featured.score}`
-      : "Signal 58/65";
+      : null;
   const summary =
     stripDecorativeEmoji(featured?.readme_summary) ||
     stripDecorativeEmoji(featured?.description) ||
-    "Turns entire websites into LLM-ready markdown or structured data for AI agents and RAG pipelines.";
-  const license = featured?.license || "AGPL-3.0 / MIT";
-  const stars = formatCompactCount(featured?.stars ?? 214016);
-  const forks = formatCompactCount(featured?.forks ?? 11390);
-  const checks = (liveChecks.length > 0 ? liveChecks : current.checks).map((line) =>
-    stripDecorativeEmoji(line) || line,
-  );
+    "No description is available from the source yet.";
+  const license = featured?.license || null;
+  const stars = typeof featured?.stars === "number" ? formatCompactCount(featured.stars) : null;
+  const forks = typeof featured?.forks === "number" ? formatCompactCount(featured.forks) : null;
+  const checks = liveChecks.map((line) => stripDecorativeEmoji(line) || line);
   const detailHref = featured?.title ? `/tools/${getProjectSlug(featured.title)}` : "/dashboard";
 
   const activeMode: PreviewMode = mode === "app" && featuredApp ? "app" : "repo";
@@ -96,7 +59,7 @@ export function HeroRadarPreview({
         : featuredApp.surfaceLabel === "SaaS / Web App"
           ? "Top SaaS launch & browser AI web app"
           : "Top open-source app with live product site"
-      : "Top rising open-source AI repository";
+      : featured ? "Top rising open-source AI repository" : "Open-source discovery";
 
   return (
     <div className="hero-preview-stack" data-ui>
@@ -189,22 +152,24 @@ export function HeroRadarPreview({
           <>
             <div className="hero-preview-header">
               <div>
-                <span className="hero-preview-badge">{category}</span>
+                <span className="hero-preview-badge">{category || "Open-source project"}</span>
                 <Link href={detailHref} className="hero-preview-title-link">
-                  <strong>{title}</strong>
+                  <strong>{title || "No featured project available"}</strong>
                 </Link>
               </div>
-              <span className="hero-preview-signal">
-                {deltaStars && deltaStars > 0 ? `+${formatCompactCount(deltaStars)} stars` : signalText}
-              </span>
+              {(deltaStars && deltaStars > 0) || signalText ? (
+                <span className="hero-preview-signal">
+                  {deltaStars && deltaStars > 0 ? `+${formatCompactCount(deltaStars)} stars` : signalText}
+                </span>
+              ) : null}
             </div>
 
             <p className="hero-preview-summary">{summary}</p>
 
             <div className="hero-preview-meta">
-              <span><PackageCheck size={15} aria-hidden="true" /> {license}</span>
-              <span><Star size={15} fill="currentColor" aria-hidden="true" /> {stars} stars</span>
-              <span><GitBranch size={15} aria-hidden="true" /> {forks} forks</span>
+              {license ? <span><PackageCheck size={15} aria-hidden="true" /> {license}</span> : null}
+              {stars ? <span><Star size={15} fill="currentColor" aria-hidden="true" /> {stars} stars</span> : null}
+              {forks ? <span><GitBranch size={15} aria-hidden="true" /> {forks} forks</span> : null}
             </div>
 
             <div className="hero-preview-roles" role="group" aria-label="Preview by perspective">
@@ -223,11 +188,11 @@ export function HeroRadarPreview({
 
             <div className="hero-preview-evidence">
               <strong>{current.heading}</strong>
-              <ul>
-                {checks.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
+              {checks.length > 0 ? (
+                <ul>{checks.map((line) => <li key={line}>{line}</li>)}</ul>
+              ) : (
+                <p className="hero-preview-no-evidence">Role-specific evidence is not available for this project yet. Open the source profile to inspect its available details.</p>
+              )}
             </div>
 
             <div className="hero-preview-footer">
