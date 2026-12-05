@@ -51,7 +51,7 @@ export function HeroRadarPreview({
   const checks = liveChecks.map((line) => stripDecorativeEmoji(line) || line);
   const detailHref = featured?.title ? `/tools/${getProjectSlug(featured.title)}` : "/dashboard";
 
-  const activeMode: PreviewMode = mode === "app" && featuredApp ? "app" : "repo";
+  const activeMode: PreviewMode = featuredApp && (mode === "app" || !featured) ? "app" : "repo";
   const dynamicContextLabel =
     activeMode === "app" && featuredApp
       ? featuredApp.surfaceLabel === "HF Space"
