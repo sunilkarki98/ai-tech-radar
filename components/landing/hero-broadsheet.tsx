@@ -30,12 +30,12 @@ export function HeroBroadsheet({ shippedFeed, radarItems }: { shippedFeed?: Hero
 
   return (
     <>
-      <div className="hero-audience-tabs" role="tablist" aria-label="Filter both hero panels by audience" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+      <div className="hero-audience-tabs" role="tablist" aria-label="Filter both hero panels by audience" style={{ display: "flex", flexWrap: "nowrap", gap: 8, marginBottom: 10, width: "100%", overflowX: "auto", scrollbarWidth: "none" }}>
         {audienceTabs.map((tab) => {
           const active = activeAudience === tab.id;
           return (
             <button key={tab.id} type="button" role="tab" aria-selected={active} onClick={() => setActiveAudience(tab.id)} style={{
-              minHeight: 36, padding: "7px 12px",
+              minHeight: 36, padding: "7px 10px", flex: "0 0 auto", whiteSpace: "nowrap",
               border: "1px solid " + (active ? "var(--accent-border)" : "var(--line)"),
               borderRadius: "var(--radius-control)",
               background: active ? "var(--accent-soft)" : "var(--surface-subtle)",
