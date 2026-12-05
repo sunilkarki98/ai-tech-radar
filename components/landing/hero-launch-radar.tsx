@@ -40,7 +40,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
   }, [feed, activeAudience, contentType]);
 
   const filtered = useMemo(
-    () => filterHeroShippedEntries(audienceFeed, { tab: "all", query: "", limit: 5 }),
+    () => filterHeroShippedEntries(audienceFeed, { tab: "all", query: "", limit: Number.MAX_SAFE_INTEGER }),
     [audienceFeed],
   );
 
