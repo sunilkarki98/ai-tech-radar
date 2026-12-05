@@ -69,11 +69,6 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
         </Link>
       </div>
 
-      <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
-        <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}><AppWindow size={14} aria-hidden="true" /> Apps</button>
-        <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}><GitBranch size={14} aria-hidden="true" /> Repos</button>
-      </div>
-
       {filtered.items.length === 0 ? (
         <div className="hero-shipped-empty">
           <p>{contentType === "apps" ? "No matching app launches for this audience yet." : "No matching repository releases for this audience yet."}</p>
@@ -105,6 +100,11 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
           })}
         </ul>
       )}
+
+      <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
+        <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}><AppWindow size={14} aria-hidden="true" /> Apps</button>
+        <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}><GitBranch size={14} aria-hidden="true" /> Repos</button>
+      </div>
 
       <div className="hero-shipped-footer">
         <span>Showing {filtered.items.length} of {filtered.totalMatched}</span>
