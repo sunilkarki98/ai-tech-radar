@@ -1,6 +1,6 @@
-import type { RadarItem } from "@/types/radar";
+import type { DiscoveredTool, RadarItem } from "../types/radar.ts";
 
-export type SavedProjectUpdateKind = "release" | "activity";
+export type SavedProjectUpdateKind = "release" | "activity" | "app_update";
 
 export interface SavedProjectUpdate {
   id: string;
@@ -26,7 +26,9 @@ export function isSavedProjectUpdate(value: unknown): value is SavedProjectUpdat
   const update = value as Record<string, unknown>;
   return (
     typeof update.id === "string" &&
-    (update.kind === "release" || update.kind === "activity") &&
+    (update.kind === "release" ||
+      update.kind === "activity" ||
+      update.kind === "app_update") &&
     isRadarItem(update.item) &&
     typeof update.message === "string" &&
     typeof update.occurredAt === "string" &&
@@ -53,7 +55,7 @@ export function detectSavedProjectUpdates(
   const releaseDateAdvanced =
     !previousReleaseDate ||
     !currentReleaseDate ||
-    (Date.parse(currentReleaseDate) > Date.parse(previousReleaseDate));
+    Date.parse(currentReleaseDate) > Date.parse(previousReleaseDate);
 
   if (
     previousTag &&
@@ -93,4 +95,54 @@ export function detectSavedProjectUpdates(
   }
 
   return updates;
+}
+
+/**
+ * Detect changelog, release, or verified update-timestamp changes on saved live apps
+ * and Spaces without firing alerts when only like or star counts change.
+ */
+export function detectSavedToolUpdates(
+  previous: DiscoveredTool,
+  current: DiscoveredTool,
+): SavedProjectUpdate[] {
+  if (previous.url !== current.url) return [];
+
+  const prevAtRaw = previous.signals?.updated_at ?? previous.published_at ?? null;
+  const currAtRaw = current.signals?.updated_at ?? current.published_at ?? null;
+  const prevMs = prevAtRaw ? Date.parse(prevAtRaw) : NaN;
+  const currMs = currAtRaw ? Date.parse(currAtRaw) : NaN;
+  const timeAdvanced =
+    Number.isFinite(prevMs) && Number.isFinite(currMs) && currMs > prevMs;
+
+  const prevLabel = previous.signals?.latest_update?.trim();
+  const currLabel = current.signals?.latest_update?.trim();
+  const labelChanged =
+    Boolean(currLabel) &&
+    currLabel !== prevLabel &&
+    (!Number.isFinite(prevMs) || !Number.isFinite(currMs) || currMs >= prevMs);
+
+  if (!timeAdvanced && !labelChanged) return [];
+
+  const occurredAt = currAtRaw || new Date().toISOString();
+  const updateKey = currLabel || occurredAt;
+  const linkUrl = current.signals?.latest_update_url || current.url;
+  const message = currLabel
+    ? `Updated: ${currLabel}.`
+    : `New app or Space activity recorded on ${occurredAt.slice(0, 10)}.`;
+
+  return [
+    {
+      id: `${current.url}::app_update::${updateKey}`,
+      kind: "app_update",
+      item: {
+        title: current.name,
+        url: current.url,
+        category: current.categories[0] ?? "Live app",
+        description: current.description,
+      },
+      message,
+      occurredAt,
+      linkUrl,
+    },
+  ];
 }

@@ -2,6 +2,9 @@ import {
   ArrowUpRight,
   Bookmark,
   BookmarkCheck,
+  Check,
+  Code2,
+  GitCompareArrows,
   MessageSquare,
   Play,
   Star,
@@ -16,8 +19,10 @@ import {
   formatShortDate,
   stripDecorativeEmoji,
 } from "@/lib/format";
+import { resolveSecondaryAction } from "@/lib/link-label";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
+import { TechIcon } from "@/components/ui/tech-icon";
 
 interface DiscoveryCardProps {
   item: RadarItem;
@@ -25,7 +30,11 @@ interface DiscoveryCardProps {
   scoreMax: number;
   isSaved: boolean;
   onToggleSaved: () => void;
+  isCompared?: boolean;
+  onToggleCompare?: () => void;
+  compareDisabled?: boolean;
   layout?: "card" | "list";
+  trendDelta?: number | null;
 }
 
 function itemDate(item: RadarItem) {
@@ -42,10 +51,18 @@ function getAudienceChecks(item: RadarItem, audience: AudienceFilter) {
     .slice(0, 2);
 }
 
+const AUDIENCE_HEADINGS: Record<Exclude<AudienceFilter, "all">, string> = {
+  developers: "Developer checks",
+  founders: "Validation notes",
+  creators: "Creator angles",
+  researchers: "Research fit",
+  designers: "Design fit",
+  marketers: "Marketing fit",
+};
+
 function getAudienceHeading(audience: AudienceFilter) {
-  if (audience === "developers") return "Developer checks";
-  if (audience === "founders") return "Validation notes";
-  return "Creator angles";
+  if (audience === "all") return "";
+  return AUDIENCE_HEADINGS[audience];
 }
 
 function DuplicateReview({ item }: { item: RadarItem }) {
@@ -74,6 +91,24 @@ function DuplicateReview({ item }: { item: RadarItem }) {
   );
 }
 
+function GithubFilledLogo({ size = 17 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
+}
+
+function extractHostname(url?: string | null): string | null {
+  if (!url) return null;
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+    return host || null;
+  } catch {
+    return null;
+  }
+}
+
 function shortLaneLabel(item: RadarItem): string {
   if (item.security_ecosystem) {
     return item.security_type || "Security tool";
@@ -82,7 +117,10 @@ function shortLaneLabel(item: RadarItem): string {
     return item.agent_type || "Agent tool";
   }
   const lower = item.category.toLowerCase();
-  if (lower.includes("hacker news")) return "HN discussion";
+  if (lower.includes("hacker news")) {
+    return /^show hn\b/i.test(item.title.trim()) ? "Show HN launch" : "HN discussion";
+  }
+  if (lower.includes("hugging face") && lower.includes("paper")) return "AI paper";
   if (lower.includes("hugging face")) return "AI Space demo";
   if (lower.includes("new ai")) return "New project";
   if (lower.includes("emerging")) return "Emerging (1–500 stars)";
@@ -97,12 +135,22 @@ export function DiscoveryCard({
   scoreMax,
   isSaved,
   onToggleSaved,
+  isCompared = false,
+  onToggleCompare,
+  compareDisabled = false,
   layout = "card",
+  trendDelta = null,
 }: DiscoveryCardProps) {
   const tone = getCategoryTone(item.category);
   const securityToolRole = getSecurityToolRole(item);
   const isHuggingFace = item.category.toLowerCase().includes("hugging face");
   const isHackerNews = item.category.toLowerCase().includes("hacker news");
+  const isShowHn = isHackerNews && /^show hn\b/i.test(item.title.trim());
+  const externalSiteUrl =
+    isHackerNews && item.external_url && !item.external_url.includes("news.ycombinator.com")
+      ? item.external_url
+      : null;
+  const externalDomain = extractHostname(externalSiteUrl ?? item.url);
   const cleanTitle = stripDecorativeEmoji(item.title) || item.title;
   const readmeSummary = stripDecorativeEmoji(item.readme_summary);
   const sourceDescription = stripDecorativeEmoji(item.description);
@@ -113,6 +161,10 @@ export function DiscoveryCard({
     Boolean(readmeSummary) &&
     /^(it|this|the app|the tool|the project)\b/i.test(readmeSummary);
 
+  const hnFallbackSummary = isShowHn
+    ? `Show HN launch on ${externalDomain ?? "external site"} (${formatCount(item.points ?? 0)} points, ${formatCount(item.comments ?? 0)} comments).`
+    : `Hacker News thread on ${externalDomain ?? "news.ycombinator.com"} (${formatCount(item.points ?? 0)} points, ${formatCount(item.comments ?? 0)} comments).`;
+
   const summary =
     (readmeSummary && !readmeNeedsContext
       ? readmeSummary
@@ -120,7 +172,7 @@ export function DiscoveryCard({
         ? sourceDescription
         : readmeSummary) ||
     (isHackerNews
-      ? "Community discussion on Hacker News. Open the thread to read practitioner feedback."
+      ? hnFallbackSummary
       : isHuggingFace
         ? "Interactive AI Space demo on Hugging Face."
         : "No summary provided by the repository yet.");
@@ -129,10 +181,19 @@ export function DiscoveryCard({
   const laneLabel = shortLaneLabel(item);
   const audienceChecks = getAudienceChecks(item, audience);
   const primaryHref = isHackerNews && item.discussion_url ? item.discussion_url : item.url;
+  const secondaryAction = resolveSecondaryAction({
+    isHackerNews,
+    isHuggingFace,
+    externalUrl: externalSiteUrl ?? item.url,
+    homepage: item.homepage,
+    primaryHref,
+  });
   const primaryActionLabel = isHuggingFace
-    ? "Open Space"
+    ? item.category.toLowerCase().includes("paper")
+      ? "Read paper"
+      : "Open Space"
     : isHackerNews
-      ? "Read thread"
+      ? "HN thread"
       : "Repository";
 
   const primaryMetric =
@@ -176,7 +237,17 @@ export function DiscoveryCard({
               </span>
             )}
             <h4 className="discovery-row-title">
-              <Link href={`/tools/${getProjectSlug(item.title)}`}>{cleanTitle}</Link>
+              <Link href={`/tools/${getProjectSlug(item.title)}`} className="title-with-tech-icon">
+                <TechIcon
+                  size={15}
+                  category={item.category}
+                  language={item.language}
+                  sdk={item.sdk}
+                  agentEcosystem={item.agent_ecosystem}
+                  agentType={item.agent_type}
+                />
+                <span>{cleanTitle}</span>
+              </Link>
             </h4>
           </div>
           <p className="discovery-row-summary">{summary}</p>
@@ -184,9 +255,14 @@ export function DiscoveryCard({
         </div>
 
         <div className="discovery-row-meta">
+          {typeof trendDelta === "number" && trendDelta > 0 && (
+            <span className="trend-delta-pill" title="Observed star gain across recorded snapshots">
+              +{formatCompactCount(trendDelta)} stars
+            </span>
+          )}
           {primaryMetric && MetricIcon && (
             <span className="row-metric" title={primaryMetric.full}>
-              <MetricIcon size={13} aria-hidden="true" />
+              <MetricIcon size={14} fill={MetricIcon === Star ? "currentColor" : "none"} aria-hidden="true" />
               {primaryMetric.compact}
             </span>
           )}
@@ -210,6 +286,29 @@ export function DiscoveryCard({
         </div>
 
         <div className="discovery-row-actions">
+          {onToggleCompare && (
+            <button
+              type="button"
+              className={`compare-project-button ${isCompared ? "is-compared" : ""}`}
+              onClick={onToggleCompare}
+              aria-pressed={isCompared}
+              disabled={compareDisabled && !isCompared}
+              title={
+                compareDisabled && !isCompared
+                  ? "Maximum 4 projects selected for comparison"
+                  : isCompared
+                    ? `Remove ${cleanTitle} from comparison`
+                    : `Add ${cleanTitle} to comparison`
+              }
+              aria-label={
+                isCompared
+                  ? `Remove ${cleanTitle} from comparison`
+                  : `Add ${cleanTitle} to comparison`
+              }
+            >
+              {isCompared ? <Check size={14} aria-hidden="true" /> : <GitCompareArrows size={14} aria-hidden="true" />}
+            </button>
+          )}
           <button
             type="button"
             className={`save-project-button ${isSaved ? "is-saved" : ""}`}
@@ -232,6 +331,13 @@ export function DiscoveryCard({
       </article>
     );
   }
+
+  const repoLinkHref =
+    primaryActionLabel === "Repository"
+      ? primaryHref
+      : secondaryAction?.isRepo
+        ? secondaryAction.href
+        : null;
 
   return (
     <article className="discovery-card" data-tone={tone}>
@@ -263,7 +369,17 @@ export function DiscoveryCard({
       </div>
 
       <h4 className="discovery-title">
-        <Link href={`/tools/${getProjectSlug(item.title)}`}>{cleanTitle}</Link>
+        <Link href={`/tools/${getProjectSlug(item.title)}`} className="title-with-tech-icon">
+          <TechIcon
+            size={16}
+            category={item.category}
+            language={item.language}
+            sdk={item.sdk}
+            agentEcosystem={item.agent_ecosystem}
+            agentType={item.agent_type}
+          />
+          <span>{cleanTitle}</span>
+        </Link>
       </h4>
 
       <p className="discovery-description">{summary}</p>
@@ -281,9 +397,14 @@ export function DiscoveryCard({
       )}
 
       <div className="discovery-facts" aria-label="Project details">
+        {typeof trendDelta === "number" && trendDelta > 0 && (
+          <span className="trend-delta-pill" title="Observed star gain across recorded snapshots">
+            +{formatCompactCount(trendDelta)} stars
+          </span>
+        )}
         {primaryMetric && (
           <span title={primaryMetric.full}>
-            <primaryMetric.icon size={13} aria-hidden="true" />
+            <primaryMetric.icon size={14} fill={primaryMetric.icon === Star ? "currentColor" : "none"} aria-hidden="true" />
             {primaryMetric.compact} {primaryMetric.suffix}
           </span>
         )}
@@ -308,18 +429,57 @@ export function DiscoveryCard({
       </div>
 
       <div className="discovery-card-footer">
-        <Link href={`/tools/${getProjectSlug(item.title)}`} className="tool-details-link">
-          Details
-        </Link>
-        <div className="discovery-links">
-          {item.homepage && !isHuggingFace && (
-            <a href={item.homepage} target="_blank" rel="noreferrer">
-              <Play size={12} aria-hidden="true" /> Demo
+        <div className="discovery-footer-left">
+          <Link href={`/tools/${getProjectSlug(item.title)}`} className="tool-details-link">
+            Details
+          </Link>
+          {onToggleCompare && (
+            <button
+              type="button"
+              className={`compare-project-button ${isCompared ? "is-compared" : ""}`}
+              onClick={onToggleCompare}
+              aria-pressed={isCompared}
+              disabled={compareDisabled && !isCompared}
+              title={
+                compareDisabled && !isCompared
+                  ? "Maximum 4 projects selected for comparison"
+                  : isCompared
+                    ? `Remove ${cleanTitle} from comparison`
+                    : `Add ${cleanTitle} to comparison`
+              }
+            >
+              {isCompared ? <Check size={13} aria-hidden="true" /> : <GitCompareArrows size={13} aria-hidden="true" />}
+              <span>{isCompared ? "Comparing" : "Compare"}</span>
+            </button>
+          )}
+          {repoLinkHref && (
+            <a
+              className="discovery-repo-icon-link"
+              href={repoLinkHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${cleanTitle} repository`}
+              title={repoLinkHref.includes("github.com") ? `Open ${cleanTitle} on GitHub` : `Open ${cleanTitle} repository`}
+            >
+              {repoLinkHref.includes("github.com") ? (
+                <GithubFilledLogo size={17} />
+              ) : (
+                <Code2 size={16} aria-hidden="true" />
+              )}
             </a>
           )}
-          <a href={primaryHref} target="_blank" rel="noreferrer">
-            {primaryActionLabel} <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
+        </div>
+        <div className="discovery-links">
+          {secondaryAction && !secondaryAction.isRepo && (
+            <a href={secondaryAction.href} target="_blank" rel="noreferrer">
+              <Play size={12} aria-hidden="true" /> {secondaryAction.label}
+            </a>
+          )}
+          {primaryActionLabel !== "Repository" && (
+            <a href={primaryHref} target="_blank" rel="noreferrer">
+              {primaryActionLabel} <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </article>

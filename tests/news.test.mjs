@@ -1,0 +1,156 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  buildRadarDispatch,
+  collectNews,
+  parseFeedXml,
+  validateNewsReport,
+} from "../lib/news.ts";
+
+const NOW = new Date("2026-12-04T10:00:00Z");
+
+test("parseFeedXml parses RSS 2.0 and Atom entries, strips HTML, decodes entities, and rejects unsafe links", () => {
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <item>
+      <title>New Model Release &amp; Eval Suite</title>
+      <link>https://openai.com/index/new-model</link>
+      <pubDate>Thu, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <dc:creator>Research Team</dc:creator>
+      <description><![CDATA[<p>Faster reasoning with <strong>open weights</strong> &amp; tool use.</p>]]></description>
+    </item>
+    <item>
+      <title>Bad Scheme</title>
+      <link>javascript:alert(1)</link>
+      <description>Should be skipped.</description>
+    </item>
+  </channel>
+</rss>`;
+
+  const rssItems = parseFeedXml(rss, {
+    sourceName: "OpenAI News",
+    sourceId: "openai",
+    category: "AI Labs",
+    sourceUrl: "https://openai.com/news/rss.xml",
+  });
+
+  assert.equal(rssItems.length, 1);
+  assert.equal(rssItems[0].title, "New Model Release & Eval Suite");
+  assert.equal(rssItems[0].url, "https://openai.com/index/new-model");
+  assert.equal(rssItems[0].author, "Research Team");
+  assert.equal(rssItems[0].summary, "Faster reasoning with open weights & tool use.");
+  assert.equal(rssItems[0].category, "AI Labs");
+
+  const atom = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <title>Running MCP Locally</title>
+    <link rel="alternate" type="text/html" href="https://simonwillison.net/2026/Dec/4/mcp/" />
+    <published>2026-12-04T06:00:00Z</published>
+    <author><name>Simon Willison</name></author>
+    <summary>&lt;p&gt;Practical notes on local tool servers.&lt;/p&gt;</summary>
+  </entry>
+</feed>`;
+
+  const atomItems = parseFeedXml(atom, {
+    sourceName: "Simon Willison",
+    sourceId: "simon-willison",
+    category: "Engineering",
+    sourceUrl: "https://simonwillison.net/atom/everything/",
+  });
+
+  assert.equal(atomItems.length, 1);
+  assert.equal(atomItems[0].url, "https://simonwillison.net/2026/Dec/4/mcp/");
+  assert.equal(atomItems[0].author, "Simon Willison");
+  assert.equal(atomItems[0].summary, "Practical notes on local tool servers.");
+});
+
+test("buildRadarDispatch extracts breakout releases and HF Daily Papers with internal profile links", () => {
+  const dispatch = buildRadarDispatch({
+    date: "2026-12-04",
+    collected_at: "2026-12-04T00:00:00Z",
+    total: 2,
+    score_max: 65,
+    sources_unavailable: [],
+    sections: [],
+    top_discoveries: [
+      {
+        title: "mega/established-400k",
+        url: "https://github.com/mega/established-400k",
+        category: "Established AI projects",
+        description: "Legacy mega repo.",
+        stars: 400_000,
+      },
+      {
+        title: "kajisho5/ffmpeg-skill",
+        url: "https://github.com/kajisho5/ffmpeg-skill",
+        category: "New AI projects",
+        description: "Local video editor for coding agents.",
+        stars: 13708,
+        breakout_score: 79,
+        latest_release_tag: "v4.39.0",
+      },
+    ],
+    items: [
+      {
+        title: "kajisho5/ffmpeg-skill",
+        url: "https://github.com/kajisho5/ffmpeg-skill",
+        category: "New AI projects",
+        description: "Local video editor for coding agents.",
+        stars: 13708,
+        breakout_score: 79,
+        latest_release_tag: "v4.39.0",
+      },
+      {
+        title: "Diff4Diff Quantization",
+        url: "https://huggingface.co/papers/2611.36272",
+        category: "Hugging Face AI papers",
+        description: "Low-bit quantization for diffusion transformers.",
+        likes: 18,
+      },
+    ],
+  });
+
+  assert.equal(dispatch.length, 2);
+  assert.equal(dispatch[0].detailHref, "/tools/kajisho5--ffmpeg-skill");
+  assert.equal(dispatch[0].releaseTag, "v4.39.0");
+  assert.equal(dispatch[1].kind, "paper");
+  assert.equal(dispatch[1].detailHref, "/tools/diff4diff-quantization");
+});
+
+test("collectNews merges feeds, deduplicates URLs, sorts newest first, and degrades when a feed fails", async () => {
+  const report = await collectNews({
+    now: NOW,
+    feeds: [
+      {
+        sourceId: "feed-a",
+        sourceName: "Hugging Face Blog",
+        category: "AI Labs",
+        url: "https://huggingface.co/blog/feed.xml",
+        kind: "xml",
+      },
+      {
+        sourceId: "feed-b",
+        sourceName: "Broken Feed",
+        category: "Industry News",
+        url: "https://broken.example.com/rss",
+        kind: "xml",
+      },
+    ],
+    fetchText: async (url) => {
+      if (url.includes("broken")) throw new Error("503 Unavailable");
+      return `<rss version="2.0"><channel><item>
+        <title>Open Agent Benchmark</title>
+        <link>https://huggingface.co/blog/agent-bench</link>
+        <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+        <description>Evaluating open agent workflows cleanly.</description>
+      </item></channel></rss>`;
+    },
+  });
+
+  const validated = validateNewsReport(report);
+  assert.equal(validated.total, 1);
+  assert.deepEqual(validated.sources_unavailable, ["Broken Feed"]);
+  assert.equal(validated.items[0].sourceName, "Hugging Face Blog");
+});

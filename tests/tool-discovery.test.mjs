@@ -63,4 +63,47 @@ test("rejects tool records with missing source provenance", () => {
   assert.equal(isDiscoveredTool({ ...validTool, discovery_sources: [] }), false);
   assert.equal(isDiscoveredTool({ ...validTool, discovery_sources: [{ type: "github", url: "javascript:alert(1)" }] }), false);
   assert.equal(isDiscoveredTool({ ...validTool, signals: { stars: "many" } }), false);
+  assert.equal(isDiscoveredTool({ ...validTool, signals: { likes: "many" } }), false);
+});
+
+test("accepts Hugging Face Spaces tools with numeric likes signals", () => {
+  const hfTool = {
+    ...validTool,
+    url: "https://huggingface.co/spaces/sample/speech-demo",
+    discovery_sources: [
+      {
+        type: "huggingface",
+        url: "https://huggingface.co/spaces/sample/speech-demo",
+        published_at: "2026-12-01T10:00:00Z",
+      },
+    ],
+    source_urls: ["https://huggingface.co/spaces/sample/speech-demo"],
+    signals: { likes: 24, updated_at: "2026-12-01T10:00:00Z", topics: ["mcp"] },
+  };
+  assert.equal(isDiscoveredTool(hfTool), true);
+});
+
+test("accepts Product Hunt feed tools with product_hunt discovery_sources", () => {
+  const phTool = {
+    ...validTool,
+    name: "CLIPZO",
+    description: "Animate anything with one sentence.",
+    url: "https://www.producthunt.com/products/clipzo",
+    categories: ["Generative media"],
+    discovery_sources: [
+      {
+        type: "product_hunt",
+        url: "https://www.producthunt.com/products/clipzo",
+        published_at: "2026-12-03T00:00:00Z",
+      },
+    ],
+    source_urls: ["https://www.producthunt.com/products/clipzo"],
+    signals: { updated_at: "2026-12-03T00:00:00Z", topics: ["product-hunt", "artificial-intelligence"] },
+    verification: {
+      status: "verified",
+      method: "product_hunt_atom_feed",
+      verified_at: "2026-12-03T00:05:00Z",
+    },
+  };
+  assert.equal(isDiscoveredTool(phTool), true);
 });

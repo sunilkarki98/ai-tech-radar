@@ -1,4 +1,12 @@
-import type { RadarProjectTrend, RadarTrendsReport, RadarTrendMetricChange, RadarTrendWindow } from "@/types/radar";
+import { CalendarDays, GitFork, Star } from "lucide-react";
+import type {
+  RadarProjectTrend,
+  RadarTrendMetricChange,
+  RadarTrendsReport,
+  RadarTrendWindow,
+} from "@/types/radar";
+import { formatCompactCount, formatCount, formatDisplayDate, formatShortDate } from "@/lib/format";
+import { canonicalGithubUrl, findProjectTrend } from "@/lib/trends";
 import styles from "./project-history.module.css";
 
 type ProjectHistoryProps = {
@@ -6,32 +14,12 @@ type ProjectHistoryProps = {
   trends: RadarTrendsReport | null;
 };
 
-function canonicalUrl(value: string) {
-  try {
-    const parsed = new URL(value);
-    if (parsed.hostname.toLowerCase() !== "github.com") return null;
-    const parts = parsed.pathname.split("/").filter(Boolean);
-    if (parts.length !== 2) return null;
-    return `https://github.com/${parts[0].toLowerCase()}/${parts[1].replace(/\.git$/i, "").toLowerCase()}`;
-  } catch {
-    return null;
-  }
-}
-
-function formatCount(value: number | null | undefined) {
-  return typeof value === "number" ? new Intl.NumberFormat("en").format(value) : "—";
-}
-
-function formatDate(value: string) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? value
-    : date.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
-}
-
 function changeText(metric: RadarTrendMetricChange | null) {
   if (!metric) return "No comparison yet";
-  return metric.delta > 0 ? `+${formatCount(metric.delta)}` : formatCount(metric.delta);
+  const formatted = formatCount(Math.abs(metric.delta)) ?? String(Math.abs(metric.delta));
+  if (metric.delta > 0) return `+${formatted}`;
+  if (metric.delta < 0) return `-${formatted}`;
+  return "0";
 }
 
 function ChangeCard({
@@ -44,113 +32,215 @@ function ChangeCard({
   window: RadarTrendWindow | null;
 }) {
   const delta = metric?.delta;
-  const tone = typeof delta !== "number" ? "pending" : delta > 0 ? "positive" : delta < 0 ? "negative" : "neutral";
+  const tone =
+    typeof delta !== "number"
+      ? "pending"
+      : delta > 0
+        ? "positive"
+        : delta < 0
+          ? "negative"
+          : "neutral";
   return (
     <div className={styles.changeCard}>
       <span className={styles.changeLabel}>{label}</span>
       <strong className={styles[tone]}>{changeText(metric ?? null)}</strong>
-      <small>{window ? `From ${formatDate(window.from_date)} · ${window.elapsed_days} days` : "Waiting for enough elapsed history"}</small>
+      <small>
+        {window
+          ? `From ${formatDisplayDate(window.from_date) ?? window.from_date} · ${window.elapsed_days} days`
+          : "Needs more daily history"}
+      </small>
     </div>
   );
 }
 
+function formatAxisTick(value: number, useExact: boolean): string {
+  const rounded = Math.round(value);
+  if (!useExact && rounded >= 10_000) {
+    return formatCompactCount(rounded) ?? String(rounded);
+  }
+  return formatCount(rounded) ?? String(rounded);
+}
+
 function StarHistoryChart({ observations }: { observations: RadarProjectTrend["observations"] }) {
-  const points = observations.filter((observation) => observation.stars !== null);
+  const points = observations.filter(
+    (observation): observation is typeof observation & { stars: number } =>
+      typeof observation.stars === "number",
+  );
   if (points.length < 2) return null;
 
-  const values = points.map((point) => point.stars as number);
-  const minimum = Math.min(...values);
-  const maximum = Math.max(...values);
-  const range = Math.max(maximum - minimum, 1);
-  const coordinates = values.map((value, index) => {
-    const x = 18 + (index / (values.length - 1)) * 604;
-    const y = 145 - ((value - minimum) / range) * 112;
-    return { x, y, value, date: points[index].date };
+  const values = points.map((point) => point.stars);
+  const rawMin = Math.min(...values);
+  const rawMax = Math.max(...values);
+  const rawSpan = rawMax - rawMin;
+  const padding = rawSpan === 0 ? Math.max(10, Math.round(rawMax * 0.02)) : Math.max(1, Math.ceil(rawSpan * 0.18));
+  const axisMin = Math.max(0, rawMin - padding);
+  const axisMax = rawMax + padding;
+  const axisMid = (axisMin + axisMax) / 2;
+  const range = Math.max(axisMax - axisMin, 1);
+
+  const plotLeft = 74;
+  const plotRight = 616;
+  const plotTop = 28;
+  const plotBottom = 164;
+  const plotWidth = plotRight - plotLeft;
+  const plotHeight = plotBottom - plotTop;
+
+  const coordinates = points.map((point, index) => {
+    const x = plotLeft + (index / (points.length - 1)) * plotWidth;
+    const y = plotBottom - ((point.stars - axisMin) / range) * plotHeight;
+    return { x, y, value: point.stars, date: point.date };
   });
-  const line = coordinates.map((point) => `${point.x},${point.y}`).join(" ");
+
+  const linePoints = coordinates.map((point) => `${point.x},${point.y}`).join(" ");
+  const areaPoints = `${plotLeft},${plotBottom} ${linePoints} ${plotRight},${plotBottom}`;
+  const showPointLabels = points.length <= 5;
+  const compactDistinct =
+    formatAxisTick(axisMin, false) !== formatAxisTick(axisMid, false) &&
+    formatAxisTick(axisMid, false) !== formatAxisTick(axisMax, false);
+  const useExactTicks = !compactDistinct;
+  const axisTicks = [
+    { y: plotTop, label: formatAxisTick(axisMax, useExactTicks) },
+    { y: (plotTop + plotBottom) / 2, label: formatAxisTick(axisMid, useExactTicks) },
+    { y: plotBottom, label: formatAxisTick(axisMin, useExactTicks) },
+  ];
 
   return (
     <div className={styles.chartWrap}>
-      <svg className={styles.chart} viewBox="0 0 640 178" role="img" aria-label="GitHub star count across recorded daily snapshots">
-        <line x1="18" y1="33" x2="622" y2="33" />
-        <line x1="18" y1="89" x2="622" y2="89" />
-        <line x1="18" y1="145" x2="622" y2="145" />
-        <polyline points={line} />
-        {coordinates.map((point) => (
-          <circle key={point.date} cx={point.x} cy={point.y} r="3.5">
-            <title>{`${formatDate(point.date)}: ${formatCount(point.value)} stars`}</title>
-          </circle>
+      <svg
+        className={styles.chart}
+        viewBox="0 0 640 202"
+        role="img"
+        aria-label="GitHub star count across recorded daily snapshots"
+      >
+        {axisTicks.map((tick) => (
+          <g key={`${tick.y}-${tick.label}`}>
+            <line className={styles.gridLine} x1={plotLeft} y1={tick.y} x2={plotRight} y2={tick.y} />
+            <text className={styles.axisTick} x={plotLeft - 10} y={tick.y + 4} textAnchor="end">
+              {tick.label}
+            </text>
+          </g>
         ))}
+
+        <polygon className={styles.chartArea} points={areaPoints} />
+        <polyline className={styles.chartLine} points={linePoints} />
+
+        {coordinates.map((point) => (
+          <g key={point.date}>
+            <line
+              className={styles.dropLine}
+              x1={point.x}
+              y1={point.y}
+              x2={point.x}
+              y2={plotBottom}
+            />
+            <circle className={styles.chartPoint} cx={point.x} cy={point.y} r="4.5">
+              <title>{`${formatDisplayDate(point.date) ?? point.date}: ${formatCount(point.value)} stars`}</title>
+            </circle>
+            {showPointLabels && (
+              <text
+                className={styles.pointValue}
+                x={point.x}
+                y={Math.max(15, point.y - 10)}
+                textAnchor={point.x <= plotLeft + 10 ? "start" : point.x >= plotRight - 10 ? "end" : "middle"}
+              >
+                {formatCount(point.value)}
+              </text>
+            )}
+          </g>
+        ))}
+
+        {points.length <= 6 ? (
+          coordinates.map((point) => (
+            <text
+              key={`label-${point.date}`}
+              className={styles.xTick}
+              x={point.x}
+              y={189}
+              textAnchor={point.x <= plotLeft + 10 ? "start" : point.x >= plotRight - 10 ? "end" : "middle"}
+            >
+              {formatShortDate(point.date) ?? point.date}
+            </text>
+          ))
+        ) : (
+          <>
+            <text className={styles.xTick} x={plotLeft} y={189} textAnchor="start">
+              {formatDisplayDate(points[0].date) ?? points[0].date}
+            </text>
+            <text className={styles.xTick} x={plotRight} y={189} textAnchor="end">
+              {formatDisplayDate(points[points.length - 1].date) ?? points[points.length - 1].date}
+            </text>
+          </>
+        )}
       </svg>
-      <div className={styles.chartAxis}>
-        <span>{formatDate(points[0].date)}</span>
-        <span>{formatDate(points[points.length - 1].date)}</span>
-      </div>
     </div>
   );
 }
 
 export function ProjectHistory({ url, trends }: ProjectHistoryProps) {
-  const key = canonicalUrl(url);
+  const key = canonicalGithubUrl(url);
   if (!key) return null;
 
-  const project = trends?.projects.find((entry) => canonicalUrl(entry.url) === key) ?? null;
+  const project = findProjectTrend(trends, url);
   const observations = project?.observations ?? [];
   const latest = observations[observations.length - 1];
+
+  if (!project || !latest || observations.length < 2) {
+    return null;
+  }
+
+  const hasWindows = Boolean(project.change_7d || project.change_30d);
 
   return (
     <section className={styles.panel} aria-label="Historical project activity">
       <div className={styles.heading}>
         <div>
-          <span className={styles.kicker}>HISTORICAL INTELLIGENCE</span>
-          <h2>How this project is changing</h2>
-          <p>Daily GitHub observations, compared with earlier recorded values.</p>
+          <span className={styles.kicker}>Snapshot activity</span>
+          <h2>Star &amp; fork changes</h2>
+          <p>Daily GitHub observations compared with earlier recorded snapshots.</p>
         </div>
-        <span className={styles.badge}>GitHub history</span>
+        <span className={styles.badge}>{observations.length} snapshots</span>
       </div>
 
-      {project && latest ? (
-        <>
-          <div className={styles.currentStats}>
-            <div><StarMark /><strong>{formatCount(latest.stars)}</strong><span>Latest stars</span></div>
-            <div><ForkMark /><strong>{formatCount(latest.forks)}</strong><span>Latest forks</span></div>
-            <div><CalendarMark /><strong>{observations.length}</strong><span>Recorded observations</span></div>
-          </div>
-          <StarHistoryChart observations={observations} />
-          <div className={styles.changes}>
-            <ChangeCard label="7-day star change" metric={project.change_7d?.stars} window={project.change_7d} />
-            <ChangeCard label="7-day fork change" metric={project.change_7d?.forks} window={project.change_7d} />
-            <ChangeCard label="30-day star change" metric={project.change_30d?.stars} window={project.change_30d} />
-            <ChangeCard label="30-day fork change" metric={project.change_30d?.forks} window={project.change_30d} />
-          </div>
-          <p className={styles.note}>
-            First observed {formatDate(project.first_observed)}. Comparisons use the latest available observation on or before the requested window cutoff; missing days are not estimated.
-          </p>
-        </>
-      ) : (
-        <div className={styles.empty}>
-          <CalendarMark />
-          <div>
-            <strong>{trends ? "Waiting for this repository’s first saved observation." : "Historical data is being prepared."}</strong>
-            <p>
-              This section will show star and fork changes after daily snapshots record this repository. A single snapshot establishes a baseline; it cannot show growth.
-            </p>
-          </div>
+      <div className={styles.currentStats}>
+        <div>
+          <Star className={styles.symbol} size={18} fill="currentColor" aria-hidden="true" />
+          <strong>{formatCount(latest.stars ?? undefined) ?? "—"}</strong>
+          <span>Latest stars</span>
+        </div>
+        <div>
+          <GitFork className={styles.symbol} size={18} aria-hidden="true" />
+          <strong>{formatCount(latest.forks ?? undefined) ?? "—"}</strong>
+          <span>Latest forks</span>
+        </div>
+        <div>
+          <CalendarDays className={styles.symbol} size={18} aria-hidden="true" />
+          <strong>{observations.length}</strong>
+          <span>Recorded snapshots</span>
+        </div>
+      </div>
+      <StarHistoryChart observations={observations} />
+      {hasWindows && (
+        <div className={styles.changes}>
+          {project.change_7d && (
+            <>
+              <ChangeCard label="7-day star change" metric={project.change_7d.stars} window={project.change_7d} />
+              <ChangeCard label="7-day fork change" metric={project.change_7d.forks} window={project.change_7d} />
+            </>
+          )}
+          {project.change_30d && (
+            <>
+              <ChangeCard label="30-day star change" metric={project.change_30d.stars} window={project.change_30d} />
+              <ChangeCard label="30-day fork change" metric={project.change_30d.forks} window={project.change_30d} />
+            </>
+          )}
         </div>
       )}
-      <p className={styles.disclaimer}>Stars and forks indicate public GitHub attention and participation. They do not measure quality, safety, reliability or product usefulness.</p>
+      <p className={styles.note}>
+        First observed {formatDisplayDate(project.first_observed) ?? project.first_observed}. Comparisons use actual snapshots; missing days are never estimated.
+      </p>
+      <p className={styles.disclaimer}>
+        Stars and forks measure public GitHub attention and participation, not quality, safety, or product usefulness.
+      </p>
     </section>
   );
-}
-
-function StarMark() {
-  return <span className={styles.symbol} aria-hidden="true">★</span>;
-}
-
-function ForkMark() {
-  return <span className={styles.symbol} aria-hidden="true">⑂</span>;
-}
-
-function CalendarMark() {
-  return <span className={styles.symbol} aria-hidden="true">◷</span>;
 }

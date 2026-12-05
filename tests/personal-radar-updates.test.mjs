@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detectSavedProjectUpdates, isSavedProjectUpdate } from "../lib/personal-radar-updates.ts";
+import {
+  detectSavedProjectUpdates,
+  detectSavedToolUpdates,
+  isSavedProjectUpdate,
+} from "../lib/personal-radar-updates.ts";
 
 const previousItem = {
   title: "example/tool",
@@ -99,4 +103,39 @@ test("validates saved update records read from browser storage", () => {
   assert.equal(isSavedProjectUpdate(update), true);
   assert.equal(isSavedProjectUpdate({ ...update, kind: "unknown" }), false);
   assert.equal(isSavedProjectUpdate({ ...update, item: null }), false);
+});
+
+test("detectSavedToolUpdates reports live app/Space updates only when timestamp advances", () => {
+  const previousTool = {
+    name: "Propello",
+    description: "Launch full-stack AI apps from coding agent sessions.",
+    url: "https://www.producthunt.com/products/propello",
+    categories: ["Developer tools & infrastructure"],
+    published_at: "2026-12-03T10:00:00Z",
+    discovery_sources: [{ type: "product_hunt", url: "https://www.producthunt.com/products/propello" }],
+    signals: { likes: 40, updated_at: "2026-12-03T10:00:00Z", latest_update: "v1.0 launch" },
+    verification: { status: "verified", method: "http_get", verified_at: "2026-12-03T12:00:00Z" },
+  };
+
+  assert.deepEqual(
+    detectSavedToolUpdates(previousTool, {
+      ...previousTool,
+      signals: { ...previousTool.signals, likes: 112 },
+    }),
+    [],
+  );
+
+  const updatedTool = {
+    ...previousTool,
+    published_at: "2026-12-04T09:00:00Z",
+    signals: {
+      ...previousTool.signals,
+      updated_at: "2026-12-04T09:00:00Z",
+      latest_update: "v1.2 adds Claude Opus support",
+    },
+  };
+  const alerts = detectSavedToolUpdates(previousTool, updatedTool);
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].kind, "app_update");
+  assert.match(alerts[0].message, /v1\.2 adds Claude Opus support/);
 });
