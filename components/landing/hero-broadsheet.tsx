@@ -4,7 +4,7 @@ import { useState } from "react";
 import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
 import { HeroLaunchRadar } from "@/components/landing/hero-launch-radar";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
-import type { RadarItem } from "@/types/radar";
+import type { NewsArticle, RadarItem } from "@/types/radar";
 import type { HeroAudience } from "@/lib/radar-categories";
 import type { HeroTimeFilter } from "@/lib/hero-time-filter";
 import type { HeroContentType } from "@/lib/hero-content-filter";
@@ -31,7 +31,7 @@ const timeTabs: { id: HeroTimeFilter; label: string }[] = [
   { id: "upcoming", label: "Upcoming" },
 ];
 
-export function HeroBroadsheet({ shippedFeed, radarItems }: { shippedFeed?: HeroShippedFeed; radarItems: RadarItem[] }) {
+export function HeroBroadsheet({ shippedFeed, radarItems, newsItems }: { shippedFeed?: HeroShippedFeed; radarItems: RadarItem[]; newsItems: NewsArticle[] }) {
   const [activeAudience, setActiveAudience] = useState<HeroAudience>("developers");
   const [activeTimeFilter, setActiveTimeFilter] = useState<HeroTimeFilter>("today");
   const [activeContentType, setActiveContentType] = useState<HeroContentType>("all");
@@ -85,7 +85,7 @@ export function HeroBroadsheet({ shippedFeed, radarItems }: { shippedFeed?: Hero
       </div>
       <div className="hero-broadsheet-grid">
         {shippedFeed ? <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} activeAudience={activeAudience} activeTimeFilter={activeTimeFilter} activeContentType={activeContentType} /> : null}
-        <HeroRadarPreview feed={shippedFeed} activeAudience={activeAudience} activeTimeFilter={activeTimeFilter} />
+        <HeroRadarPreview feed={shippedFeed} newsItems={newsItems} activeAudience={activeAudience} activeTimeFilter={activeTimeFilter} activeContentType={activeContentType} />
       </div>
     </>
   );
