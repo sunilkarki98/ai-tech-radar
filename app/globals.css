@@ -5502,6 +5502,17 @@ h3 {
   gap: 3px;
 }
 
+.hero-preview-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+}
+
+.hero-preview-title-row .hero-panel-filters {
+  margin: 0;
+}
+
 .hero-preview-kicker {
   margin: 0;
   font-size: 23px;
