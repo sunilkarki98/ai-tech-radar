@@ -99,6 +99,11 @@ export function DiscoveredToolDetails({
           </div>
           <h1>{tool.name}</h1>
           <p>{tool.description}</p>
+          {topics.length > 0 && (
+            <div className="tool-detail-topics tool-discovered-topics" aria-label="Topics">
+              {topics.slice(0, 8).map((topic) => <span key={topic}>{topic}</span>)}
+            </div>
+          )}
           <div className="tool-detail-actions">
             <a className="button-primary" href={tool.url} target="_blank" rel="noreferrer">
               {isRepositoryUrl
@@ -141,18 +146,9 @@ export function DiscoveredToolDetails({
 
         <div className="tool-detail-grid">
           <div className="tool-detail-main-column">
-            <section className="tool-detail-panel">
-              <h2>What it does</h2>
-              <p>{tool.description}</p>
-              {topics.length > 0 && (
-                <div className="tool-detail-topics tool-discovered-topics">
-                  {topics.map((topic) => <span key={topic}>{topic}</span>)}
-                </div>
-              )}
-            </section>
-
-            <section className="tool-detail-panel">
-              <h2>Discovery sources</h2>
+                        <details className="tool-detail-disclosure">
+              <summary>Discovery sources <span>{tool.discovery_sources.length{"}"} sources</span></summary>
+              <div className="tool-detail-disclosure-content">
               <div className="tool-discovery-sources">
                 {tool.discovery_sources.map((source, index) => (
                   <div className="tool-discovery-source-row" key={source.type + "-" + (source.url ?? String(index))}>
@@ -180,16 +176,21 @@ export function DiscoveredToolDetails({
               <p className="tool-detail-note">
                 Dates distinguish launch discussion publication from repository creation. A repository&apos;s age is not presented as the date this radar first discovered it.
               </p>
-            </section>
+            
+              </div>
+            </details>
 
-            <section className="tool-detail-panel">
-              <h2>Before adopting it</h2>
+            <details className="tool-detail-disclosure">
+              <summary>Before you adopt this tool</summary>
+              <div className="tool-detail-disclosure-content">
               <ul className="tool-detail-evidence">
                 <li>Read the official documentation and confirm the tool solves your actual use case.</li>
                 <li>Check pricing, license terms and whether required features are available on your plan.</li>
                 <li>Review permissions, integrations, data access and security practices before connecting it to your systems.</li>
               </ul>
-            </section>
+            
+              </div>
+            </details>
 
             {githubUrl && <ProjectHistory url={githubUrl} trends={trends} />}
           </div>
@@ -207,8 +208,9 @@ export function DiscoveredToolDetails({
                 );
               }) : <p>No comparable public metrics were supplied by the discovery sources.</p>}
             </section>
-            <section className="tool-detail-panel">
-              <h2>Verification status</h2>
+            <details className="tool-detail-disclosure">
+              <summary>Verification and provenance</summary>
+              <div className="tool-detail-disclosure-content">
               <div className="tool-detail-verification">
                 <ShieldCheck size={18} aria-hidden="true" />
                 <div>
@@ -219,18 +221,9 @@ export function DiscoveredToolDetails({
                   </time>
                 </div>
               </div>
-            </section>
-            <section className="tool-detail-panel">
-              <h2>Explore more</h2>
-              <Link className="tool-discovery-back-link" href="/tools">
-                Browse all discovered tools <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-              {githubUrl && (
-                <a className="tool-discovery-back-link" href={githubUrl} target="_blank" rel="noreferrer">
-                  Open the repository <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              )}
-            </section>
+            
+              </div>
+            </details>
           </aside>
         </div>
       </div>
