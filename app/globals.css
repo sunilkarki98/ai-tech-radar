@@ -6439,3 +6439,137 @@ h3 {
     font-size: 12.5px;
   }
 }
+
+
+/* Editorial landing direction: warm paper, restrained violet, clear featured-first hierarchy */
+body:has(.marketing-shell) {
+  background: #fbfaf7;
+}
+
+.marketing-shell {
+  --page: #fbfaf7;
+  --surface: #ffffff;
+  --surface-subtle: #f3f0f8;
+  --ink: #211d2b;
+  --ink-secondary: #625c6d;
+  --muted: #625c6d;
+  --soft: #625c6d;
+  --line: #e8e3ec;
+  --line-strong: #d8d0e2;
+  --accent: #7051d8;
+  --accent-dark: #5638bd;
+  --accent-soft: #f0ebff;
+  --accent-border: #d9cdfd;
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #ffffff;
+  --glass-border: #e8e3ec;
+  --glass-shadow: 0 10px 28px -20px rgb(39 25 70 / 22%);
+  --glass-shadow-hover: 0 14px 34px -18px rgb(39 25 70 / 28%);
+  padding-bottom: 28px;
+}
+
+.marketing-shell .brand-mark {
+  background: #f0ebff;
+  color: #7051d8;
+}
+
+.marketing-shell .hero-masthead {
+  border-bottom-color: #d8d0e2;
+}
+
+.marketing-shell .hero-masthead-topline {
+  border-top-color: #d8d0e2;
+  border-bottom-color: #e8e3ec;
+  color: #625c6d;
+}
+
+.marketing-shell .hero-masthead-headline-row h1 {
+  max-width: 900px;
+  font-size: clamp(42px, 5.4vw, 66px);
+  line-height: 1.01;
+  letter-spacing: -0.058em;
+}
+
+.marketing-shell .hero-masthead-sub {
+  max-width: 700px;
+  color: #625c6d;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.marketing-shell .hero-broadsheet-grid {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: start;
+  gap: clamp(22px, 3vw, 38px);
+}
+
+.marketing-shell .hero-preview,
+.marketing-shell .hero-shipped-panel {
+  border-color: #e8e3ec;
+  background: #ffffff;
+  box-shadow: 0 8px 28px -22px rgb(39 25 70 / 28%);
+}
+
+.marketing-shell .hero-preview {
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.marketing-shell .hero-shipped-panel {
+  padding: 0;
+}
+
+.marketing-shell .hero-preview-header strong {
+  color: #211d2b;
+}
+
+.marketing-shell .hero-preview-signal,
+.marketing-shell .hero-preview-roles button.is-active,
+.marketing-shell .header-nav a.is-active {
+  background: #f0ebff;
+  color: #5638bd;
+}
+
+.marketing-shell .hero-preview-evidence {
+  background: #f8f6fb;
+}
+
+.marketing-shell .button-primary,
+.marketing-shell .header-nav .header-cta {
+  border-color: #7051d8;
+  background: #7051d8;
+}
+
+.marketing-shell .button-primary:hover,
+.marketing-shell .header-nav .header-cta:hover {
+  border-color: #5638bd;
+  background: #5638bd;
+}
+
+.marketing-shell .purpose-strip,
+.marketing-shell .audience-row,
+.marketing-shell .process-section {
+  border: 1px solid #e8e3ec;
+  box-shadow: 0 8px 28px -24px rgb(39 25 70 / 22%);
+}
+
+@media (max-width: 960px) {
+  .marketing-shell .hero-broadsheet-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .marketing-shell .hero-masthead-headline-row h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .marketing-shell .hero-masthead-sub {
+    font-size: 16.5px;
+  }
+
+  .marketing-shell .hero-preview {
+    padding: 18px;
+  }
+}
