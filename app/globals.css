@@ -6349,10 +6349,18 @@ h3 {
 }
 
 .hero-masthead-headline-row h1 {
-  max-width: 960px;
-  font-size: clamp(38px, 5vw, 58px);
-  line-height: 1.02;
-  letter-spacing: -0.052em;
+  max-width: none;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .hero-masthead-headline-row h1 {
+    white-space: normal;
+    font-size: clamp(30px, 4.5vw, 38px);
+  }
 }
 
 .hero-masthead-sub {
