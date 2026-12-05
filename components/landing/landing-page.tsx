@@ -96,7 +96,6 @@ export function LandingPage({
   radarItems?: RadarItem[];
 }) {
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
-  const featuredDelta = highlights?.trendingRepos?.[0]?.deltaStars ?? null;
   const appCarouselItems = highlights ? mapAppsToCarouselItems(highlights.trendingApps) : [];
   const repoCarouselItems = highlights ? mapReposToCarouselItems(highlights.trendingRepos) : [];
 
