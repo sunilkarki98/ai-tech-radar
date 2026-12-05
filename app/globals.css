@@ -5488,6 +5488,103 @@ h3 {
   gap: 12px;
 }
 
+
+.hero-preview-feed {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: hero-enter .55s .08s ease both;
+}
+
+.hero-preview-items {
+  display: grid;
+  gap: 0;
+  padding-top: 4px;
+}
+
+.hero-preview-card {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.hero-preview-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+
+.hero-preview-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-preview-type-badge.is-event {
+  border-color: var(--tone-emerging-border);
+  background: var(--tone-emerging-soft);
+  color: var(--tone-emerging);
+}
+
+.hero-preview-source {
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.hero-preview-time {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.hero-preview-card-title {
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 720;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.hero-preview-card-title:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.hero-preview-card-desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hero-preview-empty {
+  padding: 18px 0;
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .hero-preview-kicker-bar {
   display: flex;
   flex-wrap: wrap;
@@ -6132,9 +6229,11 @@ h3 {
 }
 
 .hero-shipped-list {
+  display: grid;
   list-style: none;
   margin: 0;
   padding: 0;
+  gap: 8px;
 }
 
 .hero-shipped-row {
@@ -6142,8 +6241,16 @@ h3 {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
-  padding: 13px 2px;
-  border-bottom: 1px solid var(--line);
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.hero-shipped-row:hover {
+  border-color: var(--line-strong);
+  background: var(--glass-bg-hover);
 }
 
 .hero-shipped-row-main {
