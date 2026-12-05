@@ -375,6 +375,8 @@ export function ToolsDirectory({
             </div>
           </div>
 
+          <details className="tools-advanced-filters">
+            <summary>More filters <span>Sources and watchlist</span></summary>
           <div className="tools-surface-row">
             <div className="tools-surface-tabs" role="group" aria-label="Filter by source surface">
               {SOURCE_FILTERS.map((entry) => {
@@ -417,6 +419,7 @@ export function ToolsDirectory({
               </button>
             )}
           </div>
+          </details>
         </section>
 
         {!report ? (
