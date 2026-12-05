@@ -6349,10 +6349,18 @@ h3 {
 }
 
 .hero-masthead-headline-row h1 {
-  max-width: 960px;
-  font-size: clamp(38px, 5vw, 58px);
-  line-height: 1.02;
-  letter-spacing: -0.052em;
+  max-width: none;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .hero-masthead-headline-row h1 {
+    white-space: normal;
+    font-size: clamp(30px, 4.5vw, 38px);
+  }
 }
 
 .hero-masthead-sub {
@@ -6438,4 +6446,126 @@ h3 {
   .hero-preview-roles button {
     font-size: 12.5px;
   }
+}
+
+
+/* Audience lens cards: make the lower-page section a direct entry into the live radar. */
+.audience-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.audience-row {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+
+.audience-row:hover {
+  border-color: var(--accent-border);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.audience-row-title {
+  display: grid;
+  gap: 5px;
+}
+
+.audience-row-title h3 {
+  font-size: 18px;
+}
+
+.audience-row-title strong {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.audience-row p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.audience-explore-button {
+  justify-self: start;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  padding: 0 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.audience-explore-button:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 72%, white);
+}
+
+#radar-explorer {
+  scroll-margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .audience-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .audience-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audience-row {
+    padding: 18px;
+  }
+}
+
+
+/* Small, local filter controls inside each landing panel. */
+.hero-panel-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 2px 0 4px;
+}
+
+.hero-panel-filters button {
+  min-height: 33px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.hero-panel-filters button:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.hero-panel-filters button.is-active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
 }

@@ -144,11 +144,7 @@ function repoToHeroEntry(item: RadarItem, hasReleaseTag: boolean): HeroShippedEn
     ? formatReleaseFreshness(item.latest_release_age_days, item.latest_release_published_at)
     : shortDate(item.pushed_at ?? item.updated) ?? "Active";
 
-  const timestamp =
-    parseTimestamp(item.latest_release_published_at) ||
-    parseTimestamp(item.pushed_at) ||
-    parseTimestamp(item.updated) ||
-    Math.max(0, 10_000 - ageDays * 1_000);
+  const timestamp = parseTimestamp(item.latest_release_published_at);
 
   return {
     id: `repo:${item.url}`,
@@ -183,11 +179,7 @@ function repoToHeroEntry(item: RadarItem, hasReleaseTag: boolean): HeroShippedEn
 function toolToHeroEntry(tool: DiscoveredTool): HeroShippedEntry {
   const primarySource = tool.discovery_sources[0]?.type ?? "github";
   const badgeText = LAUNCH_BADGES[primarySource] ?? "Live tool";
-  const publishedAt =
-    tool.published_at ??
-    tool.signals?.updated_at ??
-    tool.repository_created_at ??
-    null;
+  const publishedAt = tool.published_at ?? null;
 
   const likes = compactCount(tool.signals?.likes);
   const stars = compactCount(tool.signals?.stars);
@@ -223,7 +215,7 @@ function toolToHeroEntry(tool: DiscoveredTool): HeroShippedEntry {
       .join(" ")
       .toLowerCase(),
     discoveredTool: tool,
-    sortTimestamp: parseTimestamp(publishedAt),
+    sortTimestamp: parseTimestamp(tool.published_at),
   };
 }
 
