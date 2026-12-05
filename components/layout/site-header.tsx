@@ -16,13 +16,14 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
 
   const isNews = pathname.startsWith("/news");
   const isExplore =
+    pathname.startsWith("/open-source-radar") ||
     pathname.startsWith("/dashboard") ||
     (pathname.startsWith("/tools/") && !pathname.startsWith("/tools/discovered"));
   const isTools = pathname === "/tools" || pathname.startsWith("/tools/discovered");
 
   const audienceSuffix = audience && audience !== "all" ? `?audience=${audience}` : "";
   const toolsHref = `/tools${audienceSuffix}`;
-  const dashboardHref = `/dashboard${audienceSuffix}`;
+  const openSourceRadarHref = `/open-source-radar${audienceSuffix}`;
 
   return (
     <header className="site-header">
@@ -47,7 +48,7 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
         </Link>
         <Link
           className={`header-text-link ${isExplore ? "is-active" : ""}`}
-          href={dashboardHref}
+          href={openSourceRadarHref}
           aria-current={isExplore ? "page" : undefined}
         >
           <GitBranch size={15} aria-hidden="true" />

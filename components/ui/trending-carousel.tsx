@@ -95,7 +95,10 @@ export function TrendingCarousel({
   function scrollByStep(direction: -1 | 1) {
     const track = trackRef.current;
     if (!track) return;
-    const step = Math.max(280, Math.round(track.clientWidth * 0.78));
+    const usesPageSizedCards = Boolean(track.closest('[data-variant="tools"], [data-variant="explore"]'));
+    const step = usesPageSizedCards
+      ? track.clientWidth
+      : Math.max(280, Math.round(track.clientWidth * 0.78));
     track.scrollBy({ left: direction * step, behavior: "smooth" });
   }
 

@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${siteUrl}/dashboard`,
+      url: `${siteUrl}/open-source-radar`,
       changeFrequency: "daily",
       priority: 0.9,
     },

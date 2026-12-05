@@ -6975,3 +6975,32 @@ body::-webkit-scrollbar {
     justify-self: start;
   }
 }
+
+
+/* Tools and Open-Source Radar carousels: fit complete cards to the visible track. */
+.trending-carousel-section.is-variant-tools .trending-carousel-card,
+.trending-carousel-section.is-variant-explore .trending-carousel-card {
+  flex-basis: calc((100% - 36px) / 4);
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .trending-carousel-section.is-variant-tools .trending-carousel-card,
+  .trending-carousel-section.is-variant-explore .trending-carousel-card {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+}
+
+@media (max-width: 760px) {
+  .trending-carousel-section.is-variant-tools .trending-carousel-card,
+  .trending-carousel-section.is-variant-explore .trending-carousel-card {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .trending-carousel-section.is-variant-tools .trending-carousel-card,
+  .trending-carousel-section.is-variant-explore .trending-carousel-card {
+    flex-basis: 100%;
+  }
+}

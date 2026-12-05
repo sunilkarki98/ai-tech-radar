@@ -262,7 +262,7 @@ export function ToolsDirectory({
             <h1 id="tools-title">Ready-to-use AI apps, SaaS launches, and interactive demos.</h1>
             <p>
               Browse verified browser-runnable AI products, live product launches, and interactive Hugging Face Spaces. Looking for open-source code repositories or research papers? Check{" "}
-              <Link href={audience !== "all" ? `/dashboard?audience=${audience}` : "/dashboard"}>
+              <Link href={audience !== "all" ? `/open-source-radar?audience=${audience}` : "/open-source-radar"}>
                 Open-Source Radar
               </Link>.
             </p>
