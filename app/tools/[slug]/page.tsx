@@ -128,13 +128,13 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
       <SiteHeader variant="dashboard" />
 
       <div className="tool-detail-main">
-        <Link className="tool-detail-back" href="/dashboard">
+        <Link className="tool-detail-back" href="/open-source-radar">
           <ArrowLeft size={15} aria-hidden="true" /> Back to discoveries
         </Link>
 
         <header className="tool-detail-hero">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/dashboard">Open-Source Radar</Link>
+            <Link href="/open-source-radar">Open-Source Radar</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{isSecurityTool ? "Agent security" : "Project details"}</span>
           </nav>
@@ -201,18 +201,24 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
             )}
 
             {topics.length > 0 && (
-              <section className="tool-detail-panel">
+              <details className="tool-detail-disclosure">
+                <summary>Technology and topics</summary>
+                <div className="tool-detail-disclosure-content">
                 <h2>Technology and topics</h2>
                 <div className="tool-detail-topics">
                   {topics.map((topic) => (
                     <span key={topic}>{topic}</span>
                   ))}
                 </div>
-              </section>
+              
+                </div>
+              </details>
             )}
 
             {evidence.length > 0 && (
-              <section className="tool-detail-panel">
+              <details className="tool-detail-disclosure">
+                <summary>Radar signals and evidence</summary>
+                <div className="tool-detail-disclosure-content">
                 <h2>Why it appears in the radar</h2>
                 <ul className="tool-detail-evidence">
                   {evidence.map((entry, index) => (
@@ -222,7 +228,9 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                 <p className="tool-detail-note">
                   Radar signals help with discovery and sorting. They are not a quality, security, or safety certification.
                 </p>
-              </section>
+              
+                </div>
+              </details>
             )}
 
             {relatedRepositories.length > 0 && (
@@ -248,7 +256,9 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
               </section>
             )}
 
-            <section className="tool-detail-panel tool-detail-checklist">
+            <details className="tool-detail-disclosure">
+                <summary>Before you adopt this project</summary>
+                <div className="tool-detail-disclosure-content">
               <h2>Before you adopt it</h2>
               <ul>
                 <li>Read the original documentation and setup instructions.</li>
@@ -258,7 +268,9 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
                   <li>Confirm authorized scope before running any active scan.</li>
                 )}
               </ul>
-            </section>
+            
+                </div>
+              </details>
 
             <ProjectHistory url={item.url} trends={report?.trends ?? null} />
           </div>
@@ -306,7 +318,7 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
         </div>
 
         <footer className="tool-detail-footer">
-          <Link href="/dashboard">
+          <Link href="/open-source-radar">
             <ArrowLeft size={14} aria-hidden="true" /> Back to discoveries
           </Link>
           <span>Collected {collected ?? "—"} — Verify details with the original source.</span>
