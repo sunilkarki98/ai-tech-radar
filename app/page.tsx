@@ -3,13 +3,15 @@ import { selectFrontPageHighlights } from "@/lib/front-page";
 import { buildHeroShippedFeed } from "@/lib/hero-launches";
 import { getRadarReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
+import { getNewsReport } from "@/lib/news";
 
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [report, toolsReport] = await Promise.all([
+  const [report, toolsReport, newsReport] = await Promise.all([
     getRadarReport(),
     getToolsReport(),
+    getNewsReport(),
   ]);
   const highlights = selectFrontPageHighlights(report, toolsReport, 8);
   const shippedFeed = buildHeroShippedFeed(report, toolsReport);
@@ -17,7 +19,7 @@ export default async function HomePage() {
     <LandingPage
       highlights={highlights}
       shippedFeed={shippedFeed}
-      radarItems={report?.items ?? []}
+      radarItems={report?.items ?? []}\n      newsItems={newsReport?.items ?? []}
     />
   );
 }
