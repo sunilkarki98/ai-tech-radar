@@ -41,13 +41,15 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
     <div className="hero-preview-stack" data-ui>
       <div className="hero-preview-kicker-bar">
         <div className="hero-preview-kicker-copy">
-          <h2 className="hero-preview-kicker">News &amp; Events</h2>
+          <div className="hero-preview-title-row">
+            <h2 className="hero-preview-kicker">News &amp; Events</h2>
+            <div className="hero-panel-filters" role="group" aria-label="Filter events by time">
+              <button type="button" className={timeFilter === "today" ? "is-active" : ""} aria-pressed={timeFilter === "today"} onClick={() => setTimeFilter("today")}>Today</button>
+              <button type="button" className={timeFilter === "upcoming" ? "is-active" : ""} aria-pressed={timeFilter === "upcoming"} onClick={() => setTimeFilter("upcoming")}>Upcoming</button>
+            </div>
+          </div>
           <p className="hero-preview-kicker-sub">Today’s news and technology activity, plus confirmed upcoming events</p>
         </div>
-      </div>
-      <div className="hero-panel-filters" role="group" aria-label="Filter events by time">
-        <button type="button" className={timeFilter === "today" ? "is-active" : ""} aria-pressed={timeFilter === "today"} onClick={() => setTimeFilter("today")}>Today</button>
-        <button type="button" className={timeFilter === "upcoming" ? "is-active" : ""} aria-pressed={timeFilter === "upcoming"} onClick={() => setTimeFilter("upcoming")}>Upcoming</button>
       </div>
       <aside className="hero-preview" aria-label="Recent AI and technology news and events">
         <div className="hero-preview-items" style={{ display: "grid", gap: 10, paddingTop: 14 }}>
