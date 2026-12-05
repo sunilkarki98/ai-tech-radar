@@ -6,20 +6,13 @@ import { ArrowUpRight, GitBranch, Heart, MessageSquare, PackageCheck, Sparkles, 
 import { formatCompactCount, stripDecorativeEmoji } from "@/lib/format";
 import type { FrontPageAppHighlight } from "@/lib/front-page";
 import { getProjectSlug } from "@/lib/project-slug";
-import {
-  AGENT_CATEGORY,
-  CORE_CATEGORIES,
-  SECURITY_CATEGORY,
-} from "@/lib/radar-categories";
+import { AGENT_CATEGORY, CORE_CATEGORIES } from "@/lib/radar-categories";
 import type { RadarItem } from "@/types/radar";
 
 type PreviewMode = "repo" | "app";
 
-const discoveryCategories = [
-  ...CORE_CATEGORIES,
-  AGENT_CATEGORY,
-  SECURITY_CATEGORY,
-];
+// Only include categories that the dashboard can initialize from its source query.
+const discoveryCategories = [...CORE_CATEGORIES, AGENT_CATEGORY];
 
 const categoryLinkStyle = {
   display: "inline-flex",
@@ -30,7 +23,7 @@ const categoryLinkStyle = {
   padding: "7px 11px",
   border: "1px solid var(--line)",
   borderRadius: "var(--radius-control)",
-  background: "var(--surface)",
+  background: "var(--surface-subtle)",
   color: "var(--ink)",
   fontSize: 13.5,
   fontWeight: 650,
