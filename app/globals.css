@@ -6884,13 +6884,17 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* Slightly increase separation between the two landing discovery panels. */
+/* Landing panels: 50% left, 10% open gap, 40% right. */
 .hero-broadsheet-grid {
-  gap: 36px;
+  grid-template-columns: minmax(0, 50%) minmax(0, 40%);
+  column-gap: 10%;
+  row-gap: 28px;
 }
 
 @media (max-width: 960px) {
   .hero-broadsheet-grid {
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 28px;
   }
 }
