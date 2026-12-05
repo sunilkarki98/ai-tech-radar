@@ -5,11 +5,13 @@ import Link from "next/link";
 import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
 import { matchesHeroTimeFilter, type HeroTimeFilter } from "@/lib/hero-time-filter";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
+import type { HeroContentType } from "@/lib/hero-content-filter";
 
-export function HeroRadarPreview({ feed, activeAudience, activeTimeFilter }: {
+export function HeroRadarPreview({ feed, activeAudience, activeTimeFilter, activeContentType }: {
   feed?: HeroShippedFeed;
   activeAudience: HeroAudience;
   activeTimeFilter: HeroTimeFilter;
+  activeContentType: HeroContentType;
 }) {
   const events = useMemo(() => {
     const entries = feed?.all ?? [];
@@ -19,16 +21,17 @@ export function HeroRadarPreview({ feed, activeAudience, activeTimeFilter }: {
         : entry.discoveredTool
           ? matchesHeroToolAudience(entry.discoveredTool, activeAudience)
           : false;
-      return audienceMatch && matchesHeroTimeFilter(entry, activeTimeFilter);
+      const contentMatch = activeContentType === "all" || (activeContentType === "apps" ? entry.kind === "launch" : entry.kind === "release");
+      return audienceMatch && contentMatch && matchesHeroTimeFilter(entry, activeTimeFilter);
     }).slice(0, 3);
-  }, [feed, activeAudience, activeTimeFilter]);
+  }, [feed, activeAudience, activeTimeFilter, activeContentType]);
 
   return (
     <div className="hero-preview-stack" data-ui>
       <div className="hero-preview-kicker-bar">
         <div className="hero-preview-kicker-copy">
           <h2 className="hero-preview-kicker">New events</h2>
-          <p className="hero-preview-kicker-sub">Recent launches and releases, filtered by your work</p>
+          <p className="hero-preview-kicker-sub">A live view of app launches and repository releases</p>
         </div>
       </div>
       <aside className="hero-preview" aria-label="Recent AI and technology events">
