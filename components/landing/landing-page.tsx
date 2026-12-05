@@ -125,15 +125,15 @@ export function LandingPage({
         </header>
 
         <div className="hero-broadsheet-grid">
+          {shippedFeed ? (
+            <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
+          ) : null}
+
           <HeroRadarPreview
             featured={highlights?.featuredRepo}
             featuredApp={highlights?.trendingApps?.[0] ?? null}
             deltaStars={featuredDelta}
           />
-
-          {shippedFeed ? (
-            <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
-          ) : null}
         </div>
       </section>
 
