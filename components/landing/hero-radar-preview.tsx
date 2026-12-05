@@ -51,7 +51,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
         </div>
       </div>
       <aside className="hero-preview-feed" aria-label="Recent AI and technology news and events">
-        <div className="hero-preview-items" className="hero-preview-items">
+        <div className="hero-preview-items">
           {events.length > 0 ? events.map((item) => item.type === "news" ? (
             <article key={item.article.id} className="hero-preview-card">
               <div className="hero-preview-card-meta">
@@ -65,7 +65,7 @@ export function HeroRadarPreview({ feed, newsItems, activeAudience }: {
           ) : (
             <article key={item.entry.id} className="hero-preview-card">
               <div className="hero-preview-card-meta">
-                <span className="hero-preview-type-badge is-news">{item.entry.kind === "release" ? "Release" : "Launch"}</span>
+                <span className="hero-preview-type-badge is-event">Event</span>
                 <span className="hero-preview-source">{item.entry.badgeText}</span>
                 <span className="hero-preview-time">{item.entry.freshnessLabel}</span>
               </div>
