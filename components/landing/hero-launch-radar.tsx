@@ -60,7 +60,13 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
     <div className="hero-shipped-panel" data-ui>
       <div className="hero-shipped-kicker-bar">
         <div className="hero-shipped-kicker-copy">
-          <h2 className="hero-shipped-kicker">Just shipped</h2>
+          <div className="hero-shipped-title-row">
+            <h2 className="hero-shipped-kicker">Just shipped</h2>
+            <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
+              <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}><AppWindow size={14} aria-hidden="true" /> Apps</button>
+              <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}><GitBranch size={14} aria-hidden="true" /> Repos</button>
+            </div>
+          </div>
           <p className="hero-shipped-kicker-sub">Fresh app launches and repository releases</p>
         </div>
         <Link className="hero-shipped-watchlist-link" href="/dashboard?view=saved">
@@ -100,11 +106,6 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
           })}
         </ul>
       )}
-
-      <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
-        <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}><AppWindow size={14} aria-hidden="true" /> Apps</button>
-        <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}><GitBranch size={14} aria-hidden="true" /> Repos</button>
-      </div>
 
       <div className="hero-shipped-footer">
         <span>Showing {filtered.items.length} of {filtered.totalMatched}</span>
