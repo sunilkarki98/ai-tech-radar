@@ -117,23 +117,23 @@ export function LandingPage({
             </span>
           </div>
           <div className="hero-masthead-headline-row">
-            <h1>Know what’s emerging in AI and technology.</h1>
+            <h1>See what’s emerging. Understand what matters.</h1>
             <p className="hero-masthead-sub">
-              Discover new AI products, open-source projects, launches, and emerging trends — with direct links to the sources behind every signal.
+              Discover emerging AI products, useful open-source projects, and important technology shifts. Follow the signals, explore what’s gaining momentum, and investigate the original sources.
             </p>
           </div>
         </header>
 
         <div className="hero-broadsheet-grid">
-          {shippedFeed ? (
-            <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
-          ) : null}
-
           <HeroRadarPreview
             featured={highlights?.featuredRepo}
             featuredApp={highlights?.trendingApps?.[0] ?? null}
             deltaStars={featuredDelta}
           />
+
+          {shippedFeed ? (
+            <HeroLaunchRadar feed={shippedFeed} radarItems={radarItems} />
+          ) : null}
         </div>
       </section>
 
