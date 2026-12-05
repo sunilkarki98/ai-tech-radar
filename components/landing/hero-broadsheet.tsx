@@ -31,8 +31,7 @@ const timeTabs: { id: HeroTimeFilter; label: string }[] = [
   { id: "upcoming", label: "Upcoming" },
 ];
 
-export function HeroBroadsheet({ shippedFeed, radarItems, newsItems }: { shippedFeed?: HeroShippedFeed; radarItems: RadarItem[]; newsItems: NewsArticle[] }) {
-  const [activeAudience, setActiveAudience] = useState<HeroAudience>("developers");
+export function HeroBroadsheet({ shippedFeed, radarItems, newsItems, activeAudience, onAudienceChange }: { shippedFeed?: HeroShippedFeed; radarItems: RadarItem[]; newsItems: NewsArticle[]; activeAudience: HeroAudience; onAudienceChange: (audience: HeroAudience) => void }) {
   const [activeTimeFilter, setActiveTimeFilter] = useState<HeroTimeFilter>("today");
   const [activeContentType, setActiveContentType] = useState<HeroContentType>("all");
 
@@ -42,7 +41,7 @@ export function HeroBroadsheet({ shippedFeed, radarItems, newsItems }: { shipped
         {audienceTabs.map((tab) => {
           const active = activeAudience === tab.id;
           return (
-            <button key={tab.id} type="button" role="tab" aria-selected={active} onClick={() => setActiveAudience(tab.id)} style={{
+            <button key={tab.id} type="button" role="tab" aria-selected={active} onClick={() => onAudienceChange(tab.id)} style={{
               minHeight: 36, padding: "7px 10px", flex: "0 0 auto", whiteSpace: "nowrap",
               border: "1px solid " + (active ? "var(--accent-border)" : "var(--line)"),
               borderRadius: "var(--radius-control)",
