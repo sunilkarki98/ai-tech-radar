@@ -1,28 +1,25 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark, Check } from "lucide-react";
 import type { RadarItem } from "@/types/radar";
 import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
-import { matchesHeroTimeFilter, type HeroTimeFilter } from "@/lib/hero-time-filter";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { filterHeroShippedEntries, type HeroShippedEntry, type HeroShippedFeed } from "@/lib/hero-launches";
-import type { HeroContentType } from "@/lib/hero-content-filter";
 
 interface HeroLaunchRadarProps {
   feed: HeroShippedFeed;
   radarItems: RadarItem[];
   activeAudience: HeroAudience;
-  activeTimeFilter: HeroTimeFilter;
-  activeContentType: HeroContentType;
 }
 
-export function HeroLaunchRadar({ feed, radarItems, activeAudience, activeTimeFilter, activeContentType }: HeroLaunchRadarProps) {
+export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunchRadarProps) {
   const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(radarItems);
   const savedItemUrls = useMemo(() => new Set(profile.savedItems.map((item) => item.url)), [profile.savedItems]);
   const savedToolUrls = useMemo(() => new Set(profile.savedTools.map((tool) => tool.url)), [profile.savedTools]);
   const savedCount = profile.savedItems.length + profile.savedTools.length;
+  const [contentType, setContentType] = useState<"apps" | "repos">("apps");
 
   const audienceFeed = useMemo(() => {
     const matches = (entry: HeroShippedEntry) => {
@@ -31,8 +28,8 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience, activeTimeFi
         : entry.discoveredTool
           ? matchesHeroToolAudience(entry.discoveredTool, activeAudience)
           : false;
-      const contentMatch = activeContentType === "all" || (activeContentType === "apps" ? entry.kind === "launch" : entry.kind === "release");
-      return audienceMatch && contentMatch && matchesHeroTimeFilter(entry, activeTimeFilter);
+      const contentMatch = contentType === "apps" ? entry.kind === "launch" : entry.kind === "release";
+      return audienceMatch && contentMatch;
     };
     return {
       all: feed.all.filter(matches),
@@ -40,7 +37,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience, activeTimeFi
       launches: feed.launches.filter(matches),
       searchable: feed.searchable.filter(matches),
     };
-  }, [feed, activeAudience, activeTimeFilter, activeContentType]);
+  }, [feed, activeAudience, contentType]);
 
   const filtered = useMemo(
     () => filterHeroShippedEntries(audienceFeed, { tab: "all", query: "", limit: 5 }),
@@ -72,11 +69,14 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience, activeTimeFi
         </Link>
       </div>
 
+      <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
+        <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}>Apps</button>
+        <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}>Repos</button>
+      </div>
+
       {filtered.items.length === 0 ? (
         <div className="hero-shipped-empty">
-          <p>{activeTimeFilter === "upcoming"
-            ? "Upcoming items need confirmed scheduled launch dates. Those dates are not available in the current feed yet."
-            : "No matching apps or repositories for this audience and time filter yet."}</p>
+          <p>{contentType === "apps" ? "No matching app launches for this audience yet." : "No matching repository releases for this audience yet."}</p>
           <div className="hero-shipped-empty-links">
             <Link href="/dashboard">Browse all repos -&gt;</Link>
             <Link href="/tools">Browse live apps -&gt;</Link>
