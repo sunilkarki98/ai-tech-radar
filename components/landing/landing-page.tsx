@@ -83,34 +83,6 @@ export function LandingPage({
         </p>
       </section>
 
-      <section className="audience-section" id="who-its-for">
-        <div className="section-heading">
-          <h2>Explore through the lens of your work.</h2>
-          <p>Whether you build, research, create, design, or grow a business, find relevant signals without losing access to the original sources.</p>
-        </div>
-        <div className="audience-list">
-          {audiences.map((item) => (
-            <article className="audience-row" key={item.id}>
-              <div className="audience-row-title">
-                <h3>{item.title}</h3>
-                <strong>{item.question}</strong>
-              </div>
-              <p>{item.description}</p>
-              <button
-                className="audience-explore-button"
-                type="button"
-                onClick={() => {
-                  setActiveAudience(item.id);
-                  document.getElementById("radar-explorer")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-              >
-                Explore this lens <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="process-section" id="how-it-works">
         <div className="process-intro">
           <h2>From discovery to informed decisions.</h2>
