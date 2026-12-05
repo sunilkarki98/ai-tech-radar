@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Github, Radar } from "lucide-react";
+import { AppWindow, ArrowUpRight, GitBranch, Github, Radar } from "lucide-react";
 import type { AudienceFilter } from "@/types/radar";
 
 type SiteHeaderProps = {
@@ -41,6 +41,7 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
           href={toolsHref}
           aria-current={isTools ? "page" : undefined}
         >
+          <AppWindow size={15} aria-hidden="true" />
           <span>Live Apps &amp; Demos</span>
           {isMarketing && <ArrowUpRight size={14} aria-hidden="true" />}
         </Link>
@@ -49,6 +50,7 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
           href={dashboardHref}
           aria-current={isExplore ? "page" : undefined}
         >
+          <GitBranch size={15} aria-hidden="true" />
           Open-Source Radar
         </Link>
         <Link
