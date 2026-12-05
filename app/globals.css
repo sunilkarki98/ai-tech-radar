@@ -7190,6 +7190,9 @@ body::-webkit-scrollbar {
 .tool-detail-disclosure-content > .tool-detail-panel > h2 {
   display: none;
 }
+.tool-detail-disclosure-content > h2 {
+  display: none;
+}
 .tool-detail-disclosure-content > .tool-detail-panel > p:first-of-type {
   margin-top: 0;
 }
