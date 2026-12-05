@@ -1,249 +1,186 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, GitBranch, Heart, MessageSquare, PackageCheck, Sparkles, Star } from "lucide-react";
-import { formatCompactCount, stripDecorativeEmoji } from "@/lib/format";
-import type { FrontPageAppHighlight } from "@/lib/front-page";
-import { getProjectSlug } from "@/lib/project-slug";
-import { AGENT_CATEGORY, CORE_CATEGORIES } from "@/lib/radar-categories";
-import type { RadarItem } from "@/types/radar";
+import {
+  isSecurityItem,
+  matchesAudience,
+  matchesToolAudience,
+} from "@/lib/radar-categories";
+import type { HeroShippedEntry, HeroShippedFeed } from "@/lib/hero-launches";
+import type { AudienceKey } from "@/types/radar";
 
-type PreviewMode = "repo" | "app";
+const audienceTabs: { id: AudienceKey | "hackers"; label: string }[] = [
+  { id: "developers", label: "Developers" },
+  { id: "marketers", label: "Marketing" },
+  { id: "founders", label: "Founders" },
+  { id: "creators", label: "Creators" },
+  { id: "researchers", label: "Researchers" },
+  { id: "designers", label: "Designers" },
+  { id: "hackers", label: "Hackers" },
+];
 
-// Only include categories that the dashboard can initialize from its source query.
-const discoveryCategories = [...CORE_CATEGORIES, AGENT_CATEGORY];
+function matchesHackers(entry: HeroShippedEntry): boolean {
+  if (entry.radarItem) return isSecurityItem(entry.radarItem);
+  if (entry.discoveredTool) {
+    const text = [
+      entry.discoveredTool.name,
+      entry.discoveredTool.description,
+      ...entry.discoveredTool.categories,
+      ...(entry.discoveredTool.signals?.topics ?? []),
+    ].join(" ");
+    return /\b(security|penetration|pentest|osint|ethical hacking|cybersecurity|vulnerability|forensics|red team)\b/i.test(text);
+  }
+  return false;
+}
 
-const categoryLinkStyle = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: 8,
-  minHeight: 38,
-  padding: "7px 11px",
-  border: "1px solid var(--line)",
-  borderRadius: "var(--radius-control)",
-  background: "var(--surface-subtle)",
-  color: "var(--ink)",
-  fontSize: 13.5,
-  fontWeight: 650,
-  lineHeight: 1.3,
-  textDecoration: "none",
-  transition: "background-color .15s ease, border-color .15s ease, color .15s ease",
-} as const;
+function matchesEventAudience(entry: HeroShippedEntry, audience: AudienceKey | "hackers"): boolean {
+  if (audience === "hackers") return matchesHackers(entry);
+  if (entry.radarItem) return matchesAudience(entry.radarItem, audience);
+  if (entry.discoveredTool) return matchesToolAudience(entry.discoveredTool, audience);
+  return false;
+}
 
-const actionLinkStyle = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 6,
-  minHeight: 38,
-  padding: "7px 12px",
-  border: "1px solid var(--accent-border)",
-  borderRadius: "var(--radius-control)",
-  background: "var(--accent-soft)",
-  color: "var(--accent-dark)",
-  fontSize: 13.5,
-  fontWeight: 700,
-  textDecoration: "none",
-} as const;
+export function HeroRadarPreview({ feed }: { feed?: HeroShippedFeed }) {
+  const [activeAudience, setActiveAudience] = useState<AudienceKey | "hackers">("developers");
 
-export function HeroRadarPreview({
-  featured,
-  featuredApp,
-  deltaStars,
-}: {
-  featured?: RadarItem | null;
-  featuredApp?: FrontPageAppHighlight | null;
-  deltaStars?: number | null;
-} = {}) {
-  const [mode, setMode] = useState<PreviewMode>("repo");
-
-  const title = featured ? stripDecorativeEmoji(featured.title) : "";
-  const category = featured?.agent_type ?? featured?.category ?? "";
-  const signalText =
-    featured && typeof (featured.breakout_score ?? featured.score) === "number"
-      ? `Breakout ${featured.breakout_score ?? featured.score}`
-      : null;
-  const summary =
-    stripDecorativeEmoji(featured?.readme_summary) ||
-    stripDecorativeEmoji(featured?.description) ||
-    "No description is available from the source yet.";
-  const license = featured?.license || null;
-  const stars = typeof featured?.stars === "number" ? formatCompactCount(featured.stars) : null;
-  const forks = typeof featured?.forks === "number" ? formatCompactCount(featured.forks) : null;
-  const detailHref = featured?.title ? `/tools/${getProjectSlug(featured.title)}` : "/dashboard";
-
-  const activeMode: PreviewMode = featuredApp && (mode === "app" || !featured) ? "app" : "repo";
-  const dynamicContextLabel =
-    activeMode === "app" && featuredApp
-      ? featuredApp.surfaceLabel === "HF Space"
-        ? "Top Hugging Face Space & interactive demo"
-        : featuredApp.surfaceLabel === "SaaS / Web App"
-          ? "Top SaaS launch & browser AI web app"
-          : "Top open-source app with live product site"
-      : featured ? "Top rising open-source AI repository" : "Explore the technology landscape";
+  const events = useMemo(() => {
+    const entries = feed?.all ?? [];
+    return entries.filter((entry) => matchesEventAudience(entry, activeAudience)).slice(0, 3);
+  }, [feed, activeAudience]);
 
   return (
     <div className="hero-preview-stack" data-ui>
       <div className="hero-preview-kicker-bar">
         <div className="hero-preview-kicker-copy">
-          <h2 className="hero-preview-kicker">Explore the radar</h2>
-          <p className="hero-preview-kicker-sub">{dynamicContextLabel}</p>
+          <h2 className="hero-preview-kicker">New events</h2>
+          <p className="hero-preview-kicker-sub">Recent launches and releases, filtered by your work</p>
         </div>
-        {featuredApp && (
-          <div className="hero-preview-switcher" role="tablist" aria-label="Switch featured item">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeMode === "repo"}
-              className={activeMode === "repo" ? "is-active" : ""}
-              onClick={() => setMode("repo")}
-              style={{
-                padding: "7px 10px",
-                border: "1px solid var(--line)",
-                borderRadius: "var(--radius-control)",
-                background: activeMode === "repo" ? "var(--accent-soft)" : "var(--surface)",
-                color: activeMode === "repo" ? "var(--accent-dark)" : "var(--ink)",
-                fontWeight: 650,
-                cursor: "pointer",
-              }}
-            >
-              Open-source
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeMode === "app"}
-              className={activeMode === "app" ? "is-active" : ""}
-              onClick={() => setMode("app")}
-              style={{
-                padding: "7px 10px",
-                border: "1px solid var(--line)",
-                borderRadius: "var(--radius-control)",
-                background: activeMode === "app" ? "var(--accent-soft)" : "var(--surface)",
-                color: activeMode === "app" ? "var(--accent-dark)" : "var(--ink)",
-                fontWeight: 650,
-                cursor: "pointer",
-              }}
-            >
-              Live apps
-            </button>
-          </div>
-        )}
       </div>
 
-      <aside className="hero-preview" aria-label="Featured discovery and technology categories">
-        {activeMode === "app" && featuredApp ? (
-          <>
-            <div className="hero-preview-header">
-              <div>
-                <span className="hero-preview-badge">{featuredApp.surfaceLabel}</span>
-                <Link href={featuredApp.detailHref} className="hero-preview-title-link">
-                  <strong>{stripDecorativeEmoji(featuredApp.name) || featuredApp.name}</strong>
-                </Link>
-              </div>
-              <span className="hero-preview-signal">
-                {typeof featuredApp.likes === "number"
-                  ? `${formatCompactCount(featuredApp.likes)} likes`
-                  : typeof featuredApp.points === "number"
-                    ? `${formatCompactCount(featuredApp.points)} pts`
-                    : featuredApp.deltaStars && featuredApp.deltaStars > 0
-                      ? `+${formatCompactCount(featuredApp.deltaStars)} stars`
-                      : featuredApp.category}
-              </span>
-            </div>
+      <aside className="hero-preview" aria-label="Recent AI and technology events">
+        <div
+          role="tablist"
+          aria-label="Filter events by audience"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 7,
+            paddingBottom: 14,
+            borderBottom: "1px solid var(--line)",
+          }}
+        >
+          {audienceTabs.map((tab) => {
+            const active = activeAudience === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveAudience(tab.id)}
+                style={{
+                  minHeight: 34,
+                  padding: "6px 10px",
+                  border: `1px solid ${active ? "var(--accent-border)" : "var(--line)"}`,
+                  borderRadius: "var(--radius-control)",
+                  background: active ? "var(--accent-soft)" : "var(--surface-subtle)",
+                  color: active ? "var(--accent-dark)" : "var(--ink)",
+                  font: "inherit",
+                  fontSize: 13,
+                  fontWeight: active ? 700 : 600,
+                  cursor: "pointer",
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
 
-            <p className="hero-preview-summary">
-              {stripDecorativeEmoji(featuredApp.description) || featuredApp.description}
-            </p>
-
-            <div className="hero-preview-meta">
-              <span><Sparkles size={15} aria-hidden="true" /> {featuredApp.category}</span>
-              {typeof featuredApp.likes === "number" && (
-                <span><Heart size={15} aria-hidden="true" /> {formatCompactCount(featuredApp.likes)} likes</span>
-              )}
-              {typeof featuredApp.points === "number" && (
-                <span><MessageSquare size={15} aria-hidden="true" /> {formatCompactCount(featuredApp.points)} HN points</span>
-              )}
-              {typeof featuredApp.stars === "number" && (
-                <span><Star size={15} fill="currentColor" aria-hidden="true" /> {formatCompactCount(featuredApp.stars)} stars</span>
-              )}
-            </div>
-
-            <div className="hero-preview-evidence">
-              <strong>Explore by category</strong>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 11 }}>
-                {discoveryCategories.map((item) => (
-                  <Link
-                    key={item}
-                    href={`/dashboard?source=${encodeURIComponent(item)}`}
-                    style={categoryLinkStyle}
+        <div style={{ display: "grid", gap: 10, paddingTop: 14 }}>
+          {events.length > 0 ? (
+            events.map((entry) => (
+              <article
+                key={entry.id}
+                style={{
+                  display: "grid",
+                  gap: 7,
+                  minWidth: 0,
+                  padding: "13px 14px",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--radius-md)",
+                  background: "var(--surface-subtle)",
+                }}
+              >
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 8px" }}>
+                  <span
+                    style={{
+                      padding: "3px 7px",
+                      borderRadius: 4,
+                      background: "var(--accent-soft)",
+                      color: "var(--accent-dark)",
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                    }}
                   >
-                    {item}<ArrowUpRight size={13} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="hero-preview-footer">
-              <Link href={featuredApp.detailHref} style={actionLinkStyle}>
-                View app profile <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-              <a href={featuredApp.liveUrl} target="_blank" rel="noreferrer" style={actionLinkStyle}>
-                Try live <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="hero-preview-header">
-              <div>
-                <span className="hero-preview-badge">{category || "Open-source project"}</span>
-                <Link href={detailHref} className="hero-preview-title-link">
-                  <strong>{title || "No featured project available"}</strong>
+                    {entry.kind === "release" ? "Release" : "Launch"}
+                  </span>
+                  <span style={{ color: "var(--ink-secondary)", fontSize: 12.5, fontWeight: 600 }}>
+                    {entry.badgeText}
+                  </span>
+                  <span style={{ marginLeft: "auto", color: "var(--ink-muted)", fontSize: 12.5 }}>
+                    {entry.freshnessLabel}
+                  </span>
+                </div>
+                <Link
+                  href={entry.detailHref}
+                  style={{
+                    color: "var(--ink)",
+                    fontSize: 16,
+                    fontWeight: 720,
+                    lineHeight: 1.3,
+                    textDecoration: "none",
+                  }}
+                >
+                  {entry.title}
                 </Link>
-              </div>
-              {(deltaStars && deltaStars > 0) || signalText ? (
-                <span className="hero-preview-signal">
-                  {deltaStars && deltaStars > 0 ? `+${formatCompactCount(deltaStars)} stars` : signalText}
-                </span>
-              ) : null}
+                <p
+                  style={{
+                    display: "-webkit-box",
+                    margin: 0,
+                    overflow: "hidden",
+                    color: "var(--ink-secondary)",
+                    fontSize: 13.5,
+                    lineHeight: 1.45,
+                    WebkitBoxOrient: "vertical",
+                    WebkitLineClamp: 2,
+                  }}
+                >
+                  {entry.description}
+                </p>
+                {entry.metricText ? (
+                  <span style={{ color: "var(--ink-muted)", fontSize: 12 }}>
+                    {entry.metricText}
+                  </span>
+                ) : null}
+              </article>
+            ))
+          ) : (
+            <div
+              style={{
+                padding: "22px 14px",
+                border: "1px dashed var(--line-strong)",
+                borderRadius: "var(--radius-md)",
+                color: "var(--ink-secondary)",
+                fontSize: 14,
+                lineHeight: 1.5,
+              }}
+            >
+              No matching recent events in this audience yet. Try another audience to explore the latest discoveries.
             </div>
-
-            <p className="hero-preview-summary">{summary}</p>
-
-            <div className="hero-preview-meta">
-              {license ? <span><PackageCheck size={15} aria-hidden="true" /> {license}</span> : null}
-              {stars ? <span><Star size={15} fill="currentColor" aria-hidden="true" /> {stars} stars</span> : null}
-              {forks ? <span><GitBranch size={15} aria-hidden="true" /> {forks} forks</span> : null}
-            </div>
-
-            <div className="hero-preview-evidence">
-              <strong>Explore by category</strong>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 11 }}>
-                {discoveryCategories.map((item) => (
-                  <Link
-                    key={item}
-                    href={`/dashboard?source=${encodeURIComponent(item)}`}
-                    style={categoryLinkStyle}
-                  >
-                    {item}<ArrowUpRight size={13} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="hero-preview-footer">
-              <Link href={detailHref} style={actionLinkStyle}>
-                View full profile <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-              <Link href="/dashboard" style={actionLinkStyle}>
-                Open-Source Radar <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
-          </>
-        )}
+          )}
+        </div>
       </aside>
     </div>
   );
