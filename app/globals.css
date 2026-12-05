@@ -6862,3 +6862,24 @@ body::-webkit-scrollbar {
     font-size: clamp(32px, 8.4vw, 40px);
   }
 }
+
+/* Landing discovery: remove the Just Shipped outer panel and hide feed scrollbars. */
+.hero-shipped-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-shipped-list,
+.hero-preview-items {
+  padding-right: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hero-shipped-list::-webkit-scrollbar,
+.hero-preview-items::-webkit-scrollbar {
+  display: none;
+}
