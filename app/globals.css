@@ -6883,3 +6883,14 @@ body::-webkit-scrollbar {
 .hero-preview-items::-webkit-scrollbar {
   display: none;
 }
+
+/* Slightly increase separation between the two landing discovery panels. */
+.hero-broadsheet-grid {
+  gap: 36px;
+}
+
+@media (max-width: 960px) {
+  .hero-broadsheet-grid {
+    gap: 28px;
+  }
+}
