@@ -562,7 +562,6 @@ h3 {
   font-size: 16.5px;
 }
 
-.audience-section,
 .sources-section {
   padding-top: 112px;
 }
@@ -585,47 +584,6 @@ h3 {
   margin: 0;
   color: var(--ink);
   font-size: 16.5px;
-}
-
-.audience-list {
-  display: grid;
-  gap: 12px;
-}
-
-.audience-row {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 28px;
-  padding: 24px 28px;
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-}
-
-.audience-row-title h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  color: var(--ink);
-}
-
-.audience-row-title strong {
-  display: block;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.audience-row p {
-  margin: 0;
-  color: var(--ink);
-  font-size: 16px;
-}
-
-.audience-row-links {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
 }
 
 .text-link {
