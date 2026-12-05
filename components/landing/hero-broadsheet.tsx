@@ -23,6 +23,7 @@ const contentTabs: { id: HeroContentType; label: string }[] = [
   { id: "all", label: "All" },
   { id: "apps", label: "Apps" },
   { id: "repos", label: "Repos" },
+  { id: "news", label: "News" },
 ];
 
 const timeTabs: { id: HeroTimeFilter; label: string }[] = [
