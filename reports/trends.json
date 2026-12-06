@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T10:39:17.407Z",
+  "generated_at": "2026-12-06T10:19:49.925Z",
   "coverage": {
-    "snapshot_days": 3,
+    "snapshot_days": 4,
     "start_date": "2026-12-01",
-    "end_date": "2026-12-05",
+    "end_date": "2026-12-06",
     "retention_days": 90,
-    "repositories_tracked": 308
+    "repositories_tracked": 321
   },
   "minimum_window_days": {
     "7d": 7,
@@ -17,12 +17,17 @@
       "title": "0sec-labs/0security",
       "url": "https://github.com/0sec-labs/0security",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 1724,
           "forks": 245
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1729,
+          "forks": 247
         }
       ],
       "change_7d": null,
@@ -47,7 +52,7 @@
       "title": "1276486/ZERO-X-Bypass-Jailbreak",
       "url": "https://github.com/1276486/zero-x-bypass-jailbreak",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -58,6 +63,11 @@
           "date": "2026-12-05",
           "stars": 256,
           "forks": 49
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 272,
+          "forks": 53
         }
       ],
       "change_7d": null,
@@ -97,7 +107,7 @@
       "title": "54yyyu/zotero-mcp",
       "url": "https://github.com/54yyyu/zotero-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -113,6 +123,11 @@
           "date": "2026-12-05",
           "stars": 6245,
           "forks": 497
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 6277,
+          "forks": 499
         }
       ],
       "change_7d": null,
@@ -182,7 +197,7 @@
       "title": "addyosmani/agent-skills",
       "url": "https://github.com/addyosmani/agent-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -198,6 +213,11 @@
           "date": "2026-12-05",
           "stars": 122765,
           "forks": 12762
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 122948,
+          "forks": 12780
         }
       ],
       "change_7d": null,
@@ -207,7 +227,7 @@
       "title": "aden-hive/hive",
       "url": "https://github.com/aden-hive/hive",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -223,6 +243,11 @@
           "date": "2026-12-05",
           "stars": 11205,
           "forks": 5629
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11205,
+          "forks": 5628
         }
       ],
       "change_7d": null,
@@ -232,7 +257,7 @@
       "title": "adithyan-ak/AgentHound",
       "url": "https://github.com/adithyan-ak/agenthound",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -241,6 +266,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 468,
+          "forks": 86
+        },
+        {
+          "date": "2026-12-06",
           "stars": 468,
           "forks": 86
         }
@@ -252,7 +282,7 @@
       "title": "adversa-ai/secureclaw",
       "url": "https://github.com/adversa-ai/secureclaw",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -261,6 +291,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 349,
+          "forks": 46
+        },
+        {
+          "date": "2026-12-06",
           "stars": 349,
           "forks": 46
         }
@@ -272,7 +307,7 @@
       "title": "affaan-m/ECC",
       "url": "https://github.com/affaan-m/ecc",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -288,6 +323,11 @@
           "date": "2026-12-05",
           "stars": 316776,
           "forks": 46386
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 317326,
+          "forks": 46478
         }
       ],
       "change_7d": null,
@@ -297,7 +337,7 @@
       "title": "Agent-Threat-Rule/agent-threat-rules",
       "url": "https://github.com/agent-threat-rule/agent-threat-rules",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -306,6 +346,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 448,
+          "forks": 72
+        },
+        {
+          "date": "2026-12-06",
           "stars": 448,
           "forks": 72
         }
@@ -317,7 +362,7 @@
       "title": "AgentDeskAI/browser-tools-mcp",
       "url": "https://github.com/agentdeskai/browser-tools-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -333,6 +378,11 @@
           "date": "2026-12-05",
           "stars": 7349,
           "forks": 539
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7349,
+          "forks": 541
         }
       ],
       "change_7d": null,
@@ -342,7 +392,7 @@
       "title": "agentgg-dev/agentgg",
       "url": "https://github.com/agentgg-dev/agentgg",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -353,6 +403,11 @@
           "date": "2026-12-05",
           "stars": 477,
           "forks": 56
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 478,
+          "forks": 56
         }
       ],
       "change_7d": null,
@@ -362,7 +417,7 @@
       "title": "Agents365-ai/drawio-skill",
       "url": "https://github.com/agents365-ai/drawio-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -378,6 +433,11 @@
           "date": "2026-12-05",
           "stars": 11130,
           "forks": 765
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11142,
+          "forks": 764
         }
       ],
       "change_7d": null,
@@ -387,7 +447,7 @@
       "title": "AgentSafeLabs/safelabs-eval",
       "url": "https://github.com/agentsafelabs/safelabs-eval",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -398,6 +458,11 @@
           "date": "2026-12-05",
           "stars": 713,
           "forks": 81
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 711,
+          "forks": 80
         }
       ],
       "change_7d": null,
@@ -407,7 +472,7 @@
       "title": "agentskills/agentskills",
       "url": "https://github.com/agentskills/agentskills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -423,6 +488,11 @@
           "date": "2026-12-05",
           "stars": 27885,
           "forks": 2119
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 27909,
+          "forks": 2124
         }
       ],
       "change_7d": null,
@@ -432,7 +502,7 @@
       "title": "AgriciDaniel/claude-ads",
       "url": "https://github.com/agricidaniel/claude-ads",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -448,6 +518,11 @@
           "date": "2026-12-05",
           "stars": 11548,
           "forks": 1657
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11573,
+          "forks": 1659
         }
       ],
       "change_7d": null,
@@ -457,7 +532,7 @@
       "title": "AI45Lab/OpenART",
       "url": "https://github.com/ai45lab/openart",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -468,6 +543,11 @@
           "date": "2026-12-05",
           "stars": 282,
           "forks": 34
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 283,
+          "forks": 35
         }
       ],
       "change_7d": null,
@@ -492,7 +572,7 @@
       "title": "AISecurityConsortium/AIGoat",
       "url": "https://github.com/aisecurityconsortium/aigoat",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -503,6 +583,11 @@
           "date": "2026-12-05",
           "stars": 570,
           "forks": 154
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 572,
+          "forks": 154
         }
       ],
       "change_7d": null,
@@ -512,7 +597,7 @@
       "title": "alchaincyf/darwin-skill",
       "url": "https://github.com/alchaincyf/darwin-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -528,6 +613,11 @@
           "date": "2026-12-05",
           "stars": 7157,
           "forks": 736
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7161,
+          "forks": 736
         }
       ],
       "change_7d": null,
@@ -537,7 +627,7 @@
       "title": "alchaincyf/huashu-art-motion",
       "url": "https://github.com/alchaincyf/huashu-art-motion",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -553,6 +643,11 @@
           "date": "2026-12-05",
           "stars": 8267,
           "forks": 802
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8320,
+          "forks": 807
         }
       ],
       "change_7d": null,
@@ -562,7 +657,7 @@
       "title": "alchaincyf/huashu-design",
       "url": "https://github.com/alchaincyf/huashu-design",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -578,6 +673,11 @@
           "date": "2026-12-05",
           "stars": 31682,
           "forks": 3329
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 31721,
+          "forks": 3332
         }
       ],
       "change_7d": null,
@@ -587,7 +687,7 @@
       "title": "alchaincyf/nuwa-skill",
       "url": "https://github.com/alchaincyf/nuwa-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -603,6 +703,11 @@
           "date": "2026-12-05",
           "stars": 39786,
           "forks": 5041
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 39846,
+          "forks": 5050
         }
       ],
       "change_7d": null,
@@ -612,7 +717,7 @@
       "title": "alchaincyf/zhangxuefeng-skill",
       "url": "https://github.com/alchaincyf/zhangxuefeng-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -628,6 +733,11 @@
           "date": "2026-12-05",
           "stars": 10872,
           "forks": 2702
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 10876,
+          "forks": 2703
         }
       ],
       "change_7d": null,
@@ -652,7 +762,7 @@
       "title": "alirezarezvani/claude-skills",
       "url": "https://github.com/alirezarezvani/claude-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -668,6 +778,11 @@
           "date": "2026-12-05",
           "stars": 30926,
           "forks": 4255
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 30961,
+          "forks": 4263
         }
       ],
       "change_7d": null,
@@ -677,7 +792,7 @@
       "title": "anbeime/skill",
       "url": "https://github.com/anbeime/skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -693,6 +808,11 @@
           "date": "2026-12-05",
           "stars": 10214,
           "forks": 899
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 10235,
+          "forks": 900
         }
       ],
       "change_7d": null,
@@ -702,7 +822,7 @@
       "title": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -718,6 +838,26 @@
           "date": "2026-12-05",
           "stars": 204544,
           "forks": 23968
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 204921,
+          "forks": 24022
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "antonbabenko/deliberation",
+      "url": "https://github.com/antonbabenko/deliberation",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 192,
+          "forks": 13
         }
       ],
       "change_7d": null,
@@ -727,7 +867,7 @@
       "title": "apify/apify-mcp-server",
       "url": "https://github.com/apify/apify-mcp-server",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -743,6 +883,11 @@
           "date": "2026-12-05",
           "stars": 19350,
           "forks": 514
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 19465,
+          "forks": 516
         }
       ],
       "change_7d": null,
@@ -767,7 +912,7 @@
       "title": "arcjet/arcjet-js",
       "url": "https://github.com/arcjet/arcjet-js",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -778,6 +923,26 @@
           "date": "2026-12-05",
           "stars": 703,
           "forks": 34
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 703,
+          "forks": 34
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "arielshakaramiro/trending-ai-repos",
+      "url": "https://github.com/arielshakaramiro/trending-ai-repos",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 21,
+          "forks": 2
         }
       ],
       "change_7d": null,
@@ -787,7 +952,7 @@
       "title": "atilaahmettaner/tradingmcp",
       "url": "https://github.com/atilaahmettaner/tradingmcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -803,6 +968,11 @@
           "date": "2026-12-05",
           "stars": 5370,
           "forks": 1042
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 5373,
+          "forks": 1043
         }
       ],
       "change_7d": null,
@@ -812,7 +982,7 @@
       "title": "awarexone/Agentic-Bug-Hunter",
       "url": "https://github.com/awarexone/agentic-bug-hunter",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -823,6 +993,26 @@
           "date": "2026-12-05",
           "stars": 6174,
           "forks": 1129
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 6179,
+          "forks": 1129
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "awarexone/AXguard",
+      "url": "https://github.com/awarexone/axguard",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 978,
+          "forks": 130
         }
       ],
       "change_7d": null,
@@ -832,7 +1022,7 @@
       "title": "awslabs/mcp",
       "url": "https://github.com/awslabs/mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -848,6 +1038,11 @@
           "date": "2026-12-05",
           "stars": 9993,
           "forks": 1917
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 9996,
+          "forks": 1922
         }
       ],
       "change_7d": null,
@@ -884,6 +1079,21 @@
       "change_30d": null
     },
     {
+      "title": "BaseDatum/Theuth",
+      "url": "https://github.com/basedatum/theuth",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 1,
+          "forks": 0
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "Bearer/bearer",
       "url": "https://github.com/bearer/bearer",
       "first_observed": "2026-12-01",
@@ -893,6 +1103,21 @@
           "date": "2026-12-01",
           "stars": 2803,
           "forks": 158
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "beetlebugorg/ztk",
+      "url": "https://github.com/beetlebugorg/ztk",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 3,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -932,7 +1157,7 @@
       "title": "bethington/ghidra-mcp",
       "url": "https://github.com/bethington/ghidra-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -948,6 +1173,11 @@
           "date": "2026-12-05",
           "stars": 6442,
           "forks": 417
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 6447,
+          "forks": 418
         }
       ],
       "change_7d": null,
@@ -1002,7 +1232,7 @@
       "title": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1018,6 +1248,11 @@
           "date": "2026-12-05",
           "stars": 77203,
           "forks": 6086
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 77508,
+          "forks": 6117
         }
       ],
       "change_7d": null,
@@ -1087,7 +1322,7 @@
       "title": "browser-use/browser-use",
       "url": "https://github.com/browser-use/browser-use",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1103,6 +1338,11 @@
           "date": "2026-12-05",
           "stars": 122787,
           "forks": 13755
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 122854,
+          "forks": 13765
         }
       ],
       "change_7d": null,
@@ -1112,7 +1352,7 @@
       "title": "BrowserMCP/mcp",
       "url": "https://github.com/browsermcp/mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1128,6 +1368,11 @@
           "date": "2026-12-05",
           "stars": 7453,
           "forks": 615
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7455,
+          "forks": 616
         }
       ],
       "change_7d": null,
@@ -1167,7 +1412,7 @@
       "title": "bytedance/deer-flow",
       "url": "https://github.com/bytedance/deer-flow",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1183,6 +1428,26 @@
           "date": "2026-12-05",
           "stars": 86149,
           "forks": 12172
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 86175,
+          "forks": 12181
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-go",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 39267,
+          "forks": 1879
         }
       ],
       "change_7d": null,
@@ -1207,7 +1472,7 @@
       "title": "ChromeDevTools/chrome-devtools-mcp",
       "url": "https://github.com/chromedevtools/chrome-devtools-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1223,6 +1488,11 @@
           "date": "2026-12-05",
           "stars": 60763,
           "forks": 4956
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 61143,
+          "forks": 5055
         }
       ],
       "change_7d": null,
@@ -1247,7 +1517,7 @@
       "title": "citrolabs/ego-lite",
       "url": "https://github.com/citrolabs/ego-lite",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1263,6 +1533,11 @@
           "date": "2026-12-05",
           "stars": 26342,
           "forks": 1483
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 26434,
+          "forks": 1488
         }
       ],
       "change_7d": null,
@@ -1302,7 +1577,7 @@
       "title": "ComposioHQ/awesome-claude-skills",
       "url": "https://github.com/composiohq/awesome-claude-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1318,6 +1593,11 @@
           "date": "2026-12-05",
           "stars": 81033,
           "forks": 10062
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 81095,
+          "forks": 10092
         }
       ],
       "change_7d": null,
@@ -1327,7 +1607,7 @@
       "title": "ComposioHQ/composio",
       "url": "https://github.com/composiohq/composio",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1342,6 +1622,11 @@
         {
           "date": "2026-12-05",
           "stars": 31438,
+          "forks": 5019
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 31459,
           "forks": 5019
         }
       ],
@@ -1382,7 +1667,7 @@
       "title": "coreyhaines31/marketingskills",
       "url": "https://github.com/coreyhaines31/marketingskills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1398,6 +1683,11 @@
           "date": "2026-12-05",
           "stars": 64455,
           "forks": 9534
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 64643,
+          "forks": 9571
         }
       ],
       "change_7d": null,
@@ -1407,7 +1697,7 @@
       "title": "crewAIInc/crewAI",
       "url": "https://github.com/crewaiinc/crewai",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1423,6 +1713,11 @@
           "date": "2026-12-05",
           "stars": 61527,
           "forks": 9388
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 61558,
+          "forks": 9402
         }
       ],
       "change_7d": null,
@@ -1447,7 +1742,7 @@
       "title": "cyberark/FuzzyAI",
       "url": "https://github.com/cyberark/fuzzyai",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -1457,6 +1752,11 @@
         {
           "date": "2026-12-05",
           "stars": 1620,
+          "forks": 223
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1622,
           "forks": 223
         }
       ],
@@ -1497,7 +1797,7 @@
       "title": "CyberSunil/LLMVault",
       "url": "https://github.com/cybersunil/llmvault",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -1507,6 +1807,11 @@
         {
           "date": "2026-12-05",
           "stars": 374,
+          "forks": 98
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 375,
           "forks": 98
         }
       ],
@@ -1562,7 +1867,7 @@
       "title": "Cygnux-Labs/Tracekit",
       "url": "https://github.com/cygnux-labs/tracekit",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -1573,6 +1878,11 @@
           "date": "2026-12-05",
           "stars": 1020,
           "forks": 166
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1018,
+          "forks": 169
         }
       ],
       "change_7d": null,
@@ -1582,7 +1892,7 @@
       "title": "czlonkowski/n8n-mcp",
       "url": "https://github.com/czlonkowski/n8n-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1598,6 +1908,26 @@
           "date": "2026-12-05",
           "stars": 23344,
           "forks": 3678
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 23353,
+          "forks": 3679
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "DavidSiegl/readers-digest-opstoil-bot",
+      "url": "https://github.com/davidsiegl/readers-digest-opstoil-bot",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 1,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -1607,7 +1937,7 @@
       "title": "davila7/claude-code-templates",
       "url": "https://github.com/davila7/claude-code-templates",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1623,6 +1953,11 @@
           "date": "2026-12-05",
           "stars": 34804,
           "forks": 4261
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 34837,
+          "forks": 4275
         }
       ],
       "change_7d": null,
@@ -1632,7 +1967,7 @@
       "title": "deadbits/vigil-llm",
       "url": "https://github.com/deadbits/vigil-llm",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -1641,6 +1976,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 511,
+          "forks": 58
+        },
+        {
+          "date": "2026-12-06",
           "stars": 511,
           "forks": 58
         }
@@ -1652,7 +1992,7 @@
       "title": "deepset-ai/haystack",
       "url": "https://github.com/deepset-ai/haystack",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1668,6 +2008,11 @@
           "date": "2026-12-05",
           "stars": 27166,
           "forks": 3541
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 27174,
+          "forks": 3544
         }
       ],
       "change_7d": null,
@@ -1677,7 +2022,7 @@
       "title": "DeusData/codebase-memory-mcp",
       "url": "https://github.com/deusdata/codebase-memory-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1693,6 +2038,11 @@
           "date": "2026-12-05",
           "stars": 49621,
           "forks": 4171
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 49682,
+          "forks": 4177
         }
       ],
       "change_7d": null,
@@ -1702,7 +2052,7 @@
       "title": "Devin-AXIS/iPolloWork",
       "url": "https://github.com/devin-axis/ipollowork",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1718,6 +2068,11 @@
           "date": "2026-12-05",
           "stars": 7567,
           "forks": 1135
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7577,
+          "forks": 1136
         }
       ],
       "change_7d": null,
@@ -1727,10 +2082,15 @@
       "title": "dhaulagani/awesome-free-ai-apis",
       "url": "https://github.com/dhaulagani/awesome-free-ai-apis",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
+          "stars": 3,
+          "forks": 0
+        },
+        {
+          "date": "2026-12-06",
           "stars": 3,
           "forks": 0
         }
@@ -1757,7 +2117,7 @@
       "title": "Donchitos/Claude-Code-Game-Studios",
       "url": "https://github.com/donchitos/claude-code-game-studios",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1773,6 +2133,26 @@
           "date": "2026-12-05",
           "stars": 42121,
           "forks": 5527
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 42249,
+          "forks": 5546
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "dynatrace-oss/dynatrace-ai-agent-instrumentation-examples",
+      "url": "https://github.com/dynatrace-oss/dynatrace-ai-agent-instrumentation-examples",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 92,
+          "forks": 23
         }
       ],
       "change_7d": null,
@@ -1782,7 +2162,7 @@
       "title": "edwinkys/phantasm",
       "url": "https://github.com/edwinkys/phantasm",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -1791,6 +2171,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 198,
+          "forks": 9
+        },
+        {
+          "date": "2026-12-06",
           "stars": 198,
           "forks": 9
         }
@@ -1802,7 +2187,7 @@
       "title": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1818,6 +2203,11 @@
           "date": "2026-12-05",
           "stars": 62859,
           "forks": 3782
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 63102,
+          "forks": 3802
         }
       ],
       "change_7d": null,
@@ -1857,7 +2247,7 @@
       "title": "exa-labs/exa-mcp-server",
       "url": "https://github.com/exa-labs/exa-mcp-server",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1873,6 +2263,26 @@
           "date": "2026-12-05",
           "stars": 5299,
           "forks": 417
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 5301,
+          "forks": 418
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+      "url": "https://github.com/explosivecoderflome/ai-novel-writing-assistant",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 3632,
+          "forks": 683
         }
       ],
       "change_7d": null,
@@ -1882,7 +2292,7 @@
       "title": "f/prompts.chat",
       "url": "https://github.com/f/prompts.chat",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1898,6 +2308,11 @@
           "date": "2026-12-05",
           "stars": 179300,
           "forks": 22796
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 179344,
+          "forks": 22799
         }
       ],
       "change_7d": null,
@@ -1922,7 +2337,7 @@
       "title": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1938,6 +2353,11 @@
           "date": "2026-12-05",
           "stars": 216982,
           "forks": 11631
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 217379,
+          "forks": 11652
         }
       ],
       "change_7d": null,
@@ -1947,7 +2367,7 @@
       "title": "firecrawl/firecrawl-mcp-server",
       "url": "https://github.com/firecrawl/firecrawl-mcp-server",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -1963,6 +2383,11 @@
           "date": "2026-12-05",
           "stars": 7995,
           "forks": 955
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7999,
+          "forks": 957
         }
       ],
       "change_7d": null,
@@ -1987,7 +2412,7 @@
       "title": "gamedev-skills/awesome-gamedev-agent-skills",
       "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2003,6 +2428,11 @@
           "date": "2026-12-05",
           "stars": 13413,
           "forks": 1420
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 13591,
+          "forks": 1435
         }
       ],
       "change_7d": null,
@@ -2012,7 +2442,7 @@
       "title": "Gentleman-Programming/gentle-ai",
       "url": "https://github.com/gentleman-programming/gentle-ai",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2028,6 +2458,11 @@
           "date": "2026-12-05",
           "stars": 9767,
           "forks": 919
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 9786,
+          "forks": 919
         }
       ],
       "change_7d": null,
@@ -2037,7 +2472,7 @@
       "title": "getagentseal/agentseal",
       "url": "https://github.com/getagentseal/agentseal",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -2046,6 +2481,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 390,
+          "forks": 66
+        },
+        {
+          "date": "2026-12-06",
           "stars": 390,
           "forks": 66
         }
@@ -2057,7 +2497,7 @@
       "title": "getsentry/MobileBuildMCP",
       "url": "https://github.com/getsentry/mobilebuildmcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2073,6 +2513,11 @@
           "date": "2026-12-05",
           "stars": 6627,
           "forks": 331
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 6630,
+          "forks": 331
         }
       ],
       "change_7d": null,
@@ -2082,7 +2527,7 @@
       "title": "Giskard-AI/giskard-oss",
       "url": "https://github.com/giskard-ai/giskard-oss",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -2093,6 +2538,11 @@
           "date": "2026-12-05",
           "stars": 5990,
           "forks": 590
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 5991,
+          "forks": 591
         }
       ],
       "change_7d": null,
@@ -2102,7 +2552,7 @@
       "title": "github/awesome-copilot",
       "url": "https://github.com/github/awesome-copilot",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2118,6 +2568,11 @@
           "date": "2026-12-05",
           "stars": 41845,
           "forks": 5503
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 41869,
+          "forks": 5507
         }
       ],
       "change_7d": null,
@@ -2127,7 +2582,7 @@
       "title": "github/github-mcp-server",
       "url": "https://github.com/github/github-mcp-server",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2143,6 +2598,11 @@
           "date": "2026-12-05",
           "stars": 34988,
           "forks": 5474
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 35011,
+          "forks": 5486
         }
       ],
       "change_7d": null,
@@ -2152,7 +2612,7 @@
       "title": "google-deepmind/robotics-antigravity-plugin",
       "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2168,6 +2628,11 @@
           "date": "2026-12-05",
           "stars": 518,
           "forks": 49
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 522,
+          "forks": 49
         }
       ],
       "change_7d": null,
@@ -2177,7 +2642,7 @@
       "title": "Graphify-Labs/graphify",
       "url": "https://github.com/graphify-labs/graphify",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2193,6 +2658,11 @@
           "date": "2026-12-05",
           "stars": 157240,
           "forks": 15122
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 157555,
+          "forks": 15165
         }
       ],
       "change_7d": null,
@@ -2202,7 +2672,7 @@
       "title": "guardana/guardana",
       "url": "https://github.com/guardana/guardana",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -2211,6 +2681,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 232,
+          "forks": 22
+        },
+        {
+          "date": "2026-12-06",
           "stars": 232,
           "forks": 22
         }
@@ -2222,7 +2697,7 @@
       "title": "gy15901580825/Argus",
       "url": "https://github.com/gy15901580825/argus",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -2231,6 +2706,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 221,
+          "forks": 36
+        },
+        {
+          "date": "2026-12-06",
           "stars": 221,
           "forks": 36
         }
@@ -2287,7 +2767,7 @@
       "title": "HeadyZhang/agent-audit",
       "url": "https://github.com/headyzhang/agent-audit",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -2296,6 +2776,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 252,
+          "forks": 31
+        },
+        {
+          "date": "2026-12-06",
           "stars": 252,
           "forks": 31
         }
@@ -2337,7 +2822,7 @@
       "title": "hesreallyhim/awesome-claude-code",
       "url": "https://github.com/hesreallyhim/awesome-claude-code",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2352,6 +2837,11 @@
         {
           "date": "2026-12-05",
           "stars": 59410,
+          "forks": 5052
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 59472,
           "forks": 5052
         }
       ],
@@ -2387,7 +2877,7 @@
       "title": "htdt/godogen",
       "url": "https://github.com/htdt/godogen",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2403,6 +2893,11 @@
           "date": "2026-12-05",
           "stars": 7528,
           "forks": 691
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7554,
+          "forks": 693
         }
       ],
       "change_7d": null,
@@ -2412,7 +2907,7 @@
       "title": "huggingface/transformers",
       "url": "https://github.com/huggingface/transformers",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -2423,6 +2918,11 @@
           "date": "2026-12-05",
           "stars": 169640,
           "forks": 35400
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 169674,
+          "forks": 35413
         }
       ],
       "change_7d": null,
@@ -2477,7 +2977,7 @@
       "title": "internet-court/internet-court-skill",
       "url": "https://github.com/internet-court/internet-court-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2493,6 +2993,11 @@
           "date": "2026-12-05",
           "stars": 7244,
           "forks": 132
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7247,
+          "forks": 132
         }
       ],
       "change_7d": null,
@@ -2502,7 +3007,7 @@
       "title": "irinabuht12-oss/google-ads-meta-ads-mcp",
       "url": "https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2518,6 +3023,11 @@
           "date": "2026-12-05",
           "stars": 8779,
           "forks": 372
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8915,
+          "forks": 374
         }
       ],
       "change_7d": null,
@@ -2547,7 +3057,7 @@
       "title": "IvanMurzak/Unity-MCP",
       "url": "https://github.com/ivanmurzak/unity-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2563,6 +3073,11 @@
           "date": "2026-12-05",
           "stars": 4788,
           "forks": 427
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 4794,
+          "forks": 427
         }
       ],
       "change_7d": null,
@@ -2572,7 +3087,7 @@
       "title": "Jakeschincariol/replica-skill",
       "url": "https://github.com/jakeschincariol/replica-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2588,6 +3103,11 @@
           "date": "2026-12-05",
           "stars": 11578,
           "forks": 2113
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11648,
+          "forks": 2127
         }
       ],
       "change_7d": null,
@@ -2612,7 +3132,7 @@
       "title": "JimLiu/baoyu-skills",
       "url": "https://github.com/jimliu/baoyu-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2628,6 +3148,11 @@
           "date": "2026-12-05",
           "stars": 28230,
           "forks": 3054
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 28245,
+          "forks": 3058
         }
       ],
       "change_7d": null,
@@ -2637,7 +3162,7 @@
       "title": "jnMetaCode/superpowers-zh",
       "url": "https://github.com/jnmetacode/superpowers-zh",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2652,6 +3177,11 @@
         {
           "date": "2026-12-05",
           "stars": 8673,
+          "forks": 804
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8676,
           "forks": 804
         }
       ],
@@ -2692,7 +3222,7 @@
       "title": "K-Dense-AI/scientific-agent-skills",
       "url": "https://github.com/k-dense-ai/scientific-agent-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2708,6 +3238,11 @@
           "date": "2026-12-05",
           "stars": 59615,
           "forks": 5196
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 59710,
+          "forks": 5209
         }
       ],
       "change_7d": null,
@@ -2717,7 +3252,7 @@
       "title": "kaankiziltug/logo-design-skill",
       "url": "https://github.com/kaankiziltug/logo-design-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2733,6 +3268,11 @@
           "date": "2026-12-05",
           "stars": 8549,
           "forks": 661
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8602,
+          "forks": 666
         }
       ],
       "change_7d": null,
@@ -2772,7 +3312,7 @@
       "title": "kajisho5/ffmpeg-skill",
       "url": "https://github.com/kajisho5/ffmpeg-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2788,6 +3328,11 @@
           "date": "2026-12-05",
           "stars": 14376,
           "forks": 1122
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 14599,
+          "forks": 1134
         }
       ],
       "change_7d": null,
@@ -2797,7 +3342,7 @@
       "title": "kaomei/stickman-video-director",
       "url": "https://github.com/kaomei/stickman-video-director",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2813,6 +3358,11 @@
           "date": "2026-12-05",
           "stars": 9975,
           "forks": 1689
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 10117,
+          "forks": 1717
         }
       ],
       "change_7d": null,
@@ -2837,7 +3387,7 @@
       "title": "kestra-io/kestra",
       "url": "https://github.com/kestra-io/kestra",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2853,6 +3403,11 @@
           "date": "2026-12-05",
           "stars": 30456,
           "forks": 3576
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 30467,
+          "forks": 3579
         }
       ],
       "change_7d": null,
@@ -2877,7 +3432,7 @@
       "title": "KKKKhazix/khazix-skills",
       "url": "https://github.com/kkkkhazix/khazix-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2893,6 +3448,26 @@
           "date": "2026-12-05",
           "stars": 22804,
           "forks": 2394
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 22822,
+          "forks": 2394
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "kortix-ai/CompanyOS",
+      "url": "https://github.com/kortix-ai/companyos",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 20864,
+          "forks": 3484
         }
       ],
       "change_7d": null,
@@ -2962,7 +3537,7 @@
       "title": "langchain-ai/langchain",
       "url": "https://github.com/langchain-ai/langchain",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -2978,6 +3553,26 @@
           "date": "2026-12-05",
           "stars": 150407,
           "forks": 25236
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 150442,
+          "forks": 25241
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "langgenius/dify",
+      "url": "https://github.com/langgenius/dify",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 162499,
+          "forks": 25671
         }
       ],
       "change_7d": null,
@@ -3002,7 +3597,7 @@
       "title": "larashero3-dotcom/lieflat-charts",
       "url": "https://github.com/larashero3-dotcom/lieflat-charts",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3018,6 +3613,11 @@
           "date": "2026-12-05",
           "stars": 7077,
           "forks": 423
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7080,
+          "forks": 424
         }
       ],
       "change_7d": null,
@@ -3027,7 +3627,7 @@
       "title": "Leonxlnx/taste-skill",
       "url": "https://github.com/leonxlnx/taste-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3043,6 +3643,11 @@
           "date": "2026-12-05",
           "stars": 125761,
           "forks": 8519
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 126170,
+          "forks": 8565
         }
       ],
       "change_7d": null,
@@ -3052,7 +3657,7 @@
       "title": "LibreChat-AI/LibreChat",
       "url": "https://github.com/librechat-ai/librechat",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3063,6 +3668,11 @@
           "date": "2026-12-05",
           "stars": 47853,
           "forks": 9872
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 47876,
+          "forks": 9877
         }
       ],
       "change_7d": null,
@@ -3072,7 +3682,7 @@
       "title": "liu00222/Open-Prompt-Injection",
       "url": "https://github.com/liu00222/open-prompt-injection",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3081,6 +3691,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 521,
+          "forks": 85
+        },
+        {
+          "date": "2026-12-06",
           "stars": 521,
           "forks": 85
         }
@@ -3092,7 +3707,7 @@
       "title": "LLAMATOR-Core/llamator",
       "url": "https://github.com/llamator-core/llamator",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3101,6 +3716,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 231,
+          "forks": 25
+        },
+        {
+          "date": "2026-12-06",
           "stars": 231,
           "forks": 25
         }
@@ -3112,7 +3732,7 @@
       "title": "LLMSecurity/awesome-agent-skills-security",
       "url": "https://github.com/llmsecurity/awesome-agent-skills-security",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3122,6 +3742,11 @@
         {
           "date": "2026-12-05",
           "stars": 301,
+          "forks": 154
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 302,
           "forks": 154
         }
       ],
@@ -3174,10 +3799,25 @@
       "change_30d": null
     },
     {
+      "title": "marmikshah/atelier",
+      "url": "https://github.com/marmikshah/atelier",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 52,
+          "forks": 4
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "mcp-use/mcp-use",
       "url": "https://github.com/mcp-use/mcp-use",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3193,6 +3833,11 @@
           "date": "2026-12-05",
           "stars": 11051,
           "forks": 1570
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11053,
+          "forks": 1571
         }
       ],
       "change_7d": null,
@@ -3202,7 +3847,7 @@
       "title": "mem0ai/mem0",
       "url": "https://github.com/mem0ai/mem0",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3218,6 +3863,11 @@
           "date": "2026-12-05",
           "stars": 70081,
           "forks": 8362
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 70113,
+          "forks": 8369
         }
       ],
       "change_7d": null,
@@ -3242,7 +3892,7 @@
       "title": "microsoft/mcp-for-beginners",
       "url": "https://github.com/microsoft/mcp-for-beginners",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3258,6 +3908,11 @@
           "date": "2026-12-05",
           "stars": 17802,
           "forks": 5726
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 17806,
+          "forks": 5724
         }
       ],
       "change_7d": null,
@@ -3267,7 +3922,7 @@
       "title": "microsoft/SkillOpt",
       "url": "https://github.com/microsoft/skillopt",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3283,6 +3938,11 @@
           "date": "2026-12-05",
           "stars": 19587,
           "forks": 1868
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 19616,
+          "forks": 1871
         }
       ],
       "change_7d": null,
@@ -3292,7 +3952,7 @@
       "title": "Minglink/dsh-jailbreak-workflow",
       "url": "https://github.com/minglink/dsh-jailbreak-workflow",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3303,6 +3963,11 @@
           "date": "2026-12-05",
           "stars": 1360,
           "forks": 419
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1490,
+          "forks": 454
         }
       ],
       "change_7d": null,
@@ -3312,7 +3977,7 @@
       "title": "Minglink/dsh-workflows",
       "url": "https://github.com/minglink/dsh-workflows",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3323,6 +3988,11 @@
           "date": "2026-12-05",
           "stars": 325,
           "forks": 138
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 326,
+          "forks": 139
         }
       ],
       "change_7d": null,
@@ -3332,7 +4002,7 @@
       "title": "mobile-next/mobile-mcp",
       "url": "https://github.com/mobile-next/mobile-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3348,6 +4018,11 @@
           "date": "2026-12-05",
           "stars": 11125,
           "forks": 993
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11144,
+          "forks": 994
         }
       ],
       "change_7d": null,
@@ -3372,7 +4047,7 @@
       "title": "modelcontextprotocol/csharp-sdk",
       "url": "https://github.com/modelcontextprotocol/csharp-sdk",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3388,6 +4063,11 @@
           "date": "2026-12-05",
           "stars": 4672,
           "forks": 869
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 4677,
+          "forks": 868
         }
       ],
       "change_7d": null,
@@ -3397,7 +4077,7 @@
       "title": "modelcontextprotocol/python-sdk",
       "url": "https://github.com/modelcontextprotocol/python-sdk",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3413,6 +4093,11 @@
           "date": "2026-12-05",
           "stars": 25064,
           "forks": 4205
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 25073,
+          "forks": 4211
         }
       ],
       "change_7d": null,
@@ -3422,7 +4107,7 @@
       "title": "modelcontextprotocol/typescript-sdk",
       "url": "https://github.com/modelcontextprotocol/typescript-sdk",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3438,6 +4123,11 @@
           "date": "2026-12-05",
           "stars": 13869,
           "forks": 2470
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 13875,
+          "forks": 2478
         }
       ],
       "change_7d": null,
@@ -3462,7 +4152,7 @@
       "title": "morluto/rea",
       "url": "https://github.com/morluto/rea",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3478,6 +4168,11 @@
           "date": "2026-12-05",
           "stars": 489958,
           "forks": 118395
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 490845,
+          "forks": 118532
         }
       ],
       "change_7d": null,
@@ -3502,7 +4197,7 @@
       "title": "mrexodia/ida-pro-mcp",
       "url": "https://github.com/mrexodia/ida-pro-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3518,6 +4213,11 @@
           "date": "2026-12-05",
           "stars": 13692,
           "forks": 1693
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 13701,
+          "forks": 1697
         }
       ],
       "change_7d": null,
@@ -3542,7 +4242,7 @@
       "title": "msoedov/agentic_security",
       "url": "https://github.com/msoedov/agentic_security",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3553,6 +4253,11 @@
           "date": "2026-12-05",
           "stars": 2063,
           "forks": 329
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 2063,
+          "forks": 330
         }
       ],
       "change_7d": null,
@@ -3562,7 +4267,7 @@
       "title": "mukul975/Anthropic-Cybersecurity-Skills",
       "url": "https://github.com/mukul975/anthropic-cybersecurity-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3578,6 +4283,11 @@
           "date": "2026-12-05",
           "stars": 37173,
           "forks": 4561
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 37210,
+          "forks": 4569
         }
       ],
       "change_7d": null,
@@ -3587,7 +4297,7 @@
       "title": "mvanhorn/last30days-skill",
       "url": "https://github.com/mvanhorn/last30days-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3603,6 +4313,11 @@
           "date": "2026-12-05",
           "stars": 80850,
           "forks": 7512
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 81210,
+          "forks": 7544
         }
       ],
       "change_7d": null,
@@ -3612,7 +4327,7 @@
       "title": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3628,6 +4343,11 @@
           "date": "2026-12-05",
           "stars": 213152,
           "forks": 61755
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 213247,
+          "forks": 61758
         }
       ],
       "change_7d": null,
@@ -3637,7 +4357,7 @@
       "title": "nanocoai/nanoclaw",
       "url": "https://github.com/nanocoai/nanoclaw",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3653,6 +4373,11 @@
           "date": "2026-12-05",
           "stars": 31215,
           "forks": 12591
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 31215,
+          "forks": 12586
         }
       ],
       "change_7d": null,
@@ -3707,7 +4432,7 @@
       "title": "ningzimu/codex-ppt-skill",
       "url": "https://github.com/ningzimu/codex-ppt-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3723,6 +4448,11 @@
           "date": "2026-12-05",
           "stars": 8387,
           "forks": 398
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8401,
+          "forks": 399
         }
       ],
       "change_7d": null,
@@ -3732,7 +4462,7 @@
       "title": "NirDiamant/GenAI_Agents",
       "url": "https://github.com/nirdiamant/genai_agents",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3748,6 +4478,11 @@
           "date": "2026-12-05",
           "stars": 25213,
           "forks": 4218
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 25221,
+          "forks": 4221
         }
       ],
       "change_7d": null,
@@ -3757,7 +4492,7 @@
       "title": "nolabs-ai/nono",
       "url": "https://github.com/nolabs-ai/nono",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3768,6 +4503,11 @@
           "date": "2026-12-05",
           "stars": 5227,
           "forks": 351
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 5242,
+          "forks": 351
         }
       ],
       "change_7d": null,
@@ -3777,7 +4517,7 @@
       "title": "NousResearch/hermes-agent",
       "url": "https://github.com/nousresearch/hermes-agent",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3793,6 +4533,11 @@
           "date": "2026-12-05",
           "stars": 268438,
           "forks": 61167
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 268650,
+          "forks": 61239
         }
       ],
       "change_7d": null,
@@ -3832,7 +4577,7 @@
       "title": "NVIDIA-NeMo/Guardrails",
       "url": "https://github.com/nvidia-nemo/guardrails",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3843,6 +4588,11 @@
           "date": "2026-12-05",
           "stars": 7638,
           "forks": 930
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7646,
+          "forks": 932
         }
       ],
       "change_7d": null,
@@ -3852,7 +4602,7 @@
       "title": "NVIDIA/SkillSpector",
       "url": "https://github.com/nvidia/skillspector",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3868,6 +4618,11 @@
           "date": "2026-12-05",
           "stars": 28817,
           "forks": 2610
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 28916,
+          "forks": 2619
         }
       ],
       "change_7d": null,
@@ -3877,7 +4632,7 @@
       "title": "obielin/skillshield",
       "url": "https://github.com/obielin/skillshield",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3888,6 +4643,11 @@
           "date": "2026-12-05",
           "stars": 298,
           "forks": 270
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 308,
+          "forks": 279
         }
       ],
       "change_7d": null,
@@ -3937,7 +4697,7 @@
       "title": "Oldcircle/geo-sleuth",
       "url": "https://github.com/oldcircle/geo-sleuth",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -3953,6 +4713,11 @@
           "date": "2026-12-05",
           "stars": 8197,
           "forks": 979
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8233,
+          "forks": 985
         }
       ],
       "change_7d": null,
@@ -3962,12 +4727,17 @@
       "title": "ollama/ollama",
       "url": "https://github.com/ollama/ollama",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 189180,
           "forks": 19409
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 189309,
+          "forks": 19432
         }
       ],
       "change_7d": null,
@@ -3977,7 +4747,7 @@
       "title": "onehumanbeing/esp32-iphone-agent",
       "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -3988,6 +4758,11 @@
           "date": "2026-12-05",
           "stars": 5891,
           "forks": 807
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 5911,
+          "forks": 810
         }
       ],
       "change_7d": null,
@@ -4027,7 +4802,7 @@
       "title": "OpenByteInc/QuantDinger",
       "url": "https://github.com/openbyteinc/quantdinger",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4043,6 +4818,11 @@
           "date": "2026-12-05",
           "stars": 14216,
           "forks": 2909
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 14241,
+          "forks": 2911
         }
       ],
       "change_7d": null,
@@ -4052,7 +4832,7 @@
       "title": "openclaw/openclaw",
       "url": "https://github.com/openclaw/openclaw",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4068,6 +4848,11 @@
           "date": "2026-12-05",
           "stars": 395664,
           "forks": 83081
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 395722,
+          "forks": 83102
         }
       ],
       "change_7d": null,
@@ -4077,7 +4862,7 @@
       "title": "opensetlabs/openset-llm",
       "url": "https://github.com/opensetlabs/openset-llm",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4093,6 +4878,11 @@
           "date": "2026-12-05",
           "stars": 3456,
           "forks": 378
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 3504,
+          "forks": 392
         }
       ],
       "change_7d": null,
@@ -4102,7 +4892,7 @@
       "title": "oraios/serena",
       "url": "https://github.com/oraios/serena",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4118,6 +4908,11 @@
           "date": "2026-12-05",
           "stars": 31979,
           "forks": 2193
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 31995,
+          "forks": 2196
         }
       ],
       "change_7d": null,
@@ -4127,7 +4922,7 @@
       "title": "osaurus-ai/osaurus",
       "url": "https://github.com/osaurus-ai/osaurus",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4143,6 +4938,11 @@
           "date": "2026-12-05",
           "stars": 8256,
           "forks": 501
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8267,
+          "forks": 503
         }
       ],
       "change_7d": null,
@@ -4212,7 +5012,7 @@
       "title": "OWASP/www-project-agent-memory-guard",
       "url": "https://github.com/owasp/www-project-agent-memory-guard",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4221,6 +5021,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 214,
+          "forks": 64
+        },
+        {
+          "date": "2026-12-06",
           "stars": 214,
           "forks": 64
         }
@@ -4232,7 +5037,7 @@
       "title": "OWASP/www-project-top-10-for-large-language-model-applications",
       "url": "https://github.com/owasp/www-project-top-10-for-large-language-model-applications",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4243,6 +5048,11 @@
           "date": "2026-12-05",
           "stars": 1522,
           "forks": 382
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1522,
+          "forks": 383
         }
       ],
       "change_7d": null,
@@ -4252,7 +5062,7 @@
       "title": "Pantheon-Security/medusa",
       "url": "https://github.com/pantheon-security/medusa",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4268,6 +5078,11 @@
           "date": "2026-12-05",
           "stars": 1029,
           "forks": 158
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1029,
+          "forks": 158
         }
       ],
       "change_7d": null,
@@ -4277,7 +5092,7 @@
       "title": "patch-gg/pixelfx",
       "url": "https://github.com/patch-gg/pixelfx",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4293,6 +5108,11 @@
           "date": "2026-12-05",
           "stars": 11274,
           "forks": 1401
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11452,
+          "forks": 1433
         }
       ],
       "change_7d": null,
@@ -4302,7 +5122,7 @@
       "title": "pazo01/awesome-cyber-ai-arsenal",
       "url": "https://github.com/pazo01/awesome-cyber-ai-arsenal",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4311,6 +5131,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 191,
+          "forks": 65
+        },
+        {
+          "date": "2026-12-06",
           "stars": 191,
           "forks": 65
         }
@@ -4322,11 +5147,16 @@
       "title": "phil-haderer/pxc",
       "url": "https://github.com/phil-haderer/pxc",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 255,
+          "forks": 20
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 258,
           "forks": 20
         }
       ],
@@ -4337,7 +5167,7 @@
       "title": "phuryn/pm-skills",
       "url": "https://github.com/phuryn/pm-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4353,6 +5183,11 @@
           "date": "2026-12-05",
           "stars": 28540,
           "forks": 2920
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 28558,
+          "forks": 2924
         }
       ],
       "change_7d": null,
@@ -4362,12 +5197,17 @@
       "title": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 89829,
           "forks": 15494
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 90605,
+          "forks": 15623
         }
       ],
       "change_7d": null,
@@ -4377,7 +5217,7 @@
       "title": "pipelab-org/pipelock",
       "url": "https://github.com/pipelab-org/pipelock",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4387,6 +5227,11 @@
         {
           "date": "2026-12-05",
           "stars": 1038,
+          "forks": 117
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1040,
           "forks": 117
         }
       ],
@@ -4427,7 +5272,7 @@
       "title": "PrismorSec/prismor",
       "url": "https://github.com/prismorsec/prismor",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4437,6 +5282,11 @@
         {
           "date": "2026-12-05",
           "stars": 887,
+          "forks": 129
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 884,
           "forks": 129
         }
       ],
@@ -4492,7 +5342,7 @@
       "title": "protectai/llm-guard",
       "url": "https://github.com/protectai/llm-guard",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4502,6 +5352,11 @@
         {
           "date": "2026-12-05",
           "stars": 3223,
+          "forks": 479
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 3225,
           "forks": 479
         }
       ],
@@ -4602,7 +5457,7 @@
       "title": "refly-ai/refly",
       "url": "https://github.com/refly-ai/refly",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4618,6 +5473,11 @@
           "date": "2026-12-05",
           "stars": 7574,
           "forks": 731
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7574,
+          "forks": 731
         }
       ],
       "change_7d": null,
@@ -4627,7 +5487,7 @@
       "title": "RiccardoBiosas/awesome-MLSecOps",
       "url": "https://github.com/riccardobiosas/awesome-mlsecops",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4638,6 +5498,11 @@
           "date": "2026-12-05",
           "stars": 499,
           "forks": 146
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 499,
+          "forks": 147
         }
       ],
       "change_7d": null,
@@ -4677,7 +5542,7 @@
       "title": "rocketride-org/rocketride-server",
       "url": "https://github.com/rocketride-org/rocketride-server",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4693,6 +5558,11 @@
           "date": "2026-12-05",
           "stars": 19929,
           "forks": 8610
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 19920,
+          "forks": 8610
         }
       ],
       "change_7d": null,
@@ -4702,7 +5572,7 @@
       "title": "ruvnet/ruflo",
       "url": "https://github.com/ruvnet/ruflo",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4718,6 +5588,11 @@
           "date": "2026-12-05",
           "stars": 82882,
           "forks": 9778
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 82919,
+          "forks": 9778
         }
       ],
       "change_7d": null,
@@ -4727,12 +5602,17 @@
       "title": "Ryze-AI-Adgent/marketing-engineering-skills",
       "url": "https://github.com/ryze-ai-adgent/marketing-engineering-skills",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 8980,
           "forks": 604
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 9128,
+          "forks": 607
         }
       ],
       "change_7d": null,
@@ -4742,12 +5622,17 @@
       "title": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
       "url": "https://github.com/ryze-ai-adgent/open-seo-mcp-claude-skills",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 11367,
           "forks": 414
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 11572,
+          "forks": 415
         }
       ],
       "change_7d": null,
@@ -4812,10 +5697,15 @@
       "title": "samvallad33/vestige",
       "url": "https://github.com/samvallad33/vestige",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
+          "stars": 665,
+          "forks": 73
+        },
+        {
+          "date": "2026-12-06",
           "stars": 665,
           "forks": 73
         }
@@ -4857,7 +5747,7 @@
       "title": "ScrapeCreators/social-media-research-skills",
       "url": "https://github.com/scrapecreators/social-media-research-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4873,6 +5763,11 @@
           "date": "2026-12-05",
           "stars": 8845,
           "forks": 360
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8897,
+          "forks": 361
         }
       ],
       "change_7d": null,
@@ -4882,7 +5777,7 @@
       "title": "secfoo-com/secfoo",
       "url": "https://github.com/secfoo-com/secfoo",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4898,6 +5793,11 @@
           "date": "2026-12-05",
           "stars": 1086,
           "forks": 498
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1088,
+          "forks": 500
         }
       ],
       "change_7d": null,
@@ -4907,7 +5807,7 @@
       "title": "secureagentics/Adrian-OSS",
       "url": "https://github.com/secureagentics/adrian-oss",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4916,6 +5816,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 603,
+          "forks": 99
+        },
+        {
+          "date": "2026-12-06",
           "stars": 603,
           "forks": 99
         }
@@ -4942,7 +5847,7 @@
       "title": "seojoonkim/prompt-guard",
       "url": "https://github.com/seojoonkim/prompt-guard",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4951,6 +5856,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 181,
+          "forks": 32
+        },
+        {
+          "date": "2026-12-06",
           "stars": 181,
           "forks": 32
         }
@@ -4962,7 +5872,7 @@
       "title": "sherwinvishesh/SurrogateShield",
       "url": "https://github.com/sherwinvishesh/surrogateshield",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -4973,6 +5883,11 @@
           "date": "2026-12-05",
           "stars": 1000,
           "forks": 178
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 995,
+          "forks": 177
         }
       ],
       "change_7d": null,
@@ -4982,7 +5897,7 @@
       "title": "sickn33/agentic-awesome-skills",
       "url": "https://github.com/sickn33/agentic-awesome-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -4998,6 +5913,11 @@
           "date": "2026-12-05",
           "stars": 50853,
           "forks": 7383
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 50912,
+          "forks": 7396
         }
       ],
       "change_7d": null,
@@ -5007,7 +5927,7 @@
       "title": "Significant-Gravitas/AutoGPT",
       "url": "https://github.com/significant-gravitas/autogpt",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5023,6 +5943,11 @@
           "date": "2026-12-05",
           "stars": 188285,
           "forks": 45811
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 188305,
+          "forks": 45816
         }
       ],
       "change_7d": null,
@@ -5107,7 +6032,7 @@
       "title": "tadata-org/fastapi_mcp",
       "url": "https://github.com/tadata-org/fastapi_mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5122,6 +6047,11 @@
         {
           "date": "2026-12-05",
           "stars": 12034,
+          "forks": 967
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 12035,
           "forks": 967
         }
       ],
@@ -5147,7 +6077,7 @@
       "title": "Tencent/AI-Infra-Guard",
       "url": "https://github.com/tencent/ai-infra-guard",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5158,6 +6088,11 @@
           "date": "2026-12-05",
           "stars": 7885,
           "forks": 837
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7894,
+          "forks": 839
         }
       ],
       "change_7d": null,
@@ -5182,7 +6117,7 @@
       "title": "ThreatDefence/agentic-attack-detections",
       "url": "https://github.com/threatdefence/agentic-attack-detections",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5193,6 +6128,11 @@
           "date": "2026-12-05",
           "stars": 1171,
           "forks": 252
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1193,
+          "forks": 255
         }
       ],
       "change_7d": null,
@@ -5222,7 +6162,7 @@
       "title": "tigerless-labs/autoharness",
       "url": "https://github.com/tigerless-labs/autoharness",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5238,6 +6178,11 @@
           "date": "2026-12-05",
           "stars": 10477,
           "forks": 668
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 10482,
+          "forks": 669
         }
       ],
       "change_7d": null,
@@ -5247,7 +6192,7 @@
       "title": "tinyhumansai/openhuman",
       "url": "https://github.com/tinyhumansai/openhuman",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5263,6 +6208,11 @@
           "date": "2026-12-05",
           "stars": 43030,
           "forks": 4243
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 43042,
+          "forks": 4242
         }
       ],
       "change_7d": null,
@@ -5272,7 +6222,7 @@
       "title": "titanwings/distilly",
       "url": "https://github.com/titanwings/distilly",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5288,6 +6238,11 @@
           "date": "2026-12-05",
           "stars": 27022,
           "forks": 2297
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 27029,
+          "forks": 2296
         }
       ],
       "change_7d": null,
@@ -5297,7 +6252,7 @@
       "title": "toby-bridges/api-relay-audit",
       "url": "https://github.com/toby-bridges/api-relay-audit",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5306,6 +6261,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 939,
+          "forks": 86
+        },
+        {
+          "date": "2026-12-06",
           "stars": 939,
           "forks": 86
         }
@@ -5317,7 +6277,7 @@
       "title": "topoteretes/cognee",
       "url": "https://github.com/topoteretes/cognee",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5333,6 +6293,11 @@
           "date": "2026-12-05",
           "stars": 33848,
           "forks": 3602
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 33864,
+          "forks": 3605
         }
       ],
       "change_7d": null,
@@ -5342,7 +6307,7 @@
       "title": "trailofbits/skills",
       "url": "https://github.com/trailofbits/skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5358,6 +6323,11 @@
           "date": "2026-12-05",
           "stars": 8656,
           "forks": 757
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 8665,
+          "forks": 760
         }
       ],
       "change_7d": null,
@@ -5367,7 +6337,7 @@
       "title": "trylonai/gateway",
       "url": "https://github.com/trylonai/gateway",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5376,6 +6346,11 @@
         },
         {
           "date": "2026-12-05",
+          "stars": 180,
+          "forks": 21
+        },
+        {
+          "date": "2026-12-06",
           "stars": 180,
           "forks": 21
         }
@@ -5387,7 +6362,7 @@
       "title": "tt-a1i/archify",
       "url": "https://github.com/tt-a1i/archify",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5403,6 +6378,11 @@
           "date": "2026-12-05",
           "stars": 103463,
           "forks": 7065
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 104098,
+          "forks": 7130
         }
       ],
       "change_7d": null,
@@ -5412,7 +6392,7 @@
       "title": "tw93/Waza",
       "url": "https://github.com/tw93/waza",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5428,6 +6408,11 @@
           "date": "2026-12-05",
           "stars": 7674,
           "forks": 439
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7675,
+          "forks": 439
         }
       ],
       "change_7d": null,
@@ -5437,7 +6422,7 @@
       "title": "uber/ADR",
       "url": "https://github.com/uber/adr",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5448,6 +6433,11 @@
           "date": "2026-12-05",
           "stars": 2161,
           "forks": 233
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 2162,
+          "forks": 233
         }
       ],
       "change_7d": null,
@@ -5457,12 +6447,17 @@
       "title": "unslothai/unsloth",
       "url": "https://github.com/unslothai/unsloth",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 80943,
           "forks": 7582
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 81394,
+          "forks": 7688
         }
       ],
       "change_7d": null,
@@ -5487,7 +6482,7 @@
       "title": "verazuo/jailbreak_llms",
       "url": "https://github.com/verazuo/jailbreak_llms",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5498,6 +6493,11 @@
           "date": "2026-12-05",
           "stars": 3920,
           "forks": 350
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 3922,
+          "forks": 350
         }
       ],
       "change_7d": null,
@@ -5507,7 +6507,7 @@
       "title": "vercel-labs/agent-desktop",
       "url": "https://github.com/vercel-labs/agent-desktop",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5523,6 +6523,11 @@
           "date": "2026-12-05",
           "stars": 28153,
           "forks": 2098
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 28254,
+          "forks": 2111
         }
       ],
       "change_7d": null,
@@ -5532,7 +6537,7 @@
       "title": "Vincentwei1021/video-shotcraft",
       "url": "https://github.com/vincentwei1021/video-shotcraft",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5548,6 +6553,11 @@
           "date": "2026-12-05",
           "stars": 24974,
           "forks": 2250
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 25226,
+          "forks": 2273
         }
       ],
       "change_7d": null,
@@ -5557,7 +6567,7 @@
       "title": "virgiliojr94/book-to-skill",
       "url": "https://github.com/virgiliojr94/book-to-skill",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5573,6 +6583,11 @@
           "date": "2026-12-05",
           "stars": 39729,
           "forks": 4259
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 39793,
+          "forks": 4270
         }
       ],
       "change_7d": null,
@@ -5582,7 +6597,7 @@
       "title": "VoltAgent/awesome-agent-skills",
       "url": "https://github.com/voltagent/awesome-agent-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5598,6 +6613,11 @@
           "date": "2026-12-05",
           "stars": 37805,
           "forks": 4326
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 37852,
+          "forks": 4340
         }
       ],
       "change_7d": null,
@@ -5607,7 +6627,7 @@
       "title": "VoltAgent/awesome-openclaw-skills",
       "url": "https://github.com/voltagent/awesome-openclaw-skills",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5623,6 +6643,26 @@
           "date": "2026-12-05",
           "stars": 54116,
           "forks": 5090
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 54128,
+          "forks": 5090
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "W-sir0/fractum-engine",
+      "url": "https://github.com/w-sir0/fractum-engine",
+      "first_observed": "2026-12-06",
+      "latest_observed": "2026-12-06",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "stars": 1,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -5632,7 +6672,7 @@
       "title": "wanshuiyin/Auto-claude-code-research-in-sleep",
       "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5648,6 +6688,11 @@
           "date": "2026-12-05",
           "stars": 20444,
           "forks": 1621
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 20483,
+          "forks": 1623
         }
       ],
       "change_7d": null,
@@ -5717,7 +6762,7 @@
       "title": "wshobson/agents",
       "url": "https://github.com/wshobson/agents",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5733,6 +6778,11 @@
           "date": "2026-12-05",
           "stars": 43231,
           "forks": 4582
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 43259,
+          "forks": 4584
         }
       ],
       "change_7d": null,
@@ -5742,7 +6792,7 @@
       "title": "wuyoscar/AISafetyHot",
       "url": "https://github.com/wuyoscar/aisafetyhot",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5753,6 +6803,11 @@
           "date": "2026-12-05",
           "stars": 2042,
           "forks": 38
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 2046,
+          "forks": 38
         }
       ],
       "change_7d": null,
@@ -5762,11 +6817,16 @@
       "title": "wzc520pyfm/open-intelligent-ui",
       "url": "https://github.com/wzc520pyfm/open-intelligent-ui",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-05",
           "stars": 323,
+          "forks": 0
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 372,
           "forks": 0
         }
       ],
@@ -5807,7 +6867,7 @@
       "title": "xerj-org/xerj",
       "url": "https://github.com/xerj-org/xerj",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5823,6 +6883,11 @@
           "date": "2026-12-05",
           "stars": 23301,
           "forks": 1396
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 25022,
+          "forks": 1397
         }
       ],
       "change_7d": null,
@@ -5832,7 +6897,7 @@
       "title": "XinaTian/MROffice",
       "url": "https://github.com/xinatian/mroffice",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5848,6 +6913,11 @@
           "date": "2026-12-05",
           "stars": 5056,
           "forks": 285
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 5072,
+          "forks": 287
         }
       ],
       "change_7d": null,
@@ -5872,7 +6942,7 @@
       "title": "xpzouying/xiaohongshu-mcp",
       "url": "https://github.com/xpzouying/xiaohongshu-mcp",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5888,6 +6958,11 @@
           "date": "2026-12-05",
           "stars": 17477,
           "forks": 2563
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 17497,
+          "forks": 2565
         }
       ],
       "change_7d": null,
@@ -5912,7 +6987,7 @@
       "title": "Yeachan-Heo/oh-my-claudecode",
       "url": "https://github.com/yeachan-heo/oh-my-claudecode",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5928,6 +7003,11 @@
           "date": "2026-12-05",
           "stars": 41215,
           "forks": 3670
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 41228,
+          "forks": 3671
         }
       ],
       "change_7d": null,
@@ -5937,7 +7017,7 @@
       "title": "YellowLaborerMarket/Gemini-Config-Checker-",
       "url": "https://github.com/yellowlaborermarket/gemini-config-checker-",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -5953,6 +7033,11 @@
           "date": "2026-12-05",
           "stars": 255,
           "forks": 0
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 255,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -5962,7 +7047,7 @@
       "title": "Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
       "url": "https://github.com/yeti-791/awesome-offensive-ai-agentic-landscape",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -5972,6 +7057,11 @@
         {
           "date": "2026-12-05",
           "stars": 548,
+          "forks": 74
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 549,
           "forks": 74
         }
       ],
@@ -6012,7 +7102,7 @@
       "title": "yusufkaraaslan/Skill_Seekers",
       "url": "https://github.com/yusufkaraaslan/skill_seekers",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -6028,6 +7118,11 @@
           "date": "2026-12-05",
           "stars": 15410,
           "forks": 1582
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 15414,
+          "forks": 1581
         }
       ],
       "change_7d": null,
@@ -6037,7 +7132,7 @@
       "title": "yzfly/Awesome-MCP-ZH",
       "url": "https://github.com/yzfly/awesome-mcp-zh",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -6053,6 +7148,11 @@
           "date": "2026-12-05",
           "stars": 7891,
           "forks": 1345
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 7897,
+          "forks": 1365
         }
       ],
       "change_7d": null,
@@ -6077,7 +7177,7 @@
       "title": "zenstory-ai/oh-story-claudecode",
       "url": "https://github.com/zenstory-ai/oh-story-claudecode",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -6093,6 +7193,11 @@
           "date": "2026-12-05",
           "stars": 9157,
           "forks": 1291
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 9181,
+          "forks": 1293
         }
       ],
       "change_7d": null,
@@ -6117,7 +7222,7 @@
       "title": "zhayujie/CowAgent",
       "url": "https://github.com/zhayujie/cowagent",
       "first_observed": "2026-12-01",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-01",
@@ -6133,6 +7238,11 @@
           "date": "2026-12-05",
           "stars": 48233,
           "forks": 10460
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 48248,
+          "forks": 10459
         }
       ],
       "change_7d": null,
@@ -6142,7 +7252,7 @@
       "title": "Zyrexnn/Cybermes",
       "url": "https://github.com/zyrexnn/cybermes",
       "first_observed": "2026-12-02",
-      "latest_observed": "2026-12-05",
+      "latest_observed": "2026-12-06",
       "observations": [
         {
           "date": "2026-12-02",
@@ -6153,6 +7263,11 @@
           "date": "2026-12-05",
           "stars": 1091,
           "forks": 183
+        },
+        {
+          "date": "2026-12-06",
+          "stars": 1094,
+          "forks": 184
         }
       ],
       "change_7d": null,
@@ -6160,17 +7275,17 @@
     }
   ],
   "demo_trends": {
-    "snapshot_days": 4,
+    "snapshot_days": 5,
     "start_date": "2026-12-02",
-    "end_date": "2026-12-05",
-    "demos_tracked": 39,
+    "end_date": "2026-12-06",
+    "demos_tracked": 41,
     "demos": [
       {
         "name": "3D Arena",
         "url": "https://huggingface.co/spaces/3d-arena/3d-arena",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6183,6 +7298,10 @@
           {
             "date": "2026-12-05",
             "likes": 416
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 416
           }
         ],
         "change_7d": null,
@@ -6193,7 +7312,7 @@
         "url": "https://huggingface.co/spaces/amisima/qwen-2.1-turbo-qwen-face-swap-moss-image-edit-outpaint-qwen-detail-enhancer",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6206,6 +7325,10 @@
           {
             "date": "2026-12-05",
             "likes": 211
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 225
           }
         ],
         "change_7d": null,
@@ -6216,7 +7339,7 @@
         "url": "https://huggingface.co/spaces/someone-in-the-world/firered-experimental-turbo",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6229,6 +7352,10 @@
           {
             "date": "2026-12-05",
             "likes": 207
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 207
           }
         ],
         "change_7d": null,
@@ -6239,7 +7366,7 @@
         "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6252,6 +7379,10 @@
           {
             "date": "2026-12-05",
             "likes": 140
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 142
           }
         ],
         "change_7d": null,
@@ -6262,7 +7393,7 @@
         "url": "https://huggingface.co/spaces/keysersoze/faceswap-headswap",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6275,6 +7406,10 @@
           {
             "date": "2026-12-05",
             "likes": 111
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 112
           }
         ],
         "change_7d": null,
@@ -6285,7 +7420,7 @@
         "url": "https://huggingface.co/spaces/amisima/minimax-h3-turbo-p-h3-image-studio",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6298,6 +7433,10 @@
           {
             "date": "2026-12-05",
             "likes": 58
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 64
           }
         ],
         "change_7d": null,
@@ -6308,7 +7447,7 @@
         "url": "https://huggingface.co/spaces/someone-in-the-world/firered-imageedit-japanese",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6321,6 +7460,10 @@
           {
             "date": "2026-12-05",
             "likes": 46
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 46
           }
         ],
         "change_7d": null,
@@ -6331,7 +7474,7 @@
         "url": "https://huggingface.co/spaces/hugging-apps/ardy",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6344,6 +7487,10 @@
           {
             "date": "2026-12-05",
             "likes": 44
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 44
           }
         ],
         "change_7d": null,
@@ -6354,7 +7501,7 @@
         "url": "https://huggingface.co/spaces/inclusionai/ming-image-0-2-design",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6367,6 +7514,10 @@
           {
             "date": "2026-12-05",
             "likes": 23
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 24
           }
         ],
         "change_7d": null,
@@ -6407,7 +7558,7 @@
         "url": "https://huggingface.co/spaces/3d-arena/3d-world-arena",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6420,6 +7571,10 @@
           {
             "date": "2026-12-05",
             "likes": 11
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 11
           }
         ],
         "change_7d": null,
@@ -6430,7 +7585,7 @@
         "url": "https://huggingface.co/spaces/codepawl/simready-glb-viewer",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6443,17 +7598,21 @@
           {
             "date": "2026-12-05",
             "likes": 9
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 9
           }
         ],
         "change_7d": null,
         "change_30d": null
       },
       {
-        "name": "HobbyLM Image 2",
-        "url": "https://huggingface.co/spaces/rootxhacker/hobbylm-image-2",
+        "name": "tiny-voca-english",
+        "url": "https://huggingface.co/spaces/oddadmix/tiny-voca-english",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6465,6 +7624,52 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 5
+          }
+        ],
+        "change_7d": null,
+        "change_30d": null
+      },
+      {
+        "name": "Qwen 3.5 9B and Qwen Image 2.1 · Uncensored",
+        "url": "https://huggingface.co/spaces/winhardi/deepseek-v4-pro-qwen35-9b-heretic-chat",
+        "category": "Developer tools & infrastructure",
+        "first_observed": "2026-12-06",
+        "latest_observed": "2026-12-06",
+        "observations": [
+          {
+            "date": "2026-12-06",
+            "likes": 4
+          }
+        ],
+        "change_7d": null,
+        "change_30d": null
+      },
+      {
+        "name": "HobbyLM Image 2",
+        "url": "https://huggingface.co/spaces/rootxhacker/hobbylm-image-2",
+        "category": "Developer tools & infrastructure",
+        "first_observed": "2026-12-03",
+        "latest_observed": "2026-12-06",
+        "observations": [
+          {
+            "date": "2026-12-03",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-04",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6476,7 +7681,7 @@
         "url": "https://huggingface.co/spaces/vml12/horizon-minimax-studio",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6488,6 +7693,10 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6499,7 +7708,7 @@
         "url": "https://huggingface.co/spaces/fujie/fujielab-asr-demo",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6511,6 +7720,10 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6522,10 +7735,14 @@
         "url": "https://huggingface.co/spaces/kalidassc24/minimax-h3-turbo-p-h3-image-studio",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-05",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6537,7 +7754,7 @@
         "url": "https://huggingface.co/spaces/oddadmix/tiny-voca-arabic-v2",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6550,28 +7767,9 @@
           {
             "date": "2026-12-05",
             "likes": 3
-          }
-        ],
-        "change_7d": null,
-        "change_30d": null
-      },
-      {
-        "name": "tiny-voca-english",
-        "url": "https://huggingface.co/spaces/oddadmix/tiny-voca-english",
-        "category": "Developer tools & infrastructure",
-        "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
-        "observations": [
-          {
-            "date": "2026-12-03",
-            "likes": 3
           },
           {
-            "date": "2026-12-04",
-            "likes": 3
-          },
-          {
-            "date": "2026-12-05",
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6598,7 +7796,7 @@
         "url": "https://huggingface.co/spaces/wearo-io/virtual-try-on",
         "category": "Developer tools & infrastructure",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6610,6 +7808,10 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6621,7 +7823,7 @@
         "url": "https://huggingface.co/spaces/rishabh12j/weather_agent",
         "category": "Agent tools & integrations",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6633,6 +7835,10 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 3
+          },
+          {
+            "date": "2026-12-06",
             "likes": 3
           }
         ],
@@ -6644,7 +7850,7 @@
         "url": "https://huggingface.co/spaces/townbox/zerogpu-tool-catalog",
         "category": "Agent tools & integrations",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6657,6 +7863,33 @@
           {
             "date": "2026-12-05",
             "likes": 3
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 3
+          }
+        ],
+        "change_7d": null,
+        "change_30d": null
+      },
+      {
+        "name": "Qwen 2.1 Turbo | Relight | Camera Angle | Face Swap | MOSS",
+        "url": "https://huggingface.co/spaces/yarl23/qwen-2.1-turbo-qwen-face-swap-moss-image-edit-outpaint-qwen-detail-enhancer",
+        "category": "Generative media",
+        "first_observed": "2026-12-04",
+        "latest_observed": "2026-12-06",
+        "observations": [
+          {
+            "date": "2026-12-04",
+            "likes": 1
+          },
+          {
+            "date": "2026-12-05",
+            "likes": 1
+          },
+          {
+            "date": "2026-12-06",
+            "likes": 2
           }
         ],
         "change_7d": null,
@@ -6667,7 +7900,7 @@
         "url": "https://huggingface.co/spaces/suvadityamuk/trellis2-cuda",
         "category": "Generative media",
         "first_observed": "2026-12-03",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-03",
@@ -6679,6 +7912,10 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 2
+          },
+          {
+            "date": "2026-12-06",
             "likes": 2
           }
         ],
@@ -6720,7 +7957,7 @@
         "url": "https://huggingface.co/spaces/voidreaper2026/lamsystems-commander",
         "category": "Agent tools & integrations",
         "first_observed": "2026-12-04",
-        "latest_observed": "2026-12-05",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
             "date": "2026-12-04",
@@ -6728,6 +7965,10 @@
           },
           {
             "date": "2026-12-05",
+            "likes": 1
+          },
+          {
+            "date": "2026-12-06",
             "likes": 1
           }
         ],
@@ -6736,17 +7977,13 @@
       },
       {
         "name": "Qwen 2.1 Turbo | Relight | Camera Angle | Face Swap | MOSS",
-        "url": "https://huggingface.co/spaces/yarl23/qwen-2.1-turbo-qwen-face-swap-moss-image-edit-outpaint-qwen-detail-enhancer",
+        "url": "https://huggingface.co/spaces/dirtmud/qwen-2.1-turbo-qwen-face-swap-moss-image-edit-outpaint-qwen-detail-enhancer",
         "category": "Generative media",
-        "first_observed": "2026-12-04",
-        "latest_observed": "2026-12-05",
+        "first_observed": "2026-12-06",
+        "latest_observed": "2026-12-06",
         "observations": [
           {
-            "date": "2026-12-04",
-            "likes": 1
-          },
-          {
-            "date": "2026-12-05",
+            "date": "2026-12-06",
             "likes": 1
           }
         ],
