@@ -3,37 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
-  BookOpenCheck,
   ExternalLink,
   Mail,
   Radio,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
-import { HeroRadarPreview } from "@/components/landing/hero-radar-preview";
-import { HeroLaunchRadar } from "@/components/landing/hero-launch-radar";
 import type { HeroShippedFeed } from "@/lib/hero-launches";
 import type { NewsArticle, RadarItem } from "@/types/radar";
 import { HeroBroadsheet } from "@/components/landing/hero-broadsheet";
 import { formatDisplayDate } from "@/lib/format";
 import type { FrontPageHighlights } from "@/lib/front-page";
 import type { HeroAudience } from "@/lib/radar-categories";
-
-const sources = [
-  {
-    name: "GitHub",
-    description: "Open-source AI repositories, agent ecosystem tools, release history, license metadata, and daily star velocity.",
-  },
-  {
-    name: "Hacker News",
-    description: "Show HN product launches and technical AI discussions cross-linked directly to their source repositories.",
-  },
-  {
-    name: "Hugging Face",
-    description: "Interactive AI Spaces you can open immediately alongside Hugging Face Daily Papers and model demos.",
-  },
-] as const;
 
 export function LandingPage({
   highlights,
@@ -73,87 +54,36 @@ export function LandingPage({
           </div>
         </header>
 
-        <div id="radar-explorer"><HeroBroadsheet shippedFeed={shippedFeed} radarItems={radarItems} newsItems={newsItems} activeAudience={activeAudience} onAudienceChange={setActiveAudience} /></div>
+        <div id="radar-explorer">
+          <HeroBroadsheet
+            shippedFeed={shippedFeed}
+            radarItems={radarItems}
+            newsItems={newsItems}
+            activeAudience={activeAudience}
+            onAudienceChange={setActiveAudience}
+          />
+        </div>
       </section>
 
-      <section className="purpose-strip" aria-label="Core purpose">
-        <strong>One place to spot what’s new. The sources to verify what matters.</strong>
-        <p>
-          Follow launches, compare emerging projects, and inspect public evidence before deciding what deserves your attention.
+      <section className="landing-guide" aria-label="Explore and verify">
+        <p className="landing-guide-promise">
+          <strong>One place to spot what’s new. The sources to verify what matters.</strong>
+          <span>Activity signals show momentum, not quality.</span>
         </p>
-      </section>
-
-      <section className="process-section" id="how-it-works">
-        <div className="process-intro">
-          <h2>From discovery to informed decisions.</h2>
-          <p>
-            We collect public signals and connect them to the repositories, discussions, papers, and live demos where you can verify them.
-          </p>
-          <div className="process-intro-links">
-            <Link className="text-link" href="/dashboard">
-              Open Open-Source Radar <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-            <Link className="text-link" href="/tools">
-              Browse Live Apps &amp; Demos <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-        <ol className="process-steps">
-          <li className="process-step">
-            <h3>Separate live apps from code &amp; papers</h3>
-            <p>Browse verified browser-runnable products in Live Apps &amp; Demos, and open-source repositories, agent tooling, and HF papers in Open-Source Radar.</p>
-          </li>
-          <li className="process-step">
-            <h3>Track real momentum &amp; verifiable metadata</h3>
-            <p>Inspect license status, release recency, cross-source mentions, and daily snapshot star velocity right on each card.</p>
-          </li>
-          <li className="process-step">
-            <h3>Filter by role, compare, or subscribe</h3>
-            <p>Switch perspectives, compare up to four projects side by side, keep a local shortlist, or follow updates via RSS.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section className="sources-section">
-        <div className="section-heading">
-          <h2>Built from public information.</h2>
-          <p>Every entry links back to its original source so you can verify claims directly.</p>
-        </div>
-        <div className="source-band">
-          {sources.map((source) => (
-            <article className="source-item" key={source.name}>
-              <h3>{source.name}</h3>
-              <p>{source.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="honesty-section">
-        <div className="honesty-icon" aria-hidden="true">
-          <BookOpenCheck size={19} />
-        </div>
-        <div>
-          <h2>A signal is not a recommendation.</h2>
-          <p>
-            Stars and discussion volume do not prove software quality, security, or customer demand. Use the radar to surface leads, then inspect the repository, license, and code yourself.
-          </p>
-        </div>
-      </section>
-
-      <section className="final-cta">
-        <div>
-          <h2>See what is worth exploring today.</h2>
-          <p>Try verified live apps &amp; demos, explore open-source breakouts, or inspect daily star velocity.</p>
-        </div>
-        <div className="landing-actions">
-          <Link className="button-primary" href="/tools">
-            Live Apps &amp; Demos <ArrowRight size={16} aria-hidden="true" />
+        <nav className="landing-guide-links" aria-label="Explore AI Tech Radar">
+          <Link className="text-link" href="/explore?type=repos">
+            Repositories <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
-          <Link className="button-secondary" href="/dashboard">
-            Open-Source Radar
+          <Link className="text-link" href="/explore?type=apps">
+            Apps &amp; demos <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
-        </div>
+          <Link className="text-link" href="/methodology">
+            Sources &amp; scoring <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </nav>
+        <p className="landing-guide-sources">
+          Sources include GitHub, Hacker News, Hugging Face, and daily papers.
+        </p>
       </section>
 
       <footer className="marketing-footer">

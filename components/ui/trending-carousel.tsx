@@ -12,7 +12,7 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import { TechIcon } from "@/components/ui/tech-icon";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { getCategoryTone } from "@/lib/category-theme";
 import { stripDecorativeEmoji } from "@/lib/format";
 
@@ -55,6 +55,10 @@ function VariantKickerIcon({ variant }: { variant: TrendingCarouselVariant }) {
   if (variant === "explore") return <Flame size={13} aria-hidden="true" />;
   if (variant === "repos") return <Radar size={13} aria-hidden="true" />;
   return <Sparkles size={13} aria-hidden="true" />;
+}
+
+function projectKindForVariant(variant: TrendingCarouselVariant) {
+  return variant === "repos" || variant === "explore" ? "repository" as const : "app" as const;
 }
 
 export function TrendingCarousel({
@@ -179,7 +183,13 @@ export function TrendingCarousel({
             <div className="trending-carousel-card-body">
               <h3>
                 <Link href={item.detailHref} className="title-with-tech-icon">
-                  <TechIcon size={16} {...item.iconProps} />
+                  <ProjectIdentityIcon
+                    size={28}
+                    name={item.title}
+                    url={item.externalUrl}
+                    kind={projectKindForVariant(variant)}
+                    {...item.iconProps}
+                  />
                   <span>{stripDecorativeEmoji(item.title) || item.title}</span>
                 </Link>
               </h3>

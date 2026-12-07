@@ -152,7 +152,7 @@ The public site includes a technical SEO baseline:
 - WebSite and SoftwareApplication JSON-LD structured data
 - The JSON report API is marked `noindex` so search engines focus on the public pages
 
-The canonical production origin defaults to `https://ai-tech-radar-murex.vercel.app`. When a custom domain is connected, set `NEXT_PUBLIC_SITE_URL` in Vercel to that exact origin (for example, `https://example.com`) before deploying.
+The canonical production origin defaults to `https://ai-tech-radar-murex.vercel.app`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` to its origin (for example, `https://example.com`) in Vercel under **Settings → Environment Variables**, then redeploy. The same variable controls canonical metadata, robots, the sitemap, RSS links, project badges, and the generated share image.
 
 ### Vercel Web Analytics
 
@@ -168,7 +168,7 @@ The integration automatically tracks page views in production; it does not colle
 
 After deployment, add the production domain to Google Search Console, verify ownership, and submit `https://ai-tech-radar-murex.vercel.app/sitemap.xml` (or the custom-domain sitemap). Search Console verification and submission are manual account steps; publishing a sitemap does not guarantee indexing or rankings.
 
-SEO foundations make pages understandable to crawlers and share previews. They do not guarantee traffic. The current workspace is one public discovery page; dedicated, indexable detail pages for individual projects can be added later if they provide original summaries and useful evaluation context.
+SEO foundations make pages understandable to crawlers and share previews. They do not guarantee traffic. The site publishes its discovery workspaces, a methodology page, and individual project details from the current collection. Keep each detail page useful and source-linked; do not create thin pages for arbitrary filters or queries.
 
 ## Deploy on Vercel
 

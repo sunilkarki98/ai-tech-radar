@@ -1,0 +1,146 @@
+.main {
+  width: min(820px, calc(100% - 48px));
+  margin: 52px auto 72px;
+}
+
+.intro {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.intro h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 720px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.content {
+  display: grid;
+  gap: 30px;
+  padding-top: 30px;
+}
+
+.content section {
+  min-width: 0;
+}
+
+.content h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.content p,
+.content li {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.content p {
+  margin: 0 0 12px;
+}
+
+.content ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+
+.content strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 12px;
+}
+
+.scoreTable {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: left;
+}
+
+.scoreTable th,
+.scoreTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.scoreTable th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scoreTable th:last-child,
+.scoreTable td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.content a {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.content a:hover {
+  color: var(--accent);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 42px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+
+.footer a {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .main {
+    width: min(100% - 32px, 820px);
+    margin-top: 32px;
+  }
+
+  .lede {
+    font-size: 16px;
+  }
+
+  .scoreTable th,
+  .scoreTable td {
+    padding: 9px 8px;
+  }
+}

@@ -2,21 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  Mail,
-  MessageSquare,
-  Newspaper,
-  Radio,
-  Search,
-  Sparkles,
-  Tag,
-} from "lucide-react";
+import { ArrowUpRight, BookOpen, Mail, MessageSquare, Radio, Search } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
-import { formatCompactCount, formatDisplayDate, formatShortDate, stripDecorativeEmoji } from "@/lib/format";
-import type { NewsCategory, NewsReport, RadarDispatchItem } from "@/types/radar";
+import { formatDisplayDate, formatShortDate } from "@/lib/format";
+import type { NewsCategory, NewsReport } from "@/types/radar";
 
 type CategoryFilter = "all" | NewsCategory;
 
@@ -28,18 +17,17 @@ const NEWS_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: "Community", label: "Community (HN)" },
 ];
 
+const NEWS_PAGE_SIZE = 20;
+
 export function NewsPageView({
   report,
-  dispatch,
-  radarDate,
 }: {
   report: NewsReport | null;
-  dispatch: RadarDispatchItem[];
-  radarDate?: string | null;
 }) {
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
+  const [visibleLimit, setVisibleLimit] = useState(NEWS_PAGE_SIZE);
 
   const availableSources = useMemo(() => {
     const names = new Set<string>();
@@ -62,93 +50,39 @@ export function NewsPageView({
     });
   }, [category, query, report, sourceFilter]);
 
-  const updatedLabel = formatDisplayDate(report?.generated_at ?? radarDate);
+  const updatedLabel = formatDisplayDate(report?.generated_at);
   const activeFeedCount =
     report?.sources.filter((src) => src.status === "available").length ?? availableSources.length;
+  const visibleArticles = filteredArticles.slice(0, visibleLimit);
 
   return (
     <main className="dashboard-shell news-shell" id="main-content">
-      <SiteHeader variant="dashboard" />
+      <SiteHeader variant="dashboard" activePage="news" />
 
       <div className="news-main">
         <header className="news-hero">
           <div className="news-hero-copy">
-            <span className="tools-eyebrow">
-              <Newspaper size={15} aria-hidden="true" /> Standalone AI News &amp; Blog Desk
-            </span>
-            <h1>AI news, engineering blogs, and daily release dispatches.</h1>
+            <h1>AI &amp; Tech Briefing</h1>
             <p>
-              Follow announcements from AI research labs, developer write-ups, tech press, and top Hacker News discussions alongside today&apos;s open-source breakout releases.
+              Updates from AI labs, engineering blogs, tech press, and Hacker News, linked to original sources.
             </p>
           </div>
-          <div className="news-hero-meta">
-            <div className="tools-stat">
-              <strong>{report?.total ?? 0}</strong>
-              <span>articles collected</span>
-            </div>
-            <div className="tools-stat">
-              <strong>{activeFeedCount}</strong>
-              <span>live publications</span>
-            </div>
-            <div className="tools-stat">
-              <strong>{updatedLabel ?? "—"}</strong>
-              <span>latest edition</span>
-            </div>
-          </div>
+          <p className="news-edition-meta">
+            <span><strong>{report?.total ?? 0}</strong> stories</span>
+            <span><strong>{activeFeedCount}</strong> publications</span>
+            <span>Updated <strong>{updatedLabel ?? "—"}</strong></span>
+          </p>
         </header>
 
-        {dispatch.length > 0 && (
-          <section className="news-dispatch-section" aria-labelledby="radar-dispatch-heading">
-            <div className="news-section-head">
-              <div>
-                <span className="news-section-kicker">
-                  <Sparkles size={13} aria-hidden="true" /> Today&apos;s Radar Dispatch
-                </span>
-                <h2 id="radar-dispatch-heading">Breakout releases &amp; research papers</h2>
-              </div>
-              <Link className="text-link" href="/dashboard">
-                Explore full radar <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
+        <section className="news-feed-section" aria-labelledby="news-feed-heading">
+          <div className="news-feed-heading">
+            <div>
+              <h2 id="news-feed-heading">Latest stories</h2>
+              <p aria-live="polite">
+                Showing {Math.min(visibleArticles.length, filteredArticles.length)} of {filteredArticles.length} stories
+              </p>
             </div>
-
-            <div className="news-dispatch-grid">
-              {dispatch.map((item) => (
-                <article className="news-dispatch-card" key={item.detailHref + item.externalUrl}>
-                  <div className="news-dispatch-topline">
-                    <span className="news-dispatch-badge">{item.categoryLabel}</span>
-                    {item.releaseTag && (
-                      <span className="news-dispatch-release">
-                        <Tag size={12} aria-hidden="true" /> {item.releaseTag}
-                      </span>
-                    )}
-                    {typeof item.stars === "number" && (
-                      <span className="news-dispatch-metric">{formatCompactCount(item.stars)} stars</span>
-                    )}
-                    {typeof item.likes === "number" && (
-                      <span className="news-dispatch-metric">{formatCompactCount(item.likes)} likes</span>
-                    )}
-                  </div>
-                  <h3>
-                    <Link href={item.detailHref}>
-                      {stripDecorativeEmoji(item.title) || item.title}
-                    </Link>
-                  </h3>
-                  <p>{stripDecorativeEmoji(item.summary) || item.summary}</p>
-                  <div className="news-dispatch-links">
-                    <Link href={item.detailHref} className="tool-details-link">
-                      Read full description
-                    </Link>
-                    <a href={item.externalUrl} target="_blank" rel="noreferrer">
-                      Original source <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className="news-feed-section" aria-label="AI and tech blog articles">
+          </div>
           <div className="news-toolbar">
             <div className="news-category-pills" role="group" aria-label="Filter news by desk">
               {NEWS_CATEGORIES.map((entry) => {
@@ -162,7 +96,10 @@ export function NewsPageView({
                     type="button"
                     className={`workspace-cat-pill ${category === entry.id ? "is-active" : ""}`}
                     aria-pressed={category === entry.id}
-                    onClick={() => setCategory(entry.id)}
+                    onClick={() => {
+                      setCategory(entry.id);
+                      setVisibleLimit(NEWS_PAGE_SIZE);
+                    }}
                   >
                     <span>{entry.label}</span>
                     <span className="workspace-cat-count">{count}</span>
@@ -178,7 +115,10 @@ export function NewsPageView({
                 <input
                   type="search"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setVisibleLimit(NEWS_PAGE_SIZE);
+                  }}
                   placeholder="Search articles, labs, models, or authors…"
                 />
               </label>
@@ -188,7 +128,10 @@ export function NewsPageView({
                 <select
                   aria-label="Filter by publication"
                   value={sourceFilter}
-                  onChange={(event) => setSourceFilter(event.target.value)}
+                  onChange={(event) => {
+                    setSourceFilter(event.target.value);
+                    setVisibleLimit(NEWS_PAGE_SIZE);
+                  }}
                 >
                   <option value="all">All publications</option>
                   {availableSources.map((src) => (
@@ -205,18 +148,16 @@ export function NewsPageView({
             </div>
           </div>
 
-          {filteredArticles.length > 0 ? (
-            <div className="news-article-grid">
-              {filteredArticles.map((article) => {
+          {visibleArticles.length > 0 ? (
+            <div className="news-article-list">
+              {visibleArticles.map((article) => {
                 const dateLabel = formatShortDate(article.published_at) || article.published_at.slice(0, 10);
                 return (
-                  <article className="news-article-card" key={article.id}>
+                  <article className="news-story-row" key={article.id}>
                     <div className="news-article-topline">
                       <span className="news-article-source">{article.sourceName}</span>
                       <span className="news-article-category">{article.category}</span>
-                      <time dateTime={article.published_at}>
-                        <CalendarDays size={12} aria-hidden="true" /> {dateLabel}
-                      </time>
+                      <time dateTime={article.published_at}>{dateLabel}</time>
                     </div>
                     <h3>
                       <a href={article.url} target="_blank" rel="noreferrer">
@@ -255,9 +196,21 @@ export function NewsPageView({
                   setCategory("all");
                   setSourceFilter("all");
                   setQuery("");
+                  setVisibleLimit(NEWS_PAGE_SIZE);
                 }}
               >
                 Show all stories
+              </button>
+            </div>
+          )}
+          {visibleArticles.length < filteredArticles.length && (
+            <div className="news-load-more">
+              <span>Showing {visibleArticles.length} of {filteredArticles.length} stories</span>
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((current) => current + NEWS_PAGE_SIZE)}
+              >
+                Show more stories
               </button>
             </div>
           )}
@@ -269,8 +222,8 @@ export function NewsPageView({
             <a href="mailto:cosmicsoul1998@gmail.com">
               <Mail size={13} aria-hidden="true" /> cosmicsoul1998@gmail.com
             </a>
-            <Link href="/">
-              About AI Tech Radar <ArrowUpRight size={13} aria-hidden="true" />
+            <Link href="/methodology">
+              How the radar works <ArrowUpRight size={13} aria-hidden="true" />
             </Link>
           </div>
         </footer>

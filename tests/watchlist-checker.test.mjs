@@ -7,6 +7,8 @@ import {
   isSafePublicHttpUrl,
   parseWatchlistTarget,
 } from "../lib/watchlist-checker.ts";
+import * as watchlistSecurity from "../lib/watchlist-checker.ts";
+import * as watchlistNetwork from "../lib/watchlist-ssrf.server.ts";
 
 test("isSafePublicHttpUrl blocks loopback, private ranges, metadata IPs, and non-HTTP schemes", () => {
   assert.equal(isSafePublicHttpUrl("https://github.com/vercel/ai"), true);
@@ -18,8 +20,107 @@ test("isSafePublicHttpUrl blocks loopback, private ranges, metadata IPs, and non
   assert.equal(isSafePublicHttpUrl("http://172.16.4.2/"), false);
   assert.equal(isSafePublicHttpUrl("http://169.254.169.254/latest/meta-data"), false);
   assert.equal(isSafePublicHttpUrl("http://[::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[::ffff:a9fe:a9fe]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[::ffff:7f00:1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[fc00::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[fdff:ffff::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[fe80::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[febf::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[2001:db8::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://[2002::1]/"), false);
+  assert.equal(isSafePublicHttpUrl("http://192.0.2.5/"), false);
+  assert.equal(isSafePublicHttpUrl("http://198.18.0.1/"), false);
+  assert.equal(isSafePublicHttpUrl("http://224.0.0.1/"), false);
   assert.equal(isSafePublicHttpUrl("file:///etc/passwd"), false);
   assert.equal(isSafePublicHttpUrl("javascript:alert(1)"), false);
+});
+
+test("isPublicIpAddress allows globally routable IPs and blocks special ranges", () => {
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("1.1.1.1"), true);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("2606:4700:4700::1111"), true);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("::ffff:7f00:1"), false);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("fc00::1"), false);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("fdff:ffff::1"), false);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("fe80::1"), false);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("febf::1"), false);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("3fff::1"), false);
+  assert.equal(watchlistSecurity.isPublicIpAddress?.("192.0.2.5"), false);
+});
+
+test("resolvePublicAddress rejects any private DNS answer before selecting a public address", async () => {
+  const publicAnswer = await watchlistNetwork.resolvePublicAddress(
+    "safe.example",
+    watchlistSecurity.isPublicIpAddress,
+    async () => [{ address: "1.1.1.1", family: 4 }],
+  );
+  assert.deepEqual(publicAnswer, { address: "1.1.1.1", family: 4 });
+
+  await assert.rejects(
+    watchlistNetwork.resolvePublicAddress("mixed.example", watchlistSecurity.isPublicIpAddress, async () => [
+      { address: "1.1.1.1", family: 4 },
+      { address: "127.0.0.1", family: 4 },
+    ]),
+    /unsafe|private|public/i,
+  );
+});
+
+test("resolvePublicAddress times out when DNS lookup stalls", async () => {
+  await assert.rejects(
+    watchlistNetwork.resolvePublicAddress(
+      "slow.example",
+      watchlistSecurity.isPublicIpAddress,
+      () => new Promise((resolve) => setTimeout(
+        () => resolve([{ address: "1.1.1.1", family: 4 }]),
+        30,
+      )),
+      5,
+    ),
+    /DNS lookup timed out/i,
+  );
+});
+
+test("buildPinnedRequestTarget connects to the vetted IP while preserving Host and TLS SNI", () => {
+  const target = watchlistNetwork.buildPinnedRequestTarget(
+    "https://safe.example:8443/changelog?q=1",
+    { address: "93.184.216.34", family: 4 },
+    watchlistSecurity.isPublicIpAddress,
+  );
+
+  assert.deepEqual(target, {
+    hostname: "93.184.216.34",
+    family: 4,
+    port: 8443,
+    path: "/changelog?q=1",
+    hostHeader: "safe.example:8443",
+    servername: "safe.example",
+  });
+});
+
+test("cross-origin redirects drop credentials while same-origin redirects preserve them", () => {
+  assert.equal(typeof watchlistNetwork.headersForRedirect, "function");
+  const headers = new Headers({
+    authorization: "Bearer secret",
+    cookie: "session=secret",
+    "proxy-authorization": "Basic secret",
+    accept: "application/json",
+  });
+
+  const sameOrigin = watchlistNetwork.headersForRedirect(
+    "https://api.github.com/repos/acme/ai",
+    "https://api.github.com/repos/acme/ai/",
+    headers,
+  );
+  assert.equal(sameOrigin.get("authorization"), "Bearer secret");
+
+  const crossOrigin = watchlistNetwork.headersForRedirect(
+    "https://api.github.com/repos/acme/ai",
+    "https://example.com/redirected",
+    headers,
+  );
+  assert.equal(crossOrigin.get("authorization"), null);
+  assert.equal(crossOrigin.get("cookie"), null);
+  assert.equal(crossOrigin.get("proxy-authorization"), null);
+  assert.equal(crossOrigin.get("accept"), "application/json");
 });
 
 test("parseWatchlistTarget classifies GitHub shorthand, GitHub URLs, Hugging Face Spaces, and public web apps", () => {

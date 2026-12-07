@@ -65,6 +65,101 @@ export interface DemoTrendRecord {
   change_30d: DemoTrendWindow | null;
 }
 
+export type AppTrendMetric = "likes" | "points" | "stars";
+
+export interface AppTrendObservation {
+  date: string;
+  likes: number | null;
+  points: number | null;
+  stars: number | null;
+}
+
+export interface AppTrendWindow {
+  from_date: string;
+  to_date: string;
+  elapsed_days: number;
+  likes: RadarTrendMetricChange | null;
+  points: RadarTrendMetricChange | null;
+  stars: RadarTrendMetricChange | null;
+}
+
+export interface AppTrendRecord {
+  name: string;
+  url: string;
+  category: string;
+  description: string;
+  metric: AppTrendMetric;
+  source_types: string[];
+  first_observed: string;
+  latest_observed: string;
+  observations: AppTrendObservation[];
+  change_7d: AppTrendWindow | null;
+  change_30d: AppTrendWindow | null;
+}
+
+export interface ModelTrendObservation {
+  date: string;
+  downloads: number | null;
+}
+
+export interface ModelTrendWindow {
+  from_date: string;
+  to_date: string;
+  elapsed_days: number;
+  downloads: RadarTrendMetricChange | null;
+}
+
+export interface ModelTrendRecord {
+  name: string;
+  url: string;
+  pipeline_tag: string | null;
+  description: string | null;
+  downloads_30d: number | null;
+  likes: number | null;
+  tags: string[];
+  first_observed: string;
+  latest_observed: string;
+  observations: ModelTrendObservation[];
+  change_7d: ModelTrendWindow | null;
+  change_30d: ModelTrendWindow | null;
+}
+
+export type OpenRouterTrendPeriod = "day" | "week" | "month";
+export type OpenRouterTrendStatus = "available" | "partial" | "unavailable" | "unconfigured";
+
+export interface OpenRouterUsageRow {
+  id: string;
+  name: string;
+  url: string;
+  rank: number;
+  total_tokens: string;
+  total_requests?: number;
+  previous_total_tokens?: string;
+  delta_tokens?: string;
+  growth_percent?: number;
+}
+
+export interface OpenRouterPeriodData {
+  start_date: string;
+  end_date: string;
+  comparison_start_date?: string;
+  comparison_end_date?: string;
+  as_of: string | null;
+  rows: OpenRouterUsageRow[];
+}
+
+export interface OpenRouterTrendsReport {
+  schema_version: number;
+  generated_at: string;
+  status: OpenRouterTrendStatus;
+  as_of: string | null;
+  errors: string[];
+  apps: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>>;
+  models: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>>;
+  app_attribution: string | null;
+  model_attribution: string | null;
+}
+
 export interface RadarTrendsReport {
   schema_version: number;
   generated_at: string;
@@ -87,6 +182,21 @@ export interface RadarTrendsReport {
     demos_tracked: number;
     demos: DemoTrendRecord[];
   };
+  app_trends?: {
+    snapshot_days: number;
+    start_date: string | null;
+    end_date: string | null;
+    apps_tracked: number;
+    apps: AppTrendRecord[];
+  };
+  model_trends?: {
+    snapshot_days: number;
+    start_date: string | null;
+    end_date: string | null;
+    models_tracked: number;
+    models: ModelTrendRecord[];
+  };
+  openrouter_trends?: OpenRouterTrendsReport;
 }
 
 export interface DuplicateReview {

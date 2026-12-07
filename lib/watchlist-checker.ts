@@ -12,33 +12,94 @@ const BLOCKED_HOSTS = new Set([
   "metadata.google.internal",
 ]);
 
-function isPrivateIpv4(hostname: string): boolean {
-  const parts = hostname.split(".");
-  if (parts.length !== 4 || !parts.every((part) => /^\d{1,3}$/.test(part))) {
-    return false;
-  }
-  const nums = parts.map((part) => Number(part));
-  if (nums.some((num) => num < 0 || num > 255)) return true;
-  const [a, b] = nums;
-  if (a === 0 || a === 10 || a === 127) return true;
-  if (a === 169 && b === 254) return true;
-  if (a === 172 && b >= 16 && b <= 31) return true;
-  if (a === 192 && b === 168) return true;
-  if (a === 100 && b >= 64 && b <= 127) return true;
-  return false;
+function parseIpv4(address: string): number[] | null {
+  const parts = address.split(".");
+  if (parts.length !== 4 || !parts.every((part) => /^\d{1,3}$/.test(part))) return null;
+  const values = parts.map(Number);
+  if (values.some((part) => part > 255)) return null;
+  return values;
 }
 
-function isPrivateIpv6(hostname: string): boolean {
-  const stripped = hostname.replace(/^\[|\]$/g, "").toLowerCase();
-  if (!stripped.includes(":")) return false;
-  if (stripped === "::" || stripped === "::1") return true;
-  if (stripped.startsWith("fe80:") || stripped.startsWith("fc") || stripped.startsWith("fd")) {
-    return true;
+function parseIpv6(address: string): number[] | null {
+  let normalized = address.toLowerCase();
+  if (normalized.includes("%") || normalized.includes(":::")) return null;
+
+  if (normalized.includes(".")) {
+    const lastColon = normalized.lastIndexOf(":");
+    const ipv4 = parseIpv4(normalized.slice(lastColon + 1));
+    if (lastColon < 0 || ipv4 === null) return null;
+    const high = ((ipv4[0] << 8) | ipv4[1]).toString(16);
+    const low = ((ipv4[2] << 8) | ipv4[3]).toString(16);
+    normalized = `${normalized.slice(0, lastColon + 1)}${high}:${low}`;
   }
-  if (stripped.startsWith("::ffff:")) {
-    return isPrivateIpv4(stripped.slice("::ffff:".length));
+
+  if (!normalized.includes(":")) return null;
+  const compression = normalized.indexOf("::");
+  let parts: string[];
+  if (compression >= 0) {
+    if (normalized.indexOf("::", compression + 2) >= 0) return null;
+    const left = normalized.slice(0, compression).split(":").filter(Boolean);
+    const right = normalized.slice(compression + 2).split(":").filter(Boolean);
+    const zeros = 8 - left.length - right.length;
+    if (zeros < 1) return null;
+    parts = [...left, ...Array.from({ length: zeros }, () => "0"), ...right];
+  } else {
+    parts = normalized.split(":");
+    if (parts.length !== 8) return null;
   }
-  return false;
+
+  if (parts.length !== 8 || !parts.every((part) => /^[0-9a-f]{1,4}$/.test(part))) return null;
+  return parts.map((part) => Number.parseInt(part, 16));
+}
+
+function isInCidr(value: number[], network: number[], prefix: number, bitsPerPart: number): boolean {
+  const fullParts = Math.floor(prefix / bitsPerPart);
+  for (let index = 0; index < fullParts; index += 1) {
+    if (value[index] !== network[index]) return false;
+  }
+  const remainingBits = prefix % bitsPerPart;
+  if (remainingBits === 0) return true;
+  const mask = ((1 << remainingBits) - 1) << (bitsPerPart - remainingBits);
+  return (value[fullParts] & mask) === (network[fullParts] & mask);
+}
+
+const IPV4_BLOCKED_RANGES = [
+  { network: "0.0.0.0", prefix: 8 },
+  { network: "10.0.0.0", prefix: 8 },
+  { network: "100.64.0.0", prefix: 10 },
+  { network: "127.0.0.0", prefix: 8 },
+  { network: "169.254.0.0", prefix: 16 },
+  { network: "172.16.0.0", prefix: 12 },
+  { network: "192.0.0.0", prefix: 24 },
+  { network: "192.0.2.0", prefix: 24 },
+  { network: "192.88.99.0", prefix: 24 },
+  { network: "192.168.0.0", prefix: 16 },
+  { network: "198.18.0.0", prefix: 15 },
+  { network: "198.51.100.0", prefix: 24 },
+  { network: "203.0.113.0", prefix: 24 },
+  { network: "224.0.0.0", prefix: 4 },
+  { network: "240.0.0.0", prefix: 4 },
+].map(({ network, prefix }) => ({ network: parseIpv4(network)!, prefix }));
+
+const IPV6_BLOCKED_RANGES = [
+  { network: "2001::", prefix: 23 },
+  { network: "2001:db8::", prefix: 32 },
+  { network: "2002::", prefix: 16 },
+  { network: "3ffe::", prefix: 16 },
+  { network: "3fff::", prefix: 20 },
+].map(({ network, prefix }) => ({ network: parseIpv6(network)!, prefix }));
+
+const GLOBAL_IPV6_NETWORK = parseIpv6("2000::")!;
+
+export function isPublicIpAddress(address: string): boolean {
+  const ipv4 = parseIpv4(address);
+  if (ipv4 !== null) {
+    return !IPV4_BLOCKED_RANGES.some(({ network, prefix }) => isInCidr(ipv4, network, prefix, 8));
+  }
+
+  const ipv6 = parseIpv6(address);
+  if (ipv6 === null || !isInCidr(ipv6, GLOBAL_IPV6_NETWORK, 3, 16)) return false;
+  return !IPV6_BLOCKED_RANGES.some(({ network, prefix }) => isInCidr(ipv6, network, prefix, 16));
 }
 
 /**
@@ -58,7 +119,10 @@ export function isSafePublicHttpUrl(value: string): boolean {
     ) {
       return false;
     }
-    if (isPrivateIpv4(host) || isPrivateIpv6(host)) return false;
+    const address = host.replace(/^\[|\]$/g, "");
+    if ((address.includes(":") || /^\d+(?:\.\d+){0,3}$/.test(address)) && !isPublicIpAddress(address)) {
+      return false;
+    }
     return true;
   } catch {
     return false;

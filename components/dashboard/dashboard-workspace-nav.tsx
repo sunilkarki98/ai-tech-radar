@@ -2,8 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { getCategoryTone } from "@/lib/category-theme";
 import { AGENT_CATEGORY } from "@/lib/radar-categories";
-import type { AudienceFilter } from "@/types/radar";
-import { PERSONAL_VIEWS, type PersonalView } from "./dashboard-constants";
+import { PERSONAL_VIEWS, type PersonalView, type WatchlistCategory } from "./dashboard-constants";
 
 interface CategoryEntry {
   name: string;
@@ -12,8 +11,11 @@ interface CategoryEntry {
 }
 
 interface DashboardWorkspaceNavProps {
-  audience: AudienceFilter;
+  watchlistOnly?: boolean;
   personalView: PersonalView;
+  watchlistCategory: WatchlistCategory;
+  watchlistCounts: Record<WatchlistCategory, number>;
+  onChangeWatchlistCategory: (category: WatchlistCategory) => void;
   viewCounts: Record<PersonalView, number>;
   updatesCount: number;
   isReady: boolean;
@@ -36,8 +38,11 @@ interface DashboardWorkspaceNavProps {
 }
 
 export function DashboardWorkspaceNav({
-  audience,
+  watchlistOnly = false,
   personalView,
+  watchlistCategory,
+  watchlistCounts,
+  onChangeWatchlistCategory,
   viewCounts,
   updatesCount,
   isReady,
@@ -61,8 +66,32 @@ export function DashboardWorkspaceNav({
   return (
     <div className="workspace-nav-shell">
       <div className="workspace-tabs-row">
-        <div className="workspace-view-tabs" role="tablist" aria-label="Personal radar views">
-          {PERSONAL_VIEWS.filter((view) => view.id !== "new" || viewCounts.new > 0 || personalView === "new").map(
+        <div
+          className="workspace-view-tabs"
+          role={watchlistOnly ? "group" : "tablist"}
+          aria-label={watchlistOnly ? "Filter watchlist by type" : "Personal radar views"}
+        >
+          {watchlistOnly
+            ? ([
+                { id: "all", label: "All" },
+                { id: "repositories", label: "Repositories" },
+                { id: "apps", label: "Apps" },
+              ] as const).map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  className={`workspace-view-tab ${watchlistCategory === category.id ? "is-active" : ""}`}
+                  aria-pressed={watchlistCategory === category.id}
+                  disabled={!isReady}
+                  onClick={() => onChangeWatchlistCategory(category.id)}
+                >
+                  <span>{category.label}</span>
+                  <span className="workspace-tab-count">
+                    {isReady ? watchlistCounts[category.id] : "—"}
+                  </span>
+                </button>
+              ))
+            : PERSONAL_VIEWS.filter((view) => view.id !== "new" || viewCounts.new > 0 || personalView === "new").map(
             (view, index) => {
               const Icon = view.icon;
               const active = personalView === view.id;
@@ -96,7 +125,7 @@ export function DashboardWorkspaceNav({
         </div>
 
         <div className="workspace-tabs-actions">
-          {isReady && (
+          {isReady && personalView !== "saved" && (
             <button
               type="button"
               className={`workspace-personalize-btn ${isInterestEditorOpen ? "is-open" : ""}`}
@@ -109,9 +138,9 @@ export function DashboardWorkspaceNav({
           )}
           <Link
             className="workspace-tools-link"
-            href={audience !== "all" ? `/tools?audience=${audience}` : "/tools"}
+            href="/explore?type=apps"
           >
-            <span>Live Apps &amp; Demos</span>
+            <span>Explore apps</span>
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>

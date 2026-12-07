@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/dashboard",
-        destination: "/open-source-radar",
+        destination: "/explore",
         permanent: true,
       },
     ];

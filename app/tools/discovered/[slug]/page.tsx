@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DiscoveredToolDetails } from "@/components/tools/discovered-tool-details";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport, getTrendsReport } from "@/lib/radar";
+import { normalizeMetaDescription } from "@/lib/seo-metadata";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 type DiscoveredToolPageProps = {
@@ -20,14 +21,20 @@ export async function generateMetadata({ params }: DiscoveredToolPageProps): Pro
 
   if (!tool) return { title: "Tool not found" };
 
+  const description = normalizeMetaDescription(
+    tool.description,
+    `Explore ${tool.name} on AI Tech Radar.`,
+  );
+
   return {
     title: tool.name,
-    description: tool.description,
+    description,
     alternates: { canonical: "/tools/discovered/" + slug },
     openGraph: {
       title: tool.name + " — AI Tech Radar",
-      description: tool.description,
+      description,
       type: "website",
+      url: "/tools/discovered/" + slug,
     },
   };
 }

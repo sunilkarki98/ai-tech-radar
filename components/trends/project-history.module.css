@@ -16,22 +16,26 @@
 .kicker {
   display: inline-block;
   color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--text-badge);
+  line-height: var(--leading-badge);
+  font-weight: var(--weight-badge);
 }
 
 .heading h2 {
   margin: 4px 0;
   color: var(--ink);
-  font-size: 20px;
-  letter-spacing: -0.025em;
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+  font-weight: var(--weight-section);
+  letter-spacing: -0.015em;
 }
 
 .heading p {
   margin: 0;
   color: var(--ink);
-  font-size: 15.5px;
-  line-height: 1.55;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
 }
 
 .badge {
@@ -41,8 +45,9 @@
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent-dark);
-  font-size: 14px;
-  font-weight: 650;
+  font-size: var(--text-badge);
+  line-height: var(--leading-badge);
+  font-weight: var(--weight-badge);
 }
 
 .currentStats {
@@ -66,21 +71,23 @@
 .symbol {
   grid-row: span 2;
   color: var(--accent);
-  font-size: 19px;
+  font-size: var(--text-section);
   line-height: 1;
 }
 
 .currentStats strong {
   color: var(--ink);
-  font-size: 18px;
-  line-height: 1.25;
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+  font-weight: var(--weight-section);
   font-variant-numeric: tabular-nums;
 }
 
 .currentStats span:last-child {
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 550;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: var(--weight-meta);
 }
 
 .chartWrap {
@@ -130,15 +137,17 @@
 .axisTick,
 .xTick {
   fill: var(--muted);
-  font-size: 12px;
-  font-weight: 550;
+  font-size: var(--text-micro);
+  line-height: var(--leading-micro);
+  font-weight: var(--weight-micro);
   font-variant-numeric: tabular-nums;
 }
 
 .pointValue {
   fill: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--text-badge);
+  line-height: var(--leading-badge);
+  font-weight: var(--weight-badge);
   font-variant-numeric: tabular-nums;
 }
 
@@ -160,16 +169,17 @@
 .changeLabel {
   display: block;
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+  line-height: var(--leading-label);
 }
 
 .changeCard strong {
   display: block;
   margin-top: 6px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
   font-variant-numeric: tabular-nums;
 }
 
@@ -177,8 +187,9 @@
   display: block;
   margin-top: 5px;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: var(--weight-meta);
 }
 
 .positive {
@@ -195,7 +206,8 @@
 
 .pending {
   color: var(--muted);
-  font-size: 13.5px !important;
+  font-size: var(--text-meta) !important;
+  line-height: var(--leading-meta) !important;
   font-weight: 600 !important;
 }
 
@@ -206,8 +218,9 @@
   border-radius: 6px;
   background: var(--accent-soft);
   color: var(--ink);
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: var(--weight-meta);
 }
 
 .disclaimer {
@@ -215,8 +228,9 @@
   padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: var(--weight-meta);
 }
 
 .empty {
@@ -233,19 +247,22 @@
 .empty > span {
   flex: 0 0 auto;
   color: var(--accent);
-  font-size: 20px;
+  font-size: var(--text-section);
 }
 
 .empty strong {
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
 }
 
 .empty p {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-body);
 }
 
 @media (max-width: 850px) {
