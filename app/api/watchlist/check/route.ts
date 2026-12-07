@@ -1,3 +1,7 @@
+import { request as httpRequest } from "node:http";
+import type { IncomingMessage } from "node:http";
+import { request as httpsRequest } from "node:https";
+import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import type { DiscoveredTool, RadarItem } from "@/types/radar";
 import {
@@ -5,17 +9,25 @@ import {
   buildRadarItemFromGithubApi,
   buildRadarItemFromGithubAtom,
   extractWebAppSignal,
+  isPublicIpAddress,
   isSafePublicHttpUrl,
   parseWatchlistTarget,
   type GithubReleasePayload,
   type GithubRepoPayload,
   type WatchlistTarget,
 } from "@/lib/watchlist-checker";
+import {
+  buildPinnedRequestTarget,
+  headersForRedirect,
+  resolvePublicAddress,
+} from "@/lib/watchlist-ssrf.server";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_BATCH_TARGETS = 20;
 const MAX_BODY_BYTES = 512 * 1024;
 const REQUEST_TIMEOUT_MS = 6000;
+
+export const runtime = "nodejs";
 
 export interface WatchlistCheckEntryResult {
   requested: string;
@@ -34,17 +46,77 @@ interface CacheBucket {
 
 const checkCache = new Map<string, CacheBucket>();
 
+function requestPinnedUrl(
+  url: URL,
+  address: { address: string; family: 4 | 6 },
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const target = buildPinnedRequestTarget(url.toString(), address, isPublicIpAddress);
+  const headers = Object.fromEntries(new Headers(init.headers).entries());
+  headers.host = target.hostHeader;
+
+  const options = {
+    hostname: target.hostname,
+    family: target.family,
+    port: target.port,
+    path: target.path,
+    method: init.method ?? "GET",
+    headers,
+    agent: false,
+    signal: AbortSignal.timeout(timeoutMs),
+    ...(target.servername ? { servername: target.servername } : {}),
+  };
+
+  return new Promise((resolve, reject) => {
+    const onResponse = (incoming: IncomingMessage) => {
+      const responseHeaders = new Headers();
+      for (const [name, value] of Object.entries(incoming.headers)) {
+        if (value === undefined) continue;
+        if (Array.isArray(value)) {
+          for (const entry of value) responseHeaders.append(name, entry);
+        } else {
+          responseHeaders.set(name, value);
+        }
+      }
+
+      const status = incoming.statusCode ?? 200;
+      const body = status === 204 || status === 205 || status === 304
+        ? null
+        : Readable.toWeb(incoming) as ReadableStream<Uint8Array>;
+      resolve(new Response(body, {
+        status,
+        statusText: incoming.statusMessage,
+        headers: responseHeaders,
+      }));
+    };
+
+    const request = url.protocol === "https:"
+      ? httpsRequest(options, onResponse)
+      : httpRequest(options, onResponse);
+    request.on("error", reject);
+    request.end();
+  });
+}
+
 async function safeFetch(url: string, init: RequestInit = {}): Promise<Response> {
   let currentUrl = url;
+  let currentInit = init;
   for (let hop = 0; hop < 3; hop += 1) {
     if (!isSafePublicHttpUrl(currentUrl)) {
       throw new Error("Blocked unsafe or private URL target.");
     }
-    const response = await fetch(currentUrl, {
-      ...init,
-      redirect: "manual",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+    const parsedUrl = new URL(currentUrl);
+    const hopStartedAt = Date.now();
+    const address = await resolvePublicAddress(
+      parsedUrl.hostname,
+      isPublicIpAddress,
+      undefined,
+      REQUEST_TIMEOUT_MS,
+    );
+    const remainingTimeout = REQUEST_TIMEOUT_MS - (Date.now() - hopStartedAt);
+    if (remainingTimeout <= 0) throw new Error("URL check timed out.");
+    const response = await requestPinnedUrl(parsedUrl, address, currentInit, remainingTimeout);
     if (response.status >= 300 && response.status < 400) {
       const location = response.headers.get("location");
       if (!location) return response;
@@ -52,6 +124,11 @@ async function safeFetch(url: string, init: RequestInit = {}): Promise<Response>
       if (!isSafePublicHttpUrl(resolved)) {
         throw new Error("Redirect target is not a public HTTP(S) host.");
       }
+      await response.body?.cancel().catch(() => undefined);
+      currentInit = {
+        ...currentInit,
+        headers: headersForRedirect(currentUrl, resolved, currentInit.headers),
+      };
       currentUrl = resolved;
       continue;
     }

@@ -13,6 +13,7 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
 import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate } from "@/lib/format";
@@ -79,15 +80,15 @@ export function DiscoveredToolDetails({
 
   return (
     <main className="dashboard-shell tool-detail-shell" id="main-content">
-      <SiteHeader variant="dashboard" />
+      <SiteHeader variant="dashboard" activePage="explore" />
       <div className="tool-detail-main">
-        <Link className="tool-detail-back" href="/tools">
-          <ArrowLeft size={15} aria-hidden="true" /> Back to tools
+        <Link className="tool-detail-back" href="/explore">
+          <ArrowLeft size={15} aria-hidden="true" /> Back to Explore
         </Link>
 
         <header className="tool-detail-hero">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/tools">Tools &amp; apps</Link>
+            <Link href="/explore">Explore</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">App &amp; tool profile</span>
           </nav>
@@ -97,7 +98,15 @@ export function DiscoveredToolDetails({
             ))}
             <span className="tool-detail-role">Source verified</span>
           </div>
-          <h1>{tool.name}</h1>
+          <div className="tool-detail-title">
+            <ProjectIdentityIcon
+              size={40}
+              name={tool.name}
+              url={tool.url}
+              kind="app"
+            />
+            <h1>{tool.name}</h1>
+          </div>
           <p>{tool.description}</p>
           {topics.length > 0 && (
             <div className="tool-detail-topics tool-discovered-topics" aria-label="Topics">

@@ -62,6 +62,7 @@ const AGENT_RULES: Record<string, [readonly string[], readonly string[]]> = {
       "tool calling", "tool-calling", "function calling", "function-calling",
       "toolkit", "tools for agents", "agent tool", "browser use",
       "browser automation", "computer use", "agent integration", "agent action",
+      "search",
     ],
     ["agent", "llm", "language model", "claude", "codex"],
   ],

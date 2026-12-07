@@ -1,10 +1,8 @@
 import { getRadarReport } from "@/lib/radar";
 import { buildRssFeedXml } from "@/lib/rss";
+import { siteUrl } from "@/lib/site-url";
 
 export const revalidate = 300;
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ai-tech-radar-murex.vercel.app";
 
 /** Public RSS 2.0 feed of top breakout discoveries (supports ?lane= and ?category=). */
 export async function GET(request: Request) {

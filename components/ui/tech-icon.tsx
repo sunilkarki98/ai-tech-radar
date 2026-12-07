@@ -40,7 +40,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             TS
           </text>
         </svg>
@@ -49,7 +49,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Py
           </text>
         </svg>
@@ -58,7 +58,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Rs
           </text>
         </svg>
@@ -67,7 +67,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Go
           </text>
         </svg>
@@ -76,7 +76,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="currentColor" fontFamily="ui-sans-serif,system-ui,sans-serif">
+          <text x="8" y="11.5" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Y
           </text>
         </svg>

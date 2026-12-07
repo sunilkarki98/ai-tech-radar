@@ -1,9 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ai-tech-radar-murex.vercel.app";
 
 const siteDescription =
   "Find useful AI tools, open-source projects, developer libraries, emerging technology and technical discussions. Evidence-led discovery for developers, startup founders and technology creators.";
@@ -11,7 +9,7 @@ const siteDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AI Tech Radar — Find technology worth exploring",
+    default: "AI Tools, Open-Source AI & Tech Trends | AI Tech Radar",
     template: "%s | AI Tech Radar",
   },
   description: siteDescription,
@@ -38,7 +36,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "AI Tech Radar — Find technology worth exploring",
+    title: "AI Tools, Open-Source AI & Tech Trends | AI Tech Radar",
     description: siteDescription,
     url: "/",
     siteName: "AI Tech Radar",
@@ -49,13 +47,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "AI Tech Radar — Find technology worth exploring",
+        alt: "AI Tools, Open-Source AI & Tech Trends — AI Tech Radar",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Tech Radar — Find technology worth exploring",
+    title: "AI Tools, Open-Source AI & Tech Trends | AI Tech Radar",
     description: siteDescription,
     images: ["/opengraph-image"],
   },
@@ -110,7 +108,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>

@@ -4,14 +4,14 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AppWindow, ArrowUpRight, Bookmark, Check, GitBranch } from "lucide-react";
 import type { RadarItem } from "@/types/radar";
-import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudience } from "@/lib/radar-categories";
+import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudienceFilter } from "@/lib/radar-categories";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { filterHeroShippedEntries, type HeroShippedEntry, type HeroShippedFeed } from "@/lib/hero-launches";
 
 interface HeroLaunchRadarProps {
   feed: HeroShippedFeed;
   radarItems: RadarItem[];
-  activeAudience: HeroAudience;
+  activeAudience: HeroAudienceFilter;
 }
 
 export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunchRadarProps) {
@@ -69,7 +69,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
           </div>
           <p className="hero-shipped-kicker-sub">Fresh app launches and repository releases</p>
         </div>
-        <Link className="hero-shipped-watchlist-link" href="/dashboard?view=saved">
+        <Link className="hero-shipped-watchlist-link" href="/watchlist">
           <span>{isReady && savedCount > 0 ? "Watchlist (" + savedCount + ")" : "Open Watchlist"}</span>
           <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
@@ -79,8 +79,8 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
         <div className="hero-shipped-empty">
           <p>{contentType === "apps" ? "No matching app launches for this audience yet." : "No matching repository releases for this audience yet."}</p>
           <div className="hero-shipped-empty-links">
-            <Link href="/dashboard">Browse all repos -&gt;</Link>
-            <Link href="/tools">Browse live apps -&gt;</Link>
+            <Link href="/explore?type=repos">Browse all repos -&gt;</Link>
+            <Link href="/explore?type=apps">Browse live apps -&gt;</Link>
           </div>
         </div>
       ) : (
@@ -97,9 +97,15 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
                   </div>
                   <p className="hero-shipped-desc">{entry.description}</p>
                 </div>
-                <button type="button" className={"hero-shipped-track-btn" + (saved ? " is-saved" : "")} onClick={() => handleToggleTrack(entry)} aria-pressed={saved} aria-label={saved ? "Remove " + entry.title + " from watchlist" : "Track " + entry.title + " in watchlist"}>
+                <button
+                  type="button"
+                  className={"hero-shipped-track-btn" + (saved ? " is-saved" : "")}
+                  onClick={() => handleToggleTrack(entry)}
+                  aria-pressed={saved}
+                  aria-label={saved ? "Remove " + entry.title + " from watchlist" : "Track " + entry.title + " in watchlist"}
+                  title={saved ? "Remove from watchlist" : "Track in watchlist"}
+                >
                   {saved ? <Check size={13} aria-hidden="true" /> : <Bookmark size={13} aria-hidden="true" />}
-                  <span>{saved ? "Tracked" : "Track"}</span>
                 </button>
               </li>
             );
@@ -110,8 +116,8 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
       <div className="hero-shipped-footer">
         <span>Showing {filtered.items.length} of {filtered.totalMatched}</span>
         <div className="hero-shipped-footer-links">
-          <Link href="/dashboard">All repos <ArrowUpRight size={14} aria-hidden="true" /></Link>
-          <Link href="/tools">All live apps <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <Link href="/explore?type=repos">All repos <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <Link href="/explore?type=apps">All live apps <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </div>
       </div>
     </div>

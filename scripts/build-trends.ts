@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import type { OpenRouterTrendsReport } from "../types/radar.ts";
 
 export const RETENTION_DAYS = 90;
 export const WINDOWS = { "7d": 7, "30d": 30 } as const;
@@ -68,6 +69,81 @@ export interface DemoTrendsSummary {
   demos: DemoTrendRecord[];
 }
 
+export type AppTrendMetric = "likes" | "points" | "stars";
+
+export interface AppTrendObservation {
+  date: string;
+  likes: number | null;
+  points: number | null;
+  stars: number | null;
+}
+
+export interface AppTrendWindow {
+  from_date: string;
+  to_date: string;
+  elapsed_days: number;
+  likes: MetricDelta | null;
+  points: MetricDelta | null;
+  stars: MetricDelta | null;
+}
+
+export interface AppTrendRecord {
+  name: string;
+  url: string;
+  category: string;
+  description: string;
+  metric: AppTrendMetric;
+  source_types: string[];
+  first_observed: string;
+  latest_observed: string;
+  observations: AppTrendObservation[];
+  change_7d: AppTrendWindow | null;
+  change_30d: AppTrendWindow | null;
+}
+
+export interface AppTrendsSummary {
+  snapshot_days: number;
+  start_date: string | null;
+  end_date: string | null;
+  apps_tracked: number;
+  apps: AppTrendRecord[];
+}
+
+export interface ModelTrendObservation {
+  date: string;
+  downloads: number | null;
+}
+
+export interface ModelTrendWindow {
+  from_date: string;
+  to_date: string;
+  elapsed_days: number;
+  downloads: MetricDelta | null;
+}
+
+export interface ModelTrendRecord {
+  name: string;
+  url: string;
+  pipeline_tag: string | null;
+  description: string | null;
+  downloads_30d: number | null;
+  likes: number | null;
+  tags: string[];
+  first_observed: string;
+  latest_observed: string;
+  observations: ModelTrendObservation[];
+  change_7d: ModelTrendWindow | null;
+  change_30d: ModelTrendWindow | null;
+}
+
+export interface ModelTrendsSummary {
+  snapshot_days: number;
+  start_date: string | null;
+  end_date: string | null;
+  models_tracked: number;
+  models: ModelTrendRecord[];
+}
+
 export interface TrendsReport {
   schema_version: number;
   generated_at: string;
@@ -81,6 +157,9 @@ export interface TrendsReport {
   minimum_window_days: { "7d": number; "30d": number };
   projects: TrendProjectRecord[];
   demo_trends?: DemoTrendsSummary;
+  app_trends?: AppTrendsSummary;
+  model_trends?: ModelTrendsSummary;
+  openrouter_trends?: OpenRouterTrendsReport;
 }
 
 export function canonicalGithubUrl(value: unknown): string | null {
@@ -110,6 +189,33 @@ export function canonicalSpaceUrl(value: unknown): string | null {
     const space = parts[2];
     if (!owner || !space) return null;
     return `https://huggingface.co/spaces/${owner.toLowerCase()}/${space.toLowerCase()}`;
+  } catch {
+    return null;
+  }
+}
+
+export function canonicalHuggingFaceModelUrl(value: unknown): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  try {
+    const parsed = new URL(value.trim());
+    if (parsed.hostname.toLowerCase().replace(/^www\./, "") !== "huggingface.co") return null;
+    const parts = parsed.pathname.split("/").filter(Boolean);
+    if (parts.length !== 2 || parts.some((part) => !/^[\w.-]+$/.test(part))) return null;
+    return `https://huggingface.co/${parts[0]}/${parts[1]}`;
+  } catch {
+    const parts = value.trim().split("/");
+    if (parts.length !== 2 || parts.some((part) => !/^[\w.-]+$/.test(part))) return null;
+    return `https://huggingface.co/${parts[0]}/${parts[1]}`;
+  }
+}
+
+function canonicalToolUrl(value: unknown): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  try {
+    const parsed = new URL(value.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    const pathname = parsed.pathname.replace(/\/+$/, "");
+    return `${parsed.protocol}//${parsed.host.toLowerCase()}${pathname}`;
   } catch {
     return null;
   }
@@ -222,6 +328,54 @@ function compareDemoWindow(
   };
 }
 
+function compareModelWindow(
+  observations: ModelTrendObservation[],
+  days: number,
+): ModelTrendWindow | null {
+  if (observations.length < 2) return null;
+  const latest = observations[observations.length - 1];
+  const cutoff = addDaysIso(latest.date, -days);
+  const baselines = observations.slice(0, -1).filter((entry) => entry.date <= cutoff);
+  if (baselines.length === 0) return null;
+
+  const baseline = baselines[baselines.length - 1];
+  const downloads = metricChange(baseline.downloads, latest.downloads);
+  if (downloads === null) return null;
+
+  return {
+    from_date: baseline.date,
+    to_date: latest.date,
+    elapsed_days: daysBetween(baseline.date, latest.date),
+    downloads,
+  };
+}
+
+function compareAppWindow(
+  observations: AppTrendObservation[],
+  days: number,
+): AppTrendWindow | null {
+  if (observations.length < 2) return null;
+  const latest = observations[observations.length - 1];
+  const cutoff = addDaysIso(latest.date, -days);
+  const baselines = observations.slice(0, -1).filter((entry) => entry.date <= cutoff);
+  if (baselines.length === 0) return null;
+
+  const baseline = baselines[baselines.length - 1];
+  const likes = metricChange(baseline.likes, latest.likes);
+  const points = metricChange(baseline.points, latest.points);
+  const stars = metricChange(baseline.stars, latest.stars);
+  if (likes === null && points === null && stars === null) return null;
+
+  return {
+    from_date: baseline.date,
+    to_date: latest.date,
+    elapsed_days: daysBetween(baseline.date, latest.date),
+    likes,
+    points,
+    stars,
+  };
+}
+
 export async function buildDemoTrends(toolSnapshotsDir: string): Promise<DemoTrendsSummary> {
   let snapshots = await loadSnapshotFiles(toolSnapshotsDir);
   if (snapshots.length > 0) {
@@ -309,10 +463,244 @@ export async function buildDemoTrends(toolSnapshotsDir: string): Promise<DemoTre
   };
 }
 
+export async function buildAppTrends(toolSnapshotsDir: string): Promise<AppTrendsSummary> {
+  let snapshots = await loadSnapshotFiles(toolSnapshotsDir);
+  if (snapshots.length > 0) {
+    const latestSnapshotDate = snapshots[snapshots.length - 1].date;
+    const cutoffDate = addDaysIso(latestSnapshotDate, -(RETENTION_DAYS - 1));
+    snapshots = snapshots.filter((entry) => entry.date >= cutoffDate);
+  }
+
+  const byUrl = new Map<string, {
+    name: string;
+    category: string;
+    description: string;
+    metric: AppTrendMetric;
+    sourceTypes: Set<string>;
+    observations: Map<string, AppTrendObservation>;
+  }>();
+  const snapshotDates: string[] = [];
+
+  for (const { date: dateText, items } of snapshots) {
+    snapshotDates.push(dateText);
+    for (const item of items) {
+      if (!item || typeof item !== "object") continue;
+      const url = canonicalToolUrl(item.url);
+      if (!url) continue;
+      const signals = item.signals && typeof item.signals === "object"
+        ? item.signals as Record<string, unknown>
+        : {};
+      const sourceTypes = new Set(
+        Array.isArray(item.discovery_sources)
+          ? item.discovery_sources.flatMap((source) =>
+            source && typeof source === "object" && typeof source.type === "string" ? [source.type] : [])
+          : [],
+      );
+      const likes = sourceTypes.has("huggingface") ? optionalCount(signals.likes) : null;
+      const points = sourceTypes.has("hacker_news") ? optionalCount(signals.points) : null;
+      const stars = sourceTypes.has("github") ? optionalCount(signals.stars) : null;
+      const metric: AppTrendMetric | null = likes !== null
+        ? "likes"
+        : points !== null
+          ? "points"
+          : stars !== null
+            ? "stars"
+            : null;
+      if (!metric) continue;
+
+      const name = typeof item.name === "string" && item.name.trim() ? item.name.trim() : url;
+      const categories = Array.isArray(item.categories) ? item.categories : [];
+      const category = typeof categories[0] === "string" && categories[0].trim()
+        ? categories[0].trim()
+        : "AI app";
+      const description = typeof item.description === "string" ? item.description.trim() : "";
+
+      let entry = byUrl.get(url);
+      if (!entry) {
+        entry = {
+          name,
+          category,
+          description,
+          metric,
+          sourceTypes: new Set(),
+          observations: new Map(),
+        };
+        byUrl.set(url, entry);
+      } else {
+        entry.name = name;
+        entry.category = category;
+        if (description) entry.description = description;
+        entry.metric = metric;
+      }
+      for (const sourceType of sourceTypes) entry.sourceTypes.add(sourceType);
+
+      const previous = entry.observations.get(dateText);
+      entry.observations.set(dateText, {
+        date: dateText,
+        likes: likes ?? previous?.likes ?? null,
+        points: points ?? previous?.points ?? null,
+        stars: stars ?? previous?.stars ?? null,
+      });
+    }
+  }
+
+  const apps: AppTrendRecord[] = [];
+  for (const [url, entry] of byUrl.entries()) {
+    const observations = [...entry.observations.keys()]
+      .sort()
+      .map((dateText) => entry.observations.get(dateText)!);
+    apps.push({
+      name: entry.name,
+      url,
+      category: entry.category,
+      description: entry.description,
+      metric: entry.metric,
+      source_types: [...entry.sourceTypes].sort(),
+      first_observed: observations[0].date,
+      latest_observed: observations[observations.length - 1].date,
+      observations,
+      change_7d: compareAppWindow(observations, WINDOWS["7d"]),
+      change_30d: compareAppWindow(observations, WINDOWS["30d"]),
+    });
+  }
+
+  apps.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  return {
+    snapshot_days: snapshotDates.length,
+    start_date: snapshotDates[0] ?? null,
+    end_date: snapshotDates[snapshotDates.length - 1] ?? null,
+    apps_tracked: apps.length,
+    apps,
+  };
+}
+
+export async function buildModelTrends(modelSnapshotsDir: string): Promise<ModelTrendsSummary> {
+  let snapshots = await loadSnapshotFiles(modelSnapshotsDir);
+  if (snapshots.length > 0) {
+    const latestSnapshotDate = snapshots[snapshots.length - 1].date;
+    const cutoffDate = addDaysIso(latestSnapshotDate, -(RETENTION_DAYS - 1));
+    snapshots = snapshots.filter((entry) => entry.date >= cutoffDate);
+  }
+
+  const byUrl = new Map<string, {
+    name: string;
+    pipelineTag: string | null;
+    description: string | null;
+    downloads30d: number | null;
+    likes: number | null;
+    tags: string[];
+    observations: Map<string, ModelTrendObservation>;
+  }>();
+  const snapshotDates: string[] = [];
+
+  for (const { date: dateText, items } of snapshots) {
+    snapshotDates.push(dateText);
+    for (const item of items) {
+      if (!item || typeof item !== "object") continue;
+      const url = canonicalHuggingFaceModelUrl(item.url ?? item.id);
+      if (!url) continue;
+
+      const downloads = optionalCount(item.downloadsAllTime ?? item.downloads_all_time);
+      if (downloads === null) continue;
+      const name = typeof item.id === "string" && item.id.trim()
+        ? item.id.trim()
+        : url.replace(/^https:\/\/huggingface\.co\//, "");
+      const pipelineTag = typeof item.pipeline_tag === "string" && item.pipeline_tag.trim()
+        ? item.pipeline_tag.trim()
+        : null;
+      const description = typeof item.description === "string" && item.description.trim()
+        ? item.description.trim()
+        : null;
+      const likes = optionalCount(item.likes);
+      const downloads30d = optionalCount(item.downloads);
+      const tags = Array.isArray(item.tags)
+        ? [...new Set(item.tags.filter((tag): tag is string => typeof tag === "string" && Boolean(tag.trim())).map((tag) => tag.trim()))].slice(0, 12)
+        : [];
+
+      let entry = byUrl.get(url);
+      if (!entry) {
+        entry = {
+          name,
+          pipelineTag,
+          description,
+          downloads30d,
+          likes,
+          tags,
+          observations: new Map(),
+        };
+        byUrl.set(url, entry);
+      } else {
+        entry.name = name;
+        entry.pipelineTag = pipelineTag;
+        entry.description = description;
+        entry.downloads30d = downloads30d;
+        entry.likes = likes;
+        entry.tags = tags;
+      }
+
+      entry.observations.set(dateText, { date: dateText, downloads });
+    }
+  }
+
+  const models: ModelTrendRecord[] = [];
+  for (const [url, entry] of byUrl.entries()) {
+    const observations = [...entry.observations.keys()]
+      .sort()
+      .map((dateText) => entry.observations.get(dateText)!);
+    models.push({
+      name: entry.name,
+      url,
+      pipeline_tag: entry.pipelineTag,
+      description: entry.description,
+      downloads_30d: entry.downloads30d,
+      likes: entry.likes,
+      tags: entry.tags,
+      first_observed: observations[0].date,
+      latest_observed: observations[observations.length - 1].date,
+      observations,
+      change_7d: compareModelWindow(observations, WINDOWS["7d"]),
+      change_30d: compareModelWindow(observations, WINDOWS["30d"]),
+    });
+  }
+
+  models.sort((a, b) => {
+    const latestB = b.observations[b.observations.length - 1]?.downloads ?? -1;
+    const latestA = a.observations[a.observations.length - 1]?.downloads ?? -1;
+    if (latestB !== latestA) return latestB - latestA;
+    return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+  });
+
+  return {
+    snapshot_days: snapshotDates.length,
+    start_date: snapshotDates[0] ?? null,
+    end_date: snapshotDates[snapshotDates.length - 1] ?? null,
+    models_tracked: models.length,
+    models,
+  };
+}
+
+async function loadOpenRouterReport(reportPath: string): Promise<OpenRouterTrendsReport | undefined> {
+  try {
+    const parsed: unknown = JSON.parse(await fs.readFile(reportPath, "utf8"));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return undefined;
+    const report = parsed as Partial<OpenRouterTrendsReport>;
+    if (
+      report.schema_version !== 1 ||
+      typeof report.generated_at !== "string" ||
+      !["available", "partial", "unavailable", "unconfigured"].includes(String(report.status)) ||
+      !report.apps || typeof report.apps !== "object" ||
+      !report.models || typeof report.models !== "object"
+    ) return undefined;
+    return report as OpenRouterTrendsReport;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function buildTrends(
   snapshotsDir: string,
   generatedAt?: string,
-  options?: { toolSnapshotsDir?: string },
+  options?: { toolSnapshotsDir?: string; modelSnapshotsDir?: string; openRouterReportPath?: string },
 ): Promise<TrendsReport> {
   let snapshots = await loadSnapshotFiles(snapshotsDir);
   if (snapshots.length > 0) {
@@ -384,6 +772,15 @@ export async function buildTrends(
   const demoTrends = options?.toolSnapshotsDir
     ? await buildDemoTrends(options.toolSnapshotsDir)
     : undefined;
+  const appTrends = options?.toolSnapshotsDir
+    ? await buildAppTrends(options.toolSnapshotsDir)
+    : undefined;
+  const modelTrends = options?.modelSnapshotsDir
+    ? await buildModelTrends(options.modelSnapshotsDir)
+    : undefined;
+  const openRouterTrends = options?.openRouterReportPath
+    ? await loadOpenRouterReport(options.openRouterReportPath)
+    : undefined;
 
   return {
     schema_version: 1,
@@ -398,6 +795,9 @@ export async function buildTrends(
     minimum_window_days: { ...WINDOWS },
     projects,
     ...(demoTrends ? { demo_trends: demoTrends } : {}),
+    ...(appTrends ? { app_trends: appTrends } : {}),
+    ...(modelTrends ? { model_trends: modelTrends } : {}),
+    ...(openRouterTrends ? { openrouter_trends: openRouterTrends } : {}),
   };
 }
 
@@ -406,8 +806,14 @@ export async function writeTrends(
   outputPath: string,
   generatedAt?: string,
   toolSnapshotsDir?: string,
+  modelSnapshotsDir?: string,
+  openRouterReportPath?: string,
 ): Promise<TrendsReport> {
-  const report = await buildTrends(snapshotsDir, generatedAt, { toolSnapshotsDir });
+  const report = await buildTrends(snapshotsDir, generatedAt, {
+    toolSnapshotsDir,
+    modelSnapshotsDir,
+    openRouterReportPath,
+  });
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
   await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   return report;
@@ -419,10 +825,12 @@ async function main(): Promise<void> {
     "reports/trends.json",
     undefined,
     "reports/tool-snapshots",
+    "reports/model-snapshots",
+    "reports/openrouter.json",
   );
-  const { coverage, demo_trends: demoTrends } = output;
+  const { coverage, demo_trends: demoTrends, app_trends: appTrends, model_trends: modelTrends } = output;
   console.log(
-    `Built reports/trends.json: ${coverage.repositories_tracked} GitHub repositories (${coverage.snapshot_days} day(s)), ${demoTrends?.demos_tracked ?? 0} HF Spaces (${demoTrends?.snapshot_days ?? 0} day(s)).`,
+    `Built reports/trends.json: ${coverage.repositories_tracked} GitHub repositories (${coverage.snapshot_days} day(s)), ${appTrends?.apps_tracked ?? 0} apps with engagement metrics (${appTrends?.snapshot_days ?? 0} day(s)), ${demoTrends?.demos_tracked ?? 0} HF Spaces, ${modelTrends?.models_tracked ?? 0} HF models (${modelTrends?.snapshot_days ?? 0} day(s)).`,
   );
 }
 

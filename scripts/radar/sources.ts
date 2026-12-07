@@ -116,6 +116,9 @@ const HF_SPACE_FILTER_TAGS = [
 
 const AGENT_SEARCH_QUERIES = [
   "topic:ai-agents",
+  "topic:ai-agent",
+  "topic:agent-infrastructure",
+  "topic:ai-search",
   "topic:agent-skills",
   "topic:mcp-server",
   "topic:llm-security",

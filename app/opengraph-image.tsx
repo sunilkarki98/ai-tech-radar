@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { siteUrl } from "@/lib/site-url";
 
-export const alt = "AI Tech Radar — Find technology worth exploring";
+export const alt = "AI Tools, Open-Source AI & Tech Trends — AI Tech Radar";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -89,7 +90,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>For developers · founders · technology creators</span>
-          <span>ai-tech-radar-murex.vercel.app</span>
+          <span>{new URL(siteUrl).host}</span>
         </div>
       </div>
     ),

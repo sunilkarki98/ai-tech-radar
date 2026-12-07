@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
   Bookmark,
@@ -18,7 +17,7 @@ import {
 } from "lucide-react";
 import { AUDIENCE_OPTIONS, isAudienceFilter } from "@/components/dashboard/dashboard-constants";
 import { SiteHeader } from "@/components/layout/site-header";
-import { TechIcon } from "@/components/ui/tech-icon";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { TrendingCarousel } from "@/components/ui/trending-carousel";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { formatCompactCount, formatDisplayDate, formatShortDate, stripDecorativeEmoji } from "@/lib/format";
@@ -43,6 +42,7 @@ import type {
   ToolDiscoveryReport,
   ToolDiscoverySourceType,
 } from "@/types/radar";
+import { getRouteSearchParam, type RouteSearchParams } from "@/lib/route-search-params";
 
 type SortMode = "signal" | "rising" | "updated" | "launched" | "name";
 type SourceFilter = "all" | ToolDiscoverySourceType;
@@ -119,17 +119,19 @@ function externalSourceUrl(tool: DiscoveredTool) {
 export function ToolsDirectory({
   report,
   trends = null,
+  initialSearchParams,
 }: {
   report: ToolDiscoveryReport | null;
   trends?: RadarTrendsReport | null;
+  initialSearchParams: RouteSearchParams;
 }) {
-  const searchParams = useSearchParams();
-  const initialAudience = searchParams.get("audience");
+  const searchParams = initialSearchParams;
+  const initialAudience = getRouteSearchParam(searchParams, "audience");
   const [audience, setAudience] = useState<AudienceFilter>(
     isAudienceFilter(initialAudience) ? initialAudience : "all",
   );
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [category, setCategory] = useState(searchParams.get("category") ?? "All tools");
+  const [query, setQuery] = useState(getRouteSearchParam(searchParams, "q") ?? "");
+  const [category, setCategory] = useState(getRouteSearchParam(searchParams, "category") ?? "All tools");
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState<SortMode>("signal");
@@ -254,7 +256,7 @@ export function ToolsDirectory({
 
   return (
     <main className="dashboard-shell tools-directory-shell" id="main-content">
-      <SiteHeader variant="dashboard" audience={audience} />
+      <SiteHeader variant="dashboard" activePage="explore" audience={audience} />
       <div className="tools-directory-main">
         <section className="tools-directory-hero" aria-labelledby="tools-title">
           <div className="tools-directory-copy">
@@ -262,8 +264,8 @@ export function ToolsDirectory({
             <h1 id="tools-title">Ready-to-use AI apps, SaaS launches, and interactive demos.</h1>
             <p>
               Browse verified browser-runnable AI products, live product launches, and interactive Hugging Face Spaces. Looking for open-source code repositories or research papers? Check{" "}
-              <Link href={audience !== "all" ? `/open-source-radar?audience=${audience}` : "/open-source-radar"}>
-                Open-Source Radar
+              <Link href={audience !== "all" ? `/explore?type=repos&audience=${audience}` : "/explore?type=repos"}>
+                Repositories
               </Link>.
             </p>
             <div className="tools-hero-footnote">
@@ -488,10 +490,11 @@ export function ToolsDirectory({
                       </div>
                       <h2>
                         <Link href={"/tools/discovered/" + getProjectSlug(tool.name)} className="title-with-tech-icon">
-                          <TechIcon
-                            size={16}
-                            toolCategory={primaryCategory}
-                            sourceTypes={tool.discovery_sources.map((s) => s.type)}
+                          <ProjectIdentityIcon
+                            size={30}
+                            name={tool.name}
+                            url={tool.url}
+                            kind="app"
                           />
                           <span>{stripDecorativeEmoji(tool.name) || tool.name}</span>
                         </Link>
@@ -592,8 +595,8 @@ export function ToolsDirectory({
             <a href="mailto:cosmicsoul1998@gmail.com">
               <Mail size={13} aria-hidden="true" /> cosmicsoul1998@gmail.com
             </a>
-            <Link href="/">
-              About AI Tech Radar <ArrowUpRight size={13} aria-hidden="true" />
+            <Link href="/methodology">
+              How the radar works <ArrowUpRight size={13} aria-hidden="true" />
             </Link>
           </div>
         </footer>

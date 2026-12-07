@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { BadgeEmbed } from "@/components/tools/badge-embed";
 import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
 import { ProjectHistory } from "@/components/trends/project-history";
@@ -25,6 +26,8 @@ import { getProjectIdentity } from "@/lib/project-identity";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
+import { normalizeMetaDescription } from "@/lib/seo-metadata";
+import { siteUrl } from "@/lib/site-url";
 
 type ToolPageProps = {
   params: Promise<{ slug: string }>;
@@ -43,20 +46,20 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     return { title: "Tool not found" };
   }
 
+  const description = normalizeMetaDescription(
+    item.readme_summary || item.description,
+    `Explore ${item.title} on AI Tech Radar.`,
+  );
+
   return {
     title: item.title,
-    description:
-      stripDecorativeEmoji(item.readme_summary) ||
-      stripDecorativeEmoji(item.description) ||
-      `Explore ${item.title} on AI Tech Radar.`,
+    description,
     alternates: { canonical: `/tools/${slug}` },
     openGraph: {
       title: `${item.title} — AI Tech Radar`,
-      description:
-        stripDecorativeEmoji(item.readme_summary) ||
-        stripDecorativeEmoji(item.description) ||
-        "Explore this open-source project on AI Tech Radar.",
+      description,
       type: "article",
+      url: `/tools/${slug}`,
     },
   };
 }
@@ -91,9 +94,6 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
   const collected = formatDisplayDate(report?.date);
   const isGithubRepo =
     item.url.includes("github.com/") || Boolean(item.external_url?.includes("github.com/"));
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ai-tech-radar-murex.vercel.app";
-
   const facts = [
     item.language && item.language !== "Not listed"
       ? { label: "Main language", value: item.language, icon: Code2 }
@@ -125,16 +125,16 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
 
   return (
     <main className="dashboard-shell tool-detail-shell" id="main-content">
-      <SiteHeader variant="dashboard" />
+      <SiteHeader variant="dashboard" activePage="explore" />
 
       <div className="tool-detail-main">
-        <Link className="tool-detail-back" href="/open-source-radar">
-          <ArrowLeft size={15} aria-hidden="true" /> Back to Open-Source Radar
+        <Link className="tool-detail-back" href="/explore">
+          <ArrowLeft size={15} aria-hidden="true" /> Back to Explore
         </Link>
 
         <header className="tool-detail-hero">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/open-source-radar">Open-Source Radar</Link>
+            <Link href="/explore">Explore</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{isSecurityTool ? "Agent security" : "Project details"}</span>
           </nav>
@@ -152,7 +152,20 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
               </span>
             )}
           </div>
-          <h1>{stripDecorativeEmoji(item.title) || item.title}</h1>
+          <div className="tool-detail-title">
+            <ProjectIdentityIcon
+              size={40}
+              name={item.title}
+              url={item.url}
+              kind={item.url.includes("github.com/") ? "repository" : "generic"}
+              category={item.category}
+              language={item.language}
+              sdk={item.sdk}
+              agentEcosystem={item.agent_ecosystem}
+              agentType={item.agent_type}
+            />
+            <h1>{stripDecorativeEmoji(item.title) || item.title}</h1>
+          </div>
           <p>{heroSummary}</p>
           <div className="tool-detail-actions">
             <a className="button-primary" href={item.url} target="_blank" rel="noreferrer">
@@ -318,7 +331,7 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
         </div>
 
         <footer className="tool-detail-footer">
-          <Link href="/open-source-radar">
+          <Link href="/explore">
             <ArrowLeft size={14} aria-hidden="true" /> Back to discoveries
           </Link>
           <span>Collected {collected ?? "—"} — Verify details with the original source.</span>

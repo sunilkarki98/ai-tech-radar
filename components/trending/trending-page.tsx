@@ -1,0 +1,1025 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Activity, ArrowBigUp, ArrowDownToLine, ArrowUpRight, Flame, Heart, Star, TrendingUp } from "lucide-react";
+import { SiteHeader } from "@/components/layout/site-header";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
+import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
+import { usePersonalRadar } from "@/hooks/use-personal-radar";
+import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
+import { getProjectSlug } from "@/lib/project-slug";
+import { canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
+import type {
+  AppTrendRecord,
+  DiscoveredTool,
+  DemoTrendRecord,
+  ModelTrendRecord,
+  OpenRouterPeriodData,
+  OpenRouterTrendStatus,
+  OpenRouterUsageRow,
+  RadarItem,
+  RadarProjectTrend,
+  RadarReport,
+  RadarTrendMetricChange,
+  ToolDiscoveryReport,
+} from "@/types/radar";
+import { getRouteSearchParam, type RouteSearchParams } from "@/lib/route-search-params";
+import styles from "./trending-page.module.css";
+
+type TrendPeriod = "day" | "week" | "month";
+type TrendCategory = "apps" | "repos" | "models";
+type TrendSource = "discovery" | "openrouter";
+type TrendMetric = "stars" | "likes" | "points" | "downloads";
+
+interface TrendChange {
+  start: number;
+  end: number;
+  delta: number;
+  fromDate: string;
+  toDate: string;
+  elapsedDays: number;
+}
+
+interface TrendingEntry {
+  key: string;
+  title: string;
+  description: string;
+  category: string;
+  kind: string;
+  href: string;
+  externalUrl: string;
+  external: boolean;
+  sourceLabel: string;
+  metric: TrendMetric;
+  change: TrendChange;
+  showDelta: boolean;
+  watchlistItem?: RadarItem;
+  watchlistTool?: DiscoveredTool;
+}
+
+interface LeaderboardData {
+  entries: TrendingEntry[];
+  trackedCount: number;
+  hasWindowData: boolean;
+  freshWindowCount: number;
+  available: boolean;
+  relativeRanking?: boolean;
+}
+
+interface OpenRouterLeaderboardData {
+  rows: OpenRouterUsageRow[];
+  periodData: OpenRouterPeriodData | null;
+  status: OpenRouterTrendStatus;
+  attribution: string | null;
+}
+
+const PERIODS: { id: TrendPeriod; label: string }[] = [
+  { id: "day", label: "Day" },
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" },
+];
+
+const CATEGORIES: { id: TrendCategory; label: string }[] = [
+  { id: "apps", label: "Apps" },
+  { id: "repos", label: "Repos" },
+  { id: "models", label: "AI models" },
+];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isIsoDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = Date.parse(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed) && new Date(parsed).toISOString().slice(0, 10) === value;
+}
+
+function isProjectTrendRecord(value: unknown): value is RadarProjectTrend {
+  return isRecord(value) && typeof value.title === "string" && value.title.trim().length > 0 &&
+    typeof value.url === "string" && value.url.trim().length > 0 &&
+    Array.isArray(value.observations);
+}
+
+function isDemoTrendRecord(value: unknown): value is DemoTrendRecord {
+  return isRecord(value) && typeof value.name === "string" && value.name.trim().length > 0 &&
+    typeof value.url === "string" && value.url.trim().length > 0 &&
+    typeof value.category === "string" && Array.isArray(value.observations);
+}
+
+function isAppTrendRecord(value: unknown): value is AppTrendRecord {
+  return isRecord(value) && typeof value.name === "string" && value.name.trim().length > 0 &&
+    typeof value.url === "string" && value.url.trim().length > 0 &&
+    (value.metric === "likes" || value.metric === "points" || value.metric === "stars") &&
+    Array.isArray(value.observations);
+}
+
+function isModelTrendRecord(value: unknown): value is ModelTrendRecord {
+  return isRecord(value) && typeof value.name === "string" && value.name.trim().length > 0 &&
+    typeof value.url === "string" && value.url.trim().length > 0 &&
+    Array.isArray(value.observations);
+}
+
+function isOpenRouterUsageRow(value: unknown): value is OpenRouterUsageRow {
+  return isRecord(value) && typeof value.id === "string" && typeof value.name === "string" &&
+    typeof value.url === "string" && Number.isSafeInteger(value.rank) && Number(value.rank) > 0 &&
+    typeof value.total_tokens === "string" && /^\d+$/.test(value.total_tokens) &&
+    (value.total_requests === undefined || (Number.isSafeInteger(value.total_requests) && Number(value.total_requests) >= 0)) &&
+    (value.previous_total_tokens === undefined || (typeof value.previous_total_tokens === "string" && /^\d+$/.test(value.previous_total_tokens))) &&
+    (value.delta_tokens === undefined || (typeof value.delta_tokens === "string" && /^\d+$/.test(value.delta_tokens))) &&
+    (value.growth_percent === undefined || (typeof value.growth_percent === "number" && Number.isFinite(value.growth_percent)));
+}
+
+function isOpenRouterPeriodData(value: unknown): value is OpenRouterPeriodData {
+  return isRecord(value) && isIsoDate(value.start_date) && isIsoDate(value.end_date) && Array.isArray(value.rows);
+}
+
+function buildOpenRouterLeaderboard(
+  radarReport: RadarReport | null,
+  category: "apps" | "models",
+  period: TrendPeriod,
+): OpenRouterLeaderboardData {
+  const report = radarReport?.trends?.openrouter_trends;
+  const rawPeriodData = category === "apps" ? report?.apps?.[period] : report?.models?.[period];
+  const periodData = isOpenRouterPeriodData(rawPeriodData) ? rawPeriodData : null;
+  const status: OpenRouterTrendStatus = report?.status ?? "unconfigured";
+  return {
+    rows: periodData?.rows.filter(isOpenRouterUsageRow) ?? [],
+    periodData,
+    status,
+    attribution: category === "apps" ? report?.app_attribution ?? null : report?.model_attribution ?? null,
+  };
+}
+
+function formatUsageCount(value: string): string {
+  return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(BigInt(value));
+}
+
+function formatUsageDateRange(start: string, end: string): string {
+  const formattedStart = formatShortDate(start) ?? start;
+  const formattedEnd = formatShortDate(end) ?? end;
+  return start === end ? formattedStart : `${formattedStart}–${formattedEnd}`;
+}
+
+function isRadarItem(value: unknown): value is RadarItem {
+  return isRecord(value) && typeof value.title === "string" && value.title.trim().length > 0 &&
+    typeof value.url === "string" && value.url.trim().length > 0;
+}
+
+function isDiscoveredTool(value: unknown): value is DiscoveredTool {
+  return isRecord(value) && typeof value.name === "string" && value.name.trim().length > 0 &&
+    typeof value.url === "string" && value.url.trim().length > 0 &&
+    Array.isArray(value.categories) && value.categories.every((category) => typeof category === "string") &&
+    (value.source_urls === undefined || (Array.isArray(value.source_urls) && value.source_urls.every((url) => typeof url === "string")));
+}
+
+function isMetricChange(value: unknown): value is RadarTrendMetricChange {
+  if (!isRecord(value)) return false;
+  const { start, end, delta } = value;
+  return typeof start === "number" && Number.isFinite(start) && start >= 0 &&
+    typeof end === "number" && Number.isFinite(end) && end >= 0 &&
+    typeof delta === "number" && Number.isFinite(delta) && Math.abs((end - start) - delta) < 0.001;
+}
+
+function getElapsedDays(fromDate: string, toDate: string): number {
+  const from = Date.parse(`${fromDate}T00:00:00Z`);
+  const to = Date.parse(`${toDate}T00:00:00Z`);
+  if (Number.isNaN(from) || Number.isNaN(to)) return 0;
+  return Math.round((to - from) / 86_400_000);
+}
+
+function addDays(date: string, days: number): string | null {
+  if (!isIsoDate(date)) return null;
+  const timestamp = Date.parse(`${date}T00:00:00Z`) + days * 86_400_000;
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+function latestObservedDate(records: Array<{ observations: unknown[] }>): string | null {
+  let latestDate: string | null = null;
+  for (const record of records) {
+    for (const observation of record.observations) {
+      if (!isRecord(observation) || !isIsoDate(observation.date)) continue;
+      if (!latestDate || observation.date > latestDate) latestDate = observation.date;
+    }
+  }
+  return latestDate;
+}
+
+function getDailyChange(observations: unknown, metric: TrendMetric, latestSnapshotDate: string | null): TrendChange | null {
+  if (!Array.isArray(observations) || !latestSnapshotDate) return null;
+  const previousDate = addDays(latestSnapshotDate, -1);
+  if (!previousDate) return null;
+
+  const values = new Map<string, number>();
+  for (const observation of observations) {
+    if (!isRecord(observation) || !isIsoDate(observation.date)) continue;
+    const value = observation[metric];
+    if (typeof value === "number" && Number.isFinite(value) && value >= 0) {
+      values.set(observation.date, value);
+    }
+  }
+
+  const start = values.get(previousDate);
+  const end = values.get(latestSnapshotDate);
+  if (start === undefined || end === undefined) return null;
+  return {
+    start,
+    end,
+    delta: end - start,
+    fromDate: previousDate,
+    toDate: latestSnapshotDate,
+    elapsedDays: 1,
+  };
+}
+
+function fromWindow(window: unknown, metric: TrendMetric): TrendChange | null {
+  if (!isRecord(window) || !isIsoDate(window.from_date) || !isIsoDate(window.to_date)) return null;
+  const elapsedDays = getElapsedDays(window.from_date, window.to_date);
+  if (elapsedDays <= 0 || window.elapsed_days !== elapsedDays) return null;
+  const change = window[metric];
+  if (!isMetricChange(change)) return null;
+  return {
+    ...change,
+    fromDate: window.from_date,
+    toDate: window.to_date,
+    elapsedDays,
+  };
+}
+
+function getProjectChange(project: RadarProjectTrend, period: TrendPeriod, latestSnapshotDate: string | null): TrendChange | null {
+  if (period === "day") {
+    return getDailyChange(project.observations, "stars", latestSnapshotDate);
+  }
+  return fromWindow(period === "week" ? project.change_7d : project.change_30d, "stars");
+}
+
+function getDemoChange(demo: DemoTrendRecord, period: TrendPeriod, latestSnapshotDate: string | null): TrendChange | null {
+  if (period === "day") {
+    return getDailyChange(demo.observations, "likes", latestSnapshotDate);
+  }
+  return fromWindow(period === "week" ? demo.change_7d : demo.change_30d, "likes");
+}
+
+function getAppChange(app: AppTrendRecord, period: TrendPeriod, latestSnapshotDate: string | null): TrendChange | null {
+  if (period === "day") {
+    return getDailyChange(app.observations, app.metric, latestSnapshotDate);
+  }
+  return fromWindow(period === "week" ? app.change_7d : app.change_30d, app.metric);
+}
+
+function getModelChange(model: ModelTrendRecord, period: TrendPeriod, latestSnapshotDate: string | null): TrendChange | null {
+  if (period === "day") {
+    return getDailyChange(model.observations, "downloads", latestSnapshotDate);
+  }
+  return fromWindow(period === "week" ? model.change_7d : model.change_30d, "downloads");
+}
+
+function isFreshChange(change: TrendChange, latestSnapshotDate: string | null): boolean {
+  if (!latestSnapshotDate) return false;
+  const ageDays = getElapsedDays(change.toDate, latestSnapshotDate);
+  return ageDays >= 0 && ageDays <= 1;
+}
+
+function normalizeUrl(value: string): string {
+  try {
+    const url = new URL(value);
+    return `${url.hostname.toLowerCase()}${url.pathname.replace(/\/+$/, "").toLowerCase()}`;
+  } catch {
+    return value.trim().toLowerCase().replace(/\/+$/, "");
+  }
+}
+
+function rankEntries(entries: TrendingEntry[], relativeGrowth = false): TrendingEntry[] {
+  return entries
+    .filter((entry) => entry.change.delta > 0)
+    .sort((a, b) => {
+      const aDailyRate = a.change.delta / a.change.elapsedDays;
+      const bDailyRate = b.change.delta / b.change.elapsedDays;
+      const aScore = relativeGrowth ? aDailyRate / Math.max(1, a.change.start) : aDailyRate;
+      const bScore = relativeGrowth ? bDailyRate / Math.max(1, b.change.start) : bDailyRate;
+      if (bScore !== aScore) return bScore - aScore;
+      if (bDailyRate !== aDailyRate) return bDailyRate - aDailyRate;
+      if (b.change.delta !== a.change.delta) return b.change.delta - a.change.delta;
+      return b.change.end - a.change.end;
+    })
+    .slice(0, 10);
+}
+
+function formatDailyRate(change: TrendChange): string {
+  return new Intl.NumberFormat("en", { maximumFractionDigits: 1 })
+    .format(change.delta / change.elapsedDays);
+}
+
+function buildProjectLeaderboard(radarReport: RadarReport | null, toolsReport: ToolDiscoveryReport | null, period: TrendPeriod): LeaderboardData {
+  const trendReport = radarReport?.trends;
+  const projects = Array.isArray(trendReport?.projects) ? trendReport.projects.filter(isProjectTrendRecord) : [];
+  const radarItems = Array.isArray(radarReport?.items) ? radarReport.items.filter(isRadarItem) : [];
+  const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
+  const reportEndDate = trendReport?.coverage?.end_date;
+  const latestSnapshotDate = isIsoDate(reportEndDate)
+    ? reportEndDate
+    : latestObservedDate(projects);
+  const itemByGithubUrl = new Map<string, RadarItem>();
+  for (const item of radarItems) {
+    const key = canonicalGithubUrl(item.url);
+    if (key) itemByGithubUrl.set(key, item);
+  }
+  const radarSlugs = new Set(radarItems.map((item) => getProjectSlug(item.title)));
+  const discoveredByGithubUrl = new Map<string, string>();
+
+  for (const tool of tools) {
+    for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
+      const key = canonicalGithubUrl(url);
+      if (key) discoveredByGithubUrl.set(key, getProjectSlug(tool.name));
+    }
+  }
+
+  const candidates = projects.flatMap((project) => {
+    const change = getProjectChange(project, period, latestSnapshotDate);
+    if (!change) return [];
+    const key = canonicalGithubUrl(project.url);
+    const item = key ? itemByGithubUrl.get(key) : undefined;
+    const destination = resolveTrendDestination(
+      project.url,
+      item?.title ?? project.title,
+      radarSlugs,
+      discoveredByGithubUrl,
+    );
+    const description = typeof item?.readme_summary === "string" && item.readme_summary
+      ? item.readme_summary
+      : typeof item?.description === "string" && item.description
+        ? item.description
+        : "Open-source AI project tracked for star growth.";
+    const category = typeof item?.agent_type === "string" && item.agent_type
+      ? item.agent_type
+      : typeof item?.category === "string" && item.category
+        ? item.category
+        : "Open-source project";
+    return [{
+      key: `repo:${key ?? project.url}`,
+      title: item?.title ?? project.title,
+      description,
+      category,
+      kind: "Repository",
+      href: destination.href,
+      externalUrl: project.url,
+      external: destination.external,
+      sourceLabel: "View on GitHub",
+      metric: "stars" as const,
+      change,
+      showDelta: true,
+      watchlistItem: item ?? {
+        title: project.title,
+        url: project.url,
+        category,
+        description,
+        stars: change.end,
+      },
+      fresh: isFreshChange(change, latestSnapshotDate),
+    }];
+  });
+  const freshCandidates = candidates.filter((entry) => entry.fresh);
+
+  return {
+    entries: rankEntries(freshCandidates),
+    trackedCount: projects.length,
+    hasWindowData: candidates.length > 0,
+    freshWindowCount: freshCandidates.length,
+    available: Boolean(trendReport),
+  };
+}
+
+function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolDiscoveryReport | null, period: TrendPeriod): LeaderboardData {
+  const trendReport = radarReport?.trends;
+  const demoTrends = trendReport?.demo_trends;
+  const demos = Array.isArray(demoTrends?.demos) ? demoTrends.demos.filter(isDemoTrendRecord) : [];
+  const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
+  const reportEndDate = demoTrends?.end_date;
+  const latestSnapshotDate = isIsoDate(reportEndDate)
+    ? reportEndDate
+    : latestObservedDate(demos);
+  const toolByUrl = new Map<string, DiscoveredTool>();
+
+  for (const tool of tools) {
+    for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
+      toolByUrl.set(normalizeUrl(url), tool);
+    }
+  }
+
+  const candidates = demos.flatMap((demo) => {
+    const change = getDemoChange(demo, period, latestSnapshotDate);
+    if (!change) return [];
+    const tool = toolByUrl.get(normalizeUrl(demo.url));
+    return [{
+      key: `demo:${normalizeUrl(demo.url)}`,
+      title: tool?.name ?? demo.name,
+      description: (typeof tool?.description === "string" && tool.description) || `${demo.category} app tracked for Hugging Face likes.`,
+      category: tool?.categories[0] ?? demo.category,
+      kind: "App",
+      href: tool ? `/tools/discovered/${getProjectSlug(tool.name)}` : demo.url,
+      externalUrl: demo.url,
+      external: !tool,
+      sourceLabel: "Open app",
+      metric: "likes" as const,
+      change,
+      showDelta: false,
+      ...(tool ? { watchlistTool: tool } : {}),
+      fresh: isFreshChange(change, latestSnapshotDate),
+    }];
+  });
+  const freshCandidates = candidates.filter((entry) => entry.fresh);
+
+  return {
+    entries: rankEntries(freshCandidates, true),
+    trackedCount: demos.length,
+    hasWindowData: candidates.length > 0,
+    freshWindowCount: freshCandidates.length,
+    available: Array.isArray(demoTrends?.demos),
+    relativeRanking: true,
+  };
+}
+
+function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolDiscoveryReport | null, period: TrendPeriod): LeaderboardData {
+  const trendReport = radarReport?.trends;
+  const appTrends = trendReport?.app_trends;
+  if (!Array.isArray(appTrends?.apps)) {
+    return buildSpaceAppLeaderboard(radarReport, toolsReport, period);
+  }
+
+  const apps = appTrends.apps.filter(isAppTrendRecord);
+  const latestSnapshotDate = isIsoDate(appTrends.end_date)
+    ? appTrends.end_date
+    : latestObservedDate(apps);
+  const currentApps = latestSnapshotDate
+    ? apps.filter((app) => app.latest_observed === latestSnapshotDate)
+    : [];
+  const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
+  const toolByUrl = new Map<string, DiscoveredTool>();
+  for (const tool of tools) {
+    for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
+      toolByUrl.set(normalizeUrl(url), tool);
+    }
+  }
+
+  const candidates = currentApps.flatMap((app) => {
+    const change = getAppChange(app, period, latestSnapshotDate);
+    if (!change) return [];
+    const tool = toolByUrl.get(normalizeUrl(app.url));
+    return [{
+      key: `app:${normalizeUrl(app.url)}`,
+      title: tool?.name ?? app.name,
+      description: (typeof tool?.description === "string" && tool.description) || app.description || `${app.category} app`,
+      category: tool?.categories[0] ?? app.category,
+      kind: "App",
+      href: tool ? `/tools/discovered/${getProjectSlug(tool.name)}` : app.url,
+      externalUrl: app.url,
+      external: !tool,
+      sourceLabel: "Open app",
+      metric: app.metric,
+      change,
+      showDelta: false,
+      ...(tool ? { watchlistTool: tool } : {}),
+      fresh: isFreshChange(change, latestSnapshotDate),
+    }];
+  });
+  const freshCandidates = candidates.filter((entry) => entry.fresh);
+
+  return {
+    entries: rankEntries(freshCandidates, true),
+    trackedCount: currentApps.length,
+    hasWindowData: candidates.length > 0,
+    freshWindowCount: freshCandidates.length,
+    available: true,
+    relativeRanking: true,
+  };
+}
+
+function buildModelLeaderboard(radarReport: RadarReport | null, period: TrendPeriod): LeaderboardData {
+  const trendReport = radarReport?.trends;
+  const modelTrends = trendReport?.model_trends;
+  const models = Array.isArray(modelTrends?.models) ? modelTrends.models.filter(isModelTrendRecord) : [];
+  const latestSnapshotDate = isIsoDate(modelTrends?.end_date)
+    ? modelTrends.end_date
+    : latestObservedDate(models);
+  const reportDate = typeof trendReport?.generated_at === "string"
+    ? trendReport.generated_at.slice(0, 10)
+    : null;
+  const freshnessDate = isIsoDate(reportDate) ? reportDate : latestSnapshotDate;
+  const currentModels = latestSnapshotDate
+    ? models.filter((model) => model.latest_observed === latestSnapshotDate)
+    : [];
+
+  const candidates = currentModels.flatMap((model) => {
+    const change = getModelChange(model, period, latestSnapshotDate);
+    if (!change) return [];
+    const task = typeof model.pipeline_tag === "string" && model.pipeline_tag.trim()
+      ? model.pipeline_tag.replace(/[-_]+/g, " ")
+      : "AI model";
+    const recentDownloads = formatCompactCount(model.downloads_30d ?? undefined);
+    return [{
+      key: `model:${normalizeUrl(model.url)}`,
+      title: model.name,
+      description: model.description || (recentDownloads
+        ? `${recentDownloads} downloads in the last 30 days.`
+        : "Hugging Face model tracked by cumulative download growth."),
+      category: task,
+      kind: "AI model",
+      href: model.url,
+      externalUrl: model.url,
+      external: true,
+      sourceLabel: "Open on Hugging Face",
+      metric: "downloads" as const,
+      change,
+      showDelta: true,
+      fresh: isFreshChange(change, freshnessDate),
+    }];
+  });
+  const freshCandidates = candidates.filter((entry) => entry.fresh);
+
+  return {
+    entries: rankEntries(freshCandidates),
+    trackedCount: currentModels.length,
+    hasWindowData: candidates.length > 0,
+    freshWindowCount: freshCandidates.length,
+    available: Array.isArray(modelTrends?.models),
+  };
+}
+
+function emptyMessage(data: LeaderboardData, period: TrendPeriod, label: string, latestDataDate: string | null): string {
+  if (!data.available) return "Trend history is unavailable right now.";
+  if (data.trackedCount === 0 && label === "apps") return "No apps have a tracked likes, points, or stars total yet.";
+  if (data.trackedCount === 0) return `No ${label.toLowerCase()} have historical metrics yet.`;
+  if (data.hasWindowData && data.freshWindowCount === 0) return "No recent snapshots are available for this window yet.";
+  if (data.hasWindowData) return `No ${label.toLowerCase()} showed positive growth in this window.`;
+  if (label === "models") {
+    if (period === "day") return "Daily model growth needs consecutive Hugging Face snapshots; no usable day-to-day comparison is available yet.";
+    return `Model rankings for this window will appear as Hugging Face snapshots accumulate.`;
+  }
+  if (period === "day") {
+    const through = latestDataDate ? ` The latest available data ends ${formatDisplayDate(latestDataDate) ?? latestDataDate}.` : "";
+    return `Daily changes need consecutive snapshots; no usable prior-day comparison is available.${through}`;
+  }
+  return `Not enough history for the ${period} view yet. Rankings will appear as snapshots accumulate.`;
+}
+
+function LeaderboardSection({
+  title,
+  metricLabel,
+  emptyLabel,
+  data,
+  period,
+  latestDataDate,
+  isReady,
+  savedItemUrls,
+  savedToolUrls,
+  toggleSaved,
+  toggleSavedTool,
+}: {
+  title: string;
+  metricLabel: string;
+  emptyLabel: string;
+  data: LeaderboardData;
+  period: TrendPeriod;
+  latestDataDate: string | null;
+  isReady: boolean;
+  savedItemUrls: ReadonlySet<string>;
+  savedToolUrls: ReadonlySet<string>;
+  toggleSaved: (item: RadarItem) => void;
+  toggleSavedTool: (tool: DiscoveredTool) => void;
+}) {
+  return (
+    <section className={styles.section} aria-label={title}>
+      <header className={styles.sectionHeader}>
+        <div>
+          <h2>{title}</h2>
+          <p>{data.relativeRanking
+            ? period === "day"
+              ? "Ranked by relative daily growth in each app’s source signal"
+              : "Ranked by average daily relative growth in each app’s source signal"
+            : period === "day"
+              ? `Ranked by ${metricLabel} gained`
+              : `Ranked by average ${metricLabel} gained per day`}</p>
+        </div>
+        {data.entries.length > 0 && <span className={styles.resultCount}>Top {data.entries.length}</span>}
+      </header>
+
+      {data.entries.length > 0 ? (
+        <ol className={styles.list}>
+          {data.entries.map((entry, index) => (
+            <li className={styles.row} key={entry.key}>
+              <span className={styles.rank} aria-label={`Rank ${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>
+              <div className={styles.entry}>
+                <div className={styles.entryTopline}>
+                  {entry.external ? (
+                    <a className={`${styles.entryTitle} title-with-tech-icon`} href={entry.href} target="_blank" rel="noreferrer">
+                      <ProjectIdentityIcon
+                        size={28}
+                        name={entry.title}
+                        url={entry.externalUrl}
+                        kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
+                        category={entry.category}
+                      />
+                      <span>{entry.title}</span>
+                    </a>
+                  ) : (
+                    <Link className={`${styles.entryTitle} title-with-tech-icon`} href={entry.href}>
+                      <ProjectIdentityIcon
+                        size={28}
+                        name={entry.title}
+                        url={entry.externalUrl}
+                        kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
+                        category={entry.category}
+                      />
+                      <span>{entry.title}</span>
+                    </Link>
+                  )}
+                  <span className={styles.kind}>{entry.kind}</span>
+                  <span className={styles.category}>{entry.category}</span>
+                </div>
+                <p className={styles.description}>{entry.description}</p>
+                <span className={styles.total}>
+                  {entry.showDelta
+                    ? `${formatCompactCount(entry.change.start)} → ${formatCompactCount(entry.change.end)} ${entry.metric} · ${formatShortDate(entry.change.fromDate)}–${formatShortDate(entry.change.toDate)}`
+                    : `Snapshot ${formatShortDate(entry.change.toDate)}`}
+                </span>
+              </div>
+              <div className={styles.rowActions}>
+                <div className={styles.growth}>
+                  <strong>
+                    {entry.metric === "stars"
+                      ? <Star size={14} fill="currentColor" aria-hidden="true" />
+                      : entry.metric === "likes"
+                        ? <Heart size={14} fill="currentColor" aria-hidden="true" />
+                        : entry.metric === "points"
+                          ? <ArrowBigUp size={14} fill="currentColor" aria-hidden="true" />
+                          : <ArrowDownToLine size={14} aria-hidden="true" />}
+                    {entry.showDelta ? `+${formatCompactCount(entry.change.delta)}` : formatCompactCount(entry.change.end)}
+                  </strong>
+                  {entry.showDelta && <span>{entry.metric}</span>}
+                  {entry.showDelta && period !== "day" && <span>{formatDailyRate(entry.change)} per day</span>}
+                </div>
+                <a className={styles.sourceLink} href={entry.externalUrl} target="_blank" rel="noreferrer">
+                  {entry.sourceLabel} <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+                {entry.watchlistItem && (
+                  <WatchlistBookmarkButton
+                    itemName={entry.title}
+                    isSaved={savedItemUrls.has(entry.watchlistItem.url)}
+                    isReady={isReady}
+                    onToggle={() => toggleSaved(entry.watchlistItem!)}
+                  />
+                )}
+                {entry.watchlistTool && (
+                  <WatchlistBookmarkButton
+                    itemName={entry.title}
+                    isSaved={savedToolUrls.has(entry.watchlistTool.url)}
+                    isReady={isReady}
+                    onToggle={() => toggleSavedTool(entry.watchlistTool!)}
+                  />
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div className={styles.empty}>
+          <p>{emptyMessage(data, period, emptyLabel, latestDataDate)}</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function OpenRouterSection({
+  title,
+  category,
+  data,
+  tools,
+  isReady,
+  savedToolUrls,
+  toggleSavedTool,
+}: {
+  title: string;
+  category: "apps" | "models";
+  data: OpenRouterLeaderboardData;
+  tools: DiscoveredTool[];
+  isReady: boolean;
+  savedToolUrls: ReadonlySet<string>;
+  toggleSavedTool: (tool: DiscoveredTool) => void;
+}) {
+  const isApps = category === "apps";
+  const periodData = data.periodData;
+  const directoryUrl = "https://openrouter.ai/apps";
+  const asOf = periodData?.as_of;
+  const emptyText = data.status === "unconfigured"
+    ? "OpenRouter usage has not been configured for this radar yet."
+    : data.status === "unavailable"
+      ? "OpenRouter usage data is temporarily unavailable."
+      : !periodData
+        ? "OpenRouter has not returned data for this period yet."
+        : isApps
+          ? "No OpenRouter app activity was returned for this period."
+          : "No models appeared in both comparison periods, so growth cannot be calculated yet.";
+
+  return (
+    <section className={styles.section} aria-label={title}>
+      <header className={styles.sectionHeader}>
+        <div>
+          <h2>{title}</h2>
+          <p>{isApps
+            ? "OpenRouter’s app trending ranking, with routed token and request totals."
+            : "Ranked by token growth among models present in both OpenRouter periods."}</p>
+        </div>
+        {data.rows.length > 0 && <span className={styles.resultCount}>Top {data.rows.length}</span>}
+      </header>
+
+      {data.rows.length > 0 ? (
+        <ol className={styles.list}>
+          {data.rows.map((row) => {
+            const tool = isApps
+              ? tools.find((candidate) =>
+                  [candidate.url, ...(candidate.source_urls ?? [])].some(
+                    (url) => normalizeUrl(url) === normalizeUrl(row.url),
+                  ),
+                )
+              : undefined;
+            const comparisonRange = periodData?.comparison_start_date && periodData.comparison_end_date
+              ? formatUsageDateRange(periodData.comparison_start_date, periodData.comparison_end_date)
+              : null;
+            const currentRange = periodData
+              ? formatUsageDateRange(periodData.start_date, periodData.end_date)
+              : null;
+            const modelDelta = row.delta_tokens ? formatUsageCount(row.delta_tokens) : null;
+
+            return (
+              <li className={styles.row} key={`${category}:${row.id}`}>
+                <span className={styles.rank} aria-label={`Rank ${row.rank}`}>{String(row.rank).padStart(2, "0")}</span>
+                <div className={styles.entry}>
+                  <div className={styles.entryTopline}>
+                    <a className={styles.entryTitle} href={row.url} target="_blank" rel="noreferrer">{row.name}</a>
+                    <span className={styles.kind}>{isApps ? "App" : "AI model"}</span>
+                    <span className={styles.category}>OpenRouter usage</span>
+                  </div>
+                  <p className={styles.description}>{isApps ? "Activity routed through OpenRouter." : "Token usage routed through OpenRouter."}</p>
+                  <span className={styles.total}>
+                    {isApps
+                      ? currentRange ?? ""
+                      : `${formatUsageCount(row.total_tokens)} tokens${comparisonRange && currentRange ? ` · ${comparisonRange} → ${currentRange}` : currentRange ? ` · ${currentRange}` : ""}`}
+                  </span>
+                </div>
+                <div className={styles.rowActions}>
+                  <div className={styles.growth}>
+                    {isApps ? (
+                      <>
+                        <strong><Activity size={14} aria-hidden="true" />{formatUsageCount(row.total_tokens)}</strong>
+                        <span>tokens routed</span>
+                        {row.total_requests !== undefined && <span>{formatCompactCount(row.total_requests)} requests</span>}
+                      </>
+                    ) : (
+                      <>
+                        <strong><Activity size={14} aria-hidden="true" />{row.growth_percent === undefined ? "Growing" : `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(row.growth_percent)}%`}</strong>
+                        <span>token growth</span>
+                        {modelDelta && <span>+{modelDelta} tokens</span>}
+                      </>
+                    )}
+                  </div>
+                  <a className={styles.sourceLink} href={isApps ? directoryUrl : row.url} target="_blank" rel="noreferrer">
+                    {isApps ? "OpenRouter Apps" : "Open model"} <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                  {tool && (
+                    <WatchlistBookmarkButton
+                      itemName={tool.name}
+                      isSaved={savedToolUrls.has(tool.url)}
+                      isReady={isReady}
+                      onToggle={() => toggleSavedTool(tool)}
+                    />
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <div className={styles.empty}>
+          <p>{emptyText}</p>
+        </div>
+      )}
+
+      {periodData && (
+        <p className={styles.sourceAttribution}>
+          {data.attribution ?? "Source: OpenRouter."} {asOf ? `Updated ${formatDisplayDate(asOf) ?? asOf}. ` : ""}
+          <a href={isApps ? directoryUrl : "https://openrouter.ai/rankings"} target="_blank" rel="noreferrer">OpenRouter source</a>.
+          {" "}Data is adapted under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
+          Usage reflects traffic routed through OpenRouter, not all usage across the market.
+        </p>
+      )}
+    </section>
+  );
+}
+
+export function TrendingPageView({
+  radarReport,
+  toolsReport,
+  initialSearchParams,
+}: {
+  radarReport: RadarReport | null;
+  toolsReport: ToolDiscoveryReport | null;
+  initialSearchParams: RouteSearchParams;
+}) {
+  const searchParams = initialSearchParams;
+  const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(
+    radarReport?.items ?? [],
+    toolsReport?.items ?? [],
+  );
+  const savedItemUrls = useMemo(
+    () => new Set(profile.savedItems.map((item) => item.url)),
+    [profile.savedItems],
+  );
+  const savedToolUrls = useMemo(
+    () => new Set(profile.savedTools.map((tool) => tool.url)),
+    [profile.savedTools],
+  );
+  const [category, setCategory] = useState<TrendCategory>(() => {
+    const initial = getRouteSearchParam(searchParams, "category");
+    return CATEGORIES.some((entry) => entry.id === initial) ? initial as TrendCategory : "apps";
+  });
+  const [period, setPeriod] = useState<TrendPeriod>(() => {
+    const initial = getRouteSearchParam(searchParams, "period");
+    return PERIODS.some((entry) => entry.id === initial) ? initial as TrendPeriod : "day";
+  });
+  const [source, setSource] = useState<TrendSource>(() => getRouteSearchParam(searchParams, "source") === "openrouter" ? "openrouter" : "discovery");
+
+  useEffect(() => {
+    const params = new URLSearchParams({ category, period });
+    if (category !== "repos" && source === "openrouter") params.set("source", source);
+    window.history.replaceState(null, "", `/trending?${params.toString()}`);
+  }, [category, period, source]);
+
+  const apps = useMemo(
+    () => buildAppLeaderboard(radarReport, toolsReport, period),
+    [period, radarReport, toolsReport],
+  );
+  const repos = useMemo(
+    () => buildProjectLeaderboard(radarReport, toolsReport, period),
+    [period, radarReport, toolsReport],
+  );
+  const models = useMemo(() => buildModelLeaderboard(radarReport, period), [period, radarReport]);
+  const openRouterApps = useMemo(
+    () => buildOpenRouterLeaderboard(radarReport, "apps", period),
+    [period, radarReport],
+  );
+  const openRouterModels = useMemo(
+    () => buildOpenRouterLeaderboard(radarReport, "models", period),
+    [period, radarReport],
+  );
+  const selected = category === "apps" ? apps : category === "repos" ? repos : models;
+  const selectedCategory = CATEGORIES.find((entry) => entry.id === category)!;
+  const section = category === "apps"
+    ? { title: "Apps", metricLabel: "app activity", emptyLabel: "apps" }
+    : category === "repos"
+      ? { title: "Repositories", metricLabel: "GitHub stars", emptyLabel: "repositories" }
+      : { title: "AI models", metricLabel: "Hugging Face model downloads", emptyLabel: "models" };
+  const trends = radarReport?.trends;
+  const openRouterReport = trends?.openrouter_trends;
+  const isOpenRouterView = source === "openrouter" && category !== "repos";
+  const selectedOpenRouterData = category === "apps" ? openRouterApps : category === "models" ? openRouterModels : null;
+  const latestDataDate = isOpenRouterView
+    ? selectedOpenRouterData?.periodData?.as_of ?? selectedOpenRouterData?.periodData?.end_date ?? null
+    : category === "apps"
+      ? trends?.app_trends?.end_date ?? null
+      : category === "repos"
+        ? trends?.coverage?.end_date ?? null
+        : trends?.model_trends?.end_date ?? null;
+  const formattedDataDate = formatDisplayDate(latestDataDate);
+  const freshnessLabel = formattedDataDate
+    ? `${isOpenRouterView ? "OpenRouter data as of" : "Data through"} ${formattedDataDate}`
+    : isOpenRouterView
+      ? `OpenRouter ${selectedOpenRouterData?.status ?? openRouterReport?.status ?? "unconfigured"}`
+      : "Data coverage unavailable";
+
+  return (
+    <main className={`dashboard-shell ${styles.shell}`} id="main-content">
+      <SiteHeader variant="dashboard" activePage="trending" />
+      <div className={styles.main}>
+        <header className={styles.header}>
+          <div>
+            <span className={styles.eyebrow}><TrendingUp size={15} aria-hidden="true" /> Top trends</span>
+            <h1>What’s gaining momentum?</h1>
+            <p>Apps, repositories, and Hugging Face models ranked by recent growth.</p>
+          </div>
+          <span className={styles.updated}>{freshnessLabel}</span>
+        </header>
+
+        <div className={styles.toolbar}>
+          <div className={styles.controlGroups}>
+            <div className={styles.categories} role="group" aria-label="Trending category">
+              {CATEGORIES.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  aria-pressed={category === entry.id}
+                  className={category === entry.id ? styles.activeCategory : undefined}
+                  onClick={() => setCategory(entry.id)}
+                >
+                  {entry.label}
+                </button>
+              ))}
+            </div>
+            <div className={styles.periods} role="group" aria-label="Trending time period">
+              {PERIODS.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                aria-pressed={period === entry.id}
+                className={period === entry.id ? styles.activePeriod : undefined}
+                onClick={() => setPeriod(entry.id)}
+              >
+                {entry.label}
+              </button>
+              ))}
+            </div>
+            {category !== "repos" && (
+              <div className={styles.sources} role="group" aria-label="Trending data source">
+                <button
+                  type="button"
+                  aria-pressed={source === "discovery"}
+                  className={source === "discovery" ? styles.activeSource : undefined}
+                  onClick={() => setSource("discovery")}
+                >
+                  Discovery metrics
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={source === "openrouter"}
+                  className={source === "openrouter" ? styles.activeSource : undefined}
+                  onClick={() => setSource("openrouter")}
+                >
+                  OpenRouter usage
+                </button>
+              </div>
+            )}
+          </div>
+          <div className={styles.periodNotes}>
+            <p className={styles.periodNote}>
+              {source === "openrouter" && category !== "repos"
+                ? category === "apps"
+                  ? "OpenRouter’s separate ranking of app traffic routed through its platform."
+                  : "Model token growth compares complete periods and only includes models found in both."
+                : category === "apps"
+                  ? "Only apps with observed likes, points, or stars are ranked; totals show the latest snapshot."
+                  : period === "day"
+                    ? "Compared with the latest collection and its previous calendar day."
+                    : period === "week"
+                      ? "Ranked by average daily growth across windows of at least 7 days."
+                      : "Ranked by average daily growth across windows of at least 30 days."}
+            </p>
+          </div>
+        </div>
+
+        <div className={styles.sections} aria-label={`${selectedCategory.label} trending` }>
+          {source === "openrouter" && category === "apps" ? (
+            <OpenRouterSection
+              title="Apps using OpenRouter"
+              category="apps"
+              data={openRouterApps}
+              tools={toolsReport?.items ?? []}
+              isReady={isReady}
+              savedToolUrls={savedToolUrls}
+              toggleSavedTool={toggleSavedTool}
+            />
+          ) : source === "openrouter" && category === "models" ? (
+            <OpenRouterSection
+              title="OpenRouter model usage"
+              category="models"
+              data={openRouterModels}
+              tools={toolsReport?.items ?? []}
+              isReady={isReady}
+              savedToolUrls={savedToolUrls}
+              toggleSavedTool={toggleSavedTool}
+            />
+          ) : (
+            <LeaderboardSection
+              title={section.title}
+              metricLabel={section.metricLabel}
+              emptyLabel={section.emptyLabel}
+              data={selected}
+              period={period}
+              latestDataDate={latestDataDate}
+              isReady={isReady}
+              savedItemUrls={savedItemUrls}
+              savedToolUrls={savedToolUrls}
+              toggleSaved={toggleSaved}
+              toggleSavedTool={toggleSavedTool}
+            />
+          )}
+        </div>
+
+        <footer className="dashboard-footer">
+          <span>AI Tech Radar — Trending</span>
+          <Link href="/explore"><Flame size={13} aria-hidden="true" /> Explore all discoveries</Link>
+        </footer>
+      </div>
+    </main>
+  );
+}

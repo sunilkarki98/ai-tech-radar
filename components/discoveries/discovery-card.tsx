@@ -23,7 +23,7 @@ import {
 import { resolveSecondaryAction } from "@/lib/link-label";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
-import { TechIcon } from "@/components/ui/tech-icon";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 
 interface DiscoveryCardProps {
   item: RadarItem;
@@ -152,6 +152,8 @@ export function DiscoveryCard({
       ? item.external_url
       : null;
   const externalDomain = extractHostname(externalSiteUrl ?? item.url);
+  const identityKind = externalSiteUrl ? "app" : item.url.includes("github.com/") ? "repository" : "generic";
+  const identityUrl = externalSiteUrl ?? item.url;
   const cleanTitle = stripDecorativeEmoji(item.title) || item.title;
   const readmeSummary = stripDecorativeEmoji(item.readme_summary);
   const sourceDescription = stripDecorativeEmoji(item.description);
@@ -239,8 +241,11 @@ export function DiscoveryCard({
             )}
             <h4 className="discovery-row-title">
               <Link href={`/tools/${getProjectSlug(item.title)}`} className="title-with-tech-icon">
-                <TechIcon
-                  size={15}
+                <ProjectIdentityIcon
+                  size={24}
+                  name={cleanTitle}
+                  url={identityUrl}
+                  kind={identityKind}
                   category={item.category}
                   language={item.language}
                   sdk={item.sdk}
@@ -371,8 +376,11 @@ export function DiscoveryCard({
 
       <h4 className="discovery-title">
         <Link href={`/tools/${getProjectSlug(item.title)}`} className="title-with-tech-icon">
-          <TechIcon
-            size={16}
+          <ProjectIdentityIcon
+            size={24}
+            name={cleanTitle}
+            url={identityUrl}
+            kind={identityKind}
             category={item.category}
             language={item.language}
             sdk={item.sdk}

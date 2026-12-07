@@ -1,36 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { AppWindow, ArrowUpRight, GitBranch, Github, Radar } from "lucide-react";
 import type { AudienceFilter } from "@/types/radar";
+
+export type ActiveSitePage = "explore" | "trending" | "news" | "watchlist";
 
 type SiteHeaderProps = {
   variant?: "marketing" | "dashboard";
   audience?: AudienceFilter;
+  activePage?: ActiveSitePage | null;
 };
 
-export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHeaderProps) {
+export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProps) {
   const isMarketing = variant === "marketing";
-  const pathname = usePathname() ?? "";
-
-  const isNews = pathname.startsWith("/news");
-  const isExplore =
-    pathname.startsWith("/open-source-radar") ||
-    pathname.startsWith("/dashboard") ||
-    (pathname.startsWith("/tools/") && !pathname.startsWith("/tools/discovered"));
-  const isTools = pathname === "/tools" || pathname.startsWith("/tools/discovered");
-
-  const audienceSuffix = audience && audience !== "all" ? `?audience=${audience}` : "";
-  const toolsHref = `/tools${audienceSuffix}`;
-  const openSourceRadarHref = `/open-source-radar${audienceSuffix}`;
+  const currentPage = activePage !== undefined ? activePage : isMarketing ? undefined : "explore";
+  const isTrending = currentPage === "trending";
+  const isNews = currentPage === "news";
+  const isWatchlist = currentPage === "watchlist";
+  const isExplore = currentPage === "explore";
 
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="AI Tech Radar home">
-        <span className="brand-mark" aria-hidden="true">
-          <Radar size={19} strokeWidth={1.8} />
-        </span>
         <span className="brand-name">
           AI Tech <span>Radar</span>
         </span>
@@ -38,21 +29,18 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
 
       <nav className="header-nav" aria-label="Primary navigation">
         <Link
-          className={`${isMarketing ? "header-cta" : "header-text-link"} ${!isMarketing && isTools ? "is-active" : ""}`}
-          href={toolsHref}
-          aria-current={isTools ? "page" : undefined}
-        >
-          <AppWindow size={15} aria-hidden="true" />
-          <span>Live Apps &amp; Demos</span>
-          {isMarketing && <ArrowUpRight size={14} aria-hidden="true" />}
-        </Link>
-        <Link
-          className={`header-text-link ${isExplore ? "is-active" : ""}`}
-          href={openSourceRadarHref}
+          className={`${isMarketing ? "header-cta" : "header-text-link"} ${!isMarketing && isExplore ? "is-active" : ""}`}
+          href="/explore"
           aria-current={isExplore ? "page" : undefined}
         >
-          <GitBranch size={15} aria-hidden="true" />
-          Open-Source Radar
+          Explore
+        </Link>
+        <Link
+          className={`header-text-link ${isTrending ? "is-active" : ""}`}
+          href="/trending"
+          aria-current={isTrending ? "page" : undefined}
+        >
+          Trending
         </Link>
         <Link
           className={`header-text-link ${isNews ? "is-active" : ""}`}
@@ -61,16 +49,13 @@ export function SiteHeader({ variant = "marketing", audience = "all" }: SiteHead
         >
           News
         </Link>
-        <a
-          className="github-link"
-          href="https://github.com/sunilkarki98/ai-tech-radar"
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          className={`header-text-link ${isWatchlist ? "is-active" : ""}`}
+          href="/watchlist"
+          aria-current={isWatchlist ? "page" : undefined}
         >
-          <Github size={15} aria-hidden="true" />
-          <span>GitHub</span>
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+          Watchlist
+        </Link>
       </nav>
     </header>
   );

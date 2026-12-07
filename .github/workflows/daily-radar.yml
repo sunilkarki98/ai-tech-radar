@@ -71,6 +71,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node --experimental-strip-types scripts/discover-tools.ts
 
+      - name: Snapshot Hugging Face models
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/collect-models.ts
+
+      - name: Collect OpenRouter usage trends
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node --experimental-strip-types scripts/collect-openrouter.ts
+
       - name: Build historical trends
         run: node --experimental-strip-types scripts/build-trends.ts
 
