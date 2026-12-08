@@ -5,6 +5,7 @@ import type {
   ToolDiscoveryReport,
   ToolDiscoverySourceType,
 } from "../types/radar.ts";
+import { getDiscoveredToolSlugMap } from "./project-slug.mjs";
 
 function toSlug(value: string): string {
   return value
@@ -176,7 +177,7 @@ function repoToHeroEntry(item: RadarItem, hasReleaseTag: boolean): HeroShippedEn
   };
 }
 
-function toolToHeroEntry(tool: DiscoveredTool): HeroShippedEntry {
+function toolToHeroEntry(tool: DiscoveredTool, detailSlug: string): HeroShippedEntry {
   const primarySource = tool.discovery_sources[0]?.type ?? "github";
   const badgeText = LAUNCH_BADGES[primarySource] ?? "Live tool";
   const publishedAt = tool.published_at ?? null;
@@ -199,7 +200,7 @@ function toolToHeroEntry(tool: DiscoveredTool): HeroShippedEntry {
     kind: "launch",
     title: cleanText(tool.name),
     description,
-    detailHref: `/tools/discovered/${toSlug(tool.name)}`,
+    detailHref: `/tools/discovered/${detailSlug}`,
     externalUrl: tool.url,
     badgeText,
     freshnessLabel: shortDate(publishedAt) ?? "Recent",
@@ -279,7 +280,10 @@ export function buildHeroShippedFeed(
     );
   });
 
-  const launches = launchTools.map((tool) => toolToHeroEntry(tool));
+  const toolSlugs = getDiscoveredToolSlugMap(toolsReport?.items ?? []);
+  const launches = launchTools.map((tool) =>
+    toolToHeroEntry(tool, toolSlugs.get(tool.url) ?? toSlug(tool.name)),
+  );
   const releaseKeys = new Set(releases.map((entry) => normalizeIdentityUrl(entry.externalUrl)));
   const distinctLaunches = launches.filter((entry) => {
     if (!entry.discoveredTool) return true;

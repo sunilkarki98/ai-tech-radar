@@ -45,6 +45,9 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
     !value.name.trim() ||
     typeof value.description !== "string" ||
     !isHttpUrl(value.url) ||
+    (value.icon_url !== undefined &&
+      (typeof value.icon_url !== "string" ||
+        !/^\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(value.icon_url))) ||
     !Array.isArray(value.categories) ||
     !value.categories.every((entry) => typeof entry === "string") ||
     !Array.isArray(value.discovery_sources) ||
@@ -156,6 +159,10 @@ export async function getToolsReport(): Promise<ToolDiscoveryReport | null> {
     }
 
     const remoteReport = validateToolsReport(await response.json());
+    if (remoteReport.items.length === 0 && (localReport?.items.length ?? 0) > 0) {
+      console.warn("Remote tool discovery report is empty; using the bundled report.");
+      return localReport;
+    }
     if (localReport) {
       const localTs = Date.parse(localReport.generated_at);
       const remoteTs = Date.parse(remoteReport.generated_at);

@@ -293,6 +293,8 @@ export interface DiscoveredTool {
   name: string;
   description: string;
   url: string;
+  /** Locally cached app icon, refreshed by the daily tool collector. */
+  icon_url?: string;
   categories: string[];
   published_at?: string | null;
   repository_created_at?: string | null;

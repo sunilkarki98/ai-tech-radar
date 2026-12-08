@@ -74,6 +74,37 @@
   gap: 16px;
 }
 
+.hubLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+}
+
+.hubLinks > span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hubLinks a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.hubLinks a:hover {
+  text-decoration: underline;
+}
+
+.hubLinks a span {
+  margin-left: 4px;
+  color: var(--soft);
+}
+
 .toolbar {
   display: grid;
   gap: 14px;

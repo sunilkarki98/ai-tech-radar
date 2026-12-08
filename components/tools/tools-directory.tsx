@@ -28,7 +28,7 @@ import {
   selectFrontPageHighlights,
 } from "@/lib/front-page";
 import { getCategoryTone } from "@/lib/category-theme";
-import { getProjectSlug } from "@/lib/project-slug";
+import { getDiscoveredToolSlugMap, getProjectSlug } from "@/lib/project-slug";
 import {
   AI_SECURITY_CATEGORY,
   isAiSecurityTool,
@@ -136,6 +136,10 @@ export function ToolsDirectory({
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState<SortMode>("signal");
   const { profile, isReady, toggleSavedTool } = usePersonalRadar([], report?.items ?? []);
+  const discoveredToolSlugs = useMemo(
+    () => getDiscoveredToolSlugMap(report?.items ?? []),
+    [report],
+  );
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -489,11 +493,12 @@ export function ToolsDirectory({
                         </span>
                       </div>
                       <h2>
-                        <Link href={"/tools/discovered/" + getProjectSlug(tool.name)} className="title-with-tech-icon">
+                        <Link href={"/tools/discovered/" + (discoveredToolSlugs.get(tool.url) ?? getProjectSlug(tool.name))} className="title-with-tech-icon">
                           <ProjectIdentityIcon
                             size={30}
                             name={tool.name}
                             url={tool.url}
+                            iconUrl={tool.icon_url}
                             kind="app"
                           />
                           <span>{stripDecorativeEmoji(tool.name) || tool.name}</span>
@@ -562,7 +567,7 @@ export function ToolsDirectory({
                               <span>{savedUrls.has(tool.url) ? "Saved" : "Save"}</span>
                             </button>
                           )}
-                          <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>Details</Link>
+                          <Link href={"/tools/discovered/" + (discoveredToolSlugs.get(tool.url) ?? getProjectSlug(tool.name))}>Details</Link>
                           <a href={externalSourceUrl(tool)} target="_blank" rel="noreferrer" aria-label={"Open source for " + tool.name}>
                             <ArrowUpRight size={14} aria-hidden="true" />
                           </a>

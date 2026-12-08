@@ -8,7 +8,8 @@ import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { getProjectSlug } from "@/lib/project-slug";
+import { getDiscoveredToolSlugMap, getProjectSlug } from "@/lib/project-slug";
+import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
 import {
   matchesHeroRadarAudience,
@@ -74,7 +75,7 @@ function compactUrl(value: string) {
   }
 }
 
-function appEntry(tool: DiscoveredTool): ExploreEntry {
+function appEntry(tool: DiscoveredTool, detailSlug: string): ExploreEntry {
   const sourceRepo = tool.source_urls?.find((url) => canonicalGithubUrl(url)) ?? undefined;
   const updatedAt = tool.signals?.updated_at ?? tool.published_at ?? tool.repository_created_at ?? "";
   return {
@@ -83,7 +84,7 @@ function appEntry(tool: DiscoveredTool): ExploreEntry {
     description: tool.description,
     kinds: ["apps"],
     category: tool.categories[0] ?? "AI app",
-    href: `/tools/discovered/${getProjectSlug(tool.name)}`,
+    href: `/tools/discovered/${detailSlug}`,
     sourceHref: tool.url,
     ...(sourceRepo ? { repoSourceHref: sourceRepo } : {}),
     updatedAt,
@@ -116,9 +117,10 @@ function projectEntry(item: RadarItem): ExploreEntry {
 
 function mergeExploreEntries(tools: DiscoveredTool[], items: RadarItem[]): ExploreEntry[] {
   const entries = new Map<string, ExploreEntry>();
+  const toolSlugs = getDiscoveredToolSlugMap(tools);
 
   for (const tool of tools) {
-    const entry = appEntry(tool);
+    const entry = appEntry(tool, toolSlugs.get(tool.url) ?? getProjectSlug(tool.name));
     const githubIdentity = tool.source_urls?.map(canonicalGithubUrl).find(Boolean);
     entries.set(githubIdentity ?? compactUrl(tool.url), entry);
   }
@@ -184,6 +186,14 @@ export function ExplorePageView({
   const allEntries = useMemo(
     () => mergeExploreEntries(toolsReport?.items ?? [], radarReport?.items ?? []),
     [radarReport, toolsReport],
+  );
+  const categoryHubs = useMemo(
+    () => getEligibleToolCategories(toolsReport?.items ?? []),
+    [toolsReport],
+  );
+  const sourceHubs = useMemo(
+    () => getEligibleToolSources(toolsReport?.items ?? []),
+    [toolsReport],
   );
 
   const filteredEntries = useMemo(() => {
@@ -288,6 +298,24 @@ export function ExplorePageView({
             </div>
           </div>
 
+          {(categoryHubs.length > 0 || sourceHubs.length > 0) && (
+            <nav className={styles.hubLinks} aria-label="Browse categories and discovery sources">
+              {categoryHubs.length > 0 && <span>Browse categories</span>}
+              {categoryHubs.map((category) => (
+                <Link key={category.slug} href={`/tools/category/${category.slug}`}>
+                  {category.label}<span>{category.itemCount}</span>
+                </Link>
+              ))}
+              {sourceHubs.length > 0 && <span>Sources</span>}
+              {sourceHubs.length > 0 && <Link href="/sources">All sources</Link>}
+              {sourceHubs.map((source) => (
+                <Link key={source.slug} href={`/sources/${source.slug}`}>
+                  {source.label}<span>{source.itemCount}</span>
+                </Link>
+              ))}
+            </nav>
+          )}
+
           <div className={styles.resultsHeader} aria-live="polite">
             <strong>{filteredEntries.length} {filteredEntries.length === 1 ? "result" : "results"}</strong>
             <span>Apps, repositories, and papers stay labeled by type.</span>
@@ -316,6 +344,7 @@ export function ExplorePageView({
                             <ProjectIdentityIcon
                               name={entry.title}
                               url={entry.sourceHref}
+                              iconUrl={entry.tool?.icon_url}
                               kind="app"
                             />
                           )}

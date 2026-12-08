@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DiscoveredToolDetails } from "@/components/tools/discovered-tool-details";
-import { getProjectSlug } from "@/lib/project-slug";
+import { getDiscoveredToolSlugMap, getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport, getTrendsReport } from "@/lib/radar";
 import { normalizeMetaDescription } from "@/lib/seo-metadata";
 import { getToolsReport } from "@/lib/tool-discovery";
+import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 
 type DiscoveredToolPageProps = {
   params: Promise<{ slug: string }>;
@@ -12,7 +13,8 @@ type DiscoveredToolPageProps = {
 
 async function findDiscoveredTool(slug: string) {
   const report = await getToolsReport();
-  return report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
+  const toolSlugs = getDiscoveredToolSlugMap(report?.items ?? []);
+  return report?.items.find((item) => toolSlugs.get(item.url) === slug) ?? null;
 }
 
 export async function generateMetadata({ params }: DiscoveredToolPageProps): Promise<Metadata> {
@@ -46,21 +48,24 @@ export default async function DiscoveredToolPage({ params }: DiscoveredToolPageP
     getTrendsReport(),
     getRadarReport(),
   ]);
-  const tool = report?.items.find((item) => getProjectSlug(item.name) === slug) ?? null;
+  const toolSlugs = getDiscoveredToolSlugMap(report?.items ?? []);
+  const matchedTool = report?.items.find((item) => toolSlugs.get(item.url) === slug) ?? null;
 
-  if (!tool) notFound();
+  if (!matchedTool) notFound();
 
   const repoUrls = new Set<string>(
-    [tool.url, ...(tool.source_urls ?? [])].map((entry) => entry.toLowerCase().replace(/\.git$/i, "")),
+    [matchedTool.url, ...(matchedTool.source_urls ?? [])].map((entry) => entry.toLowerCase().replace(/\.git$/i, "")),
   );
   const matchedRadarItem =
     radar?.items.find((entry) => repoUrls.has(entry.url.toLowerCase().replace(/\.git$/i, ""))) ?? null;
 
   return (
     <DiscoveredToolDetails
-      tool={tool}
+      tool={matchedTool}
       trends={trends}
       radarSlug={matchedRadarItem ? getProjectSlug(matchedRadarItem.title) : null}
+      categoryHubs={getEligibleToolCategories(report?.items ?? []).filter((hub) => matchedTool.categories.includes(hub.label))}
+      sourceHubs={getEligibleToolSources(report?.items ?? []).filter((hub) => matchedTool.discovery_sources.some((source) => source.type === hub.sourceType))}
       verificationNote={
         report?.verification_note ??
         "Verification confirms the public source was reachable; it is not an endorsement or security review."

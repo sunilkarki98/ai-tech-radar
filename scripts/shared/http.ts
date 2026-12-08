@@ -1,5 +1,14 @@
 import dns from "node:dns/promises";
+import { request as httpRequest } from "node:http";
+import type { IncomingMessage } from "node:http";
+import { request as httpsRequest } from "node:https";
 import net from "node:net";
+import { Readable } from "node:stream";
+import { isPublicIpAddress } from "../../lib/watchlist-checker.ts";
+import {
+  buildPinnedRequestTarget,
+  resolvePublicAddress,
+} from "../../lib/watchlist-ssrf.server.ts";
 
 export const DEFAULT_USER_AGENT = "ai-tech-radar/1.0";
 export const DISCOVERY_USER_AGENT = "ai-tech-radar-tool-discovery/1.0";
@@ -39,8 +48,17 @@ export interface PageMetadata {
   page_description: string | null;
   site_name: string | null;
   canonical: string | null;
+  icon_urls?: string[];
+  manifest_url?: string | null;
+  apple_touch_icon_urls?: string[];
   url?: string;
   verified_at?: string;
+}
+
+export interface PublicResource {
+  url: string;
+  content_type: string;
+  bytes: Uint8Array;
 }
 
 export class HttpStatusError extends Error {
@@ -331,6 +349,37 @@ function decodeHtmlEntities(text: string): string {
     .replace(/&#x([0-9a-f]+);/gi, (_m, hex) => String.fromCodePoint(Number.parseInt(hex, 16)));
 }
 
+function resolvePublicHttpUrl(value: string, baseUrl: string): string | null {
+  try {
+    const parsed = new URL(decodeHtmlEntities(value.trim()), baseUrl);
+    if ((parsed.protocol !== "https:" && parsed.protocol !== "http:") || parsed.username || parsed.password) {
+      return null;
+    }
+    const base = new URL(baseUrl);
+    if (base.protocol === "https:" && parsed.protocol !== "https:") return null;
+    parsed.hash = "";
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function iconSizeScore(sizes: string | undefined): number {
+  if (!sizes) return 0;
+  const dimensions = [...sizes.matchAll(/(\d+)x(\d+)/gi)].map((match) =>
+    Math.min(Number(match[1]), Number(match[2])),
+  );
+  return Math.max(0, ...dimensions.filter((value) => Number.isFinite(value)));
+}
+
+function preferredIconType(type: string | undefined): number {
+  const normalized = (type ?? "").toLowerCase();
+  if (normalized.includes("png")) return 3;
+  if (normalized.includes("webp")) return 2;
+  if (normalized.includes("svg")) return 1;
+  return 0;
+}
+
 function cleanMetaValue(value: string | undefined, limit: number): string {
   if (!value) return "";
   const stripped = decodeHtmlEntities(value.replace(/<[^>]+>/g, " "));
@@ -347,7 +396,7 @@ function parseAttributes(rawAttrs: string): Record<string, string> {
   return attrs;
 }
 
-/** Parse title, OpenGraph/meta description, site name, and canonical link from HTML. */
+/** Parse page metadata and bounded icon hints from HTML. */
 export function parseHtmlMetadata(htmlText: string): PageMetadata {
   const titleMatch = htmlText.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const pageTitle = titleMatch ? cleanMetaValue(titleMatch[1], 180) || null : null;
@@ -363,21 +412,234 @@ export function parseHtmlMetadata(htmlText: string): PageMetadata {
   }
 
   let canonical: string | null = null;
+  const iconLinks: Array<{ href: string; size: number; type: number }> = [];
+  const appleTouchIconUrls: string[] = [];
+  let manifestUrl: string | null = null;
   for (const match of htmlText.matchAll(/<link\b([^>]*?)>/gi)) {
     const attrs = parseAttributes(match[1]);
     const relTokens = (attrs.rel || "").toLowerCase().split(/\s+/);
+    const href = attrs.href?.trim();
+    if (href && relTokens.includes("manifest") && !manifestUrl) {
+      manifestUrl = href;
+    } else if (href && relTokens.some((token) => token.startsWith("apple-touch-icon"))) {
+      appleTouchIconUrls.push(href);
+    } else if (href && relTokens.includes("icon") && !relTokens.includes("mask-icon")) {
+      iconLinks.push({ href, size: iconSizeScore(attrs.sizes), type: preferredIconType(attrs.type) });
+    }
     if (relTokens.includes("canonical") && attrs.href) {
       canonical = attrs.href;
-      break;
     }
   }
+
+  iconLinks.sort((a, b) => b.size - a.size || b.type - a.type);
 
   return {
     page_title: pageTitle,
     page_description: meta["og:description"] || meta.description || meta["twitter:description"] || null,
     site_name: meta["og:site_name"] || null,
     canonical,
+    icon_urls: iconLinks.slice(0, 8).map((entry) => entry.href),
+    manifest_url: manifestUrl,
+    apple_touch_icon_urls: appleTouchIconUrls.slice(0, 4),
   };
+}
+
+export function parseManifestIconUrls(manifestText: string, manifestUrl: string): string[] {
+  try {
+    const parsed = JSON.parse(manifestText) as { icons?: unknown };
+    if (!Array.isArray(parsed.icons)) return [];
+
+    return parsed.icons
+      .filter((entry): entry is { src: string; sizes?: string; type?: string; purpose?: string } =>
+        typeof entry === "object" && entry !== null && typeof (entry as { src?: unknown }).src === "string",
+      )
+      .map((entry) => ({
+        url: resolvePublicHttpUrl(entry.src, manifestUrl),
+        size: iconSizeScore(entry.sizes),
+        type: preferredIconType(entry.type),
+        purpose: (entry.purpose ?? "any").toLowerCase(),
+      }))
+      .filter((entry): entry is typeof entry & { url: string } =>
+        Boolean(entry.url) && (!entry.purpose || entry.purpose.includes("any")),
+      )
+      .sort((a, b) => b.size - a.size || b.type - a.type)
+      .slice(0, 8)
+      .map((entry) => entry.url);
+  } catch {
+    return [];
+  }
+}
+
+async function readBoundedBytes(response: Response, maxBytes: number): Promise<Uint8Array | null> {
+  const reader = response.body?.getReader();
+  if (!reader) {
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return bytes.byteLength <= maxBytes ? bytes : null;
+  }
+
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => undefined);
+      return null;
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+async function fetchPinnedPublicResource(
+  url: string,
+  headers: HeadersInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const parsed = new URL(url);
+  const startedAt = Date.now();
+  const address = await resolvePublicAddress(parsed.hostname, isPublicIpAddress, undefined, timeoutMs);
+  const remainingTimeout = timeoutMs - (Date.now() - startedAt);
+  if (remainingTimeout <= 0) throw new Error("Public resource request timed out.");
+
+  const target = buildPinnedRequestTarget(url, address, isPublicIpAddress);
+  const requestHeaders = Object.fromEntries(new Headers(headers).entries());
+  requestHeaders.host = target.hostHeader;
+  const options = {
+    hostname: target.hostname,
+    family: target.family,
+    port: target.port,
+    path: target.path,
+    method: "GET",
+    headers: requestHeaders,
+    agent: false,
+    signal: AbortSignal.timeout(remainingTimeout),
+    ...(target.servername ? { servername: target.servername } : {}),
+  };
+
+  return new Promise((resolve, reject) => {
+    const onResponse = (incoming: IncomingMessage) => {
+      const responseHeaders = new Headers();
+      for (const [name, value] of Object.entries(incoming.headers)) {
+        if (value === undefined) continue;
+        if (Array.isArray(value)) {
+          for (const entry of value) responseHeaders.append(name, entry);
+        } else {
+          responseHeaders.set(name, value);
+        }
+      }
+
+      const status = incoming.statusCode ?? 200;
+      const body = status === 204 || status === 205 || status === 304
+        ? null
+        : Readable.toWeb(incoming) as ReadableStream<Uint8Array>;
+      resolve(new Response(body, {
+        status,
+        statusText: incoming.statusMessage,
+        headers: responseHeaders,
+      }));
+    };
+
+    const request = parsed.protocol === "https:"
+      ? httpsRequest(options, onResponse)
+      : httpRequest(options, onResponse);
+    request.on("error", reject);
+    request.end();
+  });
+}
+
+export async function fetchPublicResource(
+  url: string,
+  options: {
+    accept?: string;
+    allowedContentTypes?: readonly string[];
+    maxBytes?: number;
+    timeoutMs?: number;
+    fetchImpl?: typeof fetch;
+    hostCheckImpl?: (host: string) => Promise<boolean>;
+  } = {},
+): Promise<PublicResource | null> {
+  const fetchFn = options.fetchImpl ?? fetch;
+  const hostCheck = options.hostCheckImpl ?? isPublicHost;
+  const maxBytes = options.maxBytes ?? 512_000;
+  const timeoutMs = options.timeoutMs ?? PAGE_TIMEOUT_MS;
+  const deadline = Date.now() + timeoutMs;
+  const injectedFetch = options.fetchImpl;
+  let currentUrl: string;
+
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
+    parsed.hash = "";
+    currentUrl = parsed.toString();
+  } catch {
+    return null;
+  }
+
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
+    try {
+      const hostname = new URL(currentUrl).hostname;
+      const remainingTimeout = deadline - Date.now();
+      if (remainingTimeout <= 0) return null;
+      const requestHeaders = {
+        "User-Agent": DISCOVERY_USER_AGENT,
+        Accept: options.accept ?? "*/*",
+      };
+      let response: Response;
+      if (injectedFetch) {
+        if (!(await hostCheck(hostname))) return null;
+        response = await fetchFn(currentUrl, {
+          headers: requestHeaders,
+          redirect: "manual",
+          signal: AbortSignal.timeout(remainingTimeout),
+        });
+      } else {
+        response = await fetchPinnedPublicResource(currentUrl, requestHeaders, remainingTimeout);
+      }
+
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.get("location");
+        if (!location) return null;
+        const checked = validateRedirectTarget(currentUrl, location);
+        if (!checked) return null;
+        if (injectedFetch && !(await hostCheck(checked.hostname))) return null;
+        await response.body?.cancel().catch(() => undefined);
+        currentUrl = checked.destination;
+        continue;
+      }
+
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => undefined);
+        return null;
+      }
+      const contentType = (response.headers.get("content-type") ?? "application/octet-stream")
+        .split(";")[0].trim().toLowerCase();
+      if (options.allowedContentTypes && !options.allowedContentTypes.includes(contentType)) {
+        await response.body?.cancel().catch(() => undefined);
+        return null;
+      }
+      const contentLength = Number(response.headers.get("content-length"));
+      if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+        await response.body?.cancel().catch(() => undefined);
+        return null;
+      }
+      const bytes = await readBoundedBytes(response, maxBytes);
+      if (!bytes?.byteLength) return null;
+      return { url: currentUrl, content_type: contentType, bytes };
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 async function readBoundedText(response: Response, maxBytes: number): Promise<string | null> {
@@ -453,6 +715,14 @@ export async function verifyProductPage(
       if (htmlText === null) return null;
 
       const metadata = parseHtmlMetadata(htmlText);
+      const resolveIcon = (href: string) => resolvePublicHttpUrl(href, currentUrl);
+      metadata.icon_urls = (metadata.icon_urls ?? [])
+        .map(resolveIcon)
+        .filter((entry): entry is string => Boolean(entry));
+      metadata.manifest_url = metadata.manifest_url ? resolveIcon(metadata.manifest_url) : null;
+      metadata.apple_touch_icon_urls = (metadata.apple_touch_icon_urls ?? [])
+        .map(resolveIcon)
+        .filter((entry): entry is string => Boolean(entry));
       const finalUrl = normalizeUrl(currentUrl);
       let canonical = metadata.canonical
         ? normalizeUrl(new URL(metadata.canonical, currentUrl).toString())

@@ -104,7 +104,8 @@ export default function MethodologyPage() {
             </p>
             <p>
               <Link href="/explore">Explore current projects and apps</Link> or read the latest
-              <Link href="/news"> AI and technology briefing</Link>.
+              <Link href="/news"> AI and technology briefing</Link>, or
+              <Link href="/sources"> browse discoveries by source</Link>.
             </p>
           </section>
         </div>

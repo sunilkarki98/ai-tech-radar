@@ -24,6 +24,10 @@ coverage/
 .idea/
 .vscode/
 
+# Local agent plans and working notes
+.superpowers/
+docs/superpowers/
+
 # Logs
 npm-debug.log*
 pnpm-debug.log*

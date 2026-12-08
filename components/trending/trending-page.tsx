@@ -8,7 +8,7 @@ import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { getProjectSlug } from "@/lib/project-slug";
+import { getDiscoveredToolSlugMap, getProjectSlug } from "@/lib/project-slug";
 import { canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
 import type {
   AppTrendRecord,
@@ -316,6 +316,7 @@ function buildProjectLeaderboard(radarReport: RadarReport | null, toolsReport: T
   const projects = Array.isArray(trendReport?.projects) ? trendReport.projects.filter(isProjectTrendRecord) : [];
   const radarItems = Array.isArray(radarReport?.items) ? radarReport.items.filter(isRadarItem) : [];
   const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
+  const toolSlugs = getDiscoveredToolSlugMap(tools);
   const reportEndDate = trendReport?.coverage?.end_date;
   const latestSnapshotDate = isIsoDate(reportEndDate)
     ? reportEndDate
@@ -331,7 +332,7 @@ function buildProjectLeaderboard(radarReport: RadarReport | null, toolsReport: T
   for (const tool of tools) {
     for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
       const key = canonicalGithubUrl(url);
-      if (key) discoveredByGithubUrl.set(key, getProjectSlug(tool.name));
+      if (key) discoveredByGithubUrl.set(key, toolSlugs.get(tool.url) ?? getProjectSlug(tool.name));
     }
   }
 
@@ -395,6 +396,7 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
   const demoTrends = trendReport?.demo_trends;
   const demos = Array.isArray(demoTrends?.demos) ? demoTrends.demos.filter(isDemoTrendRecord) : [];
   const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
+  const toolSlugs = getDiscoveredToolSlugMap(tools);
   const reportEndDate = demoTrends?.end_date;
   const latestSnapshotDate = isIsoDate(reportEndDate)
     ? reportEndDate
@@ -417,7 +419,7 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
       description: (typeof tool?.description === "string" && tool.description) || `${demo.category} app tracked for Hugging Face likes.`,
       category: tool?.categories[0] ?? demo.category,
       kind: "App",
-      href: tool ? `/tools/discovered/${getProjectSlug(tool.name)}` : demo.url,
+      href: tool ? `/tools/discovered/${toolSlugs.get(tool.url) ?? getProjectSlug(tool.name)}` : demo.url,
       externalUrl: demo.url,
       external: !tool,
       sourceLabel: "Open app",
@@ -455,6 +457,7 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
     ? apps.filter((app) => app.latest_observed === latestSnapshotDate)
     : [];
   const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
+  const toolSlugs = getDiscoveredToolSlugMap(tools);
   const toolByUrl = new Map<string, DiscoveredTool>();
   for (const tool of tools) {
     for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
@@ -472,7 +475,7 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
       description: (typeof tool?.description === "string" && tool.description) || app.description || `${app.category} app`,
       category: tool?.categories[0] ?? app.category,
       kind: "App",
-      href: tool ? `/tools/discovered/${getProjectSlug(tool.name)}` : app.url,
+      href: tool ? `/tools/discovered/${toolSlugs.get(tool.url) ?? getProjectSlug(tool.name)}` : app.url,
       externalUrl: app.url,
       external: !tool,
       sourceLabel: "Open app",
@@ -617,6 +620,7 @@ function LeaderboardSection({
                         size={28}
                         name={entry.title}
                         url={entry.externalUrl}
+                        iconUrl={entry.watchlistTool?.icon_url}
                         kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
                         category={entry.category}
                       />
@@ -628,6 +632,7 @@ function LeaderboardSection({
                         size={28}
                         name={entry.title}
                         url={entry.externalUrl}
+                        iconUrl={entry.watchlistTool?.icon_url}
                         kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
                         category={entry.category}
                       />

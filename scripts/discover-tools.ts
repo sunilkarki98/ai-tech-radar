@@ -13,6 +13,8 @@ import {
   type PageMetadata,
 } from "./shared/http.ts";
 import { clean, safeInt } from "./shared/text.ts";
+import { cacheDiscoveredToolIcons, type ToolWithIconHints } from "./shared/app-icons.ts";
+import type { ToolDiscoverySource, ToolDiscoverySourceType } from "../types/radar.ts";
 import {
   EXCLUSION_TERMS,
   candidateFreshness,
@@ -23,12 +25,16 @@ import {
   selectProductName,
   toolCategory,
   type CandidateRecord,
-  type DiscoverySignals,
   type DiscoverySourceRecord,
 } from "./tools/filters.ts";
 
 export const MAX_CANDIDATES = 100;
 export const MAX_PAGE_VERIFICATIONS = 60;
+
+function isToolDiscoverySourceType(value: string | null | undefined): value is ToolDiscoverySourceType {
+  return value === "github" || value === "hacker_news" || value === "huggingface" ||
+    value === "product_hunt" || value === "web";
+}
 
 export const GITHUB_QUERIES = [
   "topic:ai-tools",
@@ -573,18 +579,7 @@ export async function discoverTools(
       verifyIndices.forEach((idx, pos) => pagesByIndex.set(idx, verifiedPages[pos]));
     }
 
-    const verified: Array<{
-      name: string;
-      description: string;
-      url: string;
-      categories: string[];
-      published_at: string | null;
-      repository_created_at: string | null;
-      discovery_sources: DiscoverySourceRecord[];
-      source_urls: string[];
-      signals: DiscoverySignals;
-      verification: { status: "verified"; method: string; verified_at: string };
-    }> = [];
+    const verified: ToolWithIconHints[] = [];
 
     for (let i = 0; i < combined.length; i += 1) {
       const candidate = combined[i];
@@ -632,12 +627,13 @@ export async function discoverTools(
         continue;
       }
 
-      const sourceRecords = (candidate.discovery_sources ?? []).map((src) => {
-        const cleaned: DiscoverySourceRecord = { type: src.type ?? null };
-        if (src.url !== undefined && src.url !== null) cleaned.url = src.url;
+      const sourceRecords = (candidate.discovery_sources ?? []).flatMap((src): ToolDiscoverySource[] => {
+        if (!isToolDiscoverySourceType(src.type)) return [];
+        const cleaned: ToolDiscoverySource = { type: src.type };
+        if (src.url) cleaned.url = src.url;
         if (src.published_at) cleaned.published_at = src.published_at;
         if (src.repository_created_at) cleaned.repository_created_at = src.repository_created_at;
-        return cleaned;
+        return [cleaned];
       });
       const publishedDates = sourceRecords
         .map((src) => src.published_at)
@@ -662,6 +658,12 @@ export async function discoverTools(
         discovery_sources: sourceRecords,
         source_urls: candidate.source_urls ?? [],
         signals: candidate.signals ?? {},
+        icon_hints: {
+          page_url: page?.url || finalUrl,
+          icon_urls: page?.icon_urls ?? [],
+          manifest_url: page?.manifest_url ?? null,
+          apple_touch_icon_urls: page?.apple_touch_icon_urls ?? [],
+        },
         verification: {
           status: "verified",
           method: verificationMethod,
@@ -687,7 +689,8 @@ export async function discoverTools(
           seen.add(key);
         }
       }
-      existing.source_urls = [...new Set([...existing.source_urls, ...item.source_urls])].sort();
+      existing.source_urls = [...new Set([...(existing.source_urls ?? []), ...(item.source_urls ?? [])])].sort();
+      existing.icon_hints ??= item.icon_hints;
     }
 
     const items = [...byUrl.values()].sort((a, b) => {
@@ -734,12 +737,13 @@ export async function saveToolSnapshot(
 
 async function main(): Promise<void> {
   const report = await discoverTools();
+  const iconCount = await cacheDiscoveredToolIcons(report.items);
   const outputDir = path.resolve("reports");
   await fs.mkdir(outputDir, { recursive: true });
   const outputPath = path.join(outputDir, "tools.json");
   await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   const snapshotPath = await saveToolSnapshot(report);
-  console.log(`Created reports/tools.json (${snapshotPath}) with ${report.total} verified tool candidates.`);
+  console.log(`Created reports/tools.json (${snapshotPath}) with ${report.total} verified tool candidates and ${iconCount} cached app icons.`);
   if (report.sources_unavailable.length > 0) {
     console.log("Some discovery queries were unavailable:");
     console.log(report.sources_unavailable.join("\n"));

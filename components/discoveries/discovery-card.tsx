@@ -27,6 +27,7 @@ import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 
 interface DiscoveryCardProps {
   item: RadarItem;
+  iconUrl?: string;
   audience: AudienceFilter;
   scoreMax: number;
   isSaved: boolean;
@@ -132,6 +133,7 @@ function shortLaneLabel(item: RadarItem): string {
 
 export function DiscoveryCard({
   item,
+  iconUrl,
   audience,
   scoreMax,
   isSaved,
@@ -245,6 +247,7 @@ export function DiscoveryCard({
                   size={24}
                   name={cleanTitle}
                   url={identityUrl}
+                  iconUrl={iconUrl}
                   kind={identityKind}
                   category={item.category}
                   language={item.language}
@@ -380,6 +383,7 @@ export function DiscoveryCard({
             size={24}
             name={cleanTitle}
             url={identityUrl}
+            iconUrl={iconUrl}
             kind={identityKind}
             category={item.category}
             language={item.language}

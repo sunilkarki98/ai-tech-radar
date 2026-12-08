@@ -31,6 +31,7 @@ export interface CarouselCardItem {
   secondaryMetric?: string | null;
   metaText?: string | null;
   iconProps: {
+    iconUrl?: string | null;
     category?: string | null;
     toolCategory?: string | null;
     language?: string | null;

@@ -11,12 +11,29 @@ type ProjectKind = "app" | "repository" | "generic";
 interface ProjectIdentityIconProps extends TechIconInput {
   name: string;
   url?: string | null;
+  iconUrl?: string | null;
   kind: ProjectKind;
   size?: number;
 }
 
-function getImageSource(url: string | null | undefined, kind: ProjectKind, size: number) {
-  if (!url || kind === "generic") return null;
+function isLocalAppIcon(value: string | null | undefined): value is string {
+  return typeof value === "string" && /^\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(value);
+}
+
+function getImageSource(
+  url: string | null | undefined,
+  iconUrl: string | null | undefined,
+  kind: ProjectKind,
+  size: number,
+) {
+  if (kind === "generic") return null;
+
+  if (kind === "app") {
+    return isLocalAppIcon(iconUrl)
+      ? { src: iconUrl, imageKind: "app" as const }
+      : null;
+  }
+  if (!url) return null;
 
   try {
     const parsed = new URL(url);
@@ -37,18 +54,7 @@ function getImageSource(url: string | null | undefined, kind: ProjectKind, size:
         src: `https://github.com/${encodeURIComponent(owner)}.png?size=${Math.max(48, size * 2)}`,
         imageKind: "avatar" as const,
       };
-    }
-
-    if (kind === "app") {
-      const sharedPlatformHosts = ["huggingface.co", "producthunt.com", "news.ycombinator.com", "openrouter.ai"];
-      if (sharedPlatformHosts.some((platformHost) => host === platformHost || host.endsWith(`.${platformHost}`))) {
-        return null;
-      }
-      return {
-        src: new URL("/favicon.ico", parsed.origin).toString(),
-        imageKind: "favicon" as const,
-      };
-    }
+  }
   } catch {
     return null;
   }
@@ -83,12 +89,18 @@ function colorFor(name: string) {
 export function ProjectIdentityIcon({
   name,
   url,
+  iconUrl,
   kind,
   size = 28,
   ...techIconInput
 }: ProjectIdentityIconProps) {
-  const image = getImageSource(url, kind, size);
+  const image = getImageSource(url, iconUrl, kind, size);
   const [failedSource, setFailedSource] = useState<string | null>(null);
+
+  const cleanName = stripDecorativeEmoji(name).trim() || name;
+  const fallbackName = kind === "repository" ? githubOwnerName(url) ?? cleanName : cleanName;
+  const initials = initialsFor(fallbackName);
+  const color = colorFor(cleanName);
 
   if (kind === "generic") {
     return <TechIcon size={Math.max(14, Math.min(20, size - 8))} {...techIconInput} />;
@@ -102,7 +114,9 @@ export function ProjectIdentityIcon({
         aria-hidden="true"
         style={{ width: size, height: size }}
       >
-        {/* Site icons live on their own origin; suppress page referrers. */}
+        <span className="project-identity-icon-placeholder project-identity-fallback" data-color={color}>
+          {initials}
+        </span>
         <Image
           src={image.src}
           alt=""
@@ -118,16 +132,14 @@ export function ProjectIdentityIcon({
     );
   }
 
-  const cleanName = stripDecorativeEmoji(name).trim() || name;
-  const fallbackName = kind === "repository" ? githubOwnerName(url) ?? cleanName : cleanName;
   return (
     <span
       className="project-identity-fallback"
-      data-color={colorFor(cleanName)}
+      data-color={color}
       aria-hidden="true"
       style={{ width: size, height: size }}
     >
-      {initialsFor(fallbackName)}
+      {initials}
     </span>
   );
 }
