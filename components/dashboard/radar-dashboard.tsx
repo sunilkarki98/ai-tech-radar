@@ -30,7 +30,7 @@ import {
   usePersonalRadar,
   type RadarInterestId,
 } from "@/hooks/use-personal-radar";
-import { getProjectSlug } from "@/lib/project-slug";
+import { getDiscoveredToolSlugMap, getProjectSlug } from "@/lib/project-slug";
 import { getCategoryTone } from "@/lib/category-theme";
 import { isGeneralHnDiscussion, splitRadarFeed } from "@/lib/community-pulse";
 import { collapsePossibleDuplicates } from "@/lib/duplicate-review";
@@ -190,6 +190,7 @@ export function RadarDashboard({
 
   const items = useMemo(() => initialReport?.items ?? [], [initialReport]);
   const tools = useMemo(() => initialToolsReport?.items ?? [], [initialToolsReport]);
+  const discoveredToolSlugs = useMemo(() => getDiscoveredToolSlugMap(tools), [tools]);
   const toolsByUrl = useMemo(() => {
     const map = new Map<string, DiscoveredTool>();
     for (const tool of tools) {
@@ -1134,7 +1135,7 @@ export function RadarDashboard({
                             </div>
                             <div className="watchlist-tool-actions">
                               {!isCustomTracked && (
-                                <Link href={"/tools/discovered/" + getProjectSlug(tool.name)}>Details</Link>
+                                <Link href={"/tools/discovered/" + (discoveredToolSlugs.get(tool.url) ?? getProjectSlug(tool.name))}>Details</Link>
                               )}
                               <a
                                 href={tool.signals?.latest_update_url || tool.url}

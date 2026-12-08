@@ -16,10 +16,11 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
 import { ProjectHistory } from "@/components/trends/project-history";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { formatCount, formatDisplayDate } from "@/lib/format";
 import { getCategoryTone } from "@/lib/category-theme";
+import type { SeoHubDefinition, SourceHubDefinition } from "@/lib/seo-hubs";
 import type { DiscoveredTool, RadarTrendsReport, ToolDiscoverySourceType } from "@/types/radar";
-import { siteUrl } from "@/lib/site-url";
 
 const SOURCE_TYPE_LABELS: Record<ToolDiscoverySourceType, string> = {
   github: "GitHub repository",
@@ -34,11 +35,15 @@ export function DiscoveredToolDetails({
   trends = null,
   radarSlug = null,
   verificationNote,
+  categoryHubs = [],
+  sourceHubs = [],
 }: {
   tool: DiscoveredTool;
   trends?: RadarTrendsReport | null;
   radarSlug?: string | null;
   verificationNote: string;
+  categoryHubs?: SeoHubDefinition[];
+  sourceHubs?: SourceHubDefinition[];
 }) {
   const githubUrl =
     tool.source_urls?.find((url) => url.includes("github.com/")) ?? null;
@@ -52,6 +57,14 @@ export function DiscoveredToolDetails({
   const isHuggingFaceUrl = tool.url.includes("huggingface.co/spaces/");
   const isProductHuntUrl = tool.url.includes("producthunt.com/");
   const topics = tool.signals?.topics ?? [];
+  const categoryBadges = tool.categories.map((category) => {
+    const hub = categoryHubs.find((entry) => entry.label === category);
+    return hub ? (
+      <Link className="tool-detail-category" data-tone={getCategoryTone(category)} href={`/tools/category/${hub.slug}`} key={category}>{category}</Link>
+    ) : (
+      <span className="tool-detail-category" data-tone={getCategoryTone(category)} key={category}>{category}</span>
+    );
+  });
   const facts = [
     typeof tool.signals?.stars === "number"
       ? { label: "GitHub stars", value: formatCount(tool.signals.stars), icon: Star }
@@ -88,15 +101,9 @@ export function DiscoveredToolDetails({
         </Link>
 
         <header className="tool-detail-hero">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/explore">Explore</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">App &amp; tool profile</span>
-          </nav>
+          <Breadcrumbs items={[{ label: "Explore", href: "/explore" }, { label: tool.name }]} />
           <div className="tool-detail-labels">
-            {tool.categories.map((category) => (
-              <span className="tool-detail-category" data-tone={getCategoryTone(category)} key={category}>{category}</span>
-            ))}
+            {categoryBadges}
             <span className="tool-detail-role">Source verified</span>
           </div>
           <div className="tool-detail-title">
@@ -166,28 +173,32 @@ export function DiscoveredToolDetails({
               <summary>Discovery sources <span>{tool.discovery_sources.length} sources</span></summary>
               <div className="tool-detail-disclosure-content">
               <div className="tool-discovery-sources">
-                {tool.discovery_sources.map((source, index) => (
-                  <div className="tool-discovery-source-row" key={source.type + "-" + (source.url ?? String(index))}>
-                    <span>{SOURCE_TYPE_LABELS[source.type] ?? "Public discovery source"}</span>
-                    {source.url ? (
-                      <a href={source.url} target="_blank" rel="noreferrer">
-                        Open original source <ArrowUpRight size={13} aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span>Source URL unavailable</span>
-                    )}
-                    {source.published_at && (
-                      <time dateTime={source.published_at}>
-                        Published {formatDisplayDate(source.published_at)}
-                      </time>
-                    )}
-                    {source.repository_created_at && (
-                      <time dateTime={source.repository_created_at}>
-                        Repository created {formatDisplayDate(source.repository_created_at)}
-                      </time>
-                    )}
-                  </div>
-                ))}
+                {tool.discovery_sources.map((source, index) => {
+                  const sourceHub = sourceHubs.find((hub) => hub.sourceType === source.type);
+                  return (
+                      <div className="tool-discovery-source-row" key={source.type + "-" + (source.url ?? String(index))}>
+                        <span>{SOURCE_TYPE_LABELS[source.type] ?? "Public discovery source"}</span>
+                        {source.url ? (
+                          <a href={source.url} target="_blank" rel="noreferrer">
+                            Open original source <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span>Source URL unavailable</span>
+                        )}
+                        {sourceHub && <Link href={`/sources/${sourceHub.slug}`}>Browse {sourceHub.label} discoveries</Link>}
+                        {source.published_at && (
+                          <time dateTime={source.published_at}>
+                            Published {formatDisplayDate(source.published_at)}
+                          </time>
+                        )}
+                        {source.repository_created_at && (
+                          <time dateTime={source.repository_created_at}>
+                            Repository created {formatDisplayDate(source.repository_created_at)}
+                          </time>
+                        )}
+                      </div>
+                  );
+                })}
               </div>
               <p className="tool-detail-note">
                 Dates distinguish launch discussion publication from repository creation. A repository&apos;s age is not presented as the date this radar first discovered it.

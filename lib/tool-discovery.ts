@@ -159,6 +159,10 @@ export async function getToolsReport(): Promise<ToolDiscoveryReport | null> {
     }
 
     const remoteReport = validateToolsReport(await response.json());
+    if (remoteReport.items.length === 0 && (localReport?.items.length ?? 0) > 0) {
+      console.warn("Remote tool discovery report is empty; using the bundled report.");
+      return localReport;
+    }
     if (localReport) {
       const localTs = Date.parse(localReport.generated_at);
       const remoteTs = Date.parse(remoteReport.generated_at);

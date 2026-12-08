@@ -31,7 +31,19 @@ function validateTrendsReport(report: unknown): RadarTrendsReport {
   return candidate as RadarTrendsReport;
 }
 
+async function readLocalRadarReport(): Promise<RadarReport | null> {
+  try {
+    const localPath = path.join(process.cwd(), "reports", "latest.json");
+    const raw = await readFile(localPath, "utf8");
+    return validateReport(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
 async function loadRadarReport(): Promise<RadarReport | null> {
+  const localReport = await readLocalRadarReport();
+
   try {
     const response = await fetch(REPORT_URL, {
       next: { revalidate: 300 },
@@ -43,20 +55,21 @@ async function loadRadarReport(): Promise<RadarReport | null> {
       throw new Error(`Radar report request failed: ${response.status}`);
     }
 
-    return validateReport(await response.json());
+    const remoteReport = validateReport(await response.json());
+    if (remoteReport.items.length === 0 && (localReport?.items.length ?? 0) > 0) {
+      console.warn("Remote radar report is empty; using the bundled report.");
+      return localReport;
+    }
+    return remoteReport;
   } catch (error) {
     console.warn(
       "Remote radar report unavailable; falling back to local reports/latest.json.",
       error,
     );
-    try {
-      const localPath = path.join(process.cwd(), "reports", "latest.json");
-      const raw = await readFile(localPath, "utf8");
-      return validateReport(JSON.parse(raw));
-    } catch (localError) {
-      console.error("Unable to load the latest AI Tech Radar report.", localError);
-      return null;
-    }
+    if (localReport) return localReport;
+
+    console.error("Unable to load the latest AI Tech Radar report.");
+    return null;
   }
 }
 

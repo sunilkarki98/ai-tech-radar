@@ -70,7 +70,7 @@ test("agentEcosystem classifies broad candidates and deduplicates", async () => 
   });
 
   assert.equal(results.length, 7);
-  assert.equal(queriedCategories.length, 4);
+  assert.equal(queriedCategories.length, 7);
   assert.ok(queriedCategories.includes("topic:agent-skills"));
   assert.ok(queriedCategories.includes("topic:llm-security"));
   assert.deepEqual(

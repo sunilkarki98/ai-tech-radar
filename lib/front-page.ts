@@ -5,6 +5,7 @@ import type {
   RadarTrendsReport,
   ToolDiscoveryReport,
 } from "@/types/radar";
+import { getDiscoveredToolSlugMap } from "./project-slug.mjs";
 
 export interface FrontPageRepoHighlight {
   title: string;
@@ -272,6 +273,7 @@ export function selectFrontPageHighlights(
 ): FrontPageHighlights {
   const deltaByGithub = buildTrendDeltaMap(report?.trends);
   const items = report?.items ?? [];
+  const discoveredToolSlugs = getDiscoveredToolSlugMap(toolsReport?.items ?? []);
 
   const repoCandidates = items
     .filter((item) => isRisingRepoCandidate(item))
@@ -358,7 +360,7 @@ export function selectFrontPageHighlights(
       description: tool.description,
       liveUrl: tool.url,
       iconUrl: tool.icon_url,
-      detailHref: `/tools/discovered/${toSlug(tool.name)}`,
+      detailHref: `/tools/discovered/${discoveredToolSlugs.get(tool.url) ?? toSlug(tool.name)}`,
       category: tool.categories[0] ?? "AI app",
       surfaceLabel: resolveAppSurfaceLabel(tool.url, sourceTypes),
       sourceTypes,

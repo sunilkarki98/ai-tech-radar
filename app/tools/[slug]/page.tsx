@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { BadgeEmbed } from "@/components/tools/badge-embed";
 import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
@@ -133,11 +134,12 @@ export default async function ToolDetailsPage({ params }: ToolPageProps) {
         </Link>
 
         <header className="tool-detail-hero">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/explore">Explore</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{isSecurityTool ? "Agent security" : "Project details"}</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: "Explore", href: "/explore" },
+              { label: stripDecorativeEmoji(item.title) || item.title },
+            ]}
+          />
           <div className="tool-detail-labels">
             <span
               className="tool-detail-category"
