@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:15:33.679Z",
-  "as_of": "2026-12-08T07:15:34.872Z",
+  "generated_at": "2026-12-08T13:11:07.836Z",
+  "as_of": "2026-12-08T13:11:09.571Z",
   "errors": [],
   "apps": {
     "day": {
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
-      "as_of": "2026-12-08T07:15:34.872Z",
+      "as_of": "2026-12-08T13:11:08.203Z",
       "rows": [
         {
           "id": "2627404",
@@ -94,7 +94,7 @@
     "week": {
       "start_date": "2026-12-01",
       "end_date": "2026-12-07",
-      "as_of": "2026-12-08T07:15:34.170Z",
+      "as_of": "2026-12-08T13:11:08.302Z",
       "rows": [
         {
           "id": "2853275",
@@ -181,7 +181,7 @@
     "month": {
       "start_date": "2026-11-08",
       "end_date": "2026-12-07",
-      "as_of": "2026-12-08T07:15:34.403Z",
+      "as_of": "2026-12-08T13:11:08.334Z",
       "rows": [
         {
           "id": "2627404",
@@ -272,7 +272,7 @@
       "end_date": "2026-12-07",
       "comparison_start_date": "2026-12-06",
       "comparison_end_date": "2026-12-06",
-      "as_of": "2026-12-08T07:15:34.131Z",
+      "as_of": "2026-12-08T13:11:08.260Z",
       "rows": [
         {
           "id": "z-ai/glm-5.4-20261202",
@@ -381,7 +381,7 @@
       "end_date": "2026-12-06",
       "comparison_start_date": "2026-11-23",
       "comparison_end_date": "2026-11-29",
-      "as_of": "2026-12-08T07:15:34.164Z",
+      "as_of": "2026-12-08T13:11:09.408Z",
       "rows": [
         {
           "id": "openai/gpt-5.6-luna-20260709",
@@ -490,7 +490,7 @@
       "end_date": "2026-11-30",
       "comparison_start_date": "2026-10-01",
       "comparison_end_date": "2026-10-31",
-      "as_of": "2026-12-08T07:15:34.142Z",
+      "as_of": "2026-12-08T13:11:09.571Z",
       "rows": [
         {
           "id": "moonshotai/kimi-k3.1-pro-20261023",
@@ -595,7 +595,7 @@
       ]
     }
   },
-  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-08T07:15:34.872Z.",
-  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T07:15:34.872Z.",
+  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-08T13:11:09.571Z.",
+  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T13:11:09.571Z.",
   "status": "available"
 }
