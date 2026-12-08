@@ -4630,21 +4630,38 @@ h3 {
 }
 
 .project-identity-icon {
+  position: relative;
   background: var(--surface);
   padding: 3px;
 }
 
 .project-identity-icon img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
+.project-identity-icon-placeholder {
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  border: 0;
+  border-radius: 5px;
+  pointer-events: none;
+}
+
 .project-identity-icon[data-image-kind="avatar"] {
   padding: 0;
   border-radius: 50%;
   background: var(--surface-subtle);
+}
+
+.project-identity-icon[data-image-kind="avatar"] .project-identity-icon-placeholder {
+  inset: 0;
+  border-radius: 50%;
 }
 
 .project-identity-icon[data-image-kind="avatar"] img {

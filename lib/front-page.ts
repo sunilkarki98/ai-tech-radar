@@ -24,6 +24,7 @@ export interface FrontPageAppHighlight {
   name: string;
   description: string;
   liveUrl: string;
+  iconUrl?: string;
   detailHref: string;
   category: string;
   surfaceLabel: "Open-Source App" | "HF Space" | "SaaS / Web App";
@@ -57,6 +58,7 @@ export interface MappedCarouselItem {
   secondaryMetric: string | null;
   metaText: string | null;
   iconProps: {
+    iconUrl?: string | null;
     category?: string | null;
     toolCategory?: string | null;
     language?: string | null;
@@ -116,6 +118,7 @@ export function mapAppsToCarouselItems(apps: FrontPageAppHighlight[]): MappedCar
       secondaryMetric,
       metaText: app.category,
       iconProps: {
+        iconUrl: app.iconUrl,
         toolCategory: app.category,
         sourceTypes: app.sourceTypes,
       },
@@ -354,6 +357,7 @@ export function selectFrontPageHighlights(
       name: tool.name,
       description: tool.description,
       liveUrl: tool.url,
+      iconUrl: tool.icon_url,
       detailHref: `/tools/discovered/${toSlug(tool.name)}`,
       category: tool.categories[0] ?? "AI app",
       surfaceLabel: resolveAppSurfaceLabel(tool.url, sourceTypes),

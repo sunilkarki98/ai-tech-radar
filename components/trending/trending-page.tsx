@@ -617,6 +617,7 @@ function LeaderboardSection({
                         size={28}
                         name={entry.title}
                         url={entry.externalUrl}
+                        iconUrl={entry.watchlistTool?.icon_url}
                         kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
                         category={entry.category}
                       />
@@ -628,6 +629,7 @@ function LeaderboardSection({
                         size={28}
                         name={entry.title}
                         url={entry.externalUrl}
+                        iconUrl={entry.watchlistTool?.icon_url}
                         kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
                         category={entry.category}
                       />

@@ -19,6 +19,7 @@ import { ProjectHistory } from "@/components/trends/project-history";
 import { formatCount, formatDisplayDate } from "@/lib/format";
 import { getCategoryTone } from "@/lib/category-theme";
 import type { DiscoveredTool, RadarTrendsReport, ToolDiscoverySourceType } from "@/types/radar";
+import { siteUrl } from "@/lib/site-url";
 
 const SOURCE_TYPE_LABELS: Record<ToolDiscoverySourceType, string> = {
   github: "GitHub repository",
@@ -103,6 +104,7 @@ export function DiscoveredToolDetails({
               size={40}
               name={tool.name}
               url={tool.url}
+              iconUrl={tool.icon_url}
               kind="app"
             />
             <h1>{tool.name}</h1>

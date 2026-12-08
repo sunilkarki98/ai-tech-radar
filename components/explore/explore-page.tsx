@@ -316,6 +316,7 @@ export function ExplorePageView({
                             <ProjectIdentityIcon
                               name={entry.title}
                               url={entry.sourceHref}
+                              iconUrl={entry.tool?.icon_url}
                               kind="app"
                             />
                           )}

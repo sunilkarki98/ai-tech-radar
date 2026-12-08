@@ -494,6 +494,7 @@ export function ToolsDirectory({
                             size={30}
                             name={tool.name}
                             url={tool.url}
+                            iconUrl={tool.icon_url}
                             kind="app"
                           />
                           <span>{stripDecorativeEmoji(tool.name) || tool.name}</span>

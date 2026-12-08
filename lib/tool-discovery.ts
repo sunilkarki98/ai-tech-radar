@@ -45,6 +45,9 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
     !value.name.trim() ||
     typeof value.description !== "string" ||
     !isHttpUrl(value.url) ||
+    (value.icon_url !== undefined &&
+      (typeof value.icon_url !== "string" ||
+        !/^\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(value.icon_url))) ||
     !Array.isArray(value.categories) ||
     !value.categories.every((entry) => typeof entry === "string") ||
     !Array.isArray(value.discovery_sources) ||
