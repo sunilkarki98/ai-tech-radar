@@ -5,7 +5,6 @@ import Link from "next/link";
 import { formatHeroNewsTime, isHeroTimestampToday } from "@/lib/hero-time-filter";
 import { formatDisplayDate } from "@/lib/format";
 import type { NewsArticle } from "@/types/radar";
-import { trackRadarEvent } from "@/lib/analytics";
 
 export function HeroRadarPreview({ newsItems, generatedAt }: {
   newsItems: NewsArticle[];
@@ -45,7 +44,7 @@ export function HeroRadarPreview({ newsItems, generatedAt }: {
                     {formatHeroNewsTime(timestamp)}
                   </time>
                 </div>
-                <a href={article.url} target="_blank" rel="noreferrer" className="hero-preview-card-title" onClick={() => trackRadarEvent("open_news_story", { source_id: article.sourceId, placement: "homepage" })}>{article.title}</a>
+                <a href={article.url} target="_blank" rel="noreferrer" className="hero-preview-card-title">{article.title}</a>
                 <p className="hero-preview-card-desc">{article.summary}</p>
               </article>
             );

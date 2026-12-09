@@ -8,7 +8,6 @@ import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudienceFilter } from "@/lib/radar-categories";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { filterHeroShippedEntries, type HeroShippedEntry, type HeroShippedFeed } from "@/lib/hero-launches";
-import { trackRadarEvent } from "@/lib/analytics";
 
 interface HeroLaunchRadarProps {
   feed: HeroShippedFeed;
@@ -58,10 +57,6 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
   }
 
   function handleToggleTrack(entry: HeroShippedEntry) {
-    trackRadarEvent(isEntrySaved(entry) ? "remove_watchlist_item" : "save_watchlist_item", {
-      item_type: entry.discoveredTool ? "app" : "repository",
-      placement: "homepage",
-    });
     if (entry.radarItem) toggleSaved(entry.radarItem);
     else if (entry.discoveredTool) toggleSavedTool(entry.discoveredTool);
   }
@@ -73,8 +68,8 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
           <div className="hero-shipped-title-row">
             <h2 className="hero-shipped-kicker">Just shipped</h2>
             <div className="hero-panel-filters" role="group" aria-label="Filter shipped items">
-              <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => { setContentType("apps"); trackRadarEvent("filter_content_type", { content_type: "apps", placement: "homepage" }); }}><AppWindow size={14} aria-hidden="true" /> Apps</button>
-              <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => { setContentType("repos"); trackRadarEvent("filter_content_type", { content_type: "repos", placement: "homepage" }); }}><GitBranch size={14} aria-hidden="true" /> Repos</button>
+              <button type="button" className={contentType === "apps" ? "is-active" : ""} aria-pressed={contentType === "apps"} onClick={() => setContentType("apps")}><AppWindow size={14} aria-hidden="true" /> Apps</button>
+              <button type="button" className={contentType === "repos" ? "is-active" : ""} aria-pressed={contentType === "repos"} onClick={() => setContentType("repos")}><GitBranch size={14} aria-hidden="true" /> Repos</button>
             </div>
           </div>
           <p className="hero-shipped-kicker-sub">Fresh app launches and repository releases</p>
@@ -108,7 +103,7 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
                 />
                 <div className="hero-shipped-row-main">
                   <div className="hero-shipped-row-top">
-                    <a className="hero-shipped-title" href={entry.externalUrl} target="_blank" rel="noreferrer" onClick={() => trackRadarEvent("open_discovery", { item_type: entry.kind === "launch" ? "app" : "repository", placement: "homepage" })}>{entry.title}</a>
+                    <a className="hero-shipped-title" href={entry.externalUrl} target="_blank" rel="noreferrer">{entry.title}</a>
                     <span className={"hero-shipped-tag " + (entry.kind === "release" ? "is-release" : "is-launch")}>{entry.badgeText}</span>
                     <span className="hero-shipped-meta">{entry.freshnessLabel}{entry.metricText ? " · " + entry.metricText : ""}</span>
                   </div>

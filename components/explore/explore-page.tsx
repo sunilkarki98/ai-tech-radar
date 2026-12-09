@@ -180,6 +180,9 @@ export function ExplorePageView({
   initialSearchParams: RouteSearchParams;
 }) {
   const searchParams = initialSearchParams;
+  const initialTask = DISCOVERY_TASKS.find(
+    (task) => task.id === getRouteSearchParam(searchParams, "task"),
+  );
   const [type, setType] = useState<ExploreType>(() => {
     const initial = getRouteSearchParam(searchParams, "type");
     return EXPLORE_TYPES.some((entry) => entry.id === initial) ? (initial as ExploreType) : "all";
@@ -192,8 +195,8 @@ export function ExplorePageView({
     const initial = getRouteSearchParam(searchParams, "view");
     return isExploreView(initial) ? initial : "discover";
   });
-  const [query, setQuery] = useState(() => getRouteSearchParam(searchParams, "q") ?? "");
-  const [activeTask, setActiveTask] = useState<DiscoveryTaskId | null>(null);
+  const [query, setQuery] = useState(() => initialTask?.query ?? getRouteSearchParam(searchParams, "q") ?? "");
+  const [activeTask, setActiveTask] = useState<DiscoveryTaskId | null>(initialTask?.id ?? null);
   const [visibleCount, setVisibleCount] = useState(24);
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
@@ -217,10 +220,17 @@ export function ExplorePageView({
     if (type !== "all") next.set("type", type);
     if (view !== "discover") next.set("view", view);
     if (audience !== "all") next.set("audience", audience);
-    if (query.trim()) next.set("q", query.trim());
+    if (activeTask) next.set("task", activeTask);
+    else if (query.trim()) next.set("q", query.trim());
     const search = next.toString();
     window.history.replaceState(null, "", search ? `/explore?${search}` : "/explore");
-  }, [audience, query, type, view]);
+  }, [activeTask, audience, query, type, view]);
+
+  useEffect(() => {
+    if (activeTask) {
+      trackRadarEvent("select_task", { task_id: activeTask, placement: "explore" });
+    }
+  }, [activeTask]);
 
   const allEntries = useMemo(
     () => mergeExploreEntries(toolsReport?.items ?? [], radarReport?.items ?? []),
@@ -475,7 +485,6 @@ export function ExplorePageView({
                       setActiveTask(task.id);
                       setQuery(task.query);
                       setVisibleCount(24);
-                      trackRadarEvent("select_task", { task_id: task.id });
                     }}
                   >
                     {task.label}
