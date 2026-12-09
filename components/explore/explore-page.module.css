@@ -565,3 +565,138 @@
     justify-content: flex-start;
   }
 }
+
+.searchControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.categoryFilter,
+.filterSelect {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  color: var(--ink-secondary);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+
+.categoryFilter select,
+.filterSelect select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.filterToggle {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterToggle:hover,
+.clearFilters:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.filterToggle > span {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  text-align: center;
+}
+
+.advancedFilters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 0 2px;
+  border-top: 1px solid var(--line);
+}
+
+.filterSelect {
+  width: min(260px, 100%);
+}
+
+.clearFilters {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .searchControls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .searchControls .search {
+    grid-column: 1 / -1;
+  }
+
+  .categoryFilter {
+    grid-column: 1;
+  }
+
+  .filterToggle {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchControls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .searchControls .search,
+  .categoryFilter,
+  .filterToggle {
+    grid-column: 1;
+  }
+
+  .filterToggle {
+    justify-self: start;
+  }
+
+  .advancedFilters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filterSelect {
+    width: 100%;
+  }
+}

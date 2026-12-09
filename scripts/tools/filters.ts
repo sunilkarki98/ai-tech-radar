@@ -1,4 +1,5 @@
 import { clean, safeInt } from "../shared/text.ts";
+import { classifyDiscoveryCategory } from "../../lib/discovery-taxonomy.ts";
 
 export interface DiscoverySignals {
   stars?: number;
@@ -90,70 +91,7 @@ export function isToolCandidate(name?: string | null, description?: string | nul
 }
 
 export function toolCategory(text: string | null | undefined): string {
-  const value = String(text ?? "").toLowerCase();
-  if (
-    [
-      "llm security", "ai security", "agent security", "prompt injection",
-      "guardrail", "ai red team", "ai firewall",
-    ].some((term) => value.includes(term))
-  ) {
-    return "AI Security & Guardrails";
-  }
-  if (
-    [
-      "speech recognition", "speech synthesis", "text to speech",
-      "voice generation", "voice cloning", "transcription", "audio generation",
-      "voice assistant",
-    ].some((term) => value.includes(term))
-  ) {
-    return "Speech & audio";
-  }
-  if (
-    [
-      "image generation", "video generation", "generative media",
-      "image editing", "video editing", "face swap", "outpaint",
-      "text to image", "image to video", "3d", "animate",
-    ].some((term) => value.includes(term))
-  ) {
-    return "Generative media";
-  }
-  if (
-    [
-      "inference", "model serving", "model api", "llm api", "gateway",
-      "router", "embedding", "vector search",
-    ].some((term) => value.includes(term))
-  ) {
-    return "Model APIs & inference";
-  }
-  if (
-    [
-      "figma", "wireframe", "design system", "ui builder", "ui component",
-      "ui design", "prototyping", "prototype", "3d modeling", "canvas editor",
-      "video editor", "design-tools", "ui/ux",
-    ].some((term) => value.includes(term))
-  ) {
-    return "Design & UI/UX";
-  }
-  if (
-    [
-      "seo", "copywriting", "email campaign", "landing page",
-      "lead generation", "marketing automation", "social media", "growth analytics",
-      "newsletter", "conversion", "outreach", "marketing",
-    ].some((term) => value.includes(term))
-  ) {
-    return "Marketing & growth";
-  }
-  if (
-    ["agent", "mcp", "tool calling", "function calling", "browser use"].some((term) =>
-      value.includes(term),
-    )
-  ) {
-    return "Agent tools & integrations";
-  }
-  if (["workflow", "automation", "integration platform"].some((term) => value.includes(term))) {
-    return "Automation & integrations";
-  }
-  return "Developer tools & infrastructure";
+  return classifyDiscoveryCategory(text).label;
 }
 
 function isGenericPageName(value: unknown): boolean {

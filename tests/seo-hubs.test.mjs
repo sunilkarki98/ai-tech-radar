@@ -11,17 +11,25 @@ const categoryLabels = [
   "Marketing & growth",
 ];
 
+const categoryEvidence = {
+  "Developer tools & infrastructure": "A developer SDK and TypeScript library for building software.",
+  "Generative media": "An AI image generation and video editing application for creators.",
+  "Agent tools & integrations": "AI agent tools and MCP integrations for automated workflows.",
+  "Model APIs & inference": "A model inference API gateway and model serving platform.",
+  "Marketing & growth": "An SEO marketing and lead generation platform for businesses.",
+};
+
 function tool(id, categories) {
   return {
     name: id,
-    description: `Description for ${id}`,
+    description: categories.length ? categoryEvidence[categories[0]] : `Description for ${id}`,
     url: `https://apps.example/${id}`,
     categories,
     discovery_sources: [],
   };
 }
 
-test("publishes the five populated category hubs with stable slugs", () => {
+test("publishes populated category hubs using the unified labels and stable legacy slugs", () => {
   assert.ok(hubsModule, "SEO hub helpers should exist");
   const tools = categoryLabels.flatMap((label, categoryIndex) =>
     Array.from({ length: 3 }, (_, itemIndex) => tool(`category-${categoryIndex}-${itemIndex}`, [label])),
@@ -30,12 +38,26 @@ test("publishes the five populated category hubs with stable slugs", () => {
   assert.deepEqual(
     hubsModule.getEligibleToolCategories(tools).map(({ slug, label, itemCount }) => ({ slug, label, itemCount })),
     [
+      { slug: "agent-tools-integrations", label: "Agents & automation", itemCount: 3 },
+      { slug: "model-apis-inference", label: "Models & inference", itemCount: 3 },
       { slug: "developer-tools-infrastructure", label: "Developer tools & infrastructure", itemCount: 3 },
       { slug: "generative-media", label: "Generative media", itemCount: 3 },
-      { slug: "agent-tools-integrations", label: "Agent tools & integrations", itemCount: 3 },
-      { slug: "model-apis-inference", label: "Model APIs & inference", itemCount: 3 },
-      { slug: "marketing-growth", label: "Marketing & growth", itemCount: 3 },
+      { slug: "marketing-growth", label: "Business & marketing", itemCount: 3 },
     ],
+  );
+});
+
+test("uses a legacy category when the product description has no specific capability evidence", () => {
+  const tools = [
+    ...Array.from({ length: 3 }, (_, index) => ({
+      ...tool(`inference-${index}`, ["Model APIs & inference"]),
+      description: "A simple hosted product for teams.",
+    })),
+  ];
+
+  assert.deepEqual(
+    hubsModule.getEligibleToolCategories(tools).map(({ slug, label }) => ({ slug, label })),
+    [{ slug: "model-apis-inference", label: "Models & inference" }],
   );
 });
 
@@ -52,7 +74,9 @@ test("counts each tool once and excludes categories below the three-tool thresho
 
   assert.deepEqual(
     hubsModule.getEligibleToolCategories(tools).map(({ slug, itemCount }) => ({ slug, itemCount })),
-    [{ slug: "developer-tools-infrastructure", itemCount: 3 }],
+    [
+      { slug: "developer-tools-infrastructure", itemCount: 3 },
+    ],
   );
   assert.equal(hubsModule.getCategoryTools(tools, "generative-media"), null);
   assert.equal(hubsModule.getCategoryTools(tools, "unknown-category"), null);
