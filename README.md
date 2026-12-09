@@ -155,7 +155,7 @@ The public site includes a technical SEO baseline:
 - WebSite and SoftwareApplication JSON-LD structured data
 - The JSON report API is marked `noindex` so search engines focus on the public pages
 
-The canonical production origin defaults to `https://ai-tech-radar-murex.vercel.app`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` to its origin (for example, `https://example.com`) in Vercel under **Settings → Environment Variables**, then redeploy. The same variable controls canonical metadata, robots, the sitemap, RSS links, project badges, and the generated share image.
+The canonical production origin defaults to `https://www.aitechradar.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` to its origin (for example, `https://example.com`) in Vercel under **Settings → Environment Variables**, then redeploy. The same variable controls canonical metadata, robots, the sitemap, RSS links, project badges, and the generated share image.
 
 ### Vercel Web Analytics
 
@@ -169,7 +169,7 @@ The integration automatically tracks page views in production; it does not colle
 
 ### Search engine setup
 
-After deployment, add the production domain to Google Search Console, verify ownership, and submit `https://ai-tech-radar-murex.vercel.app/sitemap.xml` (or the custom-domain sitemap). Search Console verification and submission are manual account steps; publishing a sitemap does not guarantee indexing or rankings.
+After deployment, add the production domain to Google Search Console, verify ownership, and submit `https://www.aitechradar.dev/sitemap.xml` (or the custom-domain sitemap). Search Console verification and submission are manual account steps; publishing a sitemap does not guarantee indexing or rankings.
 
 SEO foundations make pages understandable to crawlers and share previews. They do not guarantee traffic. The site publishes its discovery workspaces, a methodology page, and individual project details from the current collection. Keep each detail page useful and source-linked; do not create thin pages for arbitrary filters or queries.
 
