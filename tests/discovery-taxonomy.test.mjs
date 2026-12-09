@@ -24,6 +24,7 @@ test("classifies products by what they do, not the lane that discovered them", (
     ["OpenVINO", "An inference engine and model serving toolkit for optimized AI models.", "Models & inference"],
     ["Figma helper", "A UI design system and wireframe prototyping tool.", "Design & creativity"],
     ["Research assistant", "A scientific research workflow for papers and literature review.", "Research & science"],
+    ["Agent evaluation harness", "Evaluate and trace tool-calling workflows for autonomous AI agents.", "Agents & automation"],
     ["TypeScript SDK", "A developer SDK and library for building software.", "Developer tools & infrastructure"],
   ];
 
