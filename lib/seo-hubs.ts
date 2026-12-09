@@ -1,7 +1,7 @@
 import type { DiscoveredTool, ToolDiscoverySourceType } from "../types/radar.ts";
 import {
   DISCOVERY_CATEGORIES,
-  classifyDiscoveryCategory,
+  resolveProductDiscoveryCategory,
   normalizeDiscoveryCategory,
   type DiscoveryCategory,
 } from "./discovery-taxonomy.ts";
@@ -65,22 +65,14 @@ function uniqueTools(tools: DiscoveredTool[]): DiscoveredTool[] {
   return [...byUrl.values()];
 }
 
-/** Prefer product evidence over a potentially stale legacy category label. */
+/** Prefer strong capability evidence, but retain legacy metadata when evidence is inconclusive. */
 export function getToolDiscoveryCategory(tool: DiscoveredTool): DiscoveryCategory {
   const evidence = [
     tool.name,
     tool.description,
     ...(tool.signals?.topics ?? []),
   ].join(" ");
-  const classified = classifyDiscoveryCategory(evidence);
-  const hasEvidence = Boolean(evidence.trim());
-  if (hasEvidence) return classified;
-
-  for (const value of tool.categories) {
-    const normalized = normalizeDiscoveryCategory(value);
-    if (normalized) return normalized;
-  }
-  return DISCOVERY_CATEGORIES[2];
+  return resolveProductDiscoveryCategory(tool.categories, evidence);
 }
 
 function toolsForCategory(tools: DiscoveredTool[], category: DiscoveryCategory): DiscoveredTool[] {
