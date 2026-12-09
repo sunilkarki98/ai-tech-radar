@@ -22,7 +22,6 @@ export interface CarouselCardItem {
   key: string;
   title: string;
   description: string;
-  detailHref: string;
   externalUrl: string;
   externalLabel: string;
   badge: string;
@@ -183,7 +182,7 @@ export function TrendingCarousel({
 
             <div className="trending-carousel-card-body">
               <h3>
-                <Link href={item.detailHref} className="title-with-tech-icon">
+                <a href={item.externalUrl} target="_blank" rel="noreferrer" className="title-with-tech-icon">
                   <ProjectIdentityIcon
                     size={28}
                     name={item.title}
@@ -192,7 +191,7 @@ export function TrendingCarousel({
                     {...item.iconProps}
                   />
                   <span>{stripDecorativeEmoji(item.title) || item.title}</span>
-                </Link>
+                </a>
               </h3>
               <p>{stripDecorativeEmoji(item.description) || item.description}</p>
             </div>
@@ -202,9 +201,6 @@ export function TrendingCarousel({
                 {item.metaText || "\u00a0"}
               </span>
               <div className="trending-carousel-card-links">
-                <Link href={item.detailHref} className="trending-carousel-details">
-                  Details
-                </Link>
                 <a
                   href={item.externalUrl}
                   target="_blank"

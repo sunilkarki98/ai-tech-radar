@@ -12,8 +12,7 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProps) {
-  const isMarketing = variant === "marketing";
-  const currentPage = activePage !== undefined ? activePage : isMarketing ? undefined : "explore";
+  const currentPage = activePage !== undefined ? activePage : variant === "marketing" ? undefined : "explore";
   const isTrending = currentPage === "trending";
   const isNews = currentPage === "news";
   const isWatchlist = currentPage === "watchlist";
@@ -29,7 +28,7 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
 
       <nav className="header-nav" aria-label="Primary navigation">
         <Link
-          className={`${isMarketing ? "header-cta" : "header-text-link"} ${!isMarketing && isExplore ? "is-active" : ""}`}
+          className={`header-text-link ${isExplore ? "is-active" : ""}`}
           href="/explore"
           aria-current={isExplore ? "page" : undefined}
         >

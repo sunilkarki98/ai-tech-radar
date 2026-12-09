@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AppWindow, ArrowUpRight, Bookmark, Check, GitBranch } from "lucide-react";
 import type { RadarItem } from "@/types/radar";
+import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { matchesHeroRadarAudience, matchesHeroToolAudience, type HeroAudienceFilter } from "@/lib/radar-categories";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { filterHeroShippedEntries, type HeroShippedEntry, type HeroShippedFeed } from "@/lib/hero-launches";
@@ -15,7 +16,11 @@ interface HeroLaunchRadarProps {
 }
 
 export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunchRadarProps) {
-  const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(radarItems);
+  const discoveredTools = useMemo(
+    () => feed.searchable.flatMap((entry) => entry.discoveredTool ? [entry.discoveredTool] : []),
+    [feed],
+  );
+  const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(radarItems, discoveredTools);
   const savedItemUrls = useMemo(() => new Set(profile.savedItems.map((item) => item.url)), [profile.savedItems]);
   const savedToolUrls = useMemo(() => new Set(profile.savedTools.map((tool) => tool.url)), [profile.savedTools]);
   const savedCount = profile.savedItems.length + profile.savedTools.length;
@@ -89,9 +94,16 @@ export function HeroLaunchRadar({ feed, radarItems, activeAudience }: HeroLaunch
             const saved = isEntrySaved(entry);
             return (
               <li className="hero-shipped-row" key={entry.id}>
+                <ProjectIdentityIcon
+                  name={entry.title}
+                  url={entry.externalUrl}
+                  iconUrl={entry.discoveredTool?.icon_url}
+                  kind={entry.kind === "launch" ? "app" : "repository"}
+                  size={36}
+                />
                 <div className="hero-shipped-row-main">
                   <div className="hero-shipped-row-top">
-                    <Link className="hero-shipped-title" href={entry.detailHref}>{entry.title}</Link>
+                    <a className="hero-shipped-title" href={entry.externalUrl} target="_blank" rel="noreferrer">{entry.title}</a>
                     <span className={"hero-shipped-tag " + (entry.kind === "release" ? "is-release" : "is-launch")}>{entry.badgeText}</span>
                     <span className="hero-shipped-meta">{entry.freshnessLabel}{entry.metricText ? " · " + entry.metricText : ""}</span>
                   </div>

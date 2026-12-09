@@ -89,7 +89,7 @@ export default function OpenGraphImage() {
             fontSize: 18,
           }}
         >
-          <span>For developers · founders · technology creators</span>
+          <span>For developers and AI builders</span>
           <span>{new URL(siteUrl).host}</span>
         </div>
       </div>

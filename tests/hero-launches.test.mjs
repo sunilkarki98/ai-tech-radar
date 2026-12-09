@@ -120,14 +120,14 @@ test("buildHeroShippedFeed orders fresh releases and new launches separately and
   assert.equal(feed.releases[0].title, "acme/agent-sdk");
   assert.equal(feed.releases[0].badgeText, "v1.8.0");
   assert.equal(feed.releases[0].freshnessLabel, "Today");
-  assert.equal(feed.releases[0].detailHref, "/tools/acme--agent-sdk");
+  assert.equal(feed.releases[0].externalUrl, "https://github.com/acme/agent-sdk");
   assert.equal(feed.releases[1].title, "smaller/mcp-bridge");
   assert.equal(feed.releases[2].freshnessLabel, "1d ago");
 
   assert.equal(feed.launches.length, 4);
   assert.equal(feed.launches[0].title, "Propello");
   assert.equal(feed.launches[0].badgeText, "Product Hunt");
-  assert.equal(feed.launches[0].detailHref, "/tools/discovered/propello");
+  assert.equal(feed.launches[0].externalUrl, "https://www.producthunt.com/products/propello");
   assert.equal(feed.launches[2].title, "MiniMax Studio");
   assert.equal(feed.launches[2].badgeText, "HF Space");
 

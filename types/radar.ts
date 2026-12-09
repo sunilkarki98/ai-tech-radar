@@ -367,7 +367,7 @@ export interface NewsReport {
 export interface RadarDispatchItem {
   title: string;
   summary: string;
-  detailHref: string;
+  sourceHref: string;
   externalUrl: string;
   kind: "repo" | "paper" | "discussion";
   categoryLabel: string;

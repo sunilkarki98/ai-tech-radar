@@ -18,17 +18,6 @@ function formatDateLabel(value: string): string {
   }).format(parsed);
 }
 
-function toProjectSlug(title: string): string {
-  return title
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .join("--")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-{3,}/g, "--")
-    .replace(/^-+|-+$/g, "");
-}
-
 export function canonicalGithubUrl(value: string): string | null {
   try {
     const parsed = new URL(value.trim());
@@ -223,25 +212,7 @@ export function getRisingTrendEntries(
   return { windowMode, entries };
 }
 
-export function resolveTrendDestination(
-  url: string,
-  title: string,
-  radarSlugs: ReadonlySet<string>,
-  discoveredByGithubUrl: ReadonlyMap<string, string>,
-): TrendLinkTarget {
-  const slug = toProjectSlug(title);
-  if (slug && radarSlugs.has(slug)) {
-    return { href: `/tools/${slug}`, external: false };
-  }
-
-  const canonical = canonicalGithubUrl(url);
-  if (canonical) {
-    const discoveredSlug = discoveredByGithubUrl.get(canonical);
-    if (discoveredSlug) {
-      return { href: `/tools/discovered/${discoveredSlug}`, external: false };
-    }
-  }
-
+export function resolveTrendDestination(url: string): TrendLinkTarget {
   return { href: url, external: true };
 }
 

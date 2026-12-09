@@ -10,7 +10,6 @@ import {
   Play,
   Star,
 } from "lucide-react";
-import Link from "next/link";
 import type { AudienceFilter, RadarItem } from "@/types/radar";
 import { getCategoryTone } from "@/lib/category-theme";
 import {
@@ -21,7 +20,6 @@ import {
   stripDecorativeEmoji,
 } from "@/lib/format";
 import { resolveSecondaryAction } from "@/lib/link-label";
-import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 
@@ -242,7 +240,7 @@ export function DiscoveryCard({
               </span>
             )}
             <h4 className="discovery-row-title">
-              <Link href={`/tools/${getProjectSlug(item.title)}`} className="title-with-tech-icon">
+              <a href={item.url} target="_blank" rel="noreferrer" className="title-with-tech-icon">
                 <ProjectIdentityIcon
                   size={24}
                   name={cleanTitle}
@@ -256,7 +254,7 @@ export function DiscoveryCard({
                   agentType={item.agent_type}
                 />
                 <span>{cleanTitle}</span>
-              </Link>
+              </a>
             </h4>
           </div>
           <p className="discovery-row-summary">{summary}</p>
@@ -378,7 +376,7 @@ export function DiscoveryCard({
       </div>
 
       <h4 className="discovery-title">
-        <Link href={`/tools/${getProjectSlug(item.title)}`} className="title-with-tech-icon">
+        <a href={item.url} target="_blank" rel="noreferrer" className="title-with-tech-icon">
           <ProjectIdentityIcon
             size={24}
             name={cleanTitle}
@@ -392,7 +390,7 @@ export function DiscoveryCard({
             agentType={item.agent_type}
           />
           <span>{cleanTitle}</span>
-        </Link>
+        </a>
       </h4>
 
       <p className="discovery-description">{summary}</p>
@@ -443,10 +441,10 @@ export function DiscoveryCard({
 
       <div className="discovery-card-footer">
         <div className="discovery-footer-left">
-          <Link href={`/tools/${getProjectSlug(item.title)}`} className="tool-details-link">
+          <a href={item.url} target="_blank" rel="noreferrer" className="tool-details-link">
             <FolderKanban size={13} aria-hidden="true" />
-            Details
-          </Link>
+            Source
+          </a>
           {onToggleCompare && (
             <button
               type="button"

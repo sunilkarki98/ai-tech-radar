@@ -52,7 +52,7 @@ test("buildRssFeedXml serializes breakout-ordered RSS 2.0 items with XML escapin
   assert.ok(xml.includes('<rss version="2.0"'));
   assert.ok(xml.includes("Fast MCP router for coding agents &amp; tools."));
   assert.ok(xml.includes("Legacy &lt;tool&gt; &amp; benchmark."));
-  assert.ok(xml.includes("https://ai-tech-radar.example/tools/"));
+  assert.ok(xml.includes("https://github.com/emerging/mcp-router"));
 
   const mcpIdx = xml.indexOf("emerging/mcp-router");
   const legacyIdx = xml.indexOf("mega/legacy &amp; co");

@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight, BellRing, Check, CheckCircle2 } from "lucide-react";
 import { formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
-import { getProjectSlug } from "@/lib/project-slug";
 import type { SavedProjectUpdate } from "@/lib/personal-radar-updates";
 
 interface SavedUpdatesPanelProps {
@@ -61,16 +59,9 @@ export function SavedUpdatesPanel({
                   </time>
                 </div>
                 <h3>
-                  {update.kind === "app_update" ||
-                  update.item.category === "Custom tracked repository" ? (
-                    <a href={update.linkUrl || update.item.url} target="_blank" rel="noreferrer">
-                      {stripDecorativeEmoji(update.item.title)}
-                    </a>
-                  ) : (
-                    <Link href={`/tools/${getProjectSlug(update.item.title)}`}>
-                      {stripDecorativeEmoji(update.item.title)}
-                    </Link>
-                  )}
+                  <a href={update.item.url} target="_blank" rel="noreferrer">
+                    {stripDecorativeEmoji(update.item.title)}
+                  </a>
                 </h3>
                 <p>{stripDecorativeEmoji(update.message)}</p>
                 <div className="saved-update-footer">

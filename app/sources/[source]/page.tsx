@@ -18,7 +18,7 @@ async function findSource(sourceSlug: string) {
   if (!report) return null;
   const source = getEligibleToolSources(report?.items ?? []).find((entry) => entry.slug === sourceSlug);
   const tools = getSourceTools(report.items, sourceSlug);
-  return source && tools ? { source, tools, allTools: report.items } : null;
+  return source && tools ? { source, tools } : null;
 }
 
 export async function generateMetadata({ params }: SourcePageProps): Promise<Metadata> {
@@ -54,7 +54,7 @@ export default async function SourcePage({ params }: SourcePageProps) {
           <p className={styles.description}>{result.source.description}</p>
           <p className={styles.count}>{result.source.itemCount} tools</p>
         </header>
-        <SeoHubToolList tools={result.tools} allTools={result.allTools} sourceType={result.source.sourceType} />
+        <SeoHubToolList tools={result.tools} sourceType={result.source.sourceType} />
       </div>
     </main>
   );

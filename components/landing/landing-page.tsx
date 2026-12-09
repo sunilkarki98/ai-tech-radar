@@ -21,11 +21,13 @@ export function LandingPage({
   shippedFeed,
   radarItems = [],
   newsItems = [],
+  newsGeneratedAt = null,
 }: {
   highlights?: FrontPageHighlights;
   shippedFeed?: HeroShippedFeed;
   radarItems?: RadarItem[];
   newsItems?: NewsArticle[];
+  newsGeneratedAt?: string | null;
 }) {
   const [activeAudience, setActiveAudience] = useState<HeroAudience>("developers");
   const updatedLabel = formatDisplayDate(highlights?.updatedDate);
@@ -47,9 +49,9 @@ export function LandingPage({
             </span>
           </div>
           <div className="hero-masthead-headline-row">
-            <h1>See what’s emerging. Understand what matters.</h1>
+            <h1>Find AI tools and projects worth a closer look.</h1>
             <p className="hero-masthead-sub">
-              Discover emerging AI products, useful open-source projects, and important technology shifts. Follow the signals, explore what’s gaining momentum, and investigate the original sources.
+              Browse newly collected apps, open-source projects, research papers, and technology discussions. Check activity signals and original sources, then save projects to follow.
             </p>
           </div>
         </header>
@@ -59,6 +61,7 @@ export function LandingPage({
             shippedFeed={shippedFeed}
             radarItems={radarItems}
             newsItems={newsItems}
+            newsGeneratedAt={newsGeneratedAt}
             activeAudience={activeAudience}
             onAudienceChange={setActiveAudience}
           />
@@ -67,7 +70,7 @@ export function LandingPage({
 
       <section className="landing-guide" aria-label="Explore and verify">
         <p className="landing-guide-promise">
-          <strong>One place to spot what’s new. The sources to verify what matters.</strong>
+          <strong>Discover new work. Check the original sources before deciding what to use.</strong>
           <span>Activity signals show momentum, not quality.</span>
         </p>
         <nav className="landing-guide-links" aria-label="Explore AI Tech Radar">

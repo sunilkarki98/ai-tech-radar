@@ -5,13 +5,11 @@ import type {
   RadarTrendsReport,
   ToolDiscoveryReport,
 } from "@/types/radar";
-import { getDiscoveredToolSlugMap } from "./project-slug.mjs";
 
 export interface FrontPageRepoHighlight {
   title: string;
   description: string;
   url: string;
-  detailHref: string;
   category: string;
   language?: string;
   license?: string;
@@ -26,7 +24,6 @@ export interface FrontPageAppHighlight {
   description: string;
   liveUrl: string;
   iconUrl?: string;
-  detailHref: string;
   category: string;
   surfaceLabel: "Open-Source App" | "HF Space" | "SaaS / Web App";
   sourceTypes: string[];
@@ -50,7 +47,6 @@ export interface MappedCarouselItem {
   key: string;
   title: string;
   description: string;
-  detailHref: string;
   externalUrl: string;
   externalLabel: string;
   badge: string;
@@ -110,7 +106,6 @@ export function mapAppsToCarouselItems(apps: FrontPageAppHighlight[]): MappedCar
       key: app.liveUrl,
       title: app.name,
       description: app.description,
-      detailHref: app.detailHref,
       externalUrl: app.liveUrl,
       externalLabel: "Try live",
       badge: app.surfaceLabel,
@@ -146,7 +141,6 @@ export function mapReposToCarouselItems(repos: FrontPageRepoHighlight[]): Mapped
       key: repo.url,
       title: repo.title,
       description: repo.description,
-      detailHref: repo.detailHref,
       externalUrl: repo.url,
       externalLabel: "GitHub",
       badge: shortCarouselCategory(repo.category),
@@ -159,17 +153,6 @@ export function mapReposToCarouselItems(repos: FrontPageRepoHighlight[]): Mapped
       },
     };
   });
-}
-
-function toSlug(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .join("--")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-{3,}/g, "--")
-    .replace(/^-+|-+$/g, "");
 }
 
 function normalizeGithubKey(url?: string | null): string | null {
@@ -273,7 +256,6 @@ export function selectFrontPageHighlights(
 ): FrontPageHighlights {
   const deltaByGithub = buildTrendDeltaMap(report?.trends);
   const items = report?.items ?? [];
-  const discoveredToolSlugs = getDiscoveredToolSlugMap(toolsReport?.items ?? []);
 
   const repoCandidates = items
     .filter((item) => isRisingRepoCandidate(item))
@@ -305,7 +287,6 @@ export function selectFrontPageHighlights(
     title: item.title,
     description: item.readme_summary || item.description || "Open-source AI repository.",
     url: item.url,
-    detailHref: `/tools/${toSlug(item.title)}`,
     category: item.agent_type || item.category,
     language: item.language && item.language !== "Not listed" ? item.language : undefined,
     license: item.license || undefined,
@@ -360,7 +341,6 @@ export function selectFrontPageHighlights(
       description: tool.description,
       liveUrl: tool.url,
       iconUrl: tool.icon_url,
-      detailHref: `/tools/discovered/${discoveredToolSlugs.get(tool.url) ?? toSlug(tool.name)}`,
       category: tool.categories[0] ?? "AI app",
       surfaceLabel: resolveAppSurfaceLabel(tool.url, sourceTypes),
       sourceTypes,

@@ -113,10 +113,10 @@ test("buildRadarDispatch extracts breakout releases and HF Daily Papers with int
   });
 
   assert.equal(dispatch.length, 2);
-  assert.equal(dispatch[0].detailHref, "/tools/kajisho5--ffmpeg-skill");
+  assert.equal(dispatch[0].sourceHref, "https://github.com/kajisho5/ffmpeg-skill");
   assert.equal(dispatch[0].releaseTag, "v4.39.0");
   assert.equal(dispatch[1].kind, "paper");
-  assert.equal(dispatch[1].detailHref, "/tools/diff4diff-quantization");
+  assert.equal(dispatch[1].sourceHref, "https://huggingface.co/papers/2611.36272");
 });
 
 test("collectNews merges feeds, deduplicates URLs, sorts newest first, and degrades when a feed fails", async () => {

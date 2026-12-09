@@ -107,7 +107,7 @@ test("selectFrontPageHighlights surfaces trending repos with velocity and top li
   assert.equal(result.trendingRepos[0].title, "fast/mcp-router");
   assert.equal(result.trendingRepos[0].deltaStars, 120);
   assert.equal(result.trendingRepos[0].growthPercent, 100);
-  assert.equal(result.trendingRepos[0].detailHref, "/tools/fast--mcp-router");
+  assert.equal(result.trendingRepos[0].url, "https://github.com/fast/mcp-router");
 
   assert.equal(result.trendingApps.length, 2);
   assert.equal(result.trendingApps[0].name, "MCP Router Cloud");

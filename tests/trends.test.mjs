@@ -168,41 +168,16 @@ test("getRisingTrendEntries enforces apples-to-apples 7d+ gating once available"
   );
 });
 
-test("resolveTrendDestination falls back safely across radar, discovered tools, and GitHub", () => {
-  const radarSlugs = new Set(["nousresearch--hermes-agent"]);
-  const discoveredByGithubUrl = new Map([
-    ["https://github.com/xerj-org/xerj", "xerj-ai"],
-  ]);
+test("resolveTrendDestination always links to the original project source", () => {
+  const sources = [
+    "https://github.com/nousresearch/hermes-agent",
+    "https://github.com/Xerj-Org/XERJ.git/",
+    "https://github.com/rotated/old-repo",
+  ];
 
-  assert.deepEqual(
-    resolveTrendDestination(
-      "https://github.com/nousresearch/hermes-agent",
-      "NousResearch/Hermes-Agent",
-      radarSlugs,
-      discoveredByGithubUrl,
-    ),
-    { href: "/tools/nousresearch--hermes-agent", external: false },
-  );
-
-  assert.deepEqual(
-    resolveTrendDestination(
-      "https://github.com/Xerj-Org/XERJ.git/",
-      "xerj-org/xerj",
-      radarSlugs,
-      discoveredByGithubUrl,
-    ),
-    { href: "/tools/discovered/xerj-ai", external: false },
-  );
-
-  assert.deepEqual(
-    resolveTrendDestination(
-      "https://github.com/rotated/old-repo",
-      "rotated/old-repo",
-      radarSlugs,
-      discoveredByGithubUrl,
-    ),
-    { href: "https://github.com/rotated/old-repo", external: true },
-  );
+  for (const source of sources) {
+    assert.deepEqual(resolveTrendDestination(source), { href: source, external: true });
+  }
 });
 
 test("filterAndSortTrends filters by search and direction and sorts reliably", () => {

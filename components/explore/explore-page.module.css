@@ -74,6 +74,109 @@
   gap: 16px;
 }
 
+.viewBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.viewFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.viewFilters button,
+.personalizeButton,
+.emptyAction {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viewFilters button:hover:not(.activeFilter),
+.personalizeButton:hover,
+.emptyAction:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.viewFilters button.activeFilter {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+.viewFilters button:disabled,
+.personalizeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.viewFilters button span {
+  color: var(--ink-muted);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.viewFilters button.activeFilter span {
+  color: rgb(255 255 255 / 82%);
+}
+
+.personalizeButton {
+  border-radius: var(--radius-control);
+}
+
+.viewNote,
+.newItemsNote {
+  margin: -18px 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+}
+
+.newItemsNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.newItemsNote button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .hubLinks {
   display: flex;
   flex-wrap: wrap;
@@ -191,13 +294,24 @@
   font-weight: 600;
 }
 
-.typeFilters button:hover,
-.typeFilters button.activeFilter,
-.audienceFilters button:hover,
-.audienceFilters button.activeFilter {
+.audienceFilters button span {
+  color: var(--ink-muted);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.typeFilters button:hover:not(.activeFilter),
+.audienceFilters button:hover:not(.activeFilter) {
   border-color: var(--accent-border);
   background: var(--accent-soft);
   color: var(--accent-dark);
+}
+
+.typeFilters button.activeFilter,
+.audienceFilters button.activeFilter {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
 }
 
 .audienceGroup {
@@ -221,6 +335,11 @@
   color: var(--ink-muted);
   font-size: var(--text-micro);
   font-variant-numeric: tabular-nums;
+}
+
+.typeFilters button.activeFilter span,
+.audienceFilters button.activeFilter span {
+  color: rgb(255 255 255 / 82%);
 }
 
 .resultsHeader {
@@ -410,6 +529,10 @@
   margin: 0;
 }
 
+.emptyAction {
+  margin-top: 4px;
+}
+
 @media (max-width: 760px) {
   .main {
     width: min(100% - 28px, 1180px);
@@ -418,6 +541,11 @@
 
   .header {
     align-items: start;
+    flex-direction: column;
+  }
+
+  .viewBar {
+    align-items: stretch;
     flex-direction: column;
   }
 

@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRight, GitCompareArrows, X } from "lucide-react";
 import type { RadarItem, RadarTrendsReport } from "@/types/radar";
 import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import { getProjectIdentity } from "@/lib/project-identity";
-import { getProjectSlug } from "@/lib/project-slug";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { findProjectTrend, formatTrendSummary } from "@/lib/trends";
 
@@ -172,7 +170,6 @@ export function ProjectComparison({
                     <div className="comparison-project-heading">
                       <strong>{displayTitle}</strong>
                       <div className="comparison-project-links">
-                        <Link href={`/tools/${getProjectSlug(item.title)}`}>Details</Link>
                         <a href={item.url} target="_blank" rel="noreferrer">
                           Source <ArrowUpRight size={12} aria-hidden="true" />
                         </a>

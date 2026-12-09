@@ -7,7 +7,7 @@ import "./globals.css";
 const GA_MEASUREMENT_ID = "G-8MSLB4XTWR";
 
 const siteDescription =
-  "Find useful AI tools, open-source projects, developer libraries, emerging technology and technical discussions. Evidence-led discovery for developers, startup founders and technology creators.";
+  "Find source-linked AI apps, open-source projects, research papers, and technology discussions. Daily discovery signals for developers and AI builders.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

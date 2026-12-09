@@ -2,27 +2,30 @@
 
 Discover technology worth paying attention to—not just what is popular.
 
-AI Tech Radar is a free discovery system for **developers, startup founders, and technology content creators**. One shared collection engine finds projects and discussions; each audience can inspect the same evidence from a different perspective.
+AI Tech Radar is a free discovery system, currently most useful to **developers exploring AI software and agent tools**. It gathers public projects and discussions, then links back to their original sources so visitors can check the evidence.
 
 - No paid APIs or subscriptions
-- No account required to use the public dashboard
+- No account required to browse or save discoveries
 - Primary-source links for every discovery
 - Automated collection through GitHub Actions
 - Next.js App Router application, designed for deployment on Vercel
 
 ## The application
 
-The Next.js app lives at the **repository root**. It has two distinct experiences:
-- `/` — the public landing page explains what the product does, who it helps, where discoveries come from, and what the evidence can and cannot tell you.
-- `/dashboard` — the discovery workspace for searching, filtering and exploring the latest report.
+The Next.js app lives at the **repository root**. Its visitor pages have distinct jobs:
+- `/` — introduces the radar and previews recent launches and news.
+- `/explore` — searches apps, repositories, and papers, with topic views and project comparison.
+- `/trending` — compares observed growth and platform usage.
+- `/news` — browses the technology briefing.
+- `/watchlist` — saves projects locally and checks for updates.
 
-There is one Next.js application, not a nested `dashboard/` project.
+There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, and individual project profile URLs under `/tools/...` redirect to `/explore`.
 
-The discovery workspace provides:
-- A separate discovery workspace at `/dashboard`, kept distinct from the public landing page
-- One shared discovery feed with Developers, Startup Founders, and Tech Creators perspectives
-- Search across project names, descriptions, topics, and audience evidence
-- Category filtering and sorting by radar signal, recency, or community engagement
+Explore provides:
+- One source-linked catalog of apps, repositories, and research papers
+- Search, content-type filters, and audience filters with matching-result counts
+- Browser-local “For you” topics and “New” discoveries
+- Side-by-side comparison for repositories
 - Source links, project metadata, and transparent scoring notes
 - A public read-only JSON endpoint at `/api/radar`
 
@@ -38,7 +41,7 @@ Audience evidence is generated from fields returned by the collector. It is not 
 │   ├── globals.css              # Global design system
 │   ├── layout.tsx                # Root document and metadata
 │   ├── loading.tsx               # Route loading state
-│   └── page.tsx                  # Main dashboard route (/)
+│   └── page.tsx                  # Public landing page (/)
 ├── components/
 │   ├── dashboard/                # Dashboard composition and interactions
 │   ├── discoveries/              # Reusable discovery components
@@ -135,11 +138,11 @@ The score is a bounded heuristic to prioritize inspection. It is **not** a softw
 
 ### Personal Radar and watchlist
 
-The discovery workspace includes browser-local personal views:
+Explore has two browser-local views:
 - **For you:** match discoveries against selected topic interests.
-- **New projects:** keep newly discovered repository and demo entries for review.
-- **Project updates:** compare saved GitHub project snapshots and surface a newer published release (when release metadata is available) or a newer `pushed_at` timestamp.
-- **Saved:** keep a browser-local project shortlist.
+- **New:** keep newly discovered repositories and apps for review.
+
+Watchlist keeps a browser-local project shortlist and shows updates to saved projects. Updates compare GitHub snapshots and surface a newer published release (when release metadata is available) or a newer `pushed_at` timestamp.
 
 Personal preferences and saved snapshots are stored in the current browser's local storage. They are not synced across devices and are not sent to a personal account. The first visit creates a baseline instead of marking the entire existing feed as new. Star-count and generic metadata changes are deliberately excluded from the project update feed to reduce noise. Release metadata is collected for the top 30 ranked GitHub repositories per run; repository activity comparisons use GitHub's push timestamp.
 
@@ -178,9 +181,9 @@ SEO foundations make pages understandable to crawlers and share previews. They d
 4. Use pnpm as configured in `package.json`; Vercel should run `pnpm install` and `pnpm build`.
 5. Deploy the `main` branch.
 
-Do not set `docs/` or a `dashboard/` folder as the project root. The root-level `app/` directory and `package.json` define the Next.js application. The dashboard is an App Router route at `app/dashboard/page.tsx`, not a separate project root.
+Keep Vercel's Root Directory set to the repository root. The root-level `app/` directory and `package.json` define the Next.js application.
 
-After the repository is connected, Vercel can build the app when the collector commits a new report. The dashboard also refreshes its server-cached report periodically. GitHub Pages is not used.
+After the repository is connected, Vercel can build the app when the collector commits a new report. Public pages refresh their server-cached reports periodically. GitHub Pages is not used.
 
 ## Reliability and limitations
 
@@ -195,4 +198,4 @@ After the repository is connected, Vercel can build the app when the collector c
 
 ## Future direction
 
-The architecture keeps room for audience-specific landing pages, detailed discovery pages, saved watchlists, historical change tracking, alerting, and additional sources. Those should build on the same shared collection and typed report contract rather than creating separate discovery engines.
+The next useful gains are deeper trend history, broader coverage for non-developer audiences, and more decision-ready evidence on individual tools. Those should build on the same shared collection and typed report contract.

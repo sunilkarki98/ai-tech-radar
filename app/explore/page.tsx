@@ -9,12 +9,12 @@ import type { RouteSearchParams } from "@/lib/route-search-params";
 export const metadata: Metadata = {
   title: "Explore AI Apps, Projects & Papers",
   description:
-    "Search verified AI apps, open-source projects, and research papers in one source-linked discovery feed.",
+    "Search source-checked AI apps, open-source projects, and research papers in one source-linked discovery feed.",
   alternates: { canonical: "/explore" },
   openGraph: {
     title: "Explore AI Apps, Projects & Papers — AI Tech Radar",
     description:
-      "Search verified AI apps, open-source projects, and research papers in one source-linked discovery feed.",
+      "Search source-checked AI apps, open-source projects, and research papers in one source-linked discovery feed.",
     url: "/explore",
     type: "website",
   },

@@ -5,18 +5,6 @@ import type {
   ToolDiscoveryReport,
   ToolDiscoverySourceType,
 } from "../types/radar.ts";
-import { getDiscoveredToolSlugMap } from "./project-slug.mjs";
-
-function toSlug(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .join("--")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-{3,}/g, "--")
-    .replace(/^-+|-+$/g, "");
-}
 
 function compactCount(value?: number): string | null {
   if (typeof value !== "number") return null;
@@ -57,7 +45,6 @@ export interface HeroShippedEntry {
   kind: HeroShippedKind;
   title: string;
   description: string;
-  detailHref: string;
   externalUrl: string;
   badgeText: string;
   freshnessLabel: string;
@@ -137,10 +124,6 @@ function repoToHeroEntry(item: RadarItem, hasReleaseTag: boolean): HeroShippedEn
   );
   const compactStars = compactCount(item.stars);
   const metricText = compactStars ? `${compactStars} stars` : item.category;
-  const ageDays =
-    typeof item.latest_release_age_days === "number"
-      ? item.latest_release_age_days
-      : 999;
   const freshnessLabel = hasReleaseTag
     ? formatReleaseFreshness(item.latest_release_age_days, item.latest_release_published_at)
     : shortDate(item.pushed_at ?? item.updated) ?? "Active";
@@ -152,7 +135,6 @@ function repoToHeroEntry(item: RadarItem, hasReleaseTag: boolean): HeroShippedEn
     kind: "release",
     title: item.title,
     description,
-    detailHref: `/tools/${toSlug(item.title)}`,
     externalUrl: item.url,
     badgeText:
       hasReleaseTag && item.latest_release_tag
@@ -177,7 +159,7 @@ function repoToHeroEntry(item: RadarItem, hasReleaseTag: boolean): HeroShippedEn
   };
 }
 
-function toolToHeroEntry(tool: DiscoveredTool, detailSlug: string): HeroShippedEntry {
+function toolToHeroEntry(tool: DiscoveredTool): HeroShippedEntry {
   const primarySource = tool.discovery_sources[0]?.type ?? "github";
   const badgeText = LAUNCH_BADGES[primarySource] ?? "Live tool";
   const publishedAt = tool.published_at ?? null;
@@ -200,7 +182,6 @@ function toolToHeroEntry(tool: DiscoveredTool, detailSlug: string): HeroShippedE
     kind: "launch",
     title: cleanText(tool.name),
     description,
-    detailHref: `/tools/discovered/${detailSlug}`,
     externalUrl: tool.url,
     badgeText,
     freshnessLabel: shortDate(publishedAt) ?? "Recent",
@@ -280,10 +261,7 @@ export function buildHeroShippedFeed(
     );
   });
 
-  const toolSlugs = getDiscoveredToolSlugMap(toolsReport?.items ?? []);
-  const launches = launchTools.map((tool) =>
-    toolToHeroEntry(tool, toolSlugs.get(tool.url) ?? toSlug(tool.name)),
-  );
+  const launches = launchTools.map((tool) => toolToHeroEntry(tool));
   const releaseKeys = new Set(releases.map((entry) => normalizeIdentityUrl(entry.externalUrl)));
   const distinctLaunches = launches.filter((entry) => {
     if (!entry.discoveredTool) return true;

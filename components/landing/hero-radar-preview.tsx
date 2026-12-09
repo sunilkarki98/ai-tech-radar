@@ -1,11 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
+import Link from "next/link";
 import { formatHeroNewsTime, isHeroTimestampToday } from "@/lib/hero-time-filter";
+import { formatDisplayDate } from "@/lib/format";
 import type { NewsArticle } from "@/types/radar";
 
-export function HeroRadarPreview({ newsItems }: {
+export function HeroRadarPreview({ newsItems, generatedAt }: {
   newsItems: NewsArticle[];
+  generatedAt?: string | null;
 }) {
   const articles = useMemo(
     () => newsItems
@@ -20,8 +23,12 @@ export function HeroRadarPreview({ newsItems }: {
         <div className="hero-preview-kicker-copy">
           <div className="hero-preview-title-row">
             <h2 className="hero-preview-kicker">Today’s News</h2>
+            <Link className="hero-preview-all-link" href="/news">All stories <span aria-hidden="true">↗</span></Link>
           </div>
-          <p className="hero-preview-kicker-sub">Articles and announcements from public sources</p>
+          <p className="hero-preview-kicker-sub">
+            Articles and announcements from public sources
+            {generatedAt ? ` · Feed checked ${formatDisplayDate(generatedAt) ?? generatedAt.slice(0, 10)}` : ""}
+          </p>
         </div>
       </div>
       <aside className="hero-preview-feed" aria-label="Today’s AI and technology news">
@@ -43,7 +50,7 @@ export function HeroRadarPreview({ newsItems }: {
             );
           }) : (
             <div className="hero-preview-empty">
-              No news articles are available today.
+              No stories were published today in the available feeds. <Link href="/news">Browse the latest briefing</Link>.
             </div>
           )}
         </div>

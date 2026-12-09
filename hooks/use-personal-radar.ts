@@ -34,8 +34,12 @@ export interface PersonalRadarState {
   savedItems: RadarItem[];
   savedTools: DiscoveredTool[];
   newItems: RadarItem[];
+  newTools: DiscoveredTool[];
   savedProjectUpdates: SavedProjectUpdate[];
   seenItemUrls: string[];
+  seenToolUrls: string[];
+  itemBaselineSet: boolean;
+  toolBaselineSet: boolean;
   lastVisitAt: string | null;
   lastLiveCheckAt?: string | null;
 }
@@ -51,8 +55,12 @@ const EMPTY_PROFILE: PersonalRadarState = {
   savedItems: [],
   savedTools: [],
   newItems: [],
+  newTools: [],
   savedProjectUpdates: [],
   seenItemUrls: [],
+  seenToolUrls: [],
+  itemBaselineSet: false,
+  toolBaselineSet: false,
   lastVisitAt: null,
   lastLiveCheckAt: null,
 };
@@ -147,12 +155,22 @@ function readStoredProfile(): PersonalRadarState | null {
       newItems: Array.isArray(stored.newItems)
         ? uniqueByUrl(stored.newItems.filter(isRadarItem))
         : [],
+      newTools: Array.isArray(stored.newTools)
+        ? uniqueByUrl(stored.newTools.filter(isDiscoveredToolItem))
+        : [],
       savedProjectUpdates: Array.isArray(stored.savedProjectUpdates)
         ? stored.savedProjectUpdates.filter(isSavedProjectUpdate)
         : [],
       seenItemUrls: Array.isArray(stored.seenItemUrls)
         ? [...new Set(stored.seenItemUrls.filter((url): url is string => typeof url === "string"))]
         : [],
+      seenToolUrls: Array.isArray(stored.seenToolUrls)
+        ? [...new Set(stored.seenToolUrls.filter((url): url is string => typeof url === "string"))]
+        : [],
+      itemBaselineSet:
+        stored.itemBaselineSet === true ||
+        (Array.isArray(stored.seenItemUrls) && stored.seenItemUrls.length > 0),
+      toolBaselineSet: stored.toolBaselineSet === true,
       lastVisitAt: typeof stored.lastVisitAt === "string" ? stored.lastVisitAt : null,
       lastLiveCheckAt: typeof stored.lastLiveCheckAt === "string" ? stored.lastLiveCheckAt : null,
     };
@@ -216,12 +234,21 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
 
     const stored = readStoredProfile() ?? (currentSnapshot.isReady ? currentProfile() : null);
 
-    // Non-feed views (such as /tools) hydrate existing profile state without
-    // advancing dashboard visit baselines when items is empty, while still
-    // detecting updates for watched tools if tools data is provided.
+    // Views without a repository feed hydrate saved state without advancing
+    // repository visit baselines, while still tracking available apps.
     if (items.length === 0) {
       if (!stored) {
-        notify({ ...EMPTY_PROFILE, isReady: true, previousVisitAt: null });
+        if (tools.length === 0) {
+          notify({ ...EMPTY_PROFILE, isReady: true, previousVisitAt: null });
+          return;
+        }
+        const initial: PersonalRadarState = {
+          ...EMPTY_PROFILE,
+          seenToolUrls: tools.map((tool) => tool.url),
+          toolBaselineSet: true,
+        };
+        persistProfile(initial);
+        notify({ ...initial, isReady: true, previousVisitAt: null });
         return;
       }
 
@@ -232,6 +259,13 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
 
       const currentToolByUrl = new Map(tools.map((tool) => [tool.url, tool]));
       const updatesMap = new Map(stored.savedProjectUpdates.map((u) => [u.id, u]));
+      const alreadyNewTools = new Map(stored.newTools.map((tool) => [tool.url, tool]));
+      if (stored.toolBaselineSet) {
+        const seenToolUrls = new Set(stored.seenToolUrls);
+        for (const tool of tools) {
+          if (!seenToolUrls.has(tool.url)) alreadyNewTools.set(tool.url, tool);
+        }
+      }
       for (const savedTool of stored.savedTools) {
         const currentTool = currentToolByUrl.get(savedTool.url);
         if (!currentTool) continue;
@@ -245,6 +279,11 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
       const nextProfile: PersonalRadarState = {
         ...stored,
         savedTools: nextTools,
+        newTools: uniqueByUrl(
+          [...alreadyNewTools.values()].map((tool) => currentToolByUrl.get(tool.url) ?? tool),
+        ),
+        seenToolUrls: [...new Set([...stored.seenToolUrls, ...tools.map((tool) => tool.url)])],
+        toolBaselineSet: stored.toolBaselineSet || tools.length > 0,
         savedProjectUpdates: mergeOrderedUpdates([...updatesMap.values()]),
       };
       persistProfile(nextProfile);
@@ -260,6 +299,9 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
       const initial: PersonalRadarState = {
         ...EMPTY_PROFILE,
         seenItemUrls: items.map((item) => item.url),
+        seenToolUrls: tools.map((tool) => tool.url),
+        itemBaselineSet: items.length > 0,
+        toolBaselineSet: tools.length > 0,
         lastVisitAt: now,
       };
       persistProfile(initial);
@@ -271,9 +313,18 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
     const alreadyNew = new Map(stored.newItems.map((item) => [item.url, item]));
     const currentByUrl = new Map(items.map((item) => [item.url, item]));
     const currentToolByUrl = new Map(tools.map((tool) => [tool.url, tool]));
+    const previouslySeenTools = new Set(stored.seenToolUrls);
+    const alreadyNewTools = new Map(stored.newTools.map((tool) => [tool.url, tool]));
 
-    for (const item of items) {
-      if (!previouslySeen.has(item.url)) alreadyNew.set(item.url, item);
+    if (stored.itemBaselineSet) {
+      for (const item of items) {
+        if (!previouslySeen.has(item.url)) alreadyNew.set(item.url, item);
+      }
+    }
+    if (stored.toolBaselineSet) {
+      for (const tool of tools) {
+        if (!previouslySeenTools.has(tool.url)) alreadyNewTools.set(tool.url, tool);
+      }
     }
 
     // Compare saved project & tool snapshots before replacing them with current metadata.
@@ -309,6 +360,9 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
     const newItems = uniqueByUrl(
       [...alreadyNew.values()].map((item) => currentByUrl.get(item.url) ?? item),
     );
+    const newTools = uniqueByUrl(
+      [...alreadyNewTools.values()].map((tool) => currentToolByUrl.get(tool.url) ?? tool),
+    );
     const orderedSavedUpdates = mergeOrderedUpdates([...savedProjectUpdates.values()]);
 
     const next: PersonalRadarState = {
@@ -316,8 +370,12 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
       savedItems,
       savedTools,
       newItems,
+      newTools,
       savedProjectUpdates: orderedSavedUpdates,
       seenItemUrls: [...new Set([...stored.seenItemUrls, ...items.map((item) => item.url)])],
+      seenToolUrls: [...new Set([...stored.seenToolUrls, ...tools.map((tool) => tool.url)])],
+      itemBaselineSet: stored.itemBaselineSet || items.length > 0,
+      toolBaselineSet: stored.toolBaselineSet || tools.length > 0,
       lastVisitAt: now,
     };
 
@@ -468,7 +526,7 @@ export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = [
   );
 
   const markNewItemsReviewed = useCallback(() => {
-    updateProfile((profile) => ({ ...profile, newItems: [] }));
+    updateProfile((profile) => ({ ...profile, newItems: [], newTools: [] }));
   }, []);
 
   const markSavedUpdateReviewed = useCallback((id: string) => {

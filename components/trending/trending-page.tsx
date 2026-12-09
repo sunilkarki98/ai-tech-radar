@@ -8,7 +8,6 @@ import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { getDiscoveredToolSlugMap, getProjectSlug } from "@/lib/project-slug";
 import { canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
 import type {
   AppTrendRecord,
@@ -311,12 +310,10 @@ function formatDailyRate(change: TrendChange): string {
     .format(change.delta / change.elapsedDays);
 }
 
-function buildProjectLeaderboard(radarReport: RadarReport | null, toolsReport: ToolDiscoveryReport | null, period: TrendPeriod): LeaderboardData {
+function buildProjectLeaderboard(radarReport: RadarReport | null, period: TrendPeriod): LeaderboardData {
   const trendReport = radarReport?.trends;
   const projects = Array.isArray(trendReport?.projects) ? trendReport.projects.filter(isProjectTrendRecord) : [];
   const radarItems = Array.isArray(radarReport?.items) ? radarReport.items.filter(isRadarItem) : [];
-  const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
-  const toolSlugs = getDiscoveredToolSlugMap(tools);
   const reportEndDate = trendReport?.coverage?.end_date;
   const latestSnapshotDate = isIsoDate(reportEndDate)
     ? reportEndDate
@@ -326,27 +323,12 @@ function buildProjectLeaderboard(radarReport: RadarReport | null, toolsReport: T
     const key = canonicalGithubUrl(item.url);
     if (key) itemByGithubUrl.set(key, item);
   }
-  const radarSlugs = new Set(radarItems.map((item) => getProjectSlug(item.title)));
-  const discoveredByGithubUrl = new Map<string, string>();
-
-  for (const tool of tools) {
-    for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
-      const key = canonicalGithubUrl(url);
-      if (key) discoveredByGithubUrl.set(key, toolSlugs.get(tool.url) ?? getProjectSlug(tool.name));
-    }
-  }
-
   const candidates = projects.flatMap((project) => {
     const change = getProjectChange(project, period, latestSnapshotDate);
     if (!change) return [];
     const key = canonicalGithubUrl(project.url);
     const item = key ? itemByGithubUrl.get(key) : undefined;
-    const destination = resolveTrendDestination(
-      project.url,
-      item?.title ?? project.title,
-      radarSlugs,
-      discoveredByGithubUrl,
-    );
+    const destination = resolveTrendDestination(project.url);
     const description = typeof item?.readme_summary === "string" && item.readme_summary
       ? item.readme_summary
       : typeof item?.description === "string" && item.description
@@ -396,7 +378,6 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
   const demoTrends = trendReport?.demo_trends;
   const demos = Array.isArray(demoTrends?.demos) ? demoTrends.demos.filter(isDemoTrendRecord) : [];
   const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
-  const toolSlugs = getDiscoveredToolSlugMap(tools);
   const reportEndDate = demoTrends?.end_date;
   const latestSnapshotDate = isIsoDate(reportEndDate)
     ? reportEndDate
@@ -419,9 +400,9 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
       description: (typeof tool?.description === "string" && tool.description) || `${demo.category} app tracked for Hugging Face likes.`,
       category: tool?.categories[0] ?? demo.category,
       kind: "App",
-      href: tool ? `/tools/discovered/${toolSlugs.get(tool.url) ?? getProjectSlug(tool.name)}` : demo.url,
+      href: demo.url,
       externalUrl: demo.url,
-      external: !tool,
+      external: true,
       sourceLabel: "Open app",
       metric: "likes" as const,
       change,
@@ -457,7 +438,6 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
     ? apps.filter((app) => app.latest_observed === latestSnapshotDate)
     : [];
   const tools = Array.isArray(toolsReport?.items) ? toolsReport.items.filter(isDiscoveredTool) : [];
-  const toolSlugs = getDiscoveredToolSlugMap(tools);
   const toolByUrl = new Map<string, DiscoveredTool>();
   for (const tool of tools) {
     for (const url of [tool.url, ...(tool.source_urls ?? [])]) {
@@ -475,9 +455,9 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
       description: (typeof tool?.description === "string" && tool.description) || app.description || `${app.category} app`,
       category: tool?.categories[0] ?? app.category,
       kind: "App",
-      href: tool ? `/tools/discovered/${toolSlugs.get(tool.url) ?? getProjectSlug(tool.name)}` : app.url,
+      href: app.url,
       externalUrl: app.url,
-      external: !tool,
+      external: true,
       sourceLabel: "Open app",
       metric: app.metric,
       change,
@@ -866,8 +846,8 @@ export function TrendingPageView({
     [period, radarReport, toolsReport],
   );
   const repos = useMemo(
-    () => buildProjectLeaderboard(radarReport, toolsReport, period),
-    [period, radarReport, toolsReport],
+    () => buildProjectLeaderboard(radarReport, period),
+    [period, radarReport],
   );
   const models = useMemo(() => buildModelLeaderboard(radarReport, period), [period, radarReport]);
   const openRouterApps = useMemo(
@@ -902,6 +882,13 @@ export function TrendingPageView({
     : isOpenRouterView
       ? `OpenRouter ${selectedOpenRouterData?.status ?? openRouterReport?.status ?? "unconfigured"}`
       : "Data coverage unavailable";
+  const periodCoverage = isOpenRouterView
+    ? selectedOpenRouterData?.periodData
+      ? `OpenRouter returned ${selectedOpenRouterData.rows.length} ${category} for this period.`
+      : "No OpenRouter comparison data is available for this period."
+    : selected.available
+      ? `${selected.freshWindowCount} of ${selected.trackedCount} tracked ${selectedCategory.label.toLowerCase()} have a current ${period} comparison.`
+      : "Comparison coverage is unavailable.";
 
   return (
     <main className={`dashboard-shell ${styles.shell}`} id="main-content">
@@ -979,6 +966,7 @@ export function TrendingPageView({
                       ? "Ranked by average daily growth across windows of at least 7 days."
                       : "Ranked by average daily growth across windows of at least 30 days."}
             </p>
+            <p className={styles.coverageNote}>{periodCoverage}</p>
           </div>
         </div>
 

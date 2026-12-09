@@ -21,8 +21,10 @@ const NEWS_PAGE_SIZE = 20;
 
 export function NewsPageView({
   report,
+  isStale = false,
 }: {
   report: NewsReport | null;
+  isStale?: boolean;
 }) {
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [sourceFilter, setSourceFilter] = useState<string>("all");
@@ -71,6 +73,7 @@ export function NewsPageView({
             <span><strong>{report?.total ?? 0}</strong> stories</span>
             <span><strong>{activeFeedCount}</strong> publications</span>
             <span>Updated <strong>{updatedLabel ?? "—"}</strong></span>
+            {isStale && <span className="news-stale-note" role="status">Snapshot is over 24 hours old; feeds may be delayed.</span>}
           </p>
         </header>
 

@@ -21,6 +21,7 @@ export default async function HomePage() {
       shippedFeed={shippedFeed}
       radarItems={report?.items ?? []}
       newsItems={newsReport?.items ?? []}
+      newsGeneratedAt={newsReport?.generated_at ?? null}
     />
   );
 }

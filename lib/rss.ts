@@ -16,17 +16,6 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function projectSlug(title: string): string {
-  return title
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .join("--")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-{3,}/g, "--")
-    .replace(/^-+|-+$/g, "");
-}
-
 function toRfc822(dateValue?: string | null, fallbackDate?: string | null): string {
   const candidate = dateValue || fallbackDate;
   if (candidate) {
@@ -94,8 +83,7 @@ export function buildRssFeedXml(report: RadarReport | null, options: RssFeedOpti
 
   const itemsXml = filtered
     .map((item) => {
-      const slug = projectSlug(item.title);
-      const itemLink = slug ? `${origin}/tools/${slug}` : item.url;
+      const itemLink = item.url;
       const pubDate = toRfc822(item.published_at ?? item.pushed_at ?? item.updated, report?.date);
       const description = buildItemSummary(item);
 

@@ -20,7 +20,7 @@ async function findCategory(slug: string) {
   const category = categories.find((entry) => entry.slug === slug);
   const tools = getCategoryTools(report.items, slug);
 
-  return category && tools ? { category, tools, allTools: report.items } : null;
+  return category && tools ? { category, tools } : null;
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
@@ -59,7 +59,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <p className={styles.description}>{result.category.description}</p>
           <p className={styles.count}>{result.category.itemCount} tools</p>
         </header>
-        <SeoHubToolList tools={result.tools} allTools={result.allTools} />
+        <SeoHubToolList tools={result.tools} />
       </div>
     </main>
   );

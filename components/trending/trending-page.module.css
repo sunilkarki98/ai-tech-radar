@@ -101,14 +101,21 @@
 }
 
 .categories button:hover,
-.categories button.activeCategory,
 .periods button:hover,
-.periods button.activePeriod,
 .sources button:hover,
-.sources button.activeSource {
+.sources button:hover {
   border-color: var(--accent-border);
   background: var(--accent-soft);
   color: var(--accent-dark);
+}
+
+.categories button.activeCategory,
+.periods button.activePeriod,
+.sources button.activeSource {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+  font-weight: 600;
 }
 
 .periodNote {
@@ -116,6 +123,14 @@
   color: var(--ink-muted);
   font-size: 15px;
   line-height: var(--leading-meta);
+}
+
+.coverageNote {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .sources {
@@ -126,9 +141,10 @@
 .periodNotes {
   min-width: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .periodNotes .updated {

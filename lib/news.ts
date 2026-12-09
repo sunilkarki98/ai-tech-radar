@@ -8,17 +8,6 @@ import type {
   RadarReport,
 } from "../types/radar.ts";
 
-function toSlug(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .join("--")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-{3,}/g, "--")
-    .replace(/^-+|-+$/g, "");
-}
-
 export interface NewsFeedSource {
   sourceId: string;
   sourceName: string;
@@ -223,7 +212,7 @@ export function buildRadarDispatch(report: RadarReport | null, limit = 6): Radar
     dispatch.push({
       title: item.title,
       summary: item.readme_summary || item.description || "Breakout open-source AI repository.",
-      detailHref: `/tools/${toSlug(item.title)}`,
+      sourceHref: item.url,
       externalUrl: item.url,
       kind: "repo",
       categoryLabel: item.agent_type || item.category,
@@ -242,7 +231,7 @@ export function buildRadarDispatch(report: RadarReport | null, limit = 6): Radar
     dispatch.push({
       title: paper.title,
       summary: paper.description || "Daily Hugging Face AI research paper.",
-      detailHref: `/tools/${toSlug(paper.title)}`,
+      sourceHref: paper.url,
       externalUrl: paper.url,
       kind: "paper",
       categoryLabel: "HF Daily Paper",

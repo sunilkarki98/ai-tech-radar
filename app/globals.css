@@ -542,8 +542,8 @@ h3 {
 }
 
 .hero-preview-roles button.is-active {
-  background: var(--surface);
-  color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
 }
 
 .hero-preview-evidence {
@@ -869,9 +869,9 @@ h3 {
 }
 
 .workspace-cat-pill.is-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -885,7 +885,7 @@ h3 {
 
 .workspace-cat-pill.is-active .workspace-cat-count,
 .workspace-subcat-pill.is-active .workspace-cat-count {
-  color: var(--accent-dark);
+  color: rgb(255 255 255 / 82%);
 }
 
 .workspace-subcategories {
@@ -932,9 +932,9 @@ h3 {
 }
 
 .workspace-subcat-pill.is-active {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent-dark);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
 }
 
 .workspace-sidebar {
@@ -1036,8 +1036,8 @@ h3 {
 }
 
 .sidebar-item.is-active {
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -1087,7 +1087,7 @@ h3 {
 
 .sidebar-item.is-active .sidebar-item-count,
 .sidebar-subitem.is-active .sidebar-item-count {
-  color: var(--accent-dark);
+  color: rgb(255 255 255 / 82%);
 }
 
 .sidebar-tree-group {
@@ -1116,8 +1116,8 @@ h3 {
 }
 
 .sidebar-subitem.is-active {
-  background: var(--surface-subtle);
-  color: var(--ink);
+  background: var(--accent-dark);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -3523,8 +3523,8 @@ h3 {
 }
 
 .tools-surface-tabs button.is-active {
-  background: var(--surface);
-  color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
   box-shadow: 0 1px 2px rgb(16 24 20 / 8%);
   font-weight: var(--weight-nav);
 }
@@ -3538,7 +3538,7 @@ h3 {
 }
 
 .tools-surface-tabs button.is-active .tools-tab-count {
-  color: var(--accent);
+  color: rgb(255 255 255 / 82%);
 }
 
 .tools-reset-link {
@@ -5219,7 +5219,7 @@ h3 {
   border-color: var(--accent-dark);
 }
 
-/* Variant 2: Home — Open-Source Radar (Deep Pine Editorial Dark Cards) */
+/* Variant 2: Home — Deep Pine Editorial Dark Cards */
 .trending-carousel-section.is-variant-repos .trending-carousel-kicker {
   background: #14281f;
   border-color: #244535;
@@ -5298,7 +5298,7 @@ h3 {
   color: #0d1f16;
 }
 
-/* Variant 3: Explore (/dashboard) — Compact Architectural Signal Cards */
+/* Variant 3: Explore — Compact Architectural Signal Cards */
 .trending-carousel-section.is-variant-explore .trending-carousel-kicker {
   background: #16442f;
   border-color: #16442f;
@@ -5353,7 +5353,7 @@ h3 {
   border-top: 1px solid #e6ede7;
 }
 
-/* Variant 4: Tools (/tools) — Warm Sandstone Launch Cards */
+/* Variant 4: Tool detail — Warm Sandstone Launch Cards */
 .trending-carousel-section.is-variant-tools .trending-carousel-kicker {
   background: #fdf8ee;
   border-color: #dec084;
@@ -5974,6 +5974,22 @@ h3 {
   line-height: var(--leading-body);
 }
 
+.hero-preview-empty a,
+.hero-preview-all-link {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-preview-empty a:hover,
+.hero-preview-all-link:hover {
+  text-decoration: underline;
+}
+
+.hero-preview-all-link {
+  font-size: var(--text-meta);
+}
+
 .hero-preview-kicker-bar {
   display: flex;
   flex-wrap: wrap;
@@ -6311,10 +6327,21 @@ h3 {
 }
 
 .hero-audience-tab.is-active {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
   font-weight: 600;
+}
+
+.hero-audience-count {
+  margin-left: 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-audience-tab.is-active .hero-audience-count {
+  color: rgb(255 255 255 / 82%);
 }
 
 .hero-shipped-panel {
@@ -6497,7 +6524,7 @@ h3 {
 
 .hero-shipped-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   padding: 16px 16px;
@@ -6773,7 +6800,7 @@ h3 {
   }
 
   .hero-shipped-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
     gap: 8px;
   }
 
@@ -6835,9 +6862,9 @@ h3 {
 }
 
 .hero-panel-filters button.is-active {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -7123,7 +7150,7 @@ body::-webkit-scrollbar {
   min-width: 0;
   min-height: 0;
   align-self: start;
-  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-columns: 36px minmax(0, 1fr) max-content;
 }
 
 .hero-shipped-row-main {
@@ -7177,7 +7204,7 @@ body::-webkit-scrollbar {
 }
 
 
-/* Tools and Open-Source Radar carousels: fit complete cards to the visible track. */
+/* Explore and tool detail carousels: fit complete cards to the visible track. */
 .trending-carousel-section.is-variant-tools .trending-carousel-card,
 .trending-carousel-section.is-variant-explore .trending-carousel-card {
   flex-basis: calc((100% - 36px) / 4);
@@ -7283,7 +7310,7 @@ body::-webkit-scrollbar {
   margin-top: 22px;
 }
 
-/* Open-Source Radar: keep the main discovery controls readable and compact. */
+/* Watchlist: keep the saved-project controls readable and compact. */
 .workspace-topbar {
   align-items: center;
   gap: 14px 22px;
@@ -7513,6 +7540,12 @@ body::-webkit-scrollbar {
   color: var(--ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.news-stale-note {
+  color: var(--accent-dark);
+  font-weight: 600;
+  white-space: normal;
 }
 
 .news-story-row h3 a {
