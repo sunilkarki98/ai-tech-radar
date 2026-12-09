@@ -3,7 +3,6 @@ import {
   DISCOVERY_CATEGORIES,
   resolveProductDiscoveryCategory,
   normalizeDiscoveryCategory,
-  type DiscoveryCategory,
 } from "./discovery-taxonomy.ts";
 
 export type SeoHubDefinition = {
@@ -66,7 +65,7 @@ function uniqueTools(tools: DiscoveredTool[]): DiscoveredTool[] {
 }
 
 /** Prefer strong capability evidence, but retain legacy metadata when evidence is inconclusive. */
-export function getToolDiscoveryCategory(tool: DiscoveredTool): DiscoveryCategory {
+export function getToolDiscoveryCategory(tool: DiscoveredTool): (typeof DISCOVERY_CATEGORIES)[number] {
   const evidence = [
     tool.name,
     tool.description,
@@ -75,7 +74,7 @@ export function getToolDiscoveryCategory(tool: DiscoveredTool): DiscoveryCategor
   return resolveProductDiscoveryCategory(tool.categories, evidence);
 }
 
-function toolsForCategory(tools: DiscoveredTool[], category: DiscoveryCategory): DiscoveredTool[] {
+function toolsForCategory(tools: DiscoveredTool[], category: (typeof DISCOVERY_CATEGORIES)[number]): DiscoveredTool[] {
   return uniqueTools(tools).filter((tool) => getToolDiscoveryCategory(tool).id === category.id);
 }
 
