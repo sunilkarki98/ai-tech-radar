@@ -705,8 +705,8 @@ export function ExplorePageView({
                     : view === "new"
                       ? "New apps and repositories will appear here after a future collection."
                       : view === "for-you"
-                        ? "Try other topics or clear your search and audience filters."
-                        : "Try a different search, audience, or content type."}
+                        ? "Try other topics or clear your search and filters."
+                        : "Try another search or category, or open Filters to narrow by type and audience."}
                 </p>
                 {view === "for-you" && !feedsUnavailable && (
                   <button
