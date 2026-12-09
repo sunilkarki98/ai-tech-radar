@@ -71,15 +71,15 @@ test("phrase matching, relevance gate, category classifier, and product naming w
   assert.equal(isToolCandidate("Free Proxy List", "Free proxy list with a keyless API and MCP server."), false);
   assert.equal(isToolCandidate("Model Gateway", "A model inference API and routing gateway."), true);
 
-  assert.equal(toolCategory("Agent browser tool with MCP integration"), "Agent tools & integrations");
-  assert.equal(toolCategory("Hosted model inference API"), "Model APIs & inference");
-  assert.equal(toolCategory("Speech recognition toolkit with MCP serving"), "Speech & audio");
-  assert.equal(toolCategory("Workflow automation platform"), "Automation & integrations");
-  assert.equal(toolCategory("Figma wireframe and UI component builder"), "Design & UI/UX");
-  assert.equal(toolCategory("Brand studio product-hunt design-tools"), "Design & UI/UX");
-  assert.equal(toolCategory("SEO content brief and landing page optimization tool"), "Marketing & growth");
-  assert.equal(toolCategory("Interactive product demo for customers product-hunt marketing"), "Marketing & growth");
-  assert.equal(toolCategory("AI API gateway relay for 307 models ($0.0085/image)"), "Model APIs & inference");
+  assert.equal(toolCategory("Agent browser tool with MCP integration"), "Agents & automation");
+  assert.equal(toolCategory("Hosted model inference API"), "Models & inference");
+  assert.equal(toolCategory("Speech recognition toolkit with MCP serving"), "Generative media");
+  assert.equal(toolCategory("Workflow automation platform"), "Agents & automation");
+  assert.equal(toolCategory("Figma wireframe and UI component builder"), "Design & creativity");
+  assert.equal(toolCategory("Brand studio product-hunt design-tools"), "Design & creativity");
+  assert.equal(toolCategory("SEO content brief and landing page optimization tool"), "Business & marketing");
+  assert.equal(toolCategory("Interactive product demo for customers product-hunt marketing"), "Business & marketing");
+  assert.equal(toolCategory("AI API gateway relay for 307 models ($0.0085/image)"), "Models & inference");
 
   assert.equal(
     selectProductName({ site_name: "GitHub", page_title: "GitHub" }, "Open LLM inference engine for AWS Trainium"),
