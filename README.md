@@ -112,6 +112,14 @@ pnpm collect:tools
 pnpm collect:trends
 ```
 
+### Collector coverage sentinels
+
+The tool collector also writes `reports/tool-coverage.json`, a QA report for a small, curated set of important products (currently OmniRoute, Agent Reach, fal.ai, Hermes Agent, and n8n). It checks source candidates, the verification/selection pipeline, and the published catalog, including the expected category.
+
+The sentinel list is **test data, not catalog data**. A sentinel is never inserted into `reports/tools.json` just because it is on the list. A missing product stays missing and receives an explicit status so the discovery query, homepage requirement, candidate limit, verification step, or category rule can be investigated.
+
+Coverage statuses distinguish a published match, wrong category, candidate that was filtered before publication, candidate excluded by the selection cap, repository seen without a catalog-eligible product page, not seen, and indeterminate because the expected source was unavailable. A partially unavailable source is identified separately in each result's source-health field. The daily collector warns about every status other than a correctly categorized published match; it does not fail or silently fabricate a discovery.
+
 ## Audience perspectives
 
 | Audience | Evidence surfaced | Useful next step |
