@@ -125,13 +125,6 @@ export function inferDiscoveryCategory(value: string | null | undefined): (typeo
   }
 
   if (hasAny(text, [
-    "research paper", "arxiv", "benchmark", "evaluation", "evals", "dataset",
-    "scientific", "literature review", "academic research", "research workflow",
-  ])) {
-    return CATEGORY_BY_ID.get("research-science")!;
-  }
-
-  if (hasAny(text, [
     "agentic", "ai agent", "ai agents", "agent", "agents", "agent framework", "agent runtime",
     "agent orchestration", "agent workflow", "agent tool", "agent integration",
     "multi agent", "mcp", "model context protocol", "tool calling",
@@ -139,6 +132,13 @@ export function inferDiscoveryCategory(value: string | null | undefined): (typeo
     "automation platform", "n8n",
   ])) {
     return CATEGORY_BY_ID.get("agents-automation")!;
+  }
+
+  if (hasAny(text, [
+    "research paper", "arxiv", "benchmark", "evaluation", "evals", "dataset",
+    "scientific", "literature review", "academic research", "research workflow",
+  ])) {
+    return CATEGORY_BY_ID.get("research-science")!;
   }
 
   if (hasAny(text, [
