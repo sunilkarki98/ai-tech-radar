@@ -1,6 +1,5 @@
-import { LandingPage } from "@/components/landing/landing-page";
+import { HomepageV2 } from "@/components/landing/homepage-v2";
 import { selectFrontPageHighlights } from "@/lib/front-page";
-import { buildHeroShippedFeed } from "@/lib/hero-launches";
 import { getRadarReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { getNewsReport } from "@/lib/news";
@@ -14,14 +13,6 @@ export default async function HomePage() {
     getNewsReport(),
   ]);
   const highlights = selectFrontPageHighlights(report, toolsReport, 8);
-  const shippedFeed = buildHeroShippedFeed(report, toolsReport);
-  return (
-    <LandingPage
-      highlights={highlights}
-      shippedFeed={shippedFeed}
-      radarItems={report?.items ?? []}
-      newsItems={newsReport?.items ?? []}
-      newsGeneratedAt={newsReport?.generated_at ?? null}
-    />
-  );
+
+  return <HomepageV2 highlights={highlights} newsItems={newsReport?.items ?? []} />;
 }

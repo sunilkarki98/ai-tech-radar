@@ -15,6 +15,8 @@ import { ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, ty
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
+import { DISCOVERY_TASKS, matchesDiscoveryTask, type DiscoveryTaskId } from "@/lib/discovery-tasks";
+import { trackRadarEvent } from "@/lib/analytics";
 import {
   matchesHeroRadarAudience,
   matchesHeroToolAudience,
@@ -178,6 +180,9 @@ export function ExplorePageView({
   initialSearchParams: RouteSearchParams;
 }) {
   const searchParams = initialSearchParams;
+  const initialTask = DISCOVERY_TASKS.find(
+    (task) => task.id === getRouteSearchParam(searchParams, "task"),
+  );
   const [type, setType] = useState<ExploreType>(() => {
     const initial = getRouteSearchParam(searchParams, "type");
     return EXPLORE_TYPES.some((entry) => entry.id === initial) ? (initial as ExploreType) : "all";
@@ -190,7 +195,8 @@ export function ExplorePageView({
     const initial = getRouteSearchParam(searchParams, "view");
     return isExploreView(initial) ? initial : "discover";
   });
-  const [query, setQuery] = useState(() => getRouteSearchParam(searchParams, "q") ?? "");
+  const [query, setQuery] = useState(() => initialTask?.query ?? getRouteSearchParam(searchParams, "q") ?? "");
+  const [activeTask, setActiveTask] = useState<DiscoveryTaskId | null>(initialTask?.id ?? null);
   const [visibleCount, setVisibleCount] = useState(24);
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
@@ -214,10 +220,17 @@ export function ExplorePageView({
     if (type !== "all") next.set("type", type);
     if (view !== "discover") next.set("view", view);
     if (audience !== "all") next.set("audience", audience);
-    if (query.trim()) next.set("q", query.trim());
+    if (activeTask) next.set("task", activeTask);
+    else if (query.trim()) next.set("q", query.trim());
     const search = next.toString();
     window.history.replaceState(null, "", search ? `/explore?${search}` : "/explore");
-  }, [audience, query, type, view]);
+  }, [activeTask, audience, query, type, view]);
+
+  useEffect(() => {
+    if (activeTask) {
+      trackRadarEvent("select_task", { task_id: activeTask, placement: "explore" });
+    }
+  }, [activeTask]);
 
   const allEntries = useMemo(
     () => mergeExploreEntries(toolsReport?.items ?? [], radarReport?.items ?? []),
@@ -281,9 +294,9 @@ export function ExplorePageView({
     return viewEntries.filter((entry) => {
       if (type !== "all" && !entry.kinds.includes(type)) return false;
       if (!entryMatchesAudience(entry, audience)) return false;
-      return matchesExploreSearch(entry, term);
+      return activeTask ? matchesDiscoveryTask(entry, activeTask) : matchesExploreSearch(entry, term);
     });
-  }, [audience, query, type, viewEntries]);
+  }, [activeTask, audience, query, type, viewEntries]);
 
   const repoCollectionDate = formatDisplayDate(radarReport?.collected_at);
   const appCollectionDate = formatDisplayDate(toolsReport?.generated_at);
@@ -297,6 +310,7 @@ export function ExplorePageView({
     : "No reported source failures";
 
   function changeView(nextView: ExploreView) {
+    trackRadarEvent("select_discovery_view", { view: nextView });
     setView(nextView);
     setVisibleCount(24);
     setIsInterestEditorOpen(false);
@@ -306,6 +320,7 @@ export function ExplorePageView({
     const title = item.title;
     setCompareUrls((current) => {
       if (current.includes(item.url)) {
+        trackRadarEvent("remove_comparison_item", { item_type: "repository" });
         const next = current.filter((url) => url !== item.url);
         if (next.length < 2) setIsCompareOpen(false);
         setCompareStatus(`Removed ${title} from comparison.`);
@@ -315,6 +330,7 @@ export function ExplorePageView({
         setCompareStatus(`You can compare up to ${MAX_COMPARE_ITEMS} projects.`);
         return current;
       }
+      trackRadarEvent("add_comparison_item", { item_type: "repository" });
       setCompareStatus(`Added ${title} to comparison (${current.length + 1} selected).`);
       return [...current, item.url];
     });
@@ -451,8 +467,31 @@ export function ExplorePageView({
           </div>
         )}
 
-        <section className={styles.explorer} aria-label="Search and filter discoveries">
+        <section className={styles.explorer} aria-label="Search and filter discoveries" id="task-finder">
           <div className={styles.toolbar}>
+            <div className={styles.taskFinder}>
+              <div className={styles.taskFinderIntro}>
+                <strong>What are you trying to do?</strong>
+                <span>Choose a task to find relevant apps, projects, and research.</span>
+              </div>
+              <div className={styles.taskChoices} role="group" aria-label="Find tools by task">
+                {DISCOVERY_TASKS.map((task) => (
+                  <button
+                    key={task.id}
+                    type="button"
+                    className={activeTask === task.id ? styles.activeTask : styles.taskChoice}
+                    aria-pressed={activeTask === task.id}
+                    onClick={() => {
+                      setActiveTask(task.id);
+                      setQuery(task.query);
+                      setVisibleCount(24);
+                    }}
+                  >
+                    {task.label}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className={styles.searchTypeRow}>
               <label className={styles.search}>
                 <Search size={17} aria-hidden="true" />
@@ -461,10 +500,19 @@ export function ExplorePageView({
                   type="search"
                   value={query}
                   onChange={(event) => {
+                    setActiveTask(null);
                     setQuery(event.target.value);
                     setVisibleCount(24);
                   }}
-                  placeholder="Search by name or topic…"
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && event.currentTarget.value.trim()) {
+                      trackRadarEvent("catalog_search", {
+                        query_length: event.currentTarget.value.trim().length,
+                        result_count: filteredEntries.length,
+                      });
+                    }
+                  }}
+                  placeholder="Or search by tool, name, or topic…"
                 />
               </label>
               <div className={styles.typeFilters} role="group" aria-label="Filter by content type">
@@ -479,6 +527,7 @@ export function ExplorePageView({
                       aria-pressed={type === entry.id}
                       className={type === entry.id ? styles.activeFilter : undefined}
                       onClick={() => {
+                        trackRadarEvent("filter_content_type", { content_type: entry.id });
                         setType(entry.id);
                         setVisibleCount(24);
                       }}
@@ -499,6 +548,7 @@ export function ExplorePageView({
                     aria-pressed={audience === entry.id}
                     className={audience === entry.id ? styles.activeFilter : undefined}
                     onClick={() => {
+                      trackRadarEvent("filter_audience", { audience: entry.id, placement: "explore" });
                       setAudience(entry.id);
                       setVisibleCount(24);
                     }}
@@ -551,7 +601,7 @@ export function ExplorePageView({
                         </span>
                       </div>
                       <h2>
-                        <a href={entry.sourceHref} target="_blank" rel="noreferrer" className="title-with-tech-icon">
+                        <a href={entry.sourceHref} target="_blank" rel="noreferrer" className="title-with-tech-icon" onClick={() => trackRadarEvent("open_discovery", { item_type: entry.kinds.includes("apps") ? "app" : entry.kinds.includes("papers") ? "paper" : "repository", placement: "explore_title" })}>
                           {entry.kinds.includes("apps") && (
                             <ProjectIdentityIcon
                               name={entry.title}
