@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T17:03:28.565Z",
+  "generated_at": "2026-12-09T17:12:31.159Z",
   "items": [
     {
       "id": "sentence-transformers/all-MiniLM-L6-v2",
@@ -227,7 +227,7 @@
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "downloads": 19657794,
       "downloadsAllTime": 19657794,
-      "likes": 2893,
+      "likes": 2897,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1401,7 +1401,7 @@
       "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "downloads": 5282855,
       "downloadsAllTime": 5282855,
-      "likes": 1963,
+      "likes": 1964,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -2150,7 +2150,7 @@
       "url": "https://huggingface.co/google/gemma-4-E4B-it",
       "downloads": 3750252,
       "downloadsAllTime": 43032237,
-      "likes": 2054,
+      "likes": 2055,
       "pipeline_tag": "any-to-any",
       "description": null,
       "tags": [
@@ -2968,7 +2968,7 @@
       "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
       "downloads": 2935089,
       "downloadsAllTime": 2935089,
-      "likes": 570,
+      "likes": 571,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
