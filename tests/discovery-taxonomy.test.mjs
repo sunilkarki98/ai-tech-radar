@@ -5,6 +5,7 @@ import {
   classifyDiscoveryCategory,
   normalizeDiscoveryCategory,
   resolveDiscoveryCategory,
+  resolveProductDiscoveryCategory,
 } from "../lib/discovery-taxonomy.ts";
 
 test("defines a small, stable set of user-facing discovery categories", () => {
@@ -57,5 +58,23 @@ test("does not promote collection lanes to technology categories", () => {
   assert.equal(
     resolveDiscoveryCategory(null, "MROffice is an AI office workflow assistant").label,
     "Developer tools & infrastructure",
+  );
+});
+
+test("uses legacy app categories only when capability evidence cannot classify the product", () => {
+  assert.equal(
+    resolveProductDiscoveryCategory(["Model APIs & inference"], "A simple platform for teams.").label,
+    "Models & inference",
+  );
+  assert.equal(
+    resolveProductDiscoveryCategory(
+      ["Marketing & growth", "Agent tools & integrations"],
+      "AI agent orchestration and MCP integrations.",
+    ).label,
+    "Agents & automation",
+  );
+  assert.equal(
+    resolveProductDiscoveryCategory([], "A generic internal utility."),
+    classifyDiscoveryCategory(""),
   );
 });
