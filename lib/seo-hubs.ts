@@ -1,10 +1,10 @@
-import type { DiscoveredTool, ToolDiscoverySourceType } from "@/types/radar";
+import type { DiscoveredTool, ToolDiscoverySourceType } from "../types/radar.ts";
 import {
   DISCOVERY_CATEGORIES,
   classifyDiscoveryCategory,
   normalizeDiscoveryCategory,
   type DiscoveryCategory,
-} from "@/lib/discovery-taxonomy";
+} from "./discovery-taxonomy.ts";
 
 export type SeoHubDefinition = {
   slug: string;
