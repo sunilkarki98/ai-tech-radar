@@ -12,8 +12,9 @@ import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-b
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { DISCOVERY_CATEGORIES, classifyDiscoveryCategory, resolveDiscoveryCategory, type DiscoveryCategoryId } from "@/lib/discovery-taxonomy";
+import { DISCOVERY_CATEGORIES, resolveDiscoveryCategory, resolveProductDiscoveryCategory, type DiscoveryCategoryId } from "@/lib/discovery-taxonomy";
 import { TrendingHighlights } from "@/components/explore/trending-highlights";
+import { getToolDiscoveryCategory } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
 import {
   matchesHeroRadarAudience,
@@ -106,7 +107,7 @@ function compactUrl(value: string) {
 function appEntry(tool: DiscoveredTool): ExploreEntry {
   const sourceRepo = tool.source_urls?.find((url) => canonicalGithubUrl(url)) ?? undefined;
   const updatedAt = tool.signals?.updated_at ?? tool.published_at ?? tool.repository_created_at ?? "";
-  const discoveryCategory = classifyDiscoveryCategory([tool.name, tool.description, ...(tool.signals?.topics ?? [])].join(" "));
+  const discoveryCategory = getToolDiscoveryCategory(tool);
   return {
     id: `app:${tool.url}`,
     title: tool.name,
