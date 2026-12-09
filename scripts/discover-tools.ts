@@ -15,7 +15,6 @@ import {
 import { clean, safeInt } from "./shared/text.ts";
 import { cacheDiscoveredToolIcons, type ToolWithIconHints } from "./shared/app-icons.ts";
 import type { ToolDiscoverySource, ToolDiscoverySourceType } from "../types/radar.ts";
-import { auditToolCoverage } from "./tools/coverage-sentinels.ts";
 import {
   EXCLUSION_TERMS,
   candidateFreshness,
@@ -84,12 +83,11 @@ export interface ToolDiscoveryDependencies {
 export async function githubCandidates(
   now: Date = new Date(),
   deps: ToolDiscoveryDependencies = {},
-): Promise<[CandidateRecord[], string[], string[]?]> {
+): Promise<[CandidateRecord[], string[]]> {
   const since = new Date(now.getTime() - 120 * 86_400_000).toISOString().slice(0, 10);
   const getGithub = deps.fetchGithubJson ?? fetchJson;
   const candidates: CandidateRecord[] = [];
   const failures: string[] = [];
-  const observedRepositories = new Set<string>();
 
   for (const query of GITHUB_QUERIES) {
     const params = new URLSearchParams({
@@ -125,7 +123,6 @@ export async function githubCandidates(
 
         const description = clean(repo.description, 500);
         if (!isToolCandidate(fullName, description)) continue;
-        observedRepositories.add(fullName);
 
         const homepage = normalizeUrl(repo.homepage);
         if (!homepage || isCodeRepoUrl(homepage)) continue;
@@ -157,7 +154,7 @@ export async function githubCandidates(
     }
   }
 
-  return [candidates, failures, [...observedRepositories].sort()];
+  return [candidates, failures];
 }
 
 export async function hackerNewsCandidates(
@@ -557,20 +554,20 @@ export async function discoverTools(
 
   return withRunJsonCache(async () => {
     const [
-      [github, githubFailures, observedGithubRepositories = []],
+      [github, githubFailures],
       [hackerNews, hnFailures],
       [huggingface, hfFailures],
       [productHunt, phFailures],
     ] = await Promise.all([runGithub(current), runHn(current), runHf(current), runPh(current)]);
 
     const failures = [...githubFailures, ...hnFailures, ...hfFailures, ...phFailures];
-    const candidatePool = mergeCandidates([...github, ...hackerNews, ...huggingface, ...productHunt]);
-    candidatePool.sort((a, b) => {
+    let combined = mergeCandidates([...github, ...hackerNews, ...huggingface, ...productHunt]);
+    combined.sort((a, b) => {
       const scoreDiff = candidateSignalScore(b) - candidateSignalScore(a);
       if (scoreDiff !== 0) return scoreDiff;
       return candidateFreshness(b).localeCompare(candidateFreshness(a));
     });
-    const combined = selectTopCandidates(candidatePool, MAX_CANDIDATES);
+    combined = selectTopCandidates(combined, MAX_CANDIDATES);
 
     const verifyIndices = selectVerificationIndices(combined, MAX_PAGE_VERIFICATIONS);
     const pagesByIndex = new Map<number, PageMetadata | null>();
@@ -702,28 +699,6 @@ export async function discoverTools(
       return candidateFreshness(b).localeCompare(candidateFreshness(a));
     });
 
-    const coverageAudit = auditToolCoverage({
-      generatedAt: current.toISOString(),
-      sourceHealth: {
-        github: githubFailures.length === 0
-          ? "available"
-          : githubFailures.length >= GITHUB_QUERIES.length ? "unavailable" : "partial",
-        hacker_news: hnFailures.length === 0
-          ? "available"
-          : hnFailures.length >= HACKER_NEWS_QUERIES.length ? "unavailable" : "partial",
-        huggingface: hfFailures.length === 0
-          ? "available"
-          : hfFailures.length >= HUGGING_FACE_FILTERS.length ? "unavailable" : "partial",
-        product_hunt: phFailures.length === 0
-          ? "available"
-          : phFailures.length >= PRODUCT_HUNT_FEEDS.length ? "unavailable" : "partial",
-      },
-      observedGithubRepositories,
-      candidatePool,
-      selectedCandidates: combined,
-      publishedItems: items,
-    });
-
     return {
       schema_version: 2,
       generated_at: current.toISOString(),
@@ -737,7 +712,6 @@ export async function discoverTools(
       sources_unavailable: failures,
       verification_note:
         "Verified means the candidate was returned by a public source API and, for Show HN submissions and Hugging Face Spaces, the public product page was reachable. It is not an endorsement or a security audit.",
-      coverage_audit: coverageAudit,
       items,
     };
   });
@@ -763,24 +737,13 @@ export async function saveToolSnapshot(
 
 async function main(): Promise<void> {
   const report = await discoverTools();
-  const { coverage_audit: coverageAudit, ...toolsReport } = report;
   const iconCount = await cacheDiscoveredToolIcons(report.items);
   const outputDir = path.resolve("reports");
   await fs.mkdir(outputDir, { recursive: true });
   const outputPath = path.join(outputDir, "tools.json");
-  const coveragePath = path.join(outputDir, "tool-coverage.json");
-  await Promise.all([
-    fs.writeFile(outputPath, `${JSON.stringify(toolsReport, null, 2)}\n`, "utf8"),
-    fs.writeFile(coveragePath, `${JSON.stringify(coverageAudit, null, 2)}\n`, "utf8"),
-  ]);
+  await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   const snapshotPath = await saveToolSnapshot(report);
   console.log(`Created reports/tools.json (${snapshotPath}) with ${report.total} verified tool candidates and ${iconCount} cached app icons.`);
-  console.log(`Collector coverage: ${coverageAudit.counts.discovered}/${coverageAudit.total} sentinels discovered; ${coverageAudit.total - coverageAudit.counts.discovered} need review.`);
-  for (const result of coverageAudit.items) {
-    if (result.status !== "discovered") {
-      console.warn(`Coverage [${result.status}]: ${result.name} — ${result.reason}`);
-    }
-  }
   if (report.sources_unavailable.length > 0) {
     console.log("Some discovery queries were unavailable:");
     console.log(report.sources_unavailable.join("\n"));

@@ -209,8 +209,6 @@ export interface RadarItem {
   title: string;
   url: string;
   category: string;
-  /** Semantic product/project topic; distinct from the collector section label. */
-  technology_category?: string;
   description?: string;
   /** Opening overview extracted from the project's own README. */
   readme_summary?: string;
