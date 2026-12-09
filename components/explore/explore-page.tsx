@@ -214,7 +214,7 @@ export function ExplorePageView({
   });
   const [query, setQuery] = useState(() => getRouteSearchParam(searchParams, "q") ?? "");
   const [visibleCount, setVisibleCount] = useState(24);
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(() => type !== "all" || audience !== "all");
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
   const [compareUrls, setCompareUrls] = useState<string[]>([]);
@@ -276,13 +276,13 @@ export function ExplorePageView({
     : view === "new"
       ? newEntries
       : allEntries;
-  const categoryCounts = useMemo(
-    () => new Map(DISCOVERY_CATEGORIES.map((category) => [
-      category.id,
-      viewEntries.filter((entry) => entry.categoryId === category.id).length,
-    ])),
-    [viewEntries],
-  );
+  const categoryCounts = useMemo(() => {
+    const counts = new Map(DISCOVERY_CATEGORIES.map((category) => [category.id, 0]));
+    for (const entry of viewEntries) {
+      counts.set(entry.categoryId, (counts.get(entry.categoryId) ?? 0) + 1);
+    }
+    return counts;
+  }, [viewEntries]);
   const compareItems = useMemo(() => {
     const itemsByUrl = new Map(
       allEntries.flatMap((entry) => entry.radarItem ? [[entry.radarItem.url, entry.radarItem] as const] : []),
