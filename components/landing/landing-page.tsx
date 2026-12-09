@@ -15,6 +15,7 @@ import { HeroBroadsheet } from "@/components/landing/hero-broadsheet";
 import { formatDisplayDate } from "@/lib/format";
 import type { FrontPageHighlights } from "@/lib/front-page";
 import type { HeroAudience } from "@/lib/radar-categories";
+import { trackRadarEvent } from "@/lib/analytics";
 
 export function LandingPage({
   highlights,
@@ -63,7 +64,10 @@ export function LandingPage({
             newsItems={newsItems}
             newsGeneratedAt={newsGeneratedAt}
             activeAudience={activeAudience}
-            onAudienceChange={setActiveAudience}
+            onAudienceChange={(audience) => {
+              trackRadarEvent("filter_audience", { audience, placement: "homepage" });
+              setActiveAudience(audience);
+            }}
           />
         </div>
       </section>

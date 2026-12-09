@@ -3,6 +3,7 @@
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import type { DiscoveredTool, RadarItem } from "@/types/radar";
+import { trackRadarEvent } from "@/lib/analytics";
 
 type WatchlistToggleButtonProps =
   | { item: RadarItem; tool?: never }
@@ -16,6 +17,10 @@ export function WatchlistToggleButton(props: WatchlistToggleButtonProps) {
     : profile.savedTools.some((saved) => saved.url === props.tool.url);
 
   function handleToggle() {
+    trackRadarEvent(isSaved ? "remove_watchlist_item" : "save_watchlist_item", {
+      item_type: props.item ? "repository" : "app",
+      placement: "tool_profile",
+    });
     if (props.item) toggleSaved(props.item);
     else if (props.tool) toggleSavedTool(props.tool);
   }

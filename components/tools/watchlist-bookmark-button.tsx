@@ -1,6 +1,7 @@
 "use client";
 
 import { Bookmark, BookmarkCheck } from "lucide-react";
+import { trackRadarEvent } from "@/lib/analytics";
 
 export function WatchlistBookmarkButton({
   itemName,
@@ -26,7 +27,13 @@ export function WatchlistBookmarkButton({
     <button
       type="button"
       className={`watchlist-bookmark-button${isSaved ? " is-saved" : ""}`}
-      onClick={onToggle}
+      onClick={() => {
+        trackRadarEvent(isSaved ? "remove_watchlist_item" : "save_watchlist_item", {
+          item_type: itemType ?? "unknown",
+          placement: "explore",
+        });
+        onToggle();
+      }}
       disabled={!isReady}
       aria-label={label}
       aria-pressed={isSaved}
