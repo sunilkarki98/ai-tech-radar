@@ -277,7 +277,7 @@ export function ExplorePageView({
       ? newEntries
       : allEntries;
   const categoryCounts = useMemo(() => {
-    const counts = new Map(DISCOVERY_CATEGORIES.map((category) => [category.id, 0] as const));
+    const counts = new Map<DiscoveryCategoryId, number>(DISCOVERY_CATEGORIES.map((category) => [category.id, 0] as const));
     for (const entry of viewEntries) {
       counts.set(entry.categoryId, (counts.get(entry.categoryId) ?? 0) + 1);
     }
