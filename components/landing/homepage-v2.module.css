@@ -98,3 +98,232 @@
   .footer { grid-template-columns: 1fr; }
   .footer > div { grid-column: auto; gap: 14px; }
 }
+
+
+/* Homepage V2 typography system: editorial display + highly readable UI copy. */
+.page {
+  font-family: var(--font-page-body), "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page :is(h1, h2, h3, .footerBrand) {
+  font-family: var(--font-page-display), "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+}
+
+.hero h1 {
+  max-width: 790px;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.015;
+  letter-spacing: -0.06em;
+  font-weight: 760;
+}
+
+.heroDescription {
+  max-width: 650px;
+  color: #57515e;
+  font-size: clamp(17px, 1.55vw, 19px);
+  line-height: 1.68;
+  letter-spacing: -0.012em;
+}
+
+.eyebrow,
+.sectionEyebrow {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+}
+
+.stats strong {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+}
+
+.stats span {
+  color: #625c68;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.asideLabel {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+}
+
+.steps strong,
+.taskCopy strong,
+.groupHeading h3 {
+  font-family: var(--font-page-display), "Segoe UI", sans-serif;
+  font-weight: 700;
+}
+
+.steps strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.steps p,
+.asideNote {
+  color: #625b69;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.asideNote {
+  font-size: 13px;
+}
+
+.sectionHeading h2,
+.audienceSection h2 {
+  font-family: var(--font-page-display), "Segoe UI", sans-serif;
+  font-size: clamp(29px, 3.1vw, 38px);
+  line-height: 1.12;
+  font-weight: 730;
+  letter-spacing: -0.045em;
+}
+
+.sectionHeading p {
+  color: #625c68;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.sectionLink,
+.primaryAction,
+.secondaryAction {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.taskCard {
+  min-height: 110px;
+  padding: 18px;
+}
+
+.taskCopy strong {
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.taskCopy > span {
+  color: #625b68;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.groupHeading h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.discoveryText strong {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.discoveryText > span {
+  color: #625b68;
+  font-size: 13.5px;
+  line-height: 1.58;
+}
+
+.discoveryText small,
+.groupHeading > span,
+.newsMeta {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.discoveryText small {
+  color: #706977;
+}
+
+.emptyNote {
+  color: #625c68;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.audienceSection h2 {
+  font-size: clamp(25px, 2.6vw, 32px);
+}
+
+.audienceLinks a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.newsMeta {
+  color: #6d6477;
+  font-weight: 650;
+}
+
+.newsList strong {
+  font-family: var(--font-page-display), "Segoe UI", sans-serif;
+  color: #282230;
+  font-size: 16px;
+  line-height: 1.48;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+.newsSummary {
+  color: #625b68;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.footerBrand {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.footer > span,
+.footer > div a {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.footer small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .hero h1 {
+    font-size: clamp(40px, 11vw, 56px);
+    line-height: 1.035;
+    letter-spacing: -0.055em;
+  }
+
+  .heroDescription {
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+
+  .sectionHeading h2 {
+    font-size: clamp(28px, 8vw, 34px);
+  }
+
+  .taskCopy > span {
+    font-size: 14px;
+  }
+
+  .newsList strong {
+    font-size: 16px;
+  }
+}

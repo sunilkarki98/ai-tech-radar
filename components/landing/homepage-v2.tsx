@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Inter, Manrope } from "next/font/google";
 import { ArrowUpRight, Bot, BookOpen, Code2, Image as ImageIcon, Layers, Mic, Video } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -6,6 +7,9 @@ import type { FrontPageHighlights } from "@/lib/front-page";
 import { DISCOVERY_TASKS, type DiscoveryTaskId } from "@/lib/discovery-tasks";
 import type { NewsArticle } from "@/types/radar";
 import styles from "./homepage-v2.module.css";
+
+const pageBodyFont = Inter({ subsets: ["latin"], variable: "--font-page-body", display: "swap" });
+const pageDisplayFont = Manrope({ subsets: ["latin"], variable: "--font-page-display", display: "swap" });
 
 const taskVisuals: Record<DiscoveryTaskId, {
   description: string;
@@ -52,7 +56,7 @@ export function HomepageV2({
   const stories = newsItems.slice(0, 3);
 
   return (
-    <main className={styles.page} id="main-content">
+    <main className={`${styles.page} ${pageBodyFont.variable} ${pageDisplayFont.variable}`} id="main-content">
       <SiteHeader variant="marketing" />
       <div className={styles.container}>
         <section className={styles.hero} aria-labelledby="homepage-title">
