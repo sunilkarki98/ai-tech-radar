@@ -93,8 +93,9 @@ function hasAny(text: string, phrases: readonly string[]): boolean {
  * Assign one practical primary topic from product/project evidence.
  * Collection lanes such as "New AI projects" are intentionally not inputs.
  */
-export function classifyDiscoveryCategory(value: string | null | undefined): (typeof DISCOVERY_CATEGORIES)[number] {
+export function inferDiscoveryCategory(value: string | null | undefined): (typeof DISCOVERY_CATEGORIES)[number] | null {
   const text = normalizeLabel(String(value ?? ""));
+  if (!text) return null;
 
   if (hasAny(text, [
     "image generation", "text to image", "image editing", "image to video",
@@ -149,7 +150,22 @@ export function classifyDiscoveryCategory(value: string | null | undefined): (ty
     return CATEGORY_BY_ID.get("models-inference")!;
   }
 
-  return CATEGORY_BY_ID.get("developer-infrastructure")!;
+  return null;
+}
+
+/** Keep a deterministic generic fallback for records with insufficient evidence. */
+export function classifyDiscoveryCategory(value: string | null | undefined): (typeof DISCOVERY_CATEGORIES)[number] {
+  return inferDiscoveryCategory(value) ?? CATEGORY_BY_ID.get("developer-infrastructure")!;
+}
+
+/** For discovered apps, prefer explicit capability evidence, then legacy metadata. */
+export function resolveProductDiscoveryCategory(
+  legacyCategory: unknown,
+  evidenceText?: string | null,
+): (typeof DISCOVERY_CATEGORIES)[number] {
+  return inferDiscoveryCategory(evidenceText)
+    ?? normalizeDiscoveryCategory(legacyCategory)
+    ?? CATEGORY_BY_ID.get("developer-infrastructure")!;
 }
 
 export function resolveDiscoveryCategory(
