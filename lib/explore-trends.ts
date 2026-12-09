@@ -90,6 +90,6 @@ export function getExploreTrendingProjects(
   }
 
   return [...itemsByUrl.values()]
-    .sort((a, b) => b.starsPerDay - a.starsPerDay || b.delta - a.delta || b.stars - a.stars || a.title.localeCompare(b.title))
+    .sort((a, b) => b.starsPerDay - a.starsPerDay || b.delta - a.delta || a.title.localeCompare(b.title))
     .slice(0, Math.min(Math.floor(limit), 6));
 }
