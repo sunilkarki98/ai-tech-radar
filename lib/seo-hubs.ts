@@ -1,4 +1,10 @@
 import type { DiscoveredTool, ToolDiscoverySourceType } from "@/types/radar";
+import {
+  DISCOVERY_CATEGORIES,
+  classifyDiscoveryCategory,
+  normalizeDiscoveryCategory,
+  type DiscoveryCategory,
+} from "@/lib/discovery-taxonomy";
 
 export type SeoHubDefinition = {
   slug: string;
@@ -10,36 +16,6 @@ export type SeoHubDefinition = {
 export type SourceHubDefinition = SeoHubDefinition & {
   sourceType: Exclude<ToolDiscoverySourceType, "web">;
 };
-
-type CategoryDefinition = Omit<SeoHubDefinition, "itemCount">;
-
-const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
-  {
-    slug: "developer-tools-infrastructure",
-    label: "Developer tools & infrastructure",
-    description: "AI developer tools, agent infrastructure, and services for building and operating software.",
-  },
-  {
-    slug: "generative-media",
-    label: "Generative media",
-    description: "AI apps for creating or editing images, video, audio, and other digital media.",
-  },
-  {
-    slug: "agent-tools-integrations",
-    label: "Agent tools & integrations",
-    description: "Frameworks, integrations, and skills that let AI agents use tools and complete workflows.",
-  },
-  {
-    slug: "model-apis-inference",
-    label: "Model APIs & inference",
-    description: "APIs and inference services for accessing and running AI models.",
-  },
-  {
-    slug: "marketing-growth",
-    label: "Marketing & growth",
-    description: "AI products for campaign planning, content creation, audience research, and growth work.",
-  },
-];
 
 const MIN_CATEGORY_TOOLS = 3;
 const MIN_SOURCE_TOOLS = 5;
@@ -89,17 +65,37 @@ function uniqueTools(tools: DiscoveredTool[]): DiscoveredTool[] {
   return [...byUrl.values()];
 }
 
-function toolsForCategory(tools: DiscoveredTool[], category: string): DiscoveredTool[] {
-  return uniqueTools(tools).filter((tool) => tool.categories.includes(category));
+/** Prefer product evidence over a potentially stale legacy category label. */
+export function getToolDiscoveryCategory(tool: DiscoveredTool): DiscoveryCategory {
+  const evidence = [
+    tool.name,
+    tool.description,
+    ...(tool.signals?.topics ?? []),
+  ].join(" ");
+  const classified = classifyDiscoveryCategory(evidence);
+  const hasEvidence = Boolean(evidence.trim());
+  if (hasEvidence) return classified;
+
+  for (const value of tool.categories) {
+    const normalized = normalizeDiscoveryCategory(value);
+    if (normalized) return normalized;
+  }
+  return DISCOVERY_CATEGORIES[2];
+}
+
+function toolsForCategory(tools: DiscoveredTool[], category: DiscoveryCategory): DiscoveredTool[] {
+  return uniqueTools(tools).filter((tool) => getToolDiscoveryCategory(tool).id === category.id);
 }
 
 export function getEligibleToolCategories(tools: DiscoveredTool[]): SeoHubDefinition[] {
-  return CATEGORY_DEFINITIONS.flatMap((definition) => {
-    const itemCount = toolsForCategory(tools, definition.label).length;
+  return DISCOVERY_CATEGORIES.flatMap((category) => {
+    const itemCount = toolsForCategory(tools, category).length;
     if (itemCount < MIN_CATEGORY_TOOLS) return [];
 
     return [{
-      ...definition,
+      slug: category.slug,
+      label: category.label,
+      description: category.description,
       itemCount,
     }];
   });
@@ -109,10 +105,10 @@ export function getCategoryTools(
   tools: DiscoveredTool[],
   slug: string,
 ): DiscoveredTool[] | null {
-  const definition = CATEGORY_DEFINITIONS.find((entry) => entry.slug === slug);
-  if (!definition) return null;
+  const category = DISCOVERY_CATEGORIES.find((entry) => entry.slug === slug);
+  if (!category) return null;
 
-  const matches = toolsForCategory(tools, definition.label);
+  const matches = toolsForCategory(tools, category);
   return matches.length >= MIN_CATEGORY_TOOLS ? matches : null;
 }
 
