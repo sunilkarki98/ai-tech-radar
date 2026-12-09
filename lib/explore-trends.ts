@@ -1,6 +1,6 @@
-import type { RadarReport } from "@/types/radar";
-import { canonicalGithubUrl } from "@/lib/trends";
-import { resolveDiscoveryCategory } from "@/lib/discovery-taxonomy";
+import type { RadarReport } from "../types/radar.ts";
+import { canonicalGithubUrl } from "./trends.ts";
+import { resolveDiscoveryCategory } from "./discovery-taxonomy.ts";
 
 export interface ExploreTrendingProject {
   title: string;
