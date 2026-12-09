@@ -163,8 +163,13 @@ export function resolveProductDiscoveryCategory(
   legacyCategory: unknown,
   evidenceText?: string | null,
 ): (typeof DISCOVERY_CATEGORIES)[number] {
+  const legacyCandidates = Array.isArray(legacyCategory) ? legacyCategory : [legacyCategory];
+  const legacyMatch = legacyCandidates
+    .map(normalizeDiscoveryCategory)
+    .find((category) => category !== null);
+
   return inferDiscoveryCategory(evidenceText)
-    ?? normalizeDiscoveryCategory(legacyCategory)
+    ?? legacyMatch
     ?? CATEGORY_BY_ID.get("developer-infrastructure")!;
 }
 
