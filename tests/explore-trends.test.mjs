@@ -24,6 +24,7 @@ const report = {
     project("Short baseline", "https://github.com/sample/short", 500),
     project("Declining repo", "https://github.com/sample/declining", -10),
     project("No trend", "https://github.com/sample/no-trend", 0),
+    project("Slower longer window", "https://github.com/sample/slower", 100),
   ],
   trends: {
     schema_version: 1,
@@ -83,6 +84,19 @@ const report = {
         change_7d: null,
         change_30d: null,
       },
+      {
+        title: "sample/slower",
+        url: "https://github.com/sample/slower",
+        observations: [],
+        change_7d: {
+          from_date: "2026-11-25",
+          to_date: "2026-12-09",
+          elapsed_days: 14,
+          stars: { start: 100, end: 200, delta: 100 },
+          forks: null,
+        },
+        change_30d: null,
+      },
     ],
   },
 };
@@ -94,6 +108,14 @@ test("Explore highlights only positive changes from comparable 7+ day windows", 
   assert.equal(highlights[0].delta, 80);
   assert.equal(highlights[0].elapsedDays, 8);
   assert.equal(highlights[0].category, "Agents & automation");
+  assert.equal(highlights[0].starsPerDay, 10);
+});
+
+test("ranks different 7+ day observation windows by average daily gain, not raw totals", () => {
+  const highlights = getExploreTrendingProjects(report, 3);
+  assert.equal(highlights[0].title, "Rising repo");
+  assert.equal(highlights.some((entry) => entry.title === "Slower longer window"), true);
+  assert.equal(highlights.find((entry) => entry.title === "Slower longer window")?.starsPerDay, 100 / 14);
 });
 
 test("returns no trend highlights when the baseline is missing", () => {
