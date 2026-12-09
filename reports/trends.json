@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T17:01:14.231Z",
+  "generated_at": "2026-12-09T17:03:30.642Z",
   "coverage": {
     "snapshot_days": 7,
     "start_date": "2026-12-01",
     "end_date": "2026-12-09",
     "retention_days": 90,
-    "repositories_tracked": 459
+    "repositories_tracked": 458
   },
   "minimum_window_days": {
     "7d": 7,
@@ -409,7 +409,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 123736,
+          "stars": 123737,
           "forks": 12867
         }
       ],
@@ -419,8 +419,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 122113,
-          "end": 123736,
-          "delta": 1623
+          "end": 123737,
+          "delta": 1624
         },
         "forks": {
           "start": 12707,
@@ -655,8 +655,8 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 320033,
-          "forks": 46870
+          "stars": 320034,
+          "forks": 46871
         }
       ],
       "change_7d": {
@@ -665,13 +665,13 @@
         "elapsed_days": 7,
         "stars": {
           "start": 315302,
-          "end": 320033,
-          "delta": 4731
+          "end": 320034,
+          "delta": 4732
         },
         "forks": {
           "start": 46209,
-          "end": 46870,
-          "delta": 661
+          "end": 46871,
+          "delta": 662
         }
       },
       "change_30d": null
@@ -1127,8 +1127,8 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 75216,
-          "forks": 23860
+          "stars": 75217,
+          "forks": 23859
         }
       ],
       "change_7d": null,
@@ -1988,21 +1988,6 @@
       "change_30d": null
     },
     {
-      "title": "arcships/dim",
-      "url": "https://github.com/arcships/dim",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 682,
-          "forks": 53
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "arielshakaramiro/trending-ai-repos",
       "url": "https://github.com/arielshakaramiro/trending-ai-repos",
       "first_observed": "2026-12-06",
@@ -2661,7 +2646,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 78726,
+          "stars": 78727,
           "forks": 6221
         }
       ],
@@ -2671,8 +2656,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 76292,
-          "end": 78726,
-          "delta": 2434
+          "end": 78727,
+          "delta": 2435
         },
         "forks": {
           "start": 6003,
@@ -3083,7 +3068,7 @@
       "title": "ccch1mneyyy/dsh-Go",
       "url": "https://github.com/ccch1mneyyy/dsh-go",
       "first_observed": "2026-12-06",
-      "latest_observed": "2026-12-08",
+      "latest_observed": "2026-12-09",
       "observations": [
         {
           "date": "2026-12-06",
@@ -3094,6 +3079,11 @@
           "date": "2026-12-08",
           "stars": 40669,
           "forks": 1936
+        },
+        {
+          "date": "2026-12-09",
+          "stars": 41554,
+          "forks": 1983
         }
       ],
       "change_7d": null,
@@ -3168,7 +3158,7 @@
         {
           "date": "2026-12-09",
           "stars": 62802,
-          "forks": 5285
+          "forks": 5286
         }
       ],
       "change_7d": {
@@ -3182,8 +3172,8 @@
         },
         "forks": {
           "start": 4856,
-          "end": 5285,
-          "delta": 429
+          "end": 5286,
+          "delta": 430
         }
       },
       "change_30d": null
@@ -3921,21 +3911,6 @@
       "change_30d": null
     },
     {
-      "title": "cymoo/lovia",
-      "url": "https://github.com/cymoo/lovia",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 20,
-          "forks": 2
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "czlonkowski/n8n-mcp",
       "url": "https://github.com/czlonkowski/n8n-mcp",
       "first_observed": "2026-12-01",
@@ -4009,21 +3984,6 @@
           "date": "2026-12-09",
           "stars": 341,
           "forks": 35
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "DareDev256/fcp-mcp-server",
-      "url": "https://github.com/daredev256/fcp-mcp-server",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 181,
-          "forks": 28
         }
       ],
       "change_7d": null,
@@ -4915,6 +4875,21 @@
       "change_30d": null
     },
     {
+      "title": "FarsideResearch/StateFrame",
+      "url": "https://github.com/farsideresearch/stateframe",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 6,
+          "forks": 0
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "feder-cr/Jobs_Applier_AI_Agent",
       "url": "https://github.com/feder-cr/jobs_applier_ai_agent",
       "first_observed": "2026-12-08",
@@ -4987,7 +4962,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 218607,
+          "stars": 218608,
           "forks": 11527
         }
       ],
@@ -4997,8 +4972,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 215367,
-          "end": 218607,
-          "delta": 3240
+          "end": 218608,
+          "delta": 3241
         },
         "forks": {
           "start": 11482,
@@ -5175,7 +5150,7 @@
         {
           "date": "2026-12-09",
           "stars": 13758,
-          "forks": 1892
+          "forks": 1893
         }
       ],
       "change_7d": null,
@@ -5582,21 +5557,6 @@
           "delta": 4
         }
       },
-      "change_30d": null
-    },
-    {
-      "title": "google/adk-js",
-      "url": "https://github.com/google/adk-js",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 1520,
-          "forks": 282
-        }
-      ],
-      "change_7d": null,
       "change_30d": null
     },
     {
@@ -6247,21 +6207,6 @@
           "date": "2026-12-05",
           "stars": 37,
           "forks": 7
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "immunisense/sensai",
-      "url": "https://github.com/immunisense/sensai",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 4,
-          "forks": 1
         }
       ],
       "change_7d": null,
@@ -7521,7 +7466,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 127520,
+          "stars": 127521,
           "forks": 8657
         }
       ],
@@ -7531,8 +7476,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 124696,
-          "end": 127520,
-          "delta": 2824
+          "end": 127521,
+          "delta": 2825
         },
         "forks": {
           "start": 8445,
@@ -7993,21 +7938,6 @@
       "change_30d": null
     },
     {
-      "title": "meilisearch/meilisearch",
-      "url": "https://github.com/meilisearch/meilisearch",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 60178,
-          "forks": 2820
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "mem0ai/mem0",
       "url": "https://github.com/mem0ai/mem0",
       "first_observed": "2026-12-01",
@@ -8340,7 +8270,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 35296,
+          "stars": 35297,
           "forks": 2436
         }
       ],
@@ -8943,7 +8873,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 82722,
+          "stars": 82723,
           "forks": 7510
         }
       ],
@@ -8953,8 +8883,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 79552,
-          "end": 82722,
-          "delta": 3170
+          "end": 82723,
+          "delta": 3171
         },
         "forks": {
           "start": 7264,
@@ -9022,7 +8952,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 213565,
+          "stars": 213566,
           "forks": 61787
         }
       ],
@@ -9032,8 +8962,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 212890,
-          "end": 213565,
-          "delta": 675
+          "end": 213566,
+          "delta": 676
         },
         "forks": {
           "start": 61734,
@@ -9205,8 +9135,8 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 8469,
-          "forks": 404
+          "stars": 8470,
+          "forks": 405
         }
       ],
       "change_7d": {
@@ -9215,13 +9145,13 @@
         "elapsed_days": 7,
         "stars": {
           "start": 8343,
-          "end": 8469,
-          "delta": 126
+          "end": 8470,
+          "delta": 127
         },
         "forks": {
           "start": 397,
-          "end": 404,
-          "delta": 7
+          "end": 405,
+          "delta": 8
         }
       },
       "change_30d": null
@@ -9377,8 +9307,8 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 269594,
-          "forks": 61537
+          "stars": 269595,
+          "forks": 61539
         }
       ],
       "change_7d": {
@@ -9387,13 +9317,13 @@
         "elapsed_days": 7,
         "stars": {
           "start": 267796,
-          "end": 269594,
-          "delta": 1798
+          "end": 269595,
+          "delta": 1799
         },
         "forks": {
           "start": 60990,
-          "end": 61537,
-          "delta": 547
+          "end": 61539,
+          "delta": 549
         }
       },
       "change_30d": null
@@ -9977,6 +9907,21 @@
       "change_30d": null
     },
     {
+      "title": "openchamber/openchamber",
+      "url": "https://github.com/openchamber/openchamber",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 13633,
+          "forks": 1610
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "openclaw/openclaw",
       "url": "https://github.com/openclaw/openclaw",
       "first_observed": "2026-12-01",
@@ -10152,7 +10097,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 32085,
+          "stars": 32086,
           "forks": 2205
         }
       ],
@@ -10162,8 +10107,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 31914,
-          "end": 32085,
-          "delta": 171
+          "end": 32086,
+          "delta": 172
         },
         "forks": {
           "start": 2185,
@@ -10765,7 +10710,7 @@
       "title": "pingdotgg/t3code",
       "url": "https://github.com/pingdotgg/t3code",
       "first_observed": "2026-12-05",
-      "latest_observed": "2026-12-09",
+      "latest_observed": "2026-12-08",
       "observations": [
         {
           "date": "2026-12-05",
@@ -10786,11 +10731,6 @@
           "date": "2026-12-08",
           "stars": 93073,
           "forks": 15922
-        },
-        {
-          "date": "2026-12-09",
-          "stars": 94412,
-          "forks": 16120
         }
       ],
       "change_7d": null,
@@ -10949,7 +10889,7 @@
         {
           "date": "2026-12-09",
           "stars": 1190,
-          "forks": 133
+          "forks": 134
         }
       ],
       "change_7d": {
@@ -10963,8 +10903,8 @@
         },
         "forks": {
           "start": 127,
-          "end": 133,
-          "delta": 6
+          "end": 134,
+          "delta": 7
         }
       },
       "change_30d": null
@@ -11518,7 +11458,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 83712,
+          "stars": 83713,
           "forks": 9880
         }
       ],
@@ -11528,8 +11468,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 82786,
-          "end": 83712,
-          "delta": 926
+          "end": 83713,
+          "delta": 927
         },
         "forks": {
           "start": 9760,
@@ -12263,36 +12203,6 @@
       "change_30d": null
     },
     {
-      "title": "skalenetwork/agentpit",
-      "url": "https://github.com/skalenetwork/agentpit",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 3,
-          "forks": 0
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
-      "title": "soumyachk101/Ensembyte",
-      "url": "https://github.com/soumyachk101/ensembyte",
-      "first_observed": "2026-12-09",
-      "latest_observed": "2026-12-09",
-      "observations": [
-        {
-          "date": "2026-12-09",
-          "stars": 5,
-          "forks": 0
-        }
-      ],
-      "change_7d": null,
-      "change_30d": null
-    },
-    {
       "title": "splx-ai/agentic-radar",
       "url": "https://github.com/splx-ai/agentic-radar",
       "first_observed": "2026-12-01",
@@ -12308,14 +12218,34 @@
       "change_30d": null
     },
     {
+      "title": "ssl/ezAI",
+      "url": "https://github.com/ssl/ezai",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 2,
+          "forks": 0
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "stagewise-io/klex",
       "url": "https://github.com/stagewise-io/klex",
       "first_observed": "2026-12-08",
-      "latest_observed": "2026-12-08",
+      "latest_observed": "2026-12-09",
       "observations": [
         {
           "date": "2026-12-08",
           "stars": 45,
+          "forks": 7
+        },
+        {
+          "date": "2026-12-09",
+          "stars": 48,
           "forks": 7
         }
       ],
@@ -12457,6 +12387,21 @@
           "date": "2026-12-02",
           "stars": 7,
           "forks": 2
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "t8y2/dbx",
+      "url": "https://github.com/t8y2/dbx",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 32812,
+          "forks": 3016
         }
       ],
       "change_7d": null,
@@ -13114,6 +13059,21 @@
       "change_30d": null
     },
     {
+      "title": "triggerdotdev/trigger.dev",
+      "url": "https://github.com/triggerdotdev/trigger.dev",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 16928,
+          "forks": 1570
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
       "title": "trylonai/gateway",
       "url": "https://github.com/trylonai/gateway",
       "first_observed": "2026-12-02",
@@ -13205,7 +13165,7 @@
         },
         {
           "date": "2026-12-09",
-          "stars": 106730,
+          "stars": 106731,
           "forks": 7390
         }
       ],
@@ -13215,8 +13175,8 @@
         "elapsed_days": 7,
         "stars": {
           "start": 102535,
-          "end": 106730,
-          "delta": 4195
+          "end": 106731,
+          "delta": 4196
         },
         "forks": {
           "start": 7011,
@@ -13484,6 +13444,21 @@
           "date": "2026-12-09",
           "stars": 8503,
           "forks": 859
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "velisnolis/MirasAI",
+      "url": "https://github.com/velisnolis/mirasai",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 3,
+          "forks": 0
         }
       ],
       "change_7d": null,
@@ -13972,7 +13947,7 @@
         {
           "date": "2026-12-09",
           "stars": 20650,
-          "forks": 1641
+          "forks": 1642
         }
       ],
       "change_7d": {
@@ -13986,8 +13961,8 @@
         },
         "forks": {
           "start": 1614,
-          "end": 1641,
-          "delta": 27
+          "end": 1642,
+          "delta": 28
         }
       },
       "change_30d": null
@@ -14695,6 +14670,21 @@
           "date": "2026-12-01",
           "stars": 8973,
           "forks": 1354
+        }
+      ],
+      "change_7d": null,
+      "change_30d": null
+    },
+    {
+      "title": "youichi-uda/blender-mcp-pro",
+      "url": "https://github.com/youichi-uda/blender-mcp-pro",
+      "first_observed": "2026-12-09",
+      "latest_observed": "2026-12-09",
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "stars": 34,
+          "forks": 6
         }
       ],
       "change_7d": null,
@@ -17656,7 +17646,7 @@
             "date": "2026-12-09",
             "likes": null,
             "points": null,
-            "stars": 269594
+            "stars": 269595
           }
         ],
         "change_7d": null,
@@ -18496,6 +18486,28 @@
         "change_30d": null
       },
       {
+        "name": "n8n Labs",
+        "url": "https://nod.n8n.io",
+        "category": "Agents & automation",
+        "description": "Nod is a personal agent that gets real-world jobs done. Open source, runs on Mac, Windows, Linux or your own server, with the model provider you choose.",
+        "metric": "stars",
+        "source_types": [
+          "github"
+        ],
+        "first_observed": "2026-12-09",
+        "latest_observed": "2026-12-09",
+        "observations": [
+          {
+            "date": "2026-12-09",
+            "likes": null,
+            "points": null,
+            "stars": 7264
+          }
+        ],
+        "change_7d": null,
+        "change_30d": null
+      },
+      {
         "name": "Nerve",
         "url": "https://nerve.zone",
         "category": "Agent tools & integrations",
@@ -19009,28 +19021,6 @@
         "change_30d": null
       },
       {
-        "name": "QVAC",
-        "url": "https://qvac.tether.io",
-        "category": "Developer tools & infrastructure",
-        "description": "QVAC is Tether’s answer to centralized AI, an entirely new paradigm where intelligence runs privately, locally, and without permission on any device. The era of Stable Intelligence has begun.",
-        "metric": "stars",
-        "source_types": [
-          "github"
-        ],
-        "first_observed": "2026-12-09",
-        "latest_observed": "2026-12-09",
-        "observations": [
-          {
-            "date": "2026-12-09",
-            "likes": null,
-            "points": null,
-            "stars": 880
-          }
-        ],
-        "change_7d": null,
-        "change_30d": null
-      },
-      {
         "name": "Qwen 2.1 Turbo | Outfit Swap | Fast MOSS | Relight | Camera | Face Swap",
         "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
         "category": "Generative media",
@@ -19356,20 +19346,26 @@
       {
         "name": "Rome",
         "url": "https://romeos.cc",
-        "category": "Agent tools & integrations",
+        "category": "Agents & automation",
         "description": "A home for your AI agents. Delegate work, build apps you can return to, and connect your assistant to the places you work.",
         "metric": "stars",
         "source_types": [
           "github"
         ],
         "first_observed": "2026-12-06",
-        "latest_observed": "2026-12-06",
+        "latest_observed": "2026-12-09",
         "observations": [
           {
             "date": "2026-12-06",
             "likes": null,
             "points": null,
             "stars": 1069
+          },
+          {
+            "date": "2026-12-09",
+            "likes": null,
+            "points": null,
+            "stars": 1099
           }
         ],
         "change_7d": null,
@@ -26820,7 +26816,7 @@
         "pipeline_tag": "image-to-video",
         "description": null,
         "downloads_30d": 3158044,
-        "likes": 14882,
+        "likes": 14883,
         "tags": [
           "diffusion-single-file",
           "image-to-video",
@@ -28116,14 +28112,14 @@
   },
   "openrouter_trends": {
     "schema_version": 1,
-    "generated_at": "2026-12-09T17:01:12.459Z",
-    "as_of": "2026-12-09T17:01:13.223Z",
+    "generated_at": "2026-12-09T17:03:29.054Z",
+    "as_of": "2026-12-09T17:03:29.793Z",
     "errors": [],
     "apps": {
       "day": {
         "start_date": "2026-12-08",
         "end_date": "2026-12-08",
-        "as_of": "2026-12-09T17:01:12.961Z",
+        "as_of": "2026-12-09T17:03:29.501Z",
         "rows": [
           {
             "id": "2627404",
@@ -28210,7 +28206,7 @@
       "week": {
         "start_date": "2026-12-02",
         "end_date": "2026-12-08",
-        "as_of": "2026-12-09T17:01:12.940Z",
+        "as_of": "2026-12-09T17:03:29.529Z",
         "rows": [
           {
             "id": "2627404",
@@ -28297,7 +28293,7 @@
       "month": {
         "start_date": "2026-11-09",
         "end_date": "2026-12-08",
-        "as_of": "2026-12-09T17:01:13.211Z",
+        "as_of": "2026-12-09T17:03:29.793Z",
         "rows": [
           {
             "id": "2627404",
@@ -28388,7 +28384,7 @@
         "end_date": "2026-12-08",
         "comparison_start_date": "2026-12-07",
         "comparison_end_date": "2026-12-07",
-        "as_of": "2026-12-09T17:01:13.055Z",
+        "as_of": "2026-12-09T17:03:29.608Z",
         "rows": [
           {
             "id": "moonshotai/kimi-k3.1-pro-20261023",
@@ -28497,7 +28493,7 @@
         "end_date": "2026-12-06",
         "comparison_start_date": "2026-11-23",
         "comparison_end_date": "2026-11-29",
-        "as_of": "2026-12-09T17:01:12.885Z",
+        "as_of": "2026-12-09T17:03:29.509Z",
         "rows": [
           {
             "id": "openai/gpt-5.6-luna-20260709",
@@ -28606,7 +28602,7 @@
         "end_date": "2026-11-30",
         "comparison_start_date": "2026-10-01",
         "comparison_end_date": "2026-10-31",
-        "as_of": "2026-12-09T17:01:13.223Z",
+        "as_of": "2026-12-09T17:03:29.781Z",
         "rows": [
           {
             "id": "moonshotai/kimi-k3.1-pro-20261023",
@@ -28711,8 +28707,8 @@
         ]
       }
     },
-    "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-09T17:01:13.223Z.",
-    "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-09T17:01:13.223Z.",
+    "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-09T17:03:29.793Z.",
+    "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-09T17:03:29.793Z.",
     "status": "available"
   }
 }

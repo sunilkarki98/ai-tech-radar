@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T17:01:11.996Z",
+  "generated_at": "2026-12-09T17:03:28.565Z",
   "items": [
     {
       "id": "sentence-transformers/all-MiniLM-L6-v2",
@@ -2785,7 +2785,7 @@
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
       "downloads": 3158044,
       "downloadsAllTime": 9566579,
-      "likes": 14882,
+      "likes": 14883,
       "pipeline_tag": "image-to-video",
       "description": null,
       "tags": [

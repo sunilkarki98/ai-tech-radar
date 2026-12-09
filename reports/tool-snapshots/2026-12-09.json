@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T17:00:53.242Z",
+  "generated_at": "2026-12-09T17:03:17.095Z",
   "items": [
     {
       "name": "Hermes Agent",
@@ -22,8 +22,8 @@
         "https://github.com/NousResearch/hermes-agent"
       ],
       "signals": {
-        "stars": 269594,
-        "forks": 61538,
+        "stars": 269595,
+        "forks": 61539,
         "updated_at": "2026-12-09T16:57:45Z",
         "topics": [
           "ai",
@@ -43,7 +43,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.214Z"
+        "verified_at": "2026-12-09T17:03:26.220Z"
       },
       "icon_url": "/app-icons/dc1cfb3417b39c37a7df8232.png"
     },
@@ -69,7 +69,7 @@
       "signals": {
         "stars": 213566,
         "forks": 61787,
-        "updated_at": "2026-12-09T16:59:06Z",
+        "updated_at": "2026-12-09T17:02:56Z",
         "topics": [
           "ai",
           "apis",
@@ -88,7 +88,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.295Z"
+        "verified_at": "2026-12-09T17:03:26.234Z"
       },
       "icon_url": "/app-icons/b9ef842bf736372e1e047513.ico"
     },
@@ -114,7 +114,7 @@
       "signals": {
         "stars": 8646,
         "forks": 1979,
-        "updated_at": "2026-12-09T17:00:48Z",
+        "updated_at": "2026-12-09T17:01:39Z",
         "topics": [
           "diffusion",
           "disaggregated-serving",
@@ -131,9 +131,54 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.605Z"
+        "verified_at": "2026-12-09T17:03:26.619Z"
       },
       "icon_url": "/app-icons/c684c59d1cc7e10e1b9f35e5.svg"
+    },
+    {
+      "name": "n8n Labs",
+      "description": "Nod is a personal agent that gets real-world jobs done. Open source, runs on Mac, Windows, Linux or your own server, with the model provider you choose.",
+      "url": "https://nod.n8n.io/",
+      "categories": [
+        "Agents & automation"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-09-25T13:46:42Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/n8n-io/nod",
+          "repository_created_at": "2026-09-25T13:46:42Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/n8n-io/nod"
+      ],
+      "signals": {
+        "stars": 7264,
+        "forks": 1058,
+        "updated_at": "2026-12-09T17:02:44Z",
+        "topics": [
+          "agents",
+          "ai-agent",
+          "ai-assistant",
+          "anthropic",
+          "automation",
+          "browser-automation",
+          "computer-use",
+          "electron",
+          "llm",
+          "local-first",
+          "mcp",
+          "n8n"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-09T17:03:26.518Z"
+      },
+      "icon_url": "/app-icons/ebfb8aacf07ec2e13d6b1d26.svg"
     },
     {
       "name": "papersgpt for zotero",
@@ -176,7 +221,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:09.497Z"
+        "verified_at": "2026-12-09T17:03:27.067Z"
       }
     },
     {
@@ -213,7 +258,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.778Z"
+        "verified_at": "2026-12-09T17:03:26.558Z"
       }
     },
     {
@@ -257,7 +302,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:10.359Z"
+        "verified_at": "2026-12-09T17:03:27.254Z"
       },
       "icon_url": "/app-icons/82df4fe7e190a466e4a35f81.png"
     },
@@ -302,54 +347,54 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.794Z"
+        "verified_at": "2026-12-09T17:03:26.698Z"
       },
       "icon_url": "/app-icons/dc97c8bf8efb067e2c662816.ico"
     },
     {
-      "name": "QVAC",
-      "description": "QVAC is Tether’s answer to centralized AI, an entirely new paradigm where intelligence runs privately, locally, and without permission on any device. The era of Stable Intelligence has begun.",
-      "url": "https://qvac.tether.io/",
+      "name": "Rome",
+      "description": "A home for your AI agents. Delegate work, build apps you can return to, and connect your assistant to the places you work.",
+      "url": "https://romeos.cc/",
       "categories": [
-        "Developer tools & infrastructure"
+        "Agents & automation"
       ],
       "published_at": null,
-      "repository_created_at": "2026-01-03T01:59:01Z",
+      "repository_created_at": "2026-08-23T06:15:15Z",
       "discovery_sources": [
         {
           "type": "github",
-          "url": "https://github.com/tetherto/qvac",
-          "repository_created_at": "2026-01-03T01:59:01Z"
+          "url": "https://github.com/rome-os/rome",
+          "repository_created_at": "2026-08-23T06:15:15Z"
         }
       ],
       "source_urls": [
-        "https://github.com/tetherto/qvac"
+        "https://github.com/rome-os/rome"
       ],
       "signals": {
-        "stars": 880,
-        "forks": 183,
-        "updated_at": "2026-12-09T17:00:33Z",
+        "stars": 1099,
+        "forks": 74,
+        "updated_at": "2026-12-09T16:53:02Z",
         "topics": [
-          "ai-sdk",
-          "decentralized-ai",
-          "llama",
-          "llm-inference",
-          "local-ai",
-          "local-fine-tuning",
-          "local-llm",
-          "nodejs",
-          "on-device-ai",
-          "open-source-ai",
-          "open-source-llm",
-          "open-source-rag"
+          "agent",
+          "agent-os",
+          "ai-agent",
+          "ai-assistant",
+          "claude-code",
+          "codex",
+          "grok-bot-alternative",
+          "llm",
+          "muse-alternative",
+          "open-source",
+          "personal-ai",
+          "self-hosted"
         ]
       },
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.877Z"
+        "verified_at": "2026-12-09T17:03:26.891Z"
       },
-      "icon_url": "/app-icons/b4c684150978bfb4dd638cae.svg"
+      "icon_url": "/app-icons/30ae7d8e216930ee5ea7266d.svg"
     },
     {
       "name": "3D Arena",
@@ -388,7 +433,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.448Z"
+        "verified_at": "2026-12-09T17:03:23.718Z"
       }
     },
     {
@@ -431,7 +476,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.455Z"
+        "verified_at": "2026-12-09T17:03:23.747Z"
       }
     },
     {
@@ -467,7 +512,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.479Z"
+        "verified_at": "2026-12-09T17:03:23.753Z"
       }
     },
     {
@@ -504,7 +549,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.768Z"
+        "verified_at": "2026-12-09T17:03:23.839Z"
       }
     },
     {
@@ -533,7 +578,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.766Z"
+        "verified_at": "2026-12-09T17:03:23.846Z"
       },
       "icon_url": "/app-icons/28c42d0b09e29c083cffeb61.png"
     },
@@ -577,7 +622,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.642Z"
+        "verified_at": "2026-12-09T17:03:23.880Z"
       }
     },
     {
@@ -606,7 +651,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.284Z"
+        "verified_at": "2026-12-09T17:03:25.065Z"
       },
       "icon_url": "/app-icons/9f17910bfdfa42b4f4b309a3.svg"
     },
@@ -644,7 +689,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.826Z"
+        "verified_at": "2026-12-09T17:03:23.962Z"
       }
     },
     {
@@ -682,7 +727,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.918Z"
+        "verified_at": "2026-12-09T17:03:24.023Z"
       }
     },
     {
@@ -711,7 +756,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.720Z"
+        "verified_at": "2026-12-09T17:03:23.951Z"
       },
       "icon_url": "/app-icons/f169f6a64b5f54ea3593614e.ico"
     },
@@ -750,7 +795,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:05.905Z"
+        "verified_at": "2026-12-09T17:03:24.192Z"
       }
     },
     {
@@ -790,7 +835,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.052Z"
+        "verified_at": "2026-12-09T17:03:24.165Z"
       }
     },
     {
@@ -828,7 +873,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.188Z"
+        "verified_at": "2026-12-09T17:03:24.313Z"
       }
     },
     {
@@ -857,7 +902,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.692Z"
+        "verified_at": "2026-12-09T17:03:24.517Z"
       },
       "icon_url": "/app-icons/27feaf273cf032485e18efb1.png"
     },
@@ -887,7 +932,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.463Z"
+        "verified_at": "2026-12-09T17:03:24.589Z"
       },
       "icon_url": "/app-icons/deceaef11f7a31c535dcddbb.svg"
     },
@@ -931,7 +976,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.484Z"
+        "verified_at": "2026-12-09T17:03:24.482Z"
       }
     },
     {
@@ -960,7 +1005,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.732Z"
+        "verified_at": "2026-12-09T17:03:24.829Z"
       },
       "icon_url": "/app-icons/9dcf0435b78f637dbd32ef88.svg"
     },
@@ -990,7 +1035,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.930Z"
+        "verified_at": "2026-12-09T17:03:25.490Z"
       },
       "icon_url": "/app-icons/30b261ee5eb1f209059fd714.ico"
     },
@@ -1020,7 +1065,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.980Z"
+        "verified_at": "2026-12-09T17:03:25.096Z"
       },
       "icon_url": "/app-icons/ede71bbc8833561d84323a65.png"
     },
@@ -1050,7 +1095,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.745Z"
+        "verified_at": "2026-12-09T17:03:26.706Z"
       },
       "icon_url": "/app-icons/fae19f81f9d8b5c7a4425582.ico"
     },
@@ -1090,7 +1135,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.591Z"
+        "verified_at": "2026-12-09T17:03:24.642Z"
       }
     },
     {
@@ -1119,7 +1164,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.852Z"
+        "verified_at": "2026-12-09T17:03:25.917Z"
       },
       "icon_url": "/app-icons/7ecf4fdbb887ed9fb49643b3.png"
     },
@@ -1149,7 +1194,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.917Z"
+        "verified_at": "2026-12-09T17:03:26.094Z"
       },
       "icon_url": "/app-icons/05a7ed11c9c7653f29302034.png"
     },
@@ -1179,7 +1224,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.553Z"
+        "verified_at": "2026-12-09T17:03:26.374Z"
       },
       "icon_url": "/app-icons/143440eae847736617f73102.png"
     },
@@ -1216,7 +1261,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.716Z"
+        "verified_at": "2026-12-09T17:03:24.847Z"
       }
     },
     {
@@ -1253,7 +1298,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.813Z"
+        "verified_at": "2026-12-09T17:03:24.951Z"
       }
     },
     {
@@ -1296,7 +1341,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.847Z"
+        "verified_at": "2026-12-09T17:03:25.131Z"
       }
     },
     {
@@ -1339,7 +1384,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:06.961Z"
+        "verified_at": "2026-12-09T17:03:25.210Z"
       }
     },
     {
@@ -1376,7 +1421,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.043Z"
+        "verified_at": "2026-12-09T17:03:25.395Z"
       }
     },
     {
@@ -1416,7 +1461,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.112Z"
+        "verified_at": "2026-12-09T17:03:25.377Z"
       }
     },
     {
@@ -1455,7 +1500,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.233Z"
+        "verified_at": "2026-12-09T17:03:25.564Z"
       }
     },
     {
@@ -1498,7 +1543,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.279Z"
+        "verified_at": "2026-12-09T17:03:25.591Z"
       }
     },
     {
@@ -1538,7 +1583,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.349Z"
+        "verified_at": "2026-12-09T17:03:25.689Z"
       }
     },
     {
@@ -1579,7 +1624,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.617Z"
+        "verified_at": "2026-12-09T17:03:25.751Z"
       }
     },
     {
@@ -1622,7 +1667,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.650Z"
+        "verified_at": "2026-12-09T17:03:25.889Z"
       }
     },
     {
@@ -1661,7 +1706,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:07.820Z"
+        "verified_at": "2026-12-09T17:03:26.092Z"
       }
     },
     {
@@ -1693,7 +1738,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1725,7 +1770,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1757,7 +1802,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1789,7 +1834,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1821,7 +1866,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1853,7 +1898,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1885,7 +1930,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1917,7 +1962,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1949,7 +1994,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -1981,7 +2026,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2013,7 +2058,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2045,7 +2090,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2077,7 +2122,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2109,7 +2154,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2141,7 +2186,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2173,7 +2218,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2205,7 +2250,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2237,7 +2282,39 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
+      }
+    },
+    {
+      "name": "Zo Cloud",
+      "description": "Infrastructure for autonomous software",
+      "url": "https://producthunt.com/products/zo-computer",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-07T18:24:06.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/zo-computer",
+          "published_at": "2026-12-07T18:24:06.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/zo-computer"
+      ],
+      "signals": {
+        "updated_at": "2026-12-07T18:24:06.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2269,7 +2346,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2301,7 +2378,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2333,7 +2410,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2365,7 +2442,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2397,7 +2474,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2429,39 +2506,7 @@
       "verification": {
         "status": "verified",
         "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
-      }
-    },
-    {
-      "name": "Hestia",
-      "description": "A calm to-do list that forgives, for you and your agents",
-      "url": "https://producthunt.com/products/hestia",
-      "categories": [
-        "Agents & automation"
-      ],
-      "published_at": "2026-12-07T17:04:53.000Z",
-      "repository_created_at": null,
-      "discovery_sources": [
-        {
-          "type": "product_hunt",
-          "url": "https://producthunt.com/products/hestia",
-          "published_at": "2026-12-07T17:04:53.000Z"
-        }
-      ],
-      "source_urls": [
-        "https://producthunt.com/products/hestia"
-      ],
-      "signals": {
-        "updated_at": "2026-12-07T17:04:53.000Z",
-        "topics": [
-          "product-hunt",
-          "productivity"
-        ]
-      },
-      "verification": {
-        "status": "verified",
-        "method": "product_hunt_atom_feed",
-        "verified_at": "2026-12-09T17:00:53.242Z"
+        "verified_at": "2026-12-09T17:03:17.095Z"
       }
     },
     {
@@ -2498,7 +2543,7 @@
       "verification": {
         "status": "verified",
         "method": "public_product_page_http",
-        "verified_at": "2026-12-09T17:01:08.009Z"
+        "verified_at": "2026-12-09T17:03:26.133Z"
       }
     }
   ]

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T17:03:17.095Z",
+  "total": 5,
+  "counts": {
+    "discovered": 1,
+    "category_mismatch": 1,
+    "candidate_not_published": 1,
+    "candidate_not_selected": 0,
+    "repository_seen_not_catalogued": 0,
+    "not_seen": 2,
+    "indeterminate": 0
+  },
+  "items": [
+    {
+      "id": "omniroute",
+      "name": "OmniRoute",
+      "expected_category": "Models & inference",
+      "status": "candidate_not_published",
+      "source_health": "available",
+      "matched_at": "selected_candidate",
+      "reason": "A selected source candidate did not pass final verification or publication rules."
+    },
+    {
+      "id": "agent-reach",
+      "name": "Agent Reach",
+      "expected_category": "Agents & automation",
+      "status": "not_seen",
+      "source_health": "available",
+      "matched_at": null,
+      "reason": "No match appeared in this collection run. This is a coverage warning, not a manually inserted catalog entry."
+    },
+    {
+      "id": "fal-ai",
+      "name": "fal.ai",
+      "expected_category": "Generative media",
+      "status": "not_seen",
+      "source_health": "available",
+      "matched_at": null,
+      "reason": "No match appeared in this collection run. This is a coverage warning, not a manually inserted catalog entry."
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "expected_category": "Agent tools & integrations",
+      "status": "category_mismatch",
+      "source_health": "available",
+      "matched_at": "catalog",
+      "reason": "Found in the published catalog, but expected category \"Agent tools & integrations\" was not assigned."
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "expected_category": "Agents & automation",
+      "status": "discovered",
+      "source_health": "available",
+      "matched_at": "catalog",
+      "reason": "Found in the published catalog with the expected category."
+    }
+  ]
+}
