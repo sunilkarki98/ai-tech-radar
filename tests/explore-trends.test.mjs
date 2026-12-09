@@ -123,7 +123,7 @@ test("deduplicates canonical GitHub URLs and rejects malformed trend windows", (
     ...report,
     items: [
       ...report.items,
-      project("Duplicate host form", "https://www.github.com/sample/rising.git", 80),
+      project("Duplicate canonical URL", "https://github.com/SAMPLE/rising.git?utm_source=test#readme", 80),
       project("Malformed dates", "https://github.com/sample/malformed", 99),
     ],
     trends: {
