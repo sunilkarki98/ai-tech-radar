@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { ArrowBigUp, ArrowUpRight, BookOpen, Check, Clock3, Code2, GitCompareArrows, Heart, Search, SlidersHorizontal, Sparkles, Star } from "lucide-react";
 import { CompareTray } from "@/components/dashboard/compare-tray";
 import { MAX_COMPARE_ITEMS } from "@/components/dashboard/dashboard-constants";
