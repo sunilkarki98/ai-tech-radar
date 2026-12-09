@@ -627,5 +627,5 @@ test("discoverTools preserves Product Hunt, Show HN, and Hugging Face quotas und
   assert.equal(srcTypes.has("huggingface"), true);
   const ph = report.items.find((it) => it.url.includes("producthunt.com/products/pagecraft-ai"));
   assert.equal(ph?.verification.method, "product_hunt_atom_feed");
-  assert.equal(ph?.categories[0], "Marketing & growth");
+  assert.equal(ph?.categories[0], "Business & marketing");
 });
