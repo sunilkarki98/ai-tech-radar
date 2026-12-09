@@ -116,7 +116,7 @@ export function classifyDiscoveryCategory(value: string | null | undefined): (ty
 
   if (hasAny(text, [
     "seo", "copywriting", "email campaign", "landing page", "lead generation",
-    "marketing automation", "social media", "growth analytics", "newsletter",
+    "marketing", "marketing automation", "social media", "growth analytics", "newsletter",
     "outreach", "crm", "sales automation", "customer support", "stock analysis",
     "business analytics", "campaign management",
   ])) {
