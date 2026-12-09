@@ -1,4 +1,4 @@
-import { matchesExploreSearch, type ExploreSearchEntry } from "@/lib/explore-search";
+import { matchesExploreSearch, type ExploreSearchEntry } from "./explore-search.ts";
 
 export const DISCOVERY_TASKS = [
   { id: "video", label: "Create videos", query: "video", searchTerms: ["video", "clips", "animation", "video generation"] },
