@@ -44,11 +44,26 @@ export function getExploreTrendingProjects(
       typeof window.from_date !== "string" ||
       typeof window.to_date !== "string" ||
       typeof elapsedDays !== "number" ||
-      !Number.isFinite(elapsedDays) ||
+      !Number.isSafeInteger(elapsedDays) ||
       elapsedDays < 7 ||
-      !Number.isFinite(change.delta) ||
-      !Number.isFinite(change.end) ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(window.from_date) ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(window.to_date) ||
+      !Number.isSafeInteger(change.start) ||
+      !Number.isSafeInteger(change.end) ||
+      !Number.isSafeInteger(change.delta) ||
+      change.end - change.start !== change.delta ||
       change.delta <= 0
+    ) {
+      continue;
+    }
+
+    const fromMs = Date.parse(`${window.from_date}T00:00:00Z`);
+    const toMs = Date.parse(`${window.to_date}T00:00:00Z`);
+    const actualDays = Math.round((toMs - fromMs) / 86_400_000);
+    if (
+      !Number.isFinite(fromMs) ||
+      !Number.isFinite(toMs) ||
+      actualDays !== elapsedDays
     ) {
       continue;
     }
