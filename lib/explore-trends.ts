@@ -12,6 +12,7 @@ export interface ExploreTrendingProject {
   fromDate: string;
   toDate: string;
   elapsedDays: number;
+  starsPerDay: number;
 }
 
 /**
@@ -57,12 +58,13 @@ export function getExploreTrendingProjects(
       fromDate: window.from_date,
       toDate: window.to_date,
       elapsedDays: window.elapsed_days,
+      starsPerDay: change.delta / window.elapsed_days,
     };
     const existing = itemsByUrl.get(canonical);
     if (!existing || candidate.delta > existing.delta) itemsByUrl.set(canonical, candidate);
   }
 
   return [...itemsByUrl.values()]
-    .sort((a, b) => b.delta - a.delta || b.stars - a.stars || a.title.localeCompare(b.title))
+    .sort((a, b) => b.starsPerDay - a.starsPerDay || b.delta - a.delta || b.stars - a.stars || a.title.localeCompare(b.title))
     .slice(0, Math.min(limit, 6));
 }
