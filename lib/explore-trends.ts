@@ -46,8 +46,8 @@ export function getExploreTrendingProjects(
       typeof elapsedDays !== "number" ||
       !Number.isSafeInteger(elapsedDays) ||
       elapsedDays < 7 ||
-      !/^\\d{4}-\\d{2}-\\d{2}$/.test(window.from_date) ||
-      !/^\\d{4}-\\d{2}-\\d{2}$/.test(window.to_date) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(window.from_date) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(window.to_date) ||
       !Number.isSafeInteger(change.start) ||
       !Number.isSafeInteger(change.end) ||
       !Number.isSafeInteger(change.delta) ||
