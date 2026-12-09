@@ -7139,7 +7139,7 @@ body::-webkit-scrollbar {
   max-height: min(62vh, 560px);
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: auto;
   scrollbar-gutter: auto;
   padding-right: 0;
   align-content: start;
