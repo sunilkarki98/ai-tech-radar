@@ -39,7 +39,7 @@ export function TrendingHighlights({ radarReport }: { radarReport: RadarReport |
           The seven-day baseline is still building. Trend highlights appear when enough comparable history is available.
         </p>
       )}
-      <p className={styles.note}>Ranked by average daily gain; a momentum signal, not a quality score or endorsement.</p>
+      <p className={styles.note}>A momentum signal, not a quality score or endorsement.</p>
     </section>
   );
 }
