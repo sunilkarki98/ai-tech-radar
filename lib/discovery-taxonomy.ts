@@ -131,7 +131,7 @@ export function classifyDiscoveryCategory(value: string | null | undefined): (ty
   }
 
   if (hasAny(text, [
-    "agentic", "ai agent", "ai agents", "agent framework", "agent runtime",
+    "agentic", "ai agent", "ai agents", "agent", "agents", "agent framework", "agent runtime",
     "agent orchestration", "agent workflow", "agent tool", "agent integration",
     "multi agent", "mcp", "model context protocol", "tool calling",
     "function calling", "browser use", "computer use", "workflow automation",
