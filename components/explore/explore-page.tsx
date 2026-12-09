@@ -495,7 +495,7 @@ export function ExplorePageView({
                   }}
                 >
                   <option value="all">All categories ({viewEntries.length})</option>
-                  {DISCOVERY_CATEGORIES.filter((entry) => (categoryCounts.get(entry.id) ?? 0) > 0).map((entry) => (
+                  {DISCOVERY_CATEGORIES.filter((entry) => (categoryCounts.get(entry.id) ?? 0) > 0 || categoryId === entry.id).map((entry) => (
                     <option key={entry.id} value={entry.id}>
                       {entry.label} ({categoryCounts.get(entry.id) ?? 0})
                     </option>
