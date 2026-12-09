@@ -775,7 +775,7 @@ async function main(): Promise<void> {
   ]);
   const snapshotPath = await saveToolSnapshot(report);
   console.log(`Created reports/tools.json (${snapshotPath}) with ${report.total} verified tool candidates and ${iconCount} cached app icons.`);
-  console.log(`Collector coverage: ${coverageAudit.counts.discovered}/${coverageAudit.total} sentinels discovered; ${coverageAudit.counts.not_seen + coverageAudit.counts.indeterminate} unseen or indeterminate.`);
+  console.log(`Collector coverage: ${coverageAudit.counts.discovered}/${coverageAudit.total} sentinels discovered; ${coverageAudit.total - coverageAudit.counts.discovered} need review.`);
   for (const result of coverageAudit.items) {
     if (result.status !== "discovered") {
       console.warn(`Coverage [${result.status}]: ${result.name} — ${result.reason}`);
