@@ -47,6 +47,20 @@ test("publishes populated category hubs using the unified labels and stable lega
   );
 });
 
+test("uses a legacy category when the product description has no specific capability evidence", () => {
+  const tools = [
+    ...Array.from({ length: 3 }, (_, index) => ({
+      ...tool(`inference-${index}`, ["Model APIs & inference"]),
+      description: "A simple hosted product for teams.",
+    })),
+  ];
+
+  assert.deepEqual(
+    hubsModule.getEligibleToolCategories(tools).map(({ slug, label }) => ({ slug, label })),
+    [{ slug: "model-apis-inference", label: "Models & inference" }],
+  );
+});
+
 test("counts each tool once and excludes categories below the three-tool threshold", () => {
   assert.ok(hubsModule, "SEO hub helpers should exist");
   const tools = [
