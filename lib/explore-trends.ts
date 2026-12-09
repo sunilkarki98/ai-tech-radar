@@ -5,9 +5,7 @@ import { resolveDiscoveryCategory } from "./discovery-taxonomy.ts";
 export interface ExploreTrendingProject {
   title: string;
   url: string;
-  description: string;
   category: string;
-  stars: number;
   delta: number;
   fromDate: string;
   toDate: string;
@@ -23,7 +21,7 @@ export function getExploreTrendingProjects(
   report: RadarReport | null | undefined,
   limit = 3,
 ): ExploreTrendingProject[] {
-  if (!report?.trends || limit <= 0) return [];
+  if (!report?.trends || !Number.isFinite(limit) || limit <= 0) return [];
 
   const trendsByUrl = new Map(
     report.trends.projects.flatMap((project) => {
@@ -39,7 +37,21 @@ export function getExploreTrendingProjects(
     const trend = trendsByUrl.get(canonical);
     const window = trend?.change_7d;
     const change = window?.stars;
-    if (!window || !change || window.elapsed_days < 7 || change.delta <= 0) continue;
+    const elapsedDays = window?.elapsed_days;
+    if (
+      !window ||
+      !change ||
+      typeof window.from_date !== "string" ||
+      typeof window.to_date !== "string" ||
+      typeof elapsedDays !== "number" ||
+      !Number.isFinite(elapsedDays) ||
+      elapsedDays < 7 ||
+      !Number.isFinite(change.delta) ||
+      !Number.isFinite(change.end) ||
+      change.delta <= 0
+    ) {
+      continue;
+    }
 
     const category = resolveDiscoveryCategory(
       item.technology_category,
@@ -51,20 +63,18 @@ export function getExploreTrendingProjects(
     const candidate: ExploreTrendingProject = {
       title: item.title,
       url: item.url,
-      description: item.readme_summary || item.description || "Open the source to inspect this project.",
       category: category.label,
-      stars: change.end,
       delta: change.delta,
       fromDate: window.from_date,
       toDate: window.to_date,
       elapsedDays: window.elapsed_days,
-      starsPerDay: change.delta / window.elapsed_days,
+      starsPerDay: change.delta / elapsedDays,
     };
     const existing = itemsByUrl.get(canonical);
-    if (!existing || candidate.delta > existing.delta) itemsByUrl.set(canonical, candidate);
+    if (!existing || candidate.starsPerDay > existing.starsPerDay) itemsByUrl.set(canonical, candidate);
   }
 
   return [...itemsByUrl.values()]
     .sort((a, b) => b.starsPerDay - a.starsPerDay || b.delta - a.delta || b.stars - a.stars || a.title.localeCompare(b.title))
-    .slice(0, Math.min(limit, 6));
+    .slice(0, Math.min(Math.floor(limit), 6));
 }
