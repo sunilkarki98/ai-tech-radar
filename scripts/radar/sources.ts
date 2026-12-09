@@ -14,8 +14,6 @@ export interface RadarCollectorItem {
   title: string;
   url: string;
   description: string;
-  /** Semantic product/project topic, distinct from this collector's section name. */
-  technology_category?: string;
   category: string;
   categories?: string[];
   score: number | null;

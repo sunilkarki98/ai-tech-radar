@@ -1,7 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { canonicalGithubUrl, type TrendProjectRecord } from "../build-trends.ts";
-import { classifyDiscoveryCategory } from "../../lib/discovery-taxonomy.ts";
 import { mapWithConcurrency, withRunJsonCache } from "../shared/http.ts";
 import { findDuplicateGroups, safeInt } from "../shared/text.ts";
 import { breakoutRankScore, buildAudienceEvidence } from "./scoring.ts";
@@ -275,27 +274,6 @@ export async function generateRadarReport(
       item.breakout_score = breakoutRankScore(item, trendEntry);
       item.audience_evidence = buildAudienceEvidence(item);
     });
-
-    // Keep the report's collection lane (category) separate from the item's topic.
-    // This prevents "New projects" or "AI agent ecosystem" from masquerading as product categories.
-    for (const item of allItems) {
-      const evidence = [
-        item.title,
-        item.description,
-        item.readme_summary,
-        item.language,
-        ...(item.topics ?? []),
-        ...(item.tags ?? []),
-        item.agent_type,
-        ...(item.agent_types ?? []),
-        item.security_type,
-        ...(item.security_types ?? []),
-      ].filter((value): value is string => typeof value === "string").join(" ");
-
-      item.technology_category = item.category === "Hugging Face AI papers"
-        ? "Research & science"
-        : classifyDiscoveryCategory(evidence).label;
-    }
 
     const rankedRepos = allItems
       .filter((item) => item.score !== null && item.score !== undefined)

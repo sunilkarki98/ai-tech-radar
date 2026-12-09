@@ -676,12 +676,8 @@ test("generateRadarReport collapses duplicate clones, links cross-source signals
 
   const emergingItem = report.payload.items.find((i) => i.title === "emerging/mcp-router");
   assert.ok(emergingItem);
-  assert.equal(emergingItem.technology_category, "Agents & automation");
-  assert.notEqual(emergingItem.technology_category, emergingItem.category);
   assert.ok(emergingItem.cross_source_signals?.includes("Hacker News"));
   assert.ok(emergingItem.cross_source_signals?.includes("Hugging Face Daily Papers"));
-  const paperItem = report.payload.items.find((item) => item.url === "https://huggingface.co/papers/2612.99999");
-  assert.equal(paperItem?.technology_category, "Research & science");
   assert.ok(enrichedRepos.includes("emerging/mcp-router"));
   assert.equal(report.payload.top_discoveries[0].title, "emerging/mcp-router");
 });

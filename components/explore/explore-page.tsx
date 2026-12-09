@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowBigUp, ArrowUpRight, BookOpen, Check, Clock3, Code2, GitCompareArrows, Heart, Search, SlidersHorizontal, Sparkles, Star } from "lucide-react";
 import { CompareTray } from "@/components/dashboard/compare-tray";
 import { MAX_COMPARE_ITEMS } from "@/components/dashboard/dashboard-constants";
@@ -12,9 +13,7 @@ import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-b
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { DISCOVERY_CATEGORIES, resolveDiscoveryCategory, type DiscoveryCategoryId } from "@/lib/discovery-taxonomy";
-import { TrendingHighlights } from "@/components/explore/trending-highlights";
-import { getToolDiscoveryCategory } from "@/lib/seo-hubs";
+import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
 import {
   matchesHeroRadarAudience,
@@ -28,7 +27,6 @@ import styles from "./explore-page.module.css";
 
 type ExploreType = "all" | "apps" | "repos" | "papers";
 type ExploreView = "discover" | "for-you" | "new";
-type ExploreCategory = "all" | DiscoveryCategoryId;
 
 const EXPLORE_VIEWS: { id: ExploreView; label: string }[] = [
   { id: "discover", label: "Discover" },
@@ -42,7 +40,6 @@ interface ExploreEntry {
   description: string;
   kinds: Exclude<ExploreType, "all">[];
   category: string;
-  categoryId: DiscoveryCategoryId;
   sourceHref: string;
   repoSourceHref?: string;
   updatedAt: string;
@@ -70,10 +67,6 @@ const EXPLORE_AUDIENCES: { id: HeroAudienceFilter; label: string }[] = [
   { id: "designers", label: "Designers" },
   { id: "hackers", label: "Hackers" },
 ];
-
-function isExploreCategory(value: string | null): value is DiscoveryCategoryId {
-  return value !== null && DISCOVERY_CATEGORIES.some((entry) => entry.id === value);
-}
 
 function isExploreAudience(value: string | null): value is HeroAudienceFilter {
   return value !== null && EXPLORE_AUDIENCES.some((entry) => entry.id === value);
@@ -107,14 +100,12 @@ function compactUrl(value: string) {
 function appEntry(tool: DiscoveredTool): ExploreEntry {
   const sourceRepo = tool.source_urls?.find((url) => canonicalGithubUrl(url)) ?? undefined;
   const updatedAt = tool.signals?.updated_at ?? tool.published_at ?? tool.repository_created_at ?? "";
-  const discoveryCategory = getToolDiscoveryCategory(tool);
   return {
     id: `app:${tool.url}`,
     title: tool.name,
     description: tool.description,
     kinds: ["apps"],
-    category: discoveryCategory.label,
-    categoryId: discoveryCategory.id,
+    category: tool.categories[0] ?? "AI app",
     sourceHref: tool.url,
     ...(sourceRepo ? { repoSourceHref: sourceRepo } : {}),
     updatedAt,
@@ -127,21 +118,12 @@ function appEntry(tool: DiscoveredTool): ExploreEntry {
 
 function projectEntry(item: RadarItem): ExploreEntry {
   const paper = isPaper(item);
-  const discoveryCategory = paper
-    ? resolveDiscoveryCategory("research-science")
-    : resolveDiscoveryCategory(
-        item.technology_category,
-        [item.title, item.description, item.readme_summary, item.language, ...(item.topics ?? []), ...(item.tags ?? []), ...(item.agent_types ?? [])]
-          .filter(Boolean)
-          .join(" "),
-      );
   return {
     id: `${paper ? "paper" : "repo"}:${item.url}`,
     title: item.title,
     description: item.description || item.readme_summary || "Open the original source for details.",
     kinds: [paper ? "papers" : "repos"],
-    category: discoveryCategory.label,
-    categoryId: discoveryCategory.id,
+    category: paper ? "Research paper" : item.category,
     sourceHref: item.url,
     updatedAt: paper
       ? item.published_at ?? item.updated ?? ""
@@ -200,10 +182,6 @@ export function ExplorePageView({
     const initial = getRouteSearchParam(searchParams, "type");
     return EXPLORE_TYPES.some((entry) => entry.id === initial) ? (initial as ExploreType) : "all";
   });
-  const [categoryId, setCategoryId] = useState<ExploreCategory>(() => {
-    const initial = getRouteSearchParam(searchParams, "category");
-    return isExploreCategory(initial) ? initial : "all";
-  });
   const [audience, setAudience] = useState<HeroAudienceFilter>(() => {
     const initial = getRouteSearchParam(searchParams, "audience");
     return isExploreAudience(initial) ? initial : "all";
@@ -214,7 +192,6 @@ export function ExplorePageView({
   });
   const [query, setQuery] = useState(() => getRouteSearchParam(searchParams, "q") ?? "");
   const [visibleCount, setVisibleCount] = useState(24);
-  const [isFiltersOpen, setIsFiltersOpen] = useState(() => type !== "all" || audience !== "all");
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
   const [interestDraft, setInterestDraft] = useState<RadarInterestId[]>([]);
   const [compareUrls, setCompareUrls] = useState<string[]>([]);
@@ -235,13 +212,12 @@ export function ExplorePageView({
   useEffect(() => {
     const next = new URLSearchParams();
     if (type !== "all") next.set("type", type);
-    if (categoryId !== "all") next.set("category", categoryId);
     if (view !== "discover") next.set("view", view);
     if (audience !== "all") next.set("audience", audience);
     if (query.trim()) next.set("q", query.trim());
     const search = next.toString();
     window.history.replaceState(null, "", search ? `/explore?${search}` : "/explore");
-  }, [audience, categoryId, query, type, view]);
+  }, [audience, query, type, view]);
 
   const allEntries = useMemo(
     () => mergeExploreEntries(toolsReport?.items ?? [], radarReport?.items ?? []),
@@ -276,13 +252,13 @@ export function ExplorePageView({
     : view === "new"
       ? newEntries
       : allEntries;
-  const categoryCounts = useMemo(() => {
-    const counts = new Map<DiscoveryCategoryId, number>(DISCOVERY_CATEGORIES.map((category) => [category.id, 0] as const));
-    for (const entry of viewEntries) {
-      counts.set(entry.categoryId, (counts.get(entry.categoryId) ?? 0) + 1);
-    }
-    return counts;
-  }, [viewEntries]);
+  const audienceCounts = useMemo(
+    () => new Map(EXPLORE_AUDIENCES.map((entry) => [
+      entry.id,
+      entry.id === "all" ? viewEntries.length : viewEntries.filter((item) => entryMatchesAudience(item, entry.id)).length,
+    ])),
+    [viewEntries],
+  );
   const compareItems = useMemo(() => {
     const itemsByUrl = new Map(
       allEntries.flatMap((entry) => entry.radarItem ? [[entry.radarItem.url, entry.radarItem] as const] : []),
@@ -291,15 +267,23 @@ export function ExplorePageView({
       .map((url) => itemsByUrl.get(url))
       .filter((item): item is RadarItem => Boolean(item));
   }, [allEntries, compareUrls]);
+  const categoryHubs = useMemo(
+    () => getEligibleToolCategories(toolsReport?.items ?? []),
+    [toolsReport],
+  );
+  const sourceHubs = useMemo(
+    () => getEligibleToolSources(toolsReport?.items ?? []),
+    [toolsReport],
+  );
+
   const filteredEntries = useMemo(() => {
     const term = query.trim().toLowerCase();
     return viewEntries.filter((entry) => {
       if (type !== "all" && !entry.kinds.includes(type)) return false;
-      if (categoryId !== "all" && entry.categoryId !== categoryId) return false;
       if (!entryMatchesAudience(entry, audience)) return false;
       return matchesExploreSearch(entry, term);
     });
-  }, [audience, categoryId, query, type, viewEntries]);
+  }, [audience, query, type, viewEntries]);
 
   const repoCollectionDate = formatDisplayDate(radarReport?.collected_at);
   const appCollectionDate = formatDisplayDate(toolsReport?.generated_at);
@@ -372,8 +356,6 @@ export function ExplorePageView({
             </span>
           </div>
         </header>
-
-        <TrendingHighlights radarReport={radarReport} />
 
         <section className={styles.viewBar} aria-label="Personal discovery views">
           <div className={styles.viewFilters} role="group" aria-label="Choose discovery view">
@@ -471,7 +453,7 @@ export function ExplorePageView({
 
         <section className={styles.explorer} aria-label="Search and filter discoveries">
           <div className={styles.toolbar}>
-            <div className={styles.searchControls}>
+            <div className={styles.searchTypeRow}>
               <label className={styles.search}>
                 <Search size={17} aria-hidden="true" />
                 <span className="sr-only">Search apps, projects, and papers</span>
@@ -482,85 +464,69 @@ export function ExplorePageView({
                     setQuery(event.target.value);
                     setVisibleCount(24);
                   }}
-                  placeholder="Search products, projects, models, or topics…"
+                  placeholder="Search by name or topic…"
                 />
               </label>
-              <label className={styles.categoryFilter}>
-                <span>Category</span>
-                <select
-                  value={categoryId}
-                  onChange={(event) => {
-                    const next = event.target.value;
-                    setCategoryId(next === "all" || isExploreCategory(next) ? next : "all");
-                    setVisibleCount(24);
-                  }}
-                >
-                  <option value="all">All categories ({viewEntries.length})</option>
-                  {DISCOVERY_CATEGORIES.filter((entry) => (categoryCounts.get(entry.id) ?? 0) > 0 || categoryId === entry.id).map((entry) => (
-                    <option key={entry.id} value={entry.id}>
-                      {entry.label} ({categoryCounts.get(entry.id) ?? 0})
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button
-                type="button"
-                className={styles.filterToggle}
-                aria-expanded={isFiltersOpen}
-                onClick={() => setIsFiltersOpen((open) => !open)}
-              >
-                <SlidersHorizontal size={15} aria-hidden="true" />
-                Filters
-                {(type !== "all" || audience !== "all") && <span>{Number(type !== "all") + Number(audience !== "all")}</span>}
-              </button>
-            </div>
-            {isFiltersOpen && (
-              <div className={styles.advancedFilters}>
-                <label className={styles.filterSelect}>
-                  <span>Content type</span>
-                  <select
-                    value={type}
-                    onChange={(event) => {
-                      const next = event.target.value;
-                      setType(EXPLORE_TYPES.some((entry) => entry.id === next) ? next as ExploreType : "all");
-                      setVisibleCount(24);
-                    }}
-                  >
-                    {EXPLORE_TYPES.map((entry) => (
-                      <option key={entry.id} value={entry.id}>{entry.label}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className={styles.filterSelect}>
-                  <span>Audience</span>
-                  <select
-                    value={audience}
-                    onChange={(event) => {
-                      const next = event.target.value;
-                      setAudience(isExploreAudience(next) ? next : "all");
-                      setVisibleCount(24);
-                    }}
-                  >
-                    {EXPLORE_AUDIENCES.map((entry) => (
-                      <option key={entry.id} value={entry.id}>{entry.label}</option>
-                    ))}
-                  </select>
-                </label>
-                <button
-                  type="button"
-                  className={styles.clearFilters}
-                  onClick={() => {
-                    setType("all");
-                    setAudience("all");
-                    setCategoryId("all");
-                    setVisibleCount(24);
-                  }}
-                >
-                  Clear filters
-                </button>
+              <div className={styles.typeFilters} role="group" aria-label="Filter by content type">
+                {EXPLORE_TYPES.map((entry) => {
+                  const count = entry.id === "all"
+                    ? viewEntries.length
+                    : viewEntries.filter((item) => item.kinds.includes(entry.id as Exclude<ExploreType, "all">)).length;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      aria-pressed={type === entry.id}
+                      className={type === entry.id ? styles.activeFilter : undefined}
+                      onClick={() => {
+                        setType(entry.id);
+                        setVisibleCount(24);
+                      }}
+                    >
+                      {entry.label}<span>{count}</span>
+                    </button>
+                  );
+                })}
               </div>
-            )}
+            </div>
+            <div className={styles.audienceGroup}>
+              <span className={styles.audienceLabel}>Audience</span>
+              <div className={styles.audienceFilters} role="group" aria-label="Filter by audience">
+                {EXPLORE_AUDIENCES.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    aria-pressed={audience === entry.id}
+                    className={audience === entry.id ? styles.activeFilter : undefined}
+                    onClick={() => {
+                      setAudience(entry.id);
+                      setVisibleCount(24);
+                    }}
+                  >
+                    {entry.label}<span>{audienceCounts.get(entry.id) ?? 0}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
+
+          {(categoryHubs.length > 0 || sourceHubs.length > 0) && (
+            <nav className={styles.hubLinks} aria-label="Browse categories and discovery sources">
+              {categoryHubs.length > 0 && <span>Browse categories</span>}
+              {categoryHubs.map((category) => (
+                <Link key={category.slug} href={`/tools/category/${category.slug}`}>
+                  {category.label}<span>{category.itemCount}</span>
+                </Link>
+              ))}
+              {sourceHubs.length > 0 && <span>Sources</span>}
+              {sourceHubs.length > 0 && <Link href="/sources">All sources</Link>}
+              {sourceHubs.map((source) => (
+                <Link key={source.slug} href={`/sources/${source.slug}`}>
+                  {source.label}<span>{source.itemCount}</span>
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <div className={styles.resultsHeader} aria-live="polite">
             <strong>{filteredEntries.length} {filteredEntries.length === 1 ? "result" : "results"}</strong>
@@ -706,8 +672,8 @@ export function ExplorePageView({
                     : view === "new"
                       ? "New apps and repositories will appear here after a future collection."
                       : view === "for-you"
-                        ? "Try other topics or clear your search and filters."
-                        : "Try another search or category, or open Filters to narrow by type and audience."}
+                        ? "Try other topics or clear your search and audience filters."
+                        : "Try a different search, audience, or content type."}
                 </p>
                 {view === "for-you" && !feedsUnavailable && (
                   <button
