@@ -2,7 +2,6 @@ import type { DiscoveredTool, ToolDiscoverySourceType } from "../types/radar.ts"
 import {
   DISCOVERY_CATEGORIES,
   resolveProductDiscoveryCategory,
-  normalizeDiscoveryCategory,
 } from "./discovery-taxonomy.ts";
 
 export type SeoHubDefinition = {
