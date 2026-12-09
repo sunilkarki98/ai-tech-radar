@@ -61,7 +61,7 @@ export const DISCOVERY_CATEGORIES = [
 export type DiscoveryCategoryId = (typeof DISCOVERY_CATEGORIES)[number]["id"];
 
 const CATEGORY_BY_ID = new Map<string, (typeof DISCOVERY_CATEGORIES)[number]>(
-  DISCOVERY_CATEGORIES.map((category) => [category.id, category]),
+  DISCOVERY_CATEGORIES.map((category) => [category.id, category] as const),
 );
 
 function normalizeLabel(value: string): string {
@@ -71,7 +71,7 @@ function normalizeLabel(value: string): string {
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
 }
 
 /** Map legacy collector labels onto the stable, user-facing taxonomy. */
