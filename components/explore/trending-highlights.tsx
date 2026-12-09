@@ -14,7 +14,7 @@ export function TrendingHighlights({ radarReport }: { radarReport: RadarReport |
         <div>
           <span className={styles.eyebrow}><TrendingUp size={14} aria-hidden="true" /> Momentum</span>
           <h2 id="explore-trending-title">Trending now</h2>
-          <p>Open-source projects gaining GitHub stars across comparable 7+ day windows.</p>
+          <p>Open-source projects gaining GitHub stars across at least seven days, ranked by average daily gain.</p>
         </div>
         <Link href="/trending" className={styles.moreLink}>
           More trend data <ArrowUpRight size={14} aria-hidden="true" />
@@ -30,7 +30,7 @@ export function TrendingHighlights({ radarReport }: { radarReport: RadarReport |
                 <a href={project.url} target="_blank" rel="noreferrer">{project.title}</a>
                 <span>{project.category} · {formatShortDate(project.fromDate)}–{formatShortDate(project.toDate)}</span>
               </div>
-              <strong>+{formatCompactCount(project.delta)} <small>stars</small></strong>
+              <strong>+{formatCompactCount(project.delta)} <small>stars · {project.starsPerDay.toFixed(1)}/day</small></strong>
             </li>
           ))}
         </ol>
@@ -39,7 +39,7 @@ export function TrendingHighlights({ radarReport }: { radarReport: RadarReport |
           The seven-day baseline is still building. Trend highlights appear when enough comparable history is available.
         </p>
       )}
-      <p className={styles.note}>A momentum signal, not a quality score or endorsement.</p>
+      <p className={styles.note}>Ranked by average daily gain; a momentum signal, not a quality score or endorsement.</p>
     </section>
   );
 }
