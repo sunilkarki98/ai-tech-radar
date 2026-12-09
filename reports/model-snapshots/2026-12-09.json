@@ -1,13 +1,13 @@
 {
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T14:48:28.541Z",
+  "generated_at": "2026-12-09T17:01:11.996Z",
   "items": [
     {
       "id": "sentence-transformers/all-MiniLM-L6-v2",
       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
       "downloads": 151141535,
       "downloadsAllTime": 4397303882,
-      "likes": 5887,
+      "likes": 5889,
       "pipeline_tag": "sentence-similarity",
       "description": null,
       "tags": [
@@ -141,7 +141,7 @@
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
       "downloads": 33494946,
       "downloadsAllTime": 121368346,
-      "likes": 2794,
+      "likes": 2796,
       "pipeline_tag": null,
       "description": null,
       "tags": [
@@ -158,7 +158,7 @@
       "url": "https://huggingface.co/openai-community/gpt2",
       "downloads": 31619609,
       "downloadsAllTime": 1001740488,
-      "likes": 3797,
+      "likes": 3799,
       "pipeline_tag": "text-generation",
       "description": null,
       "tags": [
@@ -227,7 +227,7 @@
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "downloads": 19657794,
       "downloadsAllTime": 19657794,
-      "likes": 2863,
+      "likes": 2893,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -431,7 +431,7 @@
       "url": "https://huggingface.co/hexgrad/Kokoro-82M",
       "downloads": 13760582,
       "downloadsAllTime": 156441891,
-      "likes": 7449,
+      "likes": 7450,
       "pipeline_tag": "text-to-speech",
       "description": null,
       "tags": [
@@ -670,7 +670,7 @@
       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
       "downloads": 9307530,
       "downloadsAllTime": 187879686,
-      "likes": 914,
+      "likes": 915,
       "pipeline_tag": "sentence-similarity",
       "description": null,
       "tags": [
@@ -716,7 +716,7 @@
       "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
       "downloads": 9263863,
       "downloadsAllTime": 28437222,
-      "likes": 1354,
+      "likes": 1355,
       "pipeline_tag": "text-to-image",
       "description": null,
       "tags": [
@@ -848,7 +848,7 @@
       "url": "https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt",
       "downloads": 8435307,
       "downloadsAllTime": 9618776,
-      "likes": 171,
+      "likes": 173,
       "pipeline_tag": null,
       "description": null,
       "tags": [
@@ -865,7 +865,7 @@
       "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "downloads": 8243357,
       "downloadsAllTime": 19505547,
-      "likes": 1252,
+      "likes": 1253,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1059,7 +1059,7 @@
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
       "downloads": 6968852,
       "downloadsAllTime": 6968856,
-      "likes": 556,
+      "likes": 557,
       "pipeline_tag": "text-to-image",
       "description": null,
       "tags": [
@@ -1077,7 +1077,7 @@
       "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
       "downloads": 6846032,
       "downloadsAllTime": 6846032,
-      "likes": 2146,
+      "likes": 2153,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1158,7 +1158,7 @@
       "url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
       "downloads": 5699050,
       "downloadsAllTime": 365162692,
-      "likes": 5829,
+      "likes": 5832,
       "pipeline_tag": "automatic-speech-recognition",
       "description": null,
       "tags": [
@@ -1204,7 +1204,7 @@
       "url": "https://huggingface.co/Comfy-Org/Krea-2",
       "downloads": 5639160,
       "downloadsAllTime": 24819029,
-      "likes": 927,
+      "likes": 928,
       "pipeline_tag": "text-to-image",
       "description": null,
       "tags": [
@@ -1245,7 +1245,7 @@
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
       "downloads": 5618717,
       "downloadsAllTime": 22644782,
-      "likes": 7031,
+      "likes": 7033,
       "pipeline_tag": "image-text-to-video",
       "description": null,
       "tags": [
@@ -1401,7 +1401,7 @@
       "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "downloads": 5282855,
       "downloadsAllTime": 5282855,
-      "likes": 1928,
+      "likes": 1963,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1447,7 +1447,7 @@
       "url": "https://huggingface.co/google/gemma-4-31B-it",
       "downloads": 5215186,
       "downloadsAllTime": 78769047,
-      "likes": 4450,
+      "likes": 4451,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1562,7 +1562,7 @@
       "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF",
       "downloads": 4881358,
       "downloadsAllTime": 20338198,
-      "likes": 2750,
+      "likes": 2753,
       "pipeline_tag": "text-generation",
       "description": null,
       "tags": [
@@ -1626,7 +1626,7 @@
       "url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
       "downloads": 4817693,
       "downloadsAllTime": 43663848,
-      "likes": 5472,
+      "likes": 5487,
       "pipeline_tag": "automatic-speech-recognition",
       "description": null,
       "tags": [
@@ -1649,7 +1649,7 @@
       "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
       "downloads": 4782413,
       "downloadsAllTime": 80266745,
-      "likes": 2443,
+      "likes": 2445,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1672,7 +1672,7 @@
       "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
       "downloads": 4732934,
       "downloadsAllTime": 136311550,
-      "likes": 8435,
+      "likes": 8437,
       "pipeline_tag": "text-to-image",
       "description": null,
       "tags": [
@@ -1695,7 +1695,7 @@
       "url": "https://huggingface.co/Comfy-Org/MOSS-Image",
       "downloads": 4707798,
       "downloadsAllTime": 10657278,
-      "likes": 749,
+      "likes": 750,
       "pipeline_tag": null,
       "description": null,
       "tags": [
@@ -1733,7 +1733,7 @@
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "downloads": 4601973,
       "downloadsAllTime": 13403893,
-      "likes": 2730,
+      "likes": 2735,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1802,7 +1802,7 @@
       "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
       "downloads": 4438712,
       "downloadsAllTime": 4438712,
-      "likes": 349,
+      "likes": 360,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1926,7 +1926,7 @@
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "downloads": 4257099,
       "downloadsAllTime": 26388597,
-      "likes": 21221,
+      "likes": 21234,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -1994,7 +1994,7 @@
       "url": "https://huggingface.co/pyannote/segmentation-3.0",
       "downloads": 4093038,
       "downloadsAllTime": 411795640,
-      "likes": 3047,
+      "likes": 3050,
       "pipeline_tag": "voice-activity-detection",
       "description": null,
       "tags": [
@@ -2086,7 +2086,7 @@
       "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
       "downloads": 3893749,
       "downloadsAllTime": 231909924,
-      "likes": 909,
+      "likes": 910,
       "pipeline_tag": "text-generation",
       "description": null,
       "tags": [
@@ -2109,7 +2109,7 @@
       "url": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF",
       "downloads": 3838102,
       "downloadsAllTime": 15636323,
-      "likes": 1706,
+      "likes": 1707,
       "pipeline_tag": "text-generation",
       "description": null,
       "tags": [
@@ -2150,7 +2150,7 @@
       "url": "https://huggingface.co/google/gemma-4-E4B-it",
       "downloads": 3750252,
       "downloadsAllTime": 43032237,
-      "likes": 2053,
+      "likes": 2054,
       "pipeline_tag": "any-to-any",
       "description": null,
       "tags": [
@@ -2173,7 +2173,7 @@
       "url": "https://huggingface.co/ResembleAI/chatterbox",
       "downloads": 3733132,
       "downloadsAllTime": 29366124,
-      "likes": 1946,
+      "likes": 1947,
       "pipeline_tag": "text-to-speech",
       "description": null,
       "tags": [
@@ -2398,7 +2398,7 @@
       "url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "downloads": 3510295,
       "downloadsAllTime": 8742360,
-      "likes": 1067,
+      "likes": 1068,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -2438,7 +2438,7 @@
       "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "downloads": 3456305,
       "downloadsAllTime": 83310617,
-      "likes": 1233,
+      "likes": 1234,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -2542,7 +2542,7 @@
       "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
       "downloads": 3336364,
       "downloadsAllTime": 9874983,
-      "likes": 1075,
+      "likes": 1076,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -2647,7 +2647,7 @@
       "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
       "downloads": 3261234,
       "downloadsAllTime": 81427734,
-      "likes": 777,
+      "likes": 779,
       "pipeline_tag": "text-generation",
       "description": null,
       "tags": [
@@ -2785,7 +2785,7 @@
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
       "downloads": 3158044,
       "downloadsAllTime": 9566579,
-      "likes": 14863,
+      "likes": 14882,
       "pipeline_tag": "image-to-video",
       "description": null,
       "tags": [
@@ -2899,7 +2899,7 @@
       "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
       "downloads": 3078236,
       "downloadsAllTime": 60393065,
-      "likes": 1308,
+      "likes": 1309,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -2968,7 +2968,7 @@
       "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
       "downloads": 2935089,
       "downloadsAllTime": 2935089,
-      "likes": 548,
+      "likes": 570,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -3014,7 +3014,7 @@
       "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
       "downloads": 2873155,
       "downloadsAllTime": 14099327,
-      "likes": 1172,
+      "likes": 1173,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -3142,7 +3142,7 @@
       "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
       "downloads": 2638902,
       "downloadsAllTime": 2638902,
-      "likes": 418,
+      "likes": 430,
       "pipeline_tag": null,
       "description": null,
       "tags": [
@@ -3298,7 +3298,7 @@
       "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
       "downloads": 2564515,
       "downloadsAllTime": 14468005,
-      "likes": 1600,
+      "likes": 1601,
       "pipeline_tag": "image-to-3d",
       "description": null,
       "tags": [
@@ -3361,7 +3361,7 @@
       "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF",
       "downloads": 2485454,
       "downloadsAllTime": 3932652,
-      "likes": 124,
+      "likes": 125,
       "pipeline_tag": "text-to-image",
       "description": null,
       "tags": [
@@ -3564,7 +3564,7 @@
       "url": "https://huggingface.co/turintech/gemma-4-E2B-it-Artemis-GGUF",
       "downloads": 2368468,
       "downloadsAllTime": 2803311,
-      "likes": 19,
+      "likes": 20,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
@@ -3906,7 +3906,7 @@
       "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
       "downloads": 2168455,
       "downloadsAllTime": 12928883,
-      "likes": 1863,
+      "likes": 1864,
       "pipeline_tag": "image-text-to-text",
       "description": null,
       "tags": [
