@@ -12,7 +12,7 @@ import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-b
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { DISCOVERY_CATEGORIES, resolveDiscoveryCategory, resolveProductDiscoveryCategory, type DiscoveryCategoryId } from "@/lib/discovery-taxonomy";
+import { DISCOVERY_CATEGORIES, resolveDiscoveryCategory, type DiscoveryCategoryId } from "@/lib/discovery-taxonomy";
 import { TrendingHighlights } from "@/components/explore/trending-highlights";
 import { getToolDiscoveryCategory } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
