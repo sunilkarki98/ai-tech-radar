@@ -1,7 +1,10 @@
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
+
+const GA_MEASUREMENT_ID = "G-8MSLB4XTWR";
 
 const siteDescription =
   "Find useful AI tools, open-source projects, developer libraries, emerging technology and technical discussions. Evidence-led discovery for developers, startup founders and technology creators.";
@@ -119,6 +122,18 @@ export default function RootLayout({
           }}
         />
         {children}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <Analytics />
       </body>
     </html>
