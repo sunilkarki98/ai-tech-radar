@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getExploreTrendingProjects } from "../lib/explore-trends.ts";
 
-const project = (title, url, delta, elapsedDays = 7) => ({
+const project = (title, url, delta) => ({
   title,
   url,
   category: "AI agent ecosystem",
@@ -103,7 +103,7 @@ const report = {
 
 test("Explore highlights only positive changes from comparable 7+ day windows", () => {
   const highlights = getExploreTrendingProjects(report, 3);
-  assert.equal(highlights.length, 1);
+  assert.equal(highlights.length, 2);
   assert.equal(highlights[0].title, "Rising repo");
   assert.equal(highlights[0].delta, 80);
   assert.equal(highlights[0].elapsedDays, 8);
@@ -116,6 +116,39 @@ test("ranks different 7+ day observation windows by average daily gain, not raw 
   assert.equal(highlights[0].title, "Rising repo");
   assert.equal(highlights.some((entry) => entry.title === "Slower longer window"), true);
   assert.equal(highlights.find((entry) => entry.title === "Slower longer window")?.starsPerDay, 100 / 14);
+});
+
+test("deduplicates canonical GitHub URLs and rejects malformed trend windows", () => {
+  const duplicateReport = {
+    ...report,
+    items: [
+      ...report.items,
+      project("Duplicate host form", "https://www.github.com/sample/rising.git", 80),
+      project("Malformed dates", "https://github.com/sample/malformed", 99),
+    ],
+    trends: {
+      ...report.trends,
+      projects: [
+        ...report.trends.projects,
+        {
+          title: "sample/malformed",
+          url: "https://github.com/sample/malformed",
+          observations: [],
+          change_7d: {
+            from_date: "invalid",
+            to_date: "invalid",
+            elapsed_days: 7,
+            stars: { start: 100, end: 199, delta: 99 },
+            forks: null,
+          },
+          change_30d: null,
+        },
+      ],
+    },
+  };
+  const highlights = getExploreTrendingProjects(duplicateReport, 6);
+  assert.equal(highlights.filter((entry) => entry.url.toLowerCase().includes("rising")).length, 1);
+  assert.equal(highlights.some((entry) => entry.title === "Malformed dates"), false);
 });
 
 test("returns no trend highlights when the baseline is missing", () => {
