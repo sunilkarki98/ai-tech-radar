@@ -4,6 +4,10 @@ import {
   detectSavedProjectUpdates,
   detectSavedToolUpdates,
   isSavedProjectUpdate,
+  mergeSavedDiscoveredTool,
+  mergeSavedRadarItem,
+  normalizeWatchlistUrl,
+  reconcileLiveCheckResults,
 } from "../lib/personal-radar-updates.ts";
 
 const previousItem = {
@@ -143,4 +147,91 @@ test("detectSavedToolUpdates reports live app/Space updates only when timestamp 
   assert.equal(alerts.length, 1);
   assert.equal(alerts[0].kind, "app_update");
   assert.match(alerts[0].message, /v1\.2 adds Claude Opus support/);
+});
+
+test("normalizeWatchlistUrl folds GitHub owner/repo casing and trailing slashes without altering non-GitHub path case", () => {
+  assert.equal(
+    normalizeWatchlistUrl("https://www.github.com/Example/Tool.git/"),
+    "https://github.com/example/tool",
+  );
+  assert.equal(
+    normalizeWatchlistUrl("https://www.cursor.com/Changelog/"),
+    "https://cursor.com/Changelog",
+  );
+});
+
+test("mergeSavedRadarItem and mergeSavedDiscoveredTool do not regress newer live telemetry with stale catalog snapshots", () => {
+  const liveSavedItem = {
+    ...previousItem,
+    pushed_at: "2026-12-09T12:00:00Z",
+    latest_release_tag: "v1.2.0",
+    latest_release_published_at: "2026-12-09T10:00:00Z",
+    stars: 245,
+  };
+  const staleCatalogItem = {
+    ...previousItem,
+    stars: 200,
+    readme_summary: "Structured README summary from catalog.",
+  };
+
+  const merged = mergeSavedRadarItem(liveSavedItem, staleCatalogItem);
+  assert.equal(merged.latest_release_tag, "v1.2.0");
+  assert.equal(merged.stars, 245);
+  assert.equal(merged.readme_summary, "Structured README summary from catalog.");
+
+  const liveSavedTool = {
+    name: "Cursor",
+    description: "AI editor",
+    url: "https://cursor.com/changelog",
+    categories: ["Tracked app or changelog"],
+    published_at: "2026-12-09T09:00:00Z",
+    discovery_sources: [{ type: "web", url: "https://cursor.com/changelog" }],
+    signals: { updated_at: "2026-12-09T09:00:00Z", latest_update: "Agent composer update" },
+    verification: { status: "verified", method: "watchlist_live_check", verified_at: "2026-12-09T09:01:00Z" },
+  };
+  const staleCatalogTool = {
+    ...liveSavedTool,
+    icon_url: "/app-icons/1234567890abcdef12345678.png",
+    published_at: "2026-12-05T09:00:00Z",
+    signals: { updated_at: "2026-12-05T09:00:00Z", latest_update: "Older update" },
+  };
+
+  const mergedTool = mergeSavedDiscoveredTool(liveSavedTool, staleCatalogTool);
+  assert.equal(mergedTool.signals?.latest_update, "Agent composer update");
+  assert.equal(mergedTool.icon_url, "/app-icons/1234567890abcdef12345678.png");
+});
+
+test("reconcileLiveCheckResults matches redirected canonical URLs without creating duplicates", () => {
+  const savedBeforeRename = {
+    ...previousItem,
+    url: "https://github.com/OldOwner/Tool",
+    latest_release_tag: "v1.0.0",
+    latest_release_published_at: "2026-12-01T10:00:00Z",
+  };
+  const liveRenamed = {
+    ...previousItem,
+    title: "NewOwner/Tool",
+    url: "https://github.com/NewOwner/Tool",
+    latest_release_tag: "v1.1.0",
+    latest_release_published_at: "2026-12-09T10:00:00Z",
+    latest_release_url: "https://github.com/NewOwner/Tool/releases/tag/v1.1.0",
+    release_lookup_status: "found",
+  };
+
+  const reconciled = reconcileLiveCheckResults({
+    savedItems: [savedBeforeRename],
+    savedTools: [],
+    savedProjectUpdates: [],
+    entries: [{
+      requested: "https://github.com/OldOwner/Tool",
+      canonicalUrl: "https://github.com/NewOwner/Tool",
+      item: liveRenamed,
+    }],
+  });
+
+  assert.equal(reconciled.checked, 1);
+  assert.equal(reconciled.alertsAdded, 1);
+  assert.equal(reconciled.savedItems.length, 1);
+  assert.equal(reconciled.savedItems[0].url, "https://github.com/NewOwner/Tool");
+  assert.equal(reconciled.savedProjectUpdates[0].message, "Published a new release: v1.1.0.");
 });

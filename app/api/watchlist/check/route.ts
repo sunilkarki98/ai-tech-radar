@@ -26,9 +26,10 @@ import {
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 500;
-const MAX_BATCH_TARGETS = 20;
+export const MAX_BATCH_TARGETS = 20;
 const CHECK_CONCURRENCY = 4;
 const MAX_BODY_BYTES = 512 * 1024;
+const MAX_JSON_BYTES = 512 * 1024;
 const REQUEST_TIMEOUT_MS = 6000;
 
 export const runtime = "nodejs";
@@ -46,23 +47,46 @@ export interface WatchlistCheckEntryResult {
 const checkCache = new BoundedTtlCache<WatchlistCheckEntryResult>(MAX_CACHE_ENTRIES, CACHE_TTL_MS);
 const rateLimiter = new SlidingWindowRateLimiter(30, 60_000);
 
+function firstHeaderIp(value: string | null): string | null {
+  if (!value) return null;
+  const first = value.split(",")[0]?.trim();
+  return first || null;
+}
+
 function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
+  return (
+    firstHeaderIp(request.headers.get("x-vercel-forwarded-for")) ??
+    firstHeaderIp(request.headers.get("cf-connecting-ip")) ??
+    request.headers.get("x-real-ip")?.trim() ??
+    firstHeaderIp(request.headers.get("x-forwarded-for")) ??
+    "unknown"
+  );
 }
 
 function isAllowedOrigin(request: Request): boolean {
+  const secFetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
+  if (secFetchSite === "cross-site") return false;
+
+  const expectedOrigin = new URL(request.url).origin;
   const originHeader = request.headers.get("origin");
-  if (!originHeader) return true;
-  try {
-    return new URL(originHeader).origin === new URL(request.url).origin;
-  } catch {
-    return false;
+  if (originHeader) {
+    try {
+      return new URL(originHeader).origin === expectedOrigin;
+    } catch {
+      return false;
+    }
   }
+
+  const refererHeader = request.headers.get("referer");
+  if (refererHeader) {
+    try {
+      return new URL(refererHeader).origin === expectedOrigin;
+    } catch {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 async function mapBounded<T, R>(
@@ -179,7 +203,7 @@ async function safeFetch(url: string, init: RequestInit = {}): Promise<Response>
   throw new Error("Too many redirects while checking URL.");
 }
 
-async function readBoundedText(response: Response): Promise<string> {
+async function readBoundedText(response: Response, maxBytes = MAX_BODY_BYTES): Promise<string> {
   if (!response.body) return "";
   const reader = response.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -190,8 +214,8 @@ async function readBoundedText(response: Response): Promise<string> {
     if (done) break;
     if (value) {
       total += value.byteLength;
-      if (total > MAX_BODY_BYTES) {
-        chunks.push(value.subarray(0, value.byteLength - (total - MAX_BODY_BYTES)));
+      if (total > maxBytes) {
+        chunks.push(value.subarray(0, value.byteLength - (total - maxBytes)));
         await reader.cancel();
         break;
       }
@@ -200,6 +224,11 @@ async function readBoundedText(response: Response): Promise<string> {
   }
 
   return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
+async function readBoundedJson<T>(response: Response): Promise<T> {
+  const raw = await readBoundedText(response, MAX_JSON_BYTES);
+  return JSON.parse(raw) as T;
 }
 
 function githubHeaders(): Record<string, string> {
@@ -313,13 +342,13 @@ async function checkGithubTarget(
     };
   }
 
-  const repoData = (await repoResponse.json()) as GithubRepoPayload;
+  const repoData = await readBoundedJson<GithubRepoPayload>(repoResponse);
   let releaseData: GithubReleasePayload | null = null;
 
   try {
     const releaseResponse = await safeFetch(releaseUrl, { headers });
     if (releaseResponse.ok) {
-      releaseData = (await releaseResponse.json()) as GithubReleasePayload;
+      releaseData = await readBoundedJson<GithubReleasePayload>(releaseResponse);
     } else {
       await releaseResponse.body?.cancel().catch(() => undefined);
     }
@@ -371,7 +400,7 @@ async function checkHuggingFaceSpaceTarget(
     };
   }
 
-  const data = (await response.json()) as HuggingFaceSpaceApiPayload;
+  const data = await readBoundedJson<HuggingFaceSpaceApiPayload>(response);
   const now = new Date().toISOString();
   const updatedAt = data.lastModified ?? data.createdAt ?? now;
   const tool: DiscoveredTool = {

@@ -188,7 +188,7 @@ export function RadarDashboard({
     if (!urlHydratedRef.current) return;
     const params = new URLSearchParams();
     if (audience !== "all") params.set("audience", audience);
-    if (personalView !== "discover") params.set("view", personalView);
+    if (!isWatchlistRoute && personalView !== "discover") params.set("view", personalView);
     if (layout !== "card") params.set("layout", layout);
     if (query.trim()) params.set("q", query.trim());
     if (category !== "all") params.set("source", category);
@@ -392,35 +392,69 @@ export function RadarDashboard({
     const targetUrls = [
       ...profile.savedItems.map((item) => item.url),
       ...profile.savedTools.map((tool) => tool.url),
-    ].slice(0, 20);
+    ];
     if (targetUrls.length === 0) return;
 
     setWatchlistError(null);
     setIsCheckingWatchlist(true);
     try {
-      const response = await fetch("/api/watchlist/check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targets: targetUrls }),
-      });
-      const payload = (await response.json()) as {
+      const validResults: Array<{
+        requested?: string;
+        canonicalUrl?: string;
+        ok: boolean;
+        item?: RadarItem;
+        tool?: DiscoveredTool;
         error?: string;
-        results?: Array<{
-          ok: boolean;
-          item?: RadarItem;
-          tool?: DiscoveredTool;
-        }>;
-      };
-      if (!response.ok || !Array.isArray(payload.results)) {
-        setWatchlistError(payload.error ?? "Live update check failed.");
-        return;
+      }> = [];
+      const failedTargets: string[] = [];
+
+      for (let index = 0; index < targetUrls.length; index += 20) {
+        const chunk = targetUrls.slice(index, index + 20);
+        const response = await fetch("/api/watchlist/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targets: chunk }),
+        });
+        const payload = (await response.json()) as {
+          error?: string;
+          results?: Array<{
+            requested?: string;
+            canonicalUrl?: string;
+            ok: boolean;
+            item?: RadarItem;
+            tool?: DiscoveredTool;
+            error?: string;
+          }>;
+        };
+        if (!response.ok || !Array.isArray(payload.results)) {
+          setWatchlistError(payload.error ?? "Live update check failed.");
+          return;
+        }
+        for (const entry of payload.results) {
+          if (entry.ok && (entry.item || entry.tool)) {
+            validResults.push(entry);
+          } else {
+            failedTargets.push(
+              entry.requested
+                ? `${entry.requested}${entry.error ? ` (${entry.error})` : ""}`
+                : entry.error ?? "Unknown error",
+            );
+          }
+        }
       }
-      const valid = payload.results.filter((entry) => entry.ok && (entry.item || entry.tool));
-      const summary = applyLiveCheckResults(valid);
+
+      const summary = applyLiveCheckResults(validResults);
+      if (failedTargets.length > 0) {
+        const preview = failedTargets.slice(0, 2).join("; ");
+        const suffix = failedTargets.length > 2 ? `; +${failedTargets.length - 2} more` : "";
+        setWatchlistError(
+          `${failedTargets.length} watched item${failedTargets.length === 1 ? "" : "s"} failed to refresh: ${preview}${suffix}.`,
+        );
+      }
       setLiveStatus(
         summary.alertsAdded > 0
           ? `Checked ${summary.checked} watched items — ${summary.alertsAdded} new update${summary.alertsAdded === 1 ? "" : "s"} found.`
-          : `Checked ${summary.checked} watched item${summary.checked === 1 ? "" : "s"} — everything is up to date.`,
+          : `Checked ${summary.checked} watched item${summary.checked === 1 ? "" : "s"}${failedTargets.length > 0 ? ` (${failedTargets.length} failed)` : " — everything is up to date"}.`,
       );
     } catch {
       setWatchlistError("Network error while checking watched items.");
@@ -567,8 +601,33 @@ export function RadarDashboard({
         }
         return sortValue(b, sort, audience) - sortValue(a, sort, audience);
       });
-    return normalizedQuery ? sortedItems : collapsePossibleDuplicates(sortedItems);
-  }, [audienceItems, audience, category, agentType, query, sort, trendByUrl]);
+    return normalizedQuery || personalView === "saved"
+      ? sortedItems
+      : collapsePossibleDuplicates(sortedItems);
+  }, [audienceItems, audience, category, agentType, query, sort, trendByUrl, personalView]);
+
+  const filteredSavedTools = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    const list = normalizedQuery
+      ? profile.savedTools.filter((tool) => {
+          const text = [
+            tool.name,
+            tool.description,
+            tool.url,
+            ...tool.categories,
+            tool.signals?.latest_update,
+            ...(tool.signals?.topics ?? []),
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return text.includes(normalizedQuery);
+        })
+      : profile.savedTools;
+    return sort === "name"
+      ? [...list].sort((a, b) => a.name.localeCompare(b.name))
+      : list;
+  }, [profile.savedTools, query, sort]);
 
   const projectItems = filteredItems;
 
@@ -815,8 +874,8 @@ export function RadarDashboard({
           <section
             className="workspace-section"
             id="discoveries"
-            role="tabpanel"
-            aria-labelledby={`tab-${personalView}`}
+            role={isWatchlistRoute ? undefined : "tabpanel"}
+            aria-labelledby={isWatchlistRoute ? undefined : `tab-${personalView}`}
           >
             {personalView === "new" && profile.newItems.length > 0 && (
               <div className="new-items-review-bar">
@@ -1104,17 +1163,17 @@ export function RadarDashboard({
                   )}
                 </div>
 
-                {watchlistCategory !== "repositories" && profile.savedTools.length > 0 && (
+                {watchlistCategory !== "repositories" && filteredSavedTools.length > 0 && (
                   <div className="watchlist-saved-tools">
                     <div className="discovery-group-heading">
                       <span className="group-dot" aria-hidden="true" />
                       <h3>Watched Live Apps &amp; Changelogs</h3>
                       <span className="group-count">
-                        {profile.savedTools.length} {profile.savedTools.length === 1 ? "app" : "apps"}
+                        {filteredSavedTools.length} {filteredSavedTools.length === 1 ? "app" : "apps"}
                       </span>
                     </div>
                     <div className="watchlist-tools-strip">
-                      {profile.savedTools.map((tool) => {
+                      {filteredSavedTools.map((tool) => {
                         const isCustomTracked =
                           tool.verification?.method === "watchlist_live_check";
                         return (
@@ -1163,6 +1222,9 @@ export function RadarDashboard({
                   </div>
                 )}
 
+                {isReady && watchlistCategory !== "repositories" && profile.savedTools.length > 0 && filteredSavedTools.length === 0 && query.trim() && (
+                  <p className="watchlist-category-empty">No watched apps match &ldquo;{query.trim()}&rdquo;.</p>
+                )}
                 {isReady && watchlistCategory === "repositories" && profile.savedItems.length === 0 && profile.savedTools.length > 0 && (
                   <p className="watchlist-category-empty">No repositories tracked yet. Search above to add one.</p>
                 )}
@@ -1205,9 +1267,8 @@ export function RadarDashboard({
               </div>
             )}
 
-            {showSavedRepositories &&
-              !(personalView === "for-you" && effectiveInterests.length === 0) &&
-              !(personalView === "saved" && profile.savedItems.length === 0) && (
+            {!(personalView === "for-you" && effectiveInterests.length === 0) &&
+              !(personalView === "saved" && profile.savedItems.length === 0 && profile.savedTools.length === 0) && (
                 <DashboardControls
                   query={query}
                   onQueryChange={(value) => {
@@ -1224,8 +1285,16 @@ export function RadarDashboard({
                   audience={audience}
                   audienceLabel={selectedAudience.label}
                   audienceDescription={selectedAudience.description}
-                  visibleCount={visibleItems.length}
-                  filteredCount={projectItems.length}
+                  visibleCount={
+                    personalView === "saved" && watchlistCategory !== "repositories"
+                      ? visibleItems.length + filteredSavedTools.length
+                      : visibleItems.length
+                  }
+                  filteredCount={
+                    personalView === "saved" && watchlistCategory !== "repositories"
+                      ? projectItems.length + filteredSavedTools.length
+                      : projectItems.length
+                  }
                   category={category}
                   activeCategoryLabel={activeCategoryLabel}
                   hasActiveFilters={hasActiveFilters}

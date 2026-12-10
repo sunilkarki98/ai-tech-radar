@@ -16,17 +16,13 @@ import { RADAR_INTERESTS, ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matches
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
+import { buildCatalogEntities, formatCompactTokens, type CatalogEntity } from "@/lib/entities";
 import {
   matchesHeroRadarAudience,
   matchesHeroToolAudience,
   type HeroAudienceFilter,
 } from "@/lib/radar-categories";
-import { canonicalGithubUrl } from "@/lib/trends";
 import type {
-  DiscoveredTool,
-  ModelTrendRecord,
-  OpenRouterTrendsReport,
-  OpenRouterUsageRow,
   RadarItem,
   RadarReport,
   ToolDiscoveryReport,
@@ -43,26 +39,7 @@ const EXPLORE_VIEWS: { id: ExploreView; label: string }[] = [
   { id: "new", label: "New" },
 ];
 
-interface ExploreEntry {
-  id: string;
-  title: string;
-  description: string;
-  kinds: Exclude<ExploreType, "all">[];
-  category: string;
-  sourceHref: string;
-  repoSourceHref?: string;
-  updatedAt: string;
-  stars?: number;
-  likes?: number;
-  points?: number;
-  downloads?: number;
-  tokens?: string;
-  growthPercent?: number;
-  tags?: string[];
-  modelSource?: "openrouter" | "huggingface";
-  tool?: DiscoveredTool;
-  radarItem?: RadarItem;
-}
+type ExploreEntry = CatalogEntity;
 
 const EXPLORE_TYPES: { id: ExploreType; label: string }[] = [
   { id: "all", label: "Everything" },
@@ -131,176 +108,6 @@ function matchesModelInterests(entry: ExploreEntry, interests: RadarInterestId[]
   return RADAR_INTERESTS
     .filter((interest) => interests.includes(interest.id))
     .some((interest) => interest.keywords.some((keyword) => searchable.includes(keyword)));
-}
-
-function formatCompactTokens(value: string): string {
-  try {
-    return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(BigInt(value));
-  } catch {
-    return value;
-  }
-}
-
-function openRouterModelEntry(row: OpenRouterUsageRow, updatedAt: string): ExploreEntry {
-  const provider = row.id.includes("/") ? row.id.split("/")[0] : "openrouter";
-  return {
-    id: `model:or:${row.id}`,
-    title: row.name,
-    description: `API model by ${provider} routed on OpenRouter.`,
-    kinds: ["models"],
-    category: "OpenRouter model",
-    sourceHref: row.url,
-    updatedAt,
-    tokens: row.total_tokens,
-    growthPercent: row.growth_percent,
-    tags: ["openrouter", "llm", "api", provider],
-    modelSource: "openrouter",
-  };
-}
-
-function hfModelEntry(model: ModelTrendRecord): ExploreEntry {
-  const taskLabel = model.pipeline_tag ? model.pipeline_tag.replace(/[-_]+/g, " ") : "Open model";
-  const downloadsLabel = typeof model.downloads_30d === "number"
-    ? `${formatCompactCount(model.downloads_30d) ?? model.downloads_30d} downloads in the last 30 days.`
-    : "Model tracked on Hugging Face.";
-  return {
-    id: `model:hf:${model.url}`,
-    title: model.name,
-    description: model.description || `${taskLabel} model on Hugging Face · ${downloadsLabel}`,
-    kinds: ["models"],
-    category: taskLabel,
-    sourceHref: model.url,
-    updatedAt: model.latest_observed,
-    downloads: model.downloads_30d ?? undefined,
-    likes: model.likes ?? undefined,
-    tags: model.tags,
-    modelSource: "huggingface",
-  };
-}
-
-function isPaper(item: RadarItem) {
-  return item.url.includes("huggingface.co/papers/") || item.category.toLowerCase().includes("paper");
-}
-
-function compactUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return `${url.hostname.replace(/^www\./, "")}${url.pathname.replace(/\/$/, "")}`;
-  } catch {
-    return value;
-  }
-}
-
-function appEntry(tool: DiscoveredTool): ExploreEntry {
-  const sourceRepo = tool.source_urls?.find((url) => canonicalGithubUrl(url)) ?? undefined;
-  const updatedAt = tool.signals?.updated_at ?? tool.published_at ?? tool.repository_created_at ?? "";
-  return {
-    id: `app:${tool.url}`,
-    title: tool.name,
-    description: tool.description,
-    kinds: ["apps"],
-    category: tool.categories[0] ?? "AI app",
-    sourceHref: tool.url,
-    ...(sourceRepo ? { repoSourceHref: sourceRepo } : {}),
-    updatedAt,
-    stars: tool.signals?.stars,
-    likes: tool.signals?.likes,
-    points: tool.signals?.points,
-    tool,
-  };
-}
-
-function projectEntry(item: RadarItem): ExploreEntry {
-  return {
-    id: `repo:${item.url}`,
-    title: item.title,
-    description: item.description || item.readme_summary || "Open the original source for details.",
-    kinds: ["repos"],
-    category: item.category,
-    sourceHref: item.url,
-    updatedAt: item.pushed_at ?? item.latest_release_published_at ?? item.updated ?? "",
-    stars: item.stars,
-    likes: item.likes,
-    points: item.points,
-    radarItem: item,
-  };
-}
-
-function parseIsoMs(value?: string | null): number {
-  if (!value) return 0;
-  const ms = Date.parse(value);
-  return Number.isFinite(ms) ? ms : 0;
-}
-
-function mergeExploreEntries(
-  tools: DiscoveredTool[],
-  items: RadarItem[],
-  modelTrends: ModelTrendRecord[] = [],
-  openRouterTrends?: OpenRouterTrendsReport | null,
-): ExploreEntry[] {
-  const entries = new Map<string, ExploreEntry>();
-  const appsByGithubRepo = new Map<string, ExploreEntry[]>();
-
-  for (const tool of tools) {
-    const entry = appEntry(tool);
-    entries.set(compactUrl(tool.url), entry);
-    const githubIdentity = tool.source_urls?.map(canonicalGithubUrl).find(Boolean);
-    if (githubIdentity) {
-      const existing = appsByGithubRepo.get(githubIdentity) ?? [];
-      existing.push(entry);
-      appsByGithubRepo.set(githubIdentity, existing);
-    }
-  }
-
-  for (const item of items) {
-    if (isPaper(item) || !canonicalGithubUrl(item.url)) continue;
-    const entry = projectEntry(item);
-    const identity = canonicalGithubUrl(item.url)!;
-    const matchingApps = appsByGithubRepo.get(identity);
-    if (matchingApps && matchingApps.length > 0) {
-      for (const existing of matchingApps) {
-        existing.kinds = ["apps", "repos"];
-        existing.repoSourceHref = entry.sourceHref;
-        existing.radarItem = item;
-        existing.stars ??= entry.stars;
-        existing.updatedAt = [existing.updatedAt, entry.updatedAt]
-          .filter(Boolean)
-          .sort((a, b) => parseIsoMs(b) - parseIsoMs(a))[0] ?? "";
-      }
-      continue;
-    }
-    entries.set(identity, entry);
-  }
-
-  const seenOpenRouterIds = new Set<string>();
-  for (const period of ["day", "week", "month"] as const) {
-    const periodData = openRouterTrends?.models?.[period];
-    if (!periodData?.rows?.length) continue;
-    const updatedAt = periodData.as_of ?? periodData.end_date ?? openRouterTrends?.as_of ?? openRouterTrends?.generated_at ?? "";
-    for (const row of periodData.rows) {
-      if (!row?.id || seenOpenRouterIds.has(row.id)) continue;
-      seenOpenRouterIds.add(row.id);
-      const entry = openRouterModelEntry(row, updatedAt);
-      entries.set(entry.id, entry);
-    }
-  }
-
-  for (const model of modelTrends) {
-    if (!model?.url || !model?.name) continue;
-    const entry = hfModelEntry(model);
-    if (!entries.has(entry.id)) {
-      entries.set(entry.id, entry);
-    }
-  }
-
-  return [...entries.values()].sort((a, b) => {
-    const timeDiff = parseIsoMs(b.updatedAt) - parseIsoMs(a.updatedAt);
-    if (timeDiff !== 0) return timeDiff;
-    if (a.kinds.includes("models") && b.kinds.includes("models")) {
-      return (b.downloads ?? b.growthPercent ?? 0) - (a.downloads ?? a.growthPercent ?? 0);
-    }
-    return 0;
-  });
 }
 
 export function ExplorePageView({
@@ -374,12 +181,12 @@ export function ExplorePageView({
 
   const allEntries = useMemo(
     () =>
-      mergeExploreEntries(
-        toolsReport?.items ?? [],
-        radarReport?.items ?? [],
-        radarReport?.trends?.model_trends?.models ?? [],
-        radarReport?.trends?.openrouter_trends,
-      ),
+      buildCatalogEntities({
+        tools: toolsReport?.items ?? [],
+        items: radarReport?.items ?? [],
+        modelTrends: radarReport?.trends?.model_trends?.models ?? [],
+        openRouterTrends: radarReport?.trends?.openrouter_trends,
+      }),
     [radarReport, toolsReport],
   );
   const effectiveInterests = useMemo<RadarInterestId[]>(() => {

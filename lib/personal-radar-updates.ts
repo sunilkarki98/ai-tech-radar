@@ -21,6 +21,179 @@ export function isSafeWebUrl(value: unknown): value is string {
   }
 }
 
+export function normalizeWatchlistUrl(value: string): string {
+  try {
+    const parsed = new URL(value.trim());
+    parsed.hash = "";
+    parsed.hostname = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    if (parsed.hostname === "github.com") {
+      parsed.pathname = parsed.pathname.replace(/\/+$/, "").replace(/\.git$/i, "").toLowerCase() || "/";
+    } else if (parsed.pathname !== "/") {
+      parsed.pathname = parsed.pathname.replace(/\/+$/, "") || "/";
+    }
+    return parsed.toString();
+  } catch {
+    return value.trim().replace(/\/+$/, "").toLowerCase();
+  }
+}
+
+function maxTimestampMs(values: Array<string | null | undefined>): number {
+  let latest = NaN;
+  for (const raw of values) {
+    if (!raw) continue;
+    const ms = Date.parse(raw);
+    if (Number.isFinite(ms) && (!Number.isFinite(latest) || ms > latest)) {
+      latest = ms;
+    }
+  }
+  return latest;
+}
+
+function radarItemFreshnessMs(item: RadarItem): number {
+  return maxTimestampMs([
+    item.latest_release_published_at,
+    item.pushed_at,
+    item.updated,
+  ]);
+}
+
+function discoveredToolFreshnessMs(tool: DiscoveredTool): number {
+  const signalMs = maxTimestampMs([tool.signals?.updated_at, tool.published_at]);
+  if (Number.isFinite(signalMs)) return signalMs;
+  return maxTimestampMs([tool.verification?.verified_at]);
+}
+
+/**
+ * Merges a catalog snapshot into a saved RadarItem without regressing newer live-checked telemetry.
+ */
+export function mergeSavedRadarItem(saved: RadarItem, catalogItem: RadarItem): RadarItem {
+  const savedMs = radarItemFreshnessMs(saved);
+  const catalogMs = radarItemFreshnessMs(catalogItem);
+  if (Number.isFinite(savedMs) && (!Number.isFinite(catalogMs) || savedMs > catalogMs)) {
+    return {
+      ...catalogItem,
+      ...saved,
+      ...(catalogItem.readme_summary && !saved.readme_summary ? { readme_summary: catalogItem.readme_summary } : {}),
+      ...(catalogItem.audience_evidence && !saved.audience_evidence ? { audience_evidence: catalogItem.audience_evidence } : {}),
+      ...(catalogItem.categories && !saved.categories ? { categories: catalogItem.categories } : {}),
+    };
+  }
+  return catalogItem;
+}
+
+/**
+ * Merges a catalog tool snapshot into a saved DiscoveredTool without regressing newer live telemetry.
+ */
+export function mergeSavedDiscoveredTool(
+  saved: DiscoveredTool,
+  catalogTool: DiscoveredTool,
+): DiscoveredTool {
+  const savedMs = discoveredToolFreshnessMs(saved);
+  const catalogMs = discoveredToolFreshnessMs(catalogTool);
+  if (Number.isFinite(savedMs) && (!Number.isFinite(catalogMs) || savedMs > catalogMs)) {
+    return {
+      ...saved,
+      ...(catalogTool.icon_url && !saved.icon_url ? { icon_url: catalogTool.icon_url } : {}),
+    };
+  }
+  return {
+    ...catalogTool,
+    ...(saved.icon_url && !catalogTool.icon_url ? { icon_url: saved.icon_url } : {}),
+  };
+}
+
+export interface LiveCheckEntryInput {
+  requested?: string;
+  canonicalUrl?: string;
+  item?: RadarItem;
+  tool?: DiscoveredTool;
+}
+
+export function reconcileLiveCheckResults(options: {
+  savedItems: RadarItem[];
+  savedTools: DiscoveredTool[];
+  savedProjectUpdates: SavedProjectUpdate[];
+  entries: LiveCheckEntryInput[];
+  addNew?: boolean;
+}): {
+  savedItems: RadarItem[];
+  savedTools: DiscoveredTool[];
+  savedProjectUpdates: SavedProjectUpdate[];
+  checked: number;
+  alertsAdded: number;
+} {
+  const updatesMap = new Map(options.savedProjectUpdates.map((u) => [u.id, u]));
+  const itemsByNorm = new Map<string, RadarItem>(
+    options.savedItems.map((item) => [normalizeWatchlistUrl(item.url), item]),
+  );
+  const toolsByNorm = new Map<string, DiscoveredTool>(
+    options.savedTools.map((tool) => [normalizeWatchlistUrl(tool.url), tool]),
+  );
+
+  let checked = 0;
+  let alertsAdded = 0;
+
+  for (const entry of options.entries) {
+    const candidateKeys = [entry.requested, entry.canonicalUrl]
+      .filter((value): value is string => Boolean(value))
+      .map(normalizeWatchlistUrl);
+
+    if (entry.item && isRadarItem(entry.item)) {
+      checked += 1;
+      const itemNorm = normalizeWatchlistUrl(entry.item.url);
+      const matchedKey = [itemNorm, ...candidateKeys].find((key) => itemsByNorm.has(key));
+      const existing = matchedKey ? itemsByNorm.get(matchedKey) : undefined;
+      if (existing) {
+        const normalizedExisting: RadarItem = existing.url === entry.item.url
+          ? existing
+          : { ...existing, url: entry.item.url };
+        for (const update of detectSavedProjectUpdates(normalizedExisting, entry.item)) {
+          if (!updatesMap.has(update.id)) {
+            updatesMap.set(update.id, update);
+            alertsAdded += 1;
+          }
+        }
+        if (matchedKey && matchedKey !== itemNorm) itemsByNorm.delete(matchedKey);
+        itemsByNorm.set(itemNorm, mergeSavedRadarItem(normalizedExisting, entry.item));
+      } else if (options.addNew) {
+        itemsByNorm.set(itemNorm, entry.item);
+      }
+    }
+
+    if (entry.tool) {
+      checked += 1;
+      const toolNorm = normalizeWatchlistUrl(entry.tool.url);
+      const matchedKey = [toolNorm, ...candidateKeys].find((key) => toolsByNorm.has(key));
+      const existing = matchedKey ? toolsByNorm.get(matchedKey) : undefined;
+      if (existing) {
+        const normalizedExisting: DiscoveredTool = existing.url === entry.tool.url
+          ? existing
+          : { ...existing, url: entry.tool.url };
+        for (const update of detectSavedToolUpdates(normalizedExisting, entry.tool)) {
+          if (!updatesMap.has(update.id)) {
+            updatesMap.set(update.id, update);
+            alertsAdded += 1;
+          }
+        }
+        if (matchedKey && matchedKey !== toolNorm) toolsByNorm.delete(matchedKey);
+        toolsByNorm.set(toolNorm, mergeSavedDiscoveredTool(normalizedExisting, entry.tool));
+      } else if (options.addNew) {
+        toolsByNorm.set(toolNorm, entry.tool);
+      }
+    }
+  }
+
+  return {
+    savedItems: [...itemsByNorm.values()],
+    savedTools: [...toolsByNorm.values()],
+    savedProjectUpdates: [...updatesMap.values()]
+      .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+      .slice(0, 100),
+    checked,
+    alertsAdded,
+  };
+}
+
 function isRadarItem(value: unknown): value is RadarItem {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;

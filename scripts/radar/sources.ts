@@ -321,7 +321,7 @@ export function newAiRepos(ctx: SourceContext = {}): Promise<RadarCollectorItem[
   const now = ctx.now ?? new Date();
   const since = isoDateDaysAgo(now, 30);
   const fetchRepos = ctx.githubReposFn ?? githubRepos;
-  return fetchRepos(`topic:ai created:>=${since} stars:>5`, "New AI projects", "stars", 8, true, ctx);
+  return fetchRepos(`topic:ai created:>=${since} stars:>5`, "New AI projects", "stars", 12, true, ctx);
 }
 
 export function establishedAiRepos(ctx: SourceContext = {}): Promise<RadarCollectorItem[]> {
@@ -329,7 +329,7 @@ export function establishedAiRepos(ctx: SourceContext = {}): Promise<RadarCollec
     ["topic:ai stars:>1000", "topic:llm stars:>1000"],
     "Established AI projects",
     "stars",
-    8,
+    12,
     ctx,
   );
 }
@@ -342,7 +342,7 @@ export function emergingAiRepos(ctx: SourceContext = {}): Promise<RadarCollector
     `topic:ai pushed:>=${since} stars:1..500`,
     "Emerging AI projects (1–500 stars)",
     "updated",
-    8,
+    12,
     true,
     ctx,
   );
@@ -355,7 +355,7 @@ export function recentlyActiveAiRepos(ctx: SourceContext = {}): Promise<RadarCol
     [`topic:ai pushed:>=${since} stars:>20`, `topic:llm pushed:>=${since} stars:>20`],
     "Recently active projects",
     "updated",
-    8,
+    12,
     ctx,
   );
 }
@@ -364,7 +364,41 @@ export function recentlyActiveWatchlist(ctx: SourceContext = {}): Promise<RadarC
   const now = ctx.now ?? new Date();
   const since = isoDateDaysAgo(now, 7);
   const fetchRepos = ctx.githubReposFn ?? githubRepos;
-  return fetchRepos(`topic:ai pushed:>=${since} stars:>50`, "Recently active watchlist", "stars", 8, true, ctx);
+  return fetchRepos(`topic:ai pushed:>=${since} stars:>50`, "Recently active watchlist", "stars", 12, true, ctx);
+}
+
+export function localAiAndRagRepos(ctx: SourceContext = {}): Promise<RadarCollectorItem[]> {
+  const now = ctx.now ?? new Date();
+  const since = isoDateDaysAgo(now, 90);
+  return collectMultiQueryRepos(
+    [
+      `topic:llama-cpp pushed:>=${since} stars:>25`,
+      `topic:ollama pushed:>=${since} stars:>25`,
+      `topic:local-llm pushed:>=${since} stars:>15`,
+      `topic:rag pushed:>=${since} stars:>50`,
+    ],
+    "Local AI & RAG",
+    "stars",
+    12,
+    ctx,
+  );
+}
+
+export function creatorAndMediaRepos(ctx: SourceContext = {}): Promise<RadarCollectorItem[]> {
+  const now = ctx.now ?? new Date();
+  const since = isoDateDaysAgo(now, 90);
+  return collectMultiQueryRepos(
+    [
+      `topic:comfyui pushed:>=${since} stars:>25`,
+      `topic:text-to-speech pushed:>=${since} stars:>25`,
+      `topic:video-generation pushed:>=${since} stars:>25`,
+      `topic:image-generation pushed:>=${since} stars:>25`,
+    ],
+    "Generative media & audio",
+    "stars",
+    12,
+    ctx,
+  );
 }
 
 const HACKER_NEWS_SEARCHES: ReadonlyArray<{ tags: string; query: string }> = [
@@ -639,7 +673,20 @@ export async function huggingfacePapers(ctx: SourceContext = {}): Promise<RadarC
     .slice(0, 12);
 }
 
-export async function agentEcosystem(ctx: SourceContext = {}): Promise<RadarCollectorItem[]> {
+export const MAX_AGENT_ECOSYSTEM_ITEMS = 60;
+
+function compareAgentItems(a: RadarCollectorItem, b: RadarCollectorItem): number {
+  const starDiff = (b.stars ?? 0) - (a.stars ?? 0);
+  if (starDiff !== 0) return starDiff;
+  const scoreDiff = (b.score ?? -1) - (a.score ?? -1);
+  if (scoreDiff !== 0) return scoreDiff;
+  return String(b.updated ?? "").localeCompare(String(a.updated ?? ""));
+}
+
+export async function agentEcosystem(
+  ctx: SourceContext = {},
+  limit: number = MAX_AGENT_ECOSYSTEM_ITEMS,
+): Promise<RadarCollectorItem[]> {
   const fetchRepos = ctx.githubReposFn ?? githubRepos;
   const byUrl = new Map<string, RadarCollectorItem>();
 
@@ -662,13 +709,34 @@ export async function agentEcosystem(ctx: SourceContext = {}): Promise<RadarColl
     }
   }
 
-  return [...byUrl.values()].sort((a, b) => {
-    const starDiff = (b.stars ?? 0) - (a.stars ?? 0);
-    if (starDiff !== 0) return starDiff;
-    const scoreDiff = (b.score ?? -1) - (a.score ?? -1);
-    if (scoreDiff !== 0) return scoreDiff;
-    return String(b.updated ?? "").localeCompare(String(a.updated ?? ""));
-  });
+  // Round-robin select across agent lanes so every subcategory is represented without flooding the catalog.
+  const buckets = new Map<string, RadarCollectorItem[]>();
+  for (const lane of AGENT_CATEGORIES) buckets.set(lane, []);
+  for (const item of [...byUrl.values()].sort(compareAgentItems)) {
+    const primary = item.agent_type ?? AGENT_CATEGORIES[0];
+    const bucket = buckets.get(primary) ?? [];
+    bucket.push(item);
+    buckets.set(primary, bucket);
+  }
+
+  const selected: RadarCollectorItem[] = [];
+  const cursors = new Map<string, number>();
+  while (selected.length < limit) {
+    let addedInPass = false;
+    for (const lane of AGENT_CATEGORIES) {
+      const bucket = buckets.get(lane) ?? [];
+      const idx = cursors.get(lane) ?? 0;
+      if (idx < bucket.length) {
+        selected.push(bucket[idx]);
+        cursors.set(lane, idx + 1);
+        addedInPass = true;
+        if (selected.length >= limit) break;
+      }
+    }
+    if (!addedInPass) break;
+  }
+
+  return selected.sort(compareAgentItems);
 }
 
 export const SOURCES: SourceDefinition[] = [
@@ -677,6 +745,8 @@ export const SOURCES: SourceDefinition[] = [
   { heading: "Established AI projects (1,000+ stars)", collect: establishedAiRepos },
   { heading: "Recently active AI projects (updated in the last 30 days)", collect: recentlyActiveAiRepos },
   { heading: "Recently active watchlist (pushed in the last 7 days)", collect: recentlyActiveWatchlist },
+  { heading: "Local AI & RAG (self-hosted models and retrieval)", collect: localAiAndRagRepos },
+  { heading: "Generative media & audio (open-source creative tools)", collect: creatorAndMediaRepos },
   { heading: "Hacker News discussions (last 7 days)", collect: hackerNews },
   { heading: "Hugging Face AI papers (daily research)", collect: huggingfacePapers },
   { heading: "AI agent ecosystem — skills, frameworks, tools and infrastructure", collect: agentEcosystem },

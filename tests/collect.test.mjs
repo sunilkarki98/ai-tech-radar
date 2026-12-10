@@ -19,6 +19,7 @@ import {
 import {
   SOURCES,
   agentEcosystem,
+  creatorAndMediaRepos,
   emergingAiRepos,
   establishedAiRepos,
   githubLatestRelease,
@@ -26,6 +27,7 @@ import {
   hackerNews,
   huggingfacePapers,
   huggingfaceSpaces,
+  localAiAndRagRepos,
 } from "../scripts/radar/sources.ts";
 
 const NOW = new Date("2026-12-01T12:00:00Z");
@@ -742,4 +744,59 @@ test("buildDigestMarkdown produces a concise Top-5 breakout brief with demos, pa
   assert.ok(digest.includes("demo/voice-studio"));
   assert.ok(digest.includes("Paper: Diff4Diff"));
   assert.ok(digest.includes("Show HN: Local MCP"));
+});
+
+test("agentEcosystem balances across lanes with a bounded cap and non-agent repo lanes run cleanly", async () => {
+  const mk = (prefix, idx, desc, stars) => ({
+    title: `owner/${prefix}-${idx}`,
+    url: `https://github.com/owner/${prefix}-${idx}`,
+    category: "AI agent ecosystem",
+    description: desc,
+    score: 20,
+    updated: "2026-12-01",
+    stars,
+    topics: [],
+  });
+
+  const manyFrameworks = Array.from({ length: 10 }, (_, idx) =>
+    mk("fw", idx, "A framework for orchestrating autonomous agents.", 500 - idx),
+  );
+  const skills = Array.from({ length: 4 }, (_, idx) =>
+    mk("skill", idx, "Reusable skills for AI agents.", 100 - idx),
+  );
+  const capped = await agentEcosystem(
+    {
+      githubReposFn: async (query) => (query === "topic:ai-agents" ? [...manyFrameworks, ...skills] : []),
+    },
+    6,
+  );
+  assert.equal(capped.length, 6);
+  const frameworkCount = capped.filter((item) => item.agent_type === "Agent frameworks").length;
+  const skillCount = capped.filter((item) => item.agent_type === "Agent skills").length;
+  assert.equal(frameworkCount, 3);
+  assert.equal(skillCount, 3);
+
+  const localQueries = [];
+  await localAiAndRagRepos({
+    now: NOW,
+    githubReposFn: async (query) => {
+      localQueries.push(query);
+      return [];
+    },
+  });
+  assert.ok(localQueries.some((q) => q.includes("llama-cpp")));
+  assert.ok(localQueries.some((q) => q.includes("rag")));
+
+  const mediaQueries = [];
+  await creatorAndMediaRepos({
+    now: NOW,
+    githubReposFn: async (query) => {
+      mediaQueries.push(query);
+      return [];
+    },
+  });
+  assert.ok(mediaQueries.some((q) => q.includes("comfyui")));
+  assert.ok(mediaQueries.some((q) => q.includes("text-to-speech")));
+  assert.ok(SOURCES.some((s) => s.heading.includes("Local AI & RAG")));
+  assert.ok(SOURCES.some((s) => s.heading.includes("Generative media & audio")));
 });
