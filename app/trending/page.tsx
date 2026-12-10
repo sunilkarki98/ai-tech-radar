@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { TrendingPageView } from "@/components/trending/trending-page";
-import { getRadarReport } from "@/lib/radar";
+import { getRadarReport, slimRadarReportForClient } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { WorkspaceLoading } from "@/components/ui/workspace-loading";
-import type { RouteSearchParams } from "@/lib/route-search-params";
 
 export const revalidate = 300;
 
@@ -21,23 +20,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function TrendingPage({
-  searchParams,
-}: {
-  searchParams: Promise<RouteSearchParams>;
-}) {
-  const [radarReport, toolsReport, resolvedSearchParams] = await Promise.all([
+export default async function TrendingPage() {
+  const [radarReport, toolsReport] = await Promise.all([
     getRadarReport(),
     getToolsReport(),
-    searchParams,
   ]);
 
   return (
     <Suspense fallback={<WorkspaceLoading title="Trending in AI" status="Loading trend data…" activePage="trending" />}>
       <TrendingPageView
-        radarReport={radarReport}
+        radarReport={slimRadarReportForClient(radarReport, { includeFullTrends: true })}
         toolsReport={toolsReport}
-        initialSearchParams={resolvedSearchParams}
       />
     </Suspense>
   );

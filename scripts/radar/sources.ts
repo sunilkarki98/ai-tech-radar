@@ -558,6 +558,16 @@ export async function huggingfaceSpaces(ctx: SourceContext = {}): Promise<RadarC
     .slice(0, 12);
 }
 
+function safeHttpUrl(value: unknown): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function huggingfacePapers(ctx: SourceContext = {}): Promise<RadarCollectorItem[]> {
   const getJson = ctx.getJson ?? fetchJson;
   const data = await getJson<Array<{
@@ -597,12 +607,8 @@ export async function huggingfacePapers(ctx: SourceContext = {}): Promise<RadarC
     const publishedDt = parseDatetime(publishedRaw);
     const updated = publishedDt ? publishedDt.toISOString().slice(0, 10) : null;
     const summary = clean(entry.summary || paper.summary) || title;
-    const githubRepo = typeof paper.githubRepo === "string" && paper.githubRepo.startsWith("http")
-      ? paper.githubRepo
-      : null;
-    const projectPage = typeof paper.projectPage === "string" && paper.projectPage.startsWith("http")
-      ? paper.projectPage
-      : null;
+    const githubRepo = safeHttpUrl(paper.githubRepo);
+    const projectPage = safeHttpUrl(paper.projectPage);
 
     const metaParts = [`▲ ${upvotes.toLocaleString("en-US")} upvotes`, `${comments} comments`];
     if (updated) metaParts.push(`published ${updated}`);

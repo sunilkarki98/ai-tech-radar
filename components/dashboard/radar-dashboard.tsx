@@ -18,11 +18,9 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ProjectComparison } from "@/components/compare/project-comparison";
-import { CommunityPulse } from "@/components/dashboard/community-pulse";
 import { DiscoveryCard } from "@/components/discoveries/discovery-card";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { SiteHeader } from "@/components/layout/site-header";
-import { TrendingCarousel } from "@/components/ui/trending-carousel";
 import {
   ROLE_DEFAULT_INTERESTS,
   matchesRadarInterests,
@@ -31,16 +29,12 @@ import {
   type RadarInterestId,
 } from "@/hooks/use-personal-radar";
 import { getCategoryTone } from "@/lib/category-theme";
-import { isGeneralHnDiscussion, splitRadarFeed } from "@/lib/community-pulse";
+import { isGeneralHnDiscussion } from "@/lib/community-pulse";
 import { collapsePossibleDuplicates } from "@/lib/duplicate-review";
 import { formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
-import {
-  RISING_MAX_STARS,
-  mapReposToCarouselItems,
-  risingVelocityScore,
-  selectFrontPageHighlights,
-} from "@/lib/front-page";
+import { RISING_MAX_STARS, risingVelocityScore } from "@/lib/front-page";
 import { canonicalGithubUrl, getObservedGrowthPercent, getObservedStarChange } from "@/lib/trends";
+import { isSafeWebUrl } from "@/lib/personal-radar-updates";
 import { parseWatchlistTarget } from "@/lib/watchlist-checker";
 import {
   AGENT_CATEGORY,
@@ -88,7 +82,7 @@ import { getRouteSearchParam, type RouteSearchParams } from "@/lib/route-search-
 interface RadarDashboardProps {
   initialReport: RadarReport | null;
   initialToolsReport?: ToolDiscoveryReport | null;
-  initialSearchParams: RouteSearchParams;
+  initialSearchParams?: RouteSearchParams;
   isWatchlistRoute: boolean;
 }
 
@@ -107,7 +101,7 @@ function appUrlKey(value: string): string {
 export function RadarDashboard({
   initialReport,
   initialToolsReport = null,
-  initialSearchParams,
+  initialSearchParams = {},
   isWatchlistRoute,
 }: RadarDashboardProps) {
   const searchParams = initialSearchParams;
@@ -170,8 +164,28 @@ export function RadarDashboard({
   const [liveStatus, setLiveStatus] = useState("");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const compareSectionRef = useRef<HTMLDivElement | null>(null);
+  const urlHydratedRef = useRef(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlWatchlist = params.get("watchlist");
+    const urlQuery = params.get("q");
+    const urlSort = params.get("sort");
+    const urlLayout = params.get("layout");
+    const timer = window.setTimeout(() => {
+      if (isWatchlistRoute && (urlWatchlist === "repositories" || urlWatchlist === "apps")) {
+        setWatchlistCategory(urlWatchlist);
+      }
+      if (urlQuery) setQuery(urlQuery);
+      if (isSortOption(urlSort)) setSort(urlSort);
+      if (urlLayout === "list" || urlLayout === "card") setLayout(urlLayout);
+      urlHydratedRef.current = true;
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [isWatchlistRoute]);
+
+  useEffect(() => {
+    if (!urlHydratedRef.current) return;
     const params = new URLSearchParams();
     if (audience !== "all") params.set("audience", audience);
     if (personalView !== "discover") params.set("view", personalView);
@@ -556,16 +570,7 @@ export function RadarDashboard({
     return normalizedQuery ? sortedItems : collapsePossibleDuplicates(sortedItems);
   }, [audienceItems, audience, category, agentType, query, sort, trendByUrl]);
 
-  const { projectItems, discussionPulse } = useMemo(() => {
-    if (personalView !== "discover") {
-      return { projectItems: filteredItems, discussionPulse: [] as RadarItem[] };
-    }
-    const split = splitRadarFeed(filteredItems);
-    return {
-      projectItems: split.projectItems,
-      discussionPulse: category === "Hacker News discussions" ? split.discussionPulse : [],
-    };
-  }, [category, filteredItems, personalView]);
+  const projectItems = filteredItems;
 
   const visibleItems = useMemo(
     () => projectItems.slice(0, visibleLimit),
@@ -1133,7 +1138,11 @@ export function RadarDashboard({
                             </div>
                             <div className="watchlist-tool-actions">
                               <a
-                                href={tool.signals?.latest_update_url || tool.url}
+                                href={
+                                  isSafeWebUrl(tool.signals?.latest_update_url)
+                                    ? tool.signals.latest_update_url
+                                    : tool.url
+                                }
                                 target="_blank"
                                 rel="noreferrer"
                               >
@@ -1256,24 +1265,6 @@ export function RadarDashboard({
               </div>
             ) : (
               <>
-                {personalView === "discover" &&
-                  audience === "all" &&
-                  category === "all" &&
-                  agentType === "all" &&
-                  !query.trim() &&
-                  initialReport && (
-                    <TrendingCarousel
-                      compact
-                      variant="explore"
-                      kicker="New & trending"
-                      title="Rising open-source AI projects"
-                      subtitle="New, emerging, and breakout GitHub repositories showing active momentum."
-                      items={mapReposToCarouselItems(
-                        selectFrontPageHighlights(initialReport, null, 8).trendingRepos,
-                      )}
-                    />
-                  )}
-                {discussionPulse.length > 0 && <CommunityPulse items={discussionPulse} />}
                 <div className="discovery-groups">
                   {groupedItems.map(([groupName, groupItems]) => (
                     <section className="discovery-group" key={groupName} data-tone={getCategoryTone(groupName)}>

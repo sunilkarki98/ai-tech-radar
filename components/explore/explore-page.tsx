@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowBigUp, ArrowUpRight, BookOpen, Check, Clock3, Code2, GitCompareArrows, Heart, Search, SlidersHorizontal, Sparkles, Star } from "lucide-react";
+import { Activity, ArrowDownToLine, ArrowUpRight, Check, Code2, GitCompareArrows, Heart, Search, SlidersHorizontal, Sparkles, Star } from "lucide-react";
 import { CompareTray } from "@/components/dashboard/compare-tray";
 import { MAX_COMPARE_ITEMS } from "@/components/dashboard/dashboard-constants";
 import { InterestEditor } from "@/components/dashboard/interest-editor";
 import { ProjectComparison } from "@/components/compare/project-comparison";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
-import { ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
+import { RADAR_INTERESTS, ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
@@ -21,11 +22,19 @@ import {
   type HeroAudienceFilter,
 } from "@/lib/radar-categories";
 import { canonicalGithubUrl } from "@/lib/trends";
-import type { DiscoveredTool, RadarItem, RadarReport, ToolDiscoveryReport } from "@/types/radar";
+import type {
+  DiscoveredTool,
+  ModelTrendRecord,
+  OpenRouterTrendsReport,
+  OpenRouterUsageRow,
+  RadarItem,
+  RadarReport,
+  ToolDiscoveryReport,
+} from "@/types/radar";
 import { getRouteSearchParam, type RouteSearchParams } from "@/lib/route-search-params";
 import styles from "./explore-page.module.css";
 
-type ExploreType = "all" | "apps" | "repos" | "papers";
+type ExploreType = "all" | "apps" | "repos" | "models";
 type ExploreView = "discover" | "for-you" | "new";
 
 const EXPLORE_VIEWS: { id: ExploreView; label: string }[] = [
@@ -46,6 +55,11 @@ interface ExploreEntry {
   stars?: number;
   likes?: number;
   points?: number;
+  downloads?: number;
+  tokens?: string;
+  growthPercent?: number;
+  tags?: string[];
+  modelSource?: "openrouter" | "huggingface";
   tool?: DiscoveredTool;
   radarItem?: RadarItem;
 }
@@ -53,8 +67,8 @@ interface ExploreEntry {
 const EXPLORE_TYPES: { id: ExploreType; label: string }[] = [
   { id: "all", label: "Everything" },
   { id: "apps", label: "Apps" },
-  { id: "repos", label: "Repositories" },
-  { id: "papers", label: "Papers" },
+  { id: "repos", label: "Repos" },
+  { id: "models", label: "Models" },
 ];
 
 const EXPLORE_AUDIENCES: { id: HeroAudienceFilter; label: string }[] = [
@@ -76,12 +90,92 @@ function isExploreView(value: string | null): value is ExploreView {
   return value !== null && EXPLORE_VIEWS.some((entry) => entry.id === value);
 }
 
+function modelMatchesAudience(entry: ExploreEntry, audience: HeroAudienceFilter): boolean {
+  if (audience === "developers" || audience === "researchers") return true;
+  if (audience === "founders") return entry.modelSource === "openrouter" || /text-generation|multimodal|reasoning|chat/i.test(`${entry.category} ${(entry.tags ?? []).join(" ")}`);
+  if (audience === "creators" || audience === "designers") {
+    return /\b(image|video|audio|speech|3d|text-to-image|text-to-video|text-to-speech|multimodal|vision)\b/i.test(
+      `${entry.category} ${entry.description} ${(entry.tags ?? []).join(" ")}`,
+    );
+  }
+  if (audience === "hackers") {
+    return /\b(security|guard|shield|safety|red-team)\b/i.test(
+      `${entry.title} ${entry.description} ${(entry.tags ?? []).join(" ")}`,
+    );
+  }
+  return false;
+}
+
 function entryMatchesAudience(entry: ExploreEntry, audience: HeroAudienceFilter) {
   if (audience === "all") return true;
+  if (entry.kinds.includes("models")) {
+    return modelMatchesAudience(entry, audience);
+  }
   return Boolean(
     (entry.tool && matchesHeroToolAudience(entry.tool, audience)) ||
     (entry.radarItem && matchesHeroRadarAudience(entry.radarItem, audience)),
   );
+}
+
+function matchesModelInterests(entry: ExploreEntry, interests: RadarInterestId[]): boolean {
+  if (interests.length === 0) return true;
+  const searchable = [
+    entry.title,
+    entry.description,
+    entry.category,
+    entry.modelSource === "huggingface" ? "hugging face model llm" : "openrouter model llm",
+    ...(entry.tags ?? []),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return RADAR_INTERESTS
+    .filter((interest) => interests.includes(interest.id))
+    .some((interest) => interest.keywords.some((keyword) => searchable.includes(keyword)));
+}
+
+function formatCompactTokens(value: string): string {
+  try {
+    return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(BigInt(value));
+  } catch {
+    return value;
+  }
+}
+
+function openRouterModelEntry(row: OpenRouterUsageRow, updatedAt: string): ExploreEntry {
+  const provider = row.id.includes("/") ? row.id.split("/")[0] : "openrouter";
+  return {
+    id: `model:or:${row.id}`,
+    title: row.name,
+    description: `API model by ${provider} routed on OpenRouter.`,
+    kinds: ["models"],
+    category: "OpenRouter model",
+    sourceHref: row.url,
+    updatedAt,
+    tokens: row.total_tokens,
+    growthPercent: row.growth_percent,
+    tags: ["openrouter", "llm", "api", provider],
+    modelSource: "openrouter",
+  };
+}
+
+function hfModelEntry(model: ModelTrendRecord): ExploreEntry {
+  const taskLabel = model.pipeline_tag ? model.pipeline_tag.replace(/[-_]+/g, " ") : "Open model";
+  const downloadsLabel = typeof model.downloads_30d === "number"
+    ? `${formatCompactCount(model.downloads_30d) ?? model.downloads_30d} downloads in the last 30 days.`
+    : "Model tracked on Hugging Face.";
+  return {
+    id: `model:hf:${model.url}`,
+    title: model.name,
+    description: model.description || `${taskLabel} model on Hugging Face · ${downloadsLabel}`,
+    kinds: ["models"],
+    category: taskLabel,
+    sourceHref: model.url,
+    updatedAt: model.latest_observed,
+    downloads: model.downloads_30d ?? undefined,
+    likes: model.likes ?? undefined,
+    tags: model.tags,
+    modelSource: "huggingface",
+  };
 }
 
 function isPaper(item: RadarItem) {
@@ -117,17 +211,14 @@ function appEntry(tool: DiscoveredTool): ExploreEntry {
 }
 
 function projectEntry(item: RadarItem): ExploreEntry {
-  const paper = isPaper(item);
   return {
-    id: `${paper ? "paper" : "repo"}:${item.url}`,
+    id: `repo:${item.url}`,
     title: item.title,
     description: item.description || item.readme_summary || "Open the original source for details.",
-    kinds: [paper ? "papers" : "repos"],
-    category: paper ? "Research paper" : item.category,
+    kinds: ["repos"],
+    category: item.category,
     sourceHref: item.url,
-    updatedAt: paper
-      ? item.published_at ?? item.updated ?? ""
-      : item.pushed_at ?? item.latest_release_published_at ?? item.updated ?? "",
+    updatedAt: item.pushed_at ?? item.latest_release_published_at ?? item.updated ?? "",
     stars: item.stars,
     likes: item.likes,
     points: item.points,
@@ -135,47 +226,91 @@ function projectEntry(item: RadarItem): ExploreEntry {
   };
 }
 
-function mergeExploreEntries(tools: DiscoveredTool[], items: RadarItem[]): ExploreEntry[] {
+function parseIsoMs(value?: string | null): number {
+  if (!value) return 0;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function mergeExploreEntries(
+  tools: DiscoveredTool[],
+  items: RadarItem[],
+  modelTrends: ModelTrendRecord[] = [],
+  openRouterTrends?: OpenRouterTrendsReport | null,
+): ExploreEntry[] {
   const entries = new Map<string, ExploreEntry>();
+  const appsByGithubRepo = new Map<string, ExploreEntry[]>();
 
   for (const tool of tools) {
     const entry = appEntry(tool);
+    entries.set(compactUrl(tool.url), entry);
     const githubIdentity = tool.source_urls?.map(canonicalGithubUrl).find(Boolean);
-    entries.set(githubIdentity ?? compactUrl(tool.url), entry);
+    if (githubIdentity) {
+      const existing = appsByGithubRepo.get(githubIdentity) ?? [];
+      existing.push(entry);
+      appsByGithubRepo.set(githubIdentity, existing);
+    }
   }
 
   for (const item of items) {
-    if (!isPaper(item) && !canonicalGithubUrl(item.url)) continue;
+    if (isPaper(item) || !canonicalGithubUrl(item.url)) continue;
     const entry = projectEntry(item);
-    if (entry.kinds[0] === "repos") {
-      const identity = canonicalGithubUrl(item.url);
-      const existing = identity ? entries.get(identity) : undefined;
-      if (existing?.kinds.includes("apps")) {
+    const identity = canonicalGithubUrl(item.url)!;
+    const matchingApps = appsByGithubRepo.get(identity);
+    if (matchingApps && matchingApps.length > 0) {
+      for (const existing of matchingApps) {
         existing.kinds = ["apps", "repos"];
         existing.repoSourceHref = entry.sourceHref;
         existing.radarItem = item;
         existing.stars ??= entry.stars;
         existing.updatedAt = [existing.updatedAt, entry.updatedAt]
           .filter(Boolean)
-          .sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? "";
-        continue;
+          .sort((a, b) => parseIsoMs(b) - parseIsoMs(a))[0] ?? "";
       }
+      continue;
     }
-    const identity = canonicalGithubUrl(item.url) ?? compactUrl(item.url);
     entries.set(identity, entry);
   }
 
-  return [...entries.values()].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
+  const seenOpenRouterIds = new Set<string>();
+  for (const period of ["day", "week", "month"] as const) {
+    const periodData = openRouterTrends?.models?.[period];
+    if (!periodData?.rows?.length) continue;
+    const updatedAt = periodData.as_of ?? periodData.end_date ?? openRouterTrends?.as_of ?? openRouterTrends?.generated_at ?? "";
+    for (const row of periodData.rows) {
+      if (!row?.id || seenOpenRouterIds.has(row.id)) continue;
+      seenOpenRouterIds.add(row.id);
+      const entry = openRouterModelEntry(row, updatedAt);
+      entries.set(entry.id, entry);
+    }
+  }
+
+  for (const model of modelTrends) {
+    if (!model?.url || !model?.name) continue;
+    const entry = hfModelEntry(model);
+    if (!entries.has(entry.id)) {
+      entries.set(entry.id, entry);
+    }
+  }
+
+  return [...entries.values()].sort((a, b) => {
+    const timeDiff = parseIsoMs(b.updatedAt) - parseIsoMs(a.updatedAt);
+    if (timeDiff !== 0) return timeDiff;
+    if (a.kinds.includes("models") && b.kinds.includes("models")) {
+      return (b.downloads ?? b.growthPercent ?? 0) - (a.downloads ?? a.growthPercent ?? 0);
+    }
+    return 0;
+  });
 }
 
 export function ExplorePageView({
   radarReport,
   toolsReport,
-  initialSearchParams,
+  initialSearchParams = {},
 }: {
   radarReport: RadarReport | null;
   toolsReport: ToolDiscoveryReport | null;
-  initialSearchParams: RouteSearchParams;
+  initialSearchParams?: RouteSearchParams;
 }) {
   const searchParams = initialSearchParams;
   const [type, setType] = useState<ExploreType>(() => {
@@ -197,6 +332,7 @@ export function ExplorePageView({
   const [compareUrls, setCompareUrls] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [compareStatus, setCompareStatus] = useState("");
+  const urlHydratedRef = useRef(false);
   const {
     profile,
     isReady,
@@ -210,6 +346,23 @@ export function ExplorePageView({
   );
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlType = params.get("type");
+    const urlAudience = params.get("audience");
+    const urlView = params.get("view");
+    const urlQuery = params.get("q");
+    const timer = window.setTimeout(() => {
+      if (urlType && EXPLORE_TYPES.some((entry) => entry.id === urlType)) setType(urlType as ExploreType);
+      if (isExploreAudience(urlAudience)) setAudience(urlAudience);
+      if (isExploreView(urlView)) setView(urlView);
+      if (urlQuery) setQuery(urlQuery);
+      urlHydratedRef.current = true;
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!urlHydratedRef.current) return;
     const next = new URLSearchParams();
     if (type !== "all") next.set("type", type);
     if (view !== "discover") next.set("view", view);
@@ -220,7 +373,13 @@ export function ExplorePageView({
   }, [audience, query, type, view]);
 
   const allEntries = useMemo(
-    () => mergeExploreEntries(toolsReport?.items ?? [], radarReport?.items ?? []),
+    () =>
+      mergeExploreEntries(
+        toolsReport?.items ?? [],
+        radarReport?.items ?? [],
+        radarReport?.trends?.model_trends?.models ?? [],
+        radarReport?.trends?.openrouter_trends,
+      ),
     [radarReport, toolsReport],
   );
   const effectiveInterests = useMemo<RadarInterestId[]>(() => {
@@ -233,7 +392,8 @@ export function ExplorePageView({
       ? []
       : allEntries.filter((entry) => Boolean(
           (entry.tool && matchesToolInterests(entry.tool, effectiveInterests)) ||
-          (entry.radarItem && matchesRadarInterests(entry.radarItem, effectiveInterests)),
+          (entry.radarItem && matchesRadarInterests(entry.radarItem, effectiveInterests)) ||
+          (entry.kinds.includes("models") && matchesModelInterests(entry, effectiveInterests)),
         )),
     [allEntries, effectiveInterests],
   );
@@ -284,6 +444,8 @@ export function ExplorePageView({
       return matchesExploreSearch(entry, term);
     });
   }, [audience, query, type, viewEntries]);
+
+  const hasActiveFilters = type !== "all" || audience !== "all" || Boolean(query.trim());
 
   const repoCollectionDate = formatDisplayDate(radarReport?.collected_at);
   const appCollectionDate = formatDisplayDate(toolsReport?.generated_at);
@@ -345,11 +507,14 @@ export function ExplorePageView({
         <header className={styles.header}>
           <div>
             <span className={styles.kicker}><Sparkles size={15} aria-hidden="true" /> AI discovery</span>
-            <h1>Explore apps, projects, and papers.</h1>
-            <p>One place to find something to try, inspect, or learn from. Every result links to its source.</p>
+            <h1>Explore apps, repos, and AI models.</h1>
+            <p>
+              Search runnable apps, open-source repositories, and AI models. Looking for research papers?{" "}
+              <Link href="/news">Read the Briefing</Link>.
+            </p>
           </div>
           <div className={styles.feedStatus} aria-label="Collection freshness and source status">
-            <span>Repositories &amp; papers <strong>{repoCollectionDate ?? "unavailable"}</strong></span>
+            <span>Repositories &amp; models <strong>{repoCollectionDate ?? "unavailable"}</strong></span>
             <span>Apps &amp; demos <strong>{appCollectionDate ?? "unavailable"}</strong></span>
             <span className={unavailableSources.length > 0 ? styles.feedWarning : undefined} title={unavailableSources.length > 0 ? unavailableSources.join(", ") : undefined}>
               {sourceStatus}
@@ -488,165 +653,240 @@ export function ExplorePageView({
                   );
                 })}
               </div>
-            </div>
-            <div className={styles.audienceGroup}>
-              <span className={styles.audienceLabel}>Audience</span>
-              <div className={styles.audienceFilters} role="group" aria-label="Filter by audience">
-                {EXPLORE_AUDIENCES.map((entry) => (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    aria-pressed={audience === entry.id}
-                    className={audience === entry.id ? styles.activeFilter : undefined}
-                    onClick={() => {
-                      setAudience(entry.id);
+              <label className={styles.audienceSelectWrap}>
+                <span className={styles.audienceLabel}>Audience</span>
+                <select
+                  aria-label="Filter by audience"
+                  value={audience}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    if (isExploreAudience(next)) {
+                      setAudience(next);
                       setVisibleCount(24);
-                    }}
-                  >
-                    {entry.label}<span>{audienceCounts.get(entry.id) ?? 0}</span>
-                  </button>
-                ))}
-              </div>
+                    }
+                  }}
+                >
+                  {EXPLORE_AUDIENCES.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {entry.id === "all" ? "All" : entry.label} ({audienceCounts.get(entry.id) ?? 0})
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           </div>
 
-          {(categoryHubs.length > 0 || sourceHubs.length > 0) && (
-            <nav className={styles.hubLinks} aria-label="Browse categories and discovery sources">
-              {categoryHubs.length > 0 && <span>Browse categories</span>}
-              {categoryHubs.map((category) => (
-                <Link key={category.slug} href={`/tools/category/${category.slug}`}>
-                  {category.label}<span>{category.itemCount}</span>
-                </Link>
-              ))}
-              {sourceHubs.length > 0 && <span>Sources</span>}
-              {sourceHubs.length > 0 && <Link href="/sources">All sources</Link>}
-              {sourceHubs.map((source) => (
-                <Link key={source.slug} href={`/sources/${source.slug}`}>
-                  {source.label}<span>{source.itemCount}</span>
-                </Link>
-              ))}
-            </nav>
-          )}
-
           <div className={styles.resultsHeader} aria-live="polite">
             <strong>{filteredEntries.length} {filteredEntries.length === 1 ? "result" : "results"}</strong>
-            <span>Apps, repositories, and papers stay labeled by type.</span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className={styles.resetFiltersButton}
+                onClick={() => {
+                  setType("all");
+                  setAudience("all");
+                  setQuery("");
+                  setVisibleCount(24);
+                }}
+              >
+                Clear filters
+              </button>
+            )}
           </div>
 
           {filteredEntries.length > 0 ? (
             <>
-              <ul className={styles.results}>
-                {filteredEntries.slice(0, visibleCount).map((entry) => (
-                  <li key={entry.id} className={styles.result}>
-                    <div className={styles.resultBody}>
-                      <div className={styles.meta}>
-                        {entry.kinds.map((kind) => (
-                          <span className={styles.kind} key={kind}>
-                            {kind === "apps" ? "App" : kind === "repos" ? "Repository" : "Paper"}
-                          </span>
-                        ))}
-                        <span>{entry.category}</span>
-                        <span className={styles.date}>
-                          <Clock3 size={13} aria-hidden="true" /> {formatShortDate(entry.updatedAt) || "Date unavailable"}
-                        </span>
-                      </div>
-                      <h2>
-                        <a href={entry.sourceHref} target="_blank" rel="noreferrer" className="title-with-tech-icon">
-                          {entry.kinds.includes("apps") && (
-                            <ProjectIdentityIcon
-                              name={entry.title}
-                              url={entry.sourceHref}
-                              iconUrl={entry.tool?.icon_url}
-                              kind="app"
-                            />
-                          )}
-                          {entry.kinds.includes("repos") && (
-                            <ProjectIdentityIcon
-                              name={entry.title}
-                              url={entry.repoSourceHref ?? entry.sourceHref}
-                              kind="repository"
-                              category={entry.radarItem?.category ?? entry.category}
-                              language={entry.radarItem?.language}
-                              sdk={entry.radarItem?.sdk}
-                              agentEcosystem={entry.radarItem?.agent_ecosystem}
-                              agentType={entry.radarItem?.agent_type}
-                            />
-                          )}
-                          {entry.kinds.includes("papers") && !entry.kinds.includes("apps") && !entry.kinds.includes("repos") && (
-                            <ProjectIdentityIcon
-                              name={entry.title}
-                              kind="generic"
-                              category={entry.category}
-                            />
-                          )}
-                          <span>{entry.title}</span>
-                        </a>
-                      </h2>
-                      <p>{entry.description}</p>
-                      <div className={styles.signals}>
-                        {typeof entry.stars === "number" && <span><Star size={13} fill="currentColor" aria-hidden="true" /> {formatCompactCount(entry.stars)} stars</span>}
-                        {typeof entry.likes === "number" && <span><Heart size={13} fill="currentColor" aria-hidden="true" /> {formatCompactCount(entry.likes)} likes</span>}
-                        {typeof entry.points === "number" && <span><ArrowBigUp size={13} fill="currentColor" aria-hidden="true" /> {formatCompactCount(entry.points)} points</span>}
-                      </div>
-                    </div>
-                    <div className={styles.actions}>
-                      {entry.tool && (
-                        <WatchlistBookmarkButton
-                          itemName={entry.title}
-                          itemType="app"
-                          visibleLabel={entry.kinds.includes("repos") ? "App" : undefined}
-                          isSaved={profile.savedTools.some((saved) => saved.url === entry.tool?.url)}
-                          isReady={isReady}
-                          onToggle={() => toggleSavedTool(entry.tool!)}
-                        />
-                      )}
-                      {entry.kinds.includes("repos") && entry.radarItem && (
-                        <WatchlistBookmarkButton
-                          itemName={entry.title}
-                          itemType="repository"
-                          visibleLabel={entry.kinds.includes("apps") ? "Repo" : undefined}
-                          isSaved={profile.savedItems.some((saved) => saved.url === entry.radarItem?.url)}
-                          isReady={isReady}
-                          onToggle={() => toggleSaved(entry.radarItem!)}
-                        />
-                      )}
-                      {entry.kinds.includes("repos") && entry.radarItem && (
-                        <button
-                          type="button"
-                          className={`compare-project-button${compareUrls.includes(entry.radarItem.url) ? " is-compared" : ""}`}
-                          aria-label={compareUrls.includes(entry.radarItem.url)
-                            ? `Remove ${entry.title} from comparison`
-                            : `Compare ${entry.title}`}
-                          aria-pressed={compareUrls.includes(entry.radarItem.url)}
-                          disabled={compareUrls.length >= MAX_COMPARE_ITEMS && !compareUrls.includes(entry.radarItem.url)}
-                          onClick={() => toggleCompared(entry.radarItem!)}
-                        >
-                          <GitCompareArrows size={14} aria-hidden="true" /> Compare
-                        </button>
-                      )}
-                      {entry.kinds.includes("apps") && (
-                        <a href={entry.sourceHref} target="_blank" rel="noreferrer">
-                          Try app <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      )}
-                      {entry.kinds.includes("repos") && entry.repoSourceHref && (
-                        <a href={entry.repoSourceHref} target="_blank" rel="noreferrer">
-                          <Code2 size={14} aria-hidden="true" /> View code
-                        </a>
-                      )}
-                      {entry.kinds.includes("repos") && !entry.kinds.includes("apps") && (
-                        <a href={entry.sourceHref} target="_blank" rel="noreferrer">
-                          Source <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      )}
-                      {entry.kinds.includes("papers") && (
-                        <a href={entry.sourceHref} target="_blank" rel="noreferrer">
-                          <BookOpen size={14} aria-hidden="true" /> Read paper
-                        </a>
-                      )}
-                    </div>
-                  </li>
-                ))}
+              <ul className={catalogRowStyles.list}>
+                {filteredEntries.slice(0, visibleCount).map((entry) => {
+                  const kindLabel = entry.kinds.includes("apps") && entry.kinds.includes("repos")
+                    ? "App · Open source"
+                    : entry.kinds[0] === "apps"
+                      ? "App"
+                      : entry.kinds[0] === "repos"
+                        ? "Repository"
+                        : "Model";
+                  const dateLabel = formatShortDate(entry.updatedAt);
+                  const tags: CatalogRowTag[] = [
+                    { label: kindLabel },
+                    { label: entry.category },
+                    ...(dateLabel ? [{ label: dateLabel }] : []),
+                  ];
+                  if (entry.radarItem?.agent_type === "mcp") {
+                    tags.push({ label: "MCP", accent: true });
+                  } else if (typeof entry.growthPercent === "number" && Number.isFinite(entry.growthPercent)) {
+                    tags.push({
+                      label: `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(entry.growthPercent)}%`,
+                      accent: true,
+                    });
+                  }
+
+                  const tiles: CatalogRowTile[] = [];
+                  if (typeof entry.stars === "number") {
+                    tiles.push({
+                      key: "stars",
+                      icon: <Star size={14} fill="currentColor" aria-hidden="true" />,
+                      label: formatCompactCount(entry.stars) ?? String(entry.stars),
+                      title: `${entry.stars.toLocaleString()} GitHub stars`,
+                    });
+                  } else if (typeof entry.likes === "number") {
+                    tiles.push({
+                      key: "likes",
+                      icon: <Heart size={14} fill="currentColor" aria-hidden="true" />,
+                      label: formatCompactCount(entry.likes) ?? String(entry.likes),
+                      title: `${entry.likes.toLocaleString()} Hugging Face likes`,
+                    });
+                  } else if (typeof entry.tokens === "string") {
+                    const formattedTokens = formatCompactTokens(entry.tokens);
+                    tiles.push({
+                      key: "tokens",
+                      icon: <Activity size={14} aria-hidden="true" />,
+                      label: formattedTokens,
+                      title: `${formattedTokens} tokens routed on OpenRouter`,
+                      tone: "accent",
+                    });
+                  } else if (typeof entry.downloads === "number") {
+                    tiles.push({
+                      key: "downloads",
+                      icon: <ArrowDownToLine size={14} aria-hidden="true" />,
+                      label: formatCompactCount(entry.downloads) ?? String(entry.downloads),
+                      title: `${entry.downloads.toLocaleString()} downloads (30d)`,
+                    });
+                  } else {
+                    tiles.push({
+                      key: "open",
+                      icon: <ArrowUpRight size={14} aria-hidden="true" />,
+                      label: "Open",
+                      href: entry.sourceHref,
+                      external: true,
+                      ariaLabel: `Open ${entry.title}`,
+                    });
+                  }
+
+                  if (entry.kinds.includes("repos") && entry.repoSourceHref) {
+                    tiles.push({
+                      key: "code",
+                      icon: <Code2 size={14} aria-hidden="true" />,
+                      label: "Code",
+                      href: entry.repoSourceHref,
+                      external: true,
+                      ariaLabel: `View source code for ${entry.title}`,
+                      title: "View source repository",
+                    });
+                  }
+
+                  if (entry.kinds.includes("repos") && entry.radarItem) {
+                    const isCompared = compareUrls.includes(entry.radarItem.url);
+                    tiles.push({
+                      key: "compare",
+                      icon: <GitCompareArrows size={14} aria-hidden="true" />,
+                      label: isCompared ? "Added" : "Compare",
+                      active: isCompared,
+                      disabled: compareUrls.length >= MAX_COMPARE_ITEMS && !isCompared,
+                      onClick: () => toggleCompared(entry.radarItem!),
+                      ariaLabel: isCompared
+                        ? `Remove ${entry.title} from comparison`
+                        : `Compare ${entry.title}`,
+                      ariaPressed: isCompared,
+                      title: isCompared ? "Remove from comparison" : "Add to comparison",
+                    });
+                  }
+
+                  const icon = entry.kinds.includes("apps") && (entry.tool?.icon_url || !entry.kinds.includes("repos")) ? (
+                    <ProjectIdentityIcon
+                      size={48}
+                      name={entry.title}
+                      url={entry.sourceHref}
+                      iconUrl={entry.tool?.icon_url}
+                      kind="app"
+                    />
+                  ) : entry.kinds.includes("repos") ? (
+                    <ProjectIdentityIcon
+                      size={48}
+                      name={entry.title}
+                      url={entry.repoSourceHref ?? entry.sourceHref}
+                      kind="repository"
+                      category={entry.radarItem?.category ?? entry.category}
+                      language={entry.radarItem?.language}
+                      sdk={entry.radarItem?.sdk}
+                      agentEcosystem={entry.radarItem?.agent_ecosystem}
+                      agentType={entry.radarItem?.agent_type}
+                    />
+                  ) : entry.kinds.includes("models") ? (
+                    <ProjectIdentityIcon
+                      size={48}
+                      name={entry.title}
+                      kind="generic"
+                      category={entry.modelSource === "huggingface" ? "Hugging Face model" : entry.category}
+                      sourceTypes={entry.modelSource === "huggingface" ? ["huggingface"] : undefined}
+                    />
+                  ) : (
+                    <ProjectIdentityIcon
+                      size={48}
+                      name={entry.title}
+                      kind="generic"
+                      category={entry.category}
+                    />
+                  );
+
+                  const bookmarkAction = entry.tool && entry.kinds.includes("repos") && entry.radarItem ? (() => {
+                    const toolSaved = profile.savedTools.some((saved) => saved.url === entry.tool?.url);
+                    const repoSaved = profile.savedItems.some((saved) => saved.url === entry.radarItem?.url);
+                    const mergedSaved = toolSaved || repoSaved;
+                    return (
+                      <WatchlistBookmarkButton
+                        variant="tile"
+                        className={catalogRowStyles.tileButton}
+                        itemName={entry.title}
+                        isSaved={mergedSaved}
+                        isReady={isReady}
+                        onToggle={() => {
+                          if (mergedSaved) {
+                            if (toolSaved) toggleSavedTool(entry.tool!);
+                            if (repoSaved) toggleSaved(entry.radarItem!);
+                          } else {
+                            toggleSavedTool(entry.tool!);
+                            toggleSaved(entry.radarItem!);
+                          }
+                        }}
+                      />
+                    );
+                  })() : entry.tool ? (
+                    <WatchlistBookmarkButton
+                      variant="tile"
+                      className={catalogRowStyles.tileButton}
+                      itemName={entry.title}
+                      itemType="app"
+                      isSaved={profile.savedTools.some((saved) => saved.url === entry.tool?.url)}
+                      isReady={isReady}
+                      onToggle={() => toggleSavedTool(entry.tool!)}
+                    />
+                  ) : entry.kinds.includes("repos") && entry.radarItem ? (
+                    <WatchlistBookmarkButton
+                      variant="tile"
+                      className={catalogRowStyles.tileButton}
+                      itemName={entry.title}
+                      itemType="repository"
+                      isSaved={profile.savedItems.some((saved) => saved.url === entry.radarItem?.url)}
+                      isReady={isReady}
+                      onToggle={() => toggleSaved(entry.radarItem!)}
+                    />
+                  ) : null;
+
+                  return (
+                    <CatalogRow
+                      key={entry.id}
+                      icon={icon}
+                      title={entry.title}
+                      href={entry.sourceHref}
+                      external
+                      headingLevel={2}
+                      description={entry.description}
+                      tags={tags}
+                      tiles={tiles}
+                      actionSlot={bookmarkAction}
+                    />
+                  );
+                })}
               </ul>
               {filteredEntries.length > visibleCount && (
                 <button className={styles.moreButton} type="button" onClick={() => setVisibleCount((count) => count + 24)}>
@@ -695,6 +935,32 @@ export function ExplorePageView({
             </div>
           )}
         </section>
+
+        {(categoryHubs.length > 0 || sourceHubs.length > 0) && (
+          <nav className={styles.hubDirectory} aria-label="Browse categories and discovery sources">
+            {categoryHubs.length > 0 && (
+              <div className={styles.hubLinks}>
+                <span>Browse categories</span>
+                {categoryHubs.map((category) => (
+                  <Link key={category.slug} href={`/tools/category/${category.slug}`}>
+                    {category.label}<span>{category.itemCount}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            {sourceHubs.length > 0 && (
+              <div className={styles.hubLinks}>
+                <span>Sources</span>
+                <Link href="/sources">All sources</Link>
+                {sourceHubs.map((source) => (
+                  <Link key={source.slug} href={`/sources/${source.slug}`}>
+                    {source.label}<span>{source.itemCount}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </nav>
+        )}
 
         {compareItems.length > 0 && !isCompareOpen && (
           <CompareTray

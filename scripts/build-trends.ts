@@ -819,7 +819,41 @@ export async function writeTrends(
   return report;
 }
 
+export async function pruneExpiredSnapshots(
+  snapshotsDir: string,
+  retentionDays: number = RETENTION_DAYS,
+): Promise<string[]> {
+  let entries: string[];
+  try {
+    entries = await fs.readdir(snapshotsDir);
+  } catch {
+    return [];
+  }
+
+  const datedFiles = entries
+    .filter((filename) => filename.endsWith(".json"))
+    .map((filename) => ({ filename, stem: filename.slice(0, -5) }))
+    .filter(({ stem }) => DATE_RE.test(stem) && !Number.isNaN(Date.parse(`${stem}T00:00:00Z`)))
+    .sort((a, b) => a.stem.localeCompare(b.stem));
+
+  if (datedFiles.length === 0) return [];
+  const latestDate = datedFiles[datedFiles.length - 1].stem;
+  const cutoffDate = addDaysIso(latestDate, -(retentionDays - 1));
+  const expired = datedFiles.filter(({ stem }) => stem < cutoffDate);
+
+  await Promise.all(
+    expired.map(({ filename }) => fs.rm(path.join(snapshotsDir, filename), { force: true })),
+  );
+  return expired.map(({ filename }) => filename);
+}
+
 async function main(): Promise<void> {
+  const pruned = await Promise.all([
+    pruneExpiredSnapshots("reports/snapshots"),
+    pruneExpiredSnapshots("reports/tool-snapshots"),
+    pruneExpiredSnapshots("reports/model-snapshots"),
+  ]);
+  const prunedCount = pruned.reduce((sum, files) => sum + files.length, 0);
   const output = await writeTrends(
     "reports/snapshots",
     "reports/trends.json",
@@ -830,7 +864,7 @@ async function main(): Promise<void> {
   );
   const { coverage, demo_trends: demoTrends, app_trends: appTrends, model_trends: modelTrends } = output;
   console.log(
-    `Built reports/trends.json: ${coverage.repositories_tracked} GitHub repositories (${coverage.snapshot_days} day(s)), ${appTrends?.apps_tracked ?? 0} apps with engagement metrics (${appTrends?.snapshot_days ?? 0} day(s)), ${demoTrends?.demos_tracked ?? 0} HF Spaces, ${modelTrends?.models_tracked ?? 0} HF models (${modelTrends?.snapshot_days ?? 0} day(s)).`,
+    `Built reports/trends.json: ${coverage.repositories_tracked} GitHub repositories (${coverage.snapshot_days} day(s)), ${appTrends?.apps_tracked ?? 0} apps with engagement metrics (${appTrends?.snapshot_days ?? 0} day(s)), ${demoTrends?.demos_tracked ?? 0} HF Spaces, ${modelTrends?.models_tracked ?? 0} HF models (${modelTrends?.snapshot_days ?? 0} day(s))${prunedCount > 0 ? `; pruned ${prunedCount} expired snapshot(s)` : ""}.`,
   );
 }
 

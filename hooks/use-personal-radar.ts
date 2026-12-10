@@ -13,6 +13,7 @@ import {
 import {
   detectSavedProjectUpdates,
   detectSavedToolUpdates,
+  isSafeWebUrl,
   isSavedProjectUpdate,
   type SavedProjectUpdate,
 } from "@/lib/personal-radar-updates";
@@ -27,6 +28,10 @@ export {
 };
 
 const STORAGE_KEY = "ai-tech-radar:personal:v1";
+const MAX_STORED_NEW_ITEMS = 150;
+const MAX_STORED_NEW_TOOLS = 100;
+const MAX_SEEN_ITEM_URLS = 1500;
+const MAX_SEEN_TOOL_URLS = 800;
 
 export interface PersonalRadarState {
   preferencesSet: boolean;
@@ -94,11 +99,43 @@ function notify(next: PersonalRadarSnapshot) {
   for (const listener of listeners) listener();
 }
 
+function compactUpdateItem(item: RadarItem): RadarItem {
+  return {
+    title: item.title,
+    url: item.url,
+    category: item.category,
+    ...(item.description ? { description: item.description } : {}),
+  };
+}
+
+function compactProfileForStorage(profile: PersonalRadarState): PersonalRadarState {
+  return {
+    ...profile,
+    newItems: profile.newItems.slice(-MAX_STORED_NEW_ITEMS),
+    newTools: profile.newTools.slice(-MAX_STORED_NEW_TOOLS),
+    seenItemUrls: profile.seenItemUrls.slice(-MAX_SEEN_ITEM_URLS),
+    seenToolUrls: profile.seenToolUrls.slice(-MAX_SEEN_TOOL_URLS),
+    savedProjectUpdates: profile.savedProjectUpdates.map((update) => ({
+      ...update,
+      item: compactUpdateItem(update.item),
+    })),
+  };
+}
+
 function persistProfile(profile: PersonalRadarState) {
+  const compacted = compactProfileForStorage(profile);
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(compacted));
   } catch {
-    // The product remains usable for this visit when browser storage is unavailable.
+    try {
+      // Drop transient "new" queues first so saved watchlist items remain intact under tight quotas.
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...compacted, newItems: [], newTools: [] }),
+      );
+    } catch {
+      // The product remains usable for this visit when browser storage is unavailable.
+    }
   }
 }
 
@@ -107,20 +144,36 @@ function isRadarItem(value: unknown): value is RadarItem {
   const item = value as Record<string, unknown>;
   return (
     typeof item.title === "string" &&
-    typeof item.url === "string" &&
-    typeof item.category === "string"
+    isSafeWebUrl(item.url) &&
+    typeof item.category === "string" &&
+    (item.latest_release_url === undefined ||
+      item.latest_release_url === null ||
+      isSafeWebUrl(item.latest_release_url))
   );
 }
 
 function isDiscoveredToolItem(value: unknown): value is DiscoveredTool {
   if (!value || typeof value !== "object") return false;
   const tool = value as Record<string, unknown>;
-  return (
-    typeof tool.name === "string" &&
-    typeof tool.url === "string" &&
-    Array.isArray(tool.categories) &&
-    Array.isArray(tool.discovery_sources)
-  );
+  if (
+    typeof tool.name !== "string" ||
+    !isSafeWebUrl(tool.url) ||
+    !Array.isArray(tool.categories) ||
+    !Array.isArray(tool.discovery_sources)
+  ) {
+    return false;
+  }
+  if (tool.signals && typeof tool.signals === "object") {
+    const signals = tool.signals as Record<string, unknown>;
+    if (
+      signals.latest_update_url !== undefined &&
+      signals.latest_update_url !== null &&
+      !isSafeWebUrl(signals.latest_update_url)
+    ) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function uniqueByUrl<T extends { url: string }>(items: T[]) {
@@ -226,6 +279,21 @@ function mergeOrderedUpdates(updates: SavedProjectUpdate[]): SavedProjectUpdate[
 export function usePersonalRadar(items: RadarItem[], tools: DiscoveredTool[] = []) {
   const processedSignature = useRef<string | null>(null);
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    function handleStorage(event: StorageEvent) {
+      if (event.key !== STORAGE_KEY) return;
+      const latest = readStoredProfile();
+      if (!latest) return;
+      notify({
+        ...latest,
+        isReady: true,
+        previousVisitAt: currentSnapshot.previousVisitAt ?? latest.lastVisitAt,
+      });
+    }
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, []);
 
   useEffect(() => {
     const signature = getCollectionSignature(items, tools);

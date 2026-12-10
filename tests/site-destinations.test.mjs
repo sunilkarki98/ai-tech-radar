@@ -2,9 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import nextConfig from "../next.config.ts";
 
-test("dashboard redirects directly to Explore", async () => {
+test("legacy discovery routes redirect directly to Explore", async () => {
   const redirects = await nextConfig.redirects();
-  const dashboardRedirect = redirects.find((redirect) => redirect.source === "/dashboard");
+  const bySource = new Map(redirects.map((redirect) => [redirect.source, redirect.destination]));
 
-  assert.equal(dashboardRedirect?.destination, "/explore");
+  assert.equal(bySource.get("/dashboard"), "/explore");
+  assert.equal(bySource.get("/open-source-radar"), "/explore");
+  assert.equal(bySource.get("/tools"), "/explore");
+  assert.equal(bySource.get("/tools/:slug"), "/explore");
+  assert.equal(bySource.get("/tools/discovered/:slug"), "/explore");
 });

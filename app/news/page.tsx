@@ -1,27 +1,32 @@
 import type { Metadata } from "next";
 import { NewsPageView } from "@/components/news/news-page";
-import { getNewsReport } from "@/lib/news";
+import { getNewsReport, mergeNewsAndPapers } from "@/lib/news";
+import { getRadarReport } from "@/lib/radar";
 
 export const revalidate = 900;
 
 export const metadata: Metadata = {
-  title: "AI Research, Engineering & Tech News",
+  title: "AI Research, Papers, Engineering & Tech News",
   description:
-    "AI lab announcements, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
+    "AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
   alternates: {
     canonical: "/news",
   },
   openGraph: {
-    title: "AI Research, Engineering & Tech News — AI Tech Radar",
+    title: "AI Research, Papers, Engineering & Tech News — AI Tech Radar",
     description:
-      "AI lab announcements, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
+      "AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
     url: "/news",
     type: "website",
   },
 };
 
 export default async function NewsPage() {
-  const newsReport = await getNewsReport();
+  const [rawNewsReport, radarReport] = await Promise.all([
+    getNewsReport(),
+    getRadarReport(),
+  ]);
+  const newsReport = mergeNewsAndPapers(rawNewsReport, radarReport);
   const generatedAt = newsReport ? Date.parse(newsReport.generated_at) : NaN;
   // The page is ISR-cached for 15 minutes, so this request-time check stays stable for visitors.
   // eslint-disable-next-line react-hooks/purity -- report staleness requires the current request time.

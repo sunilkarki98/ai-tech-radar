@@ -681,35 +681,51 @@ export async function verifyProductPage(
   if (!normalized) return null;
 
   const hostCheck = options.hostCheckImpl ?? isPublicHost;
-  const fetchFn = options.fetchImpl ?? fetch;
+  const fetchFn = options.fetchImpl;
+  const deadline = Date.now() + PAGE_TIMEOUT_MS;
 
   let currentUrl = normalized;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
+    const remainingTimeout = deadline - Date.now();
+    if (remainingTimeout <= 0) return null;
     const parsedHost = new URL(currentUrl).hostname;
-    if (!(await hostCheck(parsedHost))) return null;
 
     try {
-      const response = await fetchFn(currentUrl, {
-        headers: {
-          "User-Agent": DISCOVERY_USER_AGENT,
-          Accept: "text/html,application/xhtml+xml;q=0.9",
-        },
-        redirect: "manual",
-        signal: AbortSignal.timeout(PAGE_TIMEOUT_MS),
-      });
+      const requestHeaders = {
+        "User-Agent": DISCOVERY_USER_AGENT,
+        Accept: "text/html,application/xhtml+xml;q=0.9",
+      };
+      let response: Response;
+      if (fetchFn) {
+        if (!(await hostCheck(parsedHost))) return null;
+        response = await fetchFn(currentUrl, {
+          headers: requestHeaders,
+          redirect: "manual",
+          signal: AbortSignal.timeout(remainingTimeout),
+        });
+      } else {
+        response = await fetchPinnedPublicResource(currentUrl, requestHeaders, remainingTimeout);
+      }
 
       if (response.status >= 300 && response.status < 400) {
         const location = response.headers.get("location");
         if (!location) return null;
         const checked = validateRedirectTarget(currentUrl, location);
-        if (!checked || !(await hostCheck(checked.hostname))) return null;
+        await response.body?.cancel().catch(() => undefined);
+        if (!checked || (fetchFn && !(await hostCheck(checked.hostname)))) return null;
         currentUrl = checked.destination;
         continue;
       }
 
-      if (response.status < 200 || response.status >= 300) return null;
+      if (response.status < 200 || response.status >= 300) {
+        await response.body?.cancel().catch(() => undefined);
+        return null;
+      }
       const contentType = (response.headers.get("content-type") || "").toLowerCase();
-      if (contentType && !contentType.includes("html")) return null;
+      if (contentType && !contentType.includes("html")) {
+        await response.body?.cancel().catch(() => undefined);
+        return null;
+      }
 
       const htmlText = await readBoundedText(response, MAX_PAGE_BYTES);
       if (htmlText === null) return null;

@@ -1,0 +1,245 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-inline: -16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 104px;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.row:hover,
+.row:focus-within {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 8px 24px -16px rgb(20 45 32 / 22%);
+}
+
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.content {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-item);
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.titleLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.row:hover .titleLink {
+  color: var(--accent);
+}
+
+.titleLink:hover {
+  color: var(--accent-dark);
+}
+
+.rank {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.titleText {
+  min-width: 0;
+}
+
+.titleExternal {
+  flex: 0 0 auto;
+  color: var(--ink-muted);
+  opacity: 0;
+  transform: translate(-2px, 1px);
+  transition: opacity 140ms ease, transform 140ms ease, color 120ms ease;
+}
+
+.row:hover .titleExternal,
+.titleLink:focus-visible .titleExternal {
+  opacity: 1;
+  color: var(--accent);
+  transform: translate(0, 0);
+}
+
+.description {
+  margin: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin-top: 2px;
+  color: #46544d;
+  font-size: var(--text-meta);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.tagLeadIcon {
+  flex: 0 0 auto;
+  color: #5b6a62;
+}
+
+.tagSep {
+  color: #8a9790;
+}
+
+.tagItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tagAccent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.trailing {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.tiles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tile,
+.tileButton {
+  min-width: 54px;
+  height: 48px;
+  padding: 0 9px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.tileStat {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.tileStatAccent {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tileButton {
+  cursor: pointer;
+}
+
+.tileButton:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tileButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tileButton:global(.is-saved),
+.tileButton:global(.is-compared),
+.tileActive {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 14px;
+    padding: 14px 12px;
+    margin-inline: -12px;
+  }
+
+  .iconLink {
+    width: 44px;
+    height: 44px;
+  }
+
+  .titleExternal {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .right {
+    grid-column: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+}

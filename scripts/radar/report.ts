@@ -433,6 +433,15 @@ export async function writeRadarReports(outputDir = "reports"): Promise<{ total:
   const snapshotsDir = path.join(root, "snapshots");
   await fs.mkdir(snapshotsDir, { recursive: true });
 
+  const latestJsonPath = path.join(root, "latest.json");
+  if (payload.total === 0) {
+    const hasExisting = await fs.stat(latestJsonPath).then(() => true).catch(() => false);
+    if (hasExisting) {
+      console.warn("Collector returned 0 items; preserving existing reports/latest.json.");
+      return { total: 0, failures, date };
+    }
+  }
+
   const serializedJson = JSON.stringify(payload, null, 2);
   const digestMarkdown = buildDigestMarkdown(payload);
   await Promise.all([
@@ -440,7 +449,7 @@ export async function writeRadarReports(outputDir = "reports"): Promise<{ total:
     fs.writeFile(path.join(root, "latest.md"), markdown, "utf8"),
     fs.writeFile(path.join(root, "latest-digest.md"), digestMarkdown, "utf8"),
     fs.writeFile(path.join(snapshotsDir, `${date}.json`), serializedJson, "utf8"),
-    fs.writeFile(path.join(root, "latest.json"), serializedJson, "utf8"),
+    fs.writeFile(latestJsonPath, serializedJson, "utf8"),
   ]);
   return { total: payload.total, failures, date };
 }

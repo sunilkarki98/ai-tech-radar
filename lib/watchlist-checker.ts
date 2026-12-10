@@ -329,7 +329,10 @@ export function extractWebAppSignal(options: {
     let latestUrl: string | null = null;
     if (rawLink) {
       try {
-        latestUrl = new URL(rawLink, url).toString();
+        const candidate = new URL(rawLink, url).toString();
+        if (isSafePublicHttpUrl(candidate)) {
+          latestUrl = candidate;
+        }
       } catch {
         latestUrl = null;
       }

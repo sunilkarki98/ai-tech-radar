@@ -41,6 +41,22 @@ async function readLocalRadarReport(): Promise<RadarReport | null> {
   }
 }
 
+async function readLocalTrendsReport(): Promise<RadarTrendsReport | null> {
+  try {
+    const localPath = path.join(process.cwd(), "reports", "trends.json");
+    const raw = await readFile(localPath, "utf8");
+    return validateTrendsReport(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+function isLocalNewer(localTimestamp?: string | null, remoteTimestamp?: string | null): boolean {
+  const localMs = localTimestamp ? Date.parse(localTimestamp) : NaN;
+  const remoteMs = remoteTimestamp ? Date.parse(remoteTimestamp) : NaN;
+  return Number.isFinite(localMs) && (!Number.isFinite(remoteMs) || localMs > remoteMs);
+}
+
 async function loadRadarReport(): Promise<RadarReport | null> {
   const localReport = await readLocalRadarReport();
 
@@ -60,12 +76,17 @@ async function loadRadarReport(): Promise<RadarReport | null> {
       console.warn("Remote radar report is empty; using the bundled report.");
       return localReport;
     }
+    if (
+      localReport &&
+      localReport.items.length > 0 &&
+      isLocalNewer(localReport.collected_at, remoteReport.collected_at)
+    ) {
+      return localReport;
+    }
     return remoteReport;
   } catch (error) {
-    console.warn(
-      "Remote radar report unavailable; falling back to local reports/latest.json.",
-      error,
-    );
+    const reason = error instanceof Error ? error.message : String(error);
+    console.warn(`Remote radar report unavailable (${reason}); falling back to local reports/latest.json.`);
     if (localReport) return localReport;
 
     console.error("Unable to load the latest AI Tech Radar report.");
@@ -74,6 +95,8 @@ async function loadRadarReport(): Promise<RadarReport | null> {
 }
 
 async function loadTrendsReport(): Promise<RadarTrendsReport | null> {
+  const localTrends = await readLocalTrendsReport();
+
   try {
     const response = await fetch(TRENDS_URL, {
       next: { revalidate: 300 },
@@ -85,20 +108,25 @@ async function loadTrendsReport(): Promise<RadarTrendsReport | null> {
       throw new Error(`Radar trends request failed: ${response.status}`);
     }
 
-    return validateTrendsReport(await response.json());
-  } catch (error) {
-    console.warn(
-      "Remote radar trends unavailable; falling back to local reports/trends.json.",
-      error,
-    );
-    try {
-      const localPath = path.join(process.cwd(), "reports", "trends.json");
-      const raw = await readFile(localPath, "utf8");
-      return validateTrendsReport(JSON.parse(raw));
-    } catch (localError) {
-      console.error("Unable to load historical AI Tech Radar trends.", localError);
-      return null;
+    const remoteTrends = validateTrendsReport(await response.json());
+    if (remoteTrends.projects.length === 0 && (localTrends?.projects.length ?? 0) > 0) {
+      console.warn("Remote radar trends report is empty; using the bundled trends report.");
+      return localTrends;
     }
+    if (
+      localTrends &&
+      localTrends.projects.length > 0 &&
+      isLocalNewer(localTrends.generated_at, remoteTrends.generated_at)
+    ) {
+      return localTrends;
+    }
+    return remoteTrends;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.warn(`Remote radar trends unavailable (${reason}); falling back to local reports/trends.json.`);
+    if (localTrends) return localTrends;
+    console.error("Unable to load historical AI Tech Radar trends.");
+    return null;
   }
 }
 
@@ -119,4 +147,58 @@ export async function getRadarReport(): Promise<RadarReport | null> {
 
   if (!report) return null;
   return { ...report, trends };
+}
+
+/**
+ * Strips unused sections and unrelated trend tables before serializing report data
+ * across the Server-to-Client RSC boundary.
+ */
+export function slimRadarReportForClient(
+  report: RadarReport | null,
+  options: {
+    includeFullTrends?: boolean;
+    includeTopDiscoveries?: boolean;
+    includeExploreModels?: boolean;
+  } = {},
+): RadarReport | null {
+  if (!report) return null;
+  const trends = report.trends
+    ? options.includeFullTrends
+      ? report.trends
+      : {
+          schema_version: report.trends.schema_version,
+          generated_at: report.trends.generated_at,
+          coverage: report.trends.coverage,
+          minimum_window_days: report.trends.minimum_window_days,
+          projects: report.trends.projects,
+          ...(options.includeExploreModels && report.trends.model_trends
+            ? {
+                model_trends: {
+                  ...report.trends.model_trends,
+                  models: report.trends.model_trends.models.map((model) => ({
+                    ...model,
+                    observations: [],
+                  })),
+                },
+              }
+            : {}),
+          ...(options.includeExploreModels && report.trends.openrouter_trends
+            ? { openrouter_trends: report.trends.openrouter_trends }
+            : {}),
+        }
+    : null;
+
+  return {
+    schema_version: report.schema_version,
+    date: report.date,
+    collected_at: report.collected_at,
+    total: report.total,
+    score_max: report.score_max,
+    score_note: report.score_note,
+    sources_unavailable: report.sources_unavailable,
+    top_discoveries: options.includeTopDiscoveries ? report.top_discoveries : [],
+    sections: [],
+    items: report.items,
+    trends,
+  };
 }

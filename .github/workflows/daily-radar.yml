@@ -80,6 +80,10 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node --experimental-strip-types scripts/collect-openrouter.ts
 
+      - name: Collect AI news briefing
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/collect-news.ts
+
       - name: Build historical trends
         run: node --experimental-strip-types scripts/build-trends.ts
 

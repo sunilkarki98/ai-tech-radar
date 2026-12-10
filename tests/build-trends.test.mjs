@@ -8,6 +8,7 @@ import {
   buildTrends,
   canonicalGithubUrl,
   compareWindow,
+  pruneExpiredSnapshots,
   writeTrends,
 } from "../scripts/build-trends.ts";
 
@@ -161,6 +162,23 @@ test("buildDemoTrends tracks Hugging Face Space likes across daily tool snapshot
     const demo = demoTrends.demos[0];
     assert.equal(demo.url, "https://huggingface.co/spaces/sample/mcp-studio");
     assert.equal(demo.change_7d?.likes?.delta, 18);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("pruneExpiredSnapshots removes snapshots older than retention window while keeping recent and non-date files", async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "radar-prune-"));
+  try {
+    await fs.writeFile(path.join(tmpDir, "2026-08-01.json"), "{}", "utf8");
+    await fs.writeFile(path.join(tmpDir, "2026-11-29.json"), "{}", "utf8");
+    await fs.writeFile(path.join(tmpDir, "2026-12-01.json"), "{}", "utf8");
+    await fs.writeFile(path.join(tmpDir, "notes.json"), "{}", "utf8");
+
+    const removed = await pruneExpiredSnapshots(tmpDir, 7);
+    assert.deepEqual(removed, ["2026-08-01.json"]);
+    const remaining = (await fs.readdir(tmpDir)).sort();
+    assert.deepEqual(remaining, ["2026-11-29.json", "2026-12-01.json", "notes.json"]);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }

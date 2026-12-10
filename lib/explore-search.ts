@@ -4,6 +4,7 @@ export interface ExploreSearchEntry {
   title: string;
   description: string;
   category: string;
+  tags?: string[];
   tool?: Pick<DiscoveredTool, "categories" | "signals">;
   radarItem?: Pick<
     RadarItem,
@@ -19,6 +20,7 @@ export function matchesExploreSearch(entry: ExploreSearchEntry, query: string): 
     entry.title,
     entry.description,
     entry.category,
+    ...(entry.tags ?? []),
     ...(entry.tool?.categories ?? []),
     ...(entry.tool?.signals?.topics ?? []),
     entry.radarItem?.category,

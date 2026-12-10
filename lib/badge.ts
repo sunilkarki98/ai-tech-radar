@@ -1,4 +1,5 @@
 import type { RadarProjectTrend, RadarReport, RadarTrendsReport } from "@/types/radar";
+import { getProjectSlug } from "./project-slug.mjs";
 
 export interface BadgeModel {
   found: boolean;
@@ -13,17 +14,6 @@ function escapeXml(value: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
-}
-
-function projectSlug(title: string): string {
-  return title
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .join("--")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-{3,}/g, "--")
-    .replace(/^-+|-+$/g, "");
 }
 
 function formatCompactStars(count: number): string {
@@ -57,7 +47,7 @@ function canonicalGithub(url?: string | null): string | null {
   if (!url) return null;
   try {
     const parsed = new URL(url);
-    if (parsed.hostname.toLowerCase() !== "github.com") return null;
+    if (parsed.hostname.toLowerCase().replace(/^www\./, "") !== "github.com") return null;
     const parts = parsed.pathname.split("/").filter(Boolean);
     if (parts.length !== 2) return null;
     return `https://github.com/${parts[0].toLowerCase()}/${parts[1].replace(/\.git$/i, "").toLowerCase()}`;
@@ -74,7 +64,7 @@ export function resolveBadgeModel(
   const normalizedSlug = slug.trim().toLowerCase();
   const labelText = "AI Tech Radar";
 
-  const liveItem = (report?.items ?? []).find((item) => projectSlug(item.title) === normalizedSlug);
+  const liveItem = (report?.items ?? []).find((item) => getProjectSlug(item.title) === normalizedSlug);
   const trendList = trends?.projects ?? report?.trends?.projects ?? [];
 
   if (liveItem) {
@@ -82,7 +72,7 @@ export function resolveBadgeModel(
     const matchedTrend = trendList.find(
       (project) =>
         (targetUrl && canonicalGithub(project.url) === targetUrl) ||
-        projectSlug(project.title) === normalizedSlug,
+        getProjectSlug(project.title) === normalizedSlug,
     );
     const parts: string[] = [];
     if (typeof liveItem.score === "number") {
@@ -107,7 +97,7 @@ export function resolveBadgeModel(
     };
   }
 
-  const rotatedTrend = trendList.find((project) => projectSlug(project.title) === normalizedSlug);
+  const rotatedTrend = trendList.find((project) => getProjectSlug(project.title) === normalizedSlug);
   if (rotatedTrend) {
     const latestStars = [...rotatedTrend.observations]
       .reverse()

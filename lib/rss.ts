@@ -100,13 +100,19 @@ export function buildRssFeedXml(report: RadarReport | null, options: RssFeedOpti
     })
     .join("\n");
 
+  const selfParams = new URLSearchParams();
+  if (options.lane) selfParams.set("lane", options.lane);
+  if (options.category) selfParams.set("category", options.category);
+  const selfQuery = selfParams.toString();
+  const selfHref = selfQuery ? `${origin}/rss.xml?${selfQuery}` : `${origin}/rss.xml`;
+
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
     `    <title>${escapeXml(feedTitle)}</title>`,
-    `    <link>${escapeXml(`${origin}/dashboard`)}</link>`,
-    `    <atom:link href="${escapeXml(`${origin}/rss.xml`)}" rel="self" type="application/rss+xml" />`,
+    `    <link>${escapeXml(`${origin}/explore`)}</link>`,
+    `    <atom:link href="${escapeXml(selfHref)}" rel="self" type="application/rss+xml" />`,
     `    <description>${escapeXml("Daily verified open-source AI, agent infrastructure, Hugging Face demos, research papers, and technical discussions.")}</description>`,
     "    <language>en-us</language>",
     `    <lastBuildDate>${escapeXml(lastBuild)}</lastBuildDate>`,

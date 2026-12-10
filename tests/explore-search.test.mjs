@@ -32,3 +32,15 @@ test("Explore search matches discovered app categories and topics", () => {
   assert.equal(exploreSearch.matchesExploreSearch?.(entry, "diarization"), true);
   assert.equal(exploreSearch.matchesExploreSearch?.(entry, "speech & audio"), true);
 });
+
+test("Explore search matches AI model pipeline tags and ecosystem tags", () => {
+  const modelEntry = {
+    title: "sentence-transformers/all-MiniLM-L6-v2",
+    description: "sentence similarity model on Hugging Face.",
+    category: "sentence similarity",
+    tags: ["sentence-transformers", "pytorch", "onnx", "embeddings"],
+  };
+
+  assert.equal(exploreSearch.matchesExploreSearch?.(modelEntry, "onnx"), true);
+  assert.equal(exploreSearch.matchesExploreSearch?.(modelEntry, "sentence similarity"), true);
+});

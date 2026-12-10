@@ -12,6 +12,7 @@ type CategoryFilter = "all" | NewsCategory;
 const NEWS_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: "all", label: "All stories" },
   { id: "AI Labs", label: "AI Labs" },
+  { id: "Research Papers", label: "Research Papers" },
   { id: "Engineering", label: "Engineering Blogs" },
   { id: "Industry News", label: "Industry News" },
   { id: "Community", label: "Community (HN)" },
@@ -170,18 +171,22 @@ export function NewsPageView({
                     <p>{article.summary}</p>
                     <div className="news-article-footer">
                       <span className="news-article-meta">
-                        {article.author ? `By ${article.author}` : "Published briefing"}
-                        {typeof article.points === "number" ? ` · ${article.points} pts` : ""}
+                        {article.author ? `By ${article.author}` : article.category === "Research Papers" ? "Hugging Face Daily Papers" : "Published briefing"}
+                        {typeof article.points === "number" ? ` · ${article.points} ${article.category === "Research Papers" ? "upvotes" : "pts"}` : ""}
                       </span>
                       <div className="news-article-actions">
                         {article.discussionUrl && (
                           <a href={article.discussionUrl} target="_blank" rel="noreferrer">
                             <MessageSquare size={13} aria-hidden="true" />{" "}
-                            {typeof article.comments === "number" ? `${article.comments} comments` : "Discuss"}
+                            {article.discussionUrl.includes("github.com")
+                              ? "Code repo"
+                              : typeof article.comments === "number"
+                                ? `${article.comments} comments`
+                                : "Discuss"}
                           </a>
                         )}
                         <a className="news-read-cta" href={article.url} target="_blank" rel="noreferrer">
-                          <BookOpen size={13} aria-hidden="true" /> Read article <ArrowUpRight size={13} aria-hidden="true" />
+                          <BookOpen size={13} aria-hidden="true" /> {article.category === "Research Papers" ? "Read paper" : "Read article"} <ArrowUpRight size={13} aria-hidden="true" />
                         </a>
                       </div>
                     </div>

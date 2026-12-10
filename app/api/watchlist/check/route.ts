@@ -17,13 +17,17 @@ import {
   type WatchlistTarget,
 } from "@/lib/watchlist-checker";
 import {
+  BoundedTtlCache,
+  SlidingWindowRateLimiter,
   buildPinnedRequestTarget,
   headersForRedirect,
   resolvePublicAddress,
 } from "@/lib/watchlist-ssrf.server";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 500;
 const MAX_BATCH_TARGETS = 20;
+const CHECK_CONCURRENCY = 4;
 const MAX_BODY_BYTES = 512 * 1024;
 const REQUEST_TIMEOUT_MS = 6000;
 
@@ -39,12 +43,45 @@ export interface WatchlistCheckEntryResult {
   error?: string;
 }
 
-interface CacheBucket {
-  expiresAt: number;
-  value: WatchlistCheckEntryResult;
+const checkCache = new BoundedTtlCache<WatchlistCheckEntryResult>(MAX_CACHE_ENTRIES, CACHE_TTL_MS);
+const rateLimiter = new SlidingWindowRateLimiter(30, 60_000);
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-const checkCache = new Map<string, CacheBucket>();
+function isAllowedOrigin(request: Request): boolean {
+  const originHeader = request.headers.get("origin");
+  if (!originHeader) return true;
+  try {
+    return new URL(originHeader).origin === new URL(request.url).origin;
+  } catch {
+    return false;
+  }
+}
+
+async function mapBounded<T, R>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      results[index] = await worker(items[index]);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
 
 function requestPinnedUrl(
   url: URL,
@@ -122,7 +159,12 @@ async function safeFetch(url: string, init: RequestInit = {}): Promise<Response>
       if (!location) return response;
       const resolved = new URL(location, currentUrl).toString();
       if (!isSafePublicHttpUrl(resolved)) {
+        await response.body?.cancel().catch(() => undefined);
         throw new Error("Redirect target is not a public HTTP(S) host.");
+      }
+      if (parsedUrl.protocol === "https:" && new URL(resolved).protocol !== "https:") {
+        await response.body?.cancel().catch(() => undefined);
+        throw new Error("Blocked insecure HTTP downgrade redirect.");
       }
       await response.body?.cancel().catch(() => undefined);
       currentInit = {
@@ -255,9 +297,11 @@ async function checkGithubTarget(
 
   const repoResponse = await safeFetch(repoUrl, { headers });
   if (repoResponse.status === 403 || repoResponse.status === 429) {
+    await repoResponse.body?.cancel().catch(() => undefined);
     return checkGithubTargetViaAtom(requested, target);
   }
   if (!repoResponse.ok) {
+    await repoResponse.body?.cancel().catch(() => undefined);
     return {
       requested,
       canonicalUrl: target.canonicalUrl,
@@ -276,6 +320,8 @@ async function checkGithubTarget(
     const releaseResponse = await safeFetch(releaseUrl, { headers });
     if (releaseResponse.ok) {
       releaseData = (await releaseResponse.json()) as GithubReleasePayload;
+    } else {
+      await releaseResponse.body?.cancel().catch(() => undefined);
     }
   } catch {
     // Missing or timed-out release lookup still yields fresh commit/push telemetry.
@@ -313,6 +359,7 @@ async function checkHuggingFaceSpaceTarget(
     headers: { Accept: "application/json", "User-Agent": "ai-tech-radar-watchlist/1.0" },
   });
   if (!response.ok) {
+    await response.body?.cancel().catch(() => undefined);
     return {
       requested,
       canonicalUrl: target.canonicalUrl,
@@ -372,6 +419,7 @@ async function checkWebAppTarget(
   });
 
   if (!response.ok) {
+    await response.body?.cancel().catch(() => undefined);
     return {
       requested,
       canonicalUrl: target.canonicalUrl,
@@ -407,6 +455,8 @@ async function checkWebAppTarget(
           latestHeadline: feedSignal.latestHeadline ?? signal.latestHeadline,
           latestUrl: feedSignal.latestUrl ?? signal.latestUrl,
         };
+      } else {
+        await feedResponse.body?.cancel().catch(() => undefined);
       }
     } catch {
       // Fall back cleanly to HTML metadata when companion feed fails.
@@ -438,9 +488,8 @@ async function resolveTarget(requested: string): Promise<WatchlistCheckEntryResu
   }
 
   const cached = checkCache.get(parsed.canonicalUrl);
-  const now = Date.now();
-  if (cached && cached.expiresAt > now) {
-    return { ...cached.value, requested };
+  if (cached) {
+    return { ...cached, requested };
   }
 
   let result: WatchlistCheckEntryResult;
@@ -462,10 +511,7 @@ async function resolveTarget(requested: string): Promise<WatchlistCheckEntryResu
   }
 
   if (result.ok) {
-    checkCache.set(parsed.canonicalUrl, {
-      expiresAt: now + CACHE_TTL_MS,
-      value: result,
-    });
+    checkCache.set(parsed.canonicalUrl, result);
   }
 
   return result;
@@ -476,6 +522,24 @@ async function resolveTarget(requested: string): Promise<WatchlistCheckEntryResu
  * and public app/changelog URLs outside or rotated off the daily snapshot.
  */
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin watchlist requests are not allowed." }, { status: 403 });
+  }
+
+  const rate = rateLimiter.check(getClientIp(request));
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many watchlist checks. Please wait before trying again." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rate.retryAfterSec),
+          "Cache-Control": "no-store",
+        },
+      },
+    );
+  }
+
   let payload: unknown;
   try {
     payload = await request.json();
@@ -508,7 +572,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const results = await Promise.all(uniqueTargets.map((target) => resolveTarget(target)));
+  const results = await mapBounded(uniqueTargets, CHECK_CONCURRENCY, (target) => resolveTarget(target));
   return NextResponse.json(
     { checkedAt: new Date().toISOString(), results },
     {

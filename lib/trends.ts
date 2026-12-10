@@ -21,7 +21,7 @@ function formatDateLabel(value: string): string {
 export function canonicalGithubUrl(value: string): string | null {
   try {
     const parsed = new URL(value.trim());
-    if (parsed.hostname.toLowerCase() !== "github.com") return null;
+    if (parsed.hostname.toLowerCase().replace(/^www\./, "") !== "github.com") return null;
     const parts = parsed.pathname.split("/").filter(Boolean);
     if (parts.length !== 2) return null;
     const repo = parts[1].replace(/\.git$/i, "");
@@ -311,4 +311,30 @@ export function formatTrendSummary(project: RadarProjectTrend | null): TrendSumm
     tone: "pending",
     detail: `First seen ${firstDate} · needs 2+ days for change`,
   };
+}
+
+/** Converts numeric trend observations into normalized SVG polyline points. */
+export function buildTrendSparklinePoints(
+  values: readonly number[],
+  width = 84,
+  height = 24,
+): string | null {
+  const finite = values.filter((value) => typeof value === "number" && Number.isFinite(value));
+  if (finite.length < 2) return null;
+
+  const padX = 2;
+  const padY = 3;
+  const min = Math.min(...finite);
+  const max = Math.max(...finite);
+  const span = max - min;
+  const innerW = Math.max(1, width - padX * 2);
+  const innerH = Math.max(1, height - padY * 2);
+
+  return finite
+    .map((value, index) => {
+      const x = padX + (index / (finite.length - 1)) * innerW;
+      const y = span === 0 ? height / 2 : height - padY - ((value - min) / span) * innerH;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
 }

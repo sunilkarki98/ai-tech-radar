@@ -6,6 +6,8 @@ export function WatchlistBookmarkButton({
   itemName,
   itemType,
   visibleLabel,
+  variant = "default",
+  className,
   isSaved,
   isReady,
   onToggle,
@@ -13,6 +15,8 @@ export function WatchlistBookmarkButton({
   itemName: string;
   itemType?: "app" | "repository";
   visibleLabel?: string;
+  variant?: "default" | "tile";
+  className?: string;
   isSaved: boolean;
   isReady: boolean;
   onToggle: () => void;
@@ -22,10 +26,14 @@ export function WatchlistBookmarkButton({
     ? `Remove ${itemName}${itemLabel} from Watchlist`
     : `Save ${itemName}${itemLabel} to Watchlist`;
 
+  const resolvedClassName = className
+    ? `${className}${isSaved ? " is-saved" : ""}`
+    : `watchlist-bookmark-button${isSaved ? " is-saved" : ""}`;
+
   return (
     <button
       type="button"
-      className={`watchlist-bookmark-button${isSaved ? " is-saved" : ""}`}
+      className={resolvedClassName}
       onClick={onToggle}
       disabled={!isReady}
       aria-label={label}
@@ -35,7 +43,9 @@ export function WatchlistBookmarkButton({
       {isSaved
         ? <BookmarkCheck size={15} aria-hidden="true" />
         : <Bookmark size={15} aria-hidden="true" />}
-      {visibleLabel && <span aria-hidden="true">{visibleLabel}</span>}
+      {variant === "tile"
+        ? <span aria-hidden="true">{isSaved ? "Saved" : "Save"}</span>
+        : visibleLabel && <span aria-hidden="true">{visibleLabel}</span>}
       <span className="sr-only">{isSaved ? "Saved" : "Save"}</span>
     </button>
   );

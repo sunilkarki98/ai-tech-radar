@@ -63,6 +63,8 @@ test("buildRssFeedXml serializes breakout-ordered RSS 2.0 items with XML escapin
     lane: "agents",
   });
   assert.ok(agentsOnly.includes("emerging/mcp-router"));
+  assert.ok(agentsOnly.includes("<link>https://ai-tech-radar.example/explore</link>"));
+  assert.ok(agentsOnly.includes('href="https://ai-tech-radar.example/rss.xml?lane=agents"'));
   assert.equal(agentsOnly.includes("mega/legacy"), false);
   assert.equal(agentsOnly.includes("demo/space"), false);
 

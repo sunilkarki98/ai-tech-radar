@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   buildRadarDispatch,
   collectNews,
+  mergeNewsAndPapers,
   parseFeedXml,
   validateNewsReport,
 } from "../lib/news.ts";
@@ -153,4 +154,58 @@ test("collectNews merges feeds, deduplicates URLs, sorts newest first, and degra
   assert.equal(validated.total, 1);
   assert.deepEqual(validated.sources_unavailable, ["Broken Feed"]);
   assert.equal(validated.items[0].sourceName, "Hugging Face Blog");
+});
+
+test("mergeNewsAndPapers brings Hugging Face research papers into the News briefing", () => {
+  const newsReport = {
+    schema_version: 1,
+    generated_at: "2026-12-08T10:00:00Z",
+    total: 1,
+    sources: [{ id: "openai", name: "OpenAI News", category: "AI Labs", url: "https://openai.com/news/rss.xml", status: "available" }],
+    sources_unavailable: [],
+    items: [
+      {
+        id: "openai::https://openai.com/index/post",
+        title: "OpenAI Update",
+        url: "https://openai.com/index/post",
+        summary: "Summary.",
+        published_at: "2026-12-08T08:00:00Z",
+        sourceId: "openai",
+        sourceName: "OpenAI News",
+        sourceUrl: "https://openai.com/news/rss.xml",
+        category: "AI Labs",
+      },
+    ],
+  };
+  const radarReport = {
+    date: "2026-12-08",
+    collected_at: "2026-12-08T12:00:00Z",
+    total: 2,
+    score_max: 65,
+    sources_unavailable: [],
+    top_discoveries: [],
+    sections: [],
+    items: [
+      {
+        title: "Test Paper",
+        url: "https://huggingface.co/papers/2612.00001",
+        category: "Hugging Face AI papers",
+        description: "Paper abstract.",
+        published_at: "2026-12-08T09:00:00Z",
+        points: 42,
+        discussion_url: "https://github.com/example/paper-code",
+      },
+      {
+        title: "example/repo",
+        url: "https://github.com/example/repo",
+        category: "New AI projects",
+      },
+    ],
+  };
+
+  const merged = mergeNewsAndPapers(newsReport, radarReport);
+  assert.equal(merged?.total, 2);
+  assert.equal(merged?.items[0].category, "Research Papers");
+  assert.equal(merged?.items[0].discussionUrl, "https://github.com/example/paper-code");
+  assert.equal(merged?.items[1].category, "AI Labs");
 });

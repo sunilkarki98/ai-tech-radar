@@ -245,3 +245,42 @@ test("buildRadarItemFromGithubAtom decodes release tags and commit dates when AP
   assert.equal(item.latest_release_age_days, 0);
   assert.equal(item.pushed_at, "2026-12-04T11:30:00Z");
 });
+
+test("extractWebAppSignal rejects javascript: and private IP links in feeds", () => {
+  const result = extractWebAppSignal({
+    url: "https://example.ai/feed.xml",
+    contentType: "application/rss+xml",
+    body: `<?xml version="1.0"?><rss version="2.0"><channel><title>Example</title><item><title>XSS Attempt</title><link>javascript:alert(1)</link><pubDate>Thu, 04 Dec 2026 08:00:00 GMT</pubDate></item></channel></rss>`,
+    lastModifiedHeader: null,
+  });
+  assert.equal(result.latestUrl, null);
+
+  const privateResult = extractWebAppSignal({
+    url: "https://example.ai/feed.xml",
+    contentType: "application/rss+xml",
+    body: `<?xml version="1.0"?><rss version="2.0"><channel><title>Example</title><item><title>Localhost</title><link>http://127.0.0.1/admin</link></item></channel></rss>`,
+    lastModifiedHeader: null,
+  });
+  assert.equal(privateResult.latestUrl, null);
+});
+
+test("BoundedTtlCache evicts expired and least-recently-used entries", () => {
+  const cache = new watchlistNetwork.BoundedTtlCache(2, 1000);
+  cache.set("a", 1, 100);
+  cache.set("b", 2, 100);
+  assert.equal(cache.get("a", 200), 1);
+  cache.set("c", 3, 200);
+  assert.equal(cache.get("b", 200), undefined);
+  assert.equal(cache.get("a", 200), 1);
+  assert.equal(cache.get("c", 1300), undefined);
+});
+
+test("SlidingWindowRateLimiter enforces request caps per window", () => {
+  const limiter = new watchlistNetwork.SlidingWindowRateLimiter(2, 1000);
+  assert.equal(limiter.check("1.2.3.4", 100).allowed, true);
+  assert.equal(limiter.check("1.2.3.4", 200).allowed, true);
+  const blocked = limiter.check("1.2.3.4", 300);
+  assert.equal(blocked.allowed, false);
+  assert.ok(blocked.retryAfterSec >= 1);
+  assert.equal(limiter.check("1.2.3.4", 1200).allowed, true);
+});

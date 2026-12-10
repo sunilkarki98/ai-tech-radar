@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  buildTrendSparklinePoints,
   canonicalGithubUrl,
   filterAndSortTrends,
   findProjectTrend,
@@ -238,4 +239,15 @@ test("filterAndSortTrends filters by search and direction and sorts reliably", (
   });
   assert.equal(demoLikeChange?.delta, 8);
   assert.equal(demoLikeChange?.elapsedDays, 1);
+});
+
+test("buildTrendSparklinePoints normalizes trend series and rejects <2 points", () => {
+  assert.equal(buildTrendSparklinePoints([100]), null);
+  assert.equal(buildTrendSparklinePoints([]), null);
+
+  const rising = buildTrendSparklinePoints([10, 20, 40], 84, 24);
+  assert.equal(rising, "2.0,21.0 42.0,15.0 82.0,3.0");
+
+  const flat = buildTrendSparklinePoints([50, 50], 84, 24);
+  assert.equal(flat, "2.0,12.0 82.0,12.0");
 });

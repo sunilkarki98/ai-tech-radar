@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Activity, ArrowBigUp, ArrowDownToLine, ArrowUpRight, Flame, Heart, Star, TrendingUp } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
-import { canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
+import { buildTrendSparklinePoints, canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
 import type {
   AppTrendRecord,
   DiscoveredTool,
@@ -52,6 +53,7 @@ interface TrendingEntry {
   sourceLabel: string;
   metric: TrendMetric;
   change: TrendChange;
+  series: number[];
   showDelta: boolean;
   watchlistItem?: RadarItem;
   watchlistTool?: DiscoveredTool;
@@ -310,6 +312,19 @@ function formatDailyRate(change: TrendChange): string {
     .format(change.delta / change.elapsedDays);
 }
 
+function extractSeries(observations: unknown, metric: TrendMetric): number[] {
+  if (!Array.isArray(observations)) return [];
+  const values: number[] = [];
+  for (const obs of observations) {
+    if (!isRecord(obs)) continue;
+    const raw = obs[metric];
+    if (typeof raw === "number" && Number.isFinite(raw) && raw >= 0) {
+      values.push(raw);
+    }
+  }
+  return values;
+}
+
 function buildProjectLeaderboard(radarReport: RadarReport | null, period: TrendPeriod): LeaderboardData {
   const trendReport = radarReport?.trends;
   const projects = Array.isArray(trendReport?.projects) ? trendReport.projects.filter(isProjectTrendRecord) : [];
@@ -351,6 +366,7 @@ function buildProjectLeaderboard(radarReport: RadarReport | null, period: TrendP
       sourceLabel: "View on GitHub",
       metric: "stars" as const,
       change,
+      series: extractSeries(project.observations, "stars"),
       showDelta: true,
       watchlistItem: item ?? {
         title: project.title,
@@ -406,6 +422,7 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
       sourceLabel: "Open app",
       metric: "likes" as const,
       change,
+      series: extractSeries(demo.observations, "likes"),
       showDelta: false,
       ...(tool ? { watchlistTool: tool } : {}),
       fresh: isFreshChange(change, latestSnapshotDate),
@@ -461,6 +478,7 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
       sourceLabel: "Open app",
       metric: app.metric,
       change,
+      series: extractSeries(app.observations, app.metric),
       showDelta: false,
       ...(tool ? { watchlistTool: tool } : {}),
       fresh: isFreshChange(change, latestSnapshotDate),
@@ -514,6 +532,7 @@ function buildModelLeaderboard(radarReport: RadarReport | null, period: TrendPer
       sourceLabel: "Open on Hugging Face",
       metric: "downloads" as const,
       change,
+      series: extractSeries(model.observations, "downloads"),
       showDelta: true,
       fresh: isFreshChange(change, freshnessDate),
     }];
@@ -588,84 +607,119 @@ function LeaderboardSection({
       </header>
 
       {data.entries.length > 0 ? (
-        <ol className={styles.list}>
-          {data.entries.map((entry, index) => (
-            <li className={styles.row} key={entry.key}>
-              <span className={styles.rank} aria-label={`Rank ${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>
-              <div className={styles.entry}>
-                <div className={styles.entryTopline}>
-                  {entry.external ? (
-                    <a className={`${styles.entryTitle} title-with-tech-icon`} href={entry.href} target="_blank" rel="noreferrer">
-                      <ProjectIdentityIcon
-                        size={28}
-                        name={entry.title}
-                        url={entry.externalUrl}
-                        iconUrl={entry.watchlistTool?.icon_url}
-                        kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
-                        category={entry.category}
-                      />
-                      <span>{entry.title}</span>
-                    </a>
-                  ) : (
-                    <Link className={`${styles.entryTitle} title-with-tech-icon`} href={entry.href}>
-                      <ProjectIdentityIcon
-                        size={28}
-                        name={entry.title}
-                        url={entry.externalUrl}
-                        iconUrl={entry.watchlistTool?.icon_url}
-                        kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
-                        category={entry.category}
-                      />
-                      <span>{entry.title}</span>
-                    </Link>
-                  )}
-                  <span className={styles.kind}>{entry.kind}</span>
-                  <span className={styles.category}>{entry.category}</span>
-                </div>
-                <p className={styles.description}>{entry.description}</p>
-                <span className={styles.total}>
-                  {entry.showDelta
-                    ? `${formatCompactCount(entry.change.start)} → ${formatCompactCount(entry.change.end)} ${entry.metric} · ${formatShortDate(entry.change.fromDate)}–${formatShortDate(entry.change.toDate)}`
-                    : `Snapshot ${formatShortDate(entry.change.toDate)}`}
-                </span>
-              </div>
-              <div className={styles.rowActions}>
-                <div className={styles.growth}>
-                  <strong>
-                    {entry.metric === "stars"
-                      ? <Star size={14} fill="currentColor" aria-hidden="true" />
-                      : entry.metric === "likes"
-                        ? <Heart size={14} fill="currentColor" aria-hidden="true" />
-                        : entry.metric === "points"
-                          ? <ArrowBigUp size={14} fill="currentColor" aria-hidden="true" />
-                          : <ArrowDownToLine size={14} aria-hidden="true" />}
-                    {entry.showDelta ? `+${formatCompactCount(entry.change.delta)}` : formatCompactCount(entry.change.end)}
-                  </strong>
-                  {entry.showDelta && <span>{entry.metric}</span>}
-                  {entry.showDelta && period !== "day" && <span>{formatDailyRate(entry.change)} per day</span>}
-                </div>
-                <a className={styles.sourceLink} href={entry.externalUrl} target="_blank" rel="noreferrer">
-                  {entry.sourceLabel} <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-                {entry.watchlistItem && (
-                  <WatchlistBookmarkButton
-                    itemName={entry.title}
-                    isSaved={savedItemUrls.has(entry.watchlistItem.url)}
-                    isReady={isReady}
-                    onToggle={() => toggleSaved(entry.watchlistItem!)}
+        <ol className={catalogRowStyles.list}>
+          {data.entries.map((entry, index) => {
+            const metricIcon = entry.metric === "stars"
+              ? <Star size={14} fill="currentColor" aria-hidden="true" />
+              : entry.metric === "likes"
+                ? <Heart size={14} fill="currentColor" aria-hidden="true" />
+                : entry.metric === "points"
+                  ? <ArrowBigUp size={14} fill="currentColor" aria-hidden="true" />
+                  : <ArrowDownToLine size={14} aria-hidden="true" />;
+            const points = buildTrendSparklinePoints(entry.series);
+            const sparklineNode = points ? (
+              <svg
+                className={styles.sparkline}
+                width="84"
+                height="24"
+                viewBox="0 0 84 24"
+                aria-hidden="true"
+              >
+                <polyline
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  points={points}
+                />
+              </svg>
+            ) : undefined;
+
+            const tags: CatalogRowTag[] = [
+              { label: entry.kind },
+              { label: entry.category },
+              {
+                label: entry.showDelta
+                  ? `${formatCompactCount(entry.change.start)} → ${formatCompactCount(entry.change.end)} ${entry.metric}`
+                  : `Snapshot ${formatShortDate(entry.change.toDate)}`,
+              },
+            ];
+            if (entry.showDelta && period !== "day") {
+              tags.push({ label: `+${formatDailyRate(entry.change)}/day`, accent: true });
+            }
+
+            const tiles: CatalogRowTile[] = [
+              {
+                key: "growth",
+                icon: metricIcon,
+                label: entry.showDelta
+                  ? `+${formatCompactCount(entry.change.delta) ?? String(entry.change.delta)}`
+                  : formatCompactCount(entry.change.end) ?? String(entry.change.end),
+                title: entry.showDelta
+                  ? `+${entry.change.delta.toLocaleString()} ${entry.metric}`
+                  : `${entry.change.end.toLocaleString()} ${entry.metric}`,
+                tone: "accent",
+              },
+              {
+                key: "source",
+                icon: <ArrowUpRight size={14} aria-hidden="true" />,
+                label: entry.kind === "Repository" ? "GitHub" : "Open",
+                href: entry.externalUrl,
+                external: true,
+                ariaLabel: `${entry.sourceLabel} for ${entry.title}`,
+                title: entry.sourceLabel,
+              },
+            ];
+
+            const bookmarkAction = entry.watchlistItem ? (
+              <WatchlistBookmarkButton
+                variant="tile"
+                className={catalogRowStyles.tileButton}
+                itemName={entry.title}
+                itemType="repository"
+                isSaved={savedItemUrls.has(entry.watchlistItem.url)}
+                isReady={isReady}
+                onToggle={() => toggleSaved(entry.watchlistItem!)}
+              />
+            ) : entry.watchlistTool ? (
+              <WatchlistBookmarkButton
+                variant="tile"
+                className={catalogRowStyles.tileButton}
+                itemName={entry.title}
+                itemType="app"
+                isSaved={savedToolUrls.has(entry.watchlistTool.url)}
+                isReady={isReady}
+                onToggle={() => toggleSavedTool(entry.watchlistTool!)}
+              />
+            ) : undefined;
+
+            return (
+              <CatalogRow
+                key={entry.key}
+                rank={index + 1}
+                headingLevel={2}
+                icon={(
+                  <ProjectIdentityIcon
+                    size={48}
+                    name={entry.title}
+                    url={entry.externalUrl}
+                    iconUrl={entry.watchlistTool?.icon_url}
+                    kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
+                    category={entry.category}
                   />
                 )}
-                {entry.watchlistTool && (
-                  <WatchlistBookmarkButton
-                    itemName={entry.title}
-                    isSaved={savedToolUrls.has(entry.watchlistTool.url)}
-                    isReady={isReady}
-                    onToggle={() => toggleSavedTool(entry.watchlistTool!)}
-                  />
-                )}
-              </div>
-            </li>
-          ))}
+                title={entry.title}
+                href={entry.href}
+                external={entry.external}
+                description={entry.description}
+                tags={tags}
+                trailing={sparklineNode}
+                tiles={tiles}
+                actionSlot={bookmarkAction}
+              />
+            );
+          })}
         </ol>
       ) : (
         <div className={styles.empty}>
@@ -720,7 +774,7 @@ function OpenRouterSection({
       </header>
 
       {data.rows.length > 0 ? (
-        <ol className={styles.list}>
+        <ol className={catalogRowStyles.list}>
           {data.rows.map((row) => {
             const tool = isApps
               ? tools.find((candidate) =>
@@ -737,51 +791,82 @@ function OpenRouterSection({
               : null;
             const modelDelta = row.delta_tokens ? formatUsageCount(row.delta_tokens) : null;
 
+            const tags: CatalogRowTag[] = [
+              { label: isApps ? "App" : "AI model" },
+              { label: "OpenRouter" },
+            ];
+            if (isApps) {
+              if (currentRange) tags.push({ label: currentRange });
+              if (row.total_requests !== undefined) {
+                tags.push({ label: `${formatCompactCount(row.total_requests)} requests` });
+              }
+            } else {
+              tags.push({ label: `${formatUsageCount(row.total_tokens)} tokens` });
+              if (comparisonRange && currentRange) {
+                tags.push({ label: `${comparisonRange} → ${currentRange}` });
+              } else if (currentRange) {
+                tags.push({ label: currentRange });
+              }
+              if (modelDelta) {
+                tags.push({ label: `+${modelDelta} tokens`, accent: true });
+              }
+            }
+
+            const tiles: CatalogRowTile[] = [
+              {
+                key: "or-metric",
+                icon: <Activity size={14} aria-hidden="true" />,
+                label: isApps
+                  ? formatUsageCount(row.total_tokens)
+                  : row.growth_percent === undefined
+                    ? "Up"
+                    : `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(row.growth_percent)}%`,
+                title: isApps ? `${formatUsageCount(row.total_tokens)} tokens routed` : "Token growth",
+                tone: "accent",
+              },
+              {
+                key: "or-open",
+                icon: <ArrowUpRight size={14} aria-hidden="true" />,
+                label: isApps ? "Apps" : "Open",
+                href: isApps ? directoryUrl : row.url,
+                external: true,
+                ariaLabel: isApps ? "OpenRouter Apps directory" : `Open ${row.name}`,
+              },
+            ];
+
             return (
-              <li className={styles.row} key={`${category}:${row.id}`}>
-                <span className={styles.rank} aria-label={`Rank ${row.rank}`}>{String(row.rank).padStart(2, "0")}</span>
-                <div className={styles.entry}>
-                  <div className={styles.entryTopline}>
-                    <a className={styles.entryTitle} href={row.url} target="_blank" rel="noreferrer">{row.name}</a>
-                    <span className={styles.kind}>{isApps ? "App" : "AI model"}</span>
-                    <span className={styles.category}>OpenRouter usage</span>
-                  </div>
-                  <p className={styles.description}>{isApps ? "Activity routed through OpenRouter." : "Token usage routed through OpenRouter."}</p>
-                  <span className={styles.total}>
-                    {isApps
-                      ? currentRange ?? ""
-                      : `${formatUsageCount(row.total_tokens)} tokens${comparisonRange && currentRange ? ` · ${comparisonRange} → ${currentRange}` : currentRange ? ` · ${currentRange}` : ""}`}
-                  </span>
-                </div>
-                <div className={styles.rowActions}>
-                  <div className={styles.growth}>
-                    {isApps ? (
-                      <>
-                        <strong><Activity size={14} aria-hidden="true" />{formatUsageCount(row.total_tokens)}</strong>
-                        <span>tokens routed</span>
-                        {row.total_requests !== undefined && <span>{formatCompactCount(row.total_requests)} requests</span>}
-                      </>
-                    ) : (
-                      <>
-                        <strong><Activity size={14} aria-hidden="true" />{row.growth_percent === undefined ? "Growing" : `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(row.growth_percent)}%`}</strong>
-                        <span>token growth</span>
-                        {modelDelta && <span>+{modelDelta} tokens</span>}
-                      </>
-                    )}
-                  </div>
-                  <a className={styles.sourceLink} href={isApps ? directoryUrl : row.url} target="_blank" rel="noreferrer">
-                    {isApps ? "OpenRouter Apps" : "Open model"} <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                  {tool && (
-                    <WatchlistBookmarkButton
-                      itemName={tool.name}
-                      isSaved={savedToolUrls.has(tool.url)}
-                      isReady={isReady}
-                      onToggle={() => toggleSavedTool(tool)}
-                    />
-                  )}
-                </div>
-              </li>
+              <CatalogRow
+                key={`${category}:${row.id}`}
+                rank={row.rank}
+                headingLevel={2}
+                icon={(
+                  <ProjectIdentityIcon
+                    size={48}
+                    name={row.name}
+                    url={row.url}
+                    iconUrl={tool?.icon_url}
+                    kind={isApps ? "app" : "generic"}
+                    category={isApps ? "OpenRouter app" : "OpenRouter model"}
+                  />
+                )}
+                title={row.name}
+                href={row.url}
+                external
+                description={isApps ? "Application traffic routed through OpenRouter." : "API model usage routed through OpenRouter."}
+                tags={tags}
+                tiles={tiles}
+                actionSlot={tool ? (
+                  <WatchlistBookmarkButton
+                    variant="tile"
+                    className={catalogRowStyles.tileButton}
+                    itemName={tool.name}
+                    itemType="app"
+                    isSaved={savedToolUrls.has(tool.url)}
+                    isReady={isReady}
+                    onToggle={() => toggleSavedTool(tool)}
+                  />
+                ) : undefined}
+              />
             );
           })}
         </ol>
@@ -806,11 +891,11 @@ function OpenRouterSection({
 export function TrendingPageView({
   radarReport,
   toolsReport,
-  initialSearchParams,
+  initialSearchParams = {},
 }: {
   radarReport: RadarReport | null;
   toolsReport: ToolDiscoveryReport | null;
-  initialSearchParams: RouteSearchParams;
+  initialSearchParams?: RouteSearchParams;
 }) {
   const searchParams = initialSearchParams;
   const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(
@@ -834,8 +919,30 @@ export function TrendingPageView({
     return PERIODS.some((entry) => entry.id === initial) ? initial as TrendPeriod : "day";
   });
   const [source, setSource] = useState<TrendSource>(() => getRouteSearchParam(searchParams, "source") === "openrouter" ? "openrouter" : "discovery");
+  const urlHydratedRef = useRef(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlCategory = params.get("category");
+    const urlPeriod = params.get("period");
+    const urlSource = params.get("source");
+    const timer = window.setTimeout(() => {
+      if (urlCategory && CATEGORIES.some((entry) => entry.id === urlCategory)) {
+        setCategory(urlCategory as TrendCategory);
+      }
+      if (urlPeriod && PERIODS.some((entry) => entry.id === urlPeriod)) {
+        setPeriod(urlPeriod as TrendPeriod);
+      }
+      if (urlSource === "openrouter" || urlSource === "discovery") {
+        setSource(urlSource);
+      }
+      urlHydratedRef.current = true;
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!urlHydratedRef.current) return;
     const params = new URLSearchParams({ category, period });
     if (category !== "repos" && source === "openrouter") params.set("source", source);
     window.history.replaceState(null, "", `/trending?${params.toString()}`);

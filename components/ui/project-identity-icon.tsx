@@ -96,6 +96,7 @@ export function ProjectIdentityIcon({
 }: ProjectIdentityIconProps) {
   const image = getImageSource(url, iconUrl, kind, size);
   const [failedSource, setFailedSource] = useState<string | null>(null);
+  const [loadedSource, setLoadedSource] = useState<string | null>(null);
 
   const cleanName = stripDecorativeEmoji(name).trim() || name;
   const fallbackName = kind === "repository" ? githubOwnerName(url) ?? cleanName : cleanName;
@@ -103,20 +104,32 @@ export function ProjectIdentityIcon({
   const color = colorFor(cleanName);
 
   if (kind === "generic") {
-    return <TechIcon size={Math.max(14, Math.min(20, size - 8))} {...techIconInput} />;
+    return (
+      <TechIcon
+        size={size >= 40 ? Math.round(size * 0.44) : Math.max(14, Math.min(20, size - 8))}
+        boxSize={size >= 40 ? size : undefined}
+        {...techIconInput}
+      />
+    );
   }
 
+  const sizeTier = size >= 40 ? "lg" : undefined;
+
   if (image && failedSource !== image.src) {
+    const isLoaded = loadedSource === image.src;
     return (
       <span
         className="project-identity-icon"
         data-image-kind={image.imageKind}
+        data-size={sizeTier}
         aria-hidden="true"
         style={{ width: size, height: size }}
       >
-        <span className="project-identity-icon-placeholder project-identity-fallback" data-color={color}>
-          {initials}
-        </span>
+        {!isLoaded && (
+          <span className="project-identity-icon-placeholder project-identity-fallback" data-color={color}>
+            {initials}
+          </span>
+        )}
         <Image
           src={image.src}
           alt=""
@@ -126,6 +139,7 @@ export function ProjectIdentityIcon({
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
+          onLoad={() => setLoadedSource(image.src)}
           onError={() => setFailedSource(image.src)}
         />
       </span>
@@ -136,6 +150,7 @@ export function ProjectIdentityIcon({
     <span
       className="project-identity-fallback"
       data-color={color}
+      data-size={sizeTier}
       aria-hidden="true"
       style={{ width: size, height: size }}
     >

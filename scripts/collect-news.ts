@@ -11,6 +11,13 @@ async function main(): Promise<void> {
   const outputDir = path.resolve("reports");
   await fs.mkdir(outputDir, { recursive: true });
   const outputPath = path.join(outputDir, "news.json");
+  if (report.items.length === 0) {
+    const hasExisting = await fs.stat(outputPath).then(() => true).catch(() => false);
+    if (hasExisting) {
+      console.warn("No news articles collected; preserving existing reports/news.json.");
+      return;
+    }
+  }
   await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   console.log(`Created reports/news.json with ${report.total} articles.`);
   if (report.sources_unavailable.length > 0) {

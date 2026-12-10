@@ -172,10 +172,8 @@ export async function getToolsReport(): Promise<ToolDiscoveryReport | null> {
     }
     return remoteReport;
   } catch (error) {
-    console.warn(
-      "Remote tool discovery report unavailable; falling back to local reports/tools.json.",
-      error,
-    );
+    const reason = error instanceof Error ? error.message : String(error);
+    console.warn(`Remote tool discovery report unavailable (${reason}); falling back to local reports/tools.json.`);
 
     if (localReport) return localReport;
     console.error("Unable to load the tool discovery report.");

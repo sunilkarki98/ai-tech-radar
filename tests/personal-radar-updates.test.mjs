@@ -103,6 +103,11 @@ test("validates saved update records read from browser storage", () => {
   assert.equal(isSavedProjectUpdate(update), true);
   assert.equal(isSavedProjectUpdate({ ...update, kind: "unknown" }), false);
   assert.equal(isSavedProjectUpdate({ ...update, item: null }), false);
+  assert.equal(isSavedProjectUpdate({ ...update, linkUrl: "javascript:alert(1)" }), false);
+  assert.equal(
+    isSavedProjectUpdate({ ...update, item: { ...previousItem, url: "javascript:alert(1)" } }),
+    false,
+  );
 });
 
 test("detectSavedToolUpdates reports live app/Space updates only when timestamp advances", () => {

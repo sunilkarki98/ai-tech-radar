@@ -9,6 +9,13 @@ import styles from "@/components/seo/seo-hubs.module.css";
 
 export const revalidate = 3600;
 
+export async function generateStaticParams() {
+  const report = await getToolsReport();
+  return getEligibleToolSources(report?.items ?? []).map((source) => ({
+    source: source.slug,
+  }));
+}
+
 type SourcePageProps = {
   params: Promise<{ source: string }>;
 };

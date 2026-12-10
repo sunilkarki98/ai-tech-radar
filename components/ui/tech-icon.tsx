@@ -14,6 +14,7 @@ import { resolveTechIconKind, type TechIconInput, type TechIconKind } from "@/li
 
 interface TechIconProps extends TechIconInput {
   size?: number;
+  boxSize?: number;
 }
 
 const KIND_LABELS: Record<TechIconKind, string> = {
@@ -104,11 +105,14 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
   }
 }
 
-export function TechIcon({ size = 16, ...input }: TechIconProps) {
+export function TechIcon({ size = 16, boxSize, ...input }: TechIconProps) {
   const kind = resolveTechIconKind(input);
   const label = input.language || KIND_LABELS[kind];
+  const boxStyle = typeof boxSize === "number"
+    ? { width: boxSize, height: boxSize, borderRadius: boxSize >= 40 ? 12 : 6 }
+    : undefined;
   return (
-    <span className="tech-icon-badge" data-tech={kind} title={label} aria-hidden="true">
+    <span className="tech-icon-badge" data-tech={kind} title={label} aria-hidden="true" style={boxStyle}>
       {renderGlyph(kind, size)}
     </span>
   );

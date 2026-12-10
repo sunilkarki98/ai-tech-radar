@@ -331,7 +331,12 @@ export interface ToolDiscoveryReport {
   items: DiscoveredTool[];
 }
 
-export type NewsCategory = "AI Labs" | "Engineering" | "Industry News" | "Community";
+export type NewsCategory =
+  | "AI Labs"
+  | "Engineering"
+  | "Industry News"
+  | "Community"
+  | "Research Papers";
 
 export interface NewsArticle {
   id: string;

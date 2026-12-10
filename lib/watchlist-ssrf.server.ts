@@ -95,3 +95,80 @@ export function buildPinnedRequestTarget(
     ...(isIP(hostname) === 0 ? { servername: hostname } : {}),
   };
 }
+
+export class BoundedTtlCache<T> {
+  private readonly entries = new Map<string, { expiresAt: number; value: T }>();
+  private readonly maxEntries: number;
+  private readonly ttlMs: number;
+
+  constructor(maxEntries = 500, ttlMs = 5 * 60 * 1000) {
+    this.maxEntries = Math.max(1, maxEntries);
+    this.ttlMs = Math.max(1, ttlMs);
+  }
+
+  get(key: string, now = Date.now()): T | undefined {
+    const entry = this.entries.get(key);
+    if (!entry) return undefined;
+    if (entry.expiresAt <= now) {
+      this.entries.delete(key);
+      return undefined;
+    }
+    this.entries.delete(key);
+    this.entries.set(key, entry);
+    return entry.value;
+  }
+
+  set(key: string, value: T, now = Date.now()): void {
+    this.entries.delete(key);
+    if (this.entries.size >= this.maxEntries) {
+      for (const [candidateKey, candidate] of this.entries) {
+        if (candidate.expiresAt <= now) this.entries.delete(candidateKey);
+      }
+      while (this.entries.size >= this.maxEntries) {
+        const oldestKey = this.entries.keys().next().value;
+        if (oldestKey === undefined) break;
+        this.entries.delete(oldestKey);
+      }
+    }
+    this.entries.set(key, { expiresAt: now + this.ttlMs, value });
+  }
+
+  get size(): number {
+    return this.entries.size;
+  }
+}
+
+export class SlidingWindowRateLimiter {
+  private readonly buckets = new Map<string, number[]>();
+  private readonly maxRequests: number;
+  private readonly windowMs: number;
+  private readonly maxKeys: number;
+
+  constructor(maxRequests = 30, windowMs = 60_000, maxKeys = 2000) {
+    this.maxRequests = Math.max(1, maxRequests);
+    this.windowMs = Math.max(1, windowMs);
+    this.maxKeys = Math.max(1, maxKeys);
+  }
+
+  check(key: string, now = Date.now()): { allowed: boolean; retryAfterSec: number } {
+    const cutoff = now - this.windowMs;
+    const existing = this.buckets.get(key) ?? [];
+    const active = existing.filter((timestamp) => timestamp > cutoff);
+
+    if (active.length >= this.maxRequests) {
+      this.buckets.delete(key);
+      this.buckets.set(key, active);
+      const retryAfterMs = Math.max(1000, active[0] + this.windowMs - now);
+      return { allowed: false, retryAfterSec: Math.ceil(retryAfterMs / 1000) };
+    }
+
+    active.push(now);
+    this.buckets.delete(key);
+    if (this.buckets.size >= this.maxKeys) {
+      const oldestKey = this.buckets.keys().next().value;
+      if (oldestKey !== undefined) this.buckets.delete(oldestKey);
+    }
+    this.buckets.set(key, active);
+    return { allowed: true, retryAfterSec: 0 };
+  }
+}

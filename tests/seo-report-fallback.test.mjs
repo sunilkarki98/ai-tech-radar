@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { afterEach, test } from "node:test";
-import { getRadarReport } from "../lib/radar.ts";
+import { getRadarReport, slimRadarReportForClient } from "../lib/radar.ts";
 import { getToolsReport } from "../lib/tool-discovery.ts";
 
 const localRadar = JSON.parse(await readFile(new URL("../reports/latest.json", import.meta.url), "utf8"));
@@ -74,4 +74,40 @@ test("keeps a newer non-empty remote tools report over the bundled report", asyn
   assert.equal(report?.items.length, 1);
   assert.equal(report?.items[0]?.name, localTools.items[0]?.name);
   assert.equal(report?.generated_at, "2099-12-31T00:00:00.000Z");
+});
+
+test("prefers newer bundled radar and trends reports over stale remote reports", async () => {
+  serveReports({
+    radar: { ...localRadar, collected_at: "2020-01-01T00:00:00.000Z", items: [localRadar.items[0]] },
+    trends: { ...localTrends, generated_at: "2020-01-01T00:00:00.000Z", projects: [] },
+  });
+
+  const report = await getRadarReport();
+
+  assert.equal(report?.items.length, localRadar.items.length);
+  assert.equal(report?.trends?.projects.length, localTrends.projects.length);
+});
+
+test("slimRadarReportForClient strips heavy sections and optional trend tables", () => {
+  const full = {
+    ...localRadar,
+    trends: localTrends,
+  };
+  const slim = slimRadarReportForClient(full);
+  assert.equal(slim?.sections.length, 0);
+  assert.equal(slim?.top_discoveries.length, 0);
+  assert.equal(slim?.items.length, localRadar.items.length);
+  assert.equal(slim?.trends?.projects.length, localTrends.projects.length);
+  assert.equal(slim?.trends?.app_trends, undefined);
+  assert.equal(slim?.trends?.model_trends, undefined);
+
+  const fullTrends = slimRadarReportForClient(full, { includeFullTrends: true });
+  assert.ok(fullTrends?.trends?.app_trends);
+  assert.equal(fullTrends?.sections.length, 0);
+
+  const exploreModels = slimRadarReportForClient(full, { includeExploreModels: true });
+  assert.ok(exploreModels?.trends?.model_trends?.models.length);
+  assert.deepEqual(exploreModels?.trends?.model_trends?.models[0]?.observations, []);
+  assert.ok(exploreModels?.trends?.openrouter_trends);
+  assert.equal(exploreModels?.trends?.app_trends, undefined);
 });

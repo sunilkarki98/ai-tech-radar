@@ -11,13 +11,26 @@ export interface SavedProjectUpdate {
   linkUrl: string;
 }
 
+export function isSafeWebUrl(value: unknown): value is string {
+  if (typeof value !== "string" || !value.trim()) return false;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 function isRadarItem(value: unknown): value is RadarItem {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
   return (
     typeof item.title === "string" &&
-    typeof item.url === "string" &&
-    typeof item.category === "string"
+    isSafeWebUrl(item.url) &&
+    typeof item.category === "string" &&
+    (item.latest_release_url === undefined ||
+      item.latest_release_url === null ||
+      isSafeWebUrl(item.latest_release_url))
   );
 }
 
@@ -32,7 +45,7 @@ export function isSavedProjectUpdate(value: unknown): value is SavedProjectUpdat
     isRadarItem(update.item) &&
     typeof update.message === "string" &&
     typeof update.occurredAt === "string" &&
-    typeof update.linkUrl === "string"
+    isSafeWebUrl(update.linkUrl)
   );
 }
 
@@ -71,7 +84,7 @@ export function detectSavedProjectUpdates(
       item: current,
       message: `Published a new release: ${currentTag}.`,
       occurredAt,
-      linkUrl: current.latest_release_url || current.url,
+      linkUrl: isSafeWebUrl(current.latest_release_url) ? current.latest_release_url : current.url,
     });
   }
 
@@ -125,7 +138,9 @@ export function detectSavedToolUpdates(
 
   const occurredAt = currAtRaw || new Date().toISOString();
   const updateKey = currLabel || occurredAt;
-  const linkUrl = current.signals?.latest_update_url || current.url;
+  const linkUrl = isSafeWebUrl(current.signals?.latest_update_url)
+    ? current.signals.latest_update_url
+    : current.url;
   const message = currLabel
     ? `Updated: ${currLabel}.`
     : `New app or Space activity recorded on ${occurredAt.slice(0, 10)}.`;

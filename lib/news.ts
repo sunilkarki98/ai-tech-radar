@@ -5,6 +5,7 @@ import type {
   NewsCategory,
   NewsReport,
   RadarDispatchItem,
+  RadarItem,
   RadarReport,
 } from "../types/radar.ts";
 
@@ -58,8 +59,8 @@ const NEWS_REPORT_URL =
   process.env.NEWS_REPORT_URL ??
   "https://raw.githubusercontent.com/sunilkarki98/ai-tech-radar/main/reports/news.json";
 
-const DEFAULT_FETCH_TIMEOUT_MS = 6500;
-const STALE_SNAPSHOT_MS = 30 * 60 * 1000;
+const DEFAULT_FETCH_TIMEOUT_MS = 4000;
+const STALE_SNAPSHOT_MS = 6 * 60 * 60 * 1000;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -412,20 +413,91 @@ async function readLocalNewsSnapshot(): Promise<NewsReport | null> {
   }
 }
 
-export async function getNewsReport(): Promise<NewsReport | null> {
-  const localSnapshot = await readLocalNewsSnapshot();
-  const isFreshLocal =
-    localSnapshot &&
-    Date.now() - Date.parse(localSnapshot.generated_at) < STALE_SNAPSHOT_MS;
-  if (isFreshLocal) return localSnapshot;
+/** Converts Hugging Face daily research papers from RadarReport into NewsArticle entries. */
+export function papersToNewsArticles(items: RadarItem[], fallbackDate?: string | null): NewsArticle[] {
+  const articles: NewsArticle[] = [];
+  for (const item of items) {
+    const isPaper =
+      item.url.includes("huggingface.co/papers/") ||
+      item.category.toLowerCase().includes("paper");
+    if (!isPaper || !isHttpUrl(item.url)) continue;
 
-  try {
-    const live = await collectNews();
-    if (live.items.length > 0) return live;
-  } catch {
-    // Fall back to saved snapshots below.
+    const publishedAt =
+      item.published_at ??
+      (item.updated ? `${item.updated}T00:00:00.000Z` : undefined) ??
+      fallbackDate ??
+      new Date().toISOString();
+    articles.push({
+      id: `hf-papers::${item.url}`,
+      title: item.title,
+      url: item.url,
+      summary: item.description || "Daily AI research paper featured on Hugging Face.",
+      published_at: publishedAt,
+      sourceId: "hf-daily-papers",
+      sourceName: "Hugging Face Papers",
+      sourceUrl: "https://huggingface.co/papers",
+      category: "Research Papers",
+      points: item.points,
+      comments: item.comments,
+      discussionUrl: item.discussion_url && isHttpUrl(item.discussion_url) ? item.discussion_url : undefined,
+    });
+  }
+  return articles;
+}
+
+/** Merges NewsReport articles with daily research papers sorted newest first. */
+export function mergeNewsAndPapers(
+  newsReport: NewsReport | null,
+  radarReport: RadarReport | null,
+): NewsReport | null {
+  const paperArticles = radarReport
+    ? papersToNewsArticles(radarReport.items, radarReport.collected_at)
+    : [];
+  if (!newsReport && paperArticles.length === 0) return null;
+
+  const baseItems = newsReport?.items ?? [];
+  const seen = new Set(baseItems.map((entry) => canonicalNewsUrl(entry.url)));
+  const merged = [...baseItems];
+  for (const paper of paperArticles) {
+    const key = canonicalNewsUrl(paper.url);
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push(paper);
+    }
+  }
+  merged.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+
+  const sources = [...(newsReport?.sources ?? [])];
+  if (paperArticles.length > 0 && !sources.some((s) => s.id === "hf-daily-papers")) {
+    sources.push({
+      id: "hf-daily-papers",
+      name: "Hugging Face Papers",
+      category: "Research Papers",
+      url: "https://huggingface.co/papers",
+      status: "available",
+    });
   }
 
+  return {
+    schema_version: newsReport?.schema_version ?? 1,
+    generated_at: newsReport?.generated_at ?? radarReport?.collected_at ?? new Date().toISOString(),
+    total: merged.length,
+    sources,
+    sources_unavailable: newsReport?.sources_unavailable ?? [],
+    items: merged,
+  };
+}
+
+export async function getNewsReport(): Promise<NewsReport | null> {
+  const localSnapshot = await readLocalNewsSnapshot();
+  const localTs = localSnapshot ? Date.parse(localSnapshot.generated_at) : NaN;
+  const nowMs = Date.now();
+
+  if (localSnapshot && Number.isFinite(localTs) && nowMs - localTs < STALE_SNAPSHOT_MS) {
+    return localSnapshot;
+  }
+
+  let remoteSnapshot: NewsReport | null = null;
   try {
     const requestInit: RequestInit & { next?: { revalidate?: number } } = {
       next: { revalidate: 900 },
@@ -434,11 +506,32 @@ export async function getNewsReport(): Promise<NewsReport | null> {
     };
     const response = await fetch(NEWS_REPORT_URL, requestInit);
     if (response.ok) {
-      return validateNewsReport(await response.json());
+      const parsed = validateNewsReport(await response.json());
+      if (parsed.items.length > 0) {
+        remoteSnapshot = parsed;
+      }
     }
   } catch {
-    // Fall back to local snapshot.
+    // Fall back to live collection or local snapshot below.
   }
 
-  return localSnapshot;
+  const remoteTs = remoteSnapshot ? Date.parse(remoteSnapshot.generated_at) : NaN;
+  const freshestSnapshot =
+    remoteSnapshot && (!Number.isFinite(localTs) || (Number.isFinite(remoteTs) && remoteTs >= localTs))
+      ? remoteSnapshot
+      : localSnapshot;
+  const freshestTs = freshestSnapshot ? Date.parse(freshestSnapshot.generated_at) : NaN;
+
+  if (freshestSnapshot && Number.isFinite(freshestTs) && nowMs - freshestTs < STALE_SNAPSHOT_MS) {
+    return freshestSnapshot;
+  }
+
+  try {
+    const live = await collectNews();
+    if (live.items.length > 0) return live;
+  } catch {
+    // Fall back to freshest saved snapshot below.
+  }
+
+  return freshestSnapshot;
 }

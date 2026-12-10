@@ -14,6 +14,10 @@ export function WatchlistToggleButton(props: WatchlistToggleButtonProps) {
   const isSaved = props.item
     ? profile.savedItems.some((saved) => saved.url === props.item.url)
     : profile.savedTools.some((saved) => saved.url === props.tool.url);
+  const itemName = props.item ? props.item.title : props.tool.name;
+  const label = isSaved
+    ? `Remove ${itemName} from Watchlist`
+    : `Save ${itemName} to Watchlist`;
 
   function handleToggle() {
     if (props.item) toggleSaved(props.item);
@@ -27,9 +31,11 @@ export function WatchlistToggleButton(props: WatchlistToggleButtonProps) {
       onClick={handleToggle}
       disabled={!isReady}
       aria-pressed={isSaved}
+      aria-label={label}
+      title={label}
     >
       {isSaved ? <BookmarkCheck size={15} aria-hidden="true" /> : <Bookmark size={15} aria-hidden="true" />}
-      <span>{isSaved ? "In Watchlist" : "Save to Watchlist"}</span>
+      <span className="sr-only">{label}</span>
     </button>
   );
 }

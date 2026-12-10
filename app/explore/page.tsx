@@ -1,42 +1,37 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ExplorePageView } from "@/components/explore/explore-page";
-import { getRadarReport } from "@/lib/radar";
+import { getRadarReport, slimRadarReportForClient } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { WorkspaceLoading } from "@/components/ui/workspace-loading";
-import type { RouteSearchParams } from "@/lib/route-search-params";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Explore AI Apps, Projects & Papers",
+  title: "Explore AI Apps, Repos & Models",
   description:
-    "Search source-checked AI apps, open-source projects, and research papers in one source-linked discovery feed.",
+    "Search source-checked AI apps, open-source repositories, and Hugging Face & OpenRouter AI models in one discovery catalog.",
   alternates: { canonical: "/explore" },
   openGraph: {
-    title: "Explore AI Apps, Projects & Papers — AI Tech Radar",
+    title: "Explore AI Apps, Repos & Models — AI Tech Radar",
     description:
-      "Search source-checked AI apps, open-source projects, and research papers in one source-linked discovery feed.",
+      "Search source-checked AI apps, open-source repositories, and Hugging Face & OpenRouter AI models in one discovery catalog.",
     url: "/explore",
     type: "website",
   },
 };
 
-export default async function ExplorePage({
-  searchParams,
-}: {
-  searchParams: Promise<RouteSearchParams>;
-}) {
-  const [radarReport, toolsReport, resolvedSearchParams] = await Promise.all([
+export default async function ExplorePage() {
+  const [radarReport, toolsReport] = await Promise.all([
     getRadarReport(),
     getToolsReport(),
-    searchParams,
   ]);
 
   return (
-    <Suspense fallback={<WorkspaceLoading title="Explore apps, projects, and papers" status="Loading discoveries…" activePage="explore" />}>
+    <Suspense fallback={<WorkspaceLoading title="Explore apps, repos, and models" status="Loading discoveries…" activePage="explore" />}>
       <ExplorePageView
-        radarReport={radarReport}
+        radarReport={slimRadarReportForClient(radarReport, { includeExploreModels: true })}
         toolsReport={toolsReport}
-        initialSearchParams={resolvedSearchParams}
       />
     </Suspense>
   );

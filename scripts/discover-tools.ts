@@ -737,10 +737,17 @@ export async function saveToolSnapshot(
 
 async function main(): Promise<void> {
   const report = await discoverTools();
-  const iconCount = await cacheDiscoveredToolIcons(report.items);
   const outputDir = path.resolve("reports");
   await fs.mkdir(outputDir, { recursive: true });
   const outputPath = path.join(outputDir, "tools.json");
+  if (report.total === 0) {
+    const hasExisting = await fs.stat(outputPath).then(() => true).catch(() => false);
+    if (hasExisting) {
+      console.warn("Tool discovery returned 0 verified items; preserving existing reports/tools.json.");
+      return;
+    }
+  }
+  const iconCount = await cacheDiscoveredToolIcons(report.items);
   await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   const snapshotPath = await saveToolSnapshot(report);
   console.log(`Created reports/tools.json (${snapshotPath}) with ${report.total} verified tool candidates and ${iconCount} cached app icons.`);
