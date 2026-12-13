@@ -1,378 +1,306 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T16:52:13.870Z",
-  "as_of": "2026-12-12T16:52:15.197Z",
+  "generated_at": "2026-12-13T15:57:20.718Z",
+  "as_of": "2026-12-13T15:57:22.424Z",
   "errors": [],
   "apps": {
     "day": {
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-11",
-      "as_of": "2026-12-12T16:52:14.185Z",
+      "start_date": "2026-12-12",
+      "end_date": "2026-12-12",
+      "as_of": "2026-12-13T15:57:21.231Z",
       "rows": [
         {
           "id": "2668297",
           "name": "Codex",
           "url": "https://openrouter.ai/apps",
           "rank": 1,
-          "total_tokens": "969141675920",
-          "total_requests": 8841485
+          "total_tokens": "832874097367",
+          "total_requests": 7950190
         },
         {
-          "id": "2434899",
-          "name": "Toloka MLHub Reasoning Test",
+          "id": "5610566",
+          "name": "Project Babel Zig Olympics VI",
           "url": "https://openrouter.ai/apps",
           "rank": 2,
-          "total_tokens": "233547968274",
-          "total_requests": 2499511
+          "total_tokens": "62325836972",
+          "total_requests": 5684556
         },
         {
-          "id": "2262242",
-          "name": "Kilo Code",
+          "id": "2699842",
+          "name": "ISEKAI ZERO",
           "url": "https://openrouter.ai/apps",
           "rank": 3,
-          "total_tokens": "993529612446",
-          "total_requests": 9528700
+          "total_tokens": "141087036504",
+          "total_requests": 1723720
         },
         {
-          "id": "4706207",
-          "name": "DeepSeek Harness",
+          "id": "4132065",
+          "name": "Hello Minds, powered by Ethoswarm",
           "url": "https://openrouter.ai/apps",
           "rank": 4,
-          "total_tokens": "513490873318",
-          "total_requests": 3273390
+          "total_tokens": "85797223691",
+          "total_requests": 442228
         },
         {
-          "id": "2823465",
-          "name": "RunAI Coder",
+          "id": "4927060",
+          "name": "Orbio",
           "url": "https://openrouter.ai/apps",
           "rank": 5,
-          "total_tokens": "67690208697",
-          "total_requests": 428103
+          "total_tokens": "62686960945",
+          "total_requests": 209461
         },
         {
-          "id": "169295",
-          "name": "Portkey AI",
+          "id": "189563",
+          "name": "OpenHands",
           "url": "https://openrouter.ai/apps",
           "rank": 6,
-          "total_tokens": "189179271986",
-          "total_requests": 18415585
-        },
-        {
-          "id": "3682314",
-          "name": "omp",
-          "url": "https://openrouter.ai/apps",
-          "rank": 7,
-          "total_tokens": "469562711936",
-          "total_requests": 4046467
-        },
-        {
-          "id": "3067167",
-          "name": "Hermes Agent",
-          "url": "https://openrouter.ai/apps",
-          "rank": 8,
-          "total_tokens": "1880759967471",
-          "total_requests": 17339383
-        },
-        {
-          "id": "2524738",
-          "name": "LangChain",
-          "url": "https://openrouter.ai/apps",
-          "rank": 9,
-          "total_tokens": "77785866193",
-          "total_requests": 2273076
-        },
-        {
-          "id": "4580044",
-          "name": "HighLevel",
-          "url": "https://openrouter.ai/apps",
-          "rank": 10,
-          "total_tokens": "96614190776",
-          "total_requests": 1434177
+          "total_tokens": "141171038964",
+          "total_requests": 1558932
         }
       ]
     },
     "week": {
-      "start_date": "2026-12-05",
-      "end_date": "2026-12-11",
-      "as_of": "2026-12-12T16:52:14.180Z",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-12",
+      "as_of": "2026-12-13T15:57:21.155Z",
       "rows": [
         {
           "id": "2627404",
           "name": "Claude Code",
           "url": "https://openrouter.ai/apps",
           "rank": 1,
-          "total_tokens": "18313986409128",
-          "total_requests": 153130125
+          "total_tokens": "19502173538434",
+          "total_requests": 164204334
         },
         {
           "id": "2853275",
           "name": "pi",
           "url": "https://openrouter.ai/apps",
           "rank": 2,
-          "total_tokens": "8938912302457",
-          "total_requests": 103380097
+          "total_tokens": "9125032079185",
+          "total_requests": 107558577
         },
         {
           "id": "2668297",
           "name": "Codex",
           "url": "https://openrouter.ai/apps",
           "rank": 3,
-          "total_tokens": "3555825289887",
-          "total_requests": 44349921
+          "total_tokens": "4019202344675",
+          "total_requests": 46871033
         },
         {
           "id": "3682314",
           "name": "omp",
           "url": "https://openrouter.ai/apps",
           "rank": 4,
-          "total_tokens": "2751681758851",
-          "total_requests": 26098609
+          "total_tokens": "2785929406735",
+          "total_requests": 26315748
+        },
+        {
+          "id": "2434899",
+          "name": "Toloka MLHub Reasoning Test",
+          "url": "https://openrouter.ai/apps",
+          "rank": 5,
+          "total_tokens": "437586948257",
+          "total_requests": 4588123
+        },
+        {
+          "id": "4706207",
+          "name": "DeepSeek Harness",
+          "url": "https://openrouter.ai/apps",
+          "rank": 6,
+          "total_tokens": "2805248682909",
+          "total_requests": 18209616
+        },
+        {
+          "id": "3003505",
+          "name": "Strix",
+          "url": "https://openrouter.ai/apps",
+          "rank": 7,
+          "total_tokens": "3106691103288",
+          "total_requests": 34486749
+        },
+        {
+          "id": "189563",
+          "name": "OpenHands",
+          "url": "https://openrouter.ai/apps",
+          "rank": 8,
+          "total_tokens": "1249871740187",
+          "total_requests": 11895339
         },
         {
           "id": "2823243",
           "name": "ZCode",
           "url": "https://openrouter.ai/apps",
-          "rank": 5,
-          "total_tokens": "401686038935",
-          "total_requests": 2751307
-        },
-        {
-          "id": "2434899",
-          "name": "Toloka MLHub Reasoning Test",
-          "url": "https://openrouter.ai/apps",
-          "rank": 6,
-          "total_tokens": "334486158196",
-          "total_requests": 3529126
-        },
-        {
-          "id": "3003505",
-          "name": "Strix",
-          "url": "https://openrouter.ai/apps",
-          "rank": 7,
-          "total_tokens": "3133556805906",
-          "total_requests": 34878128
-        },
-        {
-          "id": "4706207",
-          "name": "DeepSeek Harness",
-          "url": "https://openrouter.ai/apps",
-          "rank": 8,
-          "total_tokens": "2678707660990",
-          "total_requests": 17846270
-        },
-        {
-          "id": "189563",
-          "name": "OpenHands",
-          "url": "https://openrouter.ai/apps",
           "rank": 9,
-          "total_tokens": "1241467016443",
-          "total_requests": 11543157
+          "total_tokens": "431830637808",
+          "total_requests": 2961780
         },
         {
           "id": "2524738",
           "name": "LangChain",
           "url": "https://openrouter.ai/apps",
           "rank": 10,
-          "total_tokens": "426510112879",
-          "total_requests": 14102343
+          "total_tokens": "381996287527",
+          "total_requests": 14102913
         }
       ]
     },
     "month": {
-      "start_date": "2026-11-12",
-      "end_date": "2026-12-11",
-      "as_of": "2026-12-12T16:52:15.197Z",
+      "start_date": "2026-11-13",
+      "end_date": "2026-12-12",
+      "as_of": "2026-12-13T15:57:22.424Z",
       "rows": [
         {
           "id": "2627404",
           "name": "Claude Code",
           "url": "https://openrouter.ai/apps",
           "rank": 1,
-          "total_tokens": "57275246390691",
-          "total_requests": 512852134
+          "total_tokens": "58837547478682",
+          "total_requests": 524650616
         },
         {
           "id": "2853275",
           "name": "pi",
           "url": "https://openrouter.ai/apps",
           "rank": 2,
-          "total_tokens": "29050814054602",
-          "total_requests": 327923807
+          "total_tokens": "29564492633093",
+          "total_requests": 335181364
         },
         {
           "id": "2262242",
           "name": "Kilo Code",
           "url": "https://openrouter.ai/apps",
           "rank": 3,
-          "total_tokens": "33369668577842",
-          "total_requests": 311429436
+          "total_tokens": "33169998893303",
+          "total_requests": 310368245
         },
         {
           "id": "3003505",
           "name": "Strix",
           "url": "https://openrouter.ai/apps",
           "rank": 4,
-          "total_tokens": "12421248384812",
-          "total_requests": 129546925
+          "total_tokens": "12188991401930",
+          "total_requests": 127025389
         },
         {
           "id": "169295",
           "name": "Portkey AI",
           "url": "https://openrouter.ai/apps",
           "rank": 5,
-          "total_tokens": "6896478609686",
-          "total_requests": 405061978
-        },
-        {
-          "id": "3067167",
-          "name": "Hermes Agent",
-          "url": "https://openrouter.ai/apps",
-          "rank": 6,
-          "total_tokens": "55928374243437",
-          "total_requests": 495620350
+          "total_tokens": "6899297863153",
+          "total_requests": 408725440
         },
         {
           "id": "2668297",
           "name": "Codex",
           "url": "https://openrouter.ai/apps",
-          "rank": 7,
-          "total_tokens": "13466445179432",
-          "total_requests": 178430209
+          "rank": 6,
+          "total_tokens": "13605764073598",
+          "total_requests": 175626778
         },
         {
           "id": "4706207",
           "name": "DeepSeek Harness",
           "url": "https://openrouter.ai/apps",
+          "rank": 7,
+          "total_tokens": "10702831655845",
+          "total_requests": 69942891
+        },
+        {
+          "id": "3067167",
+          "name": "Hermes Agent",
+          "url": "https://openrouter.ai/apps",
           "rank": 8,
-          "total_tokens": "10649380961144",
-          "total_requests": 69674681
+          "total_tokens": "55696347214232",
+          "total_requests": 494584667
         },
         {
           "id": "189563",
           "name": "OpenHands",
           "url": "https://openrouter.ai/apps",
           "rank": 9,
-          "total_tokens": "4735171549907",
-          "total_requests": 45733280
+          "total_tokens": "4721390152846",
+          "total_requests": 45570722
         },
         {
           "id": "4913981",
           "name": "Minds by Authentic Intelligence",
           "url": "https://openrouter.ai/apps",
           "rank": 10,
-          "total_tokens": "1888478647790",
-          "total_requests": 60925700
+          "total_tokens": "1700109861999",
+          "total_requests": 56843157
         }
       ]
     }
   },
   "models": {
     "day": {
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-11",
-      "comparison_start_date": "2026-12-10",
-      "comparison_end_date": "2026-12-10",
-      "as_of": "2026-12-12T16:52:14.164Z",
+      "start_date": "2026-12-12",
+      "end_date": "2026-12-12",
+      "comparison_start_date": "2026-12-11",
+      "comparison_end_date": "2026-12-11",
+      "as_of": "2026-12-13T15:57:20.947Z",
       "rows": [
         {
-          "id": "thinkingmachines/inkling-2-small-20261107",
-          "name": "thinkingmachines/inkling-2-small-20261107",
-          "url": "https://openrouter.ai/thinkingmachines/inkling-2-small-20261107",
+          "id": "perplexity/pplx-decider-v1.3-20261112:free",
+          "name": "perplexity/pplx-decider-v1.3-20261112:free",
+          "url": "https://openrouter.ai/perplexity/pplx-decider-v1.3-20261112%3Afree",
           "rank": 1,
-          "total_tokens": "234102708284",
-          "previous_total_tokens": "143438783198",
-          "delta_tokens": "90663925086",
-          "growth_percent": 63.2
+          "total_tokens": "248235963934",
+          "previous_total_tokens": "153795465487",
+          "delta_tokens": "94440498447",
+          "growth_percent": 61.4
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro-20261023",
+          "name": "moonshotai/kimi-k3.1-pro-20261023",
+          "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro-20261023",
+          "rank": 2,
+          "total_tokens": "1552440739167",
+          "previous_total_tokens": "1081390158110",
+          "delta_tokens": "471050581057",
+          "growth_percent": 43.55
         },
         {
           "id": "meta/muse-ember-1.1-20261208:free",
           "name": "meta/muse-ember-1.1-20261208:free",
           "url": "https://openrouter.ai/meta/muse-ember-1.1-20261208%3Afree",
-          "rank": 2,
-          "total_tokens": "3244092051487",
-          "previous_total_tokens": "2571662884814",
-          "delta_tokens": "672429166673",
-          "growth_percent": 26.14
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash-20261017",
-          "name": "deepseek/deepseek-v4.1-flash-20261017",
-          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017",
           "rank": 3,
-          "total_tokens": "14339092231867",
-          "previous_total_tokens": "12029909130138",
-          "delta_tokens": "2309183101729",
-          "growth_percent": 19.19
+          "total_tokens": "3531291812743",
+          "previous_total_tokens": "3244092051487",
+          "delta_tokens": "287199761256",
+          "growth_percent": 8.85
         },
         {
-          "id": "openai/gpt-6.1-sol-20260929",
-          "name": "openai/gpt-6.1-sol-20260929",
-          "url": "https://openrouter.ai/openai/gpt-6.1-sol-20260929",
+          "id": "qwen/qwen4-35b-a3b-20261203",
+          "name": "qwen/qwen4-35b-a3b-20261203",
+          "url": "https://openrouter.ai/qwen/qwen4-35b-a3b-20261203",
           "rank": 4,
-          "total_tokens": "360511602033",
-          "previous_total_tokens": "312641375476",
-          "delta_tokens": "47870226557",
-          "growth_percent": 15.31
-        },
-        {
-          "id": "z-ai/glm-5.3-flash-20260826",
-          "name": "z-ai/glm-5.3-flash-20260826",
-          "url": "https://openrouter.ai/z-ai/glm-5.3-flash-20260826",
-          "rank": 5,
-          "total_tokens": "2220557903086",
-          "previous_total_tokens": "1930488244665",
-          "delta_tokens": "290069658421",
-          "growth_percent": 15.02
-        },
-        {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
-          "name": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
-          "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b-20260604%3Afree",
-          "rank": 6,
-          "total_tokens": "563860410703",
-          "previous_total_tokens": "504928446405",
-          "delta_tokens": "58931964298",
-          "growth_percent": 11.67
-        },
-        {
-          "id": "openai/gpt-5.6-luna-20260709",
-          "name": "openai/gpt-5.6-luna-20260709",
-          "url": "https://openrouter.ai/openai/gpt-5.6-luna-20260709",
-          "rank": 7,
-          "total_tokens": "161651197713",
-          "previous_total_tokens": "145585648994",
-          "delta_tokens": "16065548719",
-          "growth_percent": 11.03
-        },
-        {
-          "id": "openai/gpt-6.1-terra-20261026",
-          "name": "openai/gpt-6.1-terra-20261026",
-          "url": "https://openrouter.ai/openai/gpt-6.1-terra-20261026",
-          "rank": 8,
-          "total_tokens": "168665749244",
-          "previous_total_tokens": "157669379449",
-          "delta_tokens": "10996369795",
-          "growth_percent": 6.97
+          "total_tokens": "230362988907",
+          "previous_total_tokens": "219219399664",
+          "delta_tokens": "11143589243",
+          "growth_percent": 5.08
         },
         {
           "id": "minimax/minimax-m3-20260531",
           "name": "minimax/minimax-m3-20260531",
           "url": "https://openrouter.ai/minimax/minimax-m3-20260531",
-          "rank": 9,
-          "total_tokens": "90742950308",
-          "previous_total_tokens": "85085754482",
-          "delta_tokens": "5657195826",
-          "growth_percent": 6.64
+          "rank": 5,
+          "total_tokens": "95002165898",
+          "previous_total_tokens": "90742950308",
+          "delta_tokens": "4259215590",
+          "growth_percent": 4.69
         },
         {
-          "id": "qwen/qwen3.8-27b-20260814",
-          "name": "qwen/qwen3.8-27b-20260814",
-          "url": "https://openrouter.ai/qwen/qwen3.8-27b-20260814",
-          "rank": 10,
-          "total_tokens": "114256494689",
-          "previous_total_tokens": "110447726355",
-          "delta_tokens": "3808768334",
-          "growth_percent": 3.44
+          "id": "liquid/d1-ultra-20261015",
+          "name": "liquid/d1-ultra-20261015",
+          "url": "https://openrouter.ai/liquid/d1-ultra-20261015",
+          "rank": 6,
+          "total_tokens": "92733806968",
+          "previous_total_tokens": "92296042990",
+          "delta_tokens": "437763978",
+          "growth_percent": 0.47
         }
       ]
     },
@@ -381,7 +309,7 @@
       "end_date": "2026-12-06",
       "comparison_start_date": "2026-11-23",
       "comparison_end_date": "2026-11-29",
-      "as_of": "2026-12-12T16:52:14.333Z",
+      "as_of": "2026-12-13T15:57:21.144Z",
       "rows": [
         {
           "id": "openai/gpt-5.6-luna-20260709",
@@ -490,7 +418,7 @@
       "end_date": "2026-11-30",
       "comparison_start_date": "2026-10-01",
       "comparison_end_date": "2026-10-31",
-      "as_of": "2026-12-12T16:52:14.490Z",
+      "as_of": "2026-12-13T15:57:21.313Z",
       "rows": [
         {
           "id": "moonshotai/kimi-k3.1-pro-20261023",
@@ -595,7 +523,7 @@
       ]
     }
   },
-  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-12T16:52:15.197Z.",
-  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-12T16:52:15.197Z.",
+  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-13T15:57:22.424Z.",
+  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-13T15:57:22.424Z.",
   "status": "available"
 }
