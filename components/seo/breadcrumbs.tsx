@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { buildBreadcrumbList, serializeJsonLd, type BreadcrumbItem } from "@/lib/breadcrumb-schema";
+import {
+  buildBreadcrumbList,
+  jsonLdScriptAttributes,
+  type BreadcrumbItem,
+} from "@/lib/breadcrumb-schema";
 import { siteUrl } from "@/lib/site-url";
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
@@ -23,12 +27,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           );
         })}
       </nav>
-      {breadcrumbList && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbList) }}
-        />
-      )}
+      {breadcrumbList && <script {...jsonLdScriptAttributes(breadcrumbList)} />}
     </>
   );
 }

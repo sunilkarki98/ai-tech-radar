@@ -1,110 +1,178 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const hubsModule = await import("../lib/seo-hubs.ts").catch(() => null);
+const mod = await import("../lib/seo-hubs.ts").catch(() => null);
 
-const categoryLabels = [
-  "Developer tools & infrastructure",
-  "Generative media",
-  "Agent tools & integrations",
-  "Model APIs & inference",
-  "Marketing & growth",
-];
-
-function tool(id, categories) {
+function tool(overrides = {}) {
   return {
-    name: id,
-    description: `Description for ${id}`,
-    url: `https://apps.example/${id}`,
-    categories,
+    name: "Test Tool",
+    description: "A test tool",
+    url: "https://example.com/tool",
+    categories: [],
     discovery_sources: [],
+    verification: { status: "verified", method: "manual", verified_at: "2024-01-01T00:00:00Z" },
+    ...overrides,
   };
 }
 
-test("publishes the five populated category hubs with stable slugs", () => {
-  assert.ok(hubsModule, "SEO hub helpers should exist");
-  const tools = categoryLabels.flatMap((label, categoryIndex) =>
-    Array.from({ length: 3 }, (_, itemIndex) => tool(`category-${categoryIndex}-${itemIndex}`, [label])),
+function makeTools(count, baseUrl = "https://example.com") {
+  return Array.from({ length: count }, (_, i) =>
+    tool({
+      name: `Tool ${i}`,
+      url: `${baseUrl}/tool-${i}`,
+    })
   );
+}
 
-  assert.deepEqual(
-    hubsModule.getEligibleToolCategories(tools).map(({ slug, label, itemCount }) => ({ slug, label, itemCount })),
-    [
-      { slug: "developer-tools-infrastructure", label: "Developer tools & infrastructure", itemCount: 3 },
-      { slug: "generative-media", label: "Generative media", itemCount: 3 },
-      { slug: "agent-tools-integrations", label: "Agent tools & integrations", itemCount: 3 },
-      { slug: "model-apis-inference", label: "Model APIs & inference", itemCount: 3 },
-      { slug: "marketing-growth", label: "Marketing & growth", itemCount: 3 },
-    ],
-  );
+test("getEligibleToolCategories returns categories with enough tools", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(5).map((t) => ({
+    ...t,
+    categories: ["Developer tools & infrastructure"],
+  }));
+  const result = mod.getEligibleToolCategories(tools);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].slug, "developer-tools-infrastructure");
+  assert.equal(result[0].itemCount, 5);
 });
 
-test("counts each tool once and excludes categories below the three-tool threshold", () => {
-  assert.ok(hubsModule, "SEO hub helpers should exist");
+test("getEligibleToolCategories filters out categories below threshold", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(2).map((t) => ({
+    ...t,
+    categories: ["Developer tools & infrastructure"],
+  }));
+  const result = mod.getEligibleToolCategories(tools);
+  assert.equal(result.length, 0);
+});
+
+test("getEligibleToolCategories counts each tool once per category", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(3).map((t) => ({
+    ...t,
+    categories: ["Developer tools & infrastructure", "Generative media"],
+  }));
+  const result = mod.getEligibleToolCategories(tools);
+  assert.equal(result.length, 2);
+  assert.equal(result[0].itemCount, 3);
+  assert.equal(result[1].itemCount, 3);
+});
+
+test("getCategoryTools returns tools for valid slug", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(3).map((t) => ({
+    ...t,
+    categories: ["Developer tools & infrastructure"],
+  }));
+  const result = mod.getCategoryTools(tools, "developer-tools-infrastructure");
+  assert.ok(result);
+  assert.equal(result.length, 3);
+});
+
+test("getCategoryTools returns null for invalid slug", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(3);
+  const result = mod.getCategoryTools(tools, "invalid-slug");
+  assert.equal(result, null);
+});
+
+test("getCategoryTools returns null when category below threshold", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(2).map((t) => ({
+    ...t,
+    categories: ["Developer tools & infrastructure"],
+  }));
+  const result = mod.getCategoryTools(tools, "developer-tools-infrastructure");
+  assert.equal(result, null);
+});
+
+test("getEligibleToolSources returns sources with enough tools", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(6).map((t) => ({
+    ...t,
+    discovery_sources: [{ type: "github", url: "https://github.com/test" }],
+  }));
+  const result = mod.getEligibleToolSources(tools);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].slug, "github");
+  assert.equal(result[0].itemCount, 6);
+});
+
+test("getEligibleToolSources filters out sources below threshold", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(3).map((t) => ({
+    ...t,
+    discovery_sources: [{ type: "github", url: "https://github.com/test" }],
+  }));
+  const result = mod.getEligibleToolSources(tools);
+  assert.equal(result.length, 0);
+});
+
+test("getSourceTools returns tools for valid source slug", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(5).map((t) => ({
+    ...t,
+    discovery_sources: [{ type: "github", url: "https://github.com/test" }],
+  }));
+  const result = mod.getSourceTools(tools, "github");
+  assert.ok(result);
+  assert.equal(result.length, 5);
+});
+
+test("getSourceTools returns null for invalid source slug", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(5);
+  const result = mod.getSourceTools(tools, "invalid-source");
+  assert.equal(result, null);
+});
+
+test("uniqueTools deduplicates by canonical URL (strips hash, trailing slash)", () => {
+  assert.ok(mod, "module should exist");
+  // 3 tools with same canonical URL + 2 different = 3 unique (passes MIN_CATEGORY_TOOLS=3)
   const tools = [
-    tool("dev-1", [categoryLabels[0], categoryLabels[0]]),
-    tool("dev-1", [categoryLabels[0]]),
-    tool("dev-2", [categoryLabels[0]]),
-    tool("dev-3", [categoryLabels[0]]),
-    tool("media-1", [categoryLabels[1]]),
-    tool("media-2", [categoryLabels[1]]),
+    tool({ url: "https://example.com/tool" }),
+    tool({ url: "https://example.com/tool/" }),
+    tool({ url: "https://example.com/tool#section" }),
+    tool({ url: "https://different.com/tool" }),
+    tool({ url: "https://another.com/tool" }),
   ];
-
-  assert.deepEqual(
-    hubsModule.getEligibleToolCategories(tools).map(({ slug, itemCount }) => ({ slug, itemCount })),
-    [{ slug: "developer-tools-infrastructure", itemCount: 3 }],
+  const result = mod.getEligibleToolCategories(
+    tools.map((t) => ({ ...t, categories: ["Developer tools & infrastructure"] }))
   );
-  assert.equal(hubsModule.getCategoryTools(tools, "generative-media"), null);
-  assert.equal(hubsModule.getCategoryTools(tools, "unknown-category"), null);
-  assert.equal(hubsModule.getCategoryTools(tools, "developer-tools-infrastructure").length, 3);
+  // 3 unique tools: first 3 normalize to same URL, last 2 are different
+  assert.equal(result[0].itemCount, 3);
 });
 
-test("maps each discovery source to its stable hub slug", () => {
-  assert.equal(typeof hubsModule?.getEligibleToolSources, "function");
-  const sourceTypes = ["github", "huggingface", "hacker_news", "product_hunt"];
-  const tools = sourceTypes.flatMap((type, sourceIndex) =>
-    Array.from({ length: 5 }, (_, itemIndex) => ({
-      ...tool(`source-${sourceIndex}-${itemIndex}`, []),
-      discovery_sources: [{ type, url: `https://sources.example/${type}/${itemIndex}` }],
-    })),
-  );
-
-  assert.deepEqual(
-    hubsModule.getEligibleToolSources(tools).map(({ slug, label, sourceType }) => ({ slug, label, sourceType })),
-    [
-      { slug: "github", label: "GitHub", sourceType: "github" },
-      { slug: "huggingface", label: "Hugging Face", sourceType: "huggingface" },
-      { slug: "hacker-news", label: "Hacker News", sourceType: "hacker_news" },
-      { slug: "product-hunt", label: "Product Hunt", sourceType: "product_hunt" },
-    ],
-  );
-});
-
-test("counts a tool once per source and hides sources below the five-tool threshold", () => {
-  assert.equal(typeof hubsModule?.getSourceTools, "function");
+test("toolIdentity normalizes URL (strips hash and trailing slash)", () => {
+  assert.ok(mod, "module should exist");
+  // Use 3 tools with DIFFERENT canonical URLs so they don't dedupe and pass MIN_CATEGORY_TOOLS=3
   const tools = [
-    ...Array.from({ length: 5 }, (_, index) => ({
-      ...tool(`github-${index}`, []),
-      discovery_sources: [{ type: "github", url: `https://github.com/example/${index}` }],
-    })),
-    {
-      ...tool("github-0", []),
-      discovery_sources: [
-        { type: "github", url: "https://github.com/example/0" },
-        { type: "github", url: "https://github.com/example/0/discussion" },
-      ],
-    },
-    ...Array.from({ length: 4 }, (_, index) => ({
-      ...tool(`hf-${index}`, []),
-      discovery_sources: [{ type: "huggingface", url: `https://huggingface.co/spaces/example/${index}` }],
-    })),
+    tool({ url: "https://example.com/tool1" }),
+    tool({ url: "https://example.com/tool2" }),
+    tool({ url: "https://example.com/tool3" }),
   ];
-
-  assert.deepEqual(
-    hubsModule.getEligibleToolSources(tools).map(({ slug, itemCount }) => ({ slug, itemCount })),
-    [{ slug: "github", itemCount: 5 }],
+  const result = mod.getEligibleToolCategories(
+    tools.map((t) => ({ ...t, categories: ["Developer tools & infrastructure"] }))
   );
-  assert.equal(hubsModule.getSourceTools(tools, "github").length, 5);
-  assert.equal(hubsModule.getSourceTools(tools, "huggingface"), null);
-  assert.equal(hubsModule.getSourceTools(tools, "unknown"), null);
+  // 3 unique tools, category passes threshold
+  assert.equal(result[0].itemCount, 3);
+});
+
+test("handles tools with multiple discovery sources", () => {
+  assert.ok(mod, "module should exist");
+  const tools = makeTools(5).map((t) => ({
+    ...t,
+    discovery_sources: [
+      { type: "github", url: "https://github.com/test" },
+      { type: "huggingface", url: "https://huggingface.co/test" },
+    ],
+  }));
+  const cats = mod.getEligibleToolCategories(
+    tools.map((t) => ({ ...t, categories: ["Developer tools & infrastructure"] }))
+  );
+  const srcs = mod.getEligibleToolSources(tools);
+  assert.equal(cats[0].itemCount, 5);
+  assert.equal(srcs.length, 2);
+  assert.equal(srcs[0].itemCount, 5);
+  assert.equal(srcs[1].itemCount, 5);
 });

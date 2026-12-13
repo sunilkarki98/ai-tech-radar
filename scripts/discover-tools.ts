@@ -33,7 +33,7 @@ export const MAX_PAGE_VERIFICATIONS = 60;
 
 function isToolDiscoverySourceType(value: string | null | undefined): value is ToolDiscoverySourceType {
   return value === "github" || value === "hacker_news" || value === "huggingface" ||
-    value === "product_hunt" || value === "web";
+    value === "product_hunt" || value === "web" || value === "npm" || value === "pypi";
 }
 
 export const GITHUB_QUERIES = [
@@ -419,6 +419,199 @@ export async function productHuntCandidates(
   return [candidates, failures];
 }
 
+// ─── npm Registry ───
+export async function npmCandidates(
+  now: Date = new Date(),
+  deps: ToolDiscoveryDependencies = {},
+): Promise<[CandidateRecord[], string[]]> {
+  const getPublicJson = deps.fetchPublicJson ?? fetchPublicJson;
+  const candidates: CandidateRecord[] = [];
+  const failures: string[] = [];
+
+  // Search for AI-relevant packages on npm
+  const queries = [
+    "llm", "ai", "machine-learning", "agents", "mcp", "rag", "inference",
+    "openai", "anthropic", "huggingface", "langchain", "llamaindex",
+    "vector-database", "embedding", "transformers", "pytorch", "tensorflow"
+  ];
+
+  for (const query of queries) {
+    try {
+      const data = await getPublicJson<{
+        objects: Array<{
+          package: {
+            name: string;
+            description: string;
+            version: string;
+            keywords: string[];
+            links: { repository?: string; homepage?: string; npm?: string };
+            publisher?: { username: string; email: string };
+            score: { final: number; detail: { quality: number; popularity: number; maintenance: number } };
+            downloads?: { lastWeek: number; lastMonth: number; lastYear: number };
+          };
+        }>;
+      }>(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(query)}&size=25&boostExact=false`);
+      
+      if (!data?.objects) continue;
+      
+      for (const obj of data.objects) {
+        const pkg = obj.package;
+        if (!pkg.name || !pkg.description) continue;
+        
+        const repoUrl = pkg.links?.repository || pkg.links?.homepage || pkg.links?.npm || `https://www.npmjs.com/package/${pkg.name}`;
+        const downloads = pkg.downloads?.lastMonth || 0;
+        
+        // Filter for packages with meaningful downloads (>100/month) or high quality score
+        if (downloads < 100 && (obj.package.score?.detail?.quality || 0) < 0.7) continue;
+        
+        candidates.push({
+          name: pkg.name,
+          description: clean(pkg.description, 500),
+          url: repoUrl,
+          source_url: `https://www.npmjs.com/package/${pkg.name}`,
+          source_type: "npm",
+          published_at: now.toISOString(),
+          repository_created_at: null,
+          signals: {
+            npm_downloads_monthly: downloads,
+            npm_downloads_weekly: pkg.downloads?.lastWeek || 0,
+            npm_quality_score: obj.package.score?.detail?.quality || 0,
+            npm_popularity_score: obj.package.score?.detail?.popularity || 0,
+            npm_maintenance_score: obj.package.score?.detail?.maintenance || 0,
+            npm_final_score: obj.package.score?.final || 0,
+            npm_version: pkg.version,
+            npm_keywords: pkg.keywords || [],
+          },
+          categories: [toolCategory(pkg.description, pkg.keywords || [])],
+        });
+      }
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      failures.push(`npm search (${query}): ${err.name}: ${err.message}`);
+    }
+  }
+
+  return [candidates, failures];
+}
+
+// ─── PyPI Registry ───
+export async function pypiCandidates(
+  now: Date = new Date(),
+  deps: ToolDiscoveryDependencies = {},
+): Promise<[CandidateRecord[], string[]]> {
+  const getPublicJson = deps.fetchPublicJson ?? fetchPublicJson;
+  const candidates: CandidateRecord[] = [];
+  const failures: string[] = [];
+
+  // Search for AI-relevant packages on PyPI
+  const queries = [
+    "llm", "ai", "machine-learning", "agents", "mcp", "rag", "inference",
+    "openai", "anthropic", "huggingface", "langchain", "llamaindex",
+    "vector-database", "embedding", "transformers", "pytorch", "tensorflow",
+    "fastapi", "streamlit", "gradio", "chainlit"
+  ];
+
+  for (const query of queries) {
+    try {
+      const data = await getPublicJson<{
+        projects: Array<{
+          name: string;
+          summary: string;
+          version: string;
+          _pypi_ordering?: number;
+        }>;
+      }>(`https://pypi.org/search/?q=${encodeURIComponent(query)}&page=1&format=json`);
+      
+      if (!data?.projects) continue;
+      
+      for (const proj of data.projects.slice(0, 15)) {
+        if (!proj.name || !proj.summary) continue;
+        
+        // Fetch detailed metadata for this package
+        try {
+          const pkgData = await getPublicJson<{
+            info: {
+              name: string;
+              summary: string;
+              version: string;
+              description: string;
+              description_content_type: string;
+              author: string;
+              author_email: string;
+              maintainer: string;
+              maintainer_email: string;
+              home_page: string;
+              project_url: string;
+              download_url: string;
+              download_urls: Array<{ url: string; upload_time: string; python_version: string; size: number }>;
+              license: string;
+              keywords: string;
+              classifiers: string[];
+              requires_dist: string[];
+              yanked: boolean;
+              yanked_reason: string;
+            };
+          }>(`https://pypi.org/pypi/${encodeURIComponent(proj.name)}/json`);
+          
+          const info = pkgData?.info;
+          if (!info) continue;
+          
+          const repoUrl = info.home_page || info.project_url || `https://pypi.org/project/${info.name}/`;
+          const description = info.description || info.summary || "";
+          const keywords = info.keywords ? info.keywords.split(/[,;\s]+/) : [];
+          const classifiers = info.classifiers || [];
+          
+          // Estimate popularity from classifiers and download URLs
+          const isAiRelevant = classifiers.some(c => 
+            c.includes("Artificial Intelligence") || 
+            c.includes("Machine Learning") ||
+            c.includes("Natural Language") ||
+            c.includes("Computer Vision") ||
+            c.includes("Scientific/Engineering :: Artificial Intelligence")
+          ) || keywords.some(k => 
+            ["ai", "llm", "machine-learning", "agent", "mcp", "rag", "inference", "transformer", "embedding"].some(t => k.toLowerCase().includes(t))
+          );
+          
+          if (!isAiRelevant) continue;
+          
+          // Estimate monthly downloads from recent download URLs (rough heuristic)
+          const recentDownloads = info.download_urls?.filter(d => {
+            const uploadTime = new Date(d.upload_time);
+            const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+            return uploadTime > monthAgo;
+          }).length || 0;
+          
+          candidates.push({
+            name: info.name,
+            description: clean(description, 500),
+            url: repoUrl,
+            source_url: `https://pypi.org/project/${info.name}/`,
+            source_type: "pypi",
+            published_at: now.toISOString(),
+            repository_created_at: null,
+            signals: {
+              pypi_version: info.version,
+              pypi_license: info.license,
+              pypi_classifiers: classifiers,
+              pypi_keywords: keywords,
+              pypi_recent_uploads: recentDownloads,
+              pypi_requires_dist: info.requires_dist || [],
+            },
+            categories: [toolCategory(description, keywords)],
+          });
+        } catch {
+          // Skip packages that fail detailed fetch
+        }
+      }
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      failures.push(`PyPI search (${query}): ${err.name}: ${err.message}`);
+    }
+  }
+
+  return [candidates, failures];
+}
+
 export function mergeCandidates(candidates: CandidateRecord[]): CandidateRecord[] {
   const merged = new Map<string, CandidateRecord>();
   for (const candidate of candidates) {
@@ -512,12 +705,14 @@ export function selectVerificationIndices(
     if (sourceTypes.includes("product_hunt") && sourceTypes.length === 1 && !candidate.homepage_needs_verification) {
       continue;
     }
+    // npm/pypi packages don't need page verification since they have structured registry data
+    const isRegistrySource = sourceTypes.includes("npm") || sourceTypes.includes("pypi");
     const isGithub = sourceTypes.includes("github");
     const needsPage =
       sourceTypes.includes("hacker_news") ||
       sourceTypes.includes("huggingface") ||
       Boolean(candidate.homepage_needs_verification);
-    if (!needsPage) continue;
+    if (!needsPage || isRegistrySource) continue;
     if (sourceTypes.includes("huggingface") && !isGithub) {
       hfMandatory.push(i);
     } else if (sourceTypes.includes("hacker_news") && !isGithub) {
@@ -542,6 +737,8 @@ export async function discoverTools(
     collectHackerNews?: typeof hackerNewsCandidates;
     collectHuggingFace?: typeof huggingfaceSpaceCandidates;
     collectProductHunt?: typeof productHuntCandidates;
+    collectNpm?: typeof npmCandidates;
+    collectPypi?: typeof pypiCandidates;
     verifyPage?: (url: string) => Promise<PageMetadata | null>;
   } = {},
 ) {
@@ -550,6 +747,8 @@ export async function discoverTools(
   const runHn = options.collectHackerNews ?? ((d: Date) => hackerNewsCandidates(d));
   const runHf = options.collectHuggingFace ?? ((d: Date) => huggingfaceSpaceCandidates(d));
   const runPh = options.collectProductHunt ?? ((d: Date) => productHuntCandidates(d));
+  const runNpm = options.collectNpm ?? ((d: Date) => npmCandidates(d));
+  const runPypi = options.collectPypi ?? ((d: Date) => pypiCandidates(d));
   const verifyFn = options.verifyPage ?? ((url: string) => verifyProductPage(url));
 
   return withRunJsonCache(async () => {
@@ -558,10 +757,19 @@ export async function discoverTools(
       [hackerNews, hnFailures],
       [huggingface, hfFailures],
       [productHunt, phFailures],
-    ] = await Promise.all([runGithub(current), runHn(current), runHf(current), runPh(current)]);
+      [npm, npmFailures],
+      [pypi, pypiFailures],
+    ] = await Promise.all([
+      runGithub(current), 
+      runHn(current), 
+      runHf(current), 
+      runPh(current),
+      runNpm(current),
+      runPypi(current),
+    ]);
 
-    const failures = [...githubFailures, ...hnFailures, ...hfFailures, ...phFailures];
-    let combined = mergeCandidates([...github, ...hackerNews, ...huggingface, ...productHunt]);
+    const failures = [...githubFailures, ...hnFailures, ...hfFailures, ...phFailures, ...npmFailures, ...pypiFailures];
+    let combined = mergeCandidates([...github, ...hackerNews, ...huggingface, ...productHunt, ...npm, ...pypi]);
     combined.sort((a, b) => {
       const scoreDiff = candidateSignalScore(b) - candidateSignalScore(a);
       if (scoreDiff !== 0) return scoreDiff;

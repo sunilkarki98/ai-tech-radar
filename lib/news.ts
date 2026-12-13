@@ -18,6 +18,7 @@ export interface NewsFeedSource {
 }
 
 export const DEFAULT_NEWS_FEEDS: readonly NewsFeedSource[] = [
+  // ─── AI Lab / Vendor Blogs ───
   {
     sourceId: "openai",
     sourceName: "OpenAI News",
@@ -33,6 +34,101 @@ export const DEFAULT_NEWS_FEEDS: readonly NewsFeedSource[] = [
     kind: "xml",
   },
   {
+    sourceId: "google-ai-blog",
+    sourceName: "Google AI Blog",
+    category: "AI Labs",
+    url: "https://ai.googleblog.com/feeds/posts/default",
+    kind: "xml",
+  },
+  {
+    sourceId: "deepmind-blog",
+    sourceName: "DeepMind Blog",
+    category: "AI Labs",
+    url: "https://deepmind.google/blog/rss.xml",
+    kind: "xml",
+  },
+  {
+    sourceId: "anthropic-blog",
+    sourceName: "Anthropic Blog",
+    category: "AI Labs",
+    url: "https://www.anthropic.com/news/feed.xml",
+    kind: "xml",
+  },
+  {
+    sourceId: "meta-ai-blog",
+    sourceName: "Meta AI Blog",
+    category: "AI Labs",
+    url: "https://ai.meta.com/blog/rss/",
+    kind: "xml",
+  },
+  {
+    sourceId: "nvidia-blog",
+    sourceName: "NVIDIA AI Blog",
+    category: "AI Labs",
+    url: "https://blogs.nvidia.com/blog/category/ai/feed/",
+    kind: "xml",
+  },
+  {
+    sourceId: "microsoft-ai-blog",
+    sourceName: "Microsoft AI Blog",
+    category: "AI Labs",
+    url: "https://www.microsoft.com/en-us/research/blog/feed/",
+    kind: "xml",
+  },
+  {
+    sourceId: "cohere-blog",
+    sourceName: "Cohere Blog",
+    category: "AI Labs",
+    url: "https://cohere.com/blog/rss.xml",
+    kind: "xml",
+  },
+  {
+    sourceId: "mistral-blog",
+    sourceName: "Mistral AI Blog",
+    category: "AI Labs",
+    url: "https://mistral.ai/news/rss.xml",
+    kind: "xml",
+  },
+
+  // ─── Research Paper Feeds (ArXiv) ───
+  {
+    sourceId: "arxiv-cs-ai",
+    sourceName: "ArXiv cs.AI",
+    category: "Research Papers",
+    url: "https://export.arxiv.org/rss/cs.AI",
+    kind: "xml",
+  },
+  {
+    sourceId: "arxiv-cs-lg",
+    sourceName: "ArXiv cs.LG (Machine Learning)",
+    category: "Research Papers",
+    url: "https://export.arxiv.org/rss/cs.LG",
+    kind: "xml",
+  },
+  {
+    sourceId: "arxiv-cs-cl",
+    sourceName: "ArXiv cs.CL (Computation & Language)",
+    category: "Research Papers",
+    url: "https://export.arxiv.org/rss/cs.CL",
+    kind: "xml",
+  },
+  {
+    sourceId: "arxiv-cs-cv",
+    sourceName: "ArXiv cs.CV (Computer Vision)",
+    category: "Research Papers",
+    url: "https://export.arxiv.org/rss/cs.CV",
+    kind: "xml",
+  },
+  {
+    sourceId: "arxiv-stat-ml",
+    sourceName: "ArXiv stat.ML (Statistics & ML)",
+    category: "Research Papers",
+    url: "https://export.arxiv.org/rss/stat.ML",
+    kind: "xml",
+  },
+
+  // ─── Engineering & Industry ───
+  {
     sourceId: "simon-willison",
     sourceName: "Simon Willison",
     category: "Engineering",
@@ -47,10 +143,40 @@ export const DEFAULT_NEWS_FEEDS: readonly NewsFeedSource[] = [
     kind: "xml",
   },
   {
+    sourceId: "venturebeat-ai",
+    sourceName: "VentureBeat AI",
+    category: "Industry News",
+    url: "https://venturebeat.com/category/ai/feed/",
+    kind: "xml",
+  },
+  {
+    sourceId: "the-verge-ai",
+    sourceName: "The Verge AI",
+    category: "Industry News",
+    url: "https://www.theverge.com/ai-artificial-intelligence/rss/index.xml",
+    kind: "xml",
+  },
+
+  // ─── Community ───
+  {
     sourceId: "hn-ai-stories",
     sourceName: "Hacker News AI",
     category: "Community",
     url: "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI&numericFilters=points%3E%3D15&hitsPerPage=15",
+    kind: "hn_algolia",
+  },
+  {
+    sourceId: "hn-llm-stories",
+    sourceName: "Hacker News LLM",
+    category: "Community",
+    url: "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=LLM&numericFilters=points%3E%3D15&hitsPerPage=15",
+    kind: "hn_algolia",
+  },
+  {
+    sourceId: "hn-agent-stories",
+    sourceName: "Hacker News Agents",
+    category: "Community",
+    url: "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=agent&numericFilters=points%3E%3D15&hitsPerPage=15",
     kind: "hn_algolia",
   },
 ];

@@ -1,12 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
+import { jsonLdScriptAttributes } from "@/lib/breadcrumb-schema";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const rawGaId =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ||
-  (process.env.NODE_ENV === "production" ? "G-8MSLB4XTWR" : "");
+const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 const GA_MEASUREMENT_ID = /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : "";
 
 const siteDescription =
@@ -118,12 +117,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
-        />
+        <script {...jsonLdScriptAttributes(structuredData)} />
         {children}
         {GA_MEASUREMENT_ID ? (
           <>

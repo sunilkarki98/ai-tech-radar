@@ -1,28 +1,107 @@
 import { LandingPage, type HomeSpotlight } from "@/components/landing/landing-page";
-import { selectFrontPageHighlights } from "@/lib/front-page";
 import { formatCompactCount } from "@/lib/format";
-import { getNewsReport, mergeNewsAndPapers } from "@/lib/news";
-import { getRadarReport } from "@/lib/radar";
-import { getToolsReport } from "@/lib/tool-discovery";
+import { formatCompactTokens } from "@/lib/format";
+import type { NewsCategory } from "@/types/radar";
+
+interface OpenRouterTopModel {
+  id: string;
+  name: string;
+  url: string;
+  growth_percent?: number;
+  total_tokens: string;
+  pipeline_tag?: string;
+  downloads_30d?: number;
+  description?: string;
+}
+
+interface HFTopModel {
+  id: string;
+  name: string;
+  url: string;
+  pipeline_tag?: string;
+  downloads_30d?: number;
+  description?: string;
+}
+
+interface Highlights {
+  updatedDate: string | null;
+  totalRepos: number;
+  totalApps: number;
+  trackedTrends: number;
+  trendingRepos: Array<{
+    title: string;
+    description: string;
+    url: string;
+    category: string;
+    language?: string;
+    license?: string;
+    stars?: number;
+    deltaStars: number | null;
+    growthPercent: number | null;
+    breakoutScore: number | null;
+  }>;
+  trendingApps: Array<{
+    name: string;
+    description: string;
+    liveUrl: string;
+    iconUrl?: string;
+    category: string;
+    surfaceLabel: "Open-Source App" | "HF Space" | "SaaS / Web App";
+    sourceTypes: string[];
+    stars?: number;
+    likes?: number;
+    points?: number;
+    deltaStars: number | null;
+  }>;
+  featuredRepo: unknown;
+}
+
+interface LandingRadarData {
+  highlights: Highlights;
+  openRouterTopModel: OpenRouterTopModel | null;
+  hfTopModel: HFTopModel | null;
+  totalRepos: number;
+  totalModels: number;
+  headlines: Array<{
+    id: string;
+    title: string;
+    url: string;
+    summary: string;
+    published_at: string;
+    sourceId: string;
+    sourceName: string;
+    sourceUrl: string;
+    category: NewsCategory;
+    author?: string;
+    points?: number;
+    comments?: number;
+    discussionUrl?: string;
+  }>;
+}
 
 export const revalidate = 300;
 
-function formatCompactTokens(value: string): string {
+async function fetchLandingData(): Promise<LandingRadarData | null> {
   try {
-    return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(BigInt(value));
+    const response = await fetch(`${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/api/radar/landing`, {
+      next: { revalidate: 300 },
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    return response.json();
   } catch {
-    return value;
+    return null;
   }
 }
 
 export default async function HomePage() {
-  const [report, toolsReport, newsReport] = await Promise.all([
-    getRadarReport(),
-    getToolsReport(),
-    getNewsReport(),
-  ]);
+  const data = await fetchLandingData();
 
-  const highlights = selectFrontPageHighlights(report, toolsReport, 3);
+  if (!data) {
+    return <LandingPage stats={{ updatedDate: null, totalApps: 0, totalRepos: 0, totalModels: 0 }} spotlights={[]} headlines={[]} />;
+  }
+
+  const { highlights, openRouterTopModel, hfTopModel, totalRepos, totalModels, headlines } = data;
   const spotlights: HomeSpotlight[] = [];
 
   const topRepo = highlights.trendingRepos[0];
@@ -77,18 +156,16 @@ export default async function HomePage() {
     });
   }
 
-  const orModel = report?.trends?.openrouter_trends?.models?.day?.rows?.[0];
-  const hfModel = report?.trends?.model_trends?.models?.[0];
-  if (orModel) {
-    const provider = orModel.id.includes("/") ? orModel.id.split("/")[0] : "openrouter";
-    const growthLabel = typeof orModel.growth_percent === "number"
-      ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(orModel.growth_percent)}%`
+  if (openRouterTopModel) {
+    const provider = openRouterTopModel.id.includes("/") ? openRouterTopModel.id.split("/")[0] : "openrouter";
+    const growthLabel = typeof openRouterTopModel.growth_percent === "number"
+      ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(openRouterTopModel.growth_percent)}%`
       : null;
     spotlights.push({
       kind: "generic",
-      title: orModel.name,
+      title: openRouterTopModel.name,
       description: `${provider} API model routed on OpenRouter with rising token volume.`,
-      url: orModel.url,
+      url: openRouterTopModel.url,
       category: "OpenRouter model",
       tags: [
         { label: "AI model" },
@@ -97,46 +174,31 @@ export default async function HomePage() {
       ],
       metric: {
         kind: "tokens",
-        value: formatCompactTokens(orModel.total_tokens),
-        title: `${formatCompactTokens(orModel.total_tokens)} tokens routed`,
+        value: formatCompactTokens(openRouterTopModel.total_tokens),
+        title: `${formatCompactTokens(openRouterTopModel.total_tokens)} tokens routed`,
       },
     });
-  } else if (hfModel) {
+  } else if (hfTopModel) {
     spotlights.push({
       kind: "generic",
-      title: hfModel.name,
-      description: hfModel.description || `${hfModel.pipeline_tag ?? "Open"} model on Hugging Face.`,
-      url: hfModel.url,
+      title: hfTopModel.name,
+      description: hfTopModel.description || `${hfTopModel.pipeline_tag ?? "Open"} model on Hugging Face.`,
+      url: hfTopModel.url,
       category: "Hugging Face model",
       sourceTypes: ["huggingface"],
       tags: [
         { label: "AI model" },
-        { label: hfModel.pipeline_tag ?? "Hugging Face" },
+        { label: hfTopModel.pipeline_tag ?? "Hugging Face" },
       ],
-      metric: typeof hfModel.downloads_30d === "number"
+      metric: typeof hfTopModel.downloads_30d === "number"
         ? {
             kind: "downloads",
-            value: formatCompactCount(hfModel.downloads_30d) ?? String(hfModel.downloads_30d),
-            title: `${hfModel.downloads_30d.toLocaleString()} downloads (30d)`,
+            value: formatCompactCount(hfTopModel.downloads_30d) ?? String(hfTopModel.downloads_30d),
+            title: `${hfTopModel.downloads_30d.toLocaleString()} downloads (30d)`,
           }
         : undefined,
     });
   }
-
-  const openRouterModelIds = new Set<string>();
-  for (const period of ["day", "week", "month"] as const) {
-    for (const row of report?.trends?.openrouter_trends?.models?.[period]?.rows ?? []) {
-      if (row?.id) openRouterModelIds.add(row.id);
-    }
-  }
-  const totalModels =
-    (report?.trends?.model_trends?.models.length ?? 0) + openRouterModelIds.size;
-  const totalRepos = (report?.items ?? []).filter(
-    (item) => !item.url.includes("huggingface.co/papers/") && item.url.includes("github.com/"),
-  ).length;
-
-  const mergedBriefing = mergeNewsAndPapers(newsReport, report);
-  const headlines = (mergedBriefing?.items ?? []).slice(0, 4);
 
   return (
     <LandingPage

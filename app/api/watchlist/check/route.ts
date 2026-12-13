@@ -4,6 +4,7 @@ import { request as httpsRequest } from "node:https";
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import type { DiscoveredTool, RadarItem } from "@/types/radar";
+import { isAllowedOrigin } from "@/lib/request-origin";
 import {
   buildDiscoveredToolFromWebSignal,
   buildRadarItemFromGithubApi,
@@ -61,32 +62,6 @@ function getClientIp(request: Request): string {
     firstHeaderIp(request.headers.get("x-forwarded-for")) ??
     "unknown"
   );
-}
-
-function isAllowedOrigin(request: Request): boolean {
-  const secFetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
-  if (secFetchSite === "cross-site") return false;
-
-  const expectedOrigin = new URL(request.url).origin;
-  const originHeader = request.headers.get("origin");
-  if (originHeader) {
-    try {
-      return new URL(originHeader).origin === expectedOrigin;
-    } catch {
-      return false;
-    }
-  }
-
-  const refererHeader = request.headers.get("referer");
-  if (refererHeader) {
-    try {
-      return new URL(refererHeader).origin === expectedOrigin;
-    } catch {
-      return false;
-    }
-  }
-
-  return true;
 }
 
 async function mapBounded<T, R>(

@@ -10,6 +10,17 @@ export async function GET(request: Request) {
   const category = searchParams.get("category");
   const lane = searchParams.get("lane");
   const report = await getRadarReport();
+
+  if (!report) {
+    return new Response("Radar report unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
   const xml = buildRssFeedXml(report, { siteUrl, category, lane });
 
   return new Response(xml, {
