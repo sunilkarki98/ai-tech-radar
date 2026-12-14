@@ -269,7 +269,6 @@ export function ToolkitWorkspace({
       apps: allSavedEntries.filter((entry) => entry.kind === "apps").length,
       repositories: allSavedEntries.filter((entry) => entry.kind === "repositories").length,
       models: allSavedEntries.filter((entry) => entry.kind === "models").length,
-      workflows: 0,
     }),
     [allSavedEntries],
   );
