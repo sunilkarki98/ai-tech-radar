@@ -41,15 +41,16 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   if (!entity) return { title: "Tool not found" };
 
   const canonical = `/tools/${entity.slug}`;
+  const displayTitle = entity.displayTitle ?? entity.title;
   const description = entity.enrichment?.useCase ?? entity.description;
 
   return {
-    title: `${entity.title} — ${entity.costLabel}`,
+    title: `${displayTitle} — ${entity.costLabel}`,
     description,
     alternates: { canonical },
     robots: entity.enrichment ? undefined : { index: false, follow: true },
     openGraph: {
-      title: `${entity.title} — AI Tech Radar`,
+      title: `${displayTitle} — AI Tech Radar`,
       description,
       type: "article",
       url: canonical,
