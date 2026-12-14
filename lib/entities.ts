@@ -14,6 +14,7 @@ import type {
   ModelTrendRecord,
   OpenRouterTrendsReport,
   OpenRouterUsageRow,
+  OpenRouterModelMetadata,
   RadarItem,
   SavedModel,
 } from "../types/radar.ts";
@@ -28,6 +29,8 @@ export interface CatalogEntity {
   id: string;
   slug: string;
   title: string;
+  /** Optional human-readable label; title remains stable for canonical route slugs. */
+  displayTitle?: string;
   description: string;
   kinds: CatalogEntityKind[];
   category: string;
@@ -42,6 +45,7 @@ export interface CatalogEntity {
   growthPercent?: number;
   tags?: string[];
   modelSource?: "huggingface" | "openrouter";
+  openRouterMetadata?: OpenRouterModelMetadata;
   licenseStatus: EntityLicenseStatus;
   hostingModes: EntityHostingMode[];
   costTier: CostTier;
@@ -250,21 +254,42 @@ function repoToEntity(item: RadarItem): CatalogEntity {
   };
 }
 
-function openRouterModelToEntity(row: OpenRouterUsageRow, updatedAt: string): CatalogEntity {
+function openRouterModelToEntity(
+  row: OpenRouterUsageRow,
+  updatedAt: string,
+  metadata?: OpenRouterModelMetadata,
+): CatalogEntity {
   const provider = row.id.includes("/") ? row.id.split("/")[0] : "openrouter";
+  const inputModalities = metadata?.architecture?.input_modalities ?? [];
+  const outputModalities = metadata?.architecture?.output_modalities ?? [];
+  const parameters = metadata?.supported_parameters ?? [];
+  const capabilityTags = [
+    ...(parameters.includes("tools") || parameters.includes("tool_choice") ? ["tool calling"] : []),
+    ...(parameters.includes("reasoning") || parameters.includes("include_reasoning") ? ["reasoning"] : []),
+    ...(parameters.includes("structured_outputs") || parameters.includes("response_format") ? ["structured outputs"] : []),
+    ...(inputModalities.includes("image") ? ["vision", "image input"] : []),
+    ...(inputModalities.includes("audio") ? ["audio input"] : []),
+    ...(inputModalities.includes("video") ? ["video input"] : []),
+    ...(outputModalities.includes("image") ? ["image generation"] : []),
+    ...(outputModalities.includes("audio") ? ["audio generation", "speech generation"] : []),
+    ...(metadata?.is_open_weight ? ["open weights"] : []),
+  ];
   return {
     id: `model:or:${row.id}`,
     slug: "",
+    // Keep the usage-dataset label as the slug source to avoid breaking existing detail URLs.
     title: row.name,
-    description: `API model by ${provider} routed on OpenRouter.`,
+    ...(metadata?.name ? { displayTitle: metadata.name } : {}),
+    description: metadata?.description?.trim() || `API model by ${provider} routed on OpenRouter.`,
     kinds: ["models"],
     category: "OpenRouter model",
     sourceHref: row.url,
     updatedAt,
     tokens: row.total_tokens,
     growthPercent: row.growth_percent,
-    tags: ["openrouter", "llm", "api", provider],
+    tags: [...new Set(["openrouter", "llm", "api", provider, ...inputModalities, ...outputModalities, ...capabilityTags])],
     modelSource: "openrouter",
+    ...(metadata ? { openRouterMetadata: metadata } : {}),
     licenseStatus: "unknown",
     hostingModes: ["api"],
     costTier: "unknown",
@@ -378,7 +403,9 @@ export function buildCatalogEntities(options: {
     for (const row of periodData.rows) {
       if (!row?.id || seenOpenRouterIds.has(row.id)) continue;
       seenOpenRouterIds.add(row.id);
-      const entity = openRouterModelToEntity(row, updatedAt);
+      const metadata = (openRouterTrends?.model_metadata ?? []).find((model) => model.id === row.id)
+        ?? (openRouterTrends?.model_metadata ?? []).find((model) => model.canonical_slug === row.id);
+      const entity = openRouterModelToEntity(row, updatedAt, metadata);
       entries.set(entity.id, entity);
     }
   }
@@ -435,7 +462,7 @@ export function catalogEntityToSavedModel(entity: CatalogEntity): SavedModel | n
       id: `${type === "huggingface" ? "hf" : "openrouter"}:${modelId}`,
       type,
       modelId,
-      name: entity.title.trim().slice(0, 180),
+      name: (entity.displayTitle ?? entity.title).trim().slice(0, 180),
       description: entity.description.trim().slice(0, 500) || undefined,
       url,
       tags,
