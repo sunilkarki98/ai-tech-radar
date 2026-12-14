@@ -48,8 +48,8 @@
 .heading {
   margin: 0;
   font-size: var(--text-item);
-  line-height: 1.45;
-  font-weight: 600;
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
@@ -104,8 +104,8 @@
   -webkit-line-clamp: 2;
   color: var(--ink);
   font-size: var(--text-body);
-  line-height: 1.55;
-  font-weight: 400;
+  line-height: var(--leading-body);
+  font-weight: var(--weight-body);
 }
 
 .tags {
