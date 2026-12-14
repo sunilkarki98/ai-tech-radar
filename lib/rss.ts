@@ -76,7 +76,6 @@ function itemPublishedAt(item: RadarItem): string | null {
     item.pushed_at ??
     item.published_at ??
     item.updated ??
-    item.created_at ??
     item.created ??
     null;
 }
