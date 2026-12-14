@@ -19,6 +19,13 @@ export const metadata: Metadata = {
     url: "/explore",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Explore AI Apps, Repos & Models — AI Tech Radar",
+    description:
+      "Search source-checked AI apps, open-source repositories, momentum rankings, and Hugging Face & OpenRouter AI models in one discovery catalog.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default async function ExplorePage() {
