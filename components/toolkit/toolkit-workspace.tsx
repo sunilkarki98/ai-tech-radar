@@ -63,7 +63,6 @@ const TOOLKIT_TABS: Array<{ id: ToolkitTypeFilter; label: string }> = [
   { id: "apps", label: "Apps" },
   { id: "repositories", label: "Repositories" },
   { id: "models", label: "Models" },
-  { id: "workflows", label: "Workflows" },
 ];
 
 const STATUS_FILTERS: Array<{ id: ToolkitStatusFilter; label: string }> = [
@@ -224,11 +223,6 @@ export function ToolkitWorkspace({
     return map;
   }, [catalogEntities]);
 
-  const workflowBySlug = useMemo(
-    () => new Map(CURATED_WORKFLOWS.map((workflow) => [workflow.slug, workflow])),
-    [],
-  );
-
   const allSavedEntries = useMemo<UnifiedToolkitEntry[]>(() => {
     const entries: UnifiedToolkitEntry[] = [];
 
@@ -286,25 +280,6 @@ export function ToolkitWorkspace({
         addedAt: model.addedAt,
         sourceHref: model.url,
         model,
-      });
-    }
-
-    for (const savedWf of profile.savedWorkflows) {
-      const workflow = workflowBySlug.get(savedWf.slug);
-      if (!workflow) continue;
-      entries.push({
-        kind: "workflows",
-        key: buildWorkflowMembershipKey(workflow.slug),
-        slug: workflow.slug,
-        title: workflow.title,
-        description: workflow.summary,
-        category: `${workflow.steps.length}-step workflow · ${workflow.costProfile}`,
-        status: savedWf.status,
-        purpose: savedWf.purpose,
-        integrationLocation: savedWf.integrationLocation,
-        addedAt: savedWf.addedAt,
-        workflow,
-        saved: savedWf,
       });
     }
 
@@ -373,17 +348,6 @@ export function ToolkitWorkspace({
       )
       .slice(0, 6);
   }, [query, customWatchTarget, allSavedEntries, catalogEntities]);
-
-  const quickAddWorkflows = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
-    if (!trimmed || customWatchTarget) return [];
-    const savedSlugs = new Set(profile.savedWorkflows.map((entry) => entry.slug));
-    return CURATED_WORKFLOWS.filter(
-      (wf) =>
-        !savedSlugs.has(wf.slug) &&
-        `${wf.title} ${wf.summary} ${wf.costProfile}`.toLowerCase().includes(trimmed),
-    ).slice(0, 3);
-  }, [query, customWatchTarget, profile.savedWorkflows]);
 
   const starterEntities = useMemo(() => {
     const picked = STARTER_ENTITY_SLUGS.map((slug) =>
@@ -619,9 +583,9 @@ export function ToolkitWorkspace({
               <Bookmark size={14} aria-hidden="true" />
               Personal workspace
             </span>
-            <h1>Watchlist & My Toolkit</h1>
+            <h1>Watchlist</h1>
             <p>
-              Keep saved apps, open-source repositories, AI models, and multi-step workflows in one organized workspace with status tracking, collections, and live release checks.
+              Save AI apps, open-source repositories, and models in one organized workspace. Track how you use them, group them into collections, and check app and repository updates.
             </p>
           </div>
 
@@ -632,9 +596,10 @@ export function ToolkitWorkspace({
                 className={styles.utilityButton}
                 disabled={!isReady || isCheckingUpdates || profile.savedItems.length + profile.savedTools.length === 0}
                 onClick={handleRefreshWatchlist}
+                title="Live update checks currently cover saved apps and repositories, not AI models."
               >
                 <RefreshCw size={14} aria-hidden="true" />
-                {isCheckingUpdates ? "Checking…" : "Check updates"}
+                {isCheckingUpdates ? "Checking…" : "Check app & repo updates"}
               </button>
               <button
                 type="button"
@@ -841,7 +806,7 @@ export function ToolkitWorkspace({
             </div>
           )}
 
-          {(quickAddEntities.length > 0 || quickAddWorkflows.length > 0) && (
+          {quickAddEntities.length > 0 && (
             <div className={styles.suggestionsBar} aria-label="Quick add matching catalog items">
               <span className={styles.suggestionsLabel}>Quick add from catalog:</span>
               {quickAddEntities.map((entity) => (
@@ -852,16 +817,6 @@ export function ToolkitWorkspace({
                   onClick={() => saveCatalogEntity(entity)}
                 >
                   <Plus size={12} aria-hidden="true" /> {entity.title}
-                </button>
-              ))}
-              {quickAddWorkflows.map((workflow) => (
-                <button
-                  key={workflow.slug}
-                  type="button"
-                  className={styles.suggestionChip}
-                  onClick={() => toggleSavedWorkflow(workflow.slug)}
-                >
-                  <Workflow size={12} aria-hidden="true" /> {workflow.title}
                 </button>
               ))}
             </div>
@@ -942,7 +897,7 @@ export function ToolkitWorkspace({
             <div className={styles.emptyCard}>
               <div className={styles.emptyIntro}>
                 <h2>Loading your saved toolkit…</h2>
-                <p>Reading locally saved apps, repositories, models, and workflows.</p>
+                <p>Reading locally saved apps, repositories, and models.</p>
               </div>
             </div>
           ) : !hasSavedAnything ? (
@@ -951,16 +906,13 @@ export function ToolkitWorkspace({
                 <Bookmark size={24} aria-hidden="true" />
                 <h2>Nothing saved yet</h2>
                 <p>
-                  Search above to find and save apps, repositories, models, or workflows to your toolkit — or start from Explore or the Workflow Library.
+                  Search above to find and save apps, repositories, or models to your toolkit — or start from Explore.
                 </p>
               </div>
 
               <div className={styles.emptyActions}>
                 <Link className={styles.primaryAction} href="/explore">
                   <Sparkles size={15} aria-hidden="true" /> Browse Explore by task
-                </Link>
-                <Link className={styles.utilityButton} href="/workflows">
-                  <Workflow size={15} aria-hidden="true" /> Browse Workflows
                 </Link>
               </div>
 
@@ -1260,9 +1212,8 @@ export function ToolkitWorkspace({
         </section>
 
         <footer className={styles.footer}>
-          <span>AI Tech Radar — Watchlist & My Toolkit</span>
+          <span>AI Tech Radar — Watchlist</span>
           <div className={styles.utilityRow}>
-            <Link href="/workflows">Workflows</Link>
             <Link href="/explore">Explore</Link>
             <Link href="/methodology">Methodology</Link>
           </div>
