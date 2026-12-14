@@ -29,7 +29,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
-import { CURATED_WORKFLOWS, type CuratedWorkflow } from "@/data/workflows";
+import type { CuratedWorkflow } from "@/data/workflows";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import {
   buildCatalogEntities,
@@ -134,10 +134,6 @@ type UnifiedToolkitEntry =
       workflow: CuratedWorkflow;
       saved: SavedWorkflowEntry;
     };
-
-function buildWorkflowMembershipKey(slug: string) {
-  return `workflow:${slug}`;
-}
 
 export function ToolkitWorkspace({
   radarReport,
@@ -284,7 +280,7 @@ export function ToolkitWorkspace({
     }
 
     return entries.sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt));
-  }, [profile.savedTools, profile.savedItems, profile.savedModels, profile.savedWorkflows, slugByUrl, workflowBySlug]);
+  }, [profile.savedTools, profile.savedItems, profile.savedModels, slugByUrl]);
 
   const tabCounts = useMemo<Record<ToolkitTypeFilter, number>>(
     () => ({
@@ -597,6 +593,7 @@ export function ToolkitWorkspace({
                 disabled={!isReady || isCheckingUpdates || profile.savedItems.length + profile.savedTools.length === 0}
                 onClick={handleRefreshWatchlist}
                 title="Live update checks currently cover saved apps and repositories, not AI models."
+                aria-label="Check saved app and repository updates"
               >
                 <RefreshCw size={14} aria-hidden="true" />
                 {isCheckingUpdates ? "Checking…" : "Check app & repo updates"}
