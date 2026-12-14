@@ -479,7 +479,10 @@ export function ToolIntelligenceProfile({
         )}
 
         {alternatives.length > 0 && (
-          <section className={styles.sectionBlock} aria-label="Free and similar alternatives">
+          <section
+            className={`${styles.sectionBlock} ${styles.alternativesSection}`}
+            aria-label="Free and similar alternatives"
+          >
             <div className={styles.sectionHeader}>
               <h2>Free options & similar alternatives</h2>
               <p>Comparable tools sharing tasks or categories.</p>
