@@ -13,7 +13,6 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProps) {
   const currentPage = activePage !== undefined ? activePage : variant === "marketing" ? undefined : "explore";
-  const isWorkflows = currentPage === "workflows";
   const isNews = currentPage === "news";
   const isWatchlist = currentPage === "watchlist";
   const isExplore = currentPage === "explore";
@@ -33,13 +32,6 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
           aria-current={isExplore ? "page" : undefined}
         >
           Explore
-        </Link>
-        <Link
-          className={`header-text-link ${isWorkflows ? "is-active" : ""}`}
-          href="/workflows"
-          aria-current={isWorkflows ? "page" : undefined}
-        >
-          Workflows
         </Link>
         <Link
           className={`header-text-link ${isNews ? "is-active" : ""}`}

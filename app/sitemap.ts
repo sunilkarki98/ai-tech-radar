@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { CURATED_WORKFLOWS } from "@/data/workflows";
 import { buildCatalogEntities } from "@/lib/entities";
 import { getRadarReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
@@ -23,19 +22,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/explore`, changeFrequency: "daily", priority: 0.95 },
-    { url: `${siteUrl}/workflows`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/news`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/methodology`, changeFrequency: "monthly", priority: 0.6 },
     ...(getEligibleToolSources(toolsReport?.items ?? []).length > 0
       ? [{ url: `${siteUrl}/sources`, changeFrequency: "weekly" as const, priority: 0.55 }]
       : []),
   ];
-
-  const workflowPages: MetadataRoute.Sitemap = CURATED_WORKFLOWS.map((wf) => ({
-    url: `${siteUrl}/workflows/${wf.slug}`,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
 
   const enrichedToolPages: MetadataRoute.Sitemap = entities
     .filter((entity) => Boolean(entity.enrichment))
@@ -62,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const seen = new Set<string>();
-  return [...staticPages, ...workflowPages, ...enrichedToolPages, ...categoryPages, ...sourcePages].filter((entry) => {
+  return [...staticPages, ...enrichedToolPages, ...categoryPages, ...sourcePages].filter((entry) => {
     if (seen.has(entry.url)) return false;
     seen.add(entry.url);
     return true;
