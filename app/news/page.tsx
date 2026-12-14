@@ -18,6 +18,7 @@ export const metadata: Metadata = {
       "Current AI and technology news, research, and engineering updates, alongside upcoming events, with links to original sources.",
     url: "/news",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "AI & Tech News and Upcoming Events — AI Tech Radar" }],
   },
   twitter: {
     card: "summary_large_image",
