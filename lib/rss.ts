@@ -60,7 +60,7 @@ function feedRankScore(item: RadarItem): number {
 
 function stripHtmlMarkup(value: string): string {
   return value
-    .replace(/<\/?[a-z][^>]*(?:>|$)/gi, " ")
+    .replace(/<\/?(?:p|br|div|span|strong|b|em|i|u|s|ul|ol|li|a|h[1-6]|blockquote|code|pre|img|hr|table|thead|tbody|tr|td|th|section|article|header|footer|small|sup|sub|del|ins|figure|figcaption|main|aside|nav|label|mark|time|details|summary)\b[^>]*(?:>|$)/gi, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
@@ -80,7 +80,10 @@ function itemPublishedAt(item: RadarItem): string | null {
     item.created,
   ];
   return candidates.find(
-    (value): value is string => Boolean(value) && Number.isFinite(Date.parse(value)),
+    (value): value is string =>
+      typeof value === "string" &&
+      value.length > 0 &&
+      Number.isFinite(Date.parse(value)),
   ) ?? null;
 }
 
