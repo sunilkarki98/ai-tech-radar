@@ -60,21 +60,21 @@ function feedRankScore(item: RadarItem): number {
 
 function stripHtmlMarkup(value: string): string {
   return value
-    .replace(/<\\/?[a-z][^>]*(?:>|$)/gi, " ")
+    .replace(/<\/?[a-z][^>]*(?:>|$)/gi, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function itemPublishedAt(item: RadarItem): string | null {
-  return item.published_at ??
-    item.latest_release_published_at ??
+  return item.latest_release_published_at ??
     item.pushed_at ??
+    item.published_at ??
     item.updated ??
     item.created_at ??
     item.created ??
