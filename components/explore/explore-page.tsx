@@ -92,7 +92,7 @@ function isExploreView(value: string | null): value is ExploreView {
 }
 
 function modelMatchesAudience(entry: ExploreEntry, audience: HeroAudienceFilter): boolean {
-  const searchable = `${entry.displayTitle ?? displayTitle} ${entry.category} ${entry.description} ${(entry.tags ?? []).join(" ")}`;
+  const searchable = `${entry.displayTitle ?? entry.title} ${entry.category} ${entry.description} ${(entry.tags ?? []).join(" ")}`;
   if (audience === "developers") {
     return /\b(code|coding|programming|developer|software|agent|tool calling|function calling|structured output|sdk)\b/i.test(searchable);
   }
