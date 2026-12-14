@@ -108,7 +108,7 @@ test("matchesRadarInterests and matchesToolInterests cover Marketers, Designers,
 test("getMatchingInterestLabels explains which selected topics matched", () => {
   assert.deepEqual(
     getMatchingInterestLabels(
-      "DeepSeek multimodal coding model with image input, reasoning and tool calling.",
+      "DeepSeek multimodal coding model with image editing, reasoning and tool calling.",
       ["ai-coding", "agents-mcp", "design-media"],
     ),
     ["AI agents & MCP", "AI coding tools", "Design & visual AI"],
