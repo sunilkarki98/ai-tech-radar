@@ -60,7 +60,8 @@ function feedRankScore(item: RadarItem): number {
 
 function stripHtmlMarkup(value: string): string {
   return value
-    .replace(/<\/?(?:p|br|div|span|strong|b|em|i|u|s|ul|ol|li|a|h[1-6]|blockquote|code|pre|img|hr|table|thead|tbody|tr|td|th|section|article|header|footer|small|sup|sub|del|ins|figure|figcaption|main|aside|nav|label|mark|time|details|summary)\b[^>]*(?:>|$)/gi, " ")
+    .replace(/<\/?(?:p|br|div|span|strong|b|em|i|u|s|ul|ol|li|a|h[1-6]|blockquote|code|pre|img|hr|table|thead|tbody|tr|td|th|section|article|header|footer|small|sup|sub|del|ins|figure|figcaption|main|aside|nav|label|mark|time|details|summary)\b[^>]*>/gi, " ")
+    .replace(/<\/?(?:p|br|div|span|strong|b|em|i|u|s|ul|ol|li|a|h[1-6]|blockquote|code|pre|img|hr|table|thead|tbody|tr|td|th|section|article|header|footer|small|sup|sub|del|ins|figure|figcaption|main|aside|nav|label|mark|time|details|summary)\b[^>]*$/gi, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
