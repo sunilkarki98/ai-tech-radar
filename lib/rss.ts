@@ -58,8 +58,39 @@ function feedRankScore(item: RadarItem): number {
   return 0;
 }
 
+function stripHtmlMarkup(value: string): string {
+  return value
+    .replace(/<\\/?[a-z][^>]*(?:>|$)/gi, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
+function itemPublishedAt(item: RadarItem): string | null {
+  return item.published_at ??
+    item.latest_release_published_at ??
+    item.pushed_at ??
+    item.updated ??
+    item.created_at ??
+    item.created ??
+    null;
+}
+
+function itemPublishedTimestamp(item: RadarItem): number {
+  const value = itemPublishedAt(item);
+  const timestamp = value ? Date.parse(value) : NaN;
+  return Number.isFinite(timestamp) ? timestamp : 0;
+}
+
 function buildItemSummary(item: RadarItem): string {
-  const summary = item.readme_summary || item.description || "Explore source details on AI Tech Radar.";
+  const summary = stripHtmlMarkup(
+    item.readme_summary || item.description || "Explore source details on AI Tech Radar.",
+  );
   const metaParts: string[] = [item.category];
   if (typeof item.stars === "number") metaParts.push(`${item.stars.toLocaleString("en-US")} stars`);
   if (typeof item.score === "number") metaParts.push(`Signal ${item.score}/65`);
@@ -68,7 +99,7 @@ function buildItemSummary(item: RadarItem): string {
   return `${summary} (${metaParts.join(" · ")}) — Source: ${item.url}`;
 }
 
-/** Build an RSS 2.0 XML document ordered by breakout signal score. */
+/** Build an RSS 2.0 XML document with the most recently updated items first. */
 export function buildRssFeedXml(report: RadarReport | null, options: RssFeedOptions): string {
   const origin = options.siteUrl.replace(/\/+$/, "");
   const limit = Math.max(1, Math.min(50, options.limit ?? 30));
@@ -78,13 +109,16 @@ export function buildRssFeedXml(report: RadarReport | null, options: RssFeedOpti
 
   const filtered = (report?.items ?? [])
     .filter((item) => matchesFeedFilter(item, options.category, options.lane))
-    .sort((a, b) => feedRankScore(b) - feedRankScore(a))
+    .sort((a, b) =>
+      itemPublishedTimestamp(b) - itemPublishedTimestamp(a) ||
+      feedRankScore(b) - feedRankScore(a),
+    )
     .slice(0, limit);
 
   const itemsXml = filtered
     .map((item) => {
       const itemLink = item.url;
-      const pubDate = toRfc822(item.published_at ?? item.pushed_at ?? item.updated, report?.date);
+      const pubDate = toRfc822(itemPublishedAt(item), report?.date);
       const description = buildItemSummary(item);
 
       return [
