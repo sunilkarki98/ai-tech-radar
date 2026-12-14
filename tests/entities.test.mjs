@@ -180,6 +180,8 @@ test("OpenRouter model catalogue metadata enriches profiles without changing exi
   assert.deepEqual(model.openRouterMetadata?.architecture?.input_modalities, ["text", "image"]);
   assert.ok(model.tags?.includes("tool calling"));
   assert.ok(model.tags?.includes("vision"));
+  assert.equal(model.costTier, "paid");
+  assert.equal(model.costLabel, "Paid");
 
   const saved = catalogEntityToSavedModel(model);
   assert.equal(saved?.name, "DeepSeek: DeepSeek V4.1 Flash 1017");
