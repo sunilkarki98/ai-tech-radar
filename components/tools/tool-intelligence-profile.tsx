@@ -141,7 +141,7 @@ export function ToolIntelligenceProfile({
   ) : entity.kinds.includes("repos") ? (
     <ProjectIdentityIcon
       size={56}
-      name={entity.title}
+      name={displayTitle}
       url={entity.repoSourceHref ?? entity.sourceHref}
       kind="repository"
       category={entity.radarItem?.category ?? entity.category}
@@ -153,7 +153,7 @@ export function ToolIntelligenceProfile({
   ) : (
     <ProjectIdentityIcon
       size={56}
-      name={entity.title}
+      name={displayTitle}
       kind="generic"
       category={entity.modelSource === "huggingface" ? "Hugging Face model" : entity.category}
       sourceTypes={entity.modelSource === "huggingface" ? ["huggingface"] : undefined}
