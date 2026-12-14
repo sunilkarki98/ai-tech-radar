@@ -71,6 +71,7 @@ export interface FilteredHeroShippedResult {
 const LAUNCH_BADGES: Record<ToolDiscoverySourceType, string> = {
   product_hunt: "Product Hunt",
   huggingface: "HF Space",
+  openrouter: "OpenRouter",
   hacker_news: "Show HN",
   github: "GitHub App",
   web: "Web App",
@@ -79,6 +80,7 @@ const LAUNCH_BADGES: Record<ToolDiscoverySourceType, string> = {
 const SOURCE_PRIORITY: Record<ToolDiscoverySourceType, number> = {
   product_hunt: 4,
   huggingface: 3,
+  openrouter: 3,
   web: 3,
   github: 2,
   hacker_news: 1,

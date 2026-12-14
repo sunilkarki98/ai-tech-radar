@@ -65,8 +65,9 @@ function discoveredToolFreshnessMs(tool: DiscoveredTool): number {
 
 /**
  * Merges a catalog snapshot into a saved RadarItem without regressing newer live-checked telemetry.
+ * Preserves all properties from the saved object (including toolkit metadata).
  */
-export function mergeSavedRadarItem(saved: RadarItem, catalogItem: RadarItem): RadarItem {
+export function mergeSavedRadarItem<T extends RadarItem>(saved: T, catalogItem: RadarItem): T {
   const savedMs = radarItemFreshnessMs(saved);
   const catalogMs = radarItemFreshnessMs(catalogItem);
   if (Number.isFinite(savedMs) && (!Number.isFinite(catalogMs) || savedMs > catalogMs)) {
@@ -76,30 +77,31 @@ export function mergeSavedRadarItem(saved: RadarItem, catalogItem: RadarItem): R
       ...(catalogItem.readme_summary && !saved.readme_summary ? { readme_summary: catalogItem.readme_summary } : {}),
       ...(catalogItem.audience_evidence && !saved.audience_evidence ? { audience_evidence: catalogItem.audience_evidence } : {}),
       ...(catalogItem.categories && !saved.categories ? { categories: catalogItem.categories } : {}),
-    };
+    } as T;
   }
-  return catalogItem;
+  return catalogItem as T;
 }
 
 /**
  * Merges a catalog tool snapshot into a saved DiscoveredTool without regressing newer live telemetry.
+ * Preserves all properties from the saved object (including toolkit metadata).
  */
-export function mergeSavedDiscoveredTool(
-  saved: DiscoveredTool,
+export function mergeSavedDiscoveredTool<T extends DiscoveredTool>(
+  saved: T,
   catalogTool: DiscoveredTool,
-): DiscoveredTool {
+): T {
   const savedMs = discoveredToolFreshnessMs(saved);
   const catalogMs = discoveredToolFreshnessMs(catalogTool);
   if (Number.isFinite(savedMs) && (!Number.isFinite(catalogMs) || savedMs > catalogMs)) {
     return {
       ...saved,
       ...(catalogTool.icon_url && !saved.icon_url ? { icon_url: catalogTool.icon_url } : {}),
-    };
+    } as T;
   }
   return {
     ...catalogTool,
     ...(saved.icon_url && !catalogTool.icon_url ? { icon_url: saved.icon_url } : {}),
-  };
+  } as T;
 }
 
 export interface LiveCheckEntryInput {
@@ -109,24 +111,26 @@ export interface LiveCheckEntryInput {
   tool?: DiscoveredTool;
 }
 
-export function reconcileLiveCheckResults(options: {
-  savedItems: RadarItem[];
-  savedTools: DiscoveredTool[];
-  savedProjectUpdates: SavedProjectUpdate[];
-  entries: LiveCheckEntryInput[];
-  addNew?: boolean;
-}): {
-  savedItems: RadarItem[];
-  savedTools: DiscoveredTool[];
+export interface ReconcileResult<TItem extends RadarItem, TTool extends DiscoveredTool> {
+  savedItems: TItem[];
+  savedTools: TTool[];
   savedProjectUpdates: SavedProjectUpdate[];
   checked: number;
   alertsAdded: number;
-} {
+}
+
+export function reconcileLiveCheckResults<TItem extends RadarItem, TTool extends DiscoveredTool>(options: {
+  savedItems: TItem[];
+  savedTools: TTool[];
+  savedProjectUpdates: SavedProjectUpdate[];
+  entries: LiveCheckEntryInput[];
+  addNew?: boolean;
+}): ReconcileResult<TItem, TTool> {
   const updatesMap = new Map(options.savedProjectUpdates.map((u) => [u.id, u]));
-  const itemsByNorm = new Map<string, RadarItem>(
+  const itemsByNorm = new Map<string, TItem>(
     options.savedItems.map((item) => [normalizeWatchlistUrl(item.url), item]),
   );
-  const toolsByNorm = new Map<string, DiscoveredTool>(
+  const toolsByNorm = new Map<string, TTool>(
     options.savedTools.map((tool) => [normalizeWatchlistUrl(tool.url), tool]),
   );
 
@@ -144,9 +148,9 @@ export function reconcileLiveCheckResults(options: {
       const matchedKey = [itemNorm, ...candidateKeys].find((key) => itemsByNorm.has(key));
       const existing = matchedKey ? itemsByNorm.get(matchedKey) : undefined;
       if (existing) {
-        const normalizedExisting: RadarItem = existing.url === entry.item.url
+        const normalizedExisting: TItem = existing.url === entry.item.url
           ? existing
-          : { ...existing, url: entry.item.url };
+          : ({ ...existing, url: entry.item.url } as TItem);
         for (const update of detectSavedProjectUpdates(normalizedExisting, entry.item)) {
           if (!updatesMap.has(update.id)) {
             updatesMap.set(update.id, update);
@@ -156,7 +160,7 @@ export function reconcileLiveCheckResults(options: {
         if (matchedKey && matchedKey !== itemNorm) itemsByNorm.delete(matchedKey);
         itemsByNorm.set(itemNorm, mergeSavedRadarItem(normalizedExisting, entry.item));
       } else if (options.addNew) {
-        itemsByNorm.set(itemNorm, entry.item);
+        itemsByNorm.set(itemNorm, entry.item as TItem);
       }
     }
 
@@ -166,9 +170,9 @@ export function reconcileLiveCheckResults(options: {
       const matchedKey = [toolNorm, ...candidateKeys].find((key) => toolsByNorm.has(key));
       const existing = matchedKey ? toolsByNorm.get(matchedKey) : undefined;
       if (existing) {
-        const normalizedExisting: DiscoveredTool = existing.url === entry.tool.url
+        const normalizedExisting: TTool = existing.url === entry.tool.url
           ? existing
-          : { ...existing, url: entry.tool.url };
+          : ({ ...existing, url: entry.tool.url } as TTool);
         for (const update of detectSavedToolUpdates(normalizedExisting, entry.tool)) {
           if (!updatesMap.has(update.id)) {
             updatesMap.set(update.id, update);
@@ -178,7 +182,7 @@ export function reconcileLiveCheckResults(options: {
         if (matchedKey && matchedKey !== toolNorm) toolsByNorm.delete(matchedKey);
         toolsByNorm.set(toolNorm, mergeSavedDiscoveredTool(normalizedExisting, entry.tool));
       } else if (options.addNew) {
-        toolsByNorm.set(toolNorm, entry.tool);
+        toolsByNorm.set(toolNorm, entry.tool as TTool);
       }
     }
   }

@@ -279,6 +279,7 @@ export type ToolDiscoverySourceType =
   | "github"
   | "hacker_news"
   | "huggingface"
+  | "openrouter"
   | "product_hunt"
   | "web";
 
@@ -381,3 +382,115 @@ export interface RadarDispatchItem {
   likes?: number;
   points?: number;
 }
+
+// ============================================================================
+// My Toolkit Types
+// ============================================================================
+
+/** User-facing status for any saved entry in My Toolkit. */
+export type ToolkitStatus = "Considering" | "Testing" | "Using" | "Integrated";
+
+/** Result of checking a model for updates (HF revision or OpenRouter metrics). */
+export interface ModelCheckResult {
+  checkedAt: string;
+  // For Hugging Face: revision changed, new metadata
+  revisionChanged?: boolean;
+  currentRevision?: string;
+  previousRevision?: string;
+  // For OpenRouter: usage metrics from latest report
+  tokenUsage?: number;
+  asOf?: string; // Report generated_at
+  // Common
+  error?: string;
+
+  // Extended fields used by watchlist checker for all target types
+  targetKind?: "github" | "huggingface_space" | "huggingface_model" | "openrouter_model" | "web_app";
+  targetId?: string;
+  canonicalUrl?: string;
+  hasUpdate?: boolean;
+  updateType?: "none" | "new_release" | "new_commits" | "content_changed" | "model_updated";
+  currentSha?: string | null;
+  previousSha?: string | null;
+  latestReleaseTag?: string | null;
+  latestReleaseUrl?: string | null;
+  latestReleasePublishedAt?: string | null;
+  latestCommitDate?: string | null;
+  summary?: string;
+  raw?: Record<string, unknown>;
+}
+
+/** A saved AI model entry (Hugging Face or OpenRouter) in My Toolkit. */
+export interface SavedModel {
+  id: string; // e.g., "hf:Qwen/Qwen3-32B" or "openrouter:openai/gpt-4o"
+  type: "huggingface" | "openrouter";
+  modelId: string; // HF repo ID or OpenRouter model slug
+  name: string;
+  description?: string;
+  url: string; // Canonical URL (HF or OpenRouter)
+  icon_url?: string;
+  tags?: string[]; // Model tags/categories
+  // Toolkit metadata
+  status: ToolkitStatus;
+  purpose?: string; // User's note: why they saved it
+  integrationLocation?: string; // Where it's used (e.g., "home lab", "production API")
+  addedAt: string; // ISO timestamp
+  lastCheckedAt?: string; // Last update check
+  lastCheckResult?: ModelCheckResult; // Latest check result
+}
+
+/** Extended saved item with toolkit metadata (apps/repos). */
+export interface SavedRadarItem extends RadarItem {
+  status: ToolkitStatus;
+  purpose?: string;
+  integrationLocation?: string;
+  addedAt: string;
+  lastCheckedAt?: string;
+  lastCheckResult?: {
+    checkedAt: string;
+    hasUpdate?: boolean;
+    releaseTag?: string;
+    releaseUrl?: string;
+    activitySummary?: string;
+    error?: string;
+  };
+}
+
+/** Extended saved tool with toolkit metadata. */
+export interface SavedDiscoveredTool extends DiscoveredTool {
+  status: ToolkitStatus;
+  purpose?: string;
+  integrationLocation?: string;
+  addedAt: string;
+  lastCheckedAt?: string;
+  lastCheckResult?: {
+    checkedAt: string;
+    hasUpdate?: boolean;
+    updateSummary?: string;
+    error?: string;
+  };
+}
+
+/** Saved workflow entry in My Toolkit. */
+export interface SavedWorkflowEntry {
+  slug: string;
+  status: ToolkitStatus;
+  purpose?: string;
+  integrationLocation?: string;
+  addedAt: string;
+}
+
+/** Custom user-defined collection in My Toolkit. */
+export interface ToolkitCollection {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
+/** Union of all savable entry types in My Toolkit. */
+export type ToolkitEntry = SavedRadarItem | SavedDiscoveredTool | SavedModel;
+
+/** Type filter for My Toolkit views. */
+export type ToolkitTypeFilter = "all" | "apps" | "repositories" | "models" | "workflows";
+
+/** Status filter for My Toolkit views. */
+export type ToolkitStatusFilter = "all" | ToolkitStatus;

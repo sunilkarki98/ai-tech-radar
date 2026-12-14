@@ -1,6 +1,6 @@
 .heroGateway {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   padding: 0 0 24px;
   border-bottom: 1px solid var(--line-strong);
 }
@@ -70,8 +70,9 @@
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  column-gap: 56px;
+  row-gap: 32px;
 }
 
 .panel {
@@ -99,6 +100,35 @@
   line-height: var(--leading-section);
   font-weight: var(--weight-section);
   letter-spacing: -0.015em;
+}
+
+.moversScroll,
+.briefingScroll {
+  max-height: 556px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  padding: 4px 18px 8px;
+  margin-inline: -18px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.moversScroll::-webkit-scrollbar,
+.briefingScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.moversScroll::-webkit-scrollbar-thumb,
+.briefingScroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.moversScroll::-webkit-scrollbar-track,
+.briefingScroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .flameIcon {
@@ -180,7 +210,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
-  color: #46544d;
+  color: var(--soft);
   font-size: 14.5px;
   line-height: 1.45;
   font-weight: 500;

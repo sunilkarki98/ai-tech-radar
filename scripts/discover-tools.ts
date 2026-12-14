@@ -424,7 +424,7 @@ export async function npmCandidates(
   now: Date = new Date(),
   deps: ToolDiscoveryDependencies = {},
 ): Promise<[CandidateRecord[], string[]]> {
-  const getPublicJson = deps.fetchPublicJson ?? fetchPublicJson;
+  const getPublicJson = deps.fetchPublic ?? fetchPublicJson;
   const candidates: CandidateRecord[] = [];
   const failures: string[] = [];
 
@@ -482,7 +482,7 @@ export async function npmCandidates(
             npm_version: pkg.version,
             npm_keywords: pkg.keywords || [],
           },
-          categories: [toolCategory(pkg.description, pkg.keywords || [])],
+          categories: [toolCategory(`${pkg.description} ${(pkg.keywords || []).join(" ")}`)],
         });
       }
     } catch (error) {
@@ -499,7 +499,7 @@ export async function pypiCandidates(
   now: Date = new Date(),
   deps: ToolDiscoveryDependencies = {},
 ): Promise<[CandidateRecord[], string[]]> {
-  const getPublicJson = deps.fetchPublicJson ?? fetchPublicJson;
+  const getPublicJson = deps.fetchPublic ?? fetchPublicJson;
   const candidates: CandidateRecord[] = [];
   const failures: string[] = [];
 
@@ -562,20 +562,20 @@ export async function pypiCandidates(
           const classifiers = info.classifiers || [];
           
           // Estimate popularity from classifiers and download URLs
-          const isAiRelevant = classifiers.some(c => 
+          const isAiRelevant = classifiers.some((c: string) => 
             c.includes("Artificial Intelligence") || 
             c.includes("Machine Learning") ||
             c.includes("Natural Language") ||
             c.includes("Computer Vision") ||
             c.includes("Scientific/Engineering :: Artificial Intelligence")
-          ) || keywords.some(k => 
+          ) || keywords.some((k: string) => 
             ["ai", "llm", "machine-learning", "agent", "mcp", "rag", "inference", "transformer", "embedding"].some(t => k.toLowerCase().includes(t))
           );
           
           if (!isAiRelevant) continue;
           
           // Estimate monthly downloads from recent download URLs (rough heuristic)
-          const recentDownloads = info.download_urls?.filter(d => {
+          const recentDownloads = info.download_urls?.filter((d: { upload_time: string }) => {
             const uploadTime = new Date(d.upload_time);
             const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
             return uploadTime > monthAgo;
@@ -597,7 +597,7 @@ export async function pypiCandidates(
               pypi_recent_uploads: recentDownloads,
               pypi_requires_dist: info.requires_dist || [],
             },
-            categories: [toolCategory(description, keywords)],
+            categories: [toolCategory(`${description} ${keywords.join(" ")}`)],
           });
         } catch {
           // Skip packages that fail detailed fetch

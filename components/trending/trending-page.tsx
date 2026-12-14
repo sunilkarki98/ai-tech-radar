@@ -8,6 +8,7 @@ import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile }
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
+import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { buildTrendSparklinePoints, canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
 import type {
@@ -22,14 +23,15 @@ import type {
   RadarProjectTrend,
   RadarReport,
   RadarTrendMetricChange,
+  SavedModel,
   ToolDiscoveryReport,
 } from "@/types/radar";
 import { getRouteSearchParam, type RouteSearchParams } from "@/lib/route-search-params";
 import styles from "./trending-page.module.css";
 
-type TrendPeriod = "day" | "week" | "month";
-type TrendCategory = "apps" | "repos" | "models";
-type TrendSource = "discovery" | "openrouter";
+export type TrendPeriod = "day" | "week" | "month";
+export type TrendCategory = "apps" | "repos" | "models";
+export type TrendSource = "discovery" | "openrouter";
 type TrendMetric = "stars" | "likes" | "points" | "downloads";
 
 interface TrendChange {
@@ -57,6 +59,7 @@ interface TrendingEntry {
   showDelta: boolean;
   watchlistItem?: RadarItem;
   watchlistTool?: DiscoveredTool;
+  watchlistModel?: SavedModel;
 }
 
 interface LeaderboardData {
@@ -496,7 +499,11 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
   };
 }
 
-function buildModelLeaderboard(radarReport: RadarReport | null, period: TrendPeriod): LeaderboardData {
+function buildModelLeaderboard(
+  radarReport: RadarReport | null,
+  period: TrendPeriod,
+  modelsByUrl: ReadonlyMap<string, SavedModel>,
+): LeaderboardData {
   const trendReport = radarReport?.trends;
   const modelTrends = trendReport?.model_trends;
   const models = Array.isArray(modelTrends?.models) ? modelTrends.models.filter(isModelTrendRecord) : [];
@@ -535,6 +542,7 @@ function buildModelLeaderboard(radarReport: RadarReport | null, period: TrendPer
       series: extractSeries(model.observations, "downloads"),
       showDelta: true,
       fresh: isFreshChange(change, freshnessDate),
+      watchlistModel: modelsByUrl.get(normalizeUrl(model.url)),
     }];
   });
   const freshCandidates = candidates.filter((entry) => entry.fresh);
@@ -575,8 +583,10 @@ function LeaderboardSection({
   isReady,
   savedItemUrls,
   savedToolUrls,
+  savedModelUrls,
   toggleSaved,
   toggleSavedTool,
+  toggleSavedModel,
 }: {
   title: string;
   metricLabel: string;
@@ -587,8 +597,10 @@ function LeaderboardSection({
   isReady: boolean;
   savedItemUrls: ReadonlySet<string>;
   savedToolUrls: ReadonlySet<string>;
+  savedModelUrls: ReadonlySet<string>;
   toggleSaved: (item: RadarItem) => void;
   toggleSavedTool: (tool: DiscoveredTool) => void;
+  toggleSavedModel: (model: SavedModel) => void;
 }) {
   return (
     <section className={styles.section} aria-label={title}>
@@ -692,6 +704,16 @@ function LeaderboardSection({
                 isReady={isReady}
                 onToggle={() => toggleSavedTool(entry.watchlistTool!)}
               />
+            ) : entry.watchlistModel ? (
+              <WatchlistBookmarkButton
+                variant="tile"
+                className={catalogRowStyles.tileButton}
+                itemName={entry.title}
+                itemType="model"
+                isSaved={savedModelUrls.has(entry.watchlistModel.url)}
+                isReady={isReady}
+                onToggle={() => toggleSavedModel(entry.watchlistModel!)}
+              />
             ) : undefined;
 
             return (
@@ -735,17 +757,23 @@ function OpenRouterSection({
   category,
   data,
   tools,
+  models,
   isReady,
   savedToolUrls,
+  savedModelUrls,
   toggleSavedTool,
+  toggleSavedModel,
 }: {
   title: string;
   category: "apps" | "models";
   data: OpenRouterLeaderboardData;
   tools: DiscoveredTool[];
+  models: SavedModel[];
   isReady: boolean;
   savedToolUrls: ReadonlySet<string>;
+  savedModelUrls: ReadonlySet<string>;
   toggleSavedTool: (tool: DiscoveredTool) => void;
+  toggleSavedModel: (model: SavedModel) => void;
 }) {
   const isApps = category === "apps";
   const periodData = data.periodData;
@@ -783,6 +811,9 @@ function OpenRouterSection({
                   ),
                 )
               : undefined;
+            const savedModel = isApps
+              ? undefined
+              : models.find((candidate) => candidate.type === "openrouter" && candidate.modelId === row.id);
             const comparisonRange = periodData?.comparison_start_date && periodData.comparison_end_date
               ? formatUsageDateRange(periodData.comparison_start_date, periodData.comparison_end_date)
               : null;
@@ -865,6 +896,16 @@ function OpenRouterSection({
                     isReady={isReady}
                     onToggle={() => toggleSavedTool(tool)}
                   />
+                ) : savedModel ? (
+                  <WatchlistBookmarkButton
+                    variant="tile"
+                    className={catalogRowStyles.tileButton}
+                    itemName={savedModel.name}
+                    itemType="model"
+                    isSaved={savedModelUrls.has(savedModel.url)}
+                    isReady={isReady}
+                    onToggle={() => toggleSavedModel(savedModel)}
+                  />
                 ) : undefined}
               />
             );
@@ -888,6 +929,245 @@ function OpenRouterSection({
   );
 }
 
+export function TrendingWorkspaceSection({
+  radarReport,
+  toolsReport,
+  category,
+  onCategoryChange,
+  period,
+  onPeriodChange,
+  source,
+  onSourceChange,
+}: {
+  radarReport: RadarReport | null;
+  toolsReport: ToolDiscoveryReport | null;
+  category: TrendCategory;
+  onCategoryChange: (next: TrendCategory) => void;
+  period: TrendPeriod;
+  onPeriodChange: (next: TrendPeriod) => void;
+  source: TrendSource;
+  onSourceChange: (next: TrendSource) => void;
+}) {
+  const catalogEntities = useMemo(
+    () => buildCatalogEntities({
+      tools: toolsReport?.items ?? [],
+      items: radarReport?.items ?? [],
+      modelTrends: radarReport?.trends?.model_trends?.models ?? [],
+      openRouterTrends: radarReport?.trends?.openrouter_trends,
+    }),
+    [radarReport, toolsReport],
+  );
+  const slugByUrl = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const entity of catalogEntities) {
+      map.set(normalizeUrl(entity.sourceHref), entity.slug);
+      if (entity.repoSourceHref) map.set(normalizeUrl(entity.repoSourceHref), entity.slug);
+    }
+    return map;
+  }, [catalogEntities]);
+  const catalogModels = useMemo(
+    () => catalogEntities
+      .filter((entry) => entry.kinds.includes("models"))
+      .map(catalogEntityToSavedModel)
+      .filter((model): model is SavedModel => Boolean(model)),
+    [catalogEntities],
+  );
+  const catalogModelsByUrl = useMemo(
+    () => new Map(catalogModels.map((model) => [normalizeUrl(model.url), model])),
+    [catalogModels],
+  );
+  const { profile, isReady, toggleSaved, toggleSavedTool, toggleSavedModel } = usePersonalRadar(
+    radarReport?.items ?? [],
+    toolsReport?.items ?? [],
+    catalogModels,
+  );
+  const savedItemUrls = useMemo(
+    () => new Set(profile.savedItems.map((item) => item.url)),
+    [profile.savedItems],
+  );
+  const savedToolUrls = useMemo(
+    () => new Set(profile.savedTools.map((tool) => tool.url)),
+    [profile.savedTools],
+  );
+  const savedModelUrls = useMemo(
+    () => new Set(profile.savedModels.map((model) => model.url)),
+    [profile.savedModels],
+  );
+
+  const apps = useMemo(
+    () => buildAppLeaderboard(radarReport, toolsReport, period),
+    [period, radarReport, toolsReport],
+  );
+  const repos = useMemo(
+    () => buildProjectLeaderboard(radarReport, period),
+    [period, radarReport],
+  );
+  const models = useMemo(
+    () => buildModelLeaderboard(radarReport, period, catalogModelsByUrl),
+    [catalogModelsByUrl, period, radarReport],
+  );
+  const openRouterApps = useMemo(
+    () => buildOpenRouterLeaderboard(radarReport, "apps", period),
+    [period, radarReport],
+  );
+  const openRouterModels = useMemo(
+    () => buildOpenRouterLeaderboard(radarReport, "models", period),
+    [period, radarReport],
+  );
+  const selected = category === "apps" ? apps : category === "repos" ? repos : models;
+  const resolvedSelected = useMemo<LeaderboardData>(
+    () => ({
+      ...selected,
+      entries: selected.entries.map((entry) => {
+        const slug = slugByUrl.get(normalizeUrl(entry.externalUrl));
+        return slug ? { ...entry, href: `/tools/${slug}`, external: false } : entry;
+      }),
+    }),
+    [selected, slugByUrl],
+  );
+  const selectedCategory = CATEGORIES.find((entry) => entry.id === category)!;
+  const section = category === "apps"
+    ? { title: "Apps", metricLabel: "app activity", emptyLabel: "apps" }
+    : category === "repos"
+      ? { title: "Repositories", metricLabel: "GitHub stars", emptyLabel: "repositories" }
+      : { title: "AI models", metricLabel: "Hugging Face model downloads", emptyLabel: "models" };
+  const trends = radarReport?.trends;
+  const openRouterReport = trends?.openrouter_trends;
+  const isOpenRouterView = source === "openrouter" && category !== "repos";
+  const selectedOpenRouterData = category === "apps" ? openRouterApps : category === "models" ? openRouterModels : null;
+  const latestDataDate = isOpenRouterView
+    ? selectedOpenRouterData?.periodData?.as_of ?? selectedOpenRouterData?.periodData?.end_date ?? null
+    : category === "apps"
+      ? trends?.app_trends?.end_date ?? null
+      : category === "repos"
+        ? trends?.coverage?.end_date ?? null
+        : trends?.model_trends?.end_date ?? null;
+  const periodCoverage = isOpenRouterView
+    ? selectedOpenRouterData?.periodData
+      ? `OpenRouter returned ${selectedOpenRouterData.rows.length} ${category} for this period.`
+      : "No OpenRouter comparison data is available for this period."
+    : selected.available
+      ? `${selected.freshWindowCount} of ${selected.trackedCount} tracked ${selectedCategory.label.toLowerCase()} have a current ${period} comparison.`
+      : "Comparison coverage is unavailable.";
+
+  return (
+    <div style={{ display: "grid", gap: 20 }}>
+      <div className={styles.toolbar}>
+        <div className={styles.controlGroups}>
+          <div className={styles.categories} role="group" aria-label="Trending category">
+            {CATEGORIES.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                aria-pressed={category === entry.id}
+                className={category === entry.id ? styles.activeCategory : undefined}
+                onClick={() => onCategoryChange(entry.id)}
+              >
+                {entry.label}
+              </button>
+            ))}
+          </div>
+          <div className={styles.periods} role="group" aria-label="Trending time period">
+            {PERIODS.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                aria-pressed={period === entry.id}
+                className={period === entry.id ? styles.activePeriod : undefined}
+                onClick={() => onPeriodChange(entry.id)}
+              >
+                {entry.label}
+              </button>
+            ))}
+          </div>
+          {category !== "repos" && (
+            <div className={styles.sources} role="group" aria-label="Trending data source">
+              <button
+                type="button"
+                aria-pressed={source === "discovery"}
+                className={source === "discovery" ? styles.activeSource : undefined}
+                onClick={() => onSourceChange("discovery")}
+              >
+                Discovery metrics
+              </button>
+              <button
+                type="button"
+                aria-pressed={source === "openrouter"}
+                className={source === "openrouter" ? styles.activeSource : undefined}
+                onClick={() => onSourceChange("openrouter")}
+              >
+                OpenRouter usage
+              </button>
+            </div>
+          )}
+        </div>
+        <div className={styles.periodNotes}>
+          <p className={styles.periodNote}>
+            {source === "openrouter" && category !== "repos"
+              ? category === "apps"
+                ? "OpenRouter’s separate ranking of app traffic routed through its platform."
+                : "Model token growth compares complete periods and only includes models found in both."
+              : category === "apps"
+                ? "Only apps with observed likes, points, or stars are ranked; totals show the latest snapshot."
+                : period === "day"
+                  ? "Compared with the latest collection and its previous calendar day."
+                  : period === "week"
+                    ? "Ranked by average daily growth across windows of at least 7 days."
+                    : "Ranked by average daily growth across windows of at least 30 days."}
+          </p>
+          <p className={styles.coverageNote}>{periodCoverage}</p>
+        </div>
+      </div>
+
+      <div className={styles.sections} aria-label={`${selectedCategory.label} trending`}>
+        {source === "openrouter" && category === "apps" ? (
+          <OpenRouterSection
+            title="Apps using OpenRouter"
+            category="apps"
+            data={openRouterApps}
+            tools={toolsReport?.items ?? []}
+            models={catalogModels}
+            isReady={isReady}
+            savedToolUrls={savedToolUrls}
+            savedModelUrls={savedModelUrls}
+            toggleSavedTool={toggleSavedTool}
+            toggleSavedModel={toggleSavedModel}
+          />
+        ) : source === "openrouter" && category === "models" ? (
+          <OpenRouterSection
+            title="OpenRouter model usage"
+            category="models"
+            data={openRouterModels}
+            tools={toolsReport?.items ?? []}
+            models={catalogModels}
+            isReady={isReady}
+            savedToolUrls={savedToolUrls}
+            savedModelUrls={savedModelUrls}
+            toggleSavedTool={toggleSavedTool}
+            toggleSavedModel={toggleSavedModel}
+          />
+        ) : (
+          <LeaderboardSection
+            title={section.title}
+            metricLabel={section.metricLabel}
+            emptyLabel={section.emptyLabel}
+            data={resolvedSelected}
+            period={period}
+            latestDataDate={latestDataDate}
+            isReady={isReady}
+            savedItemUrls={savedItemUrls}
+            savedToolUrls={savedToolUrls}
+            savedModelUrls={savedModelUrls}
+            toggleSaved={toggleSaved}
+            toggleSavedTool={toggleSavedTool}
+            toggleSavedModel={toggleSavedModel}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function TrendingPageView({
   radarReport,
   toolsReport,
@@ -898,18 +1178,6 @@ export function TrendingPageView({
   initialSearchParams?: RouteSearchParams;
 }) {
   const searchParams = initialSearchParams;
-  const { profile, isReady, toggleSaved, toggleSavedTool } = usePersonalRadar(
-    radarReport?.items ?? [],
-    toolsReport?.items ?? [],
-  );
-  const savedItemUrls = useMemo(
-    () => new Set(profile.savedItems.map((item) => item.url)),
-    [profile.savedItems],
-  );
-  const savedToolUrls = useMemo(
-    () => new Set(profile.savedTools.map((tool) => tool.url)),
-    [profile.savedTools],
-  );
   const [category, setCategory] = useState<TrendCategory>(() => {
     const initial = getRouteSearchParam(searchParams, "category");
     return CATEGORIES.some((entry) => entry.id === initial) ? initial as TrendCategory : "apps";
@@ -948,58 +1216,11 @@ export function TrendingPageView({
     window.history.replaceState(null, "", `/trending?${params.toString()}`);
   }, [category, period, source]);
 
-  const apps = useMemo(
-    () => buildAppLeaderboard(radarReport, toolsReport, period),
-    [period, radarReport, toolsReport],
-  );
-  const repos = useMemo(
-    () => buildProjectLeaderboard(radarReport, period),
-    [period, radarReport],
-  );
-  const models = useMemo(() => buildModelLeaderboard(radarReport, period), [period, radarReport]);
-  const openRouterApps = useMemo(
-    () => buildOpenRouterLeaderboard(radarReport, "apps", period),
-    [period, radarReport],
-  );
-  const openRouterModels = useMemo(
-    () => buildOpenRouterLeaderboard(radarReport, "models", period),
-    [period, radarReport],
-  );
-  const selected = category === "apps" ? apps : category === "repos" ? repos : models;
-  const selectedCategory = CATEGORIES.find((entry) => entry.id === category)!;
-  const section = category === "apps"
-    ? { title: "Apps", metricLabel: "app activity", emptyLabel: "apps" }
-    : category === "repos"
-      ? { title: "Repositories", metricLabel: "GitHub stars", emptyLabel: "repositories" }
-      : { title: "AI models", metricLabel: "Hugging Face model downloads", emptyLabel: "models" };
-  const trends = radarReport?.trends;
-  const openRouterReport = trends?.openrouter_trends;
-  const isOpenRouterView = source === "openrouter" && category !== "repos";
-  const selectedOpenRouterData = category === "apps" ? openRouterApps : category === "models" ? openRouterModels : null;
-  const latestDataDate = isOpenRouterView
-    ? selectedOpenRouterData?.periodData?.as_of ?? selectedOpenRouterData?.periodData?.end_date ?? null
-    : category === "apps"
-      ? trends?.app_trends?.end_date ?? null
-      : category === "repos"
-        ? trends?.coverage?.end_date ?? null
-        : trends?.model_trends?.end_date ?? null;
-  const formattedDataDate = formatDisplayDate(latestDataDate);
-  const freshnessLabel = formattedDataDate
-    ? `${isOpenRouterView ? "OpenRouter data as of" : "Data through"} ${formattedDataDate}`
-    : isOpenRouterView
-      ? `OpenRouter ${selectedOpenRouterData?.status ?? openRouterReport?.status ?? "unconfigured"}`
-      : "Data coverage unavailable";
-  const periodCoverage = isOpenRouterView
-    ? selectedOpenRouterData?.periodData
-      ? `OpenRouter returned ${selectedOpenRouterData.rows.length} ${category} for this period.`
-      : "No OpenRouter comparison data is available for this period."
-    : selected.available
-      ? `${selected.freshWindowCount} of ${selected.trackedCount} tracked ${selectedCategory.label.toLowerCase()} have a current ${period} comparison.`
-      : "Comparison coverage is unavailable.";
+  const formattedDataDate = formatDisplayDate(radarReport?.trends?.coverage?.end_date ?? null);
 
   return (
     <main className={`dashboard-shell ${styles.shell}`} id="main-content">
-      <SiteHeader variant="dashboard" activePage="trending" />
+      <SiteHeader variant="dashboard" activePage="explore" />
       <div className={styles.main}>
         <header className={styles.header}>
           <div>
@@ -1007,113 +1228,19 @@ export function TrendingPageView({
             <h1>What’s gaining momentum?</h1>
             <p>Apps, repositories, and Hugging Face models ranked by recent growth.</p>
           </div>
-          <span className={styles.updated}>{freshnessLabel}</span>
+          {formattedDataDate && <span className={styles.updated}>Data through {formattedDataDate}</span>}
         </header>
 
-        <div className={styles.toolbar}>
-          <div className={styles.controlGroups}>
-            <div className={styles.categories} role="group" aria-label="Trending category">
-              {CATEGORIES.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  aria-pressed={category === entry.id}
-                  className={category === entry.id ? styles.activeCategory : undefined}
-                  onClick={() => setCategory(entry.id)}
-                >
-                  {entry.label}
-                </button>
-              ))}
-            </div>
-            <div className={styles.periods} role="group" aria-label="Trending time period">
-              {PERIODS.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                aria-pressed={period === entry.id}
-                className={period === entry.id ? styles.activePeriod : undefined}
-                onClick={() => setPeriod(entry.id)}
-              >
-                {entry.label}
-              </button>
-              ))}
-            </div>
-            {category !== "repos" && (
-              <div className={styles.sources} role="group" aria-label="Trending data source">
-                <button
-                  type="button"
-                  aria-pressed={source === "discovery"}
-                  className={source === "discovery" ? styles.activeSource : undefined}
-                  onClick={() => setSource("discovery")}
-                >
-                  Discovery metrics
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={source === "openrouter"}
-                  className={source === "openrouter" ? styles.activeSource : undefined}
-                  onClick={() => setSource("openrouter")}
-                >
-                  OpenRouter usage
-                </button>
-              </div>
-            )}
-          </div>
-          <div className={styles.periodNotes}>
-            <p className={styles.periodNote}>
-              {source === "openrouter" && category !== "repos"
-                ? category === "apps"
-                  ? "OpenRouter’s separate ranking of app traffic routed through its platform."
-                  : "Model token growth compares complete periods and only includes models found in both."
-                : category === "apps"
-                  ? "Only apps with observed likes, points, or stars are ranked; totals show the latest snapshot."
-                  : period === "day"
-                    ? "Compared with the latest collection and its previous calendar day."
-                    : period === "week"
-                      ? "Ranked by average daily growth across windows of at least 7 days."
-                      : "Ranked by average daily growth across windows of at least 30 days."}
-            </p>
-            <p className={styles.coverageNote}>{periodCoverage}</p>
-          </div>
-        </div>
-
-        <div className={styles.sections} aria-label={`${selectedCategory.label} trending` }>
-          {source === "openrouter" && category === "apps" ? (
-            <OpenRouterSection
-              title="Apps using OpenRouter"
-              category="apps"
-              data={openRouterApps}
-              tools={toolsReport?.items ?? []}
-              isReady={isReady}
-              savedToolUrls={savedToolUrls}
-              toggleSavedTool={toggleSavedTool}
-            />
-          ) : source === "openrouter" && category === "models" ? (
-            <OpenRouterSection
-              title="OpenRouter model usage"
-              category="models"
-              data={openRouterModels}
-              tools={toolsReport?.items ?? []}
-              isReady={isReady}
-              savedToolUrls={savedToolUrls}
-              toggleSavedTool={toggleSavedTool}
-            />
-          ) : (
-            <LeaderboardSection
-              title={section.title}
-              metricLabel={section.metricLabel}
-              emptyLabel={section.emptyLabel}
-              data={selected}
-              period={period}
-              latestDataDate={latestDataDate}
-              isReady={isReady}
-              savedItemUrls={savedItemUrls}
-              savedToolUrls={savedToolUrls}
-              toggleSaved={toggleSaved}
-              toggleSavedTool={toggleSavedTool}
-            />
-          )}
-        </div>
+        <TrendingWorkspaceSection
+          radarReport={radarReport}
+          toolsReport={toolsReport}
+          category={category}
+          onCategoryChange={setCategory}
+          period={period}
+          onPeriodChange={setPeriod}
+          source={source}
+          onSourceChange={setSource}
+        />
 
         <footer className="dashboard-footer">
           <span>AI Tech Radar — Trending</span>

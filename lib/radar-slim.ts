@@ -43,7 +43,9 @@ function countModels(trends: RadarTrendsReport | null | undefined): number {
 export interface LandingRadarData {
   highlights: ReturnType<typeof selectFrontPageHighlights>;
   openRouterTopModel: OpenRouterPeriodData["rows"][number] | null;
+  openRouterTopModels: OpenRouterPeriodData["rows"];
   hfTopModel: ModelTrendRecord | null;
+  hfTopModels: ModelTrendRecord[];
   totalRepos: number;
   totalModels: number;
   headlines: NewsArticle[];
@@ -58,16 +60,20 @@ export async function getLandingRadarData(): Promise<LandingRadarData | null> {
 
   if (!report) return null;
 
-  const highlights = selectFrontPageHighlights(report, toolsReport, 3);
+  const highlights = selectFrontPageHighlights(report, toolsReport, 4);
   const mergedBriefing = mergeNewsAndPapers(newsReport, report);
+  const openRouterRows = (report.trends?.openrouter_trends?.models?.day?.rows ?? []).slice(0, 2);
+  const hfRows = (report.trends?.model_trends?.models ?? []).slice(0, 2);
 
   return {
     highlights,
-    openRouterTopModel: report.trends?.openrouter_trends?.models?.day?.rows?.[0] ?? null,
-    hfTopModel: report.trends?.model_trends?.models?.[0] ?? null,
+    openRouterTopModel: openRouterRows[0] ?? null,
+    openRouterTopModels: openRouterRows,
+    hfTopModel: hfRows[0] ?? null,
+    hfTopModels: hfRows,
     totalRepos: countGitHubRepos(report.items),
     totalModels: countModels(report.trends),
-    headlines: mergedBriefing?.items?.slice(0, 4) ?? [],
+    headlines: mergedBriefing?.items?.slice(0, 10) ?? [],
   };
 }
 
@@ -176,6 +182,7 @@ export async function getTrendingRadarData(): Promise<TrendingRadarData | null> 
 export interface WatchlistRadarData {
   topDiscoveries: RadarItem[];
   toolsReport: ToolDiscoveryReport | null;
+  trends: RadarTrendsReport | null;
 }
 
 export async function getWatchlistRadarData(): Promise<WatchlistRadarData | null> {
@@ -186,8 +193,44 @@ export async function getWatchlistRadarData(): Promise<WatchlistRadarData | null
 
   if (!report) return null;
 
+  const trends = report.trends;
+  const openrouter = trends?.openrouter_trends;
+
   return {
     topDiscoveries: (report.top_discoveries ?? []).slice(0, 20).map(slimItemForClient),
     toolsReport,
+    trends: trends
+      ? {
+          schema_version: trends.schema_version,
+          generated_at: trends.generated_at,
+          coverage: trends.coverage,
+          minimum_window_days: trends.minimum_window_days,
+          projects: [],
+          model_trends: trends.model_trends
+            ? {
+                ...trends.model_trends,
+                models: trends.model_trends.models.map((model) => ({
+                  ...model,
+                  observations: [],
+                  change_7d: null,
+                  change_30d: null,
+                })),
+              }
+            : undefined,
+          openrouter_trends: openrouter
+            ? {
+                schema_version: openrouter.schema_version,
+                generated_at: openrouter.generated_at,
+                status: openrouter.status,
+                as_of: openrouter.as_of,
+                errors: [],
+                apps: {},
+                models: openrouter.models,
+                app_attribution: null,
+                model_attribution: openrouter.model_attribution,
+              }
+            : undefined,
+        }
+      : null,
   };
 }

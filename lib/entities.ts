@@ -15,6 +15,7 @@ import type {
   OpenRouterTrendsReport,
   OpenRouterUsageRow,
   RadarItem,
+  SavedModel,
 } from "../types/radar.ts";
 
 export type CatalogEntityKind = "apps" | "repos" | "models";
@@ -400,6 +401,50 @@ export function buildCatalogEntities(options: {
   });
 
   return assignCanonicalSlugs(sorted).map(enrichEntityIntelligence);
+}
+
+/** Convert a validated model catalog entity into the compact local toolkit record. */
+export function catalogEntityToSavedModel(entity: CatalogEntity): SavedModel | null {
+  if (!entity.kinds.includes("models") || !entity.modelSource || !entity.sourceHref || !entity.title.trim()) return null;
+
+  try {
+    const sourceUrl = new URL(entity.sourceHref);
+    const host = sourceUrl.hostname.toLowerCase().replace(/^www\./, "");
+    const expectedHost = entity.modelSource === "huggingface" ? "huggingface.co" : "openrouter.ai";
+    if (sourceUrl.protocol !== "https:" || sourceUrl.port || host !== expectedHost) return null;
+
+    const segments = sourceUrl.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    if (segments.length !== 2) return null;
+    const [owner, modelName] = segments;
+    const segmentPattern = entity.modelSource === "huggingface"
+      ? /^[A-Za-z0-9._-]+$/
+      : /^[A-Za-z0-9._:-]+$/;
+    if (!owner || !modelName || owner.length > 100 || modelName.length > 100 || !segmentPattern.test(owner) || !segmentPattern.test(modelName)) return null;
+
+    const type = entity.modelSource;
+    const modelId = `${owner}/${modelName}`;
+    if (entity.modelSource === "openrouter" && entity.id.startsWith("model:or:") && entity.id.slice("model:or:".length) !== modelId) {
+      return null;
+    }
+    const url = `https://${expectedHost}/${owner}/${modelName}`;
+    const tags = [...new Set((entity.tags ?? []).filter((tag) => typeof tag === "string").map((tag) => tag.trim()).filter(Boolean))]
+      .slice(0, 40)
+      .map((tag) => tag.slice(0, 80));
+
+    return {
+      id: `${type === "huggingface" ? "hf" : "openrouter"}:${modelId}`,
+      type,
+      modelId,
+      name: entity.title.trim().slice(0, 180),
+      description: entity.description.trim().slice(0, 500) || undefined,
+      url,
+      tags,
+      status: "Considering",
+      addedAt: new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function findCatalogEntityBySlug(

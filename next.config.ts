@@ -26,12 +26,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/tools/discovered/:slug",
-        destination: "/explore",
+        source: "/trending",
+        destination: "/explore?view=trending",
         permanent: true,
       },
       {
-        source: "/tools/:slug",
+        source: "/tools/discovered/:slug",
         destination: "/explore",
         permanent: true,
       },

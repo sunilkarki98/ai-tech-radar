@@ -18,7 +18,7 @@ export const MAX_COMPARE_ITEMS = 4;
 
 export type SortOption = "signal" | "rising" | "recent" | "engagement" | "name";
 export type PersonalView = "discover" | "for-you" | "new" | "saved";
-export type WatchlistCategory = "all" | "repositories" | "apps";
+export type WatchlistCategory = "all" | "repositories" | "apps" | "models";
 export type LayoutMode = "card" | "list";
 
 const EXTENDED_ROLE_ICONS: Record<ExtendedAudienceKey, typeof Code2> = {

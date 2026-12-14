@@ -296,6 +296,8 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
     }], []],
     collectHuggingFace: async () => [[], []],
     collectProductHunt: async () => [[], []],
+    collectNpm: async () => [[], []],
+    collectPypi: async () => [[], []],
     verifyPage: async (url) => {
       verifiedUrls.push(url);
       return {
@@ -326,6 +328,8 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
     }], []],
     collectHuggingFace: async () => [[], []],
     collectProductHunt: async () => [[], []],
+    collectNpm: async () => [[], []],
+    collectPypi: async () => [[], []],
     verifyPage: async () => null,
   });
   assert.equal(report2.total, 0);
@@ -355,6 +359,8 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
       homepage_needs_verification: true,
     }], []],
     collectProductHunt: async () => [[], []],
+    collectNpm: async () => [[], []],
+    collectPypi: async () => [[], []],
     verifyPage: async (url) => ({
       site_name: null,
       page_title: url,
@@ -392,6 +398,8 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
       homepage_needs_verification: true,
     }], []],
     collectProductHunt: async () => [[], []],
+    collectNpm: async () => [[], []],
+    collectPypi: async () => [[], []],
     verifyPage: async (url) => ({
       site_name: null,
       page_title: url,
@@ -431,6 +439,8 @@ test("discoverTools merges cross-source items, drops unreachable Show HN, and pr
     collectHackerNews: async () => [[], []],
     collectHuggingFace: async () => [[], []],
     collectProductHunt: async () => [[], []],
+    collectNpm: async () => [[], []],
+    collectPypi: async () => [[], []],
     verifyPage: async (url) => {
       if (url.includes("redirect.example.com")) {
         return {
@@ -598,6 +608,8 @@ test("discoverTools preserves Product Hunt, Show HN, and Hugging Face quotas und
       published_at: NOW.toISOString(),
       signals: { topics: ["product-hunt", "marketing"] },
     }], []],
+    collectNpm: async () => [[], []],
+    collectPypi: async () => [[], []],
     verifyPage: async (url) => {
       if (url.includes("wireframe.example.com")) {
         return {

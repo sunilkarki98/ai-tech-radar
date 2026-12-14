@@ -10,13 +10,20 @@ import { ProjectComparison } from "@/components/compare/project-comparison";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
+import {
+  TrendingWorkspaceSection,
+  type TrendCategory,
+  type TrendPeriod,
+  type TrendSource,
+} from "@/components/trending/trending-page";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { RADAR_INTERESTS, ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
-import { buildCatalogEntities, formatCompactTokens, type CatalogEntity } from "@/lib/entities";
+import { buildCatalogEntities, catalogEntityToSavedModel, formatCompactTokens, type CatalogEntity } from "@/lib/entities";
+import { TASK_DEFINITIONS, type TaskCategoryId } from "@/lib/taxonomy";
 import {
   matchesHeroRadarAudience,
   matchesHeroToolAudience,
@@ -25,16 +32,33 @@ import {
 import type {
   RadarItem,
   RadarReport,
+  SavedModel,
   ToolDiscoveryReport,
 } from "@/types/radar";
 import { getRouteSearchParam, type RouteSearchParams } from "@/lib/route-search-params";
 import styles from "./explore-page.module.css";
 
 type ExploreType = "all" | "apps" | "repos" | "models";
-type ExploreView = "discover" | "for-you" | "new";
+type ExploreView = "discover" | "trending" | "for-you" | "new";
+type ExploreCostFilter = "all" | "free_open" | "free_tier";
+
+const EXPLORE_COST_FILTERS: { id: ExploreCostFilter; label: string }[] = [
+  { id: "all", label: "All costs" },
+  { id: "free_open", label: "Open-source / Free" },
+  { id: "free_tier", label: "Free tier / Freemium" },
+];
+
+function isExploreCostFilter(value: string | null | undefined): value is ExploreCostFilter {
+  return value === "all" || value === "free_open" || value === "free_tier";
+}
+
+function isExploreTask(value: string | null | undefined): value is TaskCategoryId {
+  return Boolean(value && TASK_DEFINITIONS.some((task) => task.id === value));
+}
 
 const EXPLORE_VIEWS: { id: ExploreView; label: string }[] = [
   { id: "discover", label: "Discover" },
+  { id: "trending", label: "Trending" },
   { id: "for-you", label: "For you" },
   { id: "new", label: "New" },
 ];
@@ -132,6 +156,25 @@ export function ExplorePageView({
     const initial = getRouteSearchParam(searchParams, "view");
     return isExploreView(initial) ? initial : "discover";
   });
+  const [trendCategory, setTrendCategory] = useState<TrendCategory>(() => {
+    const initial = getRouteSearchParam(searchParams, "category") ?? getRouteSearchParam(searchParams, "type");
+    return initial === "repos" || initial === "models" ? initial : "apps";
+  });
+  const [trendPeriod, setTrendPeriod] = useState<TrendPeriod>(() => {
+    const initial = getRouteSearchParam(searchParams, "period");
+    return initial === "week" || initial === "month" ? initial : "day";
+  });
+  const [trendSource, setTrendSource] = useState<TrendSource>(() => (
+    getRouteSearchParam(searchParams, "source") === "openrouter" ? "openrouter" : "discovery"
+  ));
+  const [taskFilter, setTaskFilter] = useState<TaskCategoryId | "all">(() => {
+    const initial = getRouteSearchParam(searchParams, "task");
+    return isExploreTask(initial) ? initial : "all";
+  });
+  const [costFilter, setCostFilter] = useState<ExploreCostFilter>(() => {
+    const initial = getRouteSearchParam(searchParams, "cost");
+    return isExploreCostFilter(initial) ? initial : "all";
+  });
   const [query, setQuery] = useState(() => getRouteSearchParam(searchParams, "q") ?? "");
   const [visibleCount, setVisibleCount] = useState(24);
   const [isInterestEditorOpen, setIsInterestEditorOpen] = useState(false);
@@ -140,45 +183,6 @@ export function ExplorePageView({
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [compareStatus, setCompareStatus] = useState("");
   const urlHydratedRef = useRef(false);
-  const {
-    profile,
-    isReady,
-    toggleSaved,
-    toggleSavedTool,
-    saveInterests,
-    markNewItemsReviewed,
-  } = usePersonalRadar(
-    radarReport?.items ?? [],
-    toolsReport?.items ?? [],
-  );
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const urlType = params.get("type");
-    const urlAudience = params.get("audience");
-    const urlView = params.get("view");
-    const urlQuery = params.get("q");
-    const timer = window.setTimeout(() => {
-      if (urlType && EXPLORE_TYPES.some((entry) => entry.id === urlType)) setType(urlType as ExploreType);
-      if (isExploreAudience(urlAudience)) setAudience(urlAudience);
-      if (isExploreView(urlView)) setView(urlView);
-      if (urlQuery) setQuery(urlQuery);
-      urlHydratedRef.current = true;
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!urlHydratedRef.current) return;
-    const next = new URLSearchParams();
-    if (type !== "all") next.set("type", type);
-    if (view !== "discover") next.set("view", view);
-    if (audience !== "all") next.set("audience", audience);
-    if (query.trim()) next.set("q", query.trim());
-    const search = next.toString();
-    window.history.replaceState(null, "", search ? `/explore?${search}` : "/explore");
-  }, [audience, query, type, view]);
-
   const allEntries = useMemo(
     () =>
       buildCatalogEntities({
@@ -189,6 +193,81 @@ export function ExplorePageView({
       }),
     [radarReport, toolsReport],
   );
+  const catalogModels = useMemo(
+    () => allEntries
+      .filter((entry) => entry.kinds.includes("models"))
+      .map(catalogEntityToSavedModel)
+      .filter((model): model is SavedModel => Boolean(model)),
+    [allEntries],
+  );
+  const catalogModelsByUrl = useMemo(
+    () => new Map(catalogModels.map((model) => [model.url, model])),
+    [catalogModels],
+  );
+  const {
+    profile,
+    isReady,
+    toggleSaved,
+    toggleSavedTool,
+    toggleSavedModel,
+    saveInterests,
+    markNewItemsReviewed,
+  } = usePersonalRadar(
+    radarReport?.items ?? [],
+    toolsReport?.items ?? [],
+    catalogModels,
+  );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlType = params.get("type");
+    const urlAudience = params.get("audience");
+    const urlView = params.get("view");
+    const urlCategory = params.get("category");
+    const urlPeriod = params.get("period");
+    const urlSource = params.get("source");
+    const urlTask = params.get("task");
+    const urlCost = params.get("cost");
+    const urlQuery = params.get("q");
+    const timer = window.setTimeout(() => {
+      if (urlType && EXPLORE_TYPES.some((entry) => entry.id === urlType)) setType(urlType as ExploreType);
+      if (isExploreAudience(urlAudience)) setAudience(urlAudience);
+      if (isExploreView(urlView)) setView(urlView);
+      if (urlCategory === "apps" || urlCategory === "repos" || urlCategory === "models") {
+        setTrendCategory(urlCategory);
+      } else if (urlType === "apps" || urlType === "repos" || urlType === "models") {
+        setTrendCategory(urlType);
+      }
+      if (urlPeriod === "day" || urlPeriod === "week" || urlPeriod === "month") setTrendPeriod(urlPeriod);
+      if (urlSource === "discovery" || urlSource === "openrouter") setTrendSource(urlSource);
+      if (isExploreTask(urlTask)) setTaskFilter(urlTask);
+      if (isExploreCostFilter(urlCost)) setCostFilter(urlCost);
+      if (urlQuery) setQuery(urlQuery);
+      urlHydratedRef.current = true;
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!urlHydratedRef.current) return;
+    const next = new URLSearchParams();
+    if (view === "trending") {
+      next.set("view", "trending");
+      next.set("category", trendCategory);
+      next.set("period", trendPeriod);
+      if (trendCategory !== "repos" && trendSource === "openrouter") next.set("source", trendSource);
+    } else {
+      if (type !== "all") next.set("type", type);
+      if (view !== "discover") next.set("view", view);
+      if (audience !== "all") next.set("audience", audience);
+      if (taskFilter !== "all") next.set("task", taskFilter);
+      if (costFilter !== "all") next.set("cost", costFilter);
+      if (query.trim()) next.set("q", query.trim());
+    }
+    const search = next.toString();
+    window.history.replaceState(null, "", search ? `/explore?${search}` : "/explore");
+  }, [audience, costFilter, query, taskFilter, trendCategory, trendPeriod, trendSource, type, view]);
+
   const effectiveInterests = useMemo<RadarInterestId[]>(() => {
     if (profile.preferencesSet) return profile.interests;
     if (audience === "hackers") return ["ai-security"];
@@ -248,11 +327,26 @@ export function ExplorePageView({
     return viewEntries.filter((entry) => {
       if (type !== "all" && !entry.kinds.includes(type)) return false;
       if (!entryMatchesAudience(entry, audience)) return false;
+      if (taskFilter !== "all" && !entry.tasks.includes(taskFilter)) return false;
+      if (costFilter === "free_open" && entry.costTier !== "open_source_free") return false;
+      if (
+        costFilter === "free_tier" &&
+        entry.costTier !== "open_source_free" &&
+        entry.costTier !== "free_tier" &&
+        entry.costTier !== "freemium"
+      ) {
+        return false;
+      }
       return matchesExploreSearch(entry, term);
     });
-  }, [audience, query, type, viewEntries]);
+  }, [audience, costFilter, query, taskFilter, type, viewEntries]);
 
-  const hasActiveFilters = type !== "all" || audience !== "all" || Boolean(query.trim());
+  const hasActiveFilters =
+    type !== "all" ||
+    audience !== "all" ||
+    taskFilter !== "all" ||
+    costFilter !== "all" ||
+    Boolean(query.trim());
 
   const repoCollectionDate = formatDisplayDate(radarReport?.collected_at);
   const appCollectionDate = formatDisplayDate(toolsReport?.generated_at);
@@ -334,24 +428,28 @@ export function ExplorePageView({
             {EXPLORE_VIEWS.map((entry) => {
               const count = entry.id === "discover"
                 ? allEntries.length
-                : entry.id === "for-you"
-                  ? forYouEntries.length
-                  : newEntries.length;
+                : entry.id === "trending"
+                  ? radarReport?.trends?.projects?.length ?? null
+                  : entry.id === "for-you"
+                    ? forYouEntries.length
+                    : newEntries.length;
+              const requiresPersonalization = entry.id === "for-you" || entry.id === "new";
               return (
                 <button
                   key={entry.id}
                   type="button"
                   aria-pressed={view === entry.id}
-                  disabled={entry.id !== "discover" && !isReady}
+                  disabled={requiresPersonalization && !isReady}
                   className={view === entry.id ? styles.activeFilter : undefined}
                   onClick={() => changeView(entry.id)}
                 >
-                  {entry.label}<span>{isReady || entry.id === "discover" ? count : "—"}</span>
+                  {entry.label}
+                  {count !== null && <span>{isReady || !requiresPersonalization ? count : "—"}</span>}
                 </button>
               );
             })}
           </div>
-          {view !== "new" && (
+          {view !== "new" && view !== "trending" && (
             <button
               type="button"
               className={styles.personalizeButton}
@@ -423,7 +521,20 @@ export function ExplorePageView({
           </div>
         )}
 
-        <section className={styles.explorer} aria-label="Search and filter discoveries">
+        <section className={styles.explorer} aria-label={view === "trending" ? "Momentum rankings" : "Search and filter discoveries"}>
+          {view === "trending" ? (
+            <TrendingWorkspaceSection
+              radarReport={radarReport}
+              toolsReport={toolsReport}
+              category={trendCategory}
+              onCategoryChange={setTrendCategory}
+              period={trendPeriod}
+              onPeriodChange={setTrendPeriod}
+              source={trendSource}
+              onSourceChange={setTrendSource}
+            />
+          ) : (
+          <>
           <div className={styles.toolbar}>
             <div className={styles.searchTypeRow}>
               <label className={styles.search}>
@@ -481,6 +592,49 @@ export function ExplorePageView({
                 </select>
               </label>
             </div>
+            <div className={styles.secondaryFilterRow}>
+              <label className={styles.audienceSelectWrap}>
+                <span className={styles.audienceLabel}>Task</span>
+                <select
+                  aria-label="Filter by task"
+                  value={taskFilter}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    if (next === "all" || isExploreTask(next)) {
+                      setTaskFilter(next);
+                      setVisibleCount(24);
+                    }
+                  }}
+                >
+                  <option value="all">All tasks</option>
+                  {TASK_DEFINITIONS.map((task) => (
+                    <option key={task.id} value={task.id}>
+                      {task.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className={styles.audienceSelectWrap}>
+                <span className={styles.audienceLabel}>Cost</span>
+                <select
+                  aria-label="Filter by cost"
+                  value={costFilter}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    if (isExploreCostFilter(next)) {
+                      setCostFilter(next);
+                      setVisibleCount(24);
+                    }
+                  }}
+                >
+                  {EXPLORE_COST_FILTERS.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
 
           <div className={styles.resultsHeader} aria-live="polite">
@@ -492,6 +646,8 @@ export function ExplorePageView({
                 onClick={() => {
                   setType("all");
                   setAudience("all");
+                  setTaskFilter("all");
+                  setCostFilter("all");
                   setQuery("");
                   setVisibleCount(24);
                 }}
@@ -516,6 +672,9 @@ export function ExplorePageView({
                   const tags: CatalogRowTag[] = [
                     { label: kindLabel },
                     { label: entry.category },
+                    ...(entry.costTier !== "unknown"
+                      ? [{ label: entry.costLabel, accent: entry.costTier === "open_source_free" }]
+                      : []),
                     ...(dateLabel ? [{ label: dateLabel }] : []),
                   ];
                   if (entry.radarItem?.agent_type === "mcp") {
@@ -677,15 +836,35 @@ export function ExplorePageView({
                       isReady={isReady}
                       onToggle={() => toggleSaved(entry.radarItem!)}
                     />
+                  ) : entry.kinds.includes("models") && catalogModelsByUrl.has(entry.sourceHref) ? (
+                    <WatchlistBookmarkButton
+                      variant="tile"
+                      className={catalogRowStyles.tileButton}
+                      itemName={entry.title}
+                      itemType="model"
+                      isSaved={profile.savedModels.some((saved) => saved.url === catalogModelsByUrl.get(entry.sourceHref)?.url)}
+                      isReady={isReady}
+                      onToggle={() => toggleSavedModel(catalogModelsByUrl.get(entry.sourceHref)!)}
+                    />
                   ) : null;
+
+                  if (!tiles.some((tile) => tile.href)) {
+                    tiles.push({
+                      key: "open-external",
+                      icon: <ArrowUpRight size={14} aria-hidden="true" />,
+                      label: "Open",
+                      href: entry.sourceHref,
+                      external: true,
+                      ariaLabel: `Open ${entry.title} externally`,
+                    });
+                  }
 
                   return (
                     <CatalogRow
                       key={entry.id}
                       icon={icon}
                       title={entry.title}
-                      href={entry.sourceHref}
-                      external
+                      href={`/tools/${entry.slug}`}
                       headingLevel={2}
                       description={entry.description}
                       tags={tags}
@@ -740,6 +919,8 @@ export function ExplorePageView({
                   </button>
                 )}
             </div>
+          )}
+          </>
           )}
         </section>
 

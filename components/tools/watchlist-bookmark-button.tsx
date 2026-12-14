@@ -13,7 +13,7 @@ export function WatchlistBookmarkButton({
   onToggle,
 }: {
   itemName: string;
-  itemType?: "app" | "repository";
+  itemType?: "app" | "repository" | "model" | "workflow";
   visibleLabel?: string;
   variant?: "default" | "tile";
   className?: string;

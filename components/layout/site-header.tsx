@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { AudienceFilter } from "@/types/radar";
 
-export type ActiveSitePage = "explore" | "trending" | "news" | "watchlist";
+export type ActiveSitePage = "explore" | "workflows" | "news" | "watchlist";
 
 type SiteHeaderProps = {
   variant?: "marketing" | "dashboard";
@@ -13,7 +13,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProps) {
   const currentPage = activePage !== undefined ? activePage : variant === "marketing" ? undefined : "explore";
-  const isTrending = currentPage === "trending";
+  const isWorkflows = currentPage === "workflows";
   const isNews = currentPage === "news";
   const isWatchlist = currentPage === "watchlist";
   const isExplore = currentPage === "explore";
@@ -35,11 +35,11 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
           Explore
         </Link>
         <Link
-          className={`header-text-link ${isTrending ? "is-active" : ""}`}
-          href="/trending"
-          aria-current={isTrending ? "page" : undefined}
+          className={`header-text-link ${isWorkflows ? "is-active" : ""}`}
+          href="/workflows"
+          aria-current={isWorkflows ? "page" : undefined}
         >
-          Trending
+          Workflows
         </Link>
         <Link
           className={`header-text-link ${isNews ? "is-active" : ""}`}
