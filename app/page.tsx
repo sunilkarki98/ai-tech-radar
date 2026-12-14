@@ -3,29 +3,12 @@ import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities"
 import { formatCompactCount, formatCompactTokens } from "@/lib/format";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
 import { getProjectSlug } from "@/lib/project-slug";
-import { getRadarReport } from "@/lib/radar";
 import { getLandingRadarData } from "@/lib/radar-slim";
-import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [data, radarReport, toolsReport] = await Promise.all([
-    getLandingRadarData(),
-    getRadarReport(),
-    getToolsReport(),
-  ]);
-
-  const catalogEntities = buildCatalogEntities({
-    tools: toolsReport?.items ?? [],
-    items: radarReport?.items ?? [],
-    modelTrends: radarReport?.trends?.model_trends?.models ?? [],
-    openRouterTrends: radarReport?.trends?.openrouter_trends,
-  });
-
-  const entityByUrl = new Map(
-    catalogEntities.map((entity) => [normalizeWatchlistUrl(entity.sourceHref), entity]),
-  );
+  const data = await getLandingRadarData();
 
   if (!data) {
     return (
@@ -36,6 +19,18 @@ export default async function HomePage() {
       />
     );
   }
+
+  const { radarReport, toolsReport } = data;
+  const catalogEntities = buildCatalogEntities({
+    tools: toolsReport?.items ?? [],
+    items: radarReport.items,
+    modelTrends: radarReport.trends?.model_trends?.models ?? [],
+    openRouterTrends: radarReport.trends?.openrouter_trends,
+  });
+
+  const entityByUrl = new Map(
+    catalogEntities.map((entity) => [normalizeWatchlistUrl(entity.sourceHref), entity]),
+  );
 
   const {
     highlights,
