@@ -16,10 +16,9 @@ AI Tech Radar is a free technology discovery platform for AI apps, open-source p
 The Next.js app lives at the **repository root**. Its main pages are:
 - `/` — introduces AI Tech Radar and previews recent launches and news.
 - `/explore` — searches apps, repositories, models and research, with Discover, Trending, For you and New views.
-- `/tools/[slug]` — provides a profile for a catalogued app, project or model, including capabilities, alternatives and related workflows where available.
-- `/workflows` and `/workflows/[slug]` — presents curated, step-by-step tool workflows.
+- `/tools/[slug]` — provides a profile for a catalogued app, project or model, including capabilities and alternatives.
 - `/news` — browses the technology briefing.
-- `/watchlist` — the personal toolkit for saved apps, repositories, models, workflows and collections.
+- `/watchlist` — the personal toolkit for saved apps, repositories, models and collections.
 - `/methodology` — explains the discovery and ranking approach.
 
 Trending is a view inside Explore, not a separate destination. The legacy `/dashboard`, `/open-source-radar`, and `/tools` index routes redirect to `/explore`; individual profiles remain available at `/tools/[slug]`.
@@ -148,7 +147,7 @@ Explore includes browser-local views:
 - **New:** keeps discoveries added after the browser's first catalog baseline until they are reviewed.
 - **Trending:** compares observed changes over supported time windows and sources.
 
-The Watchlist / My Toolkit workspace can save apps, repositories, models and workflows; organise them into collections; record status and purpose notes; check supported sources for updates; and export or import a JSON backup.
+The Watchlist / My Toolkit workspace can save apps, repositories and models; organise them into collections; record status and purpose notes; check supported sources for updates; and export or import a JSON backup.
 
 Personal preferences and saved entries are stored in the current browser's local storage. They are not synced across devices and are not attached to a personal account. The first visit creates a baseline instead of marking the entire existing feed as new. Update checks are user-initiated. Star-count and generic metadata changes are deliberately excluded from the project update feed to reduce noise. Release metadata is collected for the top 30 ranked GitHub repositories per run; repository activity comparisons use GitHub's push timestamp.
 
@@ -204,4 +203,4 @@ After the repository is connected, Vercel can build the app when the collector c
 
 ## Future direction
 
-The next useful gains are deeper trend history, broader coverage for non-developer audiences, and more decision-ready evidence on individual tools. Those should build on the same shared collection and typed report contract.
+The next useful gains are deeper trend history, broader coverage for non-developer audiences, and more decision-ready evidence on individual tools. A future workflow-discovery directory should return only when it can feature genuine, source-linked, downloadable or importable workflows created by others.
