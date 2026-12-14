@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buildRssFeedXml } from "../lib/rss.ts";
 
-test("buildRssFeedXml serializes breakout-ordered RSS 2.0 items with XML escaping and lane filtering", () => {
+test("buildRssFeedXml serializes newest-first RSS 2.0 items, sanitizes HTML, escapes XML, and filters lanes", () => {
   const report = {
     date: "2026-12-03",
     collected_at: "2026-12-03T02:17:00Z",
@@ -40,6 +40,7 @@ test("buildRssFeedXml serializes breakout-ordered RSS 2.0 items with XML escapin
         url: "https://huggingface.co/spaces/demo/space",
         category: "Hugging Face AI demos",
         description: "Interactive demo.",
+        readme_summary: "<p>Interactive <strong>demo</strong> &amp; test.</p",
         likes: 30,
         score: null,
         published_at: "2026-12-03T01:00:00Z",
@@ -52,11 +53,16 @@ test("buildRssFeedXml serializes breakout-ordered RSS 2.0 items with XML escapin
   assert.ok(xml.includes('<rss version="2.0"'));
   assert.ok(xml.includes("Fast MCP router for coding agents &amp; tools."));
   assert.ok(xml.includes("Legacy &lt;tool&gt; &amp; benchmark."));
+  assert.ok(xml.includes("Interactive demo &amp; test."));
+  assert.equal(xml.includes("<strong>"), false);
+  assert.equal(xml.includes("</p"), false);
   assert.ok(xml.includes("https://github.com/emerging/mcp-router"));
 
+  const demoIdx = xml.indexOf("demo/space");
   const mcpIdx = xml.indexOf("emerging/mcp-router");
   const legacyIdx = xml.indexOf("mega/legacy &amp; co");
-  assert.ok(mcpIdx > 0 && legacyIdx > 0 && mcpIdx < legacyIdx);
+  assert.ok(demoIdx > 0 && mcpIdx > 0 && legacyIdx > 0);
+  assert.ok(demoIdx < mcpIdx && mcpIdx < legacyIdx);
 
   const agentsOnly = buildRssFeedXml(report, {
     siteUrl: "https://ai-tech-radar.example",
