@@ -6,14 +6,14 @@ import { getRadarReport } from "@/lib/radar";
 export const revalidate = 900;
 
 export const metadata: Metadata = {
-  title: "AI Research, Papers, Engineering & Tech News",
+  title: "AI & Tech News and Upcoming Events",
   description:
-    "AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
+    "Current AI and technology news, research, and engineering updates, alongside upcoming events, with links to original sources.",
   alternates: {
     canonical: "/news",
   },
   openGraph: {
-    title: "AI Research, Papers, Engineering & Tech News — AI Tech Radar",
+    title: "AI & Tech News and Upcoming Events — AI Tech Radar",
     description:
       "AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
     url: "/news",
