@@ -53,7 +53,7 @@
 }
 
 .filterChip {
-  min-height: 34px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
@@ -62,7 +62,8 @@
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: var(--text-micro);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
   font-weight: 600;
   cursor: pointer;
 }
@@ -157,13 +158,11 @@
 }
 
 .stepChain {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  display: block;
   padding-top: 8px;
   border-top: 1px solid var(--line);
-  font-size: var(--text-micro);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
   color: var(--soft);
 }
 
