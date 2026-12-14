@@ -263,6 +263,17 @@ function openRouterModelToEntity(
   const inputModalities = metadata?.architecture?.input_modalities ?? [];
   const outputModalities = metadata?.architecture?.output_modalities ?? [];
   const parameters = metadata?.supported_parameters ?? [];
+  const promptPrice = metadata?.pricing?.prompt === undefined || metadata?.pricing?.prompt === null
+    ? NaN
+    : Number(metadata.pricing.prompt);
+  const completionPrice = metadata?.pricing?.completion === undefined || metadata?.pricing?.completion === null
+    ? NaN
+    : Number(metadata.pricing.completion);
+  const hasListedPrices = Number.isFinite(promptPrice) && Number.isFinite(completionPrice) &&
+    promptPrice >= 0 && completionPrice >= 0;
+  const costTier: CostTier = hasListedPrices
+    ? promptPrice === 0 && completionPrice === 0 ? "free_tier" : "paid"
+    : "unknown";
   const capabilityTags = [
     ...(parameters.includes("tools") || parameters.includes("tool_choice") ? ["tool calling"] : []),
     ...(parameters.includes("reasoning") || parameters.includes("include_reasoning") ? ["reasoning"] : []),
@@ -292,8 +303,8 @@ function openRouterModelToEntity(
     ...(metadata ? { openRouterMetadata: metadata } : {}),
     licenseStatus: "unknown",
     hostingModes: ["api"],
-    costTier: "unknown",
-    costLabel: COST_TIER_LABELS.unknown,
+    costTier,
+    costLabel: COST_TIER_LABELS[costTier],
     tasks: [],
     capabilities: [],
   };
