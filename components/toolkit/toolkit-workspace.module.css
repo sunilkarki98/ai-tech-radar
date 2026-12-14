@@ -3,6 +3,7 @@
 }
 
 .main {
+  font-family: var(--font-sans);
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 32px 0 64px;
@@ -466,8 +467,11 @@
 
 .updatesHeader h2 {
   margin: 0;
-  font-size: var(--text-item);
   color: var(--ink);
+  font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
+  letter-spacing: -0.01em;
 }
 
 .updateList {
@@ -606,6 +610,8 @@
   color: var(--ink);
   font-size: var(--text-section);
   line-height: var(--leading-section);
+  font-weight: var(--weight-section);
+  letter-spacing: -0.01em;
 }
 
 .emptyIntro p {
