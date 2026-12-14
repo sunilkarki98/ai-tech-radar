@@ -60,7 +60,11 @@ test("CURATED_WORKFLOWS all reference real catalog entities in local reports", (
       const entity = findCatalogEntityBySlug(entities, step.recommendedToolSlug);
       assert.ok(
         entity,
-        `Workflow "${wf.slug}" step ${step.stepNumber} slug "${step.recommendedToolSlug}" not found in catalog`,
+        `Workflow "${wf.slug}" step ${step.stepNumber} ("${step.recommendedToolTitle}") points to missing catalog slug "${step.recommendedToolSlug}". Update the curated workflow to a current catalog entry.`,
+      );
+      assert.ok(
+        typeof entity.sourceHref === "string" && /^https?:\\/\\//i.test(entity.sourceHref),
+        `Workflow "${wf.slug}" step ${step.stepNumber} ("${step.recommendedToolTitle}") has no valid catalog source URL.`,
       );
     }
   }
