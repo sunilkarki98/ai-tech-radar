@@ -116,8 +116,7 @@ type UnifiedToolkitEntry =
       addedAt: string;
       sourceHref: string;
       model: SavedModel;
-    }
-;
+    };
 
 export function ToolkitWorkspace({
   radarReport,
