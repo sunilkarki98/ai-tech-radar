@@ -280,6 +280,11 @@
   line-height: 22px;
 }
 
+.alternativesSection .sectionHeader p {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .workflowGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
