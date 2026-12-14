@@ -3,6 +3,7 @@
 }
 
 .main {
+  font-family: var(--font-sans);
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 32px 0 64px;
@@ -130,8 +131,11 @@
 
 .card h2 {
   margin: 0;
-  font-size: var(--text-section);
-  line-height: var(--leading-section);
+  color: var(--ink);
+  font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
+  letter-spacing: -0.01em;
 }
 
 .card h2 a {
@@ -146,9 +150,10 @@
 
 .card p {
   margin: 0;
-  color: var(--muted);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-body);
 }
 
 .stepChain {
@@ -246,6 +251,9 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
+  letter-spacing: -0.01em;
 }
 
 .infoBox ul {
@@ -267,6 +275,9 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--text-section);
+  line-height: var(--leading-section);
+  font-weight: var(--weight-section);
+  letter-spacing: -0.01em;
 }
 
 .stepList {
@@ -329,13 +340,17 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
+  letter-spacing: -0.01em;
 }
 
 .stepCard p {
   margin: 0;
-  color: var(--ink-secondary);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-body);
 }
 
 .promptBlock {
