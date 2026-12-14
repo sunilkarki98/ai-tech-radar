@@ -12,6 +12,20 @@ export const metadata: Metadata = {
   description:
     "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
   alternates: { canonical: "/watchlist" },
+  openGraph: {
+    title: "Watchlist — AI Tech Radar",
+    description:
+      "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
+    url: "/watchlist",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Watchlist — AI Tech Radar",
+    description:
+      "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
+    images: ["/opengraph-image"],
+  },
   robots: { index: false, follow: false },
 };
 
