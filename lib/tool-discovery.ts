@@ -1,10 +1,9 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type {
   DiscoveredTool,
   ToolDiscoveryReport,
   ToolDiscoverySource,
 } from "@/types/radar";
+import { fetchReportWithFallback } from "./fetch-report.ts";
 
 const TOOLS_REPORT_URL =
   process.env.TOOLS_REPORT_URL ??
@@ -134,49 +133,22 @@ export function validateToolsReport(value: unknown): ToolDiscoveryReport {
   };
 }
 
-async function readLocalToolsReport(): Promise<ToolDiscoveryReport | null> {
-  try {
-    const localPath = path.join(process.cwd(), "reports", "tools.json");
-    const raw = await readFile(localPath, "utf8");
-    return validateToolsReport(JSON.parse(raw));
-  } catch {
-    return null;
-  }
+function isLocalNewer(localTimestamp?: string | null, remoteTimestamp?: string | null): boolean {
+  const localMs = localTimestamp ? Date.parse(localTimestamp) : NaN;
+  const remoteMs = remoteTimestamp ? Date.parse(remoteTimestamp) : NaN;
+  return Number.isFinite(localMs) && (!Number.isFinite(remoteMs) || localMs > remoteMs);
 }
 
 export async function getToolsReport(): Promise<ToolDiscoveryReport | null> {
-  const localReport = await readLocalToolsReport();
-
-  try {
-    const response = await fetch(TOOLS_REPORT_URL, {
-      next: { revalidate: 300 },
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000),
-    });
-
-    if (!response.ok) {
-      throw new Error("Tool discovery report request failed: " + response.status);
-    }
-
-    const remoteReport = validateToolsReport(await response.json());
-    if (remoteReport.items.length === 0 && (localReport?.items.length ?? 0) > 0) {
-      console.warn("Remote tool discovery report is empty; using the bundled report.");
-      return localReport;
-    }
-    if (localReport) {
-      const localTs = Date.parse(localReport.generated_at);
-      const remoteTs = Date.parse(remoteReport.generated_at);
-      if (!Number.isNaN(localTs) && (Number.isNaN(remoteTs) || localTs > remoteTs)) {
-        return localReport;
-      }
-    }
-    return remoteReport;
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    console.warn(`Remote tool discovery report unavailable (${reason}); falling back to local reports/tools.json.`);
-
-    if (localReport) return localReport;
-    console.error("Unable to load the tool discovery report.");
-    return null;
-  }
+  return fetchReportWithFallback<ToolDiscoveryReport>({
+    remoteUrl: TOOLS_REPORT_URL,
+    localPath: "reports/tools.json",
+    validate: validateToolsReport,
+    isEmpty: (r) => r.items.length === 0,
+    isLocalNewer,
+    getTimestamp: (r) => r.generated_at,
+    revalidate: 300,
+    timeoutMs: 5000,
+    context: "tool discovery report",
+  });
 }

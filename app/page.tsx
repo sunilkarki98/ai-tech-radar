@@ -1,94 +1,142 @@
 import { LandingPage, type HomeSpotlight } from "@/components/landing/landing-page";
-import { selectFrontPageHighlights } from "@/lib/front-page";
-import { formatCompactCount } from "@/lib/format";
-import { getNewsReport, mergeNewsAndPapers } from "@/lib/news";
+import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
+import { formatCompactCount, formatCompactTokens } from "@/lib/format";
+import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
+import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
+import { getLandingRadarData } from "@/lib/radar-slim";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 300;
 
-function formatCompactTokens(value: string): string {
-  try {
-    return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(BigInt(value));
-  } catch {
-    return value;
-  }
-}
-
 export default async function HomePage() {
-  const [report, toolsReport, newsReport] = await Promise.all([
+  const [data, radarReport, toolsReport] = await Promise.all([
+    getLandingRadarData(),
     getRadarReport(),
     getToolsReport(),
-    getNewsReport(),
   ]);
 
-  const highlights = selectFrontPageHighlights(report, toolsReport, 3);
-  const spotlights: HomeSpotlight[] = [];
+  const catalogEntities = buildCatalogEntities({
+    tools: toolsReport?.items ?? [],
+    items: radarReport?.items ?? [],
+    modelTrends: radarReport?.trends?.model_trends?.models ?? [],
+    openRouterTrends: radarReport?.trends?.openrouter_trends,
+  });
 
-  const topRepo = highlights.trendingRepos[0];
-  if (topRepo) {
-    spotlights.push({
+  const entityByUrl = new Map(
+    catalogEntities.map((entity) => [normalizeWatchlistUrl(entity.sourceHref), entity]),
+  );
+
+  if (!data) {
+    return (
+      <LandingPage
+        stats={{ updatedDate: null, totalApps: 0, totalRepos: 0, totalModels: 0 }}
+        spotlights={[]}
+        headlines={[]}
+      />
+    );
+  }
+
+  const {
+    highlights,
+    openRouterTopModels,
+    hfTopModels,
+    totalRepos,
+    totalModels,
+    headlines,
+  } = data;
+
+  const repoSpotlights: HomeSpotlight[] = highlights.trendingRepos.map((repo) => {
+    const matched = entityByUrl.get(normalizeWatchlistUrl(repo.url));
+    const saveTarget: HomeSpotlight["saveTarget"] = matched?.radarItem
+      ? { kind: "repo", item: matched.radarItem }
+      : {
+          kind: "repo",
+          item: {
+            title: repo.title,
+            description: repo.description,
+            url: repo.url,
+            category: repo.category,
+            stars: repo.stars,
+            language: repo.language,
+            license: repo.license,
+          },
+        };
+    return {
       kind: "repository",
-      title: topRepo.title,
-      description: topRepo.description,
-      url: topRepo.url,
-      category: topRepo.category,
-      language: topRepo.language,
+      title: repo.title,
+      description: repo.description,
+      url: repo.url,
+      profileSlug: matched?.slug ?? getProjectSlug(repo.title),
+      category: repo.category,
+      language: repo.language,
       tags: [
         { label: "Rising repository" },
-        { label: topRepo.category },
-        ...(typeof topRepo.deltaStars === "number" && topRepo.deltaStars > 0
-          ? [{ label: `+${formatCompactCount(topRepo.deltaStars)} stars`, accent: true }]
+        { label: repo.category },
+        ...(typeof repo.deltaStars === "number" && repo.deltaStars > 0
+          ? [{ label: `+${formatCompactCount(repo.deltaStars)} gained`, accent: true }]
           : []),
       ],
-      metric: typeof topRepo.stars === "number"
+      metric: typeof repo.stars === "number"
         ? {
             kind: "stars",
-            value: formatCompactCount(topRepo.stars) ?? String(topRepo.stars),
-            title: `${topRepo.stars.toLocaleString()} GitHub stars`,
+            value: formatCompactCount(repo.stars) ?? String(repo.stars),
+            title: `${repo.stars.toLocaleString()} total GitHub stars`,
           }
         : undefined,
-    });
-  }
+      saveTarget,
+    };
+  });
 
-  const topApp = highlights.trendingApps[0];
-  if (topApp) {
+  const appSpotlights: HomeSpotlight[] = highlights.trendingApps.map((app) => {
+    const matched = entityByUrl.get(normalizeWatchlistUrl(app.liveUrl));
     const metric: HomeSpotlight["metric"] =
-      typeof topApp.likes === "number"
-        ? { kind: "likes", value: formatCompactCount(topApp.likes) ?? String(topApp.likes), title: `${topApp.likes.toLocaleString()} Hugging Face likes` }
-        : typeof topApp.points === "number"
-          ? { kind: "points", value: formatCompactCount(topApp.points) ?? String(topApp.points), title: `${topApp.points.toLocaleString()} points` }
-          : typeof topApp.stars === "number"
-            ? { kind: "stars", value: formatCompactCount(topApp.stars) ?? String(topApp.stars), title: `${topApp.stars.toLocaleString()} stars` }
+      typeof app.likes === "number"
+        ? { kind: "likes", value: formatCompactCount(app.likes) ?? String(app.likes), title: `${app.likes.toLocaleString()} Hugging Face likes` }
+        : typeof app.points === "number"
+          ? { kind: "points", value: formatCompactCount(app.points) ?? String(app.points), title: `${app.points.toLocaleString()} points` }
+          : typeof app.stars === "number"
+            ? { kind: "stars", value: formatCompactCount(app.stars) ?? String(app.stars), title: `${app.stars.toLocaleString()} total GitHub stars` }
             : undefined;
-    spotlights.push({
+    const saveTarget: HomeSpotlight["saveTarget"] | undefined = matched?.tool
+      ? { kind: "app", tool: matched.tool }
+      : undefined;
+
+    return {
       kind: "app",
-      title: topApp.name,
-      description: topApp.description,
-      url: topApp.liveUrl,
-      iconUrl: topApp.iconUrl,
-      category: topApp.category,
-      sourceTypes: topApp.sourceTypes,
+      title: app.name,
+      description: app.description,
+      url: app.liveUrl,
+      profileSlug: matched?.slug ?? getProjectSlug(app.name),
+      iconUrl: app.iconUrl,
+      category: app.category,
+      sourceTypes: app.sourceTypes,
       tags: [
-        { label: topApp.surfaceLabel },
-        { label: topApp.category },
+        { label: app.surfaceLabel },
+        { label: app.category },
+        ...(typeof app.deltaStars === "number" && app.deltaStars > 0
+          ? [{ label: `+${formatCompactCount(app.deltaStars)} gained`, accent: true }]
+          : []),
       ],
       metric,
-    });
-  }
+      saveTarget,
+    };
+  });
 
-  const orModel = report?.trends?.openrouter_trends?.models?.day?.rows?.[0];
-  const hfModel = report?.trends?.model_trends?.models?.[0];
-  if (orModel) {
-    const provider = orModel.id.includes("/") ? orModel.id.split("/")[0] : "openrouter";
-    const growthLabel = typeof orModel.growth_percent === "number"
-      ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(orModel.growth_percent)}%`
+  const modelSpotlights: HomeSpotlight[] = [];
+  for (const model of openRouterTopModels) {
+    const matched = entityByUrl.get(normalizeWatchlistUrl(model.url));
+    const savedModel = matched ? catalogEntityToSavedModel(matched) : null;
+    const provider = model.id.includes("/") ? model.id.split("/")[0] : "openrouter";
+    const growthLabel = typeof model.growth_percent === "number"
+      ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(model.growth_percent)}%`
       : null;
-    spotlights.push({
+    modelSpotlights.push({
       kind: "generic",
-      title: orModel.name,
+      title: model.name,
       description: `${provider} API model routed on OpenRouter with rising token volume.`,
-      url: orModel.url,
+      url: model.url,
+      profileSlug: matched?.slug ?? getProjectSlug(model.name),
       category: "OpenRouter model",
       tags: [
         { label: "AI model" },
@@ -97,46 +145,51 @@ export default async function HomePage() {
       ],
       metric: {
         kind: "tokens",
-        value: formatCompactTokens(orModel.total_tokens),
-        title: `${formatCompactTokens(orModel.total_tokens)} tokens routed`,
+        value: formatCompactTokens(model.total_tokens),
+        title: `${formatCompactTokens(model.total_tokens)} tokens routed`,
       },
+      ...(savedModel ? { saveTarget: { kind: "model", model: savedModel } } : {}),
     });
-  } else if (hfModel) {
-    spotlights.push({
+  }
+  for (const model of hfTopModels) {
+    const matched = entityByUrl.get(normalizeWatchlistUrl(model.url));
+    const savedModel = matched ? catalogEntityToSavedModel(matched) : null;
+    modelSpotlights.push({
       kind: "generic",
-      title: hfModel.name,
-      description: hfModel.description || `${hfModel.pipeline_tag ?? "Open"} model on Hugging Face.`,
-      url: hfModel.url,
+      title: model.name,
+      description: model.description || `${model.pipeline_tag ?? "Open"} model on Hugging Face.`,
+      url: model.url,
+      profileSlug: matched?.slug ?? getProjectSlug(model.name),
       category: "Hugging Face model",
       sourceTypes: ["huggingface"],
       tags: [
         { label: "AI model" },
-        { label: hfModel.pipeline_tag ?? "Hugging Face" },
+        { label: model.pipeline_tag ?? "Hugging Face" },
       ],
-      metric: typeof hfModel.downloads_30d === "number"
+      metric: typeof model.downloads_30d === "number"
         ? {
             kind: "downloads",
-            value: formatCompactCount(hfModel.downloads_30d) ?? String(hfModel.downloads_30d),
-            title: `${hfModel.downloads_30d.toLocaleString()} downloads (30d)`,
+            value: formatCompactCount(model.downloads_30d) ?? String(model.downloads_30d),
+            title: `${model.downloads_30d.toLocaleString()} downloads (30d)`,
           }
         : undefined,
+      ...(savedModel ? { saveTarget: { kind: "model", model: savedModel } } : {}),
     });
   }
 
-  const openRouterModelIds = new Set<string>();
-  for (const period of ["day", "week", "month"] as const) {
-    for (const row of report?.trends?.openrouter_trends?.models?.[period]?.rows ?? []) {
-      if (row?.id) openRouterModelIds.add(row.id);
+  // Interleave repos, apps, and models cleanly up to 10 movers.
+  const spotlights: HomeSpotlight[] = [];
+  const seenUrls = new Set<string>();
+  const maxLanes = Math.max(repoSpotlights.length, appSpotlights.length, modelSpotlights.length);
+  for (let idx = 0; idx < maxLanes && spotlights.length < 10; idx += 1) {
+    for (const candidate of [repoSpotlights[idx], appSpotlights[idx], modelSpotlights[idx]]) {
+      if (!candidate || spotlights.length >= 10) continue;
+      const key = normalizeWatchlistUrl(candidate.url);
+      if (seenUrls.has(key)) continue;
+      seenUrls.add(key);
+      spotlights.push(candidate);
     }
   }
-  const totalModels =
-    (report?.trends?.model_trends?.models.length ?? 0) + openRouterModelIds.size;
-  const totalRepos = (report?.items ?? []).filter(
-    (item) => !item.url.includes("huggingface.co/papers/") && item.url.includes("github.com/"),
-  ).length;
-
-  const mergedBriefing = mergeNewsAndPapers(newsReport, report);
-  const headlines = (mergedBriefing?.items ?? []).slice(0, 4);
 
   return (
     <LandingPage

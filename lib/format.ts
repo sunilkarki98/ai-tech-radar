@@ -17,6 +17,15 @@ export function formatCompactCount(value?: number): string | null {
   }).format(value);
 }
 
+export function formatCompactTokens(value: string): string {
+  const num = Number.parseInt(value, 10);
+  if (Number.isNaN(num)) return "0";
+  if (num < 1000) return String(num);
+  if (num < 1_000_000) return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(num);
+  if (num < 1_000_000_000) return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(num);
+  return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 2 }).format(num);
+}
+
 export function formatDisplayDate(value?: string | null): string | null {
   if (!value) return null;
   const trimmed = value.trim();

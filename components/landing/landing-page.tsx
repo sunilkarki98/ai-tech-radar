@@ -1,41 +1,20 @@
 import Link from "next/link";
 import {
-  Activity,
-  ArrowBigUp,
-  ArrowDownToLine,
   ArrowUpRight,
   ExternalLink,
-  Heart,
   Mail,
   Newspaper,
   Radio,
   Search,
-  Star,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { HomeMoversList, type HomeSpotlight } from "@/components/landing/home-movers-list";
 import { BurningFlameIcon } from "@/components/ui/burning-flame-icon";
-import { CatalogRow, catalogRowStyles, type CatalogRowTag } from "@/components/ui/catalog-row";
-import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import type { NewsArticle } from "@/types/radar";
 import styles from "./home-briefing.module.css";
 
-export interface HomeSpotlight {
-  kind: "app" | "repository" | "generic";
-  title: string;
-  description: string;
-  url: string;
-  iconUrl?: string;
-  category?: string;
-  language?: string;
-  sourceTypes?: string[];
-  tags: CatalogRowTag[];
-  metric?: {
-    kind: "stars" | "likes" | "points" | "tokens" | "downloads";
-    value: string;
-    title: string;
-  };
-}
+export type { HomeSpotlight };
 
 export interface HomeStats {
   updatedDate: string | null;
@@ -70,26 +49,26 @@ export function LandingPage({
             </span>
           </div>
           <div className="hero-masthead-headline-row">
-            <h1>Find AI tools, repos, and models worth a closer look.</h1>
+            <h1>Discover AI tools, open-source repos, and models.</h1>
             <p className="hero-masthead-sub">
-              A free, source-linked observatory for developers and builders. Search the catalog, inspect momentum, or read today’s engineering and paper briefing.
+              Browse the live directory, save tools to your Watchlist by purpose, and get recommendations tailored to your goals.
             </p>
           </div>
         </header>
 
         <div className={styles.heroGateway}>
-          <form action="/explore" method="GET" className={styles.searchForm} role="search" aria-label="Search AI Tech Radar catalog">
+          <form action="/explore" method="GET" className={styles.searchForm} role="search" aria-label="Search AI Tech Radar directory">
             <label className={styles.searchField}>
               <Search size={18} aria-hidden="true" />
-              <span className="sr-only">Search apps, repositories, and AI models</span>
+              <span className="sr-only">Search tools, open-source repos, models, or goals</span>
               <input
                 type="search"
                 name="q"
-                placeholder="Search apps, open-source repos, MCP tools, or AI models…"
+                placeholder="Search tools, open-source repos, models, or goals…"
               />
             </label>
             <button type="submit" className={styles.searchSubmit}>
-              Search Explore <ArrowUpRight size={15} aria-hidden="true" />
+              Search <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </form>
         </div>
@@ -100,65 +79,16 @@ export function LandingPage({
               <h2 id="home-movers-heading">
                 <BurningFlameIcon size={22} /> Top movers
               </h2>
-              <Link href="/trending">
+              <Link href="/explore?view=trending">
                 Full rankings <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
             {spotlights.length > 0 ? (
-              <ul className={catalogRowStyles.list}>
-                {spotlights.map((item) => {
-                  const metricIcon = item.metric?.kind === "stars"
-                    ? <Star size={14} fill="currentColor" aria-hidden="true" />
-                    : item.metric?.kind === "likes"
-                      ? <Heart size={14} fill="currentColor" aria-hidden="true" />
-                      : item.metric?.kind === "points"
-                        ? <ArrowBigUp size={14} fill="currentColor" aria-hidden="true" />
-                        : item.metric?.kind === "downloads"
-                          ? <ArrowDownToLine size={14} aria-hidden="true" />
-                          : <Activity size={14} aria-hidden="true" />;
-                  return (
-                    <CatalogRow
-                      key={item.url}
-                      headingLevel={3}
-                      icon={(
-                        <ProjectIdentityIcon
-                          size={48}
-                          name={item.title}
-                          url={item.url}
-                          iconUrl={item.iconUrl}
-                          kind={item.kind}
-                          category={item.category}
-                          language={item.language}
-                          sourceTypes={item.sourceTypes}
-                        />
-                      )}
-                      title={item.title}
-                      href={item.url}
-                      external
-                      description={item.description}
-                      tags={item.tags}
-                      tiles={item.metric ? [{
-                        key: "metric",
-                        icon: metricIcon,
-                        label: item.metric.value,
-                        title: item.metric.title,
-                        tone: item.metric.kind === "tokens" ? "accent" : "neutral",
-                      }] : [{
-                        key: "open",
-                        icon: <ArrowUpRight size={14} aria-hidden="true" />,
-                        label: "Open",
-                        href: item.url,
-                        external: true,
-                        ariaLabel: `Open ${item.title}`,
-                      }]}
-                    />
-                  );
-                })}
-              </ul>
+              <HomeMoversList spotlights={spotlights} />
             ) : (
               <p className={styles.emptyNote}>
-                Momentum rankings are updating. <Link href="/trending">Open Trending</Link>.
+                Momentum rankings are updating. <Link href="/explore?view=trending">Open Trending</Link>.
               </p>
             )}
           </section>
@@ -174,34 +104,36 @@ export function LandingPage({
             </div>
 
             {headlines.length > 0 ? (
-              <ul className={styles.headlineList}>
-                {headlines.map((article) => {
-                  const dateLabel = formatShortDate(article.published_at) || article.published_at.slice(0, 10);
-                  const countText = typeof article.points === "number"
-                    ? `${formatCompactCount(article.points)} ${article.category === "Research Papers" ? "upvotes" : "pts"}`
-                    : null;
-                  return (
-                    <li className={styles.headlineItem} key={article.id}>
-                      <div className={styles.headlineMeta}>
-                        <span className={styles.headlineSource}>{article.sourceName}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{article.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <time dateTime={article.published_at}>{dateLabel}</time>
-                        {countText ? (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span>{countText}</span>
-                          </>
-                        ) : null}
-                      </div>
-                      <a href={article.url} target="_blank" rel="noreferrer">
-                        {article.title}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className={styles.briefingScroll} role="region" aria-label="Scrollable latest briefing list">
+                <ul className={styles.headlineList}>
+                  {headlines.map((article) => {
+                    const dateLabel = formatShortDate(article.published_at) || article.published_at.slice(0, 10);
+                    const countText = typeof article.points === "number"
+                      ? `${formatCompactCount(article.points)} ${article.category === "Research Papers" ? "upvotes" : "pts"}`
+                      : null;
+                    return (
+                      <li className={styles.headlineItem} key={article.id}>
+                        <div className={styles.headlineMeta}>
+                          <span className={styles.headlineSource}>{article.sourceName}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{article.category}</span>
+                          <span aria-hidden="true">·</span>
+                          <time dateTime={article.published_at}>{dateLabel}</time>
+                          {countText ? (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span>{countText}</span>
+                            </>
+                          ) : null}
+                        </div>
+                        <a href={article.url} target="_blank" rel="noreferrer">
+                          {article.title}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             ) : (
               <p className={styles.emptyNote}>
                 No headlines loaded yet. <Link href="/news">Browse the briefing</Link>.

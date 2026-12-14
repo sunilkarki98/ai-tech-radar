@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type { RadarReport, RadarTrendsReport } from "@/types/radar";
+import { fetchReportWithFallback } from "./fetch-report.ts";
 
 const REPORT_URL =
   process.env.RADAR_REPORT_URL ??
@@ -31,26 +30,6 @@ function validateTrendsReport(report: unknown): RadarTrendsReport {
   return candidate as RadarTrendsReport;
 }
 
-async function readLocalRadarReport(): Promise<RadarReport | null> {
-  try {
-    const localPath = path.join(process.cwd(), "reports", "latest.json");
-    const raw = await readFile(localPath, "utf8");
-    return validateReport(JSON.parse(raw));
-  } catch {
-    return null;
-  }
-}
-
-async function readLocalTrendsReport(): Promise<RadarTrendsReport | null> {
-  try {
-    const localPath = path.join(process.cwd(), "reports", "trends.json");
-    const raw = await readFile(localPath, "utf8");
-    return validateTrendsReport(JSON.parse(raw));
-  } catch {
-    return null;
-  }
-}
-
 function isLocalNewer(localTimestamp?: string | null, remoteTimestamp?: string | null): boolean {
   const localMs = localTimestamp ? Date.parse(localTimestamp) : NaN;
   const remoteMs = remoteTimestamp ? Date.parse(remoteTimestamp) : NaN;
@@ -58,76 +37,31 @@ function isLocalNewer(localTimestamp?: string | null, remoteTimestamp?: string |
 }
 
 async function loadRadarReport(): Promise<RadarReport | null> {
-  const localReport = await readLocalRadarReport();
-
-  try {
-    const response = await fetch(REPORT_URL, {
-      next: { revalidate: 300 },
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Radar report request failed: ${response.status}`);
-    }
-
-    const remoteReport = validateReport(await response.json());
-    if (remoteReport.items.length === 0 && (localReport?.items.length ?? 0) > 0) {
-      console.warn("Remote radar report is empty; using the bundled report.");
-      return localReport;
-    }
-    if (
-      localReport &&
-      localReport.items.length > 0 &&
-      isLocalNewer(localReport.collected_at, remoteReport.collected_at)
-    ) {
-      return localReport;
-    }
-    return remoteReport;
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    console.warn(`Remote radar report unavailable (${reason}); falling back to local reports/latest.json.`);
-    if (localReport) return localReport;
-
-    console.error("Unable to load the latest AI Tech Radar report.");
-    return null;
-  }
+  return fetchReportWithFallback<RadarReport>({
+    remoteUrl: REPORT_URL,
+    localPath: "reports/latest.json",
+    validate: validateReport,
+    isEmpty: (r) => r.items.length === 0,
+    isLocalNewer,
+    getTimestamp: (r) => r.collected_at,
+    revalidate: 300,
+    timeoutMs: 5000,
+    context: "radar report",
+  });
 }
 
 async function loadTrendsReport(): Promise<RadarTrendsReport | null> {
-  const localTrends = await readLocalTrendsReport();
-
-  try {
-    const response = await fetch(TRENDS_URL, {
-      next: { revalidate: 300 },
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Radar trends request failed: ${response.status}`);
-    }
-
-    const remoteTrends = validateTrendsReport(await response.json());
-    if (remoteTrends.projects.length === 0 && (localTrends?.projects.length ?? 0) > 0) {
-      console.warn("Remote radar trends report is empty; using the bundled trends report.");
-      return localTrends;
-    }
-    if (
-      localTrends &&
-      localTrends.projects.length > 0 &&
-      isLocalNewer(localTrends.generated_at, remoteTrends.generated_at)
-    ) {
-      return localTrends;
-    }
-    return remoteTrends;
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    console.warn(`Remote radar trends unavailable (${reason}); falling back to local reports/trends.json.`);
-    if (localTrends) return localTrends;
-    console.error("Unable to load historical AI Tech Radar trends.");
-    return null;
-  }
+  return fetchReportWithFallback<RadarTrendsReport>({
+    remoteUrl: TRENDS_URL,
+    localPath: "reports/trends.json",
+    validate: validateTrendsReport,
+    isEmpty: (r) => r.projects.length === 0,
+    isLocalNewer,
+    getTimestamp: (r) => r.generated_at,
+    revalidate: 300,
+    timeoutMs: 5000,
+    context: "radar trends report",
+  });
 }
 
 export async function getTrendsReport(): Promise<RadarTrendsReport | null> {
@@ -150,8 +84,58 @@ export async function getRadarReport(): Promise<RadarReport | null> {
 }
 
 /**
+ * Collector-only fields that no client component reads. They are useful
+ * audit/provenance data in `reports/latest.json` (and used by the
+ * collector itself via `scripts/radar/*`), but shipping them to the
+ * browser wastes ~35KB+ of every RSC payload.
+ *   - `score_breakdown` (24KB): per-signal score components; the client
+ *     only needs the final `score`/`breakout_score`.
+ *   - `ai_relevance_evidence` / `ai_relevance_filter_summary` (5KB):
+ *     collector filtering provenance, consumed only by `report.ts`.
+ *   - `created` vs `created_at`, `default_branch`, `is_fork`,
+ *     `open_issues_count`, `watchers`, `latest_release_prerelease`:
+ *     not declared on `RadarItem` or never read client-side.
+ * The full report is still served unchanged by /api/radar and RSS.
+ */
+const CLIENT_UNUSED_ITEM_FIELDS = [
+  "score_breakdown",
+  "ai_relevance_evidence",
+  "ai_relevance_filter_summary",
+  "created",
+  "default_branch",
+  "is_fork",
+  "open_issues_count",
+  "watchers",
+  "latest_release_prerelease",
+] as const;
+
+export function slimItemForClient(
+  item: RadarReport["items"][number],
+): RadarReport["items"][number] {
+  let slim: Record<string, unknown> | null = null;
+  const source = item as unknown as Record<string, unknown>;
+  for (const field of CLIENT_UNUSED_ITEM_FIELDS) {
+    if (field in source) {
+      slim ??= { ...source };
+      delete slim[field];
+    }
+  }
+  return (slim ?? item) as RadarReport["items"][number];
+}
+
+/**
  * Strips unused sections and unrelated trend tables before serializing report data
  * across the Server-to-Client RSC boundary.
+ *
+ * Notes:
+ *   - `sections` is always emptied: no component reads it (verified by
+ *     grep and by `seo-report-fallback.test.mjs`).
+ *   - Items are kept even when `score` is null: the 15 null-scored items
+ *     are the Hacker News / HF-papers lane, rendered by discovery cards
+ *     that only need title/url/description/points.
+ *   - `total` is intentionally left as the collector's count (311), even
+ *     though no items are dropped here; stats on the landing page count
+ *     from `items`, not from `total`.
  */
 export function slimRadarReportForClient(
   report: RadarReport | null,
@@ -196,9 +180,11 @@ export function slimRadarReportForClient(
     score_max: report.score_max,
     score_note: report.score_note,
     sources_unavailable: report.sources_unavailable,
-    top_discoveries: options.includeTopDiscoveries ? report.top_discoveries : [],
+    top_discoveries: options.includeTopDiscoveries
+      ? report.top_discoveries.map(slimItemForClient)
+      : [],
     sections: [],
-    items: report.items,
+    items: report.items.map(slimItemForClient),
     trends,
   };
 }

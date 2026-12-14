@@ -111,4 +111,14 @@ test("buildCatalogEntities merges app+repo overlaps via repo url and homepage, e
   assert.equal(slugs.size, entities.length);
 
   assert.equal(findCatalogEntityBySlug(entities, n8n.slug)?.id, n8n.id);
+  assert.equal(n8n.costTier, "freemium");
+  assert.ok(n8n.enrichment?.pricingNote.includes("n8n.io"));
+  assert.ok(n8n.tasks.includes("automation"));
+
+  const llama = entities.find((e) => e.title.includes("Llama"));
+  assert.equal(llama?.costTier, "open_source_free");
+
+  const unenrichedApp = entities.find((e) => e.title === "Cursor");
+  assert.equal(unenrichedApp?.costTier, "unknown");
+  assert.equal(unenrichedApp?.enrichment, undefined);
 });

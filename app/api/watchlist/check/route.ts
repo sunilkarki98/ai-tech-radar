@@ -4,16 +4,20 @@ import { request as httpsRequest } from "node:https";
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import type { DiscoveredTool, RadarItem } from "@/types/radar";
+import { isAllowedOrigin } from "@/lib/request-origin";
 import {
   buildDiscoveredToolFromWebSignal,
   buildRadarItemFromGithubApi,
   buildRadarItemFromGithubAtom,
+  checkHuggingFaceModelUpdate,
+  checkOpenRouterModelUpdate,
   extractWebAppSignal,
   isPublicIpAddress,
   isSafePublicHttpUrl,
   parseWatchlistTarget,
   type GithubReleasePayload,
   type GithubRepoPayload,
+  type ModelCheckResult,
   type WatchlistTarget,
 } from "@/lib/watchlist-checker";
 import {
@@ -61,32 +65,6 @@ function getClientIp(request: Request): string {
     firstHeaderIp(request.headers.get("x-forwarded-for")) ??
     "unknown"
   );
-}
-
-function isAllowedOrigin(request: Request): boolean {
-  const secFetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
-  if (secFetchSite === "cross-site") return false;
-
-  const expectedOrigin = new URL(request.url).origin;
-  const originHeader = request.headers.get("origin");
-  if (originHeader) {
-    try {
-      return new URL(originHeader).origin === expectedOrigin;
-    } catch {
-      return false;
-    }
-  }
-
-  const refererHeader = request.headers.get("referer");
-  if (refererHeader) {
-    try {
-      return new URL(refererHeader).origin === expectedOrigin;
-    } catch {
-      return false;
-    }
-  }
-
-  return true;
 }
 
 async function mapBounded<T, R>(
@@ -527,6 +505,66 @@ async function resolveTarget(requested: string): Promise<WatchlistCheckEntryResu
       result = await checkGithubTarget(requested, parsed);
     } else if (parsed.kind === "huggingface_space") {
       result = await checkHuggingFaceSpaceTarget(requested, parsed);
+    } else if (parsed.kind === "huggingface_model") {
+      const checkResult = await checkHuggingFaceModelUpdate(parsed, undefined, { timeoutMs: REQUEST_TIMEOUT_MS });
+      result = {
+        requested,
+        canonicalUrl: parsed.canonicalUrl,
+        ok: !checkResult.error,
+        kind: "tool",
+        tool: {
+          name: parsed.modelId,
+          description: checkResult.raw?.description as string ?? `Hugging Face model: ${parsed.modelId}`,
+          url: parsed.canonicalUrl,
+          categories: ["Hugging Face Model"],
+          published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
+          repository_created_at: null,
+          discovery_sources: [
+            { type: "huggingface", url: parsed.canonicalUrl, published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString() },
+          ],
+          signals: {
+            likes: checkResult.raw?.likes as number | undefined,
+            updated_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
+            topics: checkResult.raw?.tags as string[] | undefined,
+          },
+          verification: {
+            status: "verified",
+            method: "huggingface_api",
+            verified_at: new Date().toISOString(),
+          },
+        },
+        error: checkResult.error,
+      };
+    } else if (parsed.kind === "openrouter_model") {
+      const checkResult = await checkOpenRouterModelUpdate(parsed, undefined, { timeoutMs: REQUEST_TIMEOUT_MS });
+      result = {
+        requested,
+        canonicalUrl: parsed.canonicalUrl,
+        ok: !checkResult.error,
+        kind: "tool",
+        tool: {
+          name: parsed.modelSlug,
+          description: checkResult.raw?.description as string ?? `OpenRouter model: ${parsed.modelSlug}`,
+          url: parsed.canonicalUrl,
+          categories: ["OpenRouter Model"],
+          published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
+          repository_created_at: null,
+          discovery_sources: [
+            { type: "openrouter", url: parsed.canonicalUrl, published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString() },
+          ],
+          signals: {
+            likes: undefined,
+            updated_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
+            topics: undefined,
+          },
+          verification: {
+            status: "verified",
+            method: "openrouter_api",
+            verified_at: new Date().toISOString(),
+          },
+        },
+        error: checkResult.error,
+      };
     } else {
       result = await checkWebAppTarget(requested, parsed);
     }

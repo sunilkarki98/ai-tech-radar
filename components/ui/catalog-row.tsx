@@ -36,6 +36,7 @@ export interface CatalogRowProps {
   trailing?: ReactNode;
   tiles?: CatalogRowTile[];
   actionSlot?: ReactNode;
+  below?: ReactNode;
 }
 
 export const catalogRowStyles = styles;
@@ -52,6 +53,7 @@ export function CatalogRow({
   trailing,
   tiles = [],
   actionSlot,
+  below,
 }: CatalogRowProps) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   const visibleTags = tags.filter((tag) => tag.label.trim().length > 0);
@@ -60,7 +62,7 @@ export function CatalogRow({
     <>
       {typeof rank === "number" ? <span className={styles.rank}>{rank}.</span> : null}
       <span className={styles.titleText}>{title}</span>
-      <ExternalLink size={14} className={styles.titleExternal} aria-hidden="true" />
+      {external && <ExternalLink size={14} className={styles.titleExternal} aria-hidden="true" />}
     </>
   );
 
@@ -184,6 +186,8 @@ export function CatalogRow({
           </div>
         </div>
       )}
+
+      {below ? <div className={styles.below}>{below}</div> : null}
     </li>
   );
 }

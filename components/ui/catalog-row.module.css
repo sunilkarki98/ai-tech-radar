@@ -10,7 +10,7 @@
   min-width: 0;
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: 16px;
   padding: 16px;
   margin-inline: -16px;
@@ -18,7 +18,7 @@
   border-radius: 12px;
   background: transparent;
   content-visibility: auto;
-  contain-intrinsic-size: auto 104px;
+  contain-intrinsic-size: auto 92px;
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
@@ -114,7 +114,7 @@
   align-items: center;
   gap: 5px 8px;
   margin-top: 2px;
-  color: #46544d;
+  color: var(--soft);
   font-size: var(--text-meta);
   line-height: 1.45;
   font-weight: 500;
@@ -122,11 +122,12 @@
 
 .tagLeadIcon {
   flex: 0 0 auto;
-  color: #5b6a62;
+  color: var(--soft);
 }
 
 .tagSep {
-  color: #8a9790;
+  color: #7d8b83;
+  font-weight: 500;
 }
 
 .tagItem {
@@ -136,7 +137,7 @@
 }
 
 .tagAccent {
-  color: var(--accent);
+  color: var(--accent-dark);
   font-weight: 600;
 }
 
@@ -144,6 +145,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  align-self: start;
   gap: 8px;
 }
 
@@ -156,25 +158,25 @@
 .tiles {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .tile,
 .tileButton {
-  min-width: 54px;
-  height: 48px;
-  padding: 0 9px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 5px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -217,6 +219,11 @@
   color: var(--accent-dark);
 }
 
+.below {
+  grid-column: 2 / -1;
+  min-width: 0;
+}
+
 @media (max-width: 720px) {
   .row {
     grid-template-columns: 44px minmax(0, 1fr);
@@ -241,5 +248,9 @@
     justify-content: flex-start;
     flex-wrap: wrap;
     margin-top: 4px;
+  }
+
+  .below {
+    grid-column: 1 / -1;
   }
 }

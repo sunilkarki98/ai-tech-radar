@@ -10,6 +10,7 @@ import {
   Play,
   Star,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import type { AudienceFilter, RadarItem } from "@/types/radar";
 import { getCategoryTone } from "@/lib/category-theme";
 import {
@@ -35,6 +36,7 @@ interface DiscoveryCardProps {
   compareDisabled?: boolean;
   layout?: "card" | "list";
   trendDelta?: number | null;
+  personalDetailsSlot?: ReactNode;
 }
 
 function itemDate(item: RadarItem) {
@@ -141,6 +143,7 @@ export function DiscoveryCard({
   compareDisabled = false,
   layout = "card",
   trendDelta = null,
+  personalDetailsSlot,
 }: DiscoveryCardProps) {
   const tone = getCategoryTone(item.category);
   const securityToolRole = getSecurityToolRole(item);
@@ -259,6 +262,7 @@ export function DiscoveryCard({
           </div>
           <p className="discovery-row-summary">{summary}</p>
           <DuplicateReview item={item} />
+          {personalDetailsSlot}
         </div>
 
         <div className="discovery-row-meta">
@@ -395,6 +399,7 @@ export function DiscoveryCard({
 
       <p className="discovery-description">{summary}</p>
       <DuplicateReview item={item} />
+      {personalDetailsSlot}
 
       {audienceChecks.length > 0 && (
         <div className="card-audience-checks">

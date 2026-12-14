@@ -76,6 +76,7 @@ export function DashboardWorkspaceNav({
                 { id: "all", label: "All" },
                 { id: "repositories", label: "Repositories" },
                 { id: "apps", label: "Apps" },
+                { id: "models", label: "Models" },
               ] as const).map((category) => (
                 <button
                   key={category.id}

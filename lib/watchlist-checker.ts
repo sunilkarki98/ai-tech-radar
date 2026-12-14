@@ -1,9 +1,42 @@
-import type { DiscoveredTool, RadarItem } from "../types/radar.ts";
+import type { DiscoveredTool, RadarItem, SavedModel, ModelCheckResult } from "../types/radar.ts";
 
 export type WatchlistTarget =
   | { kind: "github"; owner: string; repo: string; canonicalUrl: string }
   | { kind: "huggingface_space"; owner: string; space: string; canonicalUrl: string }
-  | { kind: "web_app"; canonicalUrl: string };
+  | { kind: "web_app"; canonicalUrl: string }
+  | { kind: "huggingface_model"; modelId: string; canonicalUrl: string }
+  | { kind: "openrouter_model"; modelSlug: string; canonicalUrl: string };
+
+export type WatchlistTargetKind = WatchlistTarget["kind"];
+
+const REQUEST_TIMEOUT_MS = 6000;
+
+const fetchCache = new Map<string, { expiresAt: number; value: Response }>();
+const FETCH_CACHE_TTL_MS = 5 * 60 * 1000;
+const FETCH_CACHE_MAX = 500;
+
+async function fetchWithCache(url: string, init?: RequestInit & { signal?: AbortSignal }): Promise<Response> {
+  const now = Date.now();
+  const cached = fetchCache.get(url);
+  if (cached && cached.expiresAt > now) {
+    return cached.value.clone();
+  }
+
+  const response = await fetch(url, {
+    ...init,
+    headers: {
+      "user-agent": "AI-Tech-Radar-Watchlist/1.0",
+      accept: "application/json, text/html, application/xml",
+      ...init?.headers,
+    },
+  });
+
+  if (response.ok && fetchCache.size < FETCH_CACHE_MAX) {
+    fetchCache.set(url, { expiresAt: now + FETCH_CACHE_TTL_MS, value: response.clone() });
+  }
+
+  return response;
+}
 
 const BLOCKED_HOSTS = new Set([
   "localhost",
@@ -129,13 +162,92 @@ export function isSafePublicHttpUrl(value: string): boolean {
   }
 }
 
-/**
- * Parses a user-supplied target (`owner/repo`, GitHub URL, HF Space URL, or public app URL).
- */
+function parseHuggingFaceModelUrl(rawInput: string): { modelId: string; canonicalUrl: string } | null {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return null;
+
+  // HF model URL: https://huggingface.co/owner/repo
+  // HF model shorthand: owner/repo (with at least one dot or dash to distinguish from github shorthand)
+  let candidateUrl: string | null = null;
+  let modelId: string | null = null;
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    candidateUrl = trimmed;
+  } else if (/^(?:www\.)?huggingface\.co\//i.test(trimmed)) {
+    candidateUrl = `https://${trimmed}`;
+  } else if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed) && trimmed.includes("/") && (trimmed.includes(".") || trimmed.includes("-"))) {
+    // Assume HF model shorthand if it looks like owner/repo with dots/dashes
+    candidateUrl = `https://huggingface.co/${trimmed}`;
+  }
+
+  if (!candidateUrl || !isSafePublicHttpUrl(candidateUrl)) return null;
+
+  const parsed = new URL(candidateUrl);
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+  const parts = parsed.pathname.split("/").filter(Boolean);
+
+  if (host === "huggingface.co" && parts.length >= 2 && parts[0] !== "spaces") {
+    modelId = `${parts[0]}/${parts[1]}`;
+    return {
+      modelId,
+      canonicalUrl: `https://huggingface.co/${modelId}`,
+    };
+  }
+
+  return null;
+}
+
+function parseOpenRouterModelId(rawInput: string): { modelSlug: string; canonicalUrl: string } | null {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return null;
+
+  // OpenRouter model URL: https://openrouter.ai/models/provider/model
+  // Only match explicit OpenRouter URLs, not bare shorthands
+  let candidateUrl: string | null = null;
+  let modelSlug: string | null = null;
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    candidateUrl = trimmed;
+  } else if (/^(?:www\.)?openrouter\.ai\//i.test(trimmed)) {
+    candidateUrl = `https://${trimmed}`;
+  }
+  // Note: bare shorthand (provider/model) is handled in parseWatchlistTarget with proper priority
+
+  if (!candidateUrl || !isSafePublicHttpUrl(candidateUrl)) return null;
+
+  const parsed = new URL(candidateUrl);
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+  const parts = parsed.pathname.split("/").filter(Boolean);
+
+  if (host === "openrouter.ai" && parts[0] === "models" && parts.length >= 2) {
+    modelSlug = `${parts[1]}/${parts[2]}`;
+    return {
+      modelSlug,
+      canonicalUrl: `https://openrouter.ai/models/${modelSlug}`,
+    };
+  }
+
+  return null;
+}
+
 export function parseWatchlistTarget(rawInput: string): WatchlistTarget | null {
   const trimmed = rawInput.trim();
   if (!trimmed) return null;
 
+  // 1. Explicit HF model URL (huggingface.co/owner/repo)
+  const hfModel = parseHuggingFaceModelUrl(trimmed);
+  if (hfModel) {
+    return { kind: "huggingface_model", ...hfModel };
+  }
+
+  // 2. Explicit OpenRouter model URL (openrouter.ai/models/...)
+  const orModel = parseOpenRouterModelId(trimmed);
+  if (orModel) {
+    return { kind: "openrouter_model", ...orModel };
+  }
+
+  // 3. GitHub shorthand (owner/repo where owner has no dots)
+  // Check this BEFORE HF/OpenRouter shorthand to avoid false positives on simple repos like vercel/ai
   const shorthandMatch = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(trimmed);
   if (shorthandMatch && !shorthandMatch[1].includes(".")) {
     const owner = shorthandMatch[1];
@@ -148,6 +260,21 @@ export function parseWatchlistTarget(rawInput: string): WatchlistTarget | null {
     };
   }
 
+  // 4. HF model shorthand (owner/repo with dots/dashes suggesting HF model IDs like microsoft/phi-3)
+  // parseHuggingFaceModelUrl already handles this via the dot/dash check
+
+  // 5. OpenRouter model shorthand (remaining owner/repo patterns like openai/gpt-4, anthropic/claude-3)
+  // Only if it looks like a provider/model pattern
+  if (shorthandMatch && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed)) {
+    const modelSlug = trimmed;
+    return {
+      kind: "openrouter_model",
+      modelSlug,
+      canonicalUrl: `https://openrouter.ai/models/${modelSlug}`,
+    };
+  }
+
+  // 6. Existing URL parsing for GitHub, HF Spaces, web apps
   const candidateUrl =
     /^https?:\/\//i.test(trimmed)
       ? trimmed
@@ -471,3 +598,502 @@ export function buildRadarItemFromGithubAtom(options: {
     release_lookup_status: releaseTag ? "found" : "no_published_release",
   };
 }
+
+async function checkGitHubRepo(
+  target: { kind: "github"; owner: string; repo: string; canonicalUrl: string },
+  baseline?: ModelCheckResult,
+  options?: { timeoutMs?: number }
+): Promise<ModelCheckResult> {
+  const nowIso = new Date().toISOString();
+  const repoUrl = `https://api.github.com/repos/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.repo)}`;
+  const releaseUrl = `${repoUrl}/releases/latest`;
+
+  try {
+    const response = await fetchWithCache(repoUrl, {
+      headers: {
+        accept: "application/vnd.github+json",
+        "user-agent": "AI-Tech-Radar-Watchlist/1.0",
+      },
+      signal: AbortSignal.timeout(options?.timeoutMs ?? REQUEST_TIMEOUT_MS),
+    });
+
+    if (!response.ok) {
+      return {
+        targetKind: "github",
+        targetId: `${target.owner}/${target.repo}`,
+        canonicalUrl: target.canonicalUrl,
+        checkedAt: nowIso,
+        hasUpdate: false,
+        updateType: "none",
+        currentSha: baseline?.currentSha ?? null,
+        previousSha: baseline?.currentSha ?? null,
+        latestReleaseTag: null,
+        latestReleaseUrl: null,
+        latestReleasePublishedAt: null,
+        latestCommitDate: null,
+        summary: `GitHub API error: ${response.status}`,
+        raw: { error: "api_error", status: response.status },
+      };
+    }
+
+    const repoData = await response.json();
+    let releaseData: { tag_name?: string; published_at?: string } | null = null;
+
+    try {
+      const releaseResponse = await fetchWithCache(releaseUrl, {
+        headers: {
+          accept: "application/vnd.github+json",
+          "user-agent": "AI-Tech-Radar-Watchlist/1.0",
+        },
+        signal: AbortSignal.timeout(options?.timeoutMs ?? REQUEST_TIMEOUT_MS),
+      });
+      if (releaseResponse.ok) {
+        releaseData = await releaseResponse.json();
+      }
+    } catch {
+      // Ignore release fetch errors
+    }
+
+    const currentSha = repoData.pushed_at ?? repoData.updated_at;
+    const previousSha = baseline?.currentSha ?? null;
+    const hasUpdate = baseline ? currentSha !== previousSha : false;
+    const updateType = hasUpdate ? "new_commits" : "none";
+
+    return {
+      targetKind: "github",
+      targetId: `${target.owner}/${target.repo}`,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate,
+      updateType,
+      currentSha,
+      previousSha,
+      latestReleaseTag: releaseData?.tag_name ?? null,
+      latestReleaseUrl: releaseData?.tag_name ? `https://github.com/${target.owner}/${target.repo}/releases/tag/${releaseData.tag_name}` : null,
+      latestReleasePublishedAt: releaseData?.published_at ?? null,
+      latestCommitDate: repoData.pushed_at ?? null,
+      summary: hasUpdate
+        ? `New commits (pushed: ${repoData.pushed_at ? new Date(repoData.pushed_at).toISOString().slice(0, 10) : "recent"})`
+        : `No new commits (last push: ${repoData.pushed_at ? new Date(repoData.pushed_at).toISOString().slice(0, 10) : "unknown"})`,
+      raw: {
+        stars: repoData.stargazers_count,
+        forks: repoData.forks_count,
+        language: repoData.language,
+        description: repoData.description,
+      },
+    };
+  } catch (error) {
+    return {
+      targetKind: "github",
+      targetId: `${target.owner}/${target.repo}`,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate: false,
+      updateType: "none",
+      currentSha: baseline?.currentSha ?? null,
+      previousSha: baseline?.currentSha ?? null,
+      latestReleaseTag: null,
+      latestReleaseUrl: null,
+      latestReleasePublishedAt: null,
+      latestCommitDate: null,
+      summary: `Failed to check GitHub repo: ${error instanceof Error ? error.message : "unknown error"}`,
+      raw: { error: "fetch_failed" },
+    };
+  }
+}
+
+async function checkHuggingFaceSpace(
+  target: { kind: "huggingface_space"; owner: string; space: string; canonicalUrl: string },
+  baseline?: ModelCheckResult,
+  options?: { timeoutMs?: number }
+): Promise<ModelCheckResult> {
+  const nowIso = new Date().toISOString();
+  const apiUrl = `https://huggingface.co/api/spaces/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.space)}`;
+
+  try {
+    const response = await fetchWithCache(apiUrl, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(options?.timeoutMs ?? REQUEST_TIMEOUT_MS),
+    });
+
+    if (!response.ok) {
+      return {
+        targetKind: "huggingface_space",
+        targetId: `${target.owner}/${target.space}`,
+        canonicalUrl: target.canonicalUrl,
+        checkedAt: nowIso,
+        hasUpdate: false,
+        updateType: "none",
+        currentSha: baseline?.currentSha ?? null,
+        previousSha: baseline?.currentSha ?? null,
+        latestReleaseTag: null,
+        latestReleaseUrl: null,
+        latestReleasePublishedAt: null,
+        latestCommitDate: null,
+        summary: `HF Space API error: ${response.status}`,
+        raw: { error: "api_error", status: response.status },
+      };
+    }
+
+    const data = await response.json();
+    const currentSha = data.lastModified ?? data.createdAt ?? data.sha ?? data.id;
+    const previousSha = baseline?.currentSha ?? null;
+    const hasUpdate = baseline ? currentSha !== previousSha : false;
+    const updateType = hasUpdate ? "content_changed" : "none";
+
+    return {
+      targetKind: "huggingface_space",
+      targetId: `${target.owner}/${target.space}`,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate,
+      updateType,
+      currentSha,
+      previousSha,
+      latestReleaseTag: null,
+      latestReleaseUrl: null,
+      latestReleasePublishedAt: data.lastModified ?? null,
+      latestCommitDate: data.lastModified ?? null,
+      summary: hasUpdate
+        ? `Space updated (${data.lastModified ? new Date(data.lastModified).toISOString().slice(0, 10) : "recent"})`
+        : `No updates (last modified: ${data.lastModified ? new Date(data.lastModified).toISOString().slice(0, 10) : "unknown"})`,
+      raw: {
+        likes: data.likes,
+        sdk: data.sdk,
+        tags: data.tags,
+        title: data.cardData?.title,
+      },
+    };
+  } catch (error) {
+    return {
+      targetKind: "huggingface_space",
+      targetId: `${target.owner}/${target.space}`,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate: false,
+      updateType: "none",
+      currentSha: baseline?.currentSha ?? null,
+      previousSha: baseline?.currentSha ?? null,
+      latestReleaseTag: null,
+      latestReleaseUrl: null,
+      latestReleasePublishedAt: null,
+      latestCommitDate: null,
+      summary: `Failed to check HF Space: ${error instanceof Error ? error.message : "unknown error"}`,
+      raw: { error: "fetch_failed" },
+    };
+  }
+}
+
+async function checkWebApp(
+  target: { kind: "web_app"; canonicalUrl: string },
+  baseline?: ModelCheckResult,
+  options?: { timeoutMs?: number }
+): Promise<ModelCheckResult> {
+  const nowIso = new Date().toISOString();
+
+  try {
+    const response = await fetchWithCache(target.canonicalUrl, {
+      headers: {
+        accept: "application/rss+xml, application/atom+xml, text/html, application/xml;q=0.9",
+        "user-agent": "AI-Tech-Radar-Watchlist/1.0",
+      },
+      signal: AbortSignal.timeout(options?.timeoutMs ?? REQUEST_TIMEOUT_MS),
+    });
+
+    if (!response.ok) {
+      return {
+        targetKind: "web_app",
+        targetId: target.canonicalUrl,
+        canonicalUrl: target.canonicalUrl,
+        checkedAt: nowIso,
+        hasUpdate: false,
+        updateType: "none",
+        currentSha: baseline?.currentSha ?? null,
+        previousSha: baseline?.currentSha ?? null,
+        latestReleaseTag: null,
+        latestReleaseUrl: null,
+        latestReleasePublishedAt: null,
+        latestCommitDate: null,
+        summary: `Web app returned ${response.status}`,
+        raw: { error: "http_error", status: response.status },
+      };
+    }
+
+    const contentType = response.headers.get("content-type") ?? "";
+    const body = await response.text();
+    const lastModified = response.headers.get("last-modified");
+
+    // Use extractWebAppSignal to parse the content
+    const signal = extractWebAppSignal({
+      url: target.canonicalUrl,
+      contentType,
+      body,
+      lastModifiedHeader: lastModified,
+    });
+
+    const currentSha = signal.updatedAt ?? signal.latestHeadline ?? target.canonicalUrl;
+    const previousSha = baseline?.currentSha ?? null;
+    const hasUpdate = baseline ? currentSha !== previousSha : false;
+    const updateType = hasUpdate ? "content_changed" : "none";
+
+    return {
+      targetKind: "web_app",
+      targetId: target.canonicalUrl,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate,
+      updateType,
+      currentSha,
+      previousSha,
+      latestReleaseTag: null,
+      latestReleaseUrl: signal.latestUrl,
+      latestReleasePublishedAt: signal.updatedAt,
+      latestCommitDate: signal.updatedAt,
+      summary: hasUpdate
+        ? `New content detected (${signal.latestHeadline ? `"${signal.latestHeadline.slice(0, 40)}..."` : "content changed"})`
+        : `No new content`,
+      raw: {
+        title: signal.title,
+        description: signal.description,
+        discoveredFeedUrl: signal.discoveredFeedUrl,
+      },
+    };
+  } catch (error) {
+    return {
+      targetKind: "web_app",
+      targetId: target.canonicalUrl,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate: false,
+      updateType: "none",
+      currentSha: baseline?.currentSha ?? null,
+      previousSha: baseline?.currentSha ?? null,
+      latestReleaseTag: null,
+      latestReleaseUrl: null,
+      latestReleasePublishedAt: null,
+      latestCommitDate: null,
+      summary: `Failed to check web app: ${error instanceof Error ? error.message : "unknown error"}`,
+      raw: { error: "fetch_failed" },
+    };
+  }
+}
+
+export interface HuggingFaceModelInfo {
+  id: string;
+  author: string;
+  sha: string;
+  lastModified: string;
+  tags?: string[];
+  pipeline_tag?: string;
+  downloads?: number;
+  likes?: number;
+  siblings?: { rfilename: string; size: number }[];
+}
+
+async function fetchHuggingFaceModelInfo(modelId: string, options?: {
+  timeoutMs?: number;
+  signal?: AbortSignal;
+}): Promise<HuggingFaceModelInfo | null> {
+  const url = `https://huggingface.co/api/models/${modelId}`;
+  const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  const signal = options?.signal
+    ? AbortSignal.any([options.signal, controller.signal])
+    : controller.signal;
+
+  try {
+    const response = await fetchWithCache(url, {
+      signal,
+      headers: { accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!data || !data.id) return null;
+    return data as HuggingFaceModelInfo;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+export async function checkHuggingFaceModelUpdate(
+  target: { kind: "huggingface_model"; modelId: string; canonicalUrl: string },
+  baseline?: ModelCheckResult,
+  options?: { timeoutMs?: number }
+): Promise<ModelCheckResult> {
+  const nowIso = new Date().toISOString();
+  const modelInfo = await fetchHuggingFaceModelInfo(target.modelId, { timeoutMs: options?.timeoutMs });
+
+  if (!modelInfo) {
+    return {
+      targetKind: "huggingface_model",
+      targetId: target.modelId,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate: false,
+      updateType: "none",
+      currentSha: baseline?.currentSha ?? null,
+      previousSha: baseline?.currentSha ?? null,
+      latestReleaseTag: null,
+      latestReleaseUrl: null,
+      latestReleasePublishedAt: null,
+      latestCommitDate: null,
+      summary: "Failed to fetch model info from Hugging Face",
+      raw: { error: "fetch_failed" },
+    };
+  }
+
+  const currentSha = modelInfo.sha;
+  const previousSha = baseline?.currentSha ?? null;
+  const hasUpdate = baseline ? currentSha !== previousSha : false;
+  const updateType = hasUpdate ? "model_updated" : "none";
+
+  return {
+    targetKind: "huggingface_model",
+    targetId: target.modelId,
+    canonicalUrl: target.canonicalUrl,
+    checkedAt: nowIso,
+    hasUpdate,
+    updateType,
+    currentSha,
+    previousSha,
+    latestReleaseTag: null,
+    latestReleaseUrl: null,
+    latestReleasePublishedAt: modelInfo.lastModified,
+    latestCommitDate: modelInfo.lastModified,
+    summary: hasUpdate
+      ? `Model updated (sha: ${currentSha.slice(0, 7)})`
+      : `No update (sha: ${currentSha.slice(0, 7)})`,
+    raw: {
+      author: modelInfo.author,
+      tags: modelInfo.tags,
+      pipeline_tag: modelInfo.pipeline_tag,
+      downloads: modelInfo.downloads,
+      likes: modelInfo.likes,
+    },
+  };
+}
+
+export interface OpenRouterModelInfo {
+  id: string;
+  name: string;
+  description?: string;
+  pricing?: { prompt: string; completion: string };
+  context_length?: number;
+  architecture?: { modality: string; tokenizer: string; instruct_type?: string };
+  top_provider?: { is_moderated: boolean; max_completion_tokens?: number };
+  per_request_limits?: { prompt_tokens?: number; completion_tokens?: number };
+  supported_parameters?: string[];
+  updated?: string;
+}
+
+async function fetchOpenRouterModelInfo(modelSlug: string, options?: {
+  timeoutMs?: number;
+  signal?: AbortSignal;
+}): Promise<OpenRouterModelInfo | null> {
+  // OpenRouter API: https://openrouter.ai/api/v1/models/{slug}
+  const url = `https://openrouter.ai/api/v1/models/${modelSlug}`;
+  const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  const signal = options?.signal
+    ? AbortSignal.any([options.signal, controller.signal])
+    : controller.signal;
+
+  try {
+    const response = await fetchWithCache(url, {
+      signal,
+      headers: { accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!data || !data.data?.id) return null;
+    return data.data as OpenRouterModelInfo;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+export async function checkOpenRouterModelUpdate(
+  target: { kind: "openrouter_model"; modelSlug: string; canonicalUrl: string },
+  baseline?: ModelCheckResult,
+  options?: { timeoutMs?: number }
+): Promise<ModelCheckResult> {
+  const nowIso = new Date().toISOString();
+  const modelInfo = await fetchOpenRouterModelInfo(target.modelSlug, { timeoutMs: options?.timeoutMs });
+
+  if (!modelInfo) {
+    return {
+      targetKind: "openrouter_model",
+      targetId: target.modelSlug,
+      canonicalUrl: target.canonicalUrl,
+      checkedAt: nowIso,
+      hasUpdate: false,
+      updateType: "none",
+      currentSha: baseline?.currentSha ?? null,
+      previousSha: baseline?.currentSha ?? null,
+      latestReleaseTag: null,
+      latestReleaseUrl: null,
+      latestReleasePublishedAt: null,
+      latestCommitDate: null,
+      summary: "Failed to fetch model info from OpenRouter",
+      raw: { error: "fetch_failed" },
+    };
+  }
+
+  // Use the updated timestamp as the "sha" equivalent for change detection
+  const currentSha = modelInfo.updated ?? modelInfo.id;
+  const previousSha = baseline?.currentSha ?? null;
+  const hasUpdate = baseline ? currentSha !== previousSha : false;
+  const updateType = hasUpdate ? "model_updated" : "none";
+
+  return {
+    targetKind: "openrouter_model",
+    targetId: target.modelSlug,
+    canonicalUrl: target.canonicalUrl,
+    checkedAt: nowIso,
+    hasUpdate,
+    updateType,
+    currentSha,
+    previousSha,
+    latestReleaseTag: null,
+    latestReleaseUrl: null,
+    latestReleasePublishedAt: modelInfo.updated ?? null,
+    latestCommitDate: modelInfo.updated ?? null,
+    summary: hasUpdate
+      ? `Model info updated (${modelInfo.updated ? new Date(modelInfo.updated).toISOString().slice(0, 10) : "recent"})`
+      : `No update`,
+    raw: {
+      name: modelInfo.name,
+      description: modelInfo.description,
+      context_length: modelInfo.context_length,
+      architecture: modelInfo.architecture,
+      pricing: modelInfo.pricing,
+    },
+  };
+}
+
+export async function checkWatchlistTarget(
+  target: WatchlistTarget,
+  baseline?: ModelCheckResult,
+  options?: { timeoutMs?: number }
+): Promise<ModelCheckResult> {
+  switch (target.kind) {
+    case "github":
+      return checkGitHubRepo(target, baseline, options);
+    case "huggingface_space":
+      return checkHuggingFaceSpace(target, baseline, options);
+    case "huggingface_model":
+      return checkHuggingFaceModelUpdate(target, baseline, options);
+    case "openrouter_model":
+      return checkOpenRouterModelUpdate(target, baseline, options);
+    case "web_app":
+      return checkWebApp(target, baseline, options);
+  }
+}
+
+export type { ModelCheckResult } from "../types/radar.ts";

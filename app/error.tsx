@@ -16,7 +16,7 @@ export default function Error({
 
   return (
     <main className="error-page" id="main-content">
-      <div className="error-card">
+      <div className="error-card" role="alert">
         <span className="error-kicker">Something went wrong</span>
         <h1>The radar could not load this view.</h1>
         <p>The report is public and read-only. You can retry without losing any saved work.</p>

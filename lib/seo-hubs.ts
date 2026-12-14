@@ -75,6 +75,10 @@ function toolIdentity(tool: DiscoveredTool): string {
   try {
     const url = new URL(tool.url);
     url.hash = "";
+    // Remove trailing slash from pathname for canonical URL comparison
+    if (url.pathname.endsWith("/") && url.pathname !== "/") {
+      url.pathname = url.pathname.slice(0, -1);
+    }
     return url.toString();
   } catch {
     return tool.url.trim();

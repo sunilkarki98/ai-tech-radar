@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+const isDevelopment = process.env.NODE_ENV === "development";
+const scriptSrc = [
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  ...(isDevelopment ? ["'unsafe-eval'"] : []),
+].join(" ");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
@@ -20,12 +26,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/tools/discovered/:slug",
-        destination: "/explore",
+        source: "/trending",
+        destination: "/explore?view=trending",
         permanent: true,
       },
       {
-        source: "/tools/:slug",
+        source: "/tools/discovered/:slug",
         destination: "/explore",
         permanent: true,
       },
@@ -40,6 +46,26 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'none'",
+              "form-action 'self'",
+              scriptSrc,
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: https://github.com",
+              "font-src 'self'",
+              "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
+              "worker-src 'self'",
+            ].join("; "),
+          },
         ],
       },
       {

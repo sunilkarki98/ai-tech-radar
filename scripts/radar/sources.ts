@@ -1,5 +1,5 @@
 import { isCodeRepoUrl } from "../../lib/link-label.ts";
-import { fetchJson, HttpStatusError, mapWithConcurrency } from "../shared/http.ts";
+import { fetchJson, HttpStatusError, fetchPublicText, mapWithConcurrency } from "../shared/http.ts";
 import { clean, extractReadmeSummary, parseDatetime, safeInt } from "../shared/text.ts";
 import {
   AGENT_CATEGORIES,
@@ -739,6 +739,123 @@ export async function agentEcosystem(
   return selected.sort(compareAgentItems);
 }
 
+async function githubTrending(ctx: SourceContext = {}): Promise<RadarCollectorItem[]> {
+  const now = ctx.now ?? new Date();
+  const getJson = ctx.getJson ?? fetchJson;
+  try {
+    // Use gh-trending-api (unofficial but reliable) or GitHub's trending page
+    // We'll use the public ghapi.huchen.dev wrapper which proxies GitHub Trending
+    const data = await getJson<Array<{
+      author?: string;
+      name?: string;
+      url?: string;
+      description?: string;
+      language?: string;
+      stars?: number;
+      forks?: number;
+      builtBy?: Array<{ username?: string; href?: string }>;
+    }>>("https://ghapi.huchen.dev/repositories?language=python&since=daily");
+    
+    if (!Array.isArray(data)) {
+      throw new Error("GitHub Trending API returned an unexpected response.");
+    }
+
+    const results: RadarCollectorItem[] = [];
+    for (const item of data.slice(0, 15)) {
+      if (!item || typeof item !== "object" || !item.name || !item.url) continue;
+      
+      const fullName = item.author ? `${item.author}/${item.name}` : item.name;
+      const repoUrl = item.url.startsWith("http") ? item.url : `https://github.com${item.url}`;
+      const stars = safeInt(item.stars);
+      const forks = safeInt(item.forks);
+      const language = item.language || "Not listed";
+      
+      // Filter for AI-relevant repos
+      const desc = clean(item.description || "", 500).toLowerCase();
+      const aiKeywords = ["ai", "llm", "machine learning", "deep learning", "neural", "transformer", 
+                          "gpt", "bert", "diffusion", "agent", "mcp", "rag", "inference", "training",
+                          "pytorch", "tensorflow", "jax", "huggingface", "openai", "anthropic"];
+      const isAiRelevant = aiKeywords.some(kw => desc.includes(kw)) || 
+                          ["python", "rust", "typescript", "javascript"].includes((language || "").toLowerCase());
+      
+      if (!isAiRelevant) continue;
+
+      results.push({
+        title: fullName,
+        url: repoUrl,
+        description: clean(item.description || "Trending AI repository on GitHub.", 500),
+        category: "GitHub Trending (AI-relevant)",
+        score: null,
+        meta: `★ ${stars.toLocaleString("en-US")} · ${language} · ${forks} forks`,
+        stars,
+        forks,
+        language,
+        topics: ["trending", "github-trending"],
+        created: now.toISOString().slice(0, 10),
+        updated: now.toISOString().slice(0, 10),
+        pushed_at: now.toISOString(),
+      });
+    }
+    return results.slice(0, 12);
+  } catch (error) {
+    if (error instanceof HttpStatusError && error.status === 404) {
+      return [];
+    }
+    // Fallback: try alternative trending source
+    try {
+      const data = await getJson<Array<{
+        author?: string;
+        name?: string;
+        url?: string;
+        description?: string;
+        language?: string;
+        stars?: number;
+        forks?: number;
+      }>>("https://gtrend.ybie.dev/api/repositories?language=python&since=daily");
+      
+      if (!Array.isArray(data)) throw new Error("Fallback trending API failed");
+      
+      const results: RadarCollectorItem[] = [];
+      for (const item of data.slice(0, 15)) {
+        if (!item || typeof item !== "object" || !item.name || !item.url) continue;
+        const fullName = item.author ? `${item.author}/${item.name}` : item.name;
+        const repoUrl = item.url.startsWith("http") ? item.url : `https://github.com${item.url}`;
+        const stars = safeInt(item.stars);
+        const forks = safeInt(item.forks);
+        const language = item.language || "Not listed";
+        
+        const desc = clean(item.description || "", 500).toLowerCase();
+        const aiKeywords = ["ai", "llm", "machine learning", "deep learning", "neural", "transformer", 
+                            "gpt", "bert", "diffusion", "agent", "mcp", "rag", "inference", "training",
+                            "pytorch", "tensorflow", "jax", "huggingface", "openai", "anthropic"];
+        const isAiRelevant = aiKeywords.some(kw => desc.includes(kw)) || 
+                            ["python", "rust", "typescript", "javascript"].includes((language || "").toLowerCase());
+        
+        if (!isAiRelevant) continue;
+
+        results.push({
+          title: fullName,
+          url: repoUrl,
+          description: clean(item.description || "Trending AI repository on GitHub.", 500),
+          category: "GitHub Trending (AI-relevant)",
+          score: null,
+          meta: `★ ${stars.toLocaleString("en-US")} · ${language} · ${forks} forks`,
+          stars,
+          forks,
+          language,
+          topics: ["trending", "github-trending"],
+          created: now.toISOString().slice(0, 10),
+          updated: now.toISOString().slice(0, 10),
+          pushed_at: now.toISOString(),
+        });
+      }
+      return results.slice(0, 12);
+    } catch {
+      return [];
+    }
+  }
+}
+
 export const SOURCES: SourceDefinition[] = [
   { heading: "New AI projects (created in the last 30 days)", collect: newAiRepos },
   { heading: "Emerging AI projects (1–500 stars, active in the last 30 days)", collect: emergingAiRepos },
@@ -747,6 +864,7 @@ export const SOURCES: SourceDefinition[] = [
   { heading: "Recently active watchlist (pushed in the last 7 days)", collect: recentlyActiveWatchlist },
   { heading: "Local AI & RAG (self-hosted models and retrieval)", collect: localAiAndRagRepos },
   { heading: "Generative media & audio (open-source creative tools)", collect: creatorAndMediaRepos },
+  { heading: "GitHub Trending (AI-relevant, daily)", collect: githubTrending },
   { heading: "Hacker News discussions (last 7 days)", collect: hackerNews },
   { heading: "Hugging Face AI papers (daily research)", collect: huggingfacePapers },
   { heading: "AI agent ecosystem — skills, frameworks, tools and infrastructure", collect: agentEcosystem },
