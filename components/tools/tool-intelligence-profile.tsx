@@ -33,6 +33,40 @@ function formatHostingModes(modes: CatalogEntity["hostingModes"]): string {
     .join(" · ");
 }
 
+function formatModelTokens(value?: number | null): string | null {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return null;
+  return `${new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 2 }).format(value)} tokens`;
+}
+
+function formatUsdPerMillionTokens(value?: string | null): string | null {
+  if (typeof value !== "string" || value.trim() === "") return null;
+  const perToken = Number(value);
+  if (!Number.isFinite(perToken) || perToken < 0) return null;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 6,
+  }).format(perToken * 1_000_000);
+}
+
+function formatModalityList(values?: string[]): string | null {
+  if (!values?.length) return null;
+  return values
+    .map((value) => value.charAt(0).toUpperCase() + value.slice(1))
+    .join(" + ");
+}
+
+function supportedModelFeatures(parameters?: string[]): string[] {
+  const values = new Set(parameters ?? []);
+  return [
+    ...(values.has("tools") || values.has("tool_choice") ? ["Tool calling"] : []),
+    ...(values.has("reasoning") || values.has("include_reasoning") ? ["Reasoning controls"] : []),
+    ...(values.has("structured_outputs") || values.has("response_format") ? ["Structured output"] : []),
+    ...(values.has("parallel_tool_calls") ? ["Parallel tool calls"] : []),
+    ...(values.has("logprobs") ? ["Token probabilities"] : []),
+  ];
+}
+
 export function ToolIntelligenceProfile({
   entity,
   alternatives,
@@ -51,6 +85,9 @@ export function ToolIntelligenceProfile({
     toggleSavedTool,
     toggleSavedModel,
   } = usePersonalRadar();
+
+  const displayTitle = entity.displayTitle ?? entity.title;
+  const modelMetadata = entity.openRouterMetadata;
 
   const kindLabel =
     entity.kinds.includes("apps") && entity.kinds.includes("repos")
@@ -96,7 +133,7 @@ export function ToolIntelligenceProfile({
   const icon = entity.kinds.includes("apps") && (entity.tool?.icon_url || !entity.kinds.includes("repos")) ? (
     <ProjectIdentityIcon
       size={56}
-      name={entity.title}
+      name={displayTitle}
       url={entity.sourceHref}
       iconUrl={entity.tool?.icon_url}
       kind="app"
@@ -104,7 +141,7 @@ export function ToolIntelligenceProfile({
   ) : entity.kinds.includes("repos") ? (
     <ProjectIdentityIcon
       size={56}
-      name={entity.title}
+      name={displayTitle}
       url={entity.repoSourceHref ?? entity.sourceHref}
       kind="repository"
       category={entity.radarItem?.category ?? entity.category}
@@ -116,7 +153,7 @@ export function ToolIntelligenceProfile({
   ) : (
     <ProjectIdentityIcon
       size={56}
-      name={entity.title}
+      name={displayTitle}
       kind="generic"
       category={entity.modelSource === "huggingface" ? "Hugging Face model" : entity.category}
       sourceTypes={entity.modelSource === "huggingface" ? ["huggingface"] : undefined}
@@ -141,7 +178,7 @@ export function ToolIntelligenceProfile({
           items={[
             { label: "Explore", href: "/explore" },
             { label: entity.category, href: `/explore?q=${encodeURIComponent(entity.category)}` },
-            { label: entity.title },
+            { label: displayTitle },
           ]}
         />
 
@@ -155,6 +192,11 @@ export function ToolIntelligenceProfile({
                     <CheckCircle2 size={13} aria-hidden="true" />
                     Verified profile · {entity.enrichment.verifiedAt}
                   </span>
+                ) : modelMetadata ? (
+                  <span className={styles.badgeSnapshot}>
+                    <Info size={13} aria-hidden="true" />
+                    OpenRouter catalogue data
+                  </span>
                 ) : (
                   <span className={styles.badgeSnapshot}>
                     <Info size={13} aria-hidden="true" />
@@ -164,7 +206,7 @@ export function ToolIntelligenceProfile({
                 <span className={styles.kindTag}>{kindLabel}</span>
                 <span className={styles.kindTag}>· {entity.costLabel}</span>
               </div>
-              <h1>{entity.title}</h1>
+              <h1>{displayTitle}</h1>
               <p className={styles.summary}>{entity.description}</p>
             </div>
 
@@ -175,7 +217,7 @@ export function ToolIntelligenceProfile({
                 target="_blank"
                 rel="noreferrer"
               >
-                Open source <ArrowUpRight size={15} aria-hidden="true" />
+                {entity.kinds.includes("models") ? "Open model page" : "Open source"} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
               {entity.repoSourceHref && entity.repoSourceHref !== entity.sourceHref && (
                 <a
@@ -187,8 +229,18 @@ export function ToolIntelligenceProfile({
                   <Code2 size={15} aria-hidden="true" /> Repository
                 </a>
               )}
+              {modelMetadata?.hugging_face_id && (
+                <a
+                  className={styles.secondaryLink}
+                  href={`https://huggingface.co/${modelMetadata.hugging_face_id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Code2 size={15} aria-hidden="true" /> Weights &amp; files
+                </a>
+              )}
               <WatchlistBookmarkButton
-                itemName={entity.title}
+                itemName={displayTitle}
                 visibleLabel={isSaved ? "Saved in Watchlist" : "Save to Watchlist"}
                 isSaved={isSaved}
                 isReady={isReady}
@@ -207,6 +259,34 @@ export function ToolIntelligenceProfile({
                 <dd>{entity.enrichment?.useCase ?? entity.description}</dd>
               </div>
 
+              {modelMetadata && (
+                <>
+                  <div className={styles.factRow}>
+                    <dt>Context window</dt>
+                    <dd>
+                      {formatModelTokens(modelMetadata.context_length ?? modelMetadata.top_provider?.context_length) ?? "Not listed"}
+                      {formatModelTokens(modelMetadata.top_provider?.max_completion_tokens)
+                        ? ` · ${formatModelTokens(modelMetadata.top_provider?.max_completion_tokens)} maximum output`
+                        : ""}
+                    </dd>
+                  </div>
+                  <div className={styles.factRow}>
+                    <dt>Input &amp; output</dt>
+                    <dd>
+                      {formatModalityList(modelMetadata.architecture?.input_modalities) ?? "Input not listed"}
+                      {" → "}
+                      {formatModalityList(modelMetadata.architecture?.output_modalities) ?? "Output not listed"}
+                      {modelMetadata.architecture?.tokenizer ? ` · ${modelMetadata.architecture.tokenizer} tokenizer` : ""}
+                    </dd>
+                  </div>
+                  {supportedModelFeatures(modelMetadata.supported_parameters).length > 0 && (
+                    <div className={styles.factRow}>
+                      <dt>Supported API features</dt>
+                      <dd>{supportedModelFeatures(modelMetadata.supported_parameters).join(" · ")}</dd>
+                    </div>
+                  )}
+                </>
+              )}
               <div className={styles.factRow}>
                 <dt>Matching tasks</dt>
                 <dd className={styles.chipList}>
@@ -278,11 +358,36 @@ export function ToolIntelligenceProfile({
             <h2>Cost, license & runtime</h2>
             <dl className={styles.factList}>
               <div className={styles.factRow}>
-                <dt>Pricing & free-tier status</dt>
+                <dt>{modelMetadata ? "OpenRouter API pricing" : "Pricing & free-tier status"}</dt>
                 <dd>
-                  <strong>{entity.costLabel}</strong>
-                  {entity.enrichment ? (
+                  {modelMetadata ? (
                     <>
+                      <strong>
+                        {formatUsdPerMillionTokens(modelMetadata.pricing?.prompt)
+                          ? `Input ${formatUsdPerMillionTokens(modelMetadata.pricing?.prompt)} / 1M tokens`
+                          : "Input price not listed"}
+                      </strong>
+                      {" · "}
+                      <strong>
+                        {formatUsdPerMillionTokens(modelMetadata.pricing?.completion)
+                          ? `Output ${formatUsdPerMillionTokens(modelMetadata.pricing?.completion)} / 1M tokens`
+                          : "Output price not listed"}
+                      </strong>
+                      {formatUsdPerMillionTokens(modelMetadata.pricing?.input_cache_read) && (
+                        <span>
+                          {" · "}Cached input {formatUsdPerMillionTokens(modelMetadata.pricing?.input_cache_read)} / 1M tokens
+                        </span>
+                      )}
+                      <p>
+                        Listed catalogue rates; provider choices and pricing overrides may differ.{" "}
+                        <a className={styles.provenanceLink} href={entity.sourceHref} target="_blank" rel="noreferrer">
+                          View current pricing &amp; providers ↗
+                        </a>
+                      </p>
+                    </>
+                  ) : entity.enrichment ? (
+                    <>
+                      <strong>{entity.costLabel}</strong>
                       {" — "}
                       {entity.enrichment.pricingNote}{" "}
                       <a
@@ -295,9 +400,12 @@ export function ToolIntelligenceProfile({
                       </a>
                     </>
                   ) : (
-                    <span>
-                      {" — "}Paid vs. free tier terms have not been manually verified yet. Check the official source link above before committing.
-                    </span>
+                    <>
+                      <strong>{entity.costLabel}</strong>
+                      <span>
+                        {" — "}Paid vs. free tier terms have not been manually verified yet. Check the official source link above before committing.
+                      </span>
+                    </>
                   )}
                 </dd>
               </div>
@@ -305,11 +413,17 @@ export function ToolIntelligenceProfile({
               <div className={styles.factRow}>
                 <dt>License & open-source status</dt>
                 <dd>
-                  {entity.radarItem?.license
-                    ? `Open source (${entity.radarItem.license})`
-                    : entity.licenseStatus === "open_source"
-                      ? "Public source repository linked"
-                      : "License unverified — confirm on official website"}
+                  {modelMetadata
+                    ? modelMetadata.is_open_weight
+                      ? "Open weights (check the linked model card for its exact license)"
+                      : modelMetadata.is_open_weight === false
+                        ? "Not listed as an open-weight model"
+                        : "Open-weight status not listed"
+                    : entity.radarItem?.license
+                      ? `Open source (${entity.radarItem.license})`
+                      : entity.licenseStatus === "open_source"
+                        ? "Public source repository linked"
+                        : "License unverified — confirm on official website"}
                 </dd>
               </div>
 
@@ -321,8 +435,10 @@ export function ToolIntelligenceProfile({
               <div className={styles.factRow}>
                 <dt>Hardware requirements</dt>
                 <dd>
-                  {entity.enrichment?.hardwareNotes ??
-                    "Not listed in snapshot — check README or pricing docs for VRAM/CPU requirements."}
+                  {modelMetadata
+                    ? "No local hardware is required when using the OpenRouter API."
+                    : entity.enrichment?.hardwareNotes ??
+                      "Not listed in snapshot — check README or pricing docs for VRAM/CPU requirements."}
                 </dd>
               </div>
 
@@ -342,7 +458,7 @@ export function ToolIntelligenceProfile({
             <div className={styles.sectionHeader}>
               <h2>
                 {workflowsAreDirectMatches
-                  ? `Workflows using ${entity.title}`
+                  ? `Workflows using ${displayTitle}`
                   : "Related step-by-step workflows"}
               </h2>
               <p>Connect individual tools into repeatable end-to-end processes.</p>

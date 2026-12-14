@@ -18,7 +18,7 @@ import {
 } from "@/components/trending/trending-page";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
-import { RADAR_INTERESTS, ROLE_DEFAULT_INTERESTS, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
+import { RADAR_INTERESTS, ROLE_DEFAULT_INTERESTS, getMatchingInterestLabels, matchesRadarInterests, matchesToolInterests, type RadarInterestId } from "@/lib/radar-interests";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { matchesExploreSearch } from "@/lib/explore-search";
@@ -92,17 +92,19 @@ function isExploreView(value: string | null): value is ExploreView {
 }
 
 function modelMatchesAudience(entry: ExploreEntry, audience: HeroAudienceFilter): boolean {
-  if (audience === "developers" || audience === "researchers") return true;
-  if (audience === "founders") return entry.modelSource === "openrouter" || /text-generation|multimodal|reasoning|chat/i.test(`${entry.category} ${(entry.tags ?? []).join(" ")}`);
+  const searchable = `${entry.displayTitle ?? entry.title} ${entry.category} ${entry.description} ${(entry.tags ?? []).join(" ")}`;
+  if (audience === "developers") {
+    return /\b(code|coding|programming|developer|software|agent|tool calling|function calling|structured output|sdk)\b/i.test(searchable);
+  }
+  if (audience === "researchers") {
+    return /\b(research|reasoning|benchmark|scientific|embedding|retrieval|math|long context|knowledge)\b/i.test(searchable);
+  }
+  if (audience === "founders") return entry.modelSource === "openrouter" || /text-generation|multimodal|reasoning|chat/i.test(searchable);
   if (audience === "creators" || audience === "designers") {
-    return /\b(image|video|audio|speech|3d|text-to-image|text-to-video|text-to-speech|multimodal|vision)\b/i.test(
-      `${entry.category} ${entry.description} ${(entry.tags ?? []).join(" ")}`,
-    );
+    return /\b(image|video|audio|speech|3d|text-to-image|text-to-video|text-to-speech|multimodal|vision)\b/i.test(searchable);
   }
   if (audience === "hackers") {
-    return /\b(security|guard|shield|safety|red-team)\b/i.test(
-      `${entry.title} ${entry.description} ${(entry.tags ?? []).join(" ")}`,
-    );
+    return /\b(security|guard|shield|safety|red-team)\b/i.test(searchable);
   }
   return false;
 }
@@ -121,17 +123,13 @@ function entryMatchesAudience(entry: ExploreEntry, audience: HeroAudienceFilter)
 function matchesModelInterests(entry: ExploreEntry, interests: RadarInterestId[]): boolean {
   if (interests.length === 0) return true;
   const searchable = [
-    entry.title,
+    entry.displayTitle ?? entry.title,
     entry.description,
     entry.category,
     entry.modelSource === "huggingface" ? "hugging face model llm" : "openrouter model llm",
     ...(entry.tags ?? []),
-  ]
-    .join(" ")
-    .toLowerCase();
-  return RADAR_INTERESTS
-    .filter((interest) => interests.includes(interest.id))
-    .some((interest) => interest.keywords.some((keyword) => searchable.includes(keyword)));
+  ].join(" ");
+  return getMatchingInterestLabels(searchable, interests).length > 0;
 }
 
 export function ExplorePageView({
@@ -286,13 +284,15 @@ export function ExplorePageView({
   const newEntries = useMemo(() => {
     const newItemUrls = new Set(profile.newItems.map((item) => item.url));
     const newToolUrls = new Set(profile.newTools.map((tool) => tool.url));
+    const newModelUrls = new Set(profile.newModels.map((model) => model.url));
     return allEntries.filter((entry) =>
       Boolean(
         (entry.radarItem && newItemUrls.has(entry.radarItem.url)) ||
-        (entry.tool && newToolUrls.has(entry.tool.url)),
+        (entry.tool && newToolUrls.has(entry.tool.url)) ||
+        (entry.kinds.includes("models") && newModelUrls.has(entry.sourceHref)),
       ),
     );
-  }, [allEntries, profile.newItems, profile.newTools]);
+  }, [allEntries, profile.newItems, profile.newTools, profile.newModels]);
   const viewEntries = view === "for-you"
     ? forYouEntries
     : view === "new"
@@ -468,14 +468,19 @@ export function ExplorePageView({
 
         {view === "for-you" && (
           <p className={styles.viewNote}>
-            Matches topic keywords against project descriptions, categories, and tags. Choose topics to personalize the list; this is not a quality rating.
+            {profile.preferencesSet ? "Your topics" : "Suggested starter topics"}: {" "}
+            {RADAR_INTERESTS
+              .filter((interest) => effectiveInterests.includes(interest.id))
+              .map((interest) => interest.label)
+              .join(" · ") || "No topics selected"}
+            . Matching uses catalogue descriptions, categories, tags and model capabilities. It does not learn from clicks or rate product quality.
           </p>
         )}
 
         {view === "new" && (
           <div className={styles.newItemsNote}>
-            <span>New items were added after this browser first saved a catalog baseline. They stay here until reviewed.</span>
-            {(profile.newItems.length > 0 || profile.newTools.length > 0) && (
+            <span>New apps, repositories and models added after this browser saved its first catalogue baseline appear here until reviewed.</span>
+            {(profile.newItems.length > 0 || profile.newTools.length > 0 || profile.newModels.length > 0) && (
               <button type="button" onClick={() => markNewItemsReviewed()}>
                 Mark all reviewed <Check size={14} aria-hidden="true" />
               </button>
@@ -685,6 +690,29 @@ export function ExplorePageView({
                       accent: true,
                     });
                   }
+                  if (view === "for-you") {
+                    const matchedTopics = getMatchingInterestLabels([
+                      entry.displayTitle ?? entry.title,
+                      entry.description,
+                      entry.category,
+                      ...(entry.tags ?? []),
+                      ...(entry.tool?.categories ?? []),
+                      ...(entry.tool?.signals?.topics ?? []),
+                      entry.radarItem?.readme_summary,
+                      entry.radarItem?.agent_type,
+                      ...(entry.radarItem?.agent_types ?? []),
+                      entry.radarItem?.security_type,
+                      ...(entry.radarItem?.security_types ?? []),
+                      entry.radarItem?.language,
+                      entry.radarItem?.license,
+                      ...(entry.radarItem?.topics ?? []),
+                      ...(entry.radarItem?.tags ?? []),
+                    ].filter((value): value is string => Boolean(value)).join(" "), effectiveInterests);
+                    matchedTopics.slice(0, 2).forEach((topic) => {
+                      tags.push({ label: `Matches ${topic}`, accent: true });
+                    });
+                  }
+                  const displayTitle = entry.displayTitle ?? entry.title;
 
                   const tiles: CatalogRowTile[] = [];
                   if (typeof entry.stars === "number") {
@@ -724,7 +752,7 @@ export function ExplorePageView({
                       label: "Open",
                       href: entry.sourceHref,
                       external: true,
-                      ariaLabel: `Open ${entry.title}`,
+                      ariaLabel: `Open ${displayTitle}`,
                     });
                   }
 
@@ -735,7 +763,7 @@ export function ExplorePageView({
                       label: "Code",
                       href: entry.repoSourceHref,
                       external: true,
-                      ariaLabel: `View source code for ${entry.title}`,
+                      ariaLabel: `View source code for ${displayTitle}`,
                       title: "View source repository",
                     });
                   }
@@ -750,8 +778,8 @@ export function ExplorePageView({
                       disabled: compareUrls.length >= MAX_COMPARE_ITEMS && !isCompared,
                       onClick: () => toggleCompared(entry.radarItem!),
                       ariaLabel: isCompared
-                        ? `Remove ${entry.title} from comparison`
-                        : `Compare ${entry.title}`,
+                        ? `Remove ${displayTitle} from comparison`
+                        : `Compare ${displayTitle}`,
                       ariaPressed: isCompared,
                       title: isCompared ? "Remove from comparison" : "Add to comparison",
                     });
@@ -760,7 +788,7 @@ export function ExplorePageView({
                   const icon = entry.kinds.includes("apps") && (entry.tool?.icon_url || !entry.kinds.includes("repos")) ? (
                     <ProjectIdentityIcon
                       size={48}
-                      name={entry.title}
+                      name={displayTitle}
                       url={entry.sourceHref}
                       iconUrl={entry.tool?.icon_url}
                       kind="app"
@@ -768,7 +796,7 @@ export function ExplorePageView({
                   ) : entry.kinds.includes("repos") ? (
                     <ProjectIdentityIcon
                       size={48}
-                      name={entry.title}
+                      name={displayTitle}
                       url={entry.repoSourceHref ?? entry.sourceHref}
                       kind="repository"
                       category={entry.radarItem?.category ?? entry.category}
@@ -780,7 +808,7 @@ export function ExplorePageView({
                   ) : entry.kinds.includes("models") ? (
                     <ProjectIdentityIcon
                       size={48}
-                      name={entry.title}
+                      name={displayTitle}
                       kind="generic"
                       category={entry.modelSource === "huggingface" ? "Hugging Face model" : entry.category}
                       sourceTypes={entry.modelSource === "huggingface" ? ["huggingface"] : undefined}
@@ -788,7 +816,7 @@ export function ExplorePageView({
                   ) : (
                     <ProjectIdentityIcon
                       size={48}
-                      name={entry.title}
+                      name={displayTitle}
                       kind="generic"
                       category={entry.category}
                     />
@@ -802,7 +830,7 @@ export function ExplorePageView({
                       <WatchlistBookmarkButton
                         variant="tile"
                         className={catalogRowStyles.tileButton}
-                        itemName={entry.title}
+                        itemName={displayTitle}
                         isSaved={mergedSaved}
                         isReady={isReady}
                         onToggle={() => {
@@ -820,7 +848,7 @@ export function ExplorePageView({
                     <WatchlistBookmarkButton
                       variant="tile"
                       className={catalogRowStyles.tileButton}
-                      itemName={entry.title}
+                      itemName={displayTitle}
                       itemType="app"
                       isSaved={profile.savedTools.some((saved) => saved.url === entry.tool?.url)}
                       isReady={isReady}
@@ -830,7 +858,7 @@ export function ExplorePageView({
                     <WatchlistBookmarkButton
                       variant="tile"
                       className={catalogRowStyles.tileButton}
-                      itemName={entry.title}
+                      itemName={displayTitle}
                       itemType="repository"
                       isSaved={profile.savedItems.some((saved) => saved.url === entry.radarItem?.url)}
                       isReady={isReady}
@@ -840,7 +868,7 @@ export function ExplorePageView({
                     <WatchlistBookmarkButton
                       variant="tile"
                       className={catalogRowStyles.tileButton}
-                      itemName={entry.title}
+                      itemName={displayTitle}
                       itemType="model"
                       isSaved={profile.savedModels.some((saved) => saved.url === catalogModelsByUrl.get(entry.sourceHref)?.url)}
                       isReady={isReady}
@@ -855,7 +883,7 @@ export function ExplorePageView({
                       label: "Open",
                       href: entry.sourceHref,
                       external: true,
-                      ariaLabel: `Open ${entry.title} externally`,
+                      ariaLabel: `Open ${displayTitle} externally`,
                     });
                   }
 
@@ -863,7 +891,7 @@ export function ExplorePageView({
                     <CatalogRow
                       key={entry.id}
                       icon={icon}
-                      title={entry.title}
+                      title={displayTitle}
                       href={`/tools/${entry.slug}`}
                       headingLevel={2}
                       description={entry.description}
