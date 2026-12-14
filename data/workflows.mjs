@@ -388,7 +388,7 @@ export const CURATED_WORKFLOWS = [
     steps: [
       {
         stepNumber: 1,
-        title: "Trigger workflow on GitHub or RSS event in n8n",
+        title: "Trigger workflow on GitHub or RSS event in Dagu",
         action: "Schedule or trigger jobs that watch repository releases and documentation changes, then pass the results to downstream steps.",
         recommendedToolTitle: "Dagu",
         recommendedToolSlug: "dagu",
