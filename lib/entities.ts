@@ -171,7 +171,9 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
     ...(entity.tool?.source_urls ?? []),
   ]);
 
-  let costTier: CostTier = "unknown";
+  // Keep source-derived pricing tiers (for example OpenRouter API rates) unless
+  // a curated verified enrichment record provides a stronger pricing classification.
+  let costTier: CostTier = entity.costTier;
   if (enrichment) {
     costTier = enrichment.pricingTier;
   } else if (entity.radarItem?.license && VERIFIED_FOSS_LICENSE_RE.test(entity.radarItem.license)) {
