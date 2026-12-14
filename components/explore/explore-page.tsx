@@ -696,7 +696,18 @@ export function ExplorePageView({
                       entry.description,
                       entry.category,
                       ...(entry.tags ?? []),
-                    ].join(" "), effectiveInterests);
+                      ...(entry.tool?.categories ?? []),
+                      ...(entry.tool?.signals?.topics ?? []),
+                      entry.radarItem?.readme_summary,
+                      entry.radarItem?.agent_type,
+                      ...(entry.radarItem?.agent_types ?? []),
+                      entry.radarItem?.security_type,
+                      ...(entry.radarItem?.security_types ?? []),
+                      entry.radarItem?.language,
+                      entry.radarItem?.license,
+                      ...(entry.radarItem?.topics ?? []),
+                      ...(entry.radarItem?.tags ?? []),
+                    ].filter((value): value is string => Boolean(value)).join(" "), effectiveInterests);
                     matchedTopics.slice(0, 2).forEach((topic) => {
                       tags.push({ label: `Matches ${topic}`, accent: true });
                     });
