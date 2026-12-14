@@ -54,8 +54,8 @@ test("buildRssFeedXml serializes newest-first RSS 2.0 items, sanitizes HTML, esc
   assert.ok(xml.includes("Fast MCP router for coding agents &amp; tools."));
   assert.ok(xml.includes("Legacy &lt;tool&gt; &amp; benchmark."));
   assert.ok(xml.includes("Interactive demo &amp; test."));
-  assert.equal(xml.includes("<strong>"), false);
-  assert.equal(xml.includes("</p"), false);
+  assert.equal(xml.includes("&lt;strong&gt;"), false);
+  assert.equal(xml.includes("&lt;/p"), false);
   assert.ok(xml.includes("https://github.com/emerging/mcp-router"));
 
   const demoIdx = xml.indexOf("demo/space");
