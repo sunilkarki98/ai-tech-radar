@@ -19,7 +19,6 @@ import {
   Sparkles,
   Star,
   Upload,
-  Workflow,
   X,
 } from "lucide-react";
 import { ProjectComparison } from "@/components/compare/project-comparison";
@@ -29,7 +28,6 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
-import type { CuratedWorkflow } from "@/data/workflows";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import {
   buildCatalogEntities,
@@ -48,7 +46,6 @@ import type {
   SavedDiscoveredTool,
   SavedModel,
   SavedRadarItem,
-  SavedWorkflowEntry,
   ToolDiscoveryReport,
   ToolkitStatus,
   ToolkitStatusFilter,
@@ -120,20 +117,7 @@ type UnifiedToolkitEntry =
       sourceHref: string;
       model: SavedModel;
     }
-  | {
-      kind: "workflows";
-      key: string;
-      slug: string;
-      title: string;
-      description: string;
-      category: string;
-      status: ToolkitStatus;
-      purpose?: string;
-      integrationLocation?: string;
-      addedAt: string;
-      workflow: CuratedWorkflow;
-      saved: SavedWorkflowEntry;
-    };
+;
 
 export function ToolkitWorkspace({
   radarReport,
@@ -183,11 +167,9 @@ export function ToolkitWorkspace({
     toggleSaved,
     toggleSavedTool,
     toggleSavedModel,
-    toggleSavedWorkflow,
     updateSavedItemDetails,
     updateSavedToolDetails,
     updateModelDetails,
-    updateWorkflowDetails,
     createCollection,
     deleteCollection,
     toggleCollectionMembership,
@@ -288,7 +270,7 @@ export function ToolkitWorkspace({
       apps: allSavedEntries.filter((entry) => entry.kind === "apps").length,
       repositories: allSavedEntries.filter((entry) => entry.kind === "repositories").length,
       models: allSavedEntries.filter((entry) => entry.kind === "models").length,
-      workflows: allSavedEntries.filter((entry) => entry.kind === "workflows").length,
+      workflows: 0,
     }),
     [allSavedEntries],
   );
@@ -561,7 +543,7 @@ export function ToolkitWorkspace({
     if (entry.kind === "apps") updateSavedToolDetails(entry.tool.url, details);
     else if (entry.kind === "repositories") updateSavedItemDetails(entry.item.url, details);
     else if (entry.kind === "models") updateModelDetails(entry.model.url, details);
-    else updateWorkflowDetails(entry.workflow.slug, details);
+    else updateModelDetails(entry.model.url, details);
     setStatusMessage(`Saved toolkit notes for "${entry.title}".`);
   }
 
@@ -969,15 +951,9 @@ export function ToolkitWorkspace({
 
               <ul className={catalogRowStyles.list}>
                 {filteredEntries.map((entry) => {
-                  const catalogMatch =
-                    entry.kind !== "workflows"
-                      ? entityByUrl.get(normalizeWatchlistUrl(entry.sourceHref))
-                      : undefined;
+                  const catalogMatch = entityByUrl.get(normalizeWatchlistUrl(entry.sourceHref));
                   const resolvedSlug = catalogMatch?.slug ?? entry.slug;
-                  const internalHref =
-                    entry.kind === "workflows"
-                      ? `/workflows/${entry.slug}`
-                      : `/tools/${resolvedSlug}`;
+                  const internalHref = `/tools/${resolvedSlug}`;
 
                   const assignedCollections = profile.collectionMemberships[entry.key] ?? [];
                   const isExpanded = expandedKeys.includes(entry.key);
@@ -989,10 +965,7 @@ export function ToolkitWorkspace({
                           ? "App"
                           : entry.kind === "repositories"
                             ? "Repository"
-                            : entry.kind === "models"
-                              ? "Model"
-                              : "Workflow",
-                      accent: entry.kind === "workflows",
+                            : "Model",
                     },
                     { label: entry.category },
                     ...(dateLabel ? [{ label: `Saved ${dateLabel}` }] : []),
@@ -1068,20 +1041,10 @@ export function ToolkitWorkspace({
                       external: true,
                       ariaLabel: `Open ${entry.title} externally`,
                     });
-                  } else {
-                    tiles.push({
-                      key: "steps",
-                      icon: <Workflow size={14} aria-hidden="true" />,
-                      label: `${entry.workflow.steps.length} steps`,
-                      href: `/workflows/${entry.workflow.slug}`,
-                      ariaLabel: `Open ${entry.title} workflow guide`,
-                    });
                   }
 
                   const icon =
-                    entry.kind === "workflows" ? (
-                      <ProjectIdentityIcon size={48} name={entry.title} kind="generic" category="Workflow" />
-                    ) : entry.kind === "apps" ? (
+                    entry.kind === "apps" ? (
                       <ProjectIdentityIcon
                         size={48}
                         name={entry.title}
@@ -1125,8 +1088,7 @@ export function ToolkitWorkspace({
                       onToggle={() => {
                         if (entry.kind === "apps") toggleSavedTool(entry.tool);
                         else if (entry.kind === "repositories") toggleSaved(entry.item);
-                        else if (entry.kind === "models") toggleSavedModel(entry.model);
-                        else toggleSavedWorkflow(entry.workflow.slug);
+                        else toggleSavedModel(entry.model);
                       }}
                     />
                   );
