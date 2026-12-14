@@ -72,12 +72,16 @@ function stripHtmlMarkup(value: string): string {
 }
 
 function itemPublishedAt(item: RadarItem): string | null {
-  return item.latest_release_published_at ??
-    item.pushed_at ??
-    item.published_at ??
-    item.updated ??
-    item.created ??
-    null;
+  const candidates = [
+    item.published_at,
+    item.pushed_at,
+    item.latest_release_published_at,
+    item.updated,
+    item.created,
+  ];
+  return candidates.find(
+    (value): value is string => Boolean(value) && Number.isFinite(Date.parse(value)),
+  ) ?? null;
 }
 
 function itemPublishedTimestamp(item: RadarItem): number {
