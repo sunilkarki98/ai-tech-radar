@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { AudienceFilter } from "@/types/radar";
 
-export type ActiveSitePage = "explore" | "news" | "watchlist";
+export type ActiveSitePage = "explore" | "workflows" | "news" | "watchlist";
 
 type SiteHeaderProps = {
   variant?: "marketing" | "dashboard";
