@@ -43,10 +43,10 @@ export const CURATED_WORKFLOWS = [
       {
         stepNumber: 3,
         title: "Create clean title cards & video cover graphic",
-        action: "Generate legible text-first posters and thumbnail visuals sized for widescreen or vertical video.",
-        recommendedToolTitle: "Ming Image Design Studio",
-        recommendedToolSlug: "ming-image-design-studio",
-        freeAlternativeNote: "Free public Hugging Face Space (shared queue limits apply).",
+        action: "Generate a visual background or illustration for a title card; add the exact headline and typography in your editor so the text stays readable.",
+        recommendedToolTitle: "Qwen-Image 2.1 Uncensored Omni",
+        recommendedToolSlug: "qwen-image-2-1-uncensored-omni",
+        freeAlternativeNote: "Public Hugging Face Space; queue times and availability can vary.",
         paidAlternativeNote: "Dedicated design subscriptions or paid image endpoints.",
       },
       {
@@ -98,9 +98,9 @@ export const CURATED_WORKFLOWS = [
         stepNumber: 2,
         title: "Connect terminal coding or doc workflows locally",
         action: "Point an open CLI coding agent at your local OpenAI-compatible endpoint for offline/private repo work.",
-        recommendedToolTitle: "qwen code",
-        recommendedToolSlug: "qwen-code",
-        freeAlternativeNote: "Open-source CLI agent configurable to local OpenAI-compatible servers.",
+        recommendedToolTitle: "codewhale-hq/Codewhale",
+        recommendedToolSlug: "codewhale-hq--codewhale",
+        freeAlternativeNote: "Open-source Rust coding agent supporting local models and OpenAI-compatible endpoints.",
       },
       {
         stepNumber: 3,
@@ -146,12 +146,12 @@ export const CURATED_WORKFLOWS = [
       },
       {
         stepNumber: 2,
-        title: "Orchestrate schedules, diffs, and delivery with n8n",
-        action: "Trigger Firecrawl on a cron schedule, summarize deltas via your chosen LLM, and post digests.",
-        recommendedToolTitle: "n8n",
-        recommendedToolSlug: "n8n",
-        freeAlternativeNote: "Self-hostable n8n Community edition via Docker.",
-        paidAlternativeNote: "n8n Cloud managed hosting if you prefer zero server ops.",
+        title: "Orchestrate schedules, diffs, and delivery with Dagu",
+        action: "Schedule crawler runs, compare snapshots, and trigger the report-delivery steps from a single workflow.",
+        recommendedToolTitle: "Dagu",
+        recommendedToolSlug: "dagu",
+        freeAlternativeNote: "Open-source, self-hostable workflow engine with cron scheduling and a built-in web UI.",
+        paidAlternativeNote: "A managed workflow-orchestration service if you prefer not to host jobs yourself.",
         examplePrompt:
           "Compare yesterday's Markdown snapshot with today's. Ignore styling edits; list only pricing changes, new features, or deprecations in 3 concise bullets.",
       },
@@ -164,10 +164,10 @@ export const CURATED_WORKFLOWS = [
         freeAlternativeNote: "Open-source prompt templates.",
       },
     ],
-    dependencies: ["Docker host for self-hosting or API keys for hosted tiers", "An LLM API or local endpoint"],
+    dependencies: ["A self-hosted Dagu instance and a crawler runtime or hosted crawl API", "An LLM API or local endpoint for synthesis"],
     limitations: [
       "Sites protected by strict anti-bot CAPTCHAs or private logins cannot be automated.",
-      "Check Firecrawl AGPL-3.0 and n8n Fair-Code terms before commercial SaaS redistribution.",
+      "Review Firecrawl AGPL-3.0 obligations before redistributing modified or integrated deployments, and verify permissions for the source data you collect.",
     ],
   },
   {
@@ -192,9 +192,9 @@ export const CURATED_WORKFLOWS = [
       {
         stepNumber: 1,
         title: "Index code, docs, and infra via Codebase Memory MCP",
-        action: "Run the local MCP server so coding agents query callers, handlers, and definitions directly.",
-        recommendedToolTitle: "Codebase Memory",
-        recommendedToolSlug: "codebase-memory",
+        action: "Index source code, documentation, configuration, and infrastructure into a local knowledge graph that coding agents can query through MCP.",
+        recommendedToolTitle: "DeusData/codebase-memory-mcp",
+        recommendedToolSlug: "deusdata--codebase-memory-mcp",
         freeAlternativeNote: "MIT-licensed open-source local MCP & CLI.",
       },
       {
@@ -209,8 +209,8 @@ export const CURATED_WORKFLOWS = [
         stepNumber: 3,
         title: "Execute multi-file tasks with an open terminal agent",
         action: "Connect the MCP server to an open CLI coding agent and run repository edits & verification tests.",
-        recommendedToolTitle: "qwen code",
-        recommendedToolSlug: "qwen-code",
+        recommendedToolTitle: "codewhale-hq/Codewhale",
+        recommendedToolSlug: "codewhale-hq--codewhale",
         freeAlternativeNote: "Open-source CLI coding agent.",
         examplePrompt:
           "Trace inbound callers of the checkout handler using the codebase graph first, summarize invariants, then implement validation with unit tests.",
@@ -254,8 +254,8 @@ export const CURATED_WORKFLOWS = [
         stepNumber: 2,
         title: "Create bespoke hero graphics or product visuals",
         action: "Generate text-crisp product visuals or diagrams to replace generic stock placeholders.",
-        recommendedToolTitle: "Ming Image Design Studio",
-        recommendedToolSlug: "ming-image-design-studio",
+        recommendedToolTitle: "Qwen-Image 2.1 Uncensored Omni",
+        recommendedToolSlug: "qwen-image-2-1-uncensored-omni",
         freeAlternativeNote: "Free public Hugging Face design Space.",
       },
       {
@@ -274,16 +274,16 @@ export const CURATED_WORKFLOWS = [
   },
   {
     slug: "academic-paper-synthesis-zotero",
-    title: "Synthesize PDF research papers in Zotero with zero vendor lock-in",
+    title: "Build a searchable knowledge base for PDF research papers",
     summary:
-      "Turn dense paper collections inside Zotero into structured literature reviews and actionable notes using your choice of local or cloud models.",
+      "Turn research PDFs and supporting documents into a searchable knowledge base, then produce structured literature notes and comparisons with cited source passages.",
     taskId: "research-docs",
     costProfile: "Open-source / BYO model",
     estimatedCostNote: "Plugin is free & open source; pair with local models for $0 or BYO API key.",
     estimatedTime: "20–40 minutes for a 10-paper batch",
-    intendedOutcome: "Cited synthesis notes attached to Zotero collections.",
+    intendedOutcome: "A searchable research-paper knowledge workspace with cited synthesis notes.",
     inputs: [
-      "PDF papers organized in Zotero",
+      "Research PDFs exported from Zotero or another reference manager",
       "Specific research questions or comparison criteria",
     ],
     expectedOutputs: [
@@ -293,11 +293,11 @@ export const CURATED_WORKFLOWS = [
     steps: [
       {
         stepNumber: 1,
-        title: "Batch-read PDFs & ask structured questions inside Zotero",
-        action: "Use papersgpt inside Zotero to extract methodology, datasets, and limitations from saved PDFs.",
-        recommendedToolTitle: "papersgpt for zotero",
-        recommendedToolSlug: "papersgpt-for-zotero",
-        freeAlternativeNote: "Free Zotero plugin; works with local Ollama/LM Studio models or your own API key.",
+        title: "Import research PDFs into a document knowledge base",
+        action: "Import selected papers into WeKnora so their content can be searched and queried with source citations.",
+        recommendedToolTitle: "Tencent/WeKnora",
+        recommendedToolSlug: "tencent--weknora",
+        freeAlternativeNote: "Open-source document-understanding and retrieval framework; self-hosting and model configuration are required.",
         examplePrompt:
           "For each selected paper, extract: (1) Problem statement, (2) Dataset & hardware setup, (3) Measured failure modes, citing exact page numbers.",
       },
@@ -310,7 +310,7 @@ export const CURATED_WORKFLOWS = [
         freeAlternativeNote: "Apache-2.0 open source.",
       },
     ],
-    dependencies: ["Zotero desktop installed", "Local model runtime or BYO API key"],
+    dependencies: ["A self-hosted WeKnora deployment", "Configured language and embedding models"],
     limitations: [
       "LLM summaries can miss nuanced statistical tables — verify critical claims against original PDFs.",
     ],
@@ -348,10 +348,10 @@ export const CURATED_WORKFLOWS = [
       {
         stepNumber: 2,
         title: "Generate promotional graphics & ad visuals",
-        action: "Produce campaign visuals and clean typography overlays in Ming Image Design Studio.",
-        recommendedToolTitle: "Ming Image Design Studio",
-        recommendedToolSlug: "ming-image-design-studio",
-        freeAlternativeNote: "Free public Hugging Face Space.",
+        action: "Generate promotional visual concepts; add the final campaign copy and precise typography in your design editor.",
+        recommendedToolTitle: "Qwen-Image 2.1 Uncensored Omni",
+        recommendedToolSlug: "qwen-image-2-1-uncensored-omni",
+        freeAlternativeNote: "Public Hugging Face Space; availability can vary.",
       },
       {
         stepNumber: 3,
@@ -388,10 +388,10 @@ export const CURATED_WORKFLOWS = [
     steps: [
       {
         stepNumber: 1,
-        title: "Trigger workflow on GitHub or RSS event in n8n",
-        action: "Watch repository releases or docs webhooks using n8n workflow triggers.",
-        recommendedToolTitle: "n8n",
-        recommendedToolSlug: "n8n",
+        title: "Trigger workflow on GitHub or RSS event in Dagu",
+        action: "Schedule or trigger jobs that watch repository releases and documentation changes, then pass the results to downstream steps.",
+        recommendedToolTitle: "Dagu",
+        recommendedToolSlug: "dagu",
         freeAlternativeNote: "Self-hostable Community edition.",
       },
       {

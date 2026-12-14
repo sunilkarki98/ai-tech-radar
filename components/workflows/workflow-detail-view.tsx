@@ -101,12 +101,18 @@ export function WorkflowDetailView({
                   <div className={styles.stepHeader}>
                     <span className={styles.stepNumber}>Step {step.stepNumber}</span>
                     <div className={styles.badgeRow}>
-                      <Link
-                        href={`/tools/${step.recommendedToolSlug}`}
-                        className={styles.toolChipLink}
-                      >
-                        {step.recommendedToolTitle}
-                      </Link>
+                      {linkedEntity ? (
+                        <Link
+                          href={`/tools/${step.recommendedToolSlug}`}
+                          className={styles.toolChipLink}
+                        >
+                          {step.recommendedToolTitle}
+                        </Link>
+                      ) : (
+                        <span className={styles.toolChipLink} aria-disabled="true">
+                          {step.recommendedToolTitle} · listing unavailable
+                        </span>
+                      )}
                       {linkedEntity && (
                         <a
                           href={linkedEntity.sourceHref}
