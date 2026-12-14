@@ -520,7 +520,7 @@ export interface ToolkitCollection {
 export type ToolkitEntry = SavedRadarItem | SavedDiscoveredTool | SavedModel;
 
 /** Type filter for My Toolkit views. */
-export type ToolkitTypeFilter = "all" | "apps" | "repositories" | "models" | "workflows";
+export type ToolkitTypeFilter = "all" | "apps" | "repositories" | "models";
 
 /** Status filter for My Toolkit views. */
 export type ToolkitStatusFilter = "all" | ToolkitStatus;
