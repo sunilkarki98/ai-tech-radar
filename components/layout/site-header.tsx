@@ -38,7 +38,7 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
           href="/news"
           aria-current={isNews ? "page" : undefined}
         >
-          News
+          News &amp; Events
         </Link>
         <Link
           className={`header-text-link ${isWatchlist ? "is-active" : ""}`}
