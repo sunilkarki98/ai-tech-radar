@@ -63,7 +63,7 @@ test("CURATED_WORKFLOWS all reference real catalog entities in local reports", (
         `Workflow "${wf.slug}" step ${step.stepNumber} ("${step.recommendedToolTitle}") points to missing catalog slug "${step.recommendedToolSlug}". Update the curated workflow to a current catalog entry.`,
       );
       assert.ok(
-        typeof entity.sourceHref === "string" && /^https?:\\/\\//i.test(entity.sourceHref),
+        typeof entity.sourceHref === "string" && (entity.sourceHref.startsWith("https://") || entity.sourceHref.startsWith("http://")),
         `Workflow "${wf.slug}" step ${step.stepNumber} ("${step.recommendedToolTitle}") has no valid catalog source URL.`,
       );
     }
