@@ -97,11 +97,23 @@ export function resolveEffectiveInterests(options: {
   return ROLE_DEFAULT_INTERESTS[options.audience] ?? [];
 }
 
+export function getMatchingInterestLabels(
+  searchable: string,
+  interests: RadarInterestId[],
+): string[] {
+  if (interests.length === 0) return [];
+  const normalized = searchable.toLowerCase();
+  return RADAR_INTERESTS
+    .filter((interest) =>
+      interests.includes(interest.id) &&
+      interest.keywords.some((keyword) => normalized.includes(keyword)),
+    )
+    .map((interest) => interest.label);
+}
+
 function matchesSearchableText(searchable: string, interests: RadarInterestId[]): boolean {
   if (interests.length === 0) return true;
-  return RADAR_INTERESTS
-    .filter((interest) => interests.includes(interest.id))
-    .some((interest) => interest.keywords.some((keyword) => searchable.includes(keyword)));
+  return getMatchingInterestLabels(searchable, interests).length > 0;
 }
 
 export function matchesRadarInterests(item: RadarItem, interests: RadarInterestId[]): boolean {
