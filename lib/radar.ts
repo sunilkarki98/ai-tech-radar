@@ -1,5 +1,6 @@
 import type { RadarReport, RadarTrendsReport } from "@/types/radar";
 import { fetchReportWithFallback } from "./fetch-report.ts";
+import { selectOpenRouterModelMetadata } from "./openrouter-models.ts";
 
 const REPORT_URL =
   process.env.RADAR_REPORT_URL ??
@@ -73,6 +74,45 @@ export async function getTrendsReport(): Promise<RadarTrendsReport | null> {
  * discovery and trend reports from GitHub Raw, with bundled report fallbacks
  * so the public workspace remains usable during a temporary network failure.
  */
+async function enrichOpenRouterModelMetadata(
+  trends: RadarTrendsReport | null,
+): Promise<RadarTrendsReport | null> {
+  const openRouter = trends?.openrouter_trends;
+  if (!trends || !openRouter) return trends;
+
+  const modelIds = Object.values(openRouter.models)
+    .flatMap((period) => period?.rows ?? [])
+    .map((row) => row.id)
+    .filter(Boolean);
+  if (modelIds.length === 0) return trends;
+
+  try {
+    const response = await fetch("https://openrouter.ai/api/v1/models", {
+      next: { revalidate: 60 * 60 },
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!response.ok) {
+      throw new Error(`OpenRouter model catalogue returned HTTP ${response.status}.`);
+    }
+
+    const payload: unknown = await response.json();
+    const modelMetadata = selectOpenRouterModelMetadata(payload, modelIds);
+    if (modelMetadata.length === 0) return trends;
+
+    return {
+      ...trends,
+      openrouter_trends: {
+        ...openRouter,
+        model_metadata: modelMetadata,
+        model_metadata_fetched_at: new Date().toISOString(),
+      },
+    };
+  } catch {
+    // Discovery should remain usable when the optional metadata endpoint is unavailable.
+    return trends;
+  }
+}
+
 export async function getRadarReport(): Promise<RadarReport | null> {
   const [report, trends] = await Promise.all([
     loadRadarReport(),
@@ -80,7 +120,7 @@ export async function getRadarReport(): Promise<RadarReport | null> {
   ]);
 
   if (!report) return null;
-  return { ...report, trends };
+  return { ...report, trends: await enrichOpenRouterModelMetadata(trends) };
 }
 
 /**
