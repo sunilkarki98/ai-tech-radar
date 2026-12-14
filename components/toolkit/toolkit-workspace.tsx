@@ -542,12 +542,12 @@ export function ToolkitWorkspace({
   function saveEntryDetails(entry: UnifiedToolkitEntry, details: ToolkitEntryDetails) {
     if (entry.kind === "apps") updateSavedToolDetails(entry.tool.url, details);
     else if (entry.kind === "repositories") updateSavedItemDetails(entry.item.url, details);
-    else if (entry.kind === "models") updateModelDetails(entry.model.url, details);
     else updateModelDetails(entry.model.url, details);
     setStatusMessage(`Saved toolkit notes for "${entry.title}".`);
   }
 
   const hasSavedAnything = allSavedEntries.length > 0;
+  const hasBackupData = hasSavedAnything || profile.savedWorkflows.length > 0;
   const visibleUpdates = profile.savedProjectUpdates;
 
   return (
@@ -583,7 +583,7 @@ export function ToolkitWorkspace({
               <button
                 type="button"
                 className={styles.utilityButton}
-                disabled={!isReady || !hasSavedAnything}
+                disabled={!isReady || !hasBackupData}
                 onClick={handleExportBackup}
               >
                 <Download size={14} aria-hidden="true" />
