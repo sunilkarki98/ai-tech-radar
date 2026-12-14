@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Mail, MessageSquare, Radio, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, CalendarDays, Mail, MessageSquare, Radio, Search } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { formatDisplayDate, formatShortDate } from "@/lib/format";
 import type { NewsCategory, NewsReport } from "@/types/radar";
@@ -65,9 +65,9 @@ export function NewsPageView({
       <div className="news-main">
         <header className="news-hero">
           <div className="news-hero-copy">
-            <h1>AI &amp; Tech Briefing</h1>
+            <h1>News &amp; Events</h1>
             <p>
-              Updates from AI labs, engineering blogs, tech press, and Hacker News, linked to original sources.
+              A current briefing of AI and technology news, alongside upcoming events worth knowing about.
             </p>
           </div>
           <p className="news-edition-meta">
@@ -78,10 +78,11 @@ export function NewsPageView({
           </p>
         </header>
 
+        <div className="news-columns">
         <section className="news-feed-section" aria-labelledby="news-feed-heading">
           <div className="news-feed-heading">
             <div>
-              <h2 id="news-feed-heading">Latest stories</h2>
+              <h2 id="news-feed-heading">Latest news</h2>
               <p aria-live="polite">
                 Showing {Math.min(visibleArticles.length, filteredArticles.length)} of {filteredArticles.length} stories
               </p>
@@ -223,6 +224,27 @@ export function NewsPageView({
             </div>
           )}
         </section>
+
+          <aside className="events-column" aria-labelledby="events-heading">
+            <div className="events-column-heading">
+              <div>
+                <h2 id="events-heading">Upcoming events</h2>
+                <p>Conferences, launches, meetups, and community sessions.</p>
+              </div>
+            </div>
+            <div className="events-empty-state">
+              <CalendarDays size={22} aria-hidden="true" />
+              <h3>Verified event listings are on the way</h3>
+              <p>
+                We are preparing a dedicated events feed. Only listings with a confirmed date,
+                organizer, and original event page will appear here.
+              </p>
+            </div>
+            <p className="events-source-note">
+              No placeholder events. Every listing will link back to its organizer.
+            </p>
+          </aside>
+        </div>
 
         <footer className="dashboard-footer">
           <span>AI Tech Radar — AI News &amp; Engineering Desk</span>
