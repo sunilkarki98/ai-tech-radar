@@ -8,9 +8,9 @@ import { getToolsReport } from "@/lib/tool-discovery";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Watchlist & My Toolkit",
+  title: "Watchlist",
   description:
-    "Organize saved AI tools, open-source repositories, AI models, and step-by-step workflows with status notes and custom collections.",
+    "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
   alternates: { canonical: "/watchlist" },
   robots: { index: false, follow: false },
 };
@@ -25,8 +25,8 @@ export default async function WatchlistPage() {
     <Suspense
       fallback={
         <WorkspaceLoading
-          title="Watchlist & My Toolkit"
-          status="Loading your saved tools, models, and workflows…"
+          title="Watchlist"
+          status="Loading your saved apps, repositories, and models…"
           activePage="watchlist"
         />
       }
