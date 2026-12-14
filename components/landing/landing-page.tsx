@@ -51,7 +51,7 @@ export function LandingPage({
           <div className="hero-masthead-headline-row">
             <h1>Discover AI tools, open-source repos, and models.</h1>
             <p className="hero-masthead-sub">
-              Browse the live directory, save tools to your Watchlist by purpose, and get recommendations tailored to your goals.
+              Explore tools by task and audience, then save useful discoveries to your personal toolkit.
             </p>
           </div>
         </header>
