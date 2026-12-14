@@ -18,6 +18,7 @@ export const metadata: Metadata = {
       "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
     url: "/watchlist",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Watchlist — AI Tech Radar" }],
   },
   twitter: {
     card: "summary_large_image",
