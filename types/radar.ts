@@ -148,6 +148,33 @@ export interface OpenRouterPeriodData {
   rows: OpenRouterUsageRow[];
 }
 
+export interface OpenRouterModelMetadata {
+  id: string;
+  canonical_slug?: string | null;
+  name?: string | null;
+  description?: string | null;
+  context_length?: number | null;
+  architecture?: {
+    modality?: string | null;
+    input_modalities?: string[];
+    output_modalities?: string[];
+    tokenizer?: string | null;
+  } | null;
+  pricing?: {
+    prompt?: string | null;
+    completion?: string | null;
+    input_cache_read?: string | null;
+  } | null;
+  top_provider?: {
+    context_length?: number | null;
+    max_completion_tokens?: number | null;
+    is_moderated?: boolean | null;
+  } | null;
+  supported_parameters?: string[];
+  is_open_weight?: boolean;
+  hugging_face_id?: string | null;
+}
+
 export interface OpenRouterTrendsReport {
   schema_version: number;
   generated_at: string;
@@ -158,6 +185,9 @@ export interface OpenRouterTrendsReport {
   models: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>>;
   app_attribution: string | null;
   model_attribution: string | null;
+  /** Public catalogue metadata for models present in the usage rankings. */
+  model_metadata?: OpenRouterModelMetadata[];
+  model_metadata_fetched_at?: string | null;
 }
 
 export interface RadarTrendsReport {
