@@ -786,10 +786,12 @@ export function usePersonalRadar(
   }, [items, tools, models]);
 
   const saveInterests = useCallback((interests: RadarInterestId[]) => {
+    const uniqueInterests = [...new Set(interests)];
     updateProfile((profile) => ({
       ...profile,
-      preferencesSet: true,
-      interests: [...new Set(interests)],
+      // An empty selection means "use audience defaults", not an empty feed.
+      preferencesSet: uniqueInterests.length > 0,
+      interests: uniqueInterests,
     }));
   }, []);
 
