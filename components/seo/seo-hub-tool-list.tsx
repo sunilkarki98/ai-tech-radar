@@ -1,3 +1,4 @@
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistToggleButton } from "@/components/tools/watchlist-toggle-button";
 import type { DiscoveredTool, ToolDiscoverySourceType } from "@/types/radar";
@@ -38,7 +39,9 @@ export function SeoHubToolList({
               const sourceUrl = tool.discovery_sources.find((source) => source.type === sourceType)?.url;
               return sourceUrl ? (
                 <a className={styles.sourceLink} href={sourceUrl} target="_blank" rel="noreferrer">
-                  {SOURCE_ACTION_LABELS[sourceType]} ↗
+                  {isGithubUrl(sourceUrl) ? <GithubIcon size={12} /> : null}{" "}
+                  {SOURCE_ACTION_LABELS[sourceType]}
+                  {isGithubUrl(sourceUrl) ? null : " ↗"}
                 </a>
               ) : null;
             })()}

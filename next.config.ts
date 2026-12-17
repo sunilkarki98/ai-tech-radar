@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 const scriptSrc = [
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com",
   ...(isDevelopment ? ["'unsafe-eval'"] : []),
 ].join(" ");
 
@@ -26,12 +26,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/trending",
-        destination: "/explore?view=trending",
-        permanent: true,
+        source: "/explore",
+        has: [{ type: "query", key: "view", value: "trending" }],
+        destination: "/trending",
+        permanent: false,
       },
       {
         source: "/tools/discovered/:slug",
+        destination: "/explore",
+        permanent: true,
+      },
+      {
+        source: "/workflows",
+        destination: "/explore",
+        permanent: true,
+      },
+      {
+        source: "/workflows/:slug",
         destination: "/explore",
         permanent: true,
       },
@@ -60,7 +71,7 @@ const nextConfig: NextConfig = {
               "form-action 'self'",
               scriptSrc,
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: https://github.com",
+              "img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://openrouter.ai",
               "font-src 'self'",
               "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
               "worker-src 'self'",

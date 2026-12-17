@@ -213,6 +213,151 @@ export function extractReadmeSummary(markdown: string, limit = 280): string | nu
   return null;
 }
 
+function stripYamlFrontmatter(markdown: string): { body: string; frontmatter: string } {
+  const normalized = markdown.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const match = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(normalized);
+  if (!match) return { body: normalized, frontmatter: "" };
+  return {
+    body: normalized.slice(match[0].length),
+    frontmatter: match[1],
+  };
+}
+
+function frontmatterProse(frontmatter: string): string | null {
+  const match = /^(?:short_)?description:\s*(.+)$/im.exec(frontmatter);
+  if (!match) return null;
+  const value = match[1].trim().replace(/^['"]|['"]$/g, "");
+  return value.length >= 30 ? value : null;
+}
+
+function markdownProseToText(value: string): string {
+  return value
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<https?:\/\/[^>]*>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/https?:\/\/[^\s"'<>]+/gi, " ")
+    .replace(/(\*\*|__)([^*_]+)\1/g, "$2")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/[*~]+/g, " ")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const HF_METADATA_LINE_RE = /^(?:model\s+(?:name|type|size|version)|paper(?:\s+url)?|arxiv|repository|repo(?:sitory)?\s+url|project\s+page|github|code|license|authors?|organization|links?|blog|demo|website|hugging\s*face|base\s+model)\s*[:：]/i;
+const HF_NON_DESCRIPTIVE_HEADING_RE = /^(?:citation|cite|acknowledg|license|installation|install|usage|quick\s*start|requirements|setup|training|evaluation|benchmark|limitations?|ethic|safety|contact|changelog|release(?:s| notes)?|references?|appendix|troubleshoot)\b/i;
+const HF_BOILERPLATE_RE = /^(?:for more details|more details|for more information|for details|please refer|refer to|see (?:our|the) (?:docs|documentation|github)|check out|update\b|note:|test the whole generation|coming soon|welcome to|table of contents|quick links|navigation)\b/i;
+
+/**
+ * Extract a concise model-card summary from a Hugging Face README. Unlike
+ * repository READMEs, model cards start with YAML frontmatter and often open
+ * with badge blocks, metadata tables, and bold label lines before prose.
+ */
+export function extractHuggingFaceModelDescription(markdown: string, limit = 360): string | null {
+  if (!markdown || !markdown.trim()) return null;
+  const { body, frontmatter } = stripYamlFrontmatter(markdown);
+  const frontmatterSummary = frontmatterProse(frontmatter);
+  if (frontmatterSummary) {
+    return compactProjectSummary(clean(frontmatterSummary, 900), limit);
+  }
+
+  const withoutFences = body.replace(/^([ \t]*)(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\2[^\n]*(?:\n|$)/gm, "\n");
+  const paragraphs: Array<{ text: string; heading: string }> = [];
+  let heading = "";
+  let current: string[] = [];
+  let inHtmlComment = false;
+
+  const flush = () => {
+    if (current.length > 0) {
+      paragraphs.push({ text: current.join(" "), heading });
+      current = [];
+    }
+  };
+
+  for (const rawLine of withoutFences.split("\n")) {
+    let line = rawLine.trim();
+    if (inHtmlComment) {
+      if (line.includes("-->")) {
+        line = line.slice(line.indexOf("-->") + 3).trim();
+        inHtmlComment = false;
+      } else {
+        continue;
+      }
+    }
+    while (line.includes("<!--")) {
+      const start = line.indexOf("<!--");
+      const end = line.indexOf("-->", start + 4);
+      if (end === -1) {
+        line = line.slice(0, start).trim();
+        inHtmlComment = true;
+        break;
+      }
+      line = `${line.slice(0, start)} ${line.slice(end + 3)}`.trim();
+    }
+    if (!line) {
+      flush();
+      continue;
+    }
+    const headingMatch = /^#{1,6}\s+(.+?)\s*#*$/.exec(line);
+    if (headingMatch) {
+      flush();
+      heading = markdownProseToText(headingMatch[1]).toLowerCase();
+      continue;
+    }
+    if (/^\|.*\|$/.test(line) || /^\$\$/.test(line) || /^[-*_]{3,}$/.test(line)) {
+      flush();
+      continue;
+    }
+    if (/^[-*+]\s+/.test(line) || /^\d+\.\s+/.test(line) || /^>/.test(line)) {
+      flush();
+      continue;
+    }
+    const labelLine = markdownProseToText(line);
+    if (!labelLine) continue;
+    if (HF_METADATA_LINE_RE.test(labelLine.replace(/^[*_\s]+/, ""))) {
+      flush();
+      continue;
+    }
+    if (/^\[!\[|^!\[/.test(line)) {
+      flush();
+      continue;
+    }
+    const linkCount = (line.match(/\]\([^)]*\)/g) ?? []).length;
+    if (linkCount >= 3 && !/[.!?。！？]/.test(labelLine)) {
+      flush();
+      continue;
+    }
+    current.push(line);
+  }
+  flush();
+
+  let fallback: string | null = null;
+  for (const paragraph of paragraphs) {
+    if (paragraph.heading && HF_NON_DESCRIPTIVE_HEADING_RE.test(paragraph.heading)) continue;
+    let candidate = clean(markdownProseToText(paragraph.text), 900);
+    if (!candidate || candidate.length < 32) continue;
+    if (HF_BOILERPLATE_RE.test(candidate)) continue;
+    if (candidate.split(/\s+/).length < 5) continue;
+    if (!/[.!?。！？:;]/.test(candidate)) continue;
+    candidate = candidate.replace(/^[-*+•]\s*/, "").trim();
+    if (!candidate) continue;
+    if (/^[a-z]/.test(candidate)) {
+      fallback ??= `${candidate[0].toUpperCase()}${candidate.slice(1)}`;
+      continue;
+    }
+    if (/[:;]$/.test(candidate)) {
+      candidate = `${candidate.replace(/[:;]+$/, "")}.`;
+    }
+    const summary = compactProjectSummary(candidate, limit);
+    if (summary) return summary;
+    fallback ??= candidate;
+  }
+  return fallback ? compactProjectSummary(fallback, limit) : null;
+}
+
 function normalizeDuplicateText(value: unknown): string {
   return String(value ?? "")
     .toLowerCase()

@@ -43,7 +43,7 @@ const roleRules: { label: string; pattern: RegExp }[] = [
   },
   {
     label: "Penetration testing automation",
-    pattern: /\b(ai pentester|penetration testing framework|automated penetration|pentest framework|offensive security)\b/i,
+    pattern: /\b(ai pentester|penetration testing frameworks?|automated penetration|pentest framework|offensive security|red[- ]team)\b/i,
   },
   {
     label: "Wireless security assessment",
@@ -67,9 +67,12 @@ export function getSecurityToolRole(item: RadarItem): string | null {
     item.description,
     item.readme_summary,
     ...(item.topics ?? []),
+    item.security_type,
+    ...(item.security_types ?? []),
   ]
     .filter(Boolean)
-    .join(" ");
+    .join(" ")
+    .replace(/[-_/]+/g, " ");
 
   return roleRules.find((rule) => rule.pattern.test(searchable))?.label ?? null;
 }

@@ -250,6 +250,7 @@ export async function huggingfaceSpaceCandidates(
         likes?: unknown;
         description?: string;
         tags?: unknown;
+        author?: string;
         cardData?: { title?: string; short_description?: string };
       }>>(url);
       if (!Array.isArray(data)) {
@@ -291,12 +292,16 @@ export async function huggingfaceSpaceCandidates(
       seen.add(ident);
       const pageUrl = `https://huggingface.co/spaces/${ident}`;
       const spaceShortName = ident.split("/").pop() ?? ident;
+      const author = typeof space.author === "string" && space.author.trim()
+        ? clean(space.author, 100)
+        : clean(ident.split("/")[0], 100);
       candidates.push({
         name: clean(card.title || spaceShortName, 120),
         description,
         url: pageUrl,
         source_url: pageUrl,
         source_type: "huggingface",
+        ...(author ? { author } : {}),
         published_at: modifiedIso,
         signals: {
           likes,
@@ -664,6 +669,9 @@ export function mergeCandidates(candidates: CandidateRecord[]): CandidateRecord[
     if (candidate.homepage_needs_verification) {
       current.homepage_needs_verification = true;
     }
+    if (candidate.author && !current.author) {
+      current.author = candidate.author;
+    }
     if (candidate.repository_name) {
       current.repository_names = [
         ...new Set([...(current.repository_names ?? []), candidate.repository_name]),
@@ -860,6 +868,7 @@ export async function discoverTools(
         name: clean(name, 120),
         description: clean(description, 500),
         url: finalUrl,
+        ...(candidate.author ? { author: clean(candidate.author, 100) } : {}),
         categories: [toolCategory(`${name} ${description} ${topicText}`)],
         published_at: publishedDates.length > 0 ? publishedDates[publishedDates.length - 1] : null,
         repository_created_at: createdDates.length > 0 ? createdDates[createdDates.length - 1] : null,
@@ -898,6 +907,7 @@ export async function discoverTools(
         }
       }
       existing.source_urls = [...new Set([...(existing.source_urls ?? []), ...(item.source_urls ?? [])])].sort();
+      existing.author ??= item.author;
       existing.icon_hints ??= item.icon_hints;
     }
 

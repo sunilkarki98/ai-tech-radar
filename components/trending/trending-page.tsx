@@ -5,11 +5,14 @@ import Link from "next/link";
 import { Activity, ArrowBigUp, ArrowDownToLine, ArrowUpRight, Flame, Heart, Star, TrendingUp } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
+import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
+import { OpenRouterIcon } from "@/components/ui/openrouter-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
+import { formatContextWindow, formatModelPricing, isFreeModelPricing } from "@/lib/model-pricing";
 import { buildTrendSparklinePoints, canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
 import type {
   AppTrendRecord,
@@ -53,9 +56,10 @@ interface TrendingEntry {
   externalUrl: string;
   external: boolean;
   sourceLabel: string;
+  iconUrl?: string;
   metric: TrendMetric;
   change: TrendChange;
-  series: number[];
+  series: { date: string; value: number }[];
   showDelta: boolean;
   watchlistItem?: RadarItem;
   watchlistTool?: DiscoveredTool;
@@ -68,7 +72,6 @@ interface LeaderboardData {
   hasWindowData: boolean;
   freshWindowCount: number;
   available: boolean;
-  relativeRanking?: boolean;
 }
 
 interface OpenRouterLeaderboardData {
@@ -315,17 +318,18 @@ function formatDailyRate(change: TrendChange): string {
     .format(change.delta / change.elapsedDays);
 }
 
-function extractSeries(observations: unknown, metric: TrendMetric): number[] {
+function extractSeries(observations: unknown, metric: TrendMetric): { date: string; value: number }[] {
   if (!Array.isArray(observations)) return [];
-  const values: number[] = [];
+  const values: { date: string; value: number }[] = [];
   for (const obs of observations) {
     if (!isRecord(obs)) continue;
     const raw = obs[metric];
-    if (typeof raw === "number" && Number.isFinite(raw) && raw >= 0) {
-      values.push(raw);
+    const date = obs.date;
+    if (isIsoDate(date) && typeof raw === "number" && Number.isFinite(raw) && raw >= 0) {
+      values.push({ date, value: raw });
     }
   }
-  return values;
+  return values.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function buildProjectLeaderboard(radarReport: RadarReport | null, period: TrendPeriod): LeaderboardData {
@@ -423,6 +427,7 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
       externalUrl: demo.url,
       external: true,
       sourceLabel: "Open app",
+      ...(tool?.icon_url || demo.icon_url ? { iconUrl: tool?.icon_url ?? demo.icon_url } : {}),
       metric: "likes" as const,
       change,
       series: extractSeries(demo.observations, "likes"),
@@ -439,7 +444,6 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
     hasWindowData: candidates.length > 0,
     freshWindowCount: freshCandidates.length,
     available: Array.isArray(demoTrends?.demos),
-    relativeRanking: true,
   };
 }
 
@@ -479,6 +483,7 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
       externalUrl: app.url,
       external: true,
       sourceLabel: "Open app",
+      ...(tool?.icon_url || app.icon_url ? { iconUrl: tool?.icon_url ?? app.icon_url } : {}),
       metric: app.metric,
       change,
       series: extractSeries(app.observations, app.metric),
@@ -495,7 +500,6 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
     hasWindowData: candidates.length > 0,
     freshWindowCount: freshCandidates.length,
     available: true,
-    relativeRanking: true,
   };
 }
 
@@ -537,6 +541,9 @@ function buildModelLeaderboard(
       externalUrl: model.url,
       external: true,
       sourceLabel: "Open on Hugging Face",
+      ...(model.icon_url || modelsByUrl.get(normalizeUrl(model.url))?.icon_url
+        ? { iconUrl: model.icon_url ?? modelsByUrl.get(normalizeUrl(model.url))?.icon_url }
+        : {}),
       metric: "downloads" as const,
       change,
       series: extractSeries(model.observations, "downloads"),
@@ -575,7 +582,6 @@ function emptyMessage(data: LeaderboardData, period: TrendPeriod, label: string,
 
 function LeaderboardSection({
   title,
-  metricLabel,
   emptyLabel,
   data,
   period,
@@ -589,7 +595,6 @@ function LeaderboardSection({
   toggleSavedModel,
 }: {
   title: string;
-  metricLabel: string;
   emptyLabel: string;
   data: LeaderboardData;
   period: TrendPeriod;
@@ -607,13 +612,6 @@ function LeaderboardSection({
       <header className={styles.sectionHeader}>
         <div>
           <h2>{title}</h2>
-          <p>{data.relativeRanking
-            ? period === "day"
-              ? "Ranked by relative daily growth in each app’s source signal"
-              : "Ranked by average daily relative growth in each app’s source signal"
-            : period === "day"
-              ? `Ranked by ${metricLabel} gained`
-              : `Ranked by average ${metricLabel} gained per day`}</p>
         </div>
         {data.entries.length > 0 && <span className={styles.resultCount}>Top {data.entries.length}</span>}
       </header>
@@ -628,24 +626,54 @@ function LeaderboardSection({
                 : entry.metric === "points"
                   ? <ArrowBigUp size={14} fill="currentColor" aria-hidden="true" />
                   : <ArrowDownToLine size={14} aria-hidden="true" />;
-            const points = buildTrendSparklinePoints(entry.series);
+            const sparklineWidth = 96;
+            const sparklineHeight = 32;
+            const points = buildTrendSparklinePoints(
+              entry.series.map((point) => point.value),
+              sparklineWidth,
+              sparklineHeight,
+            );
+            const latestCoordinates = points?.split(" ").slice(-1)[0]?.split(",") ?? [];
+            const firstPoint = entry.series[0];
+            const latestPoint = entry.series[entry.series.length - 1];
+            const sparklineTooltipId = `trend-sparkline-${entry.key.replace(/[^a-z0-9_-]/gi, "-")}`;
+            const metricLabel = entry.metric[0].toUpperCase() + entry.metric.slice(1);
+            const sparklineDetails = firstPoint && latestPoint
+              ? `${metricLabel}: ${formatCompactCount(firstPoint.value) ?? firstPoint.value} (${formatShortDate(firstPoint.date) ?? firstPoint.date}) → ${formatCompactCount(latestPoint.value) ?? latestPoint.value} (${formatShortDate(latestPoint.date) ?? latestPoint.date}). ${entry.series.length} snapshots; line is scaled to this product’s range.`
+              : "Historical metric trend.";
             const sparklineNode = points ? (
-              <svg
-                className={styles.sparkline}
-                width="84"
-                height="24"
-                viewBox="0 0 84 24"
-                aria-hidden="true"
-              >
-                <polyline
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  points={points}
-                />
-              </svg>
+              <span className={styles.sparklineControl}>
+                <svg
+                  className={styles.sparkline}
+                  width={sparklineWidth}
+                  height={sparklineHeight}
+                  viewBox={`0 0 ${sparklineWidth} ${sparklineHeight}`}
+                  role="img"
+                  aria-label={`${entry.title} ${entry.metric} trend`}
+                  aria-describedby={sparklineTooltipId}
+                  tabIndex={0}
+                >
+                  <polyline
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    points={points}
+                  />
+                  <circle
+                    cx={latestCoordinates[0]}
+                    cy={latestCoordinates[1]}
+                    r="3"
+                    fill="currentColor"
+                    stroke="var(--surface)"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+                <span id={sparklineTooltipId} className={styles.sparklineTooltip} role="tooltip">
+                  {sparklineDetails}
+                </span>
+              </span>
             ) : undefined;
 
             const tags: CatalogRowTag[] = [
@@ -675,8 +703,12 @@ function LeaderboardSection({
               },
               {
                 key: "source",
-                icon: <ArrowUpRight size={14} aria-hidden="true" />,
-                label: entry.kind === "Repository" ? "GitHub" : "Open",
+                icon: <SourceLinkIcon url={entry.externalUrl} />,
+                label: hasBrandSourceIcon(entry.externalUrl)
+                  ? ""
+                  : entry.kind === "Repository"
+                    ? "GitHub"
+                    : "Open",
                 href: entry.externalUrl,
                 external: true,
                 ariaLabel: `${entry.sourceLabel} for ${entry.title}`,
@@ -726,7 +758,7 @@ function LeaderboardSection({
                     size={48}
                     name={entry.title}
                     url={entry.externalUrl}
-                    iconUrl={entry.watchlistTool?.icon_url}
+                    iconUrl={entry.iconUrl ?? entry.watchlistTool?.icon_url ?? entry.watchlistModel?.icon_url}
                     kind={entry.kind === "Repository" ? "repository" : entry.kind === "App" ? "app" : "generic"}
                     category={entry.category}
                   />
@@ -794,9 +826,6 @@ function OpenRouterSection({
       <header className={styles.sectionHeader}>
         <div>
           <h2>{title}</h2>
-          <p>{isApps
-            ? "OpenRouter’s app trending ranking, with routed token and request totals."
-            : "Ranked by token growth among models present in both OpenRouter periods."}</p>
         </div>
         {data.rows.length > 0 && <span className={styles.resultCount}>Top {data.rows.length}</span>}
       </header>
@@ -804,10 +833,13 @@ function OpenRouterSection({
       {data.rows.length > 0 ? (
         <ol className={catalogRowStyles.list}>
           {data.rows.map((row) => {
+            const appUrls = isApps
+              ? [row.url, row.website_url, row.app_url].filter((url): url is string => Boolean(url))
+              : [];
             const tool = isApps
               ? tools.find((candidate) =>
                   [candidate.url, ...(candidate.source_urls ?? [])].some(
-                    (url) => normalizeUrl(url) === normalizeUrl(row.url),
+                    (url) => appUrls.some((appUrl) => normalizeUrl(url) === normalizeUrl(appUrl)),
                   ),
                 )
               : undefined;
@@ -821,17 +853,23 @@ function OpenRouterSection({
               ? formatUsageDateRange(periodData.start_date, periodData.end_date)
               : null;
             const modelDelta = row.delta_tokens ? formatUsageCount(row.delta_tokens) : null;
+            const contextLabel = !isApps ? formatContextWindow(row.context_length) : null;
+            const pricingLabel = !isApps ? formatModelPricing(row.pricing) : null;
 
             const tags: CatalogRowTag[] = [
               { label: isApps ? "App" : "AI model" },
               { label: "OpenRouter" },
             ];
             if (isApps) {
+              const categoryLabel = row.categories?.[0]?.replace(/-/g, " ");
+              if (categoryLabel) tags.push({ label: categoryLabel });
               if (currentRange) tags.push({ label: currentRange });
               if (row.total_requests !== undefined) {
                 tags.push({ label: `${formatCompactCount(row.total_requests)} requests` });
               }
             } else {
+              if (contextLabel) tags.push({ label: `${contextLabel} context` });
+              if (pricingLabel) tags.push({ label: pricingLabel, accent: isFreeModelPricing(row.pricing) });
               tags.push({ label: `${formatUsageCount(row.total_tokens)} tokens` });
               if (comparisonRange && currentRange) {
                 tags.push({ label: `${comparisonRange} → ${currentRange}` });
@@ -857,8 +895,12 @@ function OpenRouterSection({
               },
               {
                 key: "or-open",
-                icon: <ArrowUpRight size={14} aria-hidden="true" />,
-                label: isApps ? "Apps" : "Open",
+                icon: isApps ? (
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                ) : (
+                  <OpenRouterIcon size={14} />
+                ),
+                label: isApps ? "Apps" : "",
                 href: isApps ? directoryUrl : row.url,
                 external: true,
                 ariaLabel: isApps ? "OpenRouter Apps directory" : `Open ${row.name}`,
@@ -875,7 +917,7 @@ function OpenRouterSection({
                     size={48}
                     name={row.name}
                     url={row.url}
-                    iconUrl={tool?.icon_url}
+                    iconUrl={isApps ? tool?.icon_url : savedModel?.icon_url}
                     kind={isApps ? "app" : "generic"}
                     category={isApps ? "OpenRouter app" : "OpenRouter model"}
                   />
@@ -883,7 +925,9 @@ function OpenRouterSection({
                 title={row.name}
                 href={row.url}
                 external
-                description={isApps ? "Application traffic routed through OpenRouter." : "API model usage routed through OpenRouter."}
+                description={isApps
+                  ? (row.description || tool?.description || "No public app description is available yet.")
+                  : (row.description || "API model usage routed through OpenRouter.")}
                 tags={tags}
                 tiles={tiles}
                 actionSlot={tool ? (
@@ -1027,12 +1071,11 @@ export function TrendingWorkspaceSection({
   );
   const selectedCategory = CATEGORIES.find((entry) => entry.id === category)!;
   const section = category === "apps"
-    ? { title: "Apps", metricLabel: "app activity", emptyLabel: "apps" }
+    ? { title: "Apps", emptyLabel: "apps" }
     : category === "repos"
-      ? { title: "Repositories", metricLabel: "GitHub stars", emptyLabel: "repositories" }
-      : { title: "AI models", metricLabel: "Hugging Face model downloads", emptyLabel: "models" };
+      ? { title: "Repositories", emptyLabel: "repositories" }
+      : { title: "AI models", emptyLabel: "models" };
   const trends = radarReport?.trends;
-  const openRouterReport = trends?.openrouter_trends;
   const isOpenRouterView = source === "openrouter" && category !== "repos";
   const selectedOpenRouterData = category === "apps" ? openRouterApps : category === "models" ? openRouterModels : null;
   const latestDataDate = isOpenRouterView
@@ -1105,15 +1148,15 @@ export function TrendingWorkspaceSection({
           <p className={styles.periodNote}>
             {source === "openrouter" && category !== "repos"
               ? category === "apps"
-                ? "OpenRouter’s separate ranking of app traffic routed through its platform."
+                ? "OpenRouter’s separate view of app traffic routed through its platform."
                 : "Model token growth compares complete periods and only includes models found in both."
               : category === "apps"
-                ? "Only apps with observed likes, points, or stars are ranked; totals show the latest snapshot."
+                ? "Only apps with observed likes, points, or stars are included; totals show the latest snapshot."
                 : period === "day"
                   ? "Compared with the latest collection and its previous calendar day."
                   : period === "week"
-                    ? "Ranked by average daily growth across windows of at least 7 days."
-                    : "Ranked by average daily growth across windows of at least 30 days."}
+                    ? "Average daily growth across windows of at least 7 days."
+                    : "Average daily growth across windows of at least 30 days."}
           </p>
           <p className={styles.coverageNote}>{periodCoverage}</p>
         </div>
@@ -1149,7 +1192,6 @@ export function TrendingWorkspaceSection({
         ) : (
           <LeaderboardSection
             title={section.title}
-            metricLabel={section.metricLabel}
             emptyLabel={section.emptyLabel}
             data={resolvedSelected}
             period={period}
@@ -1216,17 +1258,20 @@ export function TrendingPageView({
     window.history.replaceState(null, "", `/trending?${params.toString()}`);
   }, [category, period, source]);
 
-  const formattedDataDate = formatDisplayDate(radarReport?.trends?.coverage?.end_date ?? null);
+  const trendsEndDate = radarReport?.trends?.model_trends?.end_date ??
+    radarReport?.trends?.app_trends?.end_date ??
+    radarReport?.trends?.coverage?.end_date ??
+    null;
+  const formattedDataDate = formatDisplayDate(trendsEndDate);
 
   return (
     <main className={`dashboard-shell ${styles.shell}`} id="main-content">
-      <SiteHeader variant="dashboard" activePage="explore" />
+      <SiteHeader variant="dashboard" activePage="trending" />
       <div className={styles.main}>
         <header className={styles.header}>
           <div>
-            <span className={styles.eyebrow}><TrendingUp size={15} aria-hidden="true" /> Top trends</span>
-            <h1>What’s gaining momentum?</h1>
-            <p>Apps, repositories, and Hugging Face models ranked by recent growth.</p>
+            <span className={styles.eyebrow}><TrendingUp size={14} aria-hidden="true" /> Momentum desk</span>
+            <h1>What’s moving now.</h1>
           </div>
           {formattedDataDate && <span className={styles.updated}>Data through {formattedDataDate}</span>}
         </header>

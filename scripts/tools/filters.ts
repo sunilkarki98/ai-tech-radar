@@ -29,6 +29,7 @@ export interface CandidateRecord {
   signals?: DiscoverySignals;
   homepage_needs_verification?: boolean;
   repository_name?: string | null;
+  author?: string | null;
   source_urls?: string[];
   discovery_sources?: DiscoverySourceRecord[];
   source_types?: string[];

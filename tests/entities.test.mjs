@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildCatalogEntities, findCatalogEntityBySlug } from "../lib/entities.ts";
+import { buildCatalogEntities, catalogEntityToSavedModel, findCatalogEntityBySlug } from "../lib/entities.ts";
 
 test("buildCatalogEntities merges app+repo overlaps via repo url and homepage, excludes papers, and assigns unique slugs", () => {
   const entities = buildCatalogEntities({
@@ -121,4 +121,84 @@ test("buildCatalogEntities merges app+repo overlaps via repo url and homepage, e
   const unenrichedApp = entities.find((e) => e.title === "Cursor");
   assert.equal(unenrichedApp?.costTier, "unknown");
   assert.equal(unenrichedApp?.enrichment, undefined);
+});
+
+test("catalogEntityToSavedModel keeps encoded OpenRouter model URLs and model ids", () => {
+  const sourceHref = "https://openrouter.ai/perplexity/pplx-decider-v1.3-20261112%3Afree";
+  const saved = catalogEntityToSavedModel({
+    id: "model:or:perplexity/pplx-decider-v1.3-20261112:free",
+    slug: "",
+    title: "Perplexity Decider",
+    description: "Free routed model.",
+    kinds: ["models"],
+    category: "OpenRouter model",
+    sourceHref,
+    updatedAt: "2026-12-09T00:00:00Z",
+    tags: ["openrouter"],
+    modelSource: "openrouter",
+  });
+
+  assert.ok(saved);
+  assert.equal(saved.url, sourceHref);
+  assert.equal(saved.modelId, "perplexity/pplx-decider-v1.3-20261112:free");
+  assert.equal(saved.id, "openrouter:perplexity/pplx-decider-v1.3-20261112:free");
+});
+
+test("CatalogEntity carries managed icons to saved models and drops unsafe paths", () => {
+  const sourceHref = "https://huggingface.co/org/model";
+  const entity = {
+    id: "model:hf:org/model",
+    slug: "model",
+    title: "Model",
+    description: "A model.",
+    kinds: ["models"],
+    category: "text generation",
+    sourceHref,
+    iconUrl: "/app-icons/abcdef1234567890abcdef12.png",
+    updatedAt: "2026-12-09T00:00:00Z",
+    tags: [],
+    modelSource: "huggingface",
+  };
+  const saved = catalogEntityToSavedModel(entity);
+  assert.equal(saved?.icon_url, "/app-icons/abcdef1234567890abcdef12.png");
+
+  const unsafe = catalogEntityToSavedModel({
+    ...entity,
+    iconUrl: "https://example.com/logo.png",
+  });
+  assert.equal(unsafe?.icon_url, undefined);
+
+  const entities = buildCatalogEntities({
+    tools: [{
+      name: "HF Space",
+      description: "Interactive demo.",
+      url: "https://huggingface.co/spaces/owner/demo",
+      categories: ["Speech & audio"],
+      icon_url: "/app-icons/1234567890abcdef12345678.webp",
+      discovery_sources: [{ type: "huggingface", url: "https://huggingface.co/spaces/owner/demo" }],
+      verification: { status: "verified", method: "public_product_page_http", verified_at: "2026-12-09T00:00:00Z" },
+    }],
+    items: [],
+    modelTrends: [{
+      ...entity,
+      icon_url: "/app-icons/abcdef1234567890abcdef12.png",
+      name: "org/model",
+      url: sourceHref,
+      pipeline_tag: "text-generation",
+      description: "A model.",
+      downloads_30d: 100,
+      likes: 5,
+      tags: [],
+      first_observed: "2026-12-01",
+      latest_observed: "2026-12-09",
+      observations: [],
+      change_7d: null,
+      change_30d: null,
+    }],
+  });
+  const app = entities.find((entry) => entry.kinds.includes("apps"));
+  assert.equal(app?.iconUrl, "/app-icons/1234567890abcdef12345678.webp");
+  const catalogModel = entities.find((entry) => entry.kinds.includes("models"));
+  assert.equal(catalogModel?.iconUrl, "/app-icons/abcdef1234567890abcdef12.png");
+  assert.equal(catalogEntityToSavedModel(catalogModel)?.icon_url, "/app-icons/abcdef1234567890abcdef12.png");
 });

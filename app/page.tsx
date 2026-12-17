@@ -1,6 +1,7 @@
 import { LandingPage, type HomeSpotlight } from "@/components/landing/landing-page";
 import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
 import { formatCompactCount, formatCompactTokens } from "@/lib/format";
+import { formatContextWindow, formatModelPricing, isFreeModelPricing } from "@/lib/model-pricing";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
 import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
@@ -131,16 +132,21 @@ export default async function HomePage() {
     const growthLabel = typeof model.growth_percent === "number"
       ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(model.growth_percent)}%`
       : null;
+    const contextLabel = formatContextWindow(model.context_length);
+    const pricingLabel = formatModelPricing(model.pricing);
     modelSpotlights.push({
       kind: "generic",
       title: model.name,
-      description: `${provider} API model routed on OpenRouter with rising token volume.`,
+      description: model.description || `${provider} API model routed on OpenRouter with rising token volume.`,
       url: model.url,
       profileSlug: matched?.slug ?? getProjectSlug(model.name),
+      iconUrl: savedModel?.icon_url ?? matched?.iconUrl,
       category: "OpenRouter model",
       tags: [
         { label: "AI model" },
         { label: "OpenRouter" },
+        ...(contextLabel ? [{ label: `${contextLabel} context` }] : []),
+        ...(pricingLabel ? [{ label: pricingLabel, accent: isFreeModelPricing(model.pricing) }] : []),
         ...(growthLabel ? [{ label: growthLabel, accent: true }] : []),
       ],
       metric: {
@@ -160,6 +166,7 @@ export default async function HomePage() {
       description: model.description || `${model.pipeline_tag ?? "Open"} model on Hugging Face.`,
       url: model.url,
       profileSlug: matched?.slug ?? getProjectSlug(model.name),
+      iconUrl: model.icon_url,
       category: "Hugging Face model",
       sourceTypes: ["huggingface"],
       tags: [

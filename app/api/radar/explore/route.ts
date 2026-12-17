@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
+import { parseExplorePagination } from "@/lib/explore-pagination";
 import { getExploreRadarData } from "@/lib/radar-slim";
 
 export const revalidate = 300;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const page = Math.max(1, Number.parseInt(searchParams.get("page") ?? "1", 10));
-  const pageSize = Math.min(100, Math.max(1, Number.parseInt(searchParams.get("pageSize") ?? "50", 10)));
+  const { page, pageSize } = parseExplorePagination(searchParams);
 
   const data = await getExploreRadarData(page, pageSize);
 

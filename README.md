@@ -17,9 +17,10 @@ The Next.js app lives at the **repository root**. Its visitor pages have distinc
 - `/explore` — searches apps, repositories, and papers, with topic views and project comparison.
 - `/trending` — compares observed growth and platform usage.
 - `/news` — browses the technology briefing.
-- `/watchlist` — saves projects locally and checks for updates.
+- `/watchlist` — My Toolkit: saves tools, repositories, and models locally with status notes, collections, and update checks.
+- `/tools/[slug]` — source-linked project intelligence profiles.
 
-There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, and individual project profile URLs under `/tools/...` redirect to `/explore`.
+There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, and `/tools/discovered/[slug]` URLs redirect to `/explore`.
 
 Explore provides:
 - One source-linked catalog of apps, repositories, and research papers
@@ -142,7 +143,7 @@ Explore has two browser-local views:
 - **For you:** match discoveries against selected topic interests.
 - **New:** keep newly discovered repositories and apps for review.
 
-Watchlist keeps a browser-local project shortlist and shows updates to saved projects. Updates compare GitHub snapshots and surface a newer published release (when release metadata is available) or a newer `pushed_at` timestamp.
+Watchlist keeps a browser-local shortlist and shows updates to saved projects, apps, and models. Repository updates compare GitHub snapshots and surface a newer published release (when release metadata is available) or a newer `pushed_at` timestamp. Hugging Face models can be checked on demand for a changed revision; OpenRouter models use report-based usage and freshness signals instead of live revision checks.
 
 Personal preferences and saved snapshots are stored in the current browser's local storage. They are not synced across devices and are not sent to a personal account. The first visit creates a baseline instead of marking the entire existing feed as new. Star-count and generic metadata changes are deliberately excluded from the project update feed to reduce noise. Release metadata is collected for the top 30 ranked GitHub repositories per run; repository activity comparisons use GitHub's push timestamp.
 

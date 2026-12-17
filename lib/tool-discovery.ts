@@ -4,6 +4,7 @@ import type {
   ToolDiscoverySource,
 } from "@/types/radar";
 import { fetchReportWithFallback } from "./fetch-report.ts";
+import { isManagedAppIconUrl } from "./app-icon-url.ts";
 
 const TOOLS_REPORT_URL =
   process.env.TOOLS_REPORT_URL ??
@@ -44,9 +45,8 @@ export function isDiscoveredTool(value: unknown): value is DiscoveredTool {
     !value.name.trim() ||
     typeof value.description !== "string" ||
     !isHttpUrl(value.url) ||
-    (value.icon_url !== undefined &&
-      (typeof value.icon_url !== "string" ||
-        !/^\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(value.icon_url))) ||
+    (value.icon_url !== undefined && !isManagedAppIconUrl(value.icon_url)) ||
+    (value.author !== undefined && (typeof value.author !== "string" || !value.author.trim())) ||
     !Array.isArray(value.categories) ||
     !value.categories.every((entry) => typeof entry === "string") ||
     !Array.isArray(value.discovery_sources) ||

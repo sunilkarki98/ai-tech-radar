@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { OpenRouterTrendsReport } from "../types/radar.ts";
+import { isManagedAppIconUrl } from "../lib/app-icon-url.ts";
 
 export const RETENTION_DAYS = 90;
 export const WINDOWS = { "7d": 7, "30d": 30 } as const;
@@ -54,6 +55,7 @@ export interface DemoTrendRecord {
   name: string;
   url: string;
   category: string;
+  icon_url?: string;
   first_observed: string;
   latest_observed: string;
   observations: DemoTrendObservation[];
@@ -92,6 +94,7 @@ export interface AppTrendRecord {
   url: string;
   category: string;
   description: string;
+  icon_url?: string;
   metric: AppTrendMetric;
   source_types: string[];
   first_observed: string;
@@ -124,6 +127,7 @@ export interface ModelTrendWindow {
 export interface ModelTrendRecord {
   name: string;
   url: string;
+  icon_url?: string;
   pipeline_tag: string | null;
   description: string | null;
   downloads_30d: number | null;
@@ -386,7 +390,7 @@ export async function buildDemoTrends(toolSnapshotsDir: string): Promise<DemoTre
 
   const byUrl = new Map<
     string,
-    { name: string; category: string; observations: Map<string, DemoTrendObservation> }
+    { name: string; category: string; iconUrl?: string; observations: Map<string, DemoTrendObservation> }
   >();
   const snapshotDates: string[] = [];
 
@@ -421,6 +425,9 @@ export async function buildDemoTrends(toolSnapshotsDir: string): Promise<DemoTre
         entry.name = name;
         entry.category = category;
       }
+      if (isManagedAppIconUrl(item.icon_url)) {
+        entry.iconUrl = item.icon_url;
+      }
 
       const previous = entry.observations.get(dateText);
       entry.observations.set(dateText, {
@@ -439,6 +446,7 @@ export async function buildDemoTrends(toolSnapshotsDir: string): Promise<DemoTre
       name: entry.name,
       url,
       category: entry.category,
+      ...(entry.iconUrl ? { icon_url: entry.iconUrl } : {}),
       first_observed: observations[0].date,
       latest_observed: observations[observations.length - 1].date,
       observations,
@@ -475,6 +483,7 @@ export async function buildAppTrends(toolSnapshotsDir: string): Promise<AppTrend
     name: string;
     category: string;
     description: string;
+    iconUrl?: string;
     metric: AppTrendMetric;
     sourceTypes: Set<string>;
     observations: Map<string, AppTrendObservation>;
@@ -532,6 +541,9 @@ export async function buildAppTrends(toolSnapshotsDir: string): Promise<AppTrend
         if (description) entry.description = description;
         entry.metric = metric;
       }
+      if (isManagedAppIconUrl(item.icon_url)) {
+        entry.iconUrl = item.icon_url;
+      }
       for (const sourceType of sourceTypes) entry.sourceTypes.add(sourceType);
 
       const previous = entry.observations.get(dateText);
@@ -554,6 +566,7 @@ export async function buildAppTrends(toolSnapshotsDir: string): Promise<AppTrend
       url,
       category: entry.category,
       description: entry.description,
+      ...(entry.iconUrl ? { icon_url: entry.iconUrl } : {}),
       metric: entry.metric,
       source_types: [...entry.sourceTypes].sort(),
       first_observed: observations[0].date,
@@ -584,6 +597,7 @@ export async function buildModelTrends(modelSnapshotsDir: string): Promise<Model
 
   const byUrl = new Map<string, {
     name: string;
+    iconUrl?: string;
     pipelineTag: string | null;
     description: string | null;
     downloads30d: number | null;
@@ -632,10 +646,13 @@ export async function buildModelTrends(modelSnapshotsDir: string): Promise<Model
       } else {
         entry.name = name;
         entry.pipelineTag = pipelineTag;
-        entry.description = description;
+        entry.description = description ?? entry.description;
         entry.downloads30d = downloads30d;
         entry.likes = likes;
         entry.tags = tags;
+      }
+      if (isManagedAppIconUrl(item.icon_url)) {
+        entry.iconUrl = item.icon_url;
       }
 
       entry.observations.set(dateText, { date: dateText, downloads });
@@ -650,6 +667,7 @@ export async function buildModelTrends(modelSnapshotsDir: string): Promise<Model
     models.push({
       name: entry.name,
       url,
+      ...(entry.iconUrl ? { icon_url: entry.iconUrl } : {}),
       pipeline_tag: entry.pipelineTag,
       description: entry.description,
       downloads_30d: entry.downloads30d,

@@ -16,8 +16,8 @@ export function WatchlistToggleButton(props: WatchlistToggleButtonProps) {
     : profile.savedTools.some((saved) => saved.url === props.tool.url);
   const itemName = props.item ? props.item.title : props.tool.name;
   const label = isSaved
-    ? `Remove ${itemName} from Watchlist`
-    : `Save ${itemName} to Watchlist`;
+    ? `Remove ${itemName} from Toolkit`
+    : `Save ${itemName} to Toolkit`;
 
   function handleToggle() {
     if (props.item) toggleSaved(props.item);

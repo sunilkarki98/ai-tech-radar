@@ -9,17 +9,19 @@ import {
   Heart,
   Info,
   Star,
-  Workflow,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { CatalogRow, catalogRowStyles, type CatalogRowTile } from "@/components/ui/catalog-row";
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
+import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
-import type { CuratedWorkflow } from "@/data/workflows";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { catalogEntityToSavedModel, formatCompactTokens, type CatalogEntity } from "@/lib/entities";
 import { formatCompactCount, formatDisplayDate } from "@/lib/format";
+import { formatContextWindow, formatModelPricingDetail, hasModelPricing, isFreeModelPricing } from "@/lib/model-pricing";
+import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
 import { TASK_DEFINITIONS } from "@/lib/taxonomy";
 import styles from "./tool-intelligence-profile.module.css";
@@ -36,13 +38,9 @@ function formatHostingModes(modes: CatalogEntity["hostingModes"]): string {
 export function ToolIntelligenceProfile({
   entity,
   alternatives,
-  workflows,
-  workflowsAreDirectMatches,
 }: {
   entity: CatalogEntity;
   alternatives: CatalogEntity[];
-  workflows: CuratedWorkflow[];
-  workflowsAreDirectMatches: boolean;
 }) {
   const {
     profile,
@@ -63,25 +61,30 @@ export function ToolIntelligenceProfile({
           ? "AI App"
           : "Open-source repository";
 
-  const isSaved = (() => {
-    const normSource = normalizeWatchlistUrl(entity.sourceHref);
-    if (entity.kinds.includes("models")) {
-      return profile.savedModels.some((model) => normalizeWatchlistUrl(model.url) === normSource);
-    }
-    if (entity.tool && entity.radarItem) {
-      return (
-        profile.savedTools.some((t) => normalizeWatchlistUrl(t.url) === normalizeWatchlistUrl(entity.tool!.url)) ||
-        profile.savedItems.some((i) => normalizeWatchlistUrl(i.url) === normalizeWatchlistUrl(entity.radarItem!.url))
-      );
-    }
-    if (entity.tool) {
-      return profile.savedTools.some((t) => normalizeWatchlistUrl(t.url) === normalizeWatchlistUrl(entity.tool!.url));
-    }
-    if (entity.radarItem) {
-      return profile.savedItems.some((i) => normalizeWatchlistUrl(i.url) === normalizeWatchlistUrl(entity.radarItem!.url));
-    }
-    return false;
-  })();
+  const normSource = normalizeWatchlistUrl(entity.sourceHref);
+  const modelSaved =
+    entity.kinds.includes("models") &&
+    profile.savedModels.some((model) => normalizeWatchlistUrl(model.url) === normSource);
+  const toolSaved = Boolean(
+    entity.tool &&
+      profile.savedTools.some(
+        (tool) => normalizeWatchlistUrl(tool.url) === normalizeWatchlistUrl(entity.tool!.url),
+      ),
+  );
+  const repoSaved = Boolean(
+    entity.radarItem &&
+      profile.savedItems.some(
+        (item) => normalizeWatchlistUrl(item.url) === normalizeWatchlistUrl(entity.radarItem!.url),
+      ),
+  );
+  const isCombinedEntity = Boolean(
+    entity.tool && entity.radarItem && entity.kinds.includes("repos"),
+  );
+  const isSaved = entity.kinds.includes("models")
+    ? modelSaved
+    : isCombinedEntity
+      ? toolSaved || repoSaved
+      : Boolean(toolSaved || repoSaved);
 
   function handleToggleSave() {
     if (entity.kinds.includes("models")) {
@@ -89,7 +92,20 @@ export function ToolIntelligenceProfile({
       if (model) toggleSavedModel(model);
       return;
     }
-    if (entity.tool) toggleSavedTool(entity.tool);
+    if (isCombinedEntity) {
+      if (toolSaved || repoSaved) {
+        if (toolSaved && entity.tool) toggleSavedTool(entity.tool);
+        if (repoSaved && entity.radarItem) toggleSaved(entity.radarItem);
+      } else {
+        if (entity.tool) toggleSavedTool(entity.tool);
+        if (entity.radarItem) toggleSaved(entity.radarItem);
+      }
+      return;
+    }
+    if (entity.tool) {
+      toggleSavedTool(entity.tool);
+      return;
+    }
     if (entity.radarItem) toggleSaved(entity.radarItem);
   }
 
@@ -98,7 +114,7 @@ export function ToolIntelligenceProfile({
       size={56}
       name={entity.title}
       url={entity.sourceHref}
-      iconUrl={entity.tool?.icon_url}
+      iconUrl={entity.iconUrl ?? entity.tool?.icon_url}
       kind="app"
     />
   ) : entity.kinds.includes("repos") ? (
@@ -117,9 +133,10 @@ export function ToolIntelligenceProfile({
     <ProjectIdentityIcon
       size={56}
       name={entity.title}
+      url={entity.sourceHref}
+      iconUrl={entity.iconUrl}
       kind="generic"
       category={entity.modelSource === "huggingface" ? "Hugging Face model" : entity.category}
-      sourceTypes={entity.modelSource === "huggingface" ? ["huggingface"] : undefined}
     />
   );
 
@@ -131,6 +148,33 @@ export function ToolIntelligenceProfile({
   if (typeof entity.points === "number") signalParts.push(`${entity.points} community points`);
 
   const updatedLabel = formatDisplayDate(entity.updatedAt);
+  const contextLabel = formatContextWindow(entity.contextLength);
+  const modelPricingAvailable = entity.modelSource === "openrouter" && hasModelPricing(entity.pricing);
+  const modelPricingFree = modelPricingAvailable && isFreeModelPricing(entity.pricing);
+  const modelPricingDetail = formatModelPricingDetail(entity.pricing);
+
+  const securityTypes = entity.radarItem?.security_types?.length
+    ? entity.radarItem.security_types
+    : entity.radarItem?.security_type
+      ? [entity.radarItem.security_type]
+      : [];
+  const securityRole = entity.radarItem ? getSecurityToolRole(entity.radarItem) : null;
+  const securityFocus = securityTypes.length > 0 ? securityTypes : securityRole ? [securityRole] : [];
+
+  const allTopics = (entity.radarItem?.topics ?? []).filter(
+    (topic): topic is string => typeof topic === "string" && topic.trim().length > 0,
+  );
+  const topicTags = allTopics.slice(0, 8);
+  const hiddenTopicCount = allTopics.length - topicTags.length;
+
+  const homepageRaw = entity.radarItem?.homepage?.trim() ?? "";
+  const homepageHref = /^https?:\/\//i.test(homepageRaw) ? homepageRaw : null;
+  const normalizeForCompare = (value?: string | null) => (value ?? "").trim().toLowerCase().replace(/\/+$/, "");
+  const showHomepage = Boolean(
+    homepageHref &&
+      normalizeForCompare(homepageHref) !== normalizeForCompare(entity.sourceHref) &&
+      normalizeForCompare(homepageHref) !== normalizeForCompare(entity.repoSourceHref),
+  );
 
   return (
     <div className={`dashboard-shell ${styles.shell}`}>
@@ -163,6 +207,9 @@ export function ToolIntelligenceProfile({
                 )}
                 <span className={styles.kindTag}>{kindLabel}</span>
                 <span className={styles.kindTag}>· {entity.costLabel}</span>
+                {contextLabel && (
+                  <span className={styles.kindTag}>· {contextLabel} context</span>
+                )}
               </div>
               <h1>{entity.title}</h1>
               <p className={styles.summary}>{entity.description}</p>
@@ -175,7 +222,12 @@ export function ToolIntelligenceProfile({
                 target="_blank"
                 rel="noreferrer"
               >
-                Open source <ArrowUpRight size={15} aria-hidden="true" />
+                Open source{" "}
+                {isGithubUrl(entity.sourceHref) ? (
+                  <GithubIcon size={18} />
+                ) : (
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                )}
               </a>
               {entity.repoSourceHref && entity.repoSourceHref !== entity.sourceHref && (
                 <a
@@ -184,12 +236,27 @@ export function ToolIntelligenceProfile({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Code2 size={15} aria-hidden="true" /> Repository
+                  {isGithubUrl(entity.repoSourceHref) ? (
+                    <GithubIcon size={15} />
+                  ) : (
+                    <Code2 size={15} aria-hidden="true" />
+                  )}{" "}
+                  Repository
+                </a>
+              )}
+              {showHomepage && homepageHref && (
+                <a
+                  className={styles.secondaryLink}
+                  href={homepageHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Homepage <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
               <WatchlistBookmarkButton
                 itemName={entity.title}
-                visibleLabel={isSaved ? "Saved in Watchlist" : "Save to Watchlist"}
+                visibleLabel={isSaved ? "Saved in Toolkit" : "Save to Toolkit"}
                 isSaved={isSaved}
                 isReady={isReady}
                 onToggle={handleToggleSave}
@@ -226,6 +293,19 @@ export function ToolIntelligenceProfile({
                 </dd>
               </div>
 
+              {securityFocus.length > 0 && (
+                <div className={styles.factRow}>
+                  <dt>Security focus</dt>
+                  <dd className={styles.chipList}>
+                    {securityFocus.map((focus) => (
+                      <span key={focus} className={styles.capabilityTag}>
+                        {focus}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
+
               {entity.capabilities.length > 0 && (
                 <div className={styles.factRow}>
                   <dt>Capabilities</dt>
@@ -235,6 +315,22 @@ export function ToolIntelligenceProfile({
                         {cap}
                       </span>
                     ))}
+                  </dd>
+                </div>
+              )}
+
+              {topicTags.length > 0 && (
+                <div className={styles.factRow}>
+                  <dt>Topics</dt>
+                  <dd className={styles.chipList}>
+                    {topicTags.map((topic) => (
+                      <span key={topic} className={styles.capabilityTag}>
+                        {topic}
+                      </span>
+                    ))}
+                    {hiddenTopicCount > 0 && (
+                      <span className={styles.topicMore}>+{hiddenTopicCount} more</span>
+                    )}
                   </dd>
                 </div>
               )}
@@ -280,27 +376,56 @@ export function ToolIntelligenceProfile({
               <div className={styles.factRow}>
                 <dt>Pricing & free-tier status</dt>
                 <dd>
-                  <strong>{entity.costLabel}</strong>
-                  {entity.enrichment ? (
+                  {modelPricingAvailable && modelPricingDetail ? (
                     <>
+                      <strong>{modelPricingFree ? "Free" : "Paid API"}</strong>
                       {" — "}
-                      {entity.enrichment.pricingNote}{" "}
+                      {modelPricingDetail}{" "}
                       <a
                         className={styles.provenanceLink}
-                        href={entity.enrichment.pricingUrl}
+                        href={entity.sourceHref}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Source provenance ↗
+                        OpenRouter model ↗
                       </a>
                     </>
                   ) : (
-                    <span>
-                      {" — "}Paid vs. free tier terms have not been manually verified yet. Check the official source link above before committing.
-                    </span>
+                    <>
+                      <strong>{entity.costLabel}</strong>
+                      {entity.enrichment ? (
+                        <>
+                          {" — "}
+                          {entity.enrichment.pricingNote}{" "}
+                          <a
+                            className={styles.provenanceLink}
+                            href={entity.enrichment.pricingUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Source provenance ↗
+                          </a>
+                        </>
+                      ) : (
+                        <span>
+                          {" — "}Paid vs. free tier terms have not been manually verified yet. Check the official source link above before committing.
+                        </span>
+                      )}
+                    </>
                   )}
                 </dd>
               </div>
+
+              {contextLabel && entity.contextLength && (
+                <div className={styles.factRow}>
+                  <dt>Context window</dt>
+                  <dd>
+                    <strong>{contextLabel} context</strong>
+                    {" — "}
+                    {entity.contextLength.toLocaleString("en-US")} tokens published by OpenRouter.
+                  </dd>
+                </div>
+              )}
 
               <div className={styles.factRow}>
                 <dt>License & open-source status</dt>
@@ -322,7 +447,9 @@ export function ToolIntelligenceProfile({
                 <dt>Hardware requirements</dt>
                 <dd>
                   {entity.enrichment?.hardwareNotes ??
-                    "Not listed in snapshot — check README or pricing docs for VRAM/CPU requirements."}
+                    (entity.modelSource === "openrouter"
+                      ? "Managed API model — inference runs on OpenRouter and provider infrastructure."
+                      : "Not listed in snapshot — check README or pricing docs for VRAM/CPU requirements.")}
                 </dd>
               </div>
 
@@ -336,31 +463,6 @@ export function ToolIntelligenceProfile({
             </dl>
           </section>
         </div>
-
-        {workflows.length > 0 && (
-          <section className={styles.sectionBlock} aria-label="Compatible workflows">
-            <div className={styles.sectionHeader}>
-              <h2>
-                {workflowsAreDirectMatches
-                  ? `Workflows using ${entity.title}`
-                  : "Related step-by-step workflows"}
-              </h2>
-              <p>Connect individual tools into repeatable end-to-end processes.</p>
-            </div>
-            <div className={styles.workflowGrid}>
-              {workflows.map((workflow) => (
-                <Link key={workflow.slug} href={`/workflows/${workflow.slug}`} className={styles.workflowCard}>
-                  <span className={styles.workflowMeta}>
-                    <Workflow size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 5 }} aria-hidden="true" />
-                    {workflow.steps.length} steps · {workflow.costProfile}
-                  </span>
-                  <h3>{workflow.title}</h3>
-                  <p>{workflow.summary}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
 
         {alternatives.length > 0 && (
           <section className={styles.sectionBlock} aria-label="Free and similar alternatives">
@@ -393,8 +495,8 @@ export function ToolIntelligenceProfile({
                 }
                 tiles.push({
                   key: "source",
-                  icon: <ArrowUpRight size={14} aria-hidden="true" />,
-                  label: "Open",
+                  icon: <SourceLinkIcon url={alt.sourceHref} />,
+                  label: hasBrandSourceIcon(alt.sourceHref) ? "" : "Open",
                   href: alt.sourceHref,
                   external: true,
                   ariaLabel: `Open ${alt.title} externally`,
@@ -405,7 +507,7 @@ export function ToolIntelligenceProfile({
                     size={48}
                     name={alt.title}
                     url={alt.sourceHref}
-                    iconUrl={alt.tool?.icon_url}
+                    iconUrl={alt.iconUrl ?? alt.tool?.icon_url}
                     kind={alt.kinds.includes("apps") ? "app" : alt.kinds.includes("repos") ? "repository" : "generic"}
                     category={alt.category}
                   />

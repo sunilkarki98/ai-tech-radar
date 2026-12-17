@@ -1,14 +1,19 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { fetchPublicJson } from "./shared/http.ts";
-import { clean } from "./shared/text.ts";
+import { fetchPublicJson, fetchPublicText } from "./shared/http.ts";
+import { clean, extractHuggingFaceModelDescription } from "./shared/text.ts";
+import { cacheHuggingFaceModelIcons } from "./shared/app-icons.ts";
 
 export const MAX_MODELS = 200;
+export const MODEL_README_CONCURRENCY = 3;
+const MODEL_README_TIMEOUT_MS = 6_000;
 
 export interface HuggingFaceModelSnapshotItem {
   id: string;
   url: string;
+  author?: string;
+  icon_url?: string;
   downloads: number | null;
   downloadsAllTime: number;
   likes: number | null;
@@ -43,16 +48,70 @@ function stringList(value: unknown): string[] {
     .filter(Boolean))].slice(0, 12);
 }
 
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.max(1, Math.min(concurrency, items.length));
+  await Promise.all(Array.from({ length: workerCount }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex;
+      nextIndex += 1;
+      results[index] = await worker(items[index]);
+    }
+  }));
+  return results;
+}
+
+/** Fetch and summarize a model card's README; returns null when unavailable or gated. */
+export async function fetchHuggingFaceModelDescription(
+  modelId: string,
+  fetchText: typeof fetchPublicText = fetchPublicText,
+): Promise<string | null> {
+  try {
+    const encodedPath = modelId.split("/").map(encodeURIComponent).join("/");
+    const markdown = await fetchText(
+      `https://huggingface.co/${encodedPath}/raw/main/README.md`,
+      { timeoutMs: MODEL_README_TIMEOUT_MS },
+    );
+    return extractHuggingFaceModelDescription(markdown);
+  } catch {
+    return null;
+  }
+}
+
+/** Fill missing model descriptions from Hugging Face model-card READMEs. */
+export async function fillHuggingFaceModelDescriptions(
+  items: HuggingFaceModelSnapshotItem[],
+  fetchText: typeof fetchPublicText = fetchPublicText,
+  concurrency: number = MODEL_README_CONCURRENCY,
+): Promise<HuggingFaceModelSnapshotItem[]> {
+  const missingIndexes = items.flatMap((item, index) => (item.description ? [] : [index]));
+  if (missingIndexes.length === 0) return items;
+  const enriched = [...items];
+  await mapWithConcurrency(missingIndexes, concurrency, async (index) => {
+    const description = await fetchHuggingFaceModelDescription(enriched[index].id, fetchText);
+    if (description) {
+      enriched[index] = { ...enriched[index], description };
+    }
+  });
+  return enriched;
+}
+
 export async function collectHuggingFaceModels(
   fetchPublic: typeof fetchPublicJson = fetchPublicJson,
   generatedAt: string = new Date().toISOString(),
+  fetchText: typeof fetchPublicText = fetchPublicText,
 ): Promise<HuggingFaceModelsSnapshot> {
   const params = new URLSearchParams({
     sort: "downloads",
     direction: "-1",
     limit: String(MAX_MODELS),
   });
-  for (const field of ["downloads", "downloadsAllTime", "likes", "pipeline_tag", "tags", "cardData"]) {
+  for (const field of ["author", "downloads", "downloadsAllTime", "likes", "pipeline_tag", "tags", "cardData"]) {
     params.append("expand[]", field);
   }
 
@@ -76,11 +135,15 @@ export async function collectHuggingFaceModels(
     const pipelineTag = typeof model.pipeline_tag === "string" && model.pipeline_tag.trim()
       ? clean(model.pipeline_tag, 80)
       : null;
+    const author = typeof model.author === "string" && model.author.trim()
+      ? clean(model.author, 100)
+      : clean(id.split("/")[0], 100);
 
     seen.add(id.toLowerCase());
     items.push({
       id,
       url: `https://huggingface.co/${id}`,
+      ...(author ? { author } : {}),
       downloads: optionalCount(model.downloads),
       downloadsAllTime,
       likes: optionalCount(model.likes),
@@ -94,7 +157,8 @@ export async function collectHuggingFaceModels(
   const date = /^\d{4}-\d{2}-\d{2}/.test(generatedAt)
     ? generatedAt.slice(0, 10)
     : new Date().toISOString().slice(0, 10);
-  return { date, generated_at: generatedAt, items };
+  const enrichedItems = await fillHuggingFaceModelDescriptions(items, fetchText);
+  return { date, generated_at: generatedAt, items: enrichedItems };
 }
 
 export async function saveModelSnapshot(
@@ -110,8 +174,9 @@ export async function saveModelSnapshot(
 
 async function main(): Promise<void> {
   const snapshot = await collectHuggingFaceModels();
+  const iconCount = await cacheHuggingFaceModelIcons(snapshot.items);
   const snapshotPath = await saveModelSnapshot(snapshot);
-  console.log(`Saved ${snapshot.items.length} Hugging Face model records to ${snapshotPath}.`);
+  console.log(`Saved ${snapshot.items.length} Hugging Face model records to ${snapshotPath} with ${iconCount} cached author icons.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

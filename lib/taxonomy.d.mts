@@ -9,7 +9,8 @@ export type TaskCategoryId =
   | "automation"
   | "app-dev"
   | "research-docs"
-  | "marketing-content";
+  | "marketing-content"
+  | "security-testing";
 
 export type CostTier =
   | "open_source_free"

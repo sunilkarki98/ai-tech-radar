@@ -1,6 +1,6 @@
-import type { DiscoveredTool, RadarItem } from "../types/radar.ts";
+import type { DiscoveredTool, ModelCheckResult, RadarItem, SavedModel } from "../types/radar.ts";
 
-export type SavedProjectUpdateKind = "release" | "activity" | "app_update";
+export type SavedProjectUpdateKind = "release" | "activity" | "app_update" | "model_update";
 
 export interface SavedProjectUpdate {
   id: string;
@@ -28,6 +28,10 @@ export function normalizeWatchlistUrl(value: string): string {
     parsed.hostname = parsed.hostname.toLowerCase().replace(/^www\./, "");
     if (parsed.hostname === "github.com") {
       parsed.pathname = parsed.pathname.replace(/\/+$/, "").replace(/\.git$/i, "").toLowerCase() || "/";
+    } else if (parsed.hostname === "openrouter.ai") {
+      // OpenRouter model ids may end in ":free"; catalog URLs encode that colon
+      // while saved records have historically used the literal character.
+      parsed.pathname = parsed.pathname.replace(/%3a/gi, ":").replace(/\/+$/, "") || "/";
     } else if (parsed.pathname !== "/") {
       parsed.pathname = parsed.pathname.replace(/\/+$/, "") || "/";
     }
@@ -63,13 +67,32 @@ function discoveredToolFreshnessMs(tool: DiscoveredTool): number {
   return maxTimestampMs([tool.verification?.verified_at]);
 }
 
+const SAVED_TOOLKIT_METADATA_KEYS = [
+  "status",
+  "purpose",
+  "integrationLocation",
+  "addedAt",
+  "lastCheckedAt",
+  "lastCheckResult",
+] as const;
+
+function savedToolkitMetadata(source: object): Record<string, unknown> {
+  const record = source as Record<string, unknown>;
+  const metadata: Record<string, unknown> = {};
+  for (const key of SAVED_TOOLKIT_METADATA_KEYS) {
+    if (key in record) metadata[key] = record[key];
+  }
+  return metadata;
+}
+
 /**
  * Merges a catalog snapshot into a saved RadarItem without regressing newer live-checked telemetry.
- * Preserves all properties from the saved object (including toolkit metadata).
+ * Always preserves user toolkit metadata (status, notes, check history, addedAt).
  */
 export function mergeSavedRadarItem<T extends RadarItem>(saved: T, catalogItem: RadarItem): T {
   const savedMs = radarItemFreshnessMs(saved);
   const catalogMs = radarItemFreshnessMs(catalogItem);
+  const metadata = savedToolkitMetadata(saved);
   if (Number.isFinite(savedMs) && (!Number.isFinite(catalogMs) || savedMs > catalogMs)) {
     return {
       ...catalogItem,
@@ -77,14 +100,18 @@ export function mergeSavedRadarItem<T extends RadarItem>(saved: T, catalogItem: 
       ...(catalogItem.readme_summary && !saved.readme_summary ? { readme_summary: catalogItem.readme_summary } : {}),
       ...(catalogItem.audience_evidence && !saved.audience_evidence ? { audience_evidence: catalogItem.audience_evidence } : {}),
       ...(catalogItem.categories && !saved.categories ? { categories: catalogItem.categories } : {}),
+      ...metadata,
     } as T;
   }
-  return catalogItem as T;
+  return {
+    ...catalogItem,
+    ...metadata,
+  } as T;
 }
 
 /**
  * Merges a catalog tool snapshot into a saved DiscoveredTool without regressing newer live telemetry.
- * Preserves all properties from the saved object (including toolkit metadata).
+ * Always preserves user toolkit metadata (status, notes, check history, addedAt).
  */
 export function mergeSavedDiscoveredTool<T extends DiscoveredTool>(
   saved: T,
@@ -92,15 +119,19 @@ export function mergeSavedDiscoveredTool<T extends DiscoveredTool>(
 ): T {
   const savedMs = discoveredToolFreshnessMs(saved);
   const catalogMs = discoveredToolFreshnessMs(catalogTool);
+  const metadata = savedToolkitMetadata(saved);
   if (Number.isFinite(savedMs) && (!Number.isFinite(catalogMs) || savedMs > catalogMs)) {
     return {
+      ...catalogTool,
       ...saved,
       ...(catalogTool.icon_url && !saved.icon_url ? { icon_url: catalogTool.icon_url } : {}),
+      ...metadata,
     } as T;
   }
   return {
     ...catalogTool,
     ...(saved.icon_url && !catalogTool.icon_url ? { icon_url: saved.icon_url } : {}),
+    ...metadata,
   } as T;
 }
 
@@ -109,23 +140,124 @@ export interface LiveCheckEntryInput {
   canonicalUrl?: string;
   item?: RadarItem;
   tool?: DiscoveredTool;
+  model?: SavedModel;
+  modelCheck?: ModelCheckResult;
 }
 
-export interface ReconcileResult<TItem extends RadarItem, TTool extends DiscoveredTool> {
+export interface ReconcileResult<
+  TItem extends RadarItem,
+  TTool extends DiscoveredTool,
+  TModel extends SavedModel = SavedModel,
+> {
   savedItems: TItem[];
   savedTools: TTool[];
+  savedModels: TModel[];
   savedProjectUpdates: SavedProjectUpdate[];
+  modelBaselines: Record<string, string>;
   checked: number;
   alertsAdded: number;
 }
 
-export function reconcileLiveCheckResults<TItem extends RadarItem, TTool extends DiscoveredTool>(options: {
+function mergeCheckedModel<TModel extends SavedModel>(
+  existing: TModel,
+  catalogModel: SavedModel | undefined,
+  check: ModelCheckResult,
+  modelBaselines: Record<string, string>,
+  updatesMap: Map<string, SavedProjectUpdate>,
+): { model: TModel; alertAdded: boolean } {
+  let updated: TModel = existing;
+  if (catalogModel) {
+    updated = {
+      ...existing,
+      ...catalogModel,
+      status: existing.status,
+      purpose: existing.purpose,
+      integrationLocation: existing.integrationLocation,
+      addedAt: existing.addedAt,
+      lastCheckedAt: existing.lastCheckedAt,
+      lastCheckResult: existing.lastCheckResult,
+    } as TModel;
+  }
+
+  if (updated.type === "openrouter") {
+    return { model: updated, alertAdded: false };
+  }
+
+  if (check.error) {
+    return {
+      model: {
+        ...updated,
+        lastCheckedAt: check.checkedAt,
+        lastCheckResult: check,
+      } as TModel,
+      alertAdded: false,
+    };
+  }
+
+  const previousRevision =
+    check.previousRevision ??
+    modelBaselines[updated.modelId] ??
+    existing.lastCheckResult?.currentRevision;
+  const currentRevision = check.currentRevision;
+  const revisionChanged = Boolean(
+    check.revisionChanged ||
+      (previousRevision && currentRevision && previousRevision !== currentRevision),
+  );
+  const finalCheck: ModelCheckResult = {
+    ...check,
+    previousRevision,
+    revisionChanged,
+  };
+
+  if (currentRevision) {
+    modelBaselines[updated.modelId] = currentRevision;
+  }
+
+  const nextModel = {
+    ...updated,
+    lastCheckedAt: check.checkedAt,
+    lastCheckResult: finalCheck,
+  } as TModel;
+
+  let alertAdded = false;
+  if (revisionChanged && currentRevision) {
+    const updateId = `${nextModel.url}::model_update::${currentRevision}`;
+    if (!updatesMap.has(updateId)) {
+      updatesMap.set(updateId, {
+        id: updateId,
+        kind: "model_update",
+        item: {
+          title: nextModel.name,
+          url: nextModel.url,
+          category: nextModel.type === "huggingface" ? "Hugging Face model" : "OpenRouter model",
+          ...(nextModel.description ? { description: nextModel.description } : {}),
+        },
+        message: previousRevision
+          ? `Model revision changed (${previousRevision.slice(0, 7)} → ${currentRevision.slice(0, 7)}).`
+          : `Model revision changed (${currentRevision.slice(0, 7)}).`,
+        occurredAt: check.checkedAt,
+        linkUrl: nextModel.url,
+      });
+      alertAdded = true;
+    }
+  }
+
+  return { model: nextModel, alertAdded };
+}
+
+export function reconcileLiveCheckResults<
+  TItem extends RadarItem,
+  TTool extends DiscoveredTool,
+  TModel extends SavedModel = SavedModel,
+>(options: {
   savedItems: TItem[];
   savedTools: TTool[];
+  savedModels?: TModel[];
   savedProjectUpdates: SavedProjectUpdate[];
+  modelBaselines?: Record<string, string>;
   entries: LiveCheckEntryInput[];
   addNew?: boolean;
-}): ReconcileResult<TItem, TTool> {
+}): ReconcileResult<TItem, TTool, TModel> {
   const updatesMap = new Map(options.savedProjectUpdates.map((u) => [u.id, u]));
   const itemsByNorm = new Map<string, TItem>(
     options.savedItems.map((item) => [normalizeWatchlistUrl(item.url), item]),
@@ -133,6 +265,10 @@ export function reconcileLiveCheckResults<TItem extends RadarItem, TTool extends
   const toolsByNorm = new Map<string, TTool>(
     options.savedTools.map((tool) => [normalizeWatchlistUrl(tool.url), tool]),
   );
+  const modelsByNorm = new Map<string, TModel>(
+    (options.savedModels ?? []).map((model) => [normalizeWatchlistUrl(model.url), model]),
+  );
+  const modelBaselines: Record<string, string> = { ...(options.modelBaselines ?? {}) };
 
   let checked = 0;
   let alertsAdded = 0;
@@ -185,14 +321,62 @@ export function reconcileLiveCheckResults<TItem extends RadarItem, TTool extends
         toolsByNorm.set(toolNorm, entry.tool as TTool);
       }
     }
+
+    if (entry.model || entry.modelCheck) {
+      const modelUrl = entry.model?.url ?? entry.canonicalUrl ?? entry.requested;
+      if (modelUrl) {
+        const modelNorm = normalizeWatchlistUrl(modelUrl);
+        const matchedKey = [modelNorm, ...candidateKeys].find((key) => modelsByNorm.has(key));
+        const existing = matchedKey ? modelsByNorm.get(matchedKey) : undefined;
+        if (existing) {
+          checked += 1;
+          const check = entry.modelCheck ?? {
+            checkedAt: new Date().toISOString(),
+            revisionChanged: false,
+            hasUpdate: false,
+          };
+          const result = mergeCheckedModel(
+            existing,
+            entry.model,
+            check,
+            modelBaselines,
+            updatesMap,
+          );
+          const normalizedModel: TModel =
+            result.model.url === existing.url
+              ? result.model
+              : ({ ...result.model, url: entry.model?.url ?? existing.url } as TModel);
+          if (matchedKey && matchedKey !== modelNorm) modelsByNorm.delete(matchedKey);
+          modelsByNorm.set(modelNorm, normalizedModel);
+          if (result.alertAdded) alertsAdded += 1;
+        } else if (entry.model && options.addNew) {
+          checked += 1;
+          const check = entry.modelCheck;
+          let added = entry.model as TModel;
+          if (check) {
+            if (!check.error && added.type === "huggingface" && check.currentRevision) {
+              modelBaselines[added.modelId] = check.currentRevision;
+            }
+            added = {
+              ...added,
+              lastCheckedAt: check.checkedAt,
+              lastCheckResult: check,
+            } as TModel;
+          }
+          modelsByNorm.set(modelNorm, added);
+        }
+      }
+    }
   }
 
   return {
     savedItems: [...itemsByNorm.values()],
     savedTools: [...toolsByNorm.values()],
+    savedModels: [...modelsByNorm.values()],
     savedProjectUpdates: [...updatesMap.values()]
       .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
       .slice(0, 100),
+    modelBaselines,
     checked,
     alertsAdded,
   };
@@ -218,7 +402,8 @@ export function isSavedProjectUpdate(value: unknown): value is SavedProjectUpdat
     typeof update.id === "string" &&
     (update.kind === "release" ||
       update.kind === "activity" ||
-      update.kind === "app_update") &&
+      update.kind === "app_update" ||
+      update.kind === "model_update") &&
     isRadarItem(update.item) &&
     typeof update.message === "string" &&
     typeof update.occurredAt === "string" &&

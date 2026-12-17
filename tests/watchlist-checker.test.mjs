@@ -3,6 +3,8 @@ import test from "node:test";
 import {
   buildRadarItemFromGithubApi,
   buildRadarItemFromGithubAtom,
+  checkHuggingFaceModelUpdate,
+  checkOpenRouterModelUpdate,
   extractWebAppSignal,
   isSafePublicHttpUrl,
   parseWatchlistTarget,
@@ -155,6 +157,138 @@ test("parseWatchlistTarget classifies GitHub shorthand, GitHub URLs, Hugging Fac
 
   assert.equal(parseWatchlistTarget("http://127.0.0.1:8080/changelog"), null);
   assert.equal(parseWatchlistTarget("not a url or repo"), null);
+});
+
+test("parseWatchlistTarget keeps bare owner/repo shorthands as GitHub even with dots or dashes", () => {
+  for (const [input, owner, repo] of [
+    ["langchain-ai/langchain", "langchain-ai", "langchain"],
+    ["openai/gpt-4o", "openai", "gpt-4o"],
+    ["vercel/next.js", "vercel", "next.js"],
+    ["microsoft/phi-3", "microsoft", "phi-3"],
+  ]) {
+    assert.deepEqual(parseWatchlistTarget(input), {
+      kind: "github",
+      owner,
+      repo,
+      canonicalUrl: `https://github.com/${owner}/${repo}`,
+    });
+  }
+});
+
+test("parseWatchlistTarget parses explicit Hugging Face and OpenRouter model URLs only", () => {
+  assert.deepEqual(parseWatchlistTarget("https://huggingface.co/Qwen/Qwen3-32B"), {
+    kind: "huggingface_model",
+    modelId: "Qwen/Qwen3-32B",
+    canonicalUrl: "https://huggingface.co/Qwen/Qwen3-32B",
+  });
+  assert.deepEqual(parseWatchlistTarget("https://huggingface.co/Qwen/Qwen3-32B/tree/main"), {
+    kind: "huggingface_model",
+    modelId: "Qwen/Qwen3-32B",
+    canonicalUrl: "https://huggingface.co/Qwen/Qwen3-32B",
+  });
+  assert.deepEqual(parseWatchlistTarget("https://openrouter.ai/models/openai/gpt-4o"), {
+    kind: "openrouter_model",
+    modelSlug: "openai/gpt-4o",
+    canonicalUrl: "https://openrouter.ai/models/openai/gpt-4o",
+  });
+
+  // Non-model Hub paths must not be misclassified as Hugging Face models.
+  assert.equal(parseWatchlistTarget("https://huggingface.co/datasets/foo/bar")?.kind, "web_app");
+  assert.equal(parseWatchlistTarget("https://huggingface.co/spaces/open-llm/leaderboard")?.kind, "huggingface_space");
+
+  // Incomplete OpenRouter model URLs must never fabricate a model slug with "undefined".
+  const incomplete = parseWatchlistTarget("https://openrouter.ai/models/foo");
+  assert.notEqual(incomplete?.kind, "openrouter_model");
+  assert.equal(incomplete?.canonicalUrl, "https://openrouter.ai/models/foo");
+});
+
+test("checkHuggingFaceModelUpdate tracks revisions, detects changes, and reports fetch failures without fake success", async () => {
+  const originalFetch = globalThis.fetch;
+  const responses = new Map([
+    [
+      "https://huggingface.co/api/models/org/model-baseline",
+      new Response(JSON.stringify({
+        id: "org/model-baseline",
+        author: "org",
+        sha: "1111111111111111111111111111111111111111",
+        lastModified: "2026-12-10T10:00:00.000Z",
+        tags: ["transformers"],
+        pipeline_tag: "text-generation",
+        downloads: 1200,
+        likes: 42,
+      }), { status: 200, headers: { "content-type": "application/json" } }),
+    ],
+    [
+      "https://huggingface.co/api/models/org/model-gated",
+      new Response(JSON.stringify({ error: "Repository not found" }), { status: 401 }),
+    ],
+  ]);
+  globalThis.fetch = async (input) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    const response = responses.get(url);
+    if (!response) throw new Error(`Unexpected fetch: ${url}`);
+    return response.clone();
+  };
+
+  try {
+    const target = {
+      kind: "huggingface_model",
+      modelId: "org/model-baseline",
+      canonicalUrl: "https://huggingface.co/org/model-baseline",
+    };
+    const first = await checkHuggingFaceModelUpdate(target);
+    assert.equal(first.error, undefined);
+    assert.equal(first.currentRevision, "1111111111111111111111111111111111111111");
+    assert.equal(first.previousRevision, undefined);
+    assert.equal(first.revisionChanged, false);
+    assert.equal(first.hasUpdate, false);
+    assert.equal(first.raw.likes, 42);
+
+    const changed = await checkHuggingFaceModelUpdate(target, {
+      checkedAt: "2026-12-09T00:00:00.000Z",
+      currentRevision: "0000000000000000000000000000000000000000",
+      revisionChanged: false,
+    });
+    assert.equal(changed.revisionChanged, true);
+    assert.equal(changed.hasUpdate, true);
+    assert.equal(changed.updateType, "model_updated");
+    assert.equal(changed.previousRevision, "0000000000000000000000000000000000000000");
+
+    const failed = await checkHuggingFaceModelUpdate({
+      kind: "huggingface_model",
+      modelId: "org/model-gated",
+      canonicalUrl: "https://huggingface.co/org/model-gated",
+    });
+    assert.ok(failed.error);
+    assert.equal(failed.revisionChanged, false);
+    assert.equal(failed.hasUpdate, false);
+    assert.equal(failed.currentRevision, undefined);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("checkOpenRouterModelUpdate never performs a fake live revision check", async () => {
+  const originalFetch = globalThis.fetch;
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    throw new Error("fetch should not be called for OpenRouter");
+  };
+  try {
+    const result = await checkOpenRouterModelUpdate({
+      kind: "openrouter_model",
+      modelSlug: "openai/gpt-4o",
+      canonicalUrl: "https://openrouter.ai/models/openai/gpt-4o",
+    });
+    assert.equal(fetchCalled, false);
+    assert.ok(result.error);
+    assert.match(result.error, /report/i);
+    assert.equal(result.hasUpdate, false);
+    assert.equal(result.revisionChanged, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test("buildRadarItemFromGithubApi maps repo metadata and published releases cleanly", () => {

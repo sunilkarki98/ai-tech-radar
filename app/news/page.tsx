@@ -8,14 +8,14 @@ export const revalidate = 900;
 export const metadata: Metadata = {
   title: "AI Research, Papers, Engineering & Tech News",
   description:
-    "AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
+    "The Briefing: AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
   alternates: {
     canonical: "/news",
   },
   openGraph: {
     title: "AI Research, Papers, Engineering & Tech News — AI Tech Radar",
     description:
-      "AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
+      "The Briefing: AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
     url: "/news",
     type: "website",
   },

@@ -4,7 +4,9 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import {
+  buildAppTrends,
   buildDemoTrends,
+  buildModelTrends,
   buildTrends,
   canonicalGithubUrl,
   compareWindow,
@@ -128,6 +130,7 @@ test("buildDemoTrends tracks Hugging Face Space likes across daily tool snapshot
             name: "MCP Studio",
             url: "https://huggingface.co/spaces/Sample/mcp-studio/",
             categories: ["Agent tools & integrations"],
+            icon_url: "/app-icons/1234567890abcdef12345678.png",
             signals: { likes: 20 },
           },
           {
@@ -161,6 +164,7 @@ test("buildDemoTrends tracks Hugging Face Space likes across daily tool snapshot
     assert.equal(demoTrends.demos_tracked, 1);
     const demo = demoTrends.demos[0];
     assert.equal(demo.url, "https://huggingface.co/spaces/sample/mcp-studio");
+    assert.equal(demo.icon_url, "/app-icons/1234567890abcdef12345678.png");
     assert.equal(demo.change_7d?.likes?.delta, 18);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
@@ -181,5 +185,43 @@ test("pruneExpiredSnapshots removes snapshots older than retention window while 
     assert.deepEqual(remaining, ["2026-11-29.json", "2026-12-01.json", "notes.json"]);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("buildAppTrends and buildModelTrends preserve managed icon URLs", async () => {
+  const toolDir = await fs.mkdtemp(path.join(os.tmpdir(), "app-trends-test-"));
+  const modelDir = await fs.mkdtemp(path.join(os.tmpdir(), "model-trends-test-"));
+  try {
+    await writeSnapshot(toolDir, "2026-12-01", [
+      {
+        name: "Audio Studio",
+        url: "https://huggingface.co/spaces/owner/audio-studio",
+        categories: ["Speech & audio"],
+        discovery_sources: [{ type: "huggingface", url: "https://huggingface.co/spaces/owner/audio-studio" }],
+        icon_url: "/app-icons/abcdef1234567890abcdef12.webp",
+        signals: { likes: 10 },
+      },
+    ]);
+    const appTrends = await buildAppTrends(toolDir);
+    assert.equal(appTrends.apps[0].icon_url, "/app-icons/abcdef1234567890abcdef12.webp");
+
+    await writeSnapshot(modelDir, "2026-12-01", [
+      {
+        id: "owner/model",
+        url: "https://huggingface.co/owner/model",
+        icon_url: "/app-icons/abcdef1234567890abcdef12.png",
+        downloads: 100,
+        downloadsAllTime: 1000,
+        likes: 5,
+        pipeline_tag: "text-generation",
+        description: "Model",
+        tags: [],
+      },
+    ]);
+    const modelTrends = await buildModelTrends(modelDir);
+    assert.equal(modelTrends.models[0].icon_url, "/app-icons/abcdef1234567890abcdef12.png");
+  } finally {
+    await fs.rm(toolDir, { recursive: true, force: true });
+    await fs.rm(modelDir, { recursive: true, force: true });
   }
 });

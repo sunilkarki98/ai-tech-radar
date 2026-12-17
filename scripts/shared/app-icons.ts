@@ -2,12 +2,19 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { DiscoveredTool } from "../../types/radar.ts";
+import { isManagedAppIconUrl } from "../../lib/app-icon-url.ts";
 import {
   fetchPublicResource,
   mapWithConcurrency,
   parseManifestIconUrls,
   type PageMetadata,
 } from "./http.ts";
+import {
+  createHuggingFaceAvatarResolver,
+  huggingFaceModelOwner,
+  huggingFaceSpaceOwner,
+  type HuggingFaceAvatarResolver,
+} from "./huggingface-avatars.ts";
 
 const MAX_ICON_BYTES = 256_000;
 const MAX_MANIFEST_BYTES = 128_000;
@@ -42,7 +49,6 @@ const ICON_EXTENSION_BY_TYPE: Record<string, string> = {
   "image/webp": "webp",
   "image/x-icon": "ico",
 };
-const SAFE_ICON_PATH = /^\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i;
 const SHARED_PLATFORM_HOSTS = [
   "github.com",
   "huggingface.co",
@@ -63,7 +69,7 @@ export interface ToolWithIconHints extends DiscoveredTool {
 }
 
 function isManagedIconPath(value: unknown): value is string {
-  return typeof value === "string" && SAFE_ICON_PATH.test(value);
+  return isManagedAppIconUrl(value);
 }
 
 function isSharedPlatform(url: string): boolean {
@@ -162,6 +168,7 @@ async function resolveManifestIcons(manifestUrl: string, timeoutMs: number): Pro
 async function resolveIconForTool(
   tool: ToolWithIconHints,
   iconDirectory: string,
+  resolveAvatarUrl: HuggingFaceAvatarResolver,
 ): Promise<string | null> {
   const hints = tool.icon_hints;
   const deadline = Date.now() + ICON_RESOLUTION_TIMEOUT_MS;
@@ -189,25 +196,42 @@ async function resolveIconForTool(
   const appleIcon = await tryCandidates((hints?.apple_touch_icon_urls ?? []).slice(0, 1));
   if (appleIcon) return appleIcon;
 
+  const spaceOwner = huggingFaceSpaceOwner(hints?.page_url ?? tool.url) ??
+    huggingFaceSpaceOwner(tool.url);
+  if (spaceOwner) {
+    const avatarUrl = await resolveAvatarUrl(spaceOwner).catch(() => null);
+    if (avatarUrl) {
+      const avatarIcon = await tryCandidates([avatarUrl]);
+      if (avatarIcon) return avatarIcon;
+    }
+  }
+
   const fallback = faviconFallback(hints?.page_url ?? tool.url);
   if (fallback) return tryCandidates([fallback]);
   return null;
 }
 
+export interface CacheDiscoveredToolIconsOptions {
+  publicDirectory?: string;
+  reportPath?: string;
+  resolveAvatarUrl?: HuggingFaceAvatarResolver;
+}
+
 export async function cacheDiscoveredToolIcons(
   tools: ToolWithIconHints[],
-  options: { publicDirectory?: string; reportPath?: string } = {},
+  options: CacheDiscoveredToolIconsOptions = {},
 ): Promise<number> {
   const publicDirectory = path.resolve(options.publicDirectory ?? "public");
   const reportPath = path.resolve(options.reportPath ?? "reports/tools.json");
   const iconDirectory = path.join(publicDirectory, "app-icons");
   await fs.mkdir(iconDirectory, { recursive: true });
   const previousIcons = await readPreviousIconPaths(reportPath);
+  const resolveAvatarUrl = options.resolveAvatarUrl ?? createHuggingFaceAvatarResolver();
 
   await mapWithConcurrency(tools, 6, async (tool) => {
     const key = appUrlKey(tool.url);
     const previousIcon = key ? previousIcons.get(key) : undefined;
-    const resolvedIcon = await resolveIconForTool(tool, iconDirectory).catch(() => null);
+    const resolvedIcon = await resolveIconForTool(tool, iconDirectory, resolveAvatarUrl).catch(() => null);
 
     if (resolvedIcon) {
       tool.icon_url = resolvedIcon;
@@ -231,6 +255,9 @@ export async function cacheDiscoveredToolIcons(
       .filter(isManagedIconPath)
       .map((iconUrl) => path.basename(iconUrl)),
   );
+  for (const iconFile of await readReferencedIconFiles(reportPath, publicDirectory)) {
+    retainedFiles.add(iconFile);
+  }
   const files = await fs.readdir(iconDirectory);
   await Promise.all(files
     .filter((file) => /^[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(file))
@@ -238,4 +265,93 @@ export async function cacheDiscoveredToolIcons(
     .map((file) => fs.rm(path.join(iconDirectory, file), { force: true })));
 
   return retainedFiles.size;
+}
+
+async function readReferencedIconFiles(reportPath: string, publicDirectory: string): Promise<Set<string>> {
+  const files = new Set<string>();
+  const reportsDirectory = path.dirname(reportPath);
+  const candidates = [
+    reportPath,
+    path.join(reportsDirectory, "tools.json"),
+    path.join(reportsDirectory, "latest.json"),
+    path.join(reportsDirectory, "trends.json"),
+  ];
+  for (const directory of ["tool-snapshots", "model-snapshots"]) {
+    const entries = await fs.readdir(path.join(reportsDirectory, directory)).catch(() => []);
+    for (const entry of entries) {
+      if (/^\d{4}-\d{2}-\d{2}\.json$/.test(entry)) {
+        candidates.push(path.join(reportsDirectory, directory, entry));
+      }
+    }
+  }
+  for (const candidate of new Set(candidates)) {
+    const text = await fs.readFile(candidate, "utf8").catch(() => null);
+    if (!text) continue;
+    for (const match of text.matchAll(/\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)/gi)) {
+      files.add(path.basename(match[0]));
+    }
+  }
+  // Ensure the report directory itself exists in tests that only created temp folders.
+  void publicDirectory;
+  return files;
+}
+
+export interface HuggingFaceModelIconItem {
+  id?: string;
+  url?: string;
+  author?: string;
+  icon_url?: string;
+}
+
+export interface CacheHuggingFaceModelIconsOptions {
+  publicDirectory?: string;
+  resolveAvatarUrl?: HuggingFaceAvatarResolver;
+  timeoutMs?: number;
+}
+
+/** Cache author avatars for Hugging Face model snapshot items. */
+export async function cacheHuggingFaceModelIcons(
+  items: HuggingFaceModelIconItem[],
+  options: CacheHuggingFaceModelIconsOptions = {},
+): Promise<number> {
+  const publicDirectory = path.resolve(options.publicDirectory ?? "public");
+  const iconDirectory = path.join(publicDirectory, "app-icons");
+  await fs.mkdir(iconDirectory, { recursive: true });
+  const resolveAvatarUrl = options.resolveAvatarUrl ?? createHuggingFaceAvatarResolver();
+  const timeoutMs = options.timeoutMs ?? ICON_RESOLUTION_TIMEOUT_MS;
+  let cachedCount = 0;
+
+  await mapWithConcurrency(items, 6, async (item) => {
+    const url = typeof item.url === "string" && item.url.trim()
+      ? item.url.trim()
+      : typeof item.id === "string" && item.id.trim()
+        ? `https://huggingface.co/${item.id.trim()}`
+        : null;
+    const owner = (url ? huggingFaceModelOwner(url) : null) ??
+      (typeof item.author === "string" && item.author.trim() ? item.author.trim() : null);
+    let iconUrl: string | null = null;
+
+    if (owner) {
+      const avatarUrl = await resolveAvatarUrl(owner).catch(() => null);
+      if (avatarUrl && url) {
+        iconUrl = await downloadIcon(avatarUrl, url, iconDirectory, timeoutMs).catch(() => null);
+      }
+    }
+
+    if (!iconUrl && typeof item.icon_url === "string" && isManagedIconPath(item.icon_url)) {
+      const existing = await fs.stat(path.join(publicDirectory, item.icon_url.slice(1))).then(() => true).catch(() => false);
+      if (existing) {
+        iconUrl = item.icon_url;
+      }
+    }
+
+    if (iconUrl) {
+      item.icon_url = iconUrl;
+      cachedCount += 1;
+    } else {
+      delete item.icon_url;
+    }
+  });
+
+  return cachedCount;
 }

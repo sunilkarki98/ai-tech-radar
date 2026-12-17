@@ -1,12 +1,11 @@
 "use client";
 
+import { isManagedAppIconUrl } from "@/lib/app-icon-url";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type {
   DiscoveredTool,
   RadarItem,
   SavedModel,
-  ModelCheckResult,
-  SavedWorkflowEntry,
   ToolkitCollection,
   ToolkitStatus,
   SavedRadarItem,
@@ -59,7 +58,6 @@ export interface PersonalRadarState {
   savedItems: SavedRadarItem[];
   savedTools: SavedDiscoveredTool[];
   savedModels: SavedModel[];
-  savedWorkflows: SavedWorkflowEntry[];
   collections: ToolkitCollection[];
   collectionMemberships: Record<string, string[]>;
   newItems: RadarItem[];
@@ -90,7 +88,6 @@ const EMPTY_PROFILE: PersonalRadarState = {
   savedItems: [],
   savedTools: [],
   savedModels: [],
-  savedWorkflows: [],
   collections: [],
   collectionMemberships: {},
   newItems: [],
@@ -199,13 +196,37 @@ function persistProfile(profile: PersonalRadarState) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(compacted));
   } catch {
     try {
-      // Drop transient "new" queues first so saved watchlist items remain intact under tight quotas.
+      // Drop transient "new" queues and alert history so saved toolkit items remain intact under tight quotas.
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ ...compacted, newItems: [], newTools: [] }),
+        JSON.stringify({
+          ...compacted,
+          newItems: [],
+          newTools: [],
+          newModels: [],
+          savedProjectUpdates: [],
+        }),
       );
     } catch {
-      // The product remains usable for this visit when browser storage is unavailable.
+      try {
+        // Last resort: keep saved items but shed derived history/seen tracking.
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            ...compacted,
+            newItems: [],
+            newTools: [],
+            newModels: [],
+            savedProjectUpdates: [],
+            seenItemUrls: [],
+            seenToolUrls: [],
+            seenModelUrls: [],
+            modelBaselines: {},
+          }),
+        );
+      } catch {
+        // The product remains usable for this visit when browser storage is unavailable.
+      }
     }
   }
 }
@@ -254,7 +275,8 @@ function isSavedProjectUpdateRecord(value: unknown): value is SavedProjectUpdate
     typeof update.id === "string" &&
     (update.kind === "release" ||
       update.kind === "activity" ||
-      update.kind === "app_update") &&
+      update.kind === "app_update" ||
+      update.kind === "model_update") &&
     isRadarItem(update.item) &&
     typeof update.message === "string" &&
     typeof update.occurredAt === "string" &&
@@ -299,7 +321,7 @@ function isSavedModel(value: unknown): value is SavedModel {
     typeof model.addedAt === "string" &&
     (model.purpose === undefined || typeof model.purpose === "string") &&
     (model.integrationLocation === undefined || typeof model.integrationLocation === "string") &&
-    (model.icon_url === undefined || isSafeWebUrl(model.icon_url)) &&
+    (model.icon_url === undefined || isSafeWebUrl(model.icon_url) || isManagedAppIconUrl(model.icon_url)) &&
     (model.tags === undefined || (Array.isArray(model.tags) && model.tags.every((tag) => typeof tag === "string"))) &&
     (model.lastCheckedAt === undefined || typeof model.lastCheckedAt === "string") &&
     (model.lastCheckResult === undefined ||
@@ -338,7 +360,7 @@ function sanitizeImportedModel(model: SavedModel): SavedModel {
     name: model.name.trim().slice(0, 180),
     description: trimImportedText(model.description, 500),
     tags: model.tags?.slice(0, 40).map((tag) => tag.trim().slice(0, 80)).filter(Boolean),
-    icon_url: isSafeWebUrl(model.icon_url) ? model.icon_url : undefined,
+    icon_url: isSafeWebUrl(model.icon_url) || isManagedAppIconUrl(model.icon_url) ? model.icon_url : undefined,
     purpose: trimImportedText(model.purpose, MAX_PURPOSE_LENGTH),
     integrationLocation: trimImportedText(model.integrationLocation, MAX_INTEGRATION_LOCATION_LENGTH),
   };
@@ -405,25 +427,6 @@ function uniqueByUrl<T extends { url: string }>(items: T[]) {
   return [...new Map(items.map((item) => [normalizeWatchlistUrl(item.url), item])).values()];
 }
 
-function sanitizeSavedWorkflow(value: unknown): SavedWorkflowEntry | null {
-  if (!value || typeof value !== "object") return null;
-  const entry = value as Record<string, unknown>;
-  if (typeof entry.slug !== "string" || !/^[a-z0-9-]+$/.test(entry.slug) || entry.slug.length > 80) {
-    return null;
-  }
-  return {
-    slug: entry.slug,
-    status: isValidToolkitStatus(entry.status) ? entry.status : "Considering",
-    ...(typeof entry.purpose === "string" && entry.purpose.trim()
-      ? { purpose: entry.purpose.trim().slice(0, MAX_PURPOSE_LENGTH) }
-      : {}),
-    ...(typeof entry.integrationLocation === "string" && entry.integrationLocation.trim()
-      ? { integrationLocation: entry.integrationLocation.trim().slice(0, MAX_INTEGRATION_LOCATION_LENGTH) }
-      : {}),
-    addedAt: typeof entry.addedAt === "string" ? entry.addedAt : new Date().toISOString(),
-  };
-}
-
 function sanitizeToolkitCollection(value: unknown): ToolkitCollection | null {
   if (!value || typeof value !== "object") return null;
   const col = value as Record<string, unknown>;
@@ -449,6 +452,24 @@ function sanitizeCollectionMemberships(
     if (filtered.length > 0) result[key] = filtered;
   }
   return result;
+}
+
+function sanitizeModelBaselines(value: unknown): Record<string, string> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const baselines: Record<string, string> = {};
+  for (const [key, rawValue] of Object.entries(value)) {
+    if (key.length > 201 || !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(key)) continue;
+    if (
+      typeof rawValue !== "string" ||
+      !rawValue.trim() ||
+      rawValue.length > 200 ||
+      /^https?:\/\//i.test(rawValue)
+    ) {
+      continue;
+    }
+    baselines[key] = rawValue.trim();
+  }
+  return baselines;
 }
 
 function readStoredProfile(): PersonalRadarState | null {
@@ -480,6 +501,9 @@ function readStoredProfile(): PersonalRadarState | null {
     const migrateSavedModels = (models: unknown[]): SavedModel[] =>
       uniqueByUrl(models.filter(isSavedModel).map(sanitizeImportedModel));
 
+    // Explicitly read and discard savedWorkflows (feature removed) so it doesn't linger in localStorage.
+    void stored.savedWorkflows;
+
     const collections = Array.isArray(stored.collections)
       ? stored.collections
           .map(sanitizeToolkitCollection)
@@ -487,14 +511,6 @@ function readStoredProfile(): PersonalRadarState | null {
           .slice(0, MAX_COLLECTIONS)
       : [];
     const validCollectionIds = new Set(collections.map((c) => c.id));
-    const savedWorkflowsRaw = Array.isArray(stored.savedWorkflows)
-      ? stored.savedWorkflows
-          .map(sanitizeSavedWorkflow)
-          .filter((entry): entry is SavedWorkflowEntry => entry !== null)
-      : [];
-    const savedWorkflows = [
-      ...new Map(savedWorkflowsRaw.map((entry) => [entry.slug, entry])).values(),
-    ];
 
     return {
       preferencesSet: stored.preferencesSet === true,
@@ -513,7 +529,6 @@ function readStoredProfile(): PersonalRadarState | null {
       savedModels: Array.isArray(stored.savedModels)
         ? migrateSavedModels(stored.savedModels)
         : [],
-      savedWorkflows,
       collections,
       collectionMemberships: sanitizeCollectionMemberships(stored.collectionMemberships, validCollectionIds),
       newItems: Array.isArray(stored.newItems)
@@ -542,9 +557,7 @@ function readStoredProfile(): PersonalRadarState | null {
         (Array.isArray(stored.seenItemUrls) && stored.seenItemUrls.length > 0),
       toolBaselineSet: stored.toolBaselineSet === true,
       modelBaselineSet: stored.modelBaselineSet === true,
-      modelBaselines: (typeof stored.modelBaselines === "object" && stored.modelBaselines !== null
-        ? stored.modelBaselines
-        : {}) as Record<string, string>,
+      modelBaselines: sanitizeModelBaselines(stored.modelBaselines),
       lastVisitAt: typeof stored.lastVisitAt === "string" ? stored.lastVisitAt : null,
       lastLiveCheckAt: typeof stored.lastLiveCheckAt === "string" ? stored.lastLiveCheckAt : null,
     };
@@ -598,14 +611,6 @@ function getCollectionSignature(items: RadarItem[], tools: DiscoveredTool[], mod
   ]);
 }
 
-function buildModelId(model: SavedModel): string {
-  return `${model.type}:${model.modelId}`;
-}
-
-function getModelBaselineKey(model: SavedModel): string {
-  return `${model.type}:${model.modelId}`;
-}
-
 function mergeOrderedUpdates(updates: SavedProjectUpdate[]): SavedProjectUpdate[] {
   return [...updates]
     .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
@@ -655,9 +660,7 @@ export function usePersonalRadar(
         itemBaselineSet: items.length > 0,
         toolBaselineSet: tools.length > 0,
         modelBaselineSet: models.length > 0,
-        modelBaselines: Object.fromEntries(
-          models.map((model) => [getModelBaselineKey(model), model.url]),
-        ),
+        modelBaselines: {},
         lastVisitAt: now,
       };
       persistProfile(initial);
@@ -774,10 +777,7 @@ export function usePersonalRadar(
       itemBaselineSet: stored.itemBaselineSet || items.length > 0,
       toolBaselineSet: stored.toolBaselineSet || tools.length > 0,
       modelBaselineSet: stored.modelBaselineSet || models.length > 0,
-      modelBaselines: {
-        ...stored.modelBaselines,
-        ...Object.fromEntries(models.map((model) => [getModelBaselineKey(model), model.url])),
-      },
+      modelBaselines: stored.modelBaselines,
       lastVisitAt: now,
     };
 
@@ -1030,7 +1030,9 @@ export function usePersonalRadar(
         const reconciled = reconcileLiveCheckResults({
           savedItems: profile.savedItems,
           savedTools: profile.savedTools,
+          savedModels: profile.savedModels,
           savedProjectUpdates: profile.savedProjectUpdates,
+          modelBaselines: profile.modelBaselines,
           entries,
           addNew: options.addNew,
         });
@@ -1040,7 +1042,9 @@ export function usePersonalRadar(
           ...profile,
           savedItems: uniqueByUrl(reconciled.savedItems),
           savedTools: uniqueByUrl(reconciled.savedTools),
+          savedModels: uniqueByUrl(reconciled.savedModels),
           savedProjectUpdates: reconciled.savedProjectUpdates,
+          modelBaselines: reconciled.modelBaselines,
           lastLiveCheckAt: new Date().toISOString(),
         };
       });
@@ -1065,12 +1069,6 @@ export function usePersonalRadar(
       const importedModels = Array.isArray(doc.savedModels)
         ? doc.savedModels.filter(isSavedModel).slice(0, MAX_IMPORT_ITEMS_PER_KIND).map(sanitizeImportedModel)
         : [];
-      const importedWorkflows = Array.isArray(doc.savedWorkflows)
-        ? doc.savedWorkflows
-            .slice(0, MAX_IMPORT_ITEMS_PER_KIND)
-            .map(sanitizeSavedWorkflow)
-            .filter((entry): entry is SavedWorkflowEntry => entry !== null)
-        : [];
       const importedCollections = Array.isArray(doc.collections)
         ? doc.collections
             .slice(0, MAX_COLLECTIONS)
@@ -1082,14 +1080,13 @@ export function usePersonalRadar(
       const importedItems: SavedRadarItem[] = importedBaseItems.map(addSavedRadarItemMetadata);
       const importedTools: SavedDiscoveredTool[] = importedBaseTools.map(addSavedToolMetadata);
 
-      // Allow import if any of the four types have items
+      // Allow import if any of the three types have items
       if (
         importedItems.length === 0 &&
         importedTools.length === 0 &&
-        importedModels.length === 0 &&
-        importedWorkflows.length === 0
+        importedModels.length === 0
       ) {
-        throw new Error("No valid tracked repositories, apps, models, or workflows found in this file.");
+        throw new Error("No valid tracked repositories, apps, or models found in this file.");
       }
 
       const knownInterests = new Set<string>(RADAR_INTERESTS.map((i) => i.id));
@@ -1125,9 +1122,6 @@ export function usePersonalRadar(
           savedItems: uniqueByUrl([...importedItems, ...profile.savedItems]),
           savedTools: uniqueByUrl([...importedTools, ...profile.savedTools]),
           savedModels: uniqueByUrl([...importedModels, ...profile.savedModels]),
-          savedWorkflows: [
-            ...new Map([...importedWorkflows, ...profile.savedWorkflows].map((w) => [w.slug, w])).values(),
-          ],
           collections: mergedCollections,
           collectionMemberships: mergedMemberships,
           interests:
@@ -1157,49 +1151,6 @@ export function usePersonalRadar(
   const markSavedUpdatesReviewed = useCallback(() => {
     updateProfile((profile) => ({ ...profile, savedProjectUpdates: [] }));
   }, []);
-
-  const toggleSavedWorkflow = useCallback((slug: string) => {
-    if (!/^[a-z0-9-]+$/.test(slug)) return;
-    updateProfile((profile) => {
-      const exists = profile.savedWorkflows.some((entry) => entry.slug === slug);
-      const savedWorkflows = exists
-        ? profile.savedWorkflows.filter((entry) => entry.slug !== slug)
-        : [
-            {
-              slug,
-              status: "Considering" as ToolkitStatus,
-              addedAt: new Date().toISOString(),
-            },
-            ...profile.savedWorkflows,
-          ];
-      return { ...profile, savedWorkflows };
-    });
-  }, []);
-
-  const updateWorkflowDetails = useCallback(
-    (
-      slug: string,
-      details: Pick<SavedWorkflowEntry, "status" | "purpose" | "integrationLocation">,
-    ) => {
-      updateProfile((profile) => ({
-        ...profile,
-        savedWorkflows: profile.savedWorkflows.map((entry) =>
-          entry.slug === slug
-            ? {
-                ...entry,
-                status: details.status,
-                purpose: trimImportedText(details.purpose, MAX_PURPOSE_LENGTH),
-                integrationLocation: trimImportedText(
-                  details.integrationLocation,
-                  MAX_INTEGRATION_LOCATION_LENGTH,
-                ),
-              }
-            : entry,
-        ),
-      }));
-    },
-    [],
-  );
 
   const createCollection = useCallback((name: string): ToolkitCollection | null => {
     const trimmed = name.trim().slice(0, MAX_COLLECTION_NAME_LENGTH);
@@ -1275,11 +1226,9 @@ export function usePersonalRadar(
     toggleSaved,
     toggleSavedTool,
     toggleSavedModel,
-    toggleSavedWorkflow,
     updateModelStatus,
     updateModelNotes,
     updateModelDetails,
-    updateWorkflowDetails,
     createCollection,
     deleteCollection,
     toggleCollectionMembership,

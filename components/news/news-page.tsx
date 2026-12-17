@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Mail, MessageSquare, Radio, Search } from "lucide-react";
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { SiteHeader } from "@/components/layout/site-header";
 import { formatDisplayDate, formatShortDate } from "@/lib/format";
 import type { NewsCategory, NewsReport } from "@/types/radar";
@@ -65,9 +66,9 @@ export function NewsPageView({
       <div className="news-main">
         <header className="news-hero">
           <div className="news-hero-copy">
-            <h1>AI &amp; Tech Briefing</h1>
+            <h1>The Briefing</h1>
             <p>
-              Updates from AI labs, engineering blogs, tech press, and Hacker News, linked to original sources.
+              Lab announcements, research papers, engineering write-ups, and industry chatter — linked to original sources.
             </p>
           </div>
           <p className="news-edition-meta">
@@ -81,7 +82,7 @@ export function NewsPageView({
         <section className="news-feed-section" aria-labelledby="news-feed-heading">
           <div className="news-feed-heading">
             <div>
-              <h2 id="news-feed-heading">Latest stories</h2>
+              <h2 id="news-feed-heading">Latest dispatches</h2>
               <p aria-live="polite">
                 Showing {Math.min(visibleArticles.length, filteredArticles.length)} of {filteredArticles.length} stories
               </p>
@@ -177,7 +178,11 @@ export function NewsPageView({
                       <div className="news-article-actions">
                         {article.discussionUrl && (
                           <a href={article.discussionUrl} target="_blank" rel="noreferrer">
-                            <MessageSquare size={13} aria-hidden="true" />{" "}
+                            {isGithubUrl(article.discussionUrl) ? (
+                              <GithubIcon size={13} />
+                            ) : (
+                              <MessageSquare size={13} aria-hidden="true" />
+                            )}{" "}
                             {article.discussionUrl.includes("github.com")
                               ? "Code repo"
                               : typeof article.comments === "number"
@@ -196,8 +201,8 @@ export function NewsPageView({
             </div>
           ) : (
             <div className="tools-empty-state">
-              <h2>No news stories match these filters</h2>
-              <p>Clear your search or switch publication categories to view all collected stories.</p>
+              <h2>Nothing in the briefing matches those filters.</h2>
+              <p>Clear your search or switch publication categories to view every collected story.</p>
               <button
                 type="button"
                 onClick={() => {

@@ -1,14 +1,10 @@
-import type { RadarReport, RadarItem, RadarTrendsReport, ToolDiscoveryReport, NewsArticle, OpenRouterPeriodData, ModelTrendRecord } from "@/types/radar";
+import type { RadarItem, RadarTrendsReport, ToolDiscoveryReport, NewsArticle, OpenRouterPeriodData, ModelTrendRecord } from "@/types/radar";
 import { getRadarReport } from "./radar";
 import { getToolsReport } from "./tool-discovery";
-import { slimRadarReportForClient, slimItemForClient } from "./radar";
-import {
-  isRisingRepoCandidate,
-  risingVelocityScore,
-  RISING_MAX_STARS,
-  selectFrontPageHighlights,
-} from "./front-page";
+import { slimItemForClient } from "./radar";
+import { selectFrontPageHighlights } from "./front-page";
 import { mergeNewsAndPapers, getNewsReport } from "./news";
+import { normalizeExplorePagination } from "./explore-pagination";
 
 /**
  * Purpose-specific slim selectors for radar data.
@@ -91,9 +87,10 @@ export interface ExploreRadarData {
 }
 
 export async function getExploreRadarData(
-  page = 1,
-  pageSize = 50,
+  rawPage = 1,
+  rawPageSize = 50,
 ): Promise<ExploreRadarData | null> {
+  const { page, pageSize } = normalizeExplorePagination(rawPage, rawPageSize);
   const [report, toolsReport] = await Promise.all([
     getRadarReport(),
     getToolsReport(),

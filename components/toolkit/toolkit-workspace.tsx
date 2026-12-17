@@ -19,7 +19,6 @@ import {
   Sparkles,
   Star,
   Upload,
-  Workflow,
   X,
 } from "lucide-react";
 import { ProjectComparison } from "@/components/compare/project-comparison";
@@ -28,8 +27,10 @@ import { MAX_COMPARE_ITEMS } from "@/components/dashboard/dashboard-constants";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
+import { HuggingFaceIcon, isHuggingFaceUrl } from "@/components/ui/hugging-face-icon";
+import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
-import { CURATED_WORKFLOWS, type CuratedWorkflow } from "@/data/workflows";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import {
   buildCatalogEntities,
@@ -43,12 +44,12 @@ import { getProjectSlug } from "@/lib/project-slug";
 import { parseWatchlistTarget } from "@/lib/watchlist-checker";
 import type {
   DiscoveredTool,
+  ModelCheckResult,
   RadarItem,
   RadarReport,
   SavedDiscoveredTool,
   SavedModel,
   SavedRadarItem,
-  SavedWorkflowEntry,
   ToolDiscoveryReport,
   ToolkitStatus,
   ToolkitStatusFilter,
@@ -63,7 +64,6 @@ const TOOLKIT_TABS: Array<{ id: ToolkitTypeFilter; label: string }> = [
   { id: "apps", label: "Apps" },
   { id: "repositories", label: "Repositories" },
   { id: "models", label: "Models" },
-  { id: "workflows", label: "Workflows" },
 ];
 
 const STATUS_FILTERS: Array<{ id: ToolkitStatusFilter; label: string }> = [
@@ -75,6 +75,17 @@ const STATUS_FILTERS: Array<{ id: ToolkitStatusFilter; label: string }> = [
 ];
 
 const STARTER_ENTITY_SLUGS = ["n8n", "unslothai--unsloth", "heygen-com--hyperframes"];
+
+interface WatchlistCheckResultPayload {
+  requested?: string;
+  canonicalUrl?: string;
+  ok: boolean;
+  item?: RadarItem;
+  tool?: DiscoveredTool;
+  model?: SavedModel;
+  modelCheck?: ModelCheckResult;
+  error?: string;
+}
 
 type UnifiedToolkitEntry =
   | {
@@ -120,25 +131,7 @@ type UnifiedToolkitEntry =
       addedAt: string;
       sourceHref: string;
       model: SavedModel;
-    }
-  | {
-      kind: "workflows";
-      key: string;
-      slug: string;
-      title: string;
-      description: string;
-      category: string;
-      status: ToolkitStatus;
-      purpose?: string;
-      integrationLocation?: string;
-      addedAt: string;
-      workflow: CuratedWorkflow;
-      saved: SavedWorkflowEntry;
     };
-
-function buildWorkflowMembershipKey(slug: string) {
-  return `workflow:${slug}`;
-}
 
 export function ToolkitWorkspace({
   radarReport,
@@ -188,11 +181,9 @@ export function ToolkitWorkspace({
     toggleSaved,
     toggleSavedTool,
     toggleSavedModel,
-    toggleSavedWorkflow,
     updateSavedItemDetails,
     updateSavedToolDetails,
     updateModelDetails,
-    updateWorkflowDetails,
     createCollection,
     deleteCollection,
     toggleCollectionMembership,
@@ -223,11 +214,6 @@ export function ToolkitWorkspace({
     }
     return map;
   }, [catalogEntities]);
-
-  const workflowBySlug = useMemo(
-    () => new Map(CURATED_WORKFLOWS.map((workflow) => [workflow.slug, workflow])),
-    [],
-  );
 
   const allSavedEntries = useMemo<UnifiedToolkitEntry[]>(() => {
     const entries: UnifiedToolkitEntry[] = [];
@@ -289,27 +275,8 @@ export function ToolkitWorkspace({
       });
     }
 
-    for (const savedWf of profile.savedWorkflows) {
-      const workflow = workflowBySlug.get(savedWf.slug);
-      if (!workflow) continue;
-      entries.push({
-        kind: "workflows",
-        key: buildWorkflowMembershipKey(workflow.slug),
-        slug: workflow.slug,
-        title: workflow.title,
-        description: workflow.summary,
-        category: `${workflow.steps.length}-step workflow · ${workflow.costProfile}`,
-        status: savedWf.status,
-        purpose: savedWf.purpose,
-        integrationLocation: savedWf.integrationLocation,
-        addedAt: savedWf.addedAt,
-        workflow,
-        saved: savedWf,
-      });
-    }
-
     return entries.sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt));
-  }, [profile.savedTools, profile.savedItems, profile.savedModels, profile.savedWorkflows, slugByUrl, workflowBySlug]);
+  }, [profile.savedTools, profile.savedItems, profile.savedModels, slugByUrl]);
 
   const tabCounts = useMemo<Record<ToolkitTypeFilter, number>>(
     () => ({
@@ -317,7 +284,6 @@ export function ToolkitWorkspace({
       apps: allSavedEntries.filter((entry) => entry.kind === "apps").length,
       repositories: allSavedEntries.filter((entry) => entry.kind === "repositories").length,
       models: allSavedEntries.filter((entry) => entry.kind === "models").length,
-      workflows: allSavedEntries.filter((entry) => entry.kind === "workflows").length,
     }),
     [allSavedEntries],
   );
@@ -374,17 +340,6 @@ export function ToolkitWorkspace({
       .slice(0, 6);
   }, [query, customWatchTarget, allSavedEntries, catalogEntities]);
 
-  const quickAddWorkflows = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
-    if (!trimmed || customWatchTarget) return [];
-    const savedSlugs = new Set(profile.savedWorkflows.map((entry) => entry.slug));
-    return CURATED_WORKFLOWS.filter(
-      (wf) =>
-        !savedSlugs.has(wf.slug) &&
-        `${wf.title} ${wf.summary} ${wf.costProfile}`.toLowerCase().includes(trimmed),
-    ).slice(0, 3);
-  }, [query, customWatchTarget, profile.savedWorkflows]);
-
   const starterEntities = useMemo(() => {
     const picked = STARTER_ENTITY_SLUGS.map((slug) =>
       catalogEntities.find((entity) => entity.slug === slug),
@@ -412,6 +367,25 @@ export function ToolkitWorkspace({
       if (model) toggleSavedModel(model);
       return;
     }
+    const isCombined = Boolean(
+      entity.tool && entity.radarItem && entity.kinds.includes("repos"),
+    );
+    if (isCombined && entity.tool && entity.radarItem) {
+      const toolSaved = profile.savedTools.some(
+        (tool) => normalizeWatchlistUrl(tool.url) === normalizeWatchlistUrl(entity.tool!.url),
+      );
+      const itemSaved = profile.savedItems.some(
+        (item) => normalizeWatchlistUrl(item.url) === normalizeWatchlistUrl(entity.radarItem!.url),
+      );
+      if (toolSaved || itemSaved) {
+        if (toolSaved) toggleSavedTool(entity.tool);
+        if (itemSaved) toggleSaved(entity.radarItem);
+      } else {
+        toggleSavedTool(entity.tool);
+        toggleSaved(entity.radarItem);
+      }
+      return;
+    }
     if (entity.tool) {
       toggleSavedTool(entity.tool);
       return;
@@ -426,12 +400,24 @@ export function ToolkitWorkspace({
     if (entity.kinds.includes("models")) {
       return profile.savedModels.some((m) => normalizeWatchlistUrl(m.url) === norm);
     }
-    if (entity.tool) {
-      return profile.savedTools.some((t) => normalizeWatchlistUrl(t.url) === normalizeWatchlistUrl(entity.tool!.url));
-    }
-    if (entity.radarItem) {
-      return profile.savedItems.some((i) => normalizeWatchlistUrl(i.url) === normalizeWatchlistUrl(entity.radarItem!.url));
-    }
+    const isCombined = Boolean(
+      entity.tool && entity.radarItem && entity.kinds.includes("repos"),
+    );
+    const toolSaved = Boolean(
+      entity.tool &&
+        profile.savedTools.some(
+          (tool) => normalizeWatchlistUrl(tool.url) === normalizeWatchlistUrl(entity.tool!.url),
+        ),
+    );
+    const itemSaved = Boolean(
+      entity.radarItem &&
+        profile.savedItems.some(
+          (item) => normalizeWatchlistUrl(item.url) === normalizeWatchlistUrl(entity.radarItem!.url),
+        ),
+    );
+    if (isCombined) return toolSaved || itemSaved;
+    if (entity.tool) return toolSaved;
+    if (entity.radarItem) return itemSaved;
     return false;
   }
 
@@ -448,22 +434,17 @@ export function ToolkitWorkspace({
       });
       const payload = (await response.json()) as {
         error?: string;
-        results?: Array<{
-          ok: boolean;
-          item?: RadarItem;
-          tool?: DiscoveredTool;
-          error?: string;
-        }>;
+        results?: WatchlistCheckResultPayload[];
       };
       const result = payload.results?.[0];
-      if (!response.ok || !result || !result.ok || (!result.item && !result.tool)) {
+      if (!response.ok || !result || !result.ok || (!result.item && !result.tool && !result.model)) {
         setErrorMessage(result?.error ?? payload.error ?? "Could not resolve that repository or URL.");
         return;
       }
       applyLiveCheckResults([result], { addNew: true });
       setQuery("");
       setStatusMessage(
-        `Added ${result.tool?.name ?? stripDecorativeEmoji(result.item?.title ?? "") ?? customWatchTarget.canonicalUrl} to Watchlist.`,
+        `Added ${result.model?.name ?? result.tool?.name ?? stripDecorativeEmoji(result.item?.title ?? "") ?? customWatchTarget.canonicalUrl} to My Toolkit.`,
       );
     } catch {
       setErrorMessage("Network error checking that URL. Please try again.");
@@ -477,6 +458,9 @@ export function ToolkitWorkspace({
     const targets = [
       ...profile.savedItems.map((item) => item.url),
       ...profile.savedTools.map((tool) => tool.url),
+      ...profile.savedModels
+        .filter((model) => model.type === "huggingface")
+        .map((model) => model.url),
     ];
     if (targets.length === 0) return;
 
@@ -485,7 +469,7 @@ export function ToolkitWorkspace({
     setIsCheckingUpdates(true);
 
     try {
-      const allResults: Array<{ ok: boolean; item?: RadarItem; tool?: DiscoveredTool; error?: string }> = [];
+      const allResults: WatchlistCheckResultPayload[] = [];
       let failedTargets = 0;
 
       for (let i = 0; i < targets.length; i += WATCHLIST_CHECK_CHUNK_SIZE) {
@@ -497,7 +481,7 @@ export function ToolkitWorkspace({
         });
         const payload = (await response.json()) as {
           error?: string;
-          results?: Array<{ ok: boolean; item?: RadarItem; tool?: DiscoveredTool; error?: string }>;
+          results?: WatchlistCheckResultPayload[];
         };
         if (!response.ok || !Array.isArray(payload.results)) {
           failedTargets += chunk.length;
@@ -531,7 +515,6 @@ export function ToolkitWorkspace({
       savedItems: profile.savedItems,
       savedTools: profile.savedTools,
       savedModels: profile.savedModels,
-      savedWorkflows: profile.savedWorkflows,
       collections: profile.collections,
       collectionMemberships: profile.collectionMemberships,
       interests: profile.interests,
@@ -600,8 +583,7 @@ export function ToolkitWorkspace({
   function saveEntryDetails(entry: UnifiedToolkitEntry, details: ToolkitEntryDetails) {
     if (entry.kind === "apps") updateSavedToolDetails(entry.tool.url, details);
     else if (entry.kind === "repositories") updateSavedItemDetails(entry.item.url, details);
-    else if (entry.kind === "models") updateModelDetails(entry.model.url, details);
-    else updateWorkflowDetails(entry.workflow.slug, details);
+    else updateModelDetails(entry.model.url, details);
     setStatusMessage(`Saved toolkit notes for "${entry.title}".`);
   }
 
@@ -619,9 +601,9 @@ export function ToolkitWorkspace({
               <Bookmark size={14} aria-hidden="true" />
               Personal workspace
             </span>
-            <h1>Watchlist & My Toolkit</h1>
+            <h1>My Toolkit</h1>
             <p>
-              Keep saved apps, open-source repositories, AI models, and multi-step workflows in one organized workspace with status tracking, collections, and live release checks.
+              Saved apps, repositories, and models — private to this browser, with status notes, collections, and live release checks.
             </p>
           </div>
 
@@ -630,7 +612,14 @@ export function ToolkitWorkspace({
               <button
                 type="button"
                 className={styles.utilityButton}
-                disabled={!isReady || isCheckingUpdates || profile.savedItems.length + profile.savedTools.length === 0}
+                disabled={
+                  !isReady ||
+                  isCheckingUpdates ||
+                  profile.savedItems.length +
+                    profile.savedTools.length +
+                    profile.savedModels.filter((model) => model.type === "huggingface").length ===
+                    0
+                }
                 onClick={handleRefreshWatchlist}
               >
                 <RefreshCw size={14} aria-hidden="true" />
@@ -820,13 +809,23 @@ export function ToolkitWorkspace({
                 <span>
                   {customWatchTarget.kind === "github"
                     ? "GitHub repository detected"
-                    : "Web URL detected"}
+                    : customWatchTarget.kind === "huggingface_model"
+                      ? "Hugging Face model detected"
+                      : customWatchTarget.kind === "openrouter_model"
+                        ? "OpenRouter model detected"
+                        : customWatchTarget.kind === "huggingface_space"
+                          ? "Hugging Face Space detected"
+                          : "Web URL detected"}
                 </span>
                 <code>{customWatchTarget.canonicalUrl}</code>
               </div>
               <div className={styles.customTargetActions}>
-                {alreadyTrackedTarget ? (
-                  <span className={styles.metaCaption}>Already in your Watchlist</span>
+                {customWatchTarget.kind === "openrouter_model" ? (
+                  <span className={styles.metaCaption}>
+                    OpenRouter activity comes from the latest report; save OpenRouter models from Explore.
+                  </span>
+                ) : alreadyTrackedTarget ? (
+                  <span className={styles.metaCaption}>Already in My Toolkit</span>
                 ) : (
                   <button
                     type="button"
@@ -834,14 +833,14 @@ export function ToolkitWorkspace({
                     disabled={isAddingTarget}
                     onClick={handleTrackCustomTarget}
                   >
-                    {isAddingTarget ? "Checking URL…" : "Track URL in Watchlist"}
+                    {isAddingTarget ? "Checking URL…" : "Add to My Toolkit"}
                   </button>
                 )}
               </div>
             </div>
           )}
 
-          {(quickAddEntities.length > 0 || quickAddWorkflows.length > 0) && (
+          {quickAddEntities.length > 0 && (
             <div className={styles.suggestionsBar} aria-label="Quick add matching catalog items">
               <span className={styles.suggestionsLabel}>Quick add from catalog:</span>
               {quickAddEntities.map((entity) => (
@@ -852,16 +851,6 @@ export function ToolkitWorkspace({
                   onClick={() => saveCatalogEntity(entity)}
                 >
                   <Plus size={12} aria-hidden="true" /> {entity.title}
-                </button>
-              ))}
-              {quickAddWorkflows.map((workflow) => (
-                <button
-                  key={workflow.slug}
-                  type="button"
-                  className={styles.suggestionChip}
-                  onClick={() => toggleSavedWorkflow(workflow.slug)}
-                >
-                  <Workflow size={12} aria-hidden="true" /> {workflow.title}
                 </button>
               ))}
             </div>
@@ -942,25 +931,22 @@ export function ToolkitWorkspace({
             <div className={styles.emptyCard}>
               <div className={styles.emptyIntro}>
                 <h2>Loading your saved toolkit…</h2>
-                <p>Reading locally saved apps, repositories, models, and workflows.</p>
+                <p>Reading locally saved apps, repositories, and models.</p>
               </div>
             </div>
           ) : !hasSavedAnything ? (
             <div className={styles.emptyCard}>
               <div className={styles.emptyIntro}>
                 <Bookmark size={24} aria-hidden="true" />
-                <h2>Nothing saved yet</h2>
+                <h2>Your toolkit is empty</h2>
                 <p>
-                  Search above to find and save apps, repositories, models, or workflows to your toolkit — or start from Explore or the Workflow Library.
+                  Save apps, repositories, or models from Explore, or start with a verified pick below.
                 </p>
               </div>
 
               <div className={styles.emptyActions}>
                 <Link className={styles.primaryAction} href="/explore">
-                  <Sparkles size={15} aria-hidden="true" /> Browse Explore by task
-                </Link>
-                <Link className={styles.utilityButton} href="/workflows">
-                  <Workflow size={15} aria-hidden="true" /> Browse Workflows
+                  <Sparkles size={15} aria-hidden="true" /> Browse the radar
                 </Link>
               </div>
 
@@ -991,8 +977,8 @@ export function ToolkitWorkspace({
           ) : filteredEntries.length === 0 ? (
             <div className={styles.emptyCard}>
               <div className={styles.emptyIntro}>
-                <h2>No matching items in this view</h2>
-                <p>Try clearing your search, switching types, or selecting All collections.</p>
+                <h2>Nothing matches this view.</h2>
+                <p>Clear the search, switch type tabs, or choose All collections.</p>
               </div>
               <div className={styles.emptyActions}>
                 <button
@@ -1020,15 +1006,9 @@ export function ToolkitWorkspace({
 
               <ul className={catalogRowStyles.list}>
                 {filteredEntries.map((entry) => {
-                  const catalogMatch =
-                    entry.kind !== "workflows"
-                      ? entityByUrl.get(normalizeWatchlistUrl(entry.sourceHref))
-                      : undefined;
+                  const catalogMatch = entityByUrl.get(normalizeWatchlistUrl(entry.sourceHref));
                   const resolvedSlug = catalogMatch?.slug ?? entry.slug;
-                  const internalHref =
-                    entry.kind === "workflows"
-                      ? `/workflows/${entry.slug}`
-                      : `/tools/${resolvedSlug}`;
+                  const internalHref = `/tools/${resolvedSlug}`;
 
                   const assignedCollections = profile.collectionMemberships[entry.key] ?? [];
                   const isExpanded = expandedKeys.includes(entry.key);
@@ -1040,10 +1020,7 @@ export function ToolkitWorkspace({
                           ? "App"
                           : entry.kind === "repositories"
                             ? "Repository"
-                            : entry.kind === "models"
-                              ? "Model"
-                              : "Workflow",
-                      accent: entry.kind === "workflows",
+                            : "Model",
                     },
                     { label: entry.category },
                     ...(dateLabel ? [{ label: `Saved ${dateLabel}` }] : []),
@@ -1066,8 +1043,14 @@ export function ToolkitWorkspace({
                     }
                     tiles.push({
                       key: "code",
-                      icon: <Code2 size={14} aria-hidden="true" />,
-                      label: "Code",
+                      icon: isGithubUrl(entry.repoSourceHref ?? entry.sourceHref) ? (
+                        <GithubIcon size={14} />
+                      ) : isHuggingFaceUrl(entry.repoSourceHref ?? entry.sourceHref) ? (
+                        <HuggingFaceIcon size={14} />
+                      ) : (
+                        <Code2 size={14} aria-hidden="true" />
+                      ),
+                      label: isGithubUrl(entry.repoSourceHref ?? entry.sourceHref) || isHuggingFaceUrl(entry.repoSourceHref ?? entry.sourceHref) ? "" : "Code",
                       href: entry.repoSourceHref ?? entry.sourceHref,
                       external: true,
                       ariaLabel: `Open repository ${entry.title}`,
@@ -1104,8 +1087,8 @@ export function ToolkitWorkspace({
                     }
                     tiles.push({
                       key: "source",
-                      icon: <ArrowUpRight size={14} aria-hidden="true" />,
-                      label: "Open",
+                      icon: <SourceLinkIcon url={entry.sourceHref} />,
+                      label: hasBrandSourceIcon(entry.sourceHref) ? "" : "Open",
                       href: entry.sourceHref,
                       external: true,
                       ariaLabel: `Open ${entry.title} externally`,
@@ -1113,26 +1096,16 @@ export function ToolkitWorkspace({
                   } else if (entry.kind === "apps") {
                     tiles.push({
                       key: "open",
-                      icon: <ArrowUpRight size={14} aria-hidden="true" />,
-                      label: "Open",
+                      icon: <SourceLinkIcon url={entry.sourceHref} />,
+                      label: hasBrandSourceIcon(entry.sourceHref) ? "" : "Open",
                       href: entry.sourceHref,
                       external: true,
                       ariaLabel: `Open ${entry.title} externally`,
                     });
-                  } else {
-                    tiles.push({
-                      key: "steps",
-                      icon: <Workflow size={14} aria-hidden="true" />,
-                      label: `${entry.workflow.steps.length} steps`,
-                      href: `/workflows/${entry.workflow.slug}`,
-                      ariaLabel: `Open ${entry.title} workflow guide`,
-                    });
                   }
 
                   const icon =
-                    entry.kind === "workflows" ? (
-                      <ProjectIdentityIcon size={48} name={entry.title} kind="generic" category="Workflow" />
-                    ) : entry.kind === "apps" ? (
+                    entry.kind === "apps" ? (
                       <ProjectIdentityIcon
                         size={48}
                         name={entry.title}
@@ -1153,9 +1126,10 @@ export function ToolkitWorkspace({
                       <ProjectIdentityIcon
                         size={48}
                         name={entry.title}
+                        url={entry.sourceHref}
+                        iconUrl={entry.model.icon_url}
                         kind="generic"
                         category={entry.category}
-                        sourceTypes={entry.model.type === "huggingface" ? ["huggingface"] : undefined}
                       />
                     );
 
@@ -1176,8 +1150,7 @@ export function ToolkitWorkspace({
                       onToggle={() => {
                         if (entry.kind === "apps") toggleSavedTool(entry.tool);
                         else if (entry.kind === "repositories") toggleSaved(entry.item);
-                        else if (entry.kind === "models") toggleSavedModel(entry.model);
-                        else toggleSavedWorkflow(entry.workflow.slug);
+                        else toggleSavedModel(entry.model);
                       }}
                     />
                   );
@@ -1202,6 +1175,17 @@ export function ToolkitWorkspace({
                           {isExpanded ? "Hide notes" : "Notes & collections"}
                         </button>
                       </div>
+                      {entry.kind === "models" && (
+                        <p className={styles.metaCaption}>
+                          {entry.model.type === "openrouter"
+                            ? `OpenRouter usage is report-based${catalogMatch?.updatedAt ? ` (as of ${formatDisplayDate(catalogMatch.updatedAt) ?? catalogMatch.updatedAt})` : ""}; no live revision check is performed.`
+                            : entry.model.lastCheckResult?.error
+                              ? `Hugging Face revision check failed${entry.model.lastCheckedAt ? ` (${formatDisplayDate(entry.model.lastCheckedAt) ?? entry.model.lastCheckedAt})` : ""}.`
+                              : entry.model.lastCheckResult?.currentRevision
+                                ? `Hugging Face revision ${entry.model.lastCheckResult.revisionChanged ? "changed" : "unchanged"} (${entry.model.lastCheckResult.currentRevision.slice(0, 7)})${entry.model.lastCheckedAt ? ` · checked ${formatDisplayDate(entry.model.lastCheckedAt) ?? entry.model.lastCheckedAt}` : ""}.`
+                                : "Hugging Face revision not checked yet. Use Check updates to establish a baseline."}
+                        </p>
+                      )}
 
                       {isExpanded && (
                         <div className={styles.detailsPanel}>
@@ -1260,9 +1244,8 @@ export function ToolkitWorkspace({
         </section>
 
         <footer className={styles.footer}>
-          <span>AI Tech Radar — Watchlist & My Toolkit</span>
+          <span>AI Tech Radar — My Toolkit</span>
           <div className={styles.utilityRow}>
-            <Link href="/workflows">Workflows</Link>
             <Link href="/explore">Explore</Link>
             <Link href="/methodology">Methodology</Link>
           </div>

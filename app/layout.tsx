@@ -1,15 +1,43 @@
 import { Analytics } from "@vercel/analytics/next";
+import localFont from "next/font/local";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { jsonLdScriptAttributes } from "@/lib/breadcrumb-schema";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
+const fraunces = localFont({
+  src: "./fonts/fraunces-latin-400-700.woff2",
+  variable: "--font-display",
+  weight: "400 700",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
+const plexSans = localFont({
+  src: "./fonts/ibm-plex-sans-latin-400-700.woff2",
+  variable: "--font-body",
+  weight: "400 700",
+  display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
+});
+
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-mono",
+  display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+});
+
 const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 const GA_MEASUREMENT_ID = /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : "";
 
 const siteDescription =
-  "Find source-linked AI apps, open-source projects, research papers, and technology discussions. Daily discovery signals for developers and AI builders.";
+  "An open observatory for AI apps, open-source projects, models, and tech news — collected daily, ranked by observed signals, and linked to every source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -112,7 +140,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}
+    >
       <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">
           Skip to main content
