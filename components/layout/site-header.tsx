@@ -35,11 +35,18 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
           Explore
         </Link>
         <Link
+          className={`header-text-link ${isTrending ? "is-active" : ""}`}
+          href="/trending"
+          aria-current={isTrending ? "page" : undefined}
+        >
+          Trending
+        </Link>
+        <Link
           className={`header-text-link ${isNews ? "is-active" : ""}`}
           href="/news"
           aria-current={isNews ? "page" : undefined}
         >
-          News &amp; Events
+          News
         </Link>
         <Link
           className={`header-text-link ${isWatchlist ? "is-active" : ""}`}
