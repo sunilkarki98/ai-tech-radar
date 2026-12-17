@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   RADAR_INTERESTS,
   ROLE_DEFAULT_INTERESTS,
+  getMatchingInterestLabels,
   matchesRadarInterests,
   matchesToolInterests,
   resolveEffectiveInterests,
@@ -101,4 +102,16 @@ test("matchesRadarInterests and matchesToolInterests cover Marketers, Designers,
   assert.equal(matchesRadarInterests(guardRepo, ["ai-security"]), true);
   assert.equal(matchesRadarInterests(hfPaper, ["research-papers"]), true);
   assert.equal(matchesRadarInterests(hfPaper, ["marketing-growth"]), false);
+});
+
+
+test("getMatchingInterestLabels explains which selected topics matched", () => {
+  assert.deepEqual(
+    getMatchingInterestLabels(
+      "DeepSeek multimodal coding model with image editing, reasoning and tool calling.",
+      ["ai-coding", "agents-mcp", "design-media"],
+    ),
+    ["AI agents & MCP", "AI coding tools", "Design & visual AI"],
+  );
+  assert.deepEqual(getMatchingInterestLabels("General language model", ["ai-security"]), []);
 });

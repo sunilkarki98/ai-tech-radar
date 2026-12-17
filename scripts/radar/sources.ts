@@ -1,5 +1,5 @@
 import { isCodeRepoUrl } from "../../lib/link-label.ts";
-import { fetchJson, HttpStatusError, mapWithConcurrency } from "../shared/http.ts";
+import { fetchJson, HttpStatusError, fetchPublicText, mapWithConcurrency } from "../shared/http.ts";
 import { clean, extractReadmeSummary, parseDatetime, safeInt } from "../shared/text.ts";
 import {
   AGENT_CATEGORIES,
