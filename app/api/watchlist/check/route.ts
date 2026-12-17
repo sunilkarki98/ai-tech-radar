@@ -3,14 +3,13 @@ import type { IncomingMessage } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
-import type { DiscoveredTool, RadarItem } from "@/types/radar";
+import type { DiscoveredTool, RadarItem, SavedModel } from "@/types/radar";
 import { isAllowedOrigin } from "@/lib/request-origin";
 import {
   buildDiscoveredToolFromWebSignal,
   buildRadarItemFromGithubApi,
   buildRadarItemFromGithubAtom,
   checkHuggingFaceModelUpdate,
-  checkOpenRouterModelUpdate,
   extractWebAppSignal,
   isPublicIpAddress,
   isSafePublicHttpUrl,
@@ -27,10 +26,17 @@ import {
   headersForRedirect,
   resolvePublicAddress,
 } from "@/lib/watchlist-ssrf.server";
+import {
+  MAX_BATCH_TARGETS,
+  RequestBodyTooLargeError,
+  getWatchlistClientKey,
+  parseWatchlistRequestBody,
+  readBoundedRequestBody,
+} from "@/lib/watchlist-request";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 500;
-export const MAX_BATCH_TARGETS = 20;
+export { MAX_BATCH_TARGETS };
 const CHECK_CONCURRENCY = 4;
 const MAX_BODY_BYTES = 512 * 1024;
 const MAX_JSON_BYTES = 512 * 1024;
@@ -42,30 +48,16 @@ export interface WatchlistCheckEntryResult {
   requested: string;
   canonicalUrl?: string;
   ok: boolean;
-  kind?: "repo" | "tool";
+  kind?: "repo" | "tool" | "model";
   item?: RadarItem;
   tool?: DiscoveredTool;
+  model?: SavedModel;
+  modelCheck?: ModelCheckResult;
   error?: string;
 }
 
 const checkCache = new BoundedTtlCache<WatchlistCheckEntryResult>(MAX_CACHE_ENTRIES, CACHE_TTL_MS);
 const rateLimiter = new SlidingWindowRateLimiter(30, 60_000);
-
-function firstHeaderIp(value: string | null): string | null {
-  if (!value) return null;
-  const first = value.split(",")[0]?.trim();
-  return first || null;
-}
-
-function getClientIp(request: Request): string {
-  return (
-    firstHeaderIp(request.headers.get("x-vercel-forwarded-for")) ??
-    firstHeaderIp(request.headers.get("cf-connecting-ip")) ??
-    request.headers.get("x-real-ip")?.trim() ??
-    firstHeaderIp(request.headers.get("x-forwarded-for")) ??
-    "unknown"
-  );
-}
 
 async function mapBounded<T, R>(
   items: readonly T[],
@@ -506,64 +498,62 @@ async function resolveTarget(requested: string): Promise<WatchlistCheckEntryResu
     } else if (parsed.kind === "huggingface_space") {
       result = await checkHuggingFaceSpaceTarget(requested, parsed);
     } else if (parsed.kind === "huggingface_model") {
-      const checkResult = await checkHuggingFaceModelUpdate(parsed, undefined, { timeoutMs: REQUEST_TIMEOUT_MS });
-      result = {
-        requested,
-        canonicalUrl: parsed.canonicalUrl,
-        ok: !checkResult.error,
-        kind: "tool",
-        tool: {
-          name: parsed.modelId,
-          description: checkResult.raw?.description as string ?? `Hugging Face model: ${parsed.modelId}`,
+      const checkResult = await checkHuggingFaceModelUpdate(parsed, undefined, {
+        timeoutMs: REQUEST_TIMEOUT_MS,
+      });
+      if (checkResult.error || !checkResult.currentRevision) {
+        result = {
+          requested,
+          canonicalUrl: parsed.canonicalUrl,
+          ok: false,
+          kind: "model",
+          modelCheck: checkResult,
+          error: checkResult.error ?? "Could not retrieve Hugging Face model revision.",
+        };
+      } else {
+        const raw = checkResult.raw ?? {};
+        const modelName =
+          typeof raw.title === "string" && raw.title.trim()
+            ? raw.title.trim().slice(0, 180)
+            : parsed.modelId;
+        const description =
+          typeof raw.description === "string" && raw.description.trim()
+            ? raw.description.trim().slice(0, 500)
+            : `Hugging Face model: ${parsed.modelId}`;
+        const tags = Array.isArray(raw.tags)
+          ? raw.tags.filter((tag): tag is string => typeof tag === "string").slice(0, 20)
+          : undefined;
+        const model: SavedModel = {
+          id: `hf:${parsed.modelId}`,
+          type: "huggingface",
+          modelId: parsed.modelId,
+          name: modelName,
+          description,
           url: parsed.canonicalUrl,
-          categories: ["Hugging Face Model"],
-          published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
-          repository_created_at: null,
-          discovery_sources: [
-            { type: "huggingface", url: parsed.canonicalUrl, published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString() },
-          ],
-          signals: {
-            likes: checkResult.raw?.likes as number | undefined,
-            updated_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
-            topics: checkResult.raw?.tags as string[] | undefined,
-          },
-          verification: {
-            status: "verified",
-            method: "huggingface_api",
-            verified_at: new Date().toISOString(),
-          },
-        },
-        error: checkResult.error,
-      };
+          tags,
+          status: "Considering",
+          addedAt: new Date().toISOString(),
+          lastCheckedAt: checkResult.checkedAt,
+          lastCheckResult: checkResult,
+        };
+        result = {
+          requested,
+          canonicalUrl: parsed.canonicalUrl,
+          ok: true,
+          kind: "model",
+          model,
+          modelCheck: checkResult,
+        };
+      }
     } else if (parsed.kind === "openrouter_model") {
-      const checkResult = await checkOpenRouterModelUpdate(parsed, undefined, { timeoutMs: REQUEST_TIMEOUT_MS });
+      // OpenRouter model activity is report-based; do not pretend to perform a live revision check.
       result = {
         requested,
         canonicalUrl: parsed.canonicalUrl,
-        ok: !checkResult.error,
-        kind: "tool",
-        tool: {
-          name: parsed.modelSlug,
-          description: checkResult.raw?.description as string ?? `OpenRouter model: ${parsed.modelSlug}`,
-          url: parsed.canonicalUrl,
-          categories: ["OpenRouter Model"],
-          published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
-          repository_created_at: null,
-          discovery_sources: [
-            { type: "openrouter", url: parsed.canonicalUrl, published_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString() },
-          ],
-          signals: {
-            likes: undefined,
-            updated_at: checkResult.latestReleasePublishedAt ?? new Date().toISOString(),
-            topics: undefined,
-          },
-          verification: {
-            status: "verified",
-            method: "openrouter_api",
-            verified_at: new Date().toISOString(),
-          },
-        },
-        error: checkResult.error,
+        ok: false,
+        kind: "model",
+        error:
+          "OpenRouter models use report-based usage metrics and freshness from the latest report; live revision checks are not available.",
       };
     } else {
       result = await checkWebAppTarget(requested, parsed);
@@ -586,14 +576,16 @@ async function resolveTarget(requested: string): Promise<WatchlistCheckEntryResu
 
 /**
  * Resolves and checks live updates for watched repositories, Hugging Face Spaces,
- * and public app/changelog URLs outside or rotated off the daily snapshot.
+ * Hugging Face model revisions, and public app/changelog URLs outside or rotated
+ * off the daily snapshot. OpenRouter model URLs are report-based and rejected
+ * from live revision checks.
  */
 export async function POST(request: Request) {
   if (!isAllowedOrigin(request)) {
     return NextResponse.json({ error: "Cross-origin watchlist requests are not allowed." }, { status: 403 });
   }
 
-  const rate = rateLimiter.check(getClientIp(request));
+  const rate = rateLimiter.check(getWatchlistClientKey(request.headers));
   if (!rate.allowed) {
     return NextResponse.json(
       { error: "Too many watchlist checks. Please wait before trying again." },
@@ -607,39 +599,33 @@ export async function POST(request: Request) {
     );
   }
 
+  let rawBody: string;
+  try {
+    rawBody = await readBoundedRequestBody(request);
+  } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ error: error.message }, { status: 413 });
+    }
+    return NextResponse.json({ error: "Could not read request body." }, { status: 400 });
+  }
+
   let payload: unknown;
   try {
-    payload = await request.json();
+    payload = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
   }
 
-  if (!payload || typeof payload !== "object") {
-    return NextResponse.json({ error: "Request body must be an object." }, { status: 400 });
+  const parsedBody = parseWatchlistRequestBody(payload);
+  if (parsedBody.error) {
+    return NextResponse.json({ error: parsedBody.error }, { status: 400 });
   }
 
-  const body = payload as { target?: unknown; targets?: unknown };
-  const rawTargets: string[] = [];
-  if (typeof body.target === "string" && body.target.trim()) {
-    rawTargets.push(body.target.trim());
-  }
-  if (Array.isArray(body.targets)) {
-    for (const entry of body.targets) {
-      if (typeof entry === "string" && entry.trim()) {
-        rawTargets.push(entry.trim());
-      }
-    }
-  }
-
-  const uniqueTargets = [...new Set(rawTargets)].slice(0, MAX_BATCH_TARGETS);
-  if (uniqueTargets.length === 0) {
-    return NextResponse.json(
-      { error: "Provide at least one target repository or URL to check." },
-      { status: 400 },
-    );
-  }
-
-  const results = await mapBounded(uniqueTargets, CHECK_CONCURRENCY, (target) => resolveTarget(target));
+  const results = await mapBounded(
+    parsedBody.targets,
+    CHECK_CONCURRENCY,
+    (target) => resolveTarget(target),
+  );
   return NextResponse.json(
     { checkedAt: new Date().toISOString(), results },
     {

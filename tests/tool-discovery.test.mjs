@@ -107,3 +107,10 @@ test("accepts Product Hunt feed tools with product_hunt discovery_sources", () =
   };
   assert.equal(isDiscoveredTool(phTool), true);
 });
+
+test("validates optional author and rejects unsafe app icon paths", () => {
+  assert.equal(isDiscoveredTool({ ...validTool, author: "3d-arena" }), true);
+  assert.equal(isDiscoveredTool({ ...validTool, author: "" }), false);
+  assert.equal(isDiscoveredTool({ ...validTool, icon_url: "/app-icons/1234567890abcdef12345678.webp" }), true);
+  assert.equal(isDiscoveredTool({ ...validTool, icon_url: "https://example.com/icon.png" }), false);
+});

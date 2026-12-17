@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, GitCompareArrows, X } from "lucide-react";
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import type { RadarItem, RadarTrendsReport } from "@/types/radar";
 import { formatCount, formatDisplayDate, stripDecorativeEmoji } from "@/lib/format";
 import { getProjectIdentity } from "@/lib/project-identity";
@@ -171,7 +172,12 @@ export function ProjectComparison({
                       <strong>{displayTitle}</strong>
                       <div className="comparison-project-links">
                         <a href={item.url} target="_blank" rel="noreferrer">
-                          Source <ArrowUpRight size={12} aria-hidden="true" />
+                          Source{" "}
+                          {isGithubUrl(item.url) ? (
+                            <GithubIcon size={12} />
+                          ) : (
+                            <ArrowUpRight size={12} aria-hidden="true" />
+                          )}
                         </a>
                       </div>
                       <button

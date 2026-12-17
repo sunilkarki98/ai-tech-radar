@@ -6,11 +6,12 @@ import {
   Cpu,
   Megaphone,
   Palette,
-  Sparkles,
   Terminal,
   Wand2,
 } from "lucide-react";
 import { resolveTechIconKind, type TechIconInput, type TechIconKind } from "@/lib/tech-icon-kind";
+import { HuggingFaceIcon } from "@/components/ui/hugging-face-icon";
+import { OpenRouterIcon } from "@/components/ui/openrouter-icon";
 
 interface TechIconProps extends TechIconInput {
   size?: number;
@@ -19,6 +20,7 @@ interface TechIconProps extends TechIconInput {
 
 const KIND_LABELS: Record<TechIconKind, string> = {
   huggingface: "Hugging Face Space",
+  openrouter: "OpenRouter model",
   hackernews: "Hacker News",
   paper: "Research paper",
   mcp: "MCP server",
@@ -41,7 +43,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+          <text x="8" y="11.5" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             TS
           </text>
         </svg>
@@ -50,7 +52,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+          <text x="8" y="11.5" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Py
           </text>
         </svg>
@@ -59,7 +61,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+          <text x="8" y="11.5" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Rs
           </text>
         </svg>
@@ -68,7 +70,7 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+          <text x="8" y="11.5" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Go
           </text>
         </svg>
@@ -77,13 +79,15 @@ function renderGlyph(kind: TechIconKind, glyphSize: number) {
       return (
         <svg width={glyphSize} height={glyphSize} viewBox="0 0 16 16" aria-hidden="true">
           <rect width="16" height="16" rx="3" fill="currentColor" opacity="0.16" />
-          <text x="8" y="11.5" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+          <text x="8" y="11.5" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor" fontFamily='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
             Y
           </text>
         </svg>
       );
     case "huggingface":
-      return <Sparkles size={glyphSize - 1} aria-hidden="true" />;
+      return <HuggingFaceIcon size={glyphSize} />;
+    case "openrouter":
+      return <OpenRouterIcon size={glyphSize} />;
     case "paper":
       return <BookOpen size={glyphSize - 1} aria-hidden="true" />;
     case "mcp":

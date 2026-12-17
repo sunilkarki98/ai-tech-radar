@@ -1,5 +1,6 @@
 export type TechIconKind =
   | "huggingface"
+  | "openrouter"
   | "hackernews"
   | "paper"
   | "mcp"
@@ -33,6 +34,7 @@ export function resolveTechIconKind(input: TechIconInput): TechIconKind {
 
   if (cat.includes("hugging face") && cat.includes("paper")) return "paper";
   if (cat.includes("hugging face") || input.sourceTypes?.includes("huggingface")) return "huggingface";
+  if (cat.includes("openrouter") || input.sourceTypes?.includes("openrouter")) return "openrouter";
   if (cat.includes("hacker news") || input.sourceTypes?.includes("hacker_news")) return "hackernews";
 
   if (toolCat.includes("design")) return "design";

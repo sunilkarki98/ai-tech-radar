@@ -13,7 +13,7 @@ export function WatchlistBookmarkButton({
   onToggle,
 }: {
   itemName: string;
-  itemType?: "app" | "repository" | "model" | "workflow";
+  itemType?: "app" | "repository" | "model";
   visibleLabel?: string;
   variant?: "default" | "tile";
   className?: string;
@@ -23,8 +23,8 @@ export function WatchlistBookmarkButton({
 }) {
   const itemLabel = itemType ? ` ${itemType}` : "";
   const label = isSaved
-    ? `Remove ${itemName}${itemLabel} from Watchlist`
-    : `Save ${itemName}${itemLabel} to Watchlist`;
+    ? `Remove ${itemName}${itemLabel} from Toolkit`
+    : `Save ${itemName}${itemLabel} to Toolkit`;
 
   const resolvedClassName = className
     ? `${className}${isSaved ? " is-saved" : ""}`

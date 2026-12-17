@@ -144,7 +144,7 @@ export function renderBadgeSvg(model: BadgeModel): string {
     <rect width="${Math.round(labelWidth)}" height="20" fill="#1f2421"/>
     <rect x="${Math.round(labelWidth)}" width="${Math.round(valueWidth)}" height="20" fill="${valueFill}"/>
   </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="600">
+  <g fill="#ffffff" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">
     <text x="${labelX}" y="14">${label}</text>
     <text x="${valueX}" y="14">${value}</text>
   </g>

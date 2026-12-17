@@ -1,7 +1,7 @@
 .heroGateway {
   display: grid;
   gap: 12px;
-  padding: 0 0 24px;
+  padding: 0 0 22px;
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -13,13 +13,13 @@
 
 .searchField {
   flex: 1 1 320px;
-  min-height: 48px;
+  min-height: 50px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 14px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-control);
+  border-radius: 8px;
   background: var(--surface);
   color: var(--ink-muted);
 }
@@ -36,7 +36,7 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-body);
+  font-size: 15px;
   line-height: var(--leading-body);
   font-weight: var(--weight-body);
 }
@@ -46,21 +46,25 @@
 }
 
 .searchSubmit {
-  min-height: 48px;
+  min-height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 0 18px;
+  padding: 0 20px;
   border: 1px solid var(--accent);
-  border-radius: var(--radius-control);
+  border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: #ffffff;
   font: inherit;
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .searchSubmit:hover {
@@ -71,7 +75,7 @@
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  column-gap: 56px;
+  column-gap: 52px;
   row-gap: 32px;
 }
 
@@ -87,7 +91,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 10px;
+  padding-bottom: 9px;
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -96,10 +100,11 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: var(--text-section);
-  line-height: var(--leading-section);
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.15;
   font-weight: var(--weight-section);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .moversScroll,
@@ -168,16 +173,21 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--accent-dark);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
-  font-weight: 600;
+  color: var(--signal-dark);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .panelHeader a:hover {
+  color: var(--ink);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .headlineList {
@@ -185,54 +195,58 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 0;
 }
 
 .headlineItem {
   display: grid;
-  gap: 9px;
-  padding: 15px 16px;
+  gap: 7px;
+  padding: 14px 14px 15px 16px;
   margin-inline: -16px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
 .headlineItem:hover,
 .headlineItem:focus-within {
   background: var(--surface);
-  border-color: var(--line);
-  box-shadow: 0 8px 24px -16px rgb(20 45 32 / 22%);
+  box-shadow: inset 2px 0 0 var(--signal);
 }
 
 .headlineMeta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  color: var(--soft);
-  font-size: 14.5px;
-  line-height: 1.45;
+  gap: 5px 7px;
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   font-weight: 500;
 }
 
 .headlineSource {
-  color: var(--accent-dark);
-  font-weight: 600;
+  color: var(--signal-dark);
+  font-weight: 500;
 }
 
 .headlineItem a {
   color: var(--ink);
-  font-size: var(--text-item);
-  line-height: var(--leading-item);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.3;
   font-weight: var(--weight-item);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-decoration: none;
 }
 
 .headlineItem a:hover {
-  color: var(--accent-dark);
+  color: var(--signal-dark);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .emptyNote {

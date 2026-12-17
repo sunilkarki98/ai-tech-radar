@@ -4,8 +4,10 @@ import { clean, extractReadmeSummary, parseDatetime, safeInt } from "../shared/t
 import {
   AGENT_CATEGORIES,
   isAgentCategoryRelevant,
+  securityMaintenance,
   type MaintenanceStatus,
 } from "./classifiers.ts";
+import { matchSecurityTypes } from "../../lib/security-classification.ts";
 import { aiRepoRelevanceDecision, repoSignalScore, type ScoreBreakdown } from "./scoring.ts";
 
 export type JsonFetcher = <T = unknown>(url: string) => Promise<T>;
@@ -245,7 +247,7 @@ export async function githubRepos(
       ? item.topics.filter((t): t is string => typeof t === "string").map((t) => clean(t, 80))
       : [];
 
-    results.push({
+    const candidate: RadarCollectorItem = {
       title: item.full_name,
       ...(requireAiRelevance ? { ai_relevance_evidence: relevanceEvidence } : {}),
       url: item.html_url,
@@ -271,7 +273,19 @@ export async function githubRepos(
       pushed_at: pushedAt,
       default_branch: item.default_branch ?? null,
       meta: `★ ${stars.toLocaleString("en-US")} · ${language} · updated ${updated || "unknown"}`,
-    });
+    };
+
+    const securityTypes = matchSecurityTypes(candidate);
+    if (securityTypes.length > 0) {
+      candidate.security_ecosystem = true;
+      candidate.security_type = securityTypes[0];
+      candidate.security_types = securityTypes;
+      const [maintenanceStatus, maintenanceDays] = securityMaintenance(candidate, now);
+      candidate.maintenance_status = maintenanceStatus;
+      candidate.maintenance_days = maintenanceDays;
+    }
+
+    results.push(candidate);
   }
 
   if (requireAiRelevance) {

@@ -1,5 +1,10 @@
 import { parseDatetime } from "../shared/text.ts";
 
+export {
+  SECURITY_CATEGORIES,
+  isSecurityCategoryRelevant,
+} from "../../lib/security-classification.ts";
+
 export interface ClassificationItem {
   title?: string;
   description?: string | null;
@@ -28,21 +33,6 @@ export const AGENT_CATEGORIES = [
   "Agent memory & retrieval",
   "Agent evaluation & observability",
   "Agent security & guardrails",
-] as const;
-
-export const SECURITY_CATEGORIES = [
-  "Recon & OSINT",
-  "Practice labs & sandboxes",
-  "Password & authentication auditing",
-  "Web & API security",
-  "Penetration testing frameworks",
-  "Network discovery & analysis",
-  "Wireless & device security",
-  "Cloud & container security",
-  "Code & dependency security",
-  "Digital forensics & reverse engineering",
-  "Threat detection & monitoring",
-  "Vulnerability assessment",
 ] as const;
 
 const AGENT_RULES: Record<string, [readonly string[], readonly string[]]> = {
@@ -98,85 +88,12 @@ const MEMORY_SECURITY_EXCLUSIONS = [
   "idor", "bola", "vulnerability", "guardrail", "firewall",
 ];
 
-const SECURITY_RESOURCE_ONLY_MARKERS = [
-  "awesome list", "list of tools", "list of api", "list of apis",
-  "curated list", "a list of", "tutorial", "tutorials", "lessons to",
-  "course", "homelab teaching", "learn cloud security by building",
-  "learning resources", "cheat sheet", "cheatsheet", "testing guide",
-  "security guide", "study plan", "knowledge base", "collection of tools",
-  "complete roadmap", "roadmap for", "penetration testing roadmap",
-  "a comprehensive guide", "for beginners",
-];
-
-const SECURITY_PROHIBITED_MARKERS = [
-  "wifi jammer", "wi-fi jammer", "network jammer", "deauthentication jammer",
-  "keylogger", "ransomware", "password harvester", "credential harvester",
-  "download and execute", "game modder", "game modding", "mod pc games",
-];
-
-const SECURITY_RESEARCH_ONLY_MARKERS = [
-  "based on various machine learning", "kddcup", "nsl-kdd", "unsw-nb15",
-  "dataset for intrusion detection",
-];
-
-const SECURITY_RULES: Record<string, [readonly string[], readonly string[]]> = {
-  "Recon & OSINT": [
-    ["osint", "attack surface", "subdomain enumeration", "asset discovery", "reconnaissance", "recon tool", "dns enumeration", "domain discovery"],
-    ["security", "domain", "subdomain", "asset", "recon", "intelligence", "internet"],
-  ],
-  "Network discovery & analysis": [
-    ["network discovery", "network scanner", "packet capture", "packet analyzer", "network protocol analyzer", "network monitoring", "network analysis", "intrusion detection"],
-    ["network", "packet", "traffic", "protocol", "security"],
-  ],
-  "Wireless & device security": [
-    ["wireless security", "wifi security", "wireless assessment", "wireless auditing", "wifi auditing", "wireless penetration testing", "wifi penetration testing"],
-    ["wireless", "wifi", "wi fi", "802.11"],
-  ],
-  "Web & API security": [
-    ["web application security", "web app security", "web application scanner", "web app scanner", "web application", "web app", "api security", "dast", "intercepting proxy", "web vulnerability", "web proxy"],
-    ["security", "vulnerabilit", "penetration", "scanner", "proxy", "dast", "application security", "api security"],
-  ],
-  "Penetration testing frameworks": [
-    ["penetration testing", "penetration test", "pentest", "offensive security", "red team", "exploitation framework", "automated penetration"],
-    ["security", "testing", "framework", "recon", "exploit", "assessment"],
-  ],
-  "Practice labs & sandboxes": [
-    ["intentionally vulnerable", "deliberately vulnerable", "vulnerable web application", "vulnerable application", "penetration testing lab", "security lab", "ctf platform", "training platform"],
-    ["lab", "training", "ctf", "practice", "web application", "kubernetes"],
-  ],
-  "Password & authentication auditing": [
-    ["password auditing", "password audit", "password recovery", "password hash", "password cracking", "password strength", "hashcat", "john the ripper"],
-    ["password", "hash", "authentication", "security", "audit", "recovery"],
-  ],
-  "Vulnerability assessment": [
-    ["vulnerability scanner", "vulnerability scanning", "vulnerability assessment", "security scanner", "vulnerability detection", "misconfiguration scanner"],
-    ["vulnerability", "security", "scanner", "network", "application", "template"],
-  ],
-  "Code & dependency security": [
-    ["static application security testing", "static analysis", "sast", "secret scanning", "secrets detection", "dependency scanning", "software composition analysis", "supply chain security", "sbom", "code security"],
-    ["security", "code", "dependency", "secret", "vulnerability", "supply chain", "software"],
-  ],
-  "Cloud & container security": [
-    ["cloud security", "container security", "kubernetes security", "cloud misconfiguration", "container scanner", "image scanning", "infrastructure as code", "iac security"],
-    ["cloud", "container", "kubernetes", "misconfiguration", "image", "iac"],
-  ],
-  "Digital forensics & reverse engineering": [
-    ["digital forensics", "memory forensics", "reverse engineering", "decompiler", "binary analysis", "malware analysis", "incident response"],
-    ["forensics", "binary", "memory", "malware", "reverse engineering", "decompilation", "disassembly"],
-  ],
-  "Threat detection & monitoring": [
-    ["intrusion detection", "security monitoring", "siem", "xdr", "threat hunting", "endpoint detection", "network security monitoring", "detection rules", "security telemetry"],
-    ["security", "threat", "intrusion", "network", "endpoint", "log", "detection"],
-  ],
-};
-
 function normalizeTitleDescription(item: ClassificationItem): { title: string; description: string; primary: string } {
   const title = String(item.title ?? "").toLowerCase().replace(/[-_]/g, " ");
   const description = String(item.description ?? "").toLowerCase();
   return { title, description, primary: `${title} ${description}` };
 }
 
-/** Validate agent category fit from repository name and description. */
 export function isAgentCategoryRelevant(item: ClassificationItem, category: string): boolean {
   const rule = AGENT_RULES[category];
   if (!rule) return false;
@@ -202,35 +119,6 @@ export function isAgentCategoryRelevant(item: ClassificationItem, category: stri
     return hasPurpose && hasContext && !MEMORY_SECURITY_EXCLUSIONS.some((term) => primary.includes(term));
   }
   return hasPurpose && hasContext;
-}
-
-/** Keep security discoveries tied to concrete security engineering tooling, not lists/malware. */
-export function isSecurityCategoryRelevant(item: ClassificationItem, category: string): boolean {
-  const rule = SECURITY_RULES[category];
-  if (!rule) return false;
-
-  const { title, primary } = normalizeTitleDescription(item);
-  const slug = title.split("/").pop()?.trim() ?? "";
-
-  const isAwesomeDirectory = slug.includes("awesome");
-  const isRoadmapOrGuide = slug.includes("roadmap") || slug.includes("study-plan") || slug.includes("guide");
-  const isGameModding =
-    primary.includes("game") &&
-    ["modder", "modding", "mod almost", "mod pc"].some((term) => primary.includes(term));
-
-  if (
-    isAwesomeDirectory ||
-    isRoadmapOrGuide ||
-    isGameModding ||
-    SECURITY_RESOURCE_ONLY_MARKERS.some((marker) => primary.includes(marker)) ||
-    SECURITY_PROHIBITED_MARKERS.some((marker) => primary.includes(marker)) ||
-    SECURITY_RESEARCH_ONLY_MARKERS.some((marker) => primary.includes(marker))
-  ) {
-    return false;
-  }
-
-  const [required, context] = rule;
-  return required.some((term) => primary.includes(term)) && context.some((term) => primary.includes(term));
 }
 
 export function securityMaintenance(

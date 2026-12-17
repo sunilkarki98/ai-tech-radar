@@ -8,25 +8,10 @@ import { getToolsReport } from "@/lib/tool-discovery";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Watchlist",
+  title: "My Toolkit — Saved AI Tools, Repositories & Models",
   description:
-    "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
+    "My Toolkit: saved AI tools, open-source repositories, and AI models with status notes and custom collections.",
   alternates: { canonical: "/watchlist" },
-  openGraph: {
-    title: "Watchlist — AI Tech Radar",
-    description:
-      "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
-    url: "/watchlist",
-    type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Watchlist — AI Tech Radar" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Watchlist — AI Tech Radar",
-    description:
-      "Save AI apps, open-source repositories, and models. Organize your toolkit with status notes and custom collections, and check app and repository updates.",
-    images: ["/opengraph-image"],
-  },
   robots: { index: false, follow: false },
 };
 
@@ -40,8 +25,8 @@ export default async function WatchlistPage() {
     <Suspense
       fallback={
         <WorkspaceLoading
-          title="Watchlist"
-          status="Loading your saved apps, repositories, and models…"
+          title="My Toolkit"
+          status="Loading your saved tools, models, and repositories…"
           activePage="watchlist"
         />
       }

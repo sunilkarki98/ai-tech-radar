@@ -6,26 +6,18 @@ import { getRadarReport } from "@/lib/radar";
 export const revalidate = 900;
 
 export const metadata: Metadata = {
-  title: "AI & Tech News and Upcoming Events",
+  title: "AI Research, Papers, Engineering & Tech News",
   description:
-    "Current AI and technology news, research, and engineering updates, alongside upcoming events, with links to original sources.",
+    "The Briefing: AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
   alternates: {
     canonical: "/news",
   },
   openGraph: {
-    title: "AI & Tech News and Upcoming Events — AI Tech Radar",
+    title: "AI Research, Papers, Engineering & Tech News — AI Tech Radar",
     description:
-      "Current AI and technology news, research, and engineering updates, alongside upcoming events, with links to original sources.",
+      "The Briefing: AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
     url: "/news",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "AI & Tech News and Upcoming Events — AI Tech Radar" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AI & Tech News and Upcoming Events — AI Tech Radar",
-    description:
-      "Current AI and technology news, research, and engineering updates, alongside upcoming events, with links to original sources.",
-    images: ["/opengraph-image"],
   },
 };
 

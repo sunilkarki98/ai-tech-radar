@@ -2,36 +2,33 @@
 
 Discover technology worth paying attention to—not just what is popular.
 
-AI Tech Radar is a free technology discovery platform for AI apps, open-source projects, models, research and emerging technology. It gathers public-source evidence and links visitors back to original sources. Its strongest current coverage is AI software and developer tools, with discovery expanding across creator, founder and research workflows.
+AI Tech Radar is a free discovery system, currently most useful to **developers exploring AI software and agent tools**. It gathers public projects and discussions, then links back to their original sources so visitors can check the evidence.
 
-- Browse without creating an account
-- Save tools and projects in a browser-based personal toolkit
-- Export and import a JSON backup of your toolkit
-- Follow source links to verify product and project information
-- Automated discovery collection through GitHub Actions
+- No paid APIs or subscriptions
+- No account required to browse or save discoveries
+- Primary-source links for every discovery
+- Automated collection through GitHub Actions
 - Next.js App Router application, designed for deployment on Vercel
 
 ## The application
 
-The Next.js app lives at the **repository root**. Its main pages are:
-- `/` — introduces AI Tech Radar and previews recent launches and news.
-- `/explore` — searches apps, repositories, models and research, with Discover, Trending, For you and New views.
-- `/tools/[slug]` — provides a profile for a catalogued app, project or model, including capabilities and alternatives.
+The Next.js app lives at the **repository root**. Its visitor pages have distinct jobs:
+- `/` — introduces the radar and previews recent launches and news.
+- `/explore` — searches apps, repositories, and papers, with topic views and project comparison.
+- `/trending` — compares observed growth and platform usage.
 - `/news` — browses the technology briefing.
-- `/watchlist` — the personal toolkit for saved apps, repositories, models and collections.
-- `/methodology` — explains the discovery and ranking approach.
+- `/watchlist` — My Toolkit: saves tools, repositories, and models locally with status notes, collections, and update checks.
+- `/tools/[slug]` — source-linked project intelligence profiles.
 
-Trending is a view inside Explore, not a separate destination. The legacy `/dashboard`, `/open-source-radar`, and `/tools` index routes redirect to `/explore`; individual profiles remain available at `/tools/[slug]`.
+There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, and `/tools/discovered/[slug]` URLs redirect to `/explore`.
 
 Explore provides:
-- A source-linked catalog of apps, repositories, models and research papers
-- Search and filters for content type, audience, task and cost where data is available
-- Browser-local “For you” interests and “New” discoveries
-- Side-by-side comparison for supported repository entries
-- Product profiles with source links and related alternatives
+- One source-linked catalog of apps, repositories, and research papers
+- Search, content-type filters, and audience filters with matching-result counts
+- Browser-local “For you” topics and “New” discoveries
+- Side-by-side comparison for repositories
+- Source links, project metadata, and transparent scoring notes
 - A public read-only JSON endpoint at `/api/radar`
-
-The personal toolkit is stored in the current browser. It is not account-based and does not sync across browsers or devices. Visitors can export a JSON backup and import it elsewhere. Update checks are initiated from the toolkit; they are not automatic email or push notifications.
 
 Audience evidence is generated from fields returned by the collector. It is not an AI-generated claim about quality, product-market fit, or content potential.
 
@@ -140,16 +137,15 @@ GitHub repository entries receive a **0–65 discovery sorting score**:
 
 The score is a bounded heuristic to prioritize inspection. It is **not** a software quality, safety, security, market-potential, or usefulness rating. Hacker News and Hugging Face entries use their available engagement metadata and are not assigned the GitHub repository score.
 
-### Personal Radar and toolkit
+### Personal Radar and watchlist
 
-Explore includes browser-local views:
-- **For you:** matches discoveries against selected topic interests.
-- **New:** keeps discoveries added after the browser's first catalog baseline until they are reviewed.
-- **Trending:** compares observed changes over supported time windows and sources.
+Explore has two browser-local views:
+- **For you:** match discoveries against selected topic interests.
+- **New:** keep newly discovered repositories and apps for review.
 
-The Watchlist / My Toolkit workspace can save apps, repositories and models; organise them into collections; record status and purpose notes; check supported sources for updates; and export or import a JSON backup.
+Watchlist keeps a browser-local shortlist and shows updates to saved projects, apps, and models. Repository updates compare GitHub snapshots and surface a newer published release (when release metadata is available) or a newer `pushed_at` timestamp. Hugging Face models can be checked on demand for a changed revision; OpenRouter models use report-based usage and freshness signals instead of live revision checks.
 
-Personal preferences and saved entries are stored in the current browser's local storage. They are not synced across devices and are not attached to a personal account. The first visit creates a baseline instead of marking the entire existing feed as new. Update checks are user-initiated. Star-count and generic metadata changes are deliberately excluded from the project update feed to reduce noise. Release metadata is collected for the top 30 ranked GitHub repositories per run; repository activity comparisons use GitHub's push timestamp.
+Personal preferences and saved snapshots are stored in the current browser's local storage. They are not synced across devices and are not sent to a personal account. The first visit creates a baseline instead of marking the entire existing feed as new. Star-count and generic metadata changes are deliberately excluded from the project update feed to reduce noise. Release metadata is collected for the top 30 ranked GitHub repositories per run; repository activity comparisons use GitHub's push timestamp.
 
 ## Search visibility and analytics
 
@@ -203,4 +199,4 @@ After the repository is connected, Vercel can build the app when the collector c
 
 ## Future direction
 
-The next useful gains are deeper trend history, broader coverage for non-developer audiences, and more decision-ready evidence on individual tools. A future workflow-discovery directory should return only when it can feature genuine, source-linked, downloadable or importable workflows created by others.
+The next useful gains are deeper trend history, broader coverage for non-developer audiences, and more decision-ready evidence on individual tools. Those should build on the same shared collection and typed report contract.

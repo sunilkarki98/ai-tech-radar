@@ -1,0 +1,59 @@
+{
+    "compositions": [
+        {
+            "id": "slide1",
+            "label": "Hero",
+            "start": 0,
+            "duration": 5,
+            "width": 1080,
+            "height": 1920,
+            "elements": [
+                { "type": "group", "id": "logo-section", "x": 40, "y": 120, "contents": [] },
+                { "type": "text", "id": "title", "x": 120, "y": 200, "width": 840, "content": "AI Tech Radar", "style": { "fontSize": 48, "fontWeight": 700, "color": "#16201b" } },
+                { "type": "text", "id": "subtitle", "x": 120, "y": 280, "width": 840, "content": "Discover technology worth paying attention to", "style": { "fontSize": 24, "color": "#29362f" } }
+            ]
+        },
+        {
+            "id": "slide2",
+            "label": "What Is",
+            "start": 5,
+            "duration": 8,
+            "width": 1080,
+            "height": 1920,
+            "elements": [
+                { "type": "text", "id": "title", "x": 40, "y": 40, "width": 1000, "content": "What Is AI Tech Radar?", "style": { "fontSize": 36, "fontWeight": 700, "color": "#16201b" } },
+                { "type": "text", "id": "subtitle", "x": 40, "y": 100, "width": 1000, "content": "Free discovery system for AI developers", "style": { "fontSize": 20, "color": "#29362f" } }
+            ]
+        },
+        {
+            "id": "slide3",
+            "label": "Features",
+            "start": 13,
+            "duration": 10,
+            "width": 1080,
+            "height": 1920
+        },
+        {
+            "id": "slide4",
+            "label": "Tech Stack",
+            "start": 23,
+            "duration": 6,
+            "width": 1080,
+            "height": 1920
+        },
+        {
+            "id": "slide5",
+            "label": "CTA",
+            "start": 29,
+            "duration": 5,
+            "width": 1080,
+            "height": 1920
+        }
+    ],
+    "metadata": {
+        "format": "mobile-reel",
+        "aspectRatio": "9:16",
+        "totalDuration": 34,
+        "theme": "aitechradar"
+    }
+}

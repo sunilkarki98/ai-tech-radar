@@ -1,7 +1,21 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
 import { ExternalLink, Tag } from "lucide-react";
+import { GithubIcon, isGithubUrl } from "./github-icon";
+import { HuggingFaceIcon, isHuggingFaceUrl } from "./hugging-face-icon";
+import { OpenRouterIcon, isOpenRouterUrl } from "./openrouter-icon";
+import { SourceLinkIcon } from "./source-link-icon";
 import styles from "./catalog-row.module.css";
+
+function brandTileClass(icon: ReactNode): string {
+  if (!isValidElement(icon)) return "";
+  const url = (icon.props as { url?: string | null }).url;
+  const isSourceLink = icon.type === SourceLinkIcon;
+  if (icon.type === GithubIcon || (isSourceLink && isGithubUrl(url))) return styles.tileBrandGithub;
+  if (icon.type === HuggingFaceIcon || (isSourceLink && isHuggingFaceUrl(url))) return styles.tileBrandHuggingFace;
+  if (icon.type === OpenRouterIcon || (isSourceLink && isOpenRouterUrl(url))) return styles.tileBrandOpenRouter;
+  return "";
+}
 
 export interface CatalogRowTag {
   label: string;
@@ -30,6 +44,7 @@ export interface CatalogRowProps {
   href: string;
   external?: boolean;
   rank?: number;
+  rankVariant?: "plain" | "badge";
   headingLevel?: 2 | 3;
   description: string;
   tags: CatalogRowTag[];
@@ -47,6 +62,7 @@ export function CatalogRow({
   href,
   external = false,
   rank,
+  rankVariant = "plain",
   headingLevel = 2,
   description,
   tags,
@@ -60,9 +76,17 @@ export function CatalogRow({
 
   const titleInner = (
     <>
-      {typeof rank === "number" ? <span className={styles.rank}>{rank}.</span> : null}
+      {typeof rank === "number" ? (
+        rankVariant === "badge"
+          ? <span className={styles.rankBadge}>#{rank}</span>
+          : <span className={styles.rank}>{rank}.</span>
+      ) : null}
       <span className={styles.titleText}>{title}</span>
-      {external && <ExternalLink size={14} className={styles.titleExternal} aria-hidden="true" />}
+      {external && (isGithubUrl(href) ? (
+        <GithubIcon size={14} className={styles.titleExternal} />
+      ) : (
+        <ExternalLink size={14} className={styles.titleExternal} aria-hidden="true" />
+      ))}
     </>
   );
 
@@ -125,6 +149,9 @@ export function CatalogRow({
           {trailing ? <div className={styles.trailing}>{trailing}</div> : null}
           <div className={styles.tiles}>
             {tiles.map((tile) => {
+              const brandIconClass = !tile.label ? brandTileClass(tile.icon) : "";
+              const tileButtonClassName = `${styles.tileButton}${brandIconClass ? ` ${styles.tileBrandIcon} ${brandIconClass}` : ""}${tile.active ? ` ${styles.tileActive}` : ""}`;
+
               if (tile.href) {
                 return tile.external ? (
                   <a
@@ -132,23 +159,23 @@ export function CatalogRow({
                     href={tile.href}
                     target="_blank"
                     rel="noreferrer"
-                    className={`${styles.tileButton}${tile.active ? ` ${styles.tileActive}` : ""}`}
+                    className={tileButtonClassName}
                     aria-label={tile.ariaLabel ?? tile.label}
                     title={tile.title ?? tile.label}
                   >
                     {tile.icon}
-                    <span>{tile.label}</span>
+                    {tile.label ? <span>{tile.label}</span> : null}
                   </a>
                 ) : (
                   <Link
                     key={tile.key}
                     href={tile.href}
-                    className={`${styles.tileButton}${tile.active ? ` ${styles.tileActive}` : ""}`}
+                    className={tileButtonClassName}
                     aria-label={tile.ariaLabel ?? tile.label}
                     title={tile.title ?? tile.label}
                   >
                     {tile.icon}
-                    <span>{tile.label}</span>
+                    {tile.label ? <span>{tile.label}</span> : null}
                   </Link>
                 );
               }
@@ -163,10 +190,10 @@ export function CatalogRow({
                     aria-label={tile.ariaLabel ?? tile.label}
                     aria-pressed={tile.ariaPressed}
                     title={tile.title ?? tile.label}
-                    className={`${styles.tileButton}${tile.active ? ` ${styles.tileActive}` : ""}`}
+                    className={tileButtonClassName}
                   >
                     {tile.icon}
-                    <span>{tile.label}</span>
+                    {tile.label ? <span>{tile.label}</span> : null}
                   </button>
                 );
               }

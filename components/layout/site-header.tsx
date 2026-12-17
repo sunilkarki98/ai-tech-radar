@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { AudienceFilter } from "@/types/radar";
 
-export type ActiveSitePage = "explore" | "workflows" | "news" | "watchlist";
+export type ActiveSitePage = "explore" | "trending" | "workflows" | "news" | "watchlist";
 
 type SiteHeaderProps = {
   variant?: "marketing" | "dashboard";
@@ -16,6 +16,7 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
   const isNews = currentPage === "news";
   const isWatchlist = currentPage === "watchlist";
   const isExplore = currentPage === "explore";
+  const isTrending = currentPage === "trending";
 
   return (
     <header className="site-header">
@@ -45,7 +46,7 @@ export function SiteHeader({ variant = "marketing", activePage }: SiteHeaderProp
           href="/watchlist"
           aria-current={isWatchlist ? "page" : undefined}
         >
-          Watchlist
+          Toolkit
         </Link>
       </nav>
     </header>

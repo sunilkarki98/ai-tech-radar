@@ -1,4 +1,7 @@
 import { getProjectSlug } from "./project-slug.mjs";
+import { isManagedAppIconUrl } from "./app-icon-url.ts";
+import { isFreeModelPricing } from "./model-pricing.ts";
+import { withInferredSecurity } from "./security-classification.ts";
 import {
   COST_TIER_LABELS,
   classifyEntityTasks,
@@ -14,7 +17,7 @@ import type {
   ModelTrendRecord,
   OpenRouterTrendsReport,
   OpenRouterUsageRow,
-  OpenRouterModelMetadata,
+  ModelTokenPricing,
   RadarItem,
   SavedModel,
 } from "../types/radar.ts";
@@ -29,23 +32,25 @@ export interface CatalogEntity {
   id: string;
   slug: string;
   title: string;
-  /** Optional human-readable label; title remains stable for canonical route slugs. */
-  displayTitle?: string;
   description: string;
   kinds: CatalogEntityKind[];
   category: string;
   sourceHref: string;
   repoSourceHref?: string;
+  iconUrl?: string;
   updatedAt: string;
   stars?: number;
   downloads?: number;
+  /** Lifetime Hugging Face downloads from the latest observation, when tracked. */
+  downloadsAllTime?: number;
   likes?: number;
   points?: number;
   tokens?: string;
   growthPercent?: number;
   tags?: string[];
   modelSource?: "huggingface" | "openrouter";
-  openRouterMetadata?: OpenRouterModelMetadata;
+  contextLength?: number;
+  pricing?: ModelTokenPricing;
   licenseStatus: EntityLicenseStatus;
   hostingModes: EntityHostingMode[];
   costTier: CostTier;
@@ -171,11 +176,11 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
     ...(entity.tool?.source_urls ?? []),
   ]);
 
-  // Keep source-derived pricing tiers (for example OpenRouter API rates) unless
-  // a curated verified enrichment record provides a stronger pricing classification.
-  let costTier: CostTier = entity.costTier;
+  let costTier: CostTier = "unknown";
   if (enrichment) {
     costTier = enrichment.pricingTier;
+  } else if (entity.modelSource === "openrouter" && entity.pricing) {
+    costTier = isFreeModelPricing(entity.pricing) ? "free_tier" : "paid";
   } else if (entity.radarItem?.license && VERIFIED_FOSS_LICENSE_RE.test(entity.radarItem.license)) {
     costTier = "open_source_free";
   } else if (entity.tool?.discovery_sources.some((src) => src.type === "huggingface")) {
@@ -219,6 +224,7 @@ function appToEntity(tool: DiscoveredTool): CatalogEntity {
     category: tool.categories[0] ?? "AI app",
     sourceHref: tool.url,
     ...(sourceRepo ? { repoSourceHref: sourceRepo } : {}),
+    ...(isManagedAppIconUrl(tool.icon_url) ? { iconUrl: tool.icon_url } : {}),
     updatedAt,
     stars: tool.signals?.stars,
     likes: tool.signals?.likes,
@@ -234,13 +240,14 @@ function appToEntity(tool: DiscoveredTool): CatalogEntity {
 }
 
 function repoToEntity(item: RadarItem): CatalogEntity {
+  const radarItem = withInferredSecurity(item);
   return {
     id: `repo:${item.url}`,
     slug: "",
     title: item.title,
     description: item.description || item.readme_summary || "Open the original source for details.",
     kinds: ["repos"],
-    category: item.category,
+    category: radarItem.security_ecosystem ? "Security & Ethical Hacking" : item.category,
     sourceHref: item.url,
     updatedAt: item.pushed_at ?? item.latest_release_published_at ?? item.updated ?? "",
     stars: item.stars,
@@ -252,64 +259,44 @@ function repoToEntity(item: RadarItem): CatalogEntity {
     costLabel: COST_TIER_LABELS.unknown,
     tasks: [],
     capabilities: [],
-    radarItem: item,
+    radarItem,
   };
 }
 
-function openRouterModelToEntity(
-  row: OpenRouterUsageRow,
-  updatedAt: string,
-  metadata?: OpenRouterModelMetadata,
-): CatalogEntity {
+function openRouterModelToEntity(row: OpenRouterUsageRow, updatedAt: string): CatalogEntity {
   const provider = row.id.includes("/") ? row.id.split("/")[0] : "openrouter";
-  const inputModalities = metadata?.architecture?.input_modalities ?? [];
-  const outputModalities = metadata?.architecture?.output_modalities ?? [];
-  const parameters = metadata?.supported_parameters ?? [];
-  const promptPrice = metadata?.pricing?.prompt === undefined || metadata?.pricing?.prompt === null
-    ? NaN
-    : Number(metadata.pricing.prompt);
-  const completionPrice = metadata?.pricing?.completion === undefined || metadata?.pricing?.completion === null
-    ? NaN
-    : Number(metadata.pricing.completion);
-  const hasListedPrices = Number.isFinite(promptPrice) && Number.isFinite(completionPrice) &&
-    promptPrice >= 0 && completionPrice >= 0;
-  const costTier: CostTier = hasListedPrices
-    ? promptPrice === 0 && completionPrice === 0 ? "free_tier" : "paid"
-    : "unknown";
-  const capabilityTags = [
-    ...(parameters.includes("tools") || parameters.includes("tool_choice") ? ["tool calling"] : []),
-    ...(parameters.includes("reasoning") || parameters.includes("include_reasoning") ? ["reasoning"] : []),
-    ...(parameters.includes("structured_outputs") || parameters.includes("response_format") ? ["structured outputs"] : []),
-    ...(inputModalities.includes("image") ? ["vision", "image input"] : []),
-    ...(inputModalities.includes("audio") ? ["audio input"] : []),
-    ...(inputModalities.includes("video") ? ["video input"] : []),
-    ...(outputModalities.includes("image") ? ["image generation"] : []),
-    ...(outputModalities.includes("audio") ? ["audio generation", "speech generation"] : []),
-    ...(metadata?.is_open_weight ? ["open weights"] : []),
-  ];
   return {
     id: `model:or:${row.id}`,
     slug: "",
-    // Keep the usage-dataset label as the slug source to avoid breaking existing detail URLs.
     title: row.name,
-    ...(metadata?.name ? { displayTitle: metadata.name } : {}),
-    description: metadata?.description?.trim() || `API model by ${provider} routed on OpenRouter.`,
+    description: row.description || `API model by ${provider} routed on OpenRouter.`,
     kinds: ["models"],
     category: "OpenRouter model",
     sourceHref: row.url,
     updatedAt,
     tokens: row.total_tokens,
     growthPercent: row.growth_percent,
-    tags: [...new Set(["openrouter", "llm", "api", provider, ...inputModalities, ...outputModalities, ...capabilityTags])],
+    tags: ["openrouter", "llm", "api", provider],
     modelSource: "openrouter",
-    ...(metadata ? { openRouterMetadata: metadata } : {}),
+    ...(typeof row.context_length === "number" ? { contextLength: row.context_length } : {}),
+    ...(row.pricing ? { pricing: row.pricing } : {}),
     licenseStatus: "unknown",
     hostingModes: ["api"],
-    costTier,
-    costLabel: COST_TIER_LABELS[costTier],
+    costTier: "unknown",
+    costLabel: COST_TIER_LABELS.unknown,
     tasks: [],
     capabilities: [],
   };
+}
+
+function latestModelDownloadsAllTime(model: ModelTrendRecord): number | undefined {
+  const observations = model.observations;
+  if (!Array.isArray(observations)) return undefined;
+  for (let index = observations.length - 1; index >= 0; index -= 1) {
+    const value = observations[index]?.downloads;
+    if (typeof value === "number" && Number.isFinite(value) && value >= 0) return value;
+  }
+  return undefined;
 }
 
 function hfModelToEntity(model: ModelTrendRecord): CatalogEntity {
@@ -317,6 +304,7 @@ function hfModelToEntity(model: ModelTrendRecord): CatalogEntity {
   const downloadsLabel = typeof model.downloads_30d === "number"
     ? `${formatCompactCount(model.downloads_30d)} downloads in the last 30 days.`
     : "Model tracked on Hugging Face.";
+  const downloadsAllTime = latestModelDownloadsAllTime(model);
   return {
     id: `model:hf:${model.url}`,
     slug: "",
@@ -325,8 +313,10 @@ function hfModelToEntity(model: ModelTrendRecord): CatalogEntity {
     kinds: ["models"],
     category: taskLabel,
     sourceHref: model.url,
+    ...(isManagedAppIconUrl(model.icon_url) ? { iconUrl: model.icon_url } : {}),
     updatedAt: model.latest_observed,
     downloads: model.downloads_30d ?? undefined,
+    ...(downloadsAllTime !== undefined ? { downloadsAllTime } : {}),
     likes: model.likes ?? undefined,
     tags: model.tags,
     modelSource: "huggingface",
@@ -392,7 +382,7 @@ export function buildCatalogEntities(options: {
       for (const existing of matchingApps) {
         if (!existing.kinds.includes("repos")) existing.kinds = ["apps", "repos"];
         existing.repoSourceHref = entity.sourceHref;
-        existing.radarItem = item;
+        existing.radarItem = withInferredSecurity(item);
         existing.licenseStatus = "open_source";
         if (!existing.hostingModes.includes("self_hosted")) {
           existing.hostingModes = [...existing.hostingModes, "self_hosted"];
@@ -416,9 +406,7 @@ export function buildCatalogEntities(options: {
     for (const row of periodData.rows) {
       if (!row?.id || seenOpenRouterIds.has(row.id)) continue;
       seenOpenRouterIds.add(row.id);
-      const metadata = (openRouterTrends?.model_metadata ?? []).find((model) => model.id === row.id)
-        ?? (openRouterTrends?.model_metadata ?? []).find((model) => model.canonical_slug === row.id);
-      const entity = openRouterModelToEntity(row, updatedAt, metadata);
+      const entity = openRouterModelToEntity(row, updatedAt);
       entries.set(entity.id, entity);
     }
   }
@@ -466,7 +454,9 @@ export function catalogEntityToSavedModel(entity: CatalogEntity): SavedModel | n
     if (entity.modelSource === "openrouter" && entity.id.startsWith("model:or:") && entity.id.slice("model:or:".length) !== modelId) {
       return null;
     }
-    const url = `https://${expectedHost}/${owner}/${modelName}`;
+    // Preserve the source path's encoding so saved URLs keep matching the
+    // catalog entry (for example OpenRouter ids ending in an encoded ":free").
+    const url = `https://${expectedHost}${sourceUrl.pathname.replace(/\/+$/, "")}`;
     const tags = [...new Set((entity.tags ?? []).filter((tag) => typeof tag === "string").map((tag) => tag.trim()).filter(Boolean))]
       .slice(0, 40)
       .map((tag) => tag.slice(0, 80));
@@ -475,9 +465,10 @@ export function catalogEntityToSavedModel(entity: CatalogEntity): SavedModel | n
       id: `${type === "huggingface" ? "hf" : "openrouter"}:${modelId}`,
       type,
       modelId,
-      name: (entity.displayTitle ?? entity.title).trim().slice(0, 180),
+      name: entity.title.trim().slice(0, 180),
       description: entity.description.trim().slice(0, 500) || undefined,
       url,
+      ...(isManagedAppIconUrl(entity.iconUrl) ? { icon_url: entity.iconUrl } : {}),
       tags,
       status: "Considering",
       addedAt: new Date().toISOString(),

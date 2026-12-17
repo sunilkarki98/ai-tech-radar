@@ -8,24 +8,16 @@ import { getToolsReport } from "@/lib/tool-discovery";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Explore AI Apps, Repos & Models",
+  title: "Search the Radar — AI Apps, Repos & Models",
   description:
-    "Search source-checked AI apps, open-source repositories, momentum rankings, and Hugging Face & OpenRouter AI models in one discovery catalog.",
+    "Search source-checked AI apps, open-source repositories, and Hugging Face & OpenRouter models — ranked by relevance or all-time popularity.",
   alternates: { canonical: "/explore" },
   openGraph: {
-    title: "Explore AI Apps, Repos & Models — AI Tech Radar",
+    title: "Search the Radar — AI Apps, Repos & Models — AI Tech Radar",
     description:
-      "Search source-checked AI apps, open-source repositories, momentum rankings, and Hugging Face & OpenRouter AI models in one discovery catalog.",
+      "Search source-checked AI apps, open-source repositories, and Hugging Face & OpenRouter models — ranked by relevance or all-time popularity.",
     url: "/explore",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Explore AI Apps, Repos & Models — AI Tech Radar" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Explore AI Apps, Repos & Models — AI Tech Radar",
-    description:
-      "Search source-checked AI apps, open-source repositories, momentum rankings, and Hugging Face & OpenRouter AI models in one discovery catalog.",
-    images: ["/opengraph-image"],
   },
 };
 
@@ -36,7 +28,7 @@ export default async function ExplorePage() {
   ]);
 
   return (
-    <Suspense fallback={<WorkspaceLoading title="Explore apps, repos, and models" status="Loading discoveries…" activePage="explore" />}>
+    <Suspense fallback={<WorkspaceLoading title="Search the radar" status="Loading the index…" activePage="explore" />}>
       <ExplorePageView
         radarReport={slimRadarReportForClient(radarReport, { includeFullTrends: true })}
         toolsReport={toolsReport}

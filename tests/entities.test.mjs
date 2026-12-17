@@ -123,66 +123,82 @@ test("buildCatalogEntities merges app+repo overlaps via repo url and homepage, e
   assert.equal(unenrichedApp?.enrichment, undefined);
 });
 
-
-test("OpenRouter model catalogue metadata enriches profiles without changing existing slugs", () => {
-  const entities = buildCatalogEntities({
-    openRouterTrends: {
-      schema_version: 1,
-      generated_at: "2026-12-14T00:00:00Z",
-      status: "available",
-      as_of: "2026-12-14T00:00:00Z",
-      errors: [],
-      apps: {},
-      models: {
-        day: {
-          start_date: "2026-12-13",
-          end_date: "2026-12-14",
-          as_of: "2026-12-14T00:00:00Z",
-          rows: [{
-            id: "deepseek/deepseek-v4.1-flash-20261017",
-            name: "deepseek/deepseek-v4.1-flash-20261017",
-            url: "https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017",
-            rank: 2,
-            total_tokens: "304488287546290",
-            growth_percent: 283.77,
-          }],
-        },
-      },
-      model_metadata: [{
-        id: "deepseek/deepseek-v4.1-flash-1017",
-        canonical_slug: "deepseek/deepseek-v4.1-flash-20261017",
-        name: "DeepSeek: DeepSeek V4.1 Flash 1017",
-        description: "A sparse multimodal model designed for coding, tool-driven agents and visual understanding.",
-        context_length: 1048576,
-        architecture: {
-          modality: "text+image->text",
-          input_modalities: ["text", "image"],
-          output_modalities: ["text"],
-          tokenizer: "DeepSeek",
-        },
-        pricing: { prompt: "0.00000015", completion: "0.0000006", input_cache_read: "0.000000003" },
-        top_provider: { context_length: 1048576, max_completion_tokens: 393216, is_moderated: false },
-        supported_parameters: ["tools", "tool_choice", "reasoning"],
-        is_open_weight: true,
-        hugging_face_id: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      }],
-      app_attribution: null,
-      model_attribution: null,
-    },
+test("catalogEntityToSavedModel keeps encoded OpenRouter model URLs and model ids", () => {
+  const sourceHref = "https://openrouter.ai/perplexity/pplx-decider-v1.3-20261112%3Afree";
+  const saved = catalogEntityToSavedModel({
+    id: "model:or:perplexity/pplx-decider-v1.3-20261112:free",
+    slug: "",
+    title: "Perplexity Decider",
+    description: "Free routed model.",
+    kinds: ["models"],
+    category: "OpenRouter model",
+    sourceHref,
+    updatedAt: "2026-12-09T00:00:00Z",
+    tags: ["openrouter"],
+    modelSource: "openrouter",
   });
 
-  const model = entities.find((entity) => entity.modelSource === "openrouter");
-  assert.ok(model);
-  assert.equal(model.title, "deepseek/deepseek-v4.1-flash-20261017");
-  assert.ok(model.slug.includes("20261017"));
-  assert.equal(model.displayTitle, "DeepSeek: DeepSeek V4.1 Flash 1017");
-  assert.match(model.description, /coding, tool-driven agents/);
-  assert.deepEqual(model.openRouterMetadata?.architecture?.input_modalities, ["text", "image"]);
-  assert.ok(model.tags?.includes("tool calling"));
-  assert.ok(model.tags?.includes("vision"));
-  assert.equal(model.costTier, "paid");
-  assert.equal(model.costLabel, "Paid");
+  assert.ok(saved);
+  assert.equal(saved.url, sourceHref);
+  assert.equal(saved.modelId, "perplexity/pplx-decider-v1.3-20261112:free");
+  assert.equal(saved.id, "openrouter:perplexity/pplx-decider-v1.3-20261112:free");
+});
 
-  const saved = catalogEntityToSavedModel(model);
-  assert.equal(saved?.name, "DeepSeek: DeepSeek V4.1 Flash 1017");
+test("CatalogEntity carries managed icons to saved models and drops unsafe paths", () => {
+  const sourceHref = "https://huggingface.co/org/model";
+  const entity = {
+    id: "model:hf:org/model",
+    slug: "model",
+    title: "Model",
+    description: "A model.",
+    kinds: ["models"],
+    category: "text generation",
+    sourceHref,
+    iconUrl: "/app-icons/abcdef1234567890abcdef12.png",
+    updatedAt: "2026-12-09T00:00:00Z",
+    tags: [],
+    modelSource: "huggingface",
+  };
+  const saved = catalogEntityToSavedModel(entity);
+  assert.equal(saved?.icon_url, "/app-icons/abcdef1234567890abcdef12.png");
+
+  const unsafe = catalogEntityToSavedModel({
+    ...entity,
+    iconUrl: "https://example.com/logo.png",
+  });
+  assert.equal(unsafe?.icon_url, undefined);
+
+  const entities = buildCatalogEntities({
+    tools: [{
+      name: "HF Space",
+      description: "Interactive demo.",
+      url: "https://huggingface.co/spaces/owner/demo",
+      categories: ["Speech & audio"],
+      icon_url: "/app-icons/1234567890abcdef12345678.webp",
+      discovery_sources: [{ type: "huggingface", url: "https://huggingface.co/spaces/owner/demo" }],
+      verification: { status: "verified", method: "public_product_page_http", verified_at: "2026-12-09T00:00:00Z" },
+    }],
+    items: [],
+    modelTrends: [{
+      ...entity,
+      icon_url: "/app-icons/abcdef1234567890abcdef12.png",
+      name: "org/model",
+      url: sourceHref,
+      pipeline_tag: "text-generation",
+      description: "A model.",
+      downloads_30d: 100,
+      likes: 5,
+      tags: [],
+      first_observed: "2026-12-01",
+      latest_observed: "2026-12-09",
+      observations: [],
+      change_7d: null,
+      change_30d: null,
+    }],
+  });
+  const app = entities.find((entry) => entry.kinds.includes("apps"));
+  assert.equal(app?.iconUrl, "/app-icons/1234567890abcdef12345678.webp");
+  const catalogModel = entities.find((entry) => entry.kinds.includes("models"));
+  assert.equal(catalogModel?.iconUrl, "/app-icons/abcdef1234567890abcdef12.png");
+  assert.equal(catalogEntityToSavedModel(catalogModel)?.icon_url, "/app-icons/abcdef1234567890abcdef12.png");
 });

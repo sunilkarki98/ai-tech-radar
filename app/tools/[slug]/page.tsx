@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolIntelligenceProfile } from "@/components/tools/tool-intelligence-profile";
-import { findWorkflowsReferencingEntity, CURATED_WORKFLOWS } from "@/data/workflows";
 import { buildCatalogEntities, findCatalogEntityBySlug } from "@/lib/entities";
 import { getRadarReport } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
@@ -41,16 +40,15 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   if (!entity) return { title: "Tool not found" };
 
   const canonical = `/tools/${entity.slug}`;
-  const displayTitle = entity.displayTitle ?? entity.title;
   const description = entity.enrichment?.useCase ?? entity.description;
 
   return {
-    title: `${displayTitle} — ${entity.costLabel}`,
+    title: `${entity.title} — ${entity.costLabel}`,
     description,
     alternates: { canonical },
     robots: entity.enrichment ? undefined : { index: false, follow: true },
     openGraph: {
-      title: `${displayTitle} — AI Tech Radar`,
+      title: `${entity.title} — AI Tech Radar`,
       description,
       type: "article",
       url: canonical,
@@ -63,12 +61,6 @@ export default async function ToolProfilePage({ params }: ToolPageProps) {
   const entities = await loadAllEntities();
   const entity = findCatalogEntityBySlug(entities, slug);
   if (!entity) notFound();
-
-  const directWorkflows = findWorkflowsReferencingEntity(entity.slug);
-  const relatedWorkflows =
-    directWorkflows.length > 0
-      ? directWorkflows
-      : CURATED_WORKFLOWS.filter((wf) => entity.tasks.includes(wf.taskId)).slice(0, 2);
 
   const entityTasks = new Set(entity.tasks);
   const alternatives = entities
@@ -89,8 +81,6 @@ export default async function ToolProfilePage({ params }: ToolPageProps) {
     <ToolIntelligenceProfile
       entity={entity}
       alternatives={alternatives}
-      workflows={relatedWorkflows}
-      workflowsAreDirectMatches={directWorkflows.length > 0}
     />
   );
 }

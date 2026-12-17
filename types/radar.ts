@@ -58,6 +58,7 @@ export interface DemoTrendRecord {
   name: string;
   url: string;
   category: string;
+  icon_url?: string;
   first_observed: string;
   latest_observed: string;
   observations: DemoTrendObservation[];
@@ -88,6 +89,7 @@ export interface AppTrendRecord {
   url: string;
   category: string;
   description: string;
+  icon_url?: string;
   metric: AppTrendMetric;
   source_types: string[];
   first_observed: string;
@@ -112,6 +114,7 @@ export interface ModelTrendWindow {
 export interface ModelTrendRecord {
   name: string;
   url: string;
+  icon_url?: string;
   pipeline_tag: string | null;
   description: string | null;
   downloads_30d: number | null;
@@ -127,16 +130,37 @@ export interface ModelTrendRecord {
 export type OpenRouterTrendPeriod = "day" | "week" | "month";
 export type OpenRouterTrendStatus = "available" | "partial" | "unavailable" | "unconfigured";
 
+export interface ModelTokenPricing {
+  /** Published input (prompt) price in USD per 1 million tokens. */
+  prompt_per_million?: number;
+  /** Published output (completion) price in USD per 1 million tokens. */
+  completion_per_million?: number;
+  /** Published fixed price in USD per request, when a model bills per request. */
+  request?: number;
+}
+
 export interface OpenRouterUsageRow {
   id: string;
   name: string;
   url: string;
+  /** Model or app summary published by OpenRouter, when available. */
+  description?: string;
+  /** Public app website for OpenRouter app rows, when available. */
+  website_url?: string;
+  /** OpenRouter app profile/directory URL for app rows, when available. */
+  app_url?: string;
+  /** OpenRouter app categories for app rows, when available. */
+  categories?: string[];
   rank: number;
   total_tokens: string;
   total_requests?: number;
   previous_total_tokens?: string;
   delta_tokens?: string;
   growth_percent?: number;
+  /** Published maximum context window in tokens, when available. */
+  context_length?: number;
+  /** Published OpenRouter pricing, when available. */
+  pricing?: ModelTokenPricing;
 }
 
 export interface OpenRouterPeriodData {
@@ -146,33 +170,6 @@ export interface OpenRouterPeriodData {
   comparison_end_date?: string;
   as_of: string | null;
   rows: OpenRouterUsageRow[];
-}
-
-export interface OpenRouterModelMetadata {
-  id: string;
-  canonical_slug?: string | null;
-  name?: string | null;
-  description?: string | null;
-  context_length?: number | null;
-  architecture?: {
-    modality?: string | null;
-    input_modalities?: string[];
-    output_modalities?: string[];
-    tokenizer?: string | null;
-  } | null;
-  pricing?: {
-    prompt?: string | null;
-    completion?: string | null;
-    input_cache_read?: string | null;
-  } | null;
-  top_provider?: {
-    context_length?: number | null;
-    max_completion_tokens?: number | null;
-    is_moderated?: boolean | null;
-  } | null;
-  supported_parameters?: string[];
-  is_open_weight?: boolean;
-  hugging_face_id?: string | null;
 }
 
 export interface OpenRouterTrendsReport {
@@ -185,9 +182,6 @@ export interface OpenRouterTrendsReport {
   models: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>>;
   app_attribution: string | null;
   model_attribution: string | null;
-  /** Public catalogue metadata for models present in the usage rankings. */
-  model_metadata?: OpenRouterModelMetadata[];
-  model_metadata_fetched_at?: string | null;
 }
 
 export interface RadarTrendsReport {
@@ -324,6 +318,8 @@ export interface DiscoveredTool {
   name: string;
   description: string;
   url: string;
+  /** Hugging Face Space owner namespace, when discovered from the Space API. */
+  author?: string;
   /** Locally cached app icon, refreshed by the daily tool collector. */
   icon_url?: string;
   categories: string[];
@@ -498,15 +494,6 @@ export interface SavedDiscoveredTool extends DiscoveredTool {
     updateSummary?: string;
     error?: string;
   };
-}
-
-/** Saved workflow entry in My Toolkit. */
-export interface SavedWorkflowEntry {
-  slug: string;
-  status: ToolkitStatus;
-  purpose?: string;
-  integrationLocation?: string;
-  addedAt: string;
 }
 
 /** Custom user-defined collection in My Toolkit. */

@@ -3,7 +3,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 8px;
+  gap: 0;
 }
 
 .row {
@@ -12,21 +12,21 @@
   grid-template-columns: 48px minmax(0, 1fr) auto;
   align-items: start;
   gap: 16px;
-  padding: 16px;
+  padding: 18px 14px 18px 16px;
   margin-inline: -16px;
-  border: 1px solid transparent;
-  border-radius: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
   background: transparent;
   content-visibility: auto;
   contain-intrinsic-size: auto 92px;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
 .row:hover,
 .row:focus-within {
   background: var(--surface);
-  border-color: var(--line);
-  box-shadow: 0 8px 24px -16px rgb(20 45 32 / 22%);
+  box-shadow: inset 2px 0 0 var(--signal);
 }
 
 .iconLink {
@@ -35,7 +35,7 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 2px;
   text-decoration: none;
 }
 
@@ -47,10 +47,11 @@
 
 .heading {
   margin: 0;
-  font-size: var(--text-item);
-  line-height: var(--leading-item);
-  font-weight: var(--weight-item);
-  letter-spacing: -0.01em;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
@@ -74,6 +75,21 @@
 
 .rank {
   color: inherit;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rankBadge {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border: 1px solid var(--signal-border);
+  border-radius: 2px;
+  background: var(--signal-soft);
+  color: var(--signal-dark);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
@@ -103,9 +119,9 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   color: var(--ink);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
-  font-weight: var(--weight-body);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 500;
 }
 
 .tags {
@@ -114,19 +130,21 @@
   align-items: center;
   gap: 5px 8px;
   margin-top: 2px;
-  color: var(--soft);
-  font-size: var(--text-meta);
-  line-height: 1.45;
+  color: var(--ink-secondary);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
   font-weight: 500;
 }
 
 .tagLeadIcon {
   flex: 0 0 auto;
-  color: var(--soft);
+  color: var(--ink-muted);
 }
 
 .tagSep {
-  color: #7d8b83;
+  color: var(--ink-muted);
   font-weight: 500;
 }
 
@@ -164,21 +182,22 @@
 .tile,
 .tileButton {
   min-width: 0;
-  height: 32px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 9px;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 5px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 2px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 12.5px;
+  font-family: var(--mono);
+  font-size: 16px;
   line-height: 1;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   text-decoration: none;
   white-space: nowrap;
@@ -191,9 +210,9 @@
 }
 
 .tileStatAccent {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .tileButton {
@@ -217,6 +236,52 @@
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-dark);
+}
+
+.tileBrandIcon {
+  width: 34px;
+  min-width: 34px;
+  height: 30px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.tileBrandIcon svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.tileBrandGithub {
+  border-color: var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.tileBrandGithub:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.tileBrandHuggingFace,
+.tileBrandHuggingFace:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: #ffd21e;
+}
+
+.tileBrandOpenRouter {
+  color: #6f2ce6;
+}
+
+.tileBrandOpenRouter:hover:not(:disabled) {
+  border-color: var(--line);
+  background: var(--surface);
+  color: #6f2ce6;
 }
 
 .below {

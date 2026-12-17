@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import { TechIcon } from "@/components/ui/tech-icon";
+import { isSafeProductIconUrl } from "@/lib/app-icon-url";
+import { openRouterProviderFromUrl, openRouterProviderIconUrl } from "@/lib/model-provider";
 import { stripDecorativeEmoji } from "@/lib/format";
-import type { TechIconInput } from "@/lib/tech-icon-kind";
+import { resolveTechIconKind, type TechIconInput } from "@/lib/tech-icon-kind";
 
 type ProjectKind = "app" | "repository" | "generic";
 
@@ -16,24 +18,29 @@ interface ProjectIdentityIconProps extends TechIconInput {
   size?: number;
 }
 
-function isLocalAppIcon(value: string | null | undefined): value is string {
-  return typeof value === "string" && /^\/app-icons\/[a-f0-9]{24}\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(value);
-}
-
 function getImageSource(
   url: string | null | undefined,
   iconUrl: string | null | undefined,
   kind: ProjectKind,
   size: number,
 ) {
-  if (kind === "generic") return null;
-
-  if (kind === "app") {
-    return isLocalAppIcon(iconUrl)
-      ? { src: iconUrl, imageKind: "app" as const }
-      : null;
+  if (isSafeProductIconUrl(iconUrl)) {
+    return {
+      src: iconUrl,
+      imageKind: kind === "app" ? "app" as const : "icon" as const,
+    };
   }
-  if (!url) return null;
+
+  if (kind === "generic") {
+    const provider = openRouterProviderFromUrl(url);
+    if (!provider) return null;
+    return {
+      src: openRouterProviderIconUrl(provider),
+      imageKind: "brand" as const,
+    };
+  }
+
+  if (kind === "app" || !url) return null;
 
   try {
     const parsed = new URL(url);
@@ -54,7 +61,7 @@ function getImageSource(
         src: `https://github.com/${encodeURIComponent(owner)}.png?size=${Math.max(48, size * 2)}`,
         imageKind: "avatar" as const,
       };
-  }
+    }
   } catch {
     return null;
   }
@@ -99,14 +106,17 @@ export function ProjectIdentityIcon({
   const [loadedSource, setLoadedSource] = useState<string | null>(null);
 
   const cleanName = stripDecorativeEmoji(name).trim() || name;
-  const fallbackName = kind === "repository" ? githubOwnerName(url) ?? cleanName : cleanName;
+  const openRouterProvider = kind === "generic" ? openRouterProviderFromUrl(url) : null;
+  const fallbackName = openRouterProvider ?? (kind === "repository" ? githubOwnerName(url) ?? cleanName : cleanName);
   const initials = initialsFor(fallbackName);
-  const color = colorFor(cleanName);
+  const color = colorFor(openRouterProvider ?? cleanName);
+  const glyphSize = size >= 40 ? Math.round(size * 0.44) : Math.max(14, Math.min(20, size - 8));
+  const isHuggingFaceIdentity = resolveTechIconKind(techIconInput) === "huggingface";
 
-  if (kind === "generic") {
+  if (kind === "generic" && !image && !isHuggingFaceIdentity) {
     return (
       <TechIcon
-        size={size >= 40 ? Math.round(size * 0.44) : Math.max(14, Math.min(20, size - 8))}
+        size={glyphSize}
         boxSize={size >= 40 ? size : undefined}
         {...techIconInput}
       />

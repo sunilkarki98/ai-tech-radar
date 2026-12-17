@@ -1,7 +1,20 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { fetchPublicJson } from "./shared/http.ts";
+import { fetchPublicJson, fetchPublicText } from "./shared/http.ts";
+import {
+  applyOpenRouterAppMetadata,
+  buildOpenRouterAppIndex,
+  extractHtmlMetaDescription,
+  type OpenRouterAppMetadata,
+} from "../lib/openrouter-apps.ts";
+import {
+  applyOpenRouterMetadata,
+  buildOpenRouterModelIndex,
+  lookupOpenRouterModelMetadata,
+  parseOpenRouterEndpointsMetadata,
+  type OpenRouterModelMetadata,
+} from "../lib/openrouter-models.ts";
 import type {
   OpenRouterPeriodData,
   OpenRouterTrendPeriod,
@@ -14,6 +27,7 @@ const PERIODS: OpenRouterTrendPeriod[] = ["day", "week", "month"];
 const MIN_MODEL_TOKENS = 1_000_000n;
 
 type JsonFetcher = <T = unknown>(url: string, options?: Parameters<typeof fetchPublicJson>[1]) => Promise<T>;
+type TextFetcher = (url: string, options?: Parameters<typeof fetchPublicText>[1]) => Promise<string>;
 
 interface ApiMeta {
   as_of?: string;
@@ -295,10 +309,141 @@ async function collectModelPeriod(
   };
 }
 
+/**
+ * Adds OpenRouter's public model catalog details (context window and pricing)
+ * to usage rows. The rankings dataset itself only exposes traffic counts, so
+ * without this lookup model rows have no price or context information.
+ */
+export async function enrichOpenRouterReportMetadata<T extends {
+  models: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>>;
+}>(
+  report: T,
+  fetchJson: JsonFetcher = fetchPublicJson,
+): Promise<{ report: T; errors: string[] }> {
+  const errors: string[] = [];
+  const rows = Object.values(report.models).flatMap((period) => period?.rows ?? []);
+  if (rows.length === 0) return { report, errors };
+
+  let index = new Map<string, OpenRouterModelMetadata>();
+  try {
+    const payload = await fetchJson<unknown>("https://openrouter.ai/api/v1/models");
+    index = buildOpenRouterModelIndex(payload);
+  } catch (error) {
+    errors.push(apiError("OpenRouter model catalog", error));
+    return { report, errors };
+  }
+
+  const missingIds = [...new Set(
+    rows
+      .map((row) => row.id)
+      .filter((id) => id && !lookupOpenRouterModelMetadata(index, id)),
+  )];
+  const endpointMetadata = new Map<string, OpenRouterModelMetadata>();
+  await Promise.all(missingIds.map(async (id) => {
+    try {
+      const requestPath = id.split("/").map(encodeURIComponent).join("/");
+      const payload = await fetchJson<unknown>(
+        `https://openrouter.ai/api/v1/models/${requestPath}/endpoints`,
+      );
+      const metadata = parseOpenRouterEndpointsMetadata(payload);
+      if (metadata) endpointMetadata.set(id, metadata);
+    } catch {
+      // Optional enrichment: ranking-only variants can lack a public catalog entry.
+    }
+  }));
+
+  const enrichedModels: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>> = {};
+  for (const [period, data] of Object.entries(report.models) as Array<
+    [OpenRouterTrendPeriod, OpenRouterPeriodData | undefined]
+  >) {
+    if (!data) continue;
+    enrichedModels[period] = {
+      ...data,
+      rows: data.rows.map((row) => applyOpenRouterMetadata(
+        row,
+        lookupOpenRouterModelMetadata(index, row.id) ?? endpointMetadata.get(row.id),
+      )),
+    };
+  }
+
+  return { report: { ...report, models: enrichedModels }, errors };
+}
+
+/**
+ * Adds app descriptions, categories, and canonical URLs from OpenRouter's
+ * public app directory. The rankings dataset only exposes app ids and names,
+ * so app rows would otherwise share one generic description.
+ */
+export async function enrichOpenRouterAppMetadata<T extends {
+  apps: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>>;
+}>(
+  report: T,
+  fetchText: TextFetcher = fetchPublicText,
+): Promise<{ report: T; errors: string[] }> {
+  const errors: string[] = [];
+  const rows = Object.values(report.apps).flatMap((period) => period?.rows ?? []);
+  if (rows.length === 0) return { report, errors };
+
+  let index = new Map<string, OpenRouterAppMetadata>();
+  try {
+    const html = await fetchText("https://openrouter.ai/apps", {
+      timeoutMs: 20_000,
+      headers: { Accept: "text/html" },
+    });
+    index = buildOpenRouterAppIndex(html);
+  } catch (error) {
+    errors.push(apiError("OpenRouter app directory", error));
+    return { report, errors };
+  }
+  if (index.size === 0) {
+    errors.push("OpenRouter app directory returned no app metadata.");
+    return { report, errors };
+  }
+
+  // Apps without a directory summary can still have a usable website
+  // description. Fetching is best effort and limited to the ranked rows.
+  const missing = [...new Set(
+    rows.filter((row) => row.id && !index.get(row.id)?.description).map((row) => row.id),
+  )];
+  const websiteDescriptions = new Map<string, string>();
+  await Promise.all(missing.map(async (id) => {
+    const websiteUrl = index.get(id)?.websiteUrl;
+    if (!websiteUrl) return;
+    try {
+      const html = await fetchText(websiteUrl, {
+        timeoutMs: 12_000,
+        headers: { Accept: "text/html" },
+      });
+      const description = extractHtmlMetaDescription(html);
+      if (description) websiteDescriptions.set(id, description);
+    } catch {
+      // Optional enrichment: some apps use private or unreachable URLs.
+    }
+  }));
+
+  const enrichedApps: Partial<Record<OpenRouterTrendPeriod, OpenRouterPeriodData>> = {};
+  for (const [period, data] of Object.entries(report.apps) as Array<
+    [OpenRouterTrendPeriod, OpenRouterPeriodData | undefined]
+  >) {
+    if (!data) continue;
+    enrichedApps[period] = {
+      ...data,
+      rows: data.rows.map((row) => {
+        const applied = applyOpenRouterAppMetadata(row, index.get(row.id));
+        const websiteDescription = applied.description ? undefined : websiteDescriptions.get(row.id);
+        return websiteDescription ? { ...applied, description: websiteDescription } : applied;
+      }),
+    };
+  }
+
+  return { report: { ...report, apps: enrichedApps }, errors };
+}
+
 export async function collectOpenRouterUsage(options: {
   now?: Date;
   apiKey?: string;
   fetchJson?: JsonFetcher;
+  fetchText?: TextFetcher;
 } = {}): Promise<OpenRouterTrendsReport> {
   const now = options.now ?? new Date();
   const generatedAt = now.toISOString();
@@ -316,6 +461,7 @@ export async function collectOpenRouterUsage(options: {
   if (!apiKey) return { ...empty, status: "unconfigured" };
 
   const fetchJson = options.fetchJson ?? fetchPublicJson;
+  const fetchText = options.fetchText ?? fetchPublicText;
   const latestDate = latestCompletedDate(now);
   const errors: string[] = [];
   const [appResults, modelResults] = await Promise.all([
@@ -352,7 +498,7 @@ export async function collectOpenRouterUsage(options: {
       ? "partial"
       : "unavailable";
 
-  return {
+  const baseReport: OpenRouterTrendsReport = {
     ...empty,
     status,
     as_of: asOf,
@@ -361,6 +507,15 @@ export async function collectOpenRouterUsage(options: {
     models,
     app_attribution: asOf ? `Source: OpenRouter (openrouter.ai/apps), as of ${asOf}.` : null,
     model_attribution: asOf ? `Source: OpenRouter (openrouter.ai/rankings), as of ${asOf}.` : null,
+  };
+  const [enrichedModels, enrichedApps] = await Promise.all([
+    enrichOpenRouterReportMetadata(baseReport, fetchJson),
+    enrichOpenRouterAppMetadata(baseReport, fetchText),
+  ]);
+  return {
+    ...enrichedModels.report,
+    apps: enrichedApps.report.apps,
+    errors: [...errors, ...enrichedModels.errors, ...enrichedApps.errors],
   };
 }
 

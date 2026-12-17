@@ -1,13 +1,13 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  ExternalLink,
   Mail,
   Newspaper,
   Radio,
   Search,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { GithubIcon } from "@/components/ui/github-icon";
 import { HomeMoversList, type HomeSpotlight } from "@/components/landing/home-movers-list";
 import { BurningFlameIcon } from "@/components/ui/burning-flame-icon";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
@@ -42,7 +42,7 @@ export function LandingPage({
         <header className="hero-masthead">
           <div className="hero-masthead-topline">
             <span>
-              {updatedLabel ? `Daily Edition · ${updatedLabel}` : "Daily Field Edition"} · Public Observatory
+              {updatedLabel ? `Field Edition · ${updatedLabel}` : "Daily Field Edition"} · Public Observatory
             </span>
             <span>
               {stats.totalApps} apps · {stats.totalRepos} repos · {stats.totalModels} models · Zero sign-up
@@ -60,11 +60,11 @@ export function LandingPage({
           <form action="/explore" method="GET" className={styles.searchForm} role="search" aria-label="Search AI Tech Radar directory">
             <label className={styles.searchField}>
               <Search size={18} aria-hidden="true" />
-              <span className="sr-only">Search tools, open-source repos, models, or goals</span>
+              <span className="sr-only">Search apps, repos, and models</span>
               <input
                 type="search"
                 name="q"
-                placeholder="Search tools, open-source repos, models, or goals…"
+                placeholder="Search apps, repos, and models…"
               />
             </label>
             <button type="submit" className={styles.searchSubmit}>
@@ -77,9 +77,9 @@ export function LandingPage({
           <section className={styles.panel} aria-labelledby="home-movers-heading">
             <div className={styles.panelHeader}>
               <h2 id="home-movers-heading">
-                <BurningFlameIcon size={22} /> Top movers
+                <BurningFlameIcon size={20} /> Moving now
               </h2>
-              <Link href="/explore?view=trending">
+              <Link href="/trending">
                 Full rankings <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
@@ -88,7 +88,7 @@ export function LandingPage({
               <HomeMoversList spotlights={spotlights} />
             ) : (
               <p className={styles.emptyNote}>
-                Momentum rankings are updating. <Link href="/explore?view=trending">Open Trending</Link>.
+                Momentum is still being measured. <Link href="/trending">Open Trending</Link>.
               </p>
             )}
           </section>
@@ -96,7 +96,7 @@ export function LandingPage({
           <section className={styles.panel} aria-labelledby="home-briefing-heading">
             <div className={styles.panelHeader}>
               <h2 id="home-briefing-heading">
-                <Newspaper size={17} aria-hidden="true" /> Latest briefing
+                <Newspaper size={16} aria-hidden="true" /> The Briefing
               </h2>
               <Link href="/news">
                 All news &amp; papers <ArrowUpRight size={14} aria-hidden="true" />
@@ -150,7 +150,7 @@ export function LandingPage({
           </span>
           AI Tech Radar
         </Link>
-        <span>Public technology discovery with verifiable source context.</span>
+        <span>An open observatory for AI tools, repos, and models — every signal linked to its source.</span>
         <div className="marketing-footer-links">
           <Link href="/methodology">Methodology</Link>
           <a href="/rss.xml">RSS Feed</a>
@@ -158,7 +158,7 @@ export function LandingPage({
             <Mail size={14} aria-hidden="true" /> cosmicsoul1998@gmail.com
           </a>
           <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
-            Open-source repository <ExternalLink size={14} aria-hidden="true" />
+            Open-source repository <GithubIcon size={14} />
           </a>
         </div>
       </footer>

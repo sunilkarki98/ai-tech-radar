@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CalendarDays, Mail, MessageSquare, Radio, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, Mail, MessageSquare, Radio, Search } from "lucide-react";
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { SiteHeader } from "@/components/layout/site-header";
 import { formatDisplayDate, formatShortDate } from "@/lib/format";
 import type { NewsCategory, NewsReport } from "@/types/radar";
@@ -65,9 +66,9 @@ export function NewsPageView({
       <div className="news-main">
         <header className="news-hero">
           <div className="news-hero-copy">
-            <h1>News &amp; Events</h1>
+            <h1>The Briefing</h1>
             <p>
-              A current briefing of AI and technology news, alongside upcoming events worth knowing about.
+              Lab announcements, research papers, engineering write-ups, and industry chatter — linked to original sources.
             </p>
           </div>
           <p className="news-edition-meta">
@@ -78,11 +79,10 @@ export function NewsPageView({
           </p>
         </header>
 
-        <div className="news-columns">
         <section className="news-feed-section" aria-labelledby="news-feed-heading">
           <div className="news-feed-heading">
             <div>
-              <h2 id="news-feed-heading">Latest news</h2>
+              <h2 id="news-feed-heading">Latest dispatches</h2>
               <p aria-live="polite">
                 Showing {Math.min(visibleArticles.length, filteredArticles.length)} of {filteredArticles.length} stories
               </p>
@@ -178,7 +178,11 @@ export function NewsPageView({
                       <div className="news-article-actions">
                         {article.discussionUrl && (
                           <a href={article.discussionUrl} target="_blank" rel="noreferrer">
-                            <MessageSquare size={13} aria-hidden="true" />{" "}
+                            {isGithubUrl(article.discussionUrl) ? (
+                              <GithubIcon size={13} />
+                            ) : (
+                              <MessageSquare size={13} aria-hidden="true" />
+                            )}{" "}
                             {article.discussionUrl.includes("github.com")
                               ? "Code repo"
                               : typeof article.comments === "number"
@@ -197,8 +201,8 @@ export function NewsPageView({
             </div>
           ) : (
             <div className="tools-empty-state">
-              <h2>No news stories match these filters</h2>
-              <p>Clear your search or switch publication categories to view all collected stories.</p>
+              <h2>Nothing in the briefing matches those filters.</h2>
+              <p>Clear your search or switch publication categories to view every collected story.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -224,27 +228,6 @@ export function NewsPageView({
             </div>
           )}
         </section>
-
-          <aside className="events-column" aria-labelledby="events-heading">
-            <div className="events-column-heading">
-              <div>
-                <h2 id="events-heading">Upcoming events</h2>
-                <p>Conferences, launches, meetups, and community sessions.</p>
-              </div>
-            </div>
-            <div className="events-empty-state">
-              <CalendarDays size={22} aria-hidden="true" />
-              <h3>Verified event listings are on the way</h3>
-              <p>
-                We are preparing a dedicated events feed. Only listings with a confirmed date,
-                organizer, and original event page will appear here.
-              </p>
-            </div>
-            <p className="events-source-note">
-              No placeholder events. Every listing will link back to its organizer.
-            </p>
-          </aside>
-        </div>
 
         <footer className="dashboard-footer">
           <span>AI Tech Radar — AI News &amp; Engineering Desk</span>

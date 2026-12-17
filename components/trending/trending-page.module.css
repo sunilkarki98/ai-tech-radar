@@ -28,8 +28,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent-dark);
-  font-size: var(--text-meta);
+  color: var(--signal-dark);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   font-weight: 600;
 }
 
@@ -38,18 +42,22 @@
   font-size: var(--text-page);
   line-height: var(--leading-page);
   font-weight: var(--weight-page);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .header p {
   margin: 0;
   color: var(--ink-secondary);
+  font-size: var(--text-subline);
+  line-height: var(--leading-subline);
 }
 
 .updated {
   color: var(--ink-muted);
-  font-size: var(--text-meta);
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -87,49 +95,52 @@
 .categories button,
 .periods button,
 .sources button {
-  min-height: 38px;
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
   background: transparent;
   color: var(--ink-secondary);
   font: inherit;
+  font-family: var(--mono);
   font-size: 15px;
-  line-height: var(--leading-meta);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   font-weight: 500;
   cursor: pointer;
 }
 
 .categories button:hover,
 .periods button:hover,
-.sources button:hover,
 .sources button:hover {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  border-color: var(--line-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
 }
 
 .categories button.activeCategory,
 .periods button.activePeriod,
 .sources button.activeSource {
-  border-color: var(--accent-dark);
-  background: var(--accent-dark);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .periodNote {
   margin: 0;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   font-size: 15px;
-  line-height: var(--leading-meta);
+  line-height: 1.5;
 }
 
 .coverageNote {
   margin: 0;
   color: var(--ink-secondary);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,15 +152,17 @@
 .periodNotes {
   min-width: 0;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  flex-direction: column;
-  gap: 4px;
+  align-items: baseline;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 2px 16px;
 }
 
 .periodNotes .updated {
   color: var(--ink-muted);
-  font-size: var(--text-meta);
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -177,15 +190,18 @@
 
 .sectionHeader h2 {
   margin: 0;
-  font-size: var(--text-section);
-  line-height: var(--leading-section);
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   font-weight: var(--weight-section);
 }
 
 .sectionHeader p {
   margin: 0;
   color: var(--ink-muted);
-  font-size: var(--text-meta);
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 .resultCount {
@@ -212,9 +228,11 @@
 
 .rank {
   color: var(--ink-muted);
-  font-size: var(--text-meta);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.8;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .entry {
@@ -235,10 +253,11 @@
   max-width: 100%;
   overflow: hidden;
   color: var(--ink);
-  font-size: var(--text-item);
-  line-height: var(--leading-item);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.28;
   font-weight: var(--weight-item);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-decoration: none;
   text-overflow: ellipsis;
 }
@@ -250,19 +269,23 @@
 .kind {
   padding: 1px 6px;
   border: 1px solid var(--accent-border);
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--accent-soft);
   color: var(--accent-dark);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .category {
-  color: var(--ink-muted);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  color: var(--ink-secondary);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
   font-weight: 500;
 }
 
@@ -270,10 +293,10 @@
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
-  color: var(--ink-secondary);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
-  font-weight: var(--weight-body);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 500;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -281,8 +304,10 @@
 .total {
   margin-top: 2px;
   color: var(--ink-muted);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
 
@@ -291,8 +316,9 @@
   justify-items: end;
   gap: 2px;
   color: var(--ink-muted);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.5;
   font-weight: 500;
   text-align: right;
   white-space: nowrap;
@@ -302,10 +328,11 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--accent-dark);
-  font-size: var(--text-item);
-  line-height: var(--leading-item);
-  font-weight: var(--weight-item);
+  color: var(--signal-dark);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -317,29 +344,78 @@
 
 .sparkline {
   flex: 0 0 auto;
-  color: var(--accent);
+  color: var(--signal);
   opacity: 0.9;
 }
 
+.sparklineControl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 96px;
+  height: 32px;
+  cursor: help;
+}
+
+.sparkline:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sparklineTooltip {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  min-width: 220px;
+  max-width: min(280px, calc(100vw - 32px));
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--page);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sparklineControl:hover .sparklineTooltip,
+.sparklineControl:focus-within .sparklineTooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
 .sourceLink {
-  min-height: 32px;
+  min-height: 30px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--accent-dark);
-  font-size: var(--text-meta);
-  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .sourceLink:hover {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .empty {

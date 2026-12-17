@@ -5,6 +5,8 @@ import { resolveTechIconKind } from "../lib/tech-icon-kind.ts";
 test("resolveTechIconKind selects accurate tech icons for sources, languages, agents, and tool categories", () => {
   assert.equal(resolveTechIconKind({ category: "Hugging Face AI demos" }), "huggingface");
   assert.equal(resolveTechIconKind({ category: "Hugging Face AI papers" }), "paper");
+  assert.equal(resolveTechIconKind({ category: "OpenRouter model" }), "openrouter");
+  assert.equal(resolveTechIconKind({ sourceTypes: ["openrouter"] }), "openrouter");
   assert.equal(resolveTechIconKind({ category: "Hacker News discussions" }), "hackernews");
   assert.equal(resolveTechIconKind({ agentEcosystem: true, agentType: "MCP servers & integrations" }), "mcp");
   assert.equal(resolveTechIconKind({ language: "TypeScript" }), "typescript");

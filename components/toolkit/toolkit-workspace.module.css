@@ -3,7 +3,6 @@
 }
 
 .main {
-  font-family: var(--font-sans);
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 32px 0 64px;
@@ -31,26 +30,30 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent-dark);
-  font-size: var(--text-meta);
+  color: var(--signal-dark);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   font-weight: 600;
 }
 
 .header h1 {
   margin: 0;
-  color: var(--ink);
+  color: var(--page-title);
   font-size: var(--text-page);
   line-height: var(--leading-page);
   font-weight: var(--weight-page);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .header p {
   margin: 0;
   color: var(--ink-secondary);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
+  font-size: var(--text-subline);
+  line-height: var(--leading-subline);
 }
 
 .headerActions {
@@ -67,18 +70,22 @@
 }
 
 .utilityButton {
-  min-height: 36px;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
   background: var(--surface);
   color: var(--ink-secondary);
   font: inherit;
-  font-size: var(--text-meta);
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
   cursor: pointer;
   transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
@@ -203,7 +210,7 @@
 
 .searchBox:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(31 92 64 / 12%);
+  box-shadow: 0 0 0 3px rgb(47 112 79 / 12%);
 }
 
 .searchBox input {
@@ -285,7 +292,7 @@
   gap: 6px;
   padding: 4px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--surface);
   color: var(--muted);
   font: inherit;
@@ -310,7 +317,7 @@
   place-items: center;
   padding: 2px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -358,7 +365,7 @@
   gap: 5px;
   padding: 4px 10px;
   border: 1px solid var(--accent-border);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--accent-soft);
   color: var(--accent-dark);
   font: inherit;
@@ -413,9 +420,9 @@
   justify-content: center;
   gap: 6px;
   padding: 7px 14px;
-  border: 1px solid var(--accent-dark);
-  border-radius: var(--radius-control);
-  background: var(--accent-dark);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
   color: #ffffff;
   font: inherit;
   font-size: var(--text-meta);
@@ -425,7 +432,8 @@
 }
 
 .primaryAction:hover:not(:disabled) {
-  background: var(--accent);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
 }
 
 .primaryAction:disabled {
@@ -467,11 +475,8 @@
 
 .updatesHeader h2 {
   margin: 0;
-  color: var(--ink);
   font-size: var(--text-item);
-  line-height: var(--leading-item);
-  font-weight: var(--weight-item);
-  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .updateList {
@@ -610,8 +615,6 @@
   color: var(--ink);
   font-size: var(--text-section);
   line-height: var(--leading-section);
-  font-weight: var(--weight-section);
-  letter-spacing: -0.01em;
 }
 
 .emptyIntro p {

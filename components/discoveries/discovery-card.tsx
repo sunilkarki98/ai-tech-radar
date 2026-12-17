@@ -22,6 +22,8 @@ import {
 } from "@/lib/format";
 import { resolveSecondaryAction } from "@/lib/link-label";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
+import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
+import { isHuggingFaceUrl } from "@/components/ui/hugging-face-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 
 interface DiscoveryCardProps {
@@ -90,14 +92,6 @@ function DuplicateReview({ item }: { item: RadarItem }) {
       </ul>
       <p>Similarity is a review signal, not proof of copying.</p>
     </details>
-  );
-}
-
-function GithubFilledLogo({ size = 17 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-    </svg>
   );
 }
 
@@ -255,6 +249,7 @@ export function DiscoveryCard({
                   sdk={item.sdk}
                   agentEcosystem={item.agent_ecosystem}
                   agentType={item.agent_type}
+                  sourceTypes={isHuggingFaceUrl(item.url) ? ["huggingface"] : undefined}
                 />
                 <span>{cleanTitle}</span>
               </a>
@@ -447,7 +442,11 @@ export function DiscoveryCard({
       <div className="discovery-card-footer">
         <div className="discovery-footer-left">
           <a href={item.url} target="_blank" rel="noreferrer" className="tool-details-link">
-            <FolderKanban size={13} aria-hidden="true" />
+            {isGithubUrl(item.url) ? (
+              <GithubIcon size={13} />
+            ) : (
+              <FolderKanban size={13} aria-hidden="true" />
+            )}
             Source
           </a>
           {onToggleCompare && (
@@ -479,7 +478,7 @@ export function DiscoveryCard({
               title={repoLinkHref.includes("github.com") ? `Open ${cleanTitle} on GitHub` : `Open ${cleanTitle} repository`}
             >
               {repoLinkHref.includes("github.com") ? (
-                <GithubFilledLogo size={17} />
+                <GithubIcon size={17} />
               ) : (
                 <Code2 size={16} aria-hidden="true" />
               )}

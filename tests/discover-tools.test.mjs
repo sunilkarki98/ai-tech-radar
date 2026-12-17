@@ -214,6 +214,7 @@ test("huggingfaceSpaceCandidates requires real capability description and fetche
   assert.equal(urls.length, 7);
   assert.equal(candidates.length, 1);
   assert.equal(candidates[0].source_type, "huggingface");
+  assert.equal(candidates[0].author, "sample");
   assert.equal(candidates[0].signals?.likes, 23);
   assert.equal(candidates[0].url, "https://huggingface.co/spaces/sample/speech-recognition-demo");
 });
@@ -251,6 +252,7 @@ test("mergeCandidates deduplicates product URLs and combines cross-source signal
       url: "https://www.example.com/router?utm_source=github",
       source_url: "https://github.com/sample/router",
       source_type: "github",
+      author: "sample-org",
       repository_created_at: NOW.toISOString(),
       signals: { stars: 42 },
     },
@@ -269,6 +271,7 @@ test("mergeCandidates deduplicates product URLs and combines cross-source signal
   assert.deepEqual(new Set(merged[0].source_types), new Set(["github", "hacker_news"]));
   assert.equal(merged[0].signals?.stars, 42);
   assert.equal(merged[0].signals?.points, 8);
+  assert.equal(merged[0].author, "sample-org");
 });
 
 test("discoverTools merges cross-source items, drops unreachable Show HN, and protects Hugging Face budget", async () => {
@@ -563,6 +566,7 @@ test("huggingfaceSpaceCandidates uses sort=trendingScore and accepts interactive
   assert.equal(new URL(urls[0]).searchParams.get("sort"), "trendingScore");
   assert.equal(candidates.length, 1);
   assert.equal(candidates[0].name, "Qwen Image Edit Studio");
+  assert.equal(candidates[0].author, "studio");
 });
 
 test("discoverTools preserves Product Hunt, Show HN, and Hugging Face quotas under mega-star GitHub flood", async () => {
