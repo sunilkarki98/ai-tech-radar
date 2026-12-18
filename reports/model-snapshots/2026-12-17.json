@@ -1,15 +1,16 @@
 {
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T08:25:38.801Z",
+  "generated_at": "2026-12-17T10:24:05.270Z",
   "items": [
     {
       "id": "sentence-transformers/all-MiniLM-L6-v2",
       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
-      "downloads": 145913228,
-      "downloadsAllTime": 4435742169,
-      "likes": 5935,
+      "author": "sentence-transformers",
+      "downloads": 146274392,
+      "downloadsAllTime": 4436103333,
+      "likes": 5936,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 384 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -23,16 +24,18 @@
         "sentence-similarity",
         "transformers",
         "en"
-      ]
+      ],
+      "icon_url": "/app-icons/32e2db27eca9a8cc646f8aae.webp"
     },
     {
       "id": "autogluon/chronos-2",
       "url": "https://huggingface.co/autogluon/chronos-2",
+      "author": "autogluon",
       "downloads": 125673360,
       "downloadsAllTime": 240625023,
       "likes": 57,
       "pipeline_tag": "time-series-forecasting",
-      "description": null,
+      "description": "Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting. It supports univariate, multivariate, and covariate-informed tasks within a single architecture.",
       "tags": [
         "chronos-forecasting",
         "safetensors",
@@ -46,16 +49,18 @@
         "dataset:Salesforce/GiftEvalPretrain",
         "arxiv:2403.07815",
         "arxiv:2510.15821"
-      ]
+      ],
+      "icon_url": "/app-icons/a220af6cdcf7ae7f4b15822a.webp"
     },
     {
       "id": "argmaxinc/whisperkit-coreml",
       "url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
-      "downloads": 103246068,
-      "downloadsAllTime": 272109913,
+      "author": "argmaxinc",
+      "downloads": 103396883,
+      "downloadsAllTime": 272260728,
       "likes": 229,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "WhisperKit is part of Argmax OSS, an On-device Speech AI SDK for Apple Silicon.",
       "tags": [
         "whisperkit",
         "coreml",
@@ -65,16 +70,18 @@
         "automatic-speech-recognition",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3ade8e6e4a7c73753495e727.webp"
     },
     {
       "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
       "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
-      "downloads": 48919125,
-      "downloadsAllTime": 757249779,
+      "author": "cross-encoder",
+      "downloads": 49039520,
+      "downloadsAllTime": 757370174,
       "likes": 334,
       "pipeline_tag": "text-ranking",
-      "description": null,
+      "description": "This model was trained on the MS Marco Passage Ranking task.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -88,16 +95,18 @@
         "text-ranking",
         "en",
         "dataset:sentence-transformers/msmarco"
-      ]
+      ],
+      "icon_url": "/app-icons/1442cd60ab6796868f34e0a9.webp"
     },
     {
       "id": "BAAI/bge-small-en-v1.5",
       "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
-      "downloads": 38511821,
-      "downloadsAllTime": 607599971,
+      "author": "BAAI",
+      "downloads": 38600239,
+      "downloadsAllTime": 607688389,
       "likes": 589,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "If you are looking for a model that supports more languages, longer texts, and other retrieval methods, you can try using bge-m3.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -111,16 +120,18 @@
         "en",
         "arxiv:2401.03462",
         "arxiv:2312.15503"
-      ]
+      ],
+      "icon_url": "/app-icons/58bedb4dd76d3b49b60602d2.webp"
     },
     {
       "id": "Comfy-Org/MiniMax-H3",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+      "author": "Comfy-Org",
       "downloads": 34481600,
       "downloadsAllTime": 130248026,
       "likes": 2852,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -128,16 +139,18 @@
         "base_model:finetune:MiniMaxAI/MiniMax-H3",
         "license:other",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/9e46d458613f25bfe68842d0.webp"
     },
     {
       "id": "BAAI/bge-m3",
       "url": "https://huggingface.co/BAAI/bge-m3",
-      "downloads": 33661030,
-      "downloadsAllTime": 407765516,
+      "author": "BAAI",
+      "downloads": 33720640,
+      "downloadsAllTime": 407825126,
       "likes": 3699,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "In this project, we introduce BGE-M3, which is distinguished for its versatility in Multi-Functionality, Multi-Linguality, and Multi-Granularity.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -151,16 +164,18 @@
         "arxiv:2107.05720",
         "arxiv:2004.12832",
         "license:mit"
-      ]
+      ],
+      "icon_url": "/app-icons/2eda4773a3cebbc6ba0708ee.webp"
     },
     {
       "id": "unsloth/Qwen4-35B-A3B-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "author": "unsloth",
       "downloads": 33426285,
       "downloadsAllTime": 33426285,
-      "likes": 4166,
+      "likes": 4175,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Unsloth Dynamic v3.1 GGUFs achieve superior accuracy for local inference. Qwen4’s Engram offloads to SSD, reducing RAM/VRAM use. Unsloth Desktop automates this, enabling 3-bit GGUF run on 18GB RAM. You can swap n-grams. Engram Guide MTP (optional) is built into every quant for faster inference. Read MTP Guide To run, use Unsloth Desktop app or llama.cpp.",
       "tags": [
         "gguf",
         "unsloth",
@@ -173,16 +188,18 @@
         "endpoints_compatible",
         "region:us",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/1ceec18528e49475c2af6078.webp"
     },
     {
       "id": "openai-community/gpt2",
       "url": "https://huggingface.co/openai-community/gpt2",
-      "downloads": 30386811,
-      "downloadsAllTime": 1009129780,
+      "author": "openai-community",
+      "downloads": 30450749,
+      "downloadsAllTime": 1009193718,
       "likes": 3816,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Pretrained model on English language using a causal language modeling (CLM) objective. It was introduced in this paper and first released at this page.",
       "tags": [
         "transformers",
         "pytorch",
@@ -196,16 +213,18 @@
         "text-generation",
         "exbert",
         "en"
-      ]
+      ],
+      "icon_url": "/app-icons/a48091c0c202e5808bee9a80.webp"
     },
     {
       "id": "google-bert/bert-base-uncased",
       "url": "https://huggingface.co/google-bert/bert-base-uncased",
-      "downloads": 27427134,
-      "downloadsAllTime": 3329206701,
+      "author": "google-bert",
+      "downloads": 27509610,
+      "downloadsAllTime": 3329289177,
       "likes": 2850,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "Pretrained model on English language using a masked language modeling (MLM) objective. It was introduced in this paper and first released in this repository. This model is uncased: it does not make a difference between english and English.",
       "tags": [
         "transformers",
         "pytorch",
@@ -219,16 +238,18 @@
         "fill-mask",
         "exbert",
         "en"
-      ]
+      ],
+      "icon_url": "/app-icons/b40e89a13a38e5cc1d7477b3.webp"
     },
     {
       "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "downloads": 23441953,
-      "downloadsAllTime": 702511106,
+      "author": "sentence-transformers",
+      "downloads": 23499790,
+      "downloadsAllTime": 702568943,
       "likes": 1408,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 384 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -242,16 +263,18 @@
         "transformers",
         "multilingual",
         "ar"
-      ]
+      ],
+      "icon_url": "/app-icons/dd80866c23cd882b488f5db9.webp"
     },
     {
       "id": "BAAI/bge-large-en-v1.5",
       "url": "https://huggingface.co/BAAI/bge-large-en-v1.5",
-      "downloads": 17766038,
-      "downloadsAllTime": 199211096,
+      "author": "BAAI",
+      "downloads": 17783637,
+      "downloadsAllTime": 199228695,
       "likes": 704,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "If you are looking for a model that supports more languages, longer texts, and other retrieval methods, you can try using bge-m3.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -265,16 +288,18 @@
         "en",
         "arxiv:2401.03462",
         "arxiv:2312.15503"
-      ]
+      ],
+      "icon_url": "/app-icons/cb6f76e0da9e0c6fad6317ea.webp"
     },
     {
       "id": "sentence-transformers/all-mpnet-base-v2",
       "url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
-      "downloads": 16777355,
-      "downloadsAllTime": 1396087256,
+      "author": "sentence-transformers",
+      "downloads": 16807475,
+      "downloadsAllTime": 1396117376,
       "likes": 1333,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 768 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -288,16 +313,18 @@
         "transformers",
         "text-embeddings-inference",
         "en"
-      ]
+      ],
+      "icon_url": "/app-icons/e93f0f3439c0011288249283.webp"
     },
     {
       "id": "Qwen/Qwen3-4B-Instruct-2507",
       "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "author": "Qwen",
       "downloads": 16706455,
       "downloadsAllTime": 84102708,
-      "likes": 1097,
+      "likes": 1098,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "We introduce the updated version of the Qwen3-4B non-thinking mode, named Qwen3-4B-Instruct-2507, featuring the following key enhancements.",
       "tags": [
         "transformers",
         "safetensors",
@@ -311,16 +338,18 @@
         "endpoints_compatible",
         "deploy:sagemaker",
         "deploy:azure"
-      ]
+      ],
+      "icon_url": "/app-icons/74d477176209fc46a167d0a8.webp"
     },
     {
       "id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "downloads": 16438613,
-      "downloadsAllTime": 148475526,
+      "author": "jonatasgrosman",
+      "downloads": 16486855,
+      "downloadsAllTime": 148523768,
       "likes": 69,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Fine-tuned facebook/wav2vec2-large-xlsr-53 on Japanese using the train and validation splits of Common Voice 6.1, CSS10 and JSUT. When using this model, make sure that your speech input is sampled at 16kHz.",
       "tags": [
         "transformers",
         "pytorch",
@@ -334,16 +363,18 @@
         "dataset:common_voice",
         "doi:10.57967/hf/3568",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/7e95c92d8928aa71ed19165f.webp"
     },
     {
       "id": "google-t5/t5-small",
       "url": "https://huggingface.co/google-t5/t5-small",
-      "downloads": 15643856,
-      "downloadsAllTime": 326119545,
+      "author": "google-t5",
+      "downloads": 15693249,
+      "downloadsAllTime": 326168938,
       "likes": 634,
       "pipeline_tag": "translation",
-      "description": null,
+      "description": "The developers of the Text-To-Text Transfer Transformer (T5) write.",
       "tags": [
         "transformers",
         "pytorch",
@@ -357,16 +388,18 @@
         "summarization",
         "translation",
         "en"
-      ]
+      ],
+      "icon_url": "/app-icons/85fb4583a49113df4e51dc76.webp"
     },
     {
       "id": "Comfy-Org/Z-Image-Turbo",
       "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "author": "Comfy-Org",
       "downloads": 15635836,
       "downloadsAllTime": 74349237,
       "likes": 1095,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -374,16 +407,18 @@
         "base_model:finetune:Tongyi-MAI/Z-Image-Turbo",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/0019af28ede5cd2e1a80c2c6.webp"
     },
     {
       "id": "Comfy-Org/Wan-2.2",
       "url": "https://huggingface.co/Comfy-Org/Wan-2.2",
+      "author": "Comfy-Org",
       "downloads": 15574529,
       "downloadsAllTime": 118985225,
-      "likes": 1103,
+      "likes": 1104,
       "pipeline_tag": "image-to-video",
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -392,16 +427,18 @@
         "base_model:finetune:Wan-AI/Wan2.2-Animate-14B",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3ece9363cf8237ef28fcb8d7.webp"
     },
     {
       "id": "openai/clip-vit-base-patch32",
       "url": "https://huggingface.co/openai/clip-vit-base-patch32",
-      "downloads": 15524333,
-      "downloadsAllTime": 735380216,
+      "author": "openai",
+      "downloads": 15562722,
+      "downloadsAllTime": 735418605,
       "likes": 1062,
       "pipeline_tag": "zero-shot-image-classification",
-      "description": null,
+      "description": "Disclaimer: The model card is taken and modified from the official CLIP repository, it can be found here.",
       "tags": [
         "transformers",
         "pytorch",
@@ -414,16 +451,18 @@
         "arxiv:1908.04913",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/411b182ec6a5605b856bc02f.webp"
     },
     {
       "id": "Alibaba-NLP/gte-multilingual-base",
       "url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
-      "downloads": 14822732,
-      "downloadsAllTime": 48043380,
+      "author": "Alibaba-NLP",
+      "downloads": 14871060,
+      "downloadsAllTime": 48091708,
       "likes": 391,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "The gte-multilingual-base model is the latest in the GTE (General Text Embedding) family of models, featuring several key attributes.",
       "tags": [
         "sentence-transformers",
         "safetensors",
@@ -437,16 +476,18 @@
         "af",
         "ar",
         "az"
-      ]
+      ],
+      "icon_url": "/app-icons/4b662c74ebcf00824efa4dd4.webp"
     },
     {
       "id": "deepseek-ai/DeepSeek-V3.2",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "author": "deepseek-ai",
       "downloads": 14688613,
       "downloadsAllTime": 53925893,
       "likes": 1545,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance. Our approach is built upon three key technical breakthroughs.",
       "tags": [
         "transformers",
         "safetensors",
@@ -460,16 +501,18 @@
         "fp8",
         "deploy:sagemaker",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/b47a69739689e009e05ad090.webp"
     },
     {
       "id": "ai-coustics/quail-voice-focus",
       "url": "https://huggingface.co/ai-coustics/quail-voice-focus",
+      "author": "ai-coustics",
       "downloads": 13977545,
       "downloadsAllTime": 14203946,
       "likes": 35,
       "pipeline_tag": "audio-to-audio",
-      "description": null,
+      "description": "Primary-speaker isolation for speech-to-text and voice agents.",
       "tags": [
         "aic-sdk",
         "audio",
@@ -483,16 +526,18 @@
         "voice-agents",
         "real-time",
         "ai-coustics"
-      ]
+      ],
+      "icon_url": "/app-icons/0d9d0e9a5dce3ff8b1acca78.webp"
     },
     {
       "id": "hexgrad/Kokoro-82M",
       "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "author": "hexgrad",
       "downloads": 13908946,
       "downloadsAllTime": 159752805,
-      "likes": 7535,
+      "likes": 7536,
       "pipeline_tag": "text-to-speech",
-      "description": null,
+      "description": "Kokoro is an open-weight TTS model with 82 million parameters. Despite its lightweight architecture, it delivers comparable quality to larger models while being significantly faster and more cost-efficient. With Apache-licensed weights, Kokoro can be deployed anywhere from production environments to personal projects.",
       "tags": [
         "text-to-speech",
         "en",
@@ -503,16 +548,18 @@
         "doi:10.57967/hf/4329",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/464e108a8a04d874daa0bf8c.webp"
     },
     {
       "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "author": "AtomicChat",
       "downloads": 13017502,
       "downloadsAllTime": 13017502,
-      "likes": 4086,
+      "likes": 4098,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Atomic Dynamic GGUFs of Qwen4-35B-A3B Uncensored. Choose the original 1.8 release or v6 with a separate Repair LoRA. Across 2,400 paired runs, v6 with Repair used 19.1% fewer output tokens and took 17.1% less time than 1.8. Compare all eight formats. Atomic Chat and llama.cpp run Qwen4 locally. Download the GGUF shards or run v6 with Repair.",
       "tags": [
         "gguf",
         "safetensors",
@@ -526,16 +573,18 @@
         "base_model:Qwen/Qwen4-35B-A3B",
         "base_model:quantized:Qwen/Qwen4-35B-A3B",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/f3cbf77cada1bcf1578470ef.webp"
     },
     {
       "id": "microsoft/Florence-2-base",
       "url": "https://huggingface.co/microsoft/Florence-2-base",
-      "downloads": 12927221,
-      "downloadsAllTime": 58388797,
+      "author": "microsoft",
+      "downloads": 12949176,
+      "downloadsAllTime": 58410752,
       "likes": 428,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "This Hub repository contains a HuggingFace's transformers implementation of Florence-2 model from Microsoft.",
       "tags": [
         "transformers",
         "pytorch",
@@ -548,16 +597,18 @@
         "license:mit",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3725e9747ae07ca2814127b3.webp"
     },
     {
       "id": "BAAI/bge-reranker-v2-m3",
       "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
-      "downloads": 12782642,
-      "downloadsAllTime": 184034885,
-      "likes": 1259,
+      "author": "BAAI",
+      "downloads": 12814815,
+      "downloadsAllTime": 184067058,
+      "likes": 1260,
       "pipeline_tag": "text-classification",
-      "description": null,
+      "description": "Different from embedding model, reranker uses question and document as input and directly output similarity instead of embedding. You can get a relevance score by inputting query and passage to the reranker. And the score can be mapped to a float value in [0,1] by sigmoid function.",
       "tags": [
         "sentence-transformers",
         "safetensors",
@@ -571,16 +622,18 @@
         "license:apache-2.0",
         "endpoints_compatible",
         "deploy:azure"
-      ]
+      ],
+      "icon_url": "/app-icons/3891d3dadfc5a4a4cdfd30fc.webp"
     },
     {
       "id": "Qwen/Qwen3-14B",
       "url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "author": "Qwen",
       "downloads": 12465947,
       "downloadsAllTime": 62166177,
       "likes": 580,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features.",
       "tags": [
         "transformers",
         "safetensors",
@@ -594,16 +647,18 @@
         "license:apache-2.0",
         "text-generation-inference",
         "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/245877f20829ecc834373c6f.webp"
     },
     {
       "id": "amazon/chronos-2",
       "url": "https://huggingface.co/amazon/chronos-2",
+      "author": "amazon",
       "downloads": 11902653,
       "downloadsAllTime": 208896831,
       "likes": 520,
       "pipeline_tag": "time-series-forecasting",
-      "description": null,
+      "description": "Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting. It supports univariate, multivariate, and covariate-informed tasks within a single architecture.",
       "tags": [
         "chronos-forecasting",
         "safetensors",
@@ -617,16 +672,18 @@
         "dataset:Salesforce/GiftEvalPretrain",
         "arxiv:2403.07815",
         "arxiv:2510.15821"
-      ]
+      ],
+      "icon_url": "/app-icons/f090fb358b2c5149b9a6d39c.webp"
     },
     {
       "id": "Qwen/Qwen3-0.6B",
       "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "author": "Qwen",
       "downloads": 11710287,
       "downloadsAllTime": 275997771,
       "likes": 1875,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features.",
       "tags": [
         "transformers",
         "safetensors",
@@ -640,16 +697,18 @@
         "text-generation-inference",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
+      ],
+      "icon_url": "/app-icons/259970c95bd7d9b4960a4904.webp"
     },
     {
       "id": "audio-cpp/audio.cpp-gguf",
       "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+      "author": "audio-cpp",
       "downloads": 11382308,
       "downloadsAllTime": 32492516,
       "likes": 374,
       "pipeline_tag": "text-to-speech",
-      "description": null,
+      "description": "This directory contains audio.cpp-native GGUF conversions of multiple speech models. These files are intended for use with audio.cpp.",
       "tags": [
         "audio.cpp",
         "gguf",
@@ -663,16 +722,18 @@
         "speaker-diarization",
         "speech",
         "base_model:ACE-Music/Ace-Step1.5"
-      ]
+      ],
+      "icon_url": "/app-icons/d0e1dce45957c22d43193513.svg"
     },
     {
       "id": "intfloat/multilingual-e5-small",
       "url": "https://huggingface.co/intfloat/multilingual-e5-small",
-      "downloads": 10704356,
-      "downloadsAllTime": 144306392,
+      "author": "intfloat",
+      "downloads": 10729565,
+      "downloadsAllTime": 144331601,
       "likes": 445,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "Multilingual E5 Text Embeddings: A Technical Report. Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, Furu Wei, arXiv 2024",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -686,16 +747,18 @@
         "multilingual",
         "af",
         "am"
-      ]
+      ],
+      "icon_url": "/app-icons/fa149cce395872b35d7a8862.svg"
     },
     {
       "id": "Systran/faster-whisper-small",
       "url": "https://huggingface.co/Systran/faster-whisper-small",
-      "downloads": 10034893,
-      "downloadsAllTime": 38230101,
+      "author": "Systran",
+      "downloads": 10071532,
+      "downloadsAllTime": 38266740,
       "likes": 96,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "This repository contains the conversion of openai/whisper-small to the CTranslate2 model format.",
       "tags": [
         "ctranslate2",
         "audio",
@@ -709,16 +772,18 @@
         "fr",
         "ja",
         "pt"
-      ]
+      ],
+      "icon_url": "/app-icons/7df6f3f15c3615948dae7665.webp"
     },
     {
       "id": "Comfy-Org/Qwen-Image-2.1",
       "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+      "author": "Comfy-Org",
       "downloads": 9796041,
       "downloadsAllTime": 31072924,
       "likes": 1391,
       "pipeline_tag": "text-to-image",
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -727,16 +792,18 @@
         "base_model:finetune:Qwen/Qwen-Image-2.1",
         "license:other",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/00e93445a44aed8b5462d0a9.webp"
     },
     {
       "id": "unsloth/Qwen3.8-27B-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "author": "unsloth",
       "downloads": 9454147,
       "downloadsAllTime": 36005281,
-      "likes": 6239,
+      "likes": 6241,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Unsloth Dynamic 3.1 achieves superior accuracy & outperforms other leading quants. Nov 11 update: Dynamic v3.1 GGUF is here with 5-10% more average accuracy than other frontier quants. Benchmarks: Terminal Bench, DeepSWE, LiveCodeBench & more! Details Run and fine-tune Qwen3.8 in Unsloth Desktop with Thinking toggles. Download for Mac, Windows and Linux.",
       "tags": [
         "gguf",
         "qwen3_5",
@@ -749,16 +816,18 @@
         "region:us",
         "imatrix",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/bb6e58f548947f8de29964a8.webp"
     },
     {
       "id": "unsloth/Inkling-2-Mini-GGUF",
       "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "author": "unsloth",
       "downloads": 9278516,
       "downloadsAllTime": 9278516,
       "likes": 2315,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "See Unsloth Dynamic 3.1 GGUFs for our quantization benchmarks.",
       "tags": [
         "gguf",
         "conversational",
@@ -771,16 +840,18 @@
         "endpoints_compatible",
         "region:us",
         "imatrix"
-      ]
+      ],
+      "icon_url": "/app-icons/7bbde4382a9fd7e8ef809a14.webp"
     },
     {
       "id": "ibm-granite/granite-embedding-small-english-r2",
       "url": "https://huggingface.co/ibm-granite/granite-embedding-small-english-r2",
+      "author": "ibm-granite",
       "downloads": 9235253,
       "downloadsAllTime": 45948844,
       "likes": 101,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "Model Summary: Granite-embedding-small-english-r2 is a 47M parameter dense biencoder embedding model from the Granite Embeddings collection that can be used to generate high quality text embeddings. This model produces embedding vectors of size 384 based on context length of upto 8192 tokens.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -794,16 +865,18 @@
         "en",
         "arxiv:2508.21085",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/c0cb6b7a27ce18f432bad4fc.webp"
     },
     {
       "id": "FacebookAI/roberta-base",
       "url": "https://huggingface.co/FacebookAI/roberta-base",
-      "downloads": 9039560,
-      "downloadsAllTime": 675231228,
+      "author": "FacebookAI",
+      "downloads": 9060093,
+      "downloadsAllTime": 675251761,
       "likes": 622,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "Pretrained model on English language using a masked language modeling (MLM) objective. It was introduced in this paper and first released in this repository. This model is case-sensitive: it makes a difference between english and English.",
       "tags": [
         "transformers",
         "pytorch",
@@ -817,16 +890,18 @@
         "en",
         "dataset:bookcorpus",
         "dataset:wikipedia"
-      ]
+      ],
+      "icon_url": "/app-icons/17b5890be873d05e3114af1a.webp"
     },
     {
       "id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
       "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-      "downloads": 8624692,
-      "downloadsAllTime": 161022098,
+      "author": "sentence-transformers",
+      "downloads": 8650447,
+      "downloadsAllTime": 161047853,
       "likes": 496,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 768 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -840,16 +915,18 @@
         "transformers",
         "text-embeddings-inference",
         "multilingual"
-      ]
+      ],
+      "icon_url": "/app-icons/3a218dec1608d7bce6d28011.webp"
     },
     {
       "id": "nomic-ai/nomic-embed-text-v1.5",
       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
-      "downloads": 8528293,
-      "downloadsAllTime": 190123738,
+      "author": "nomic-ai",
+      "downloads": 8548653,
+      "downloadsAllTime": 190144098,
       "likes": 922,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "Exciting Update!: nomic-embed-text-v1.5 is now multimodal! nomic-embed-vision-v1.5 is aligned to the embedding space of nomic-embed-text-v1.5, meaning any text embedding is multimodal!",
       "tags": [
         "sentence-transformers",
         "onnx",
@@ -863,16 +940,18 @@
         "custom_code",
         "en",
         "arxiv:2402.01613"
-      ]
+      ],
+      "icon_url": "/app-icons/07b942122863d4f21371bcb1.webp"
     },
     {
       "id": "unsloth/Qwen3.8-Flash-Next-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "author": "unsloth",
       "downloads": 8484698,
       "downloadsAllTime": 13946811,
       "likes": 1893,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Unsloth Dynamic v3.1 achieves superior accuracy & outperforms other leading quants. Nov 4 update: Dynamic v3.1 GGUF is here with 15% more accuracy, 50% less token use and 5% faster inference than other frontier quants. Scores the highest on Terminal Bench, DeepSWE & more! Details MTP is now available for 1.3-1.7x Faster inference in Unsloth.",
       "tags": [
         "gguf",
         "unsloth",
@@ -884,16 +963,18 @@
         "endpoints_compatible",
         "region:us",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/1549a63baf38e744df96a90e.webp"
     },
     {
       "id": "BAAI/bge-base-en-v1.5",
       "url": "https://huggingface.co/BAAI/bge-base-en-v1.5",
-      "downloads": 8398189,
-      "downloadsAllTime": 597468095,
+      "author": "BAAI",
+      "downloads": 8419071,
+      "downloadsAllTime": 597488977,
       "likes": 470,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "If you are looking for a model that supports more languages, longer texts, and other retrieval methods, you can try using bge-m3.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -907,16 +988,18 @@
         "en",
         "arxiv:2401.03462",
         "arxiv:2312.15503"
-      ]
+      ],
+      "icon_url": "/app-icons/57a31c324347246a77ad5e9a.webp"
     },
     {
       "id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "author": "ISTA-DASLab",
       "downloads": 8354329,
       "downloadsAllTime": 21487942,
       "likes": 1278,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Non-uniform GGUF quantizations of a 512-expert MoE, produced with GSQ and RCO, with a vision projector for multimodal use.",
       "tags": [
         "gguf",
         "gsq",
@@ -930,16 +1013,18 @@
         "image-text-to-text",
         "arxiv:2604.18556",
         "arxiv:2605.00649"
-      ]
+      ],
+      "icon_url": "/app-icons/77c95917e2bd4f2f3459007e.webp"
     },
     {
       "id": "jesdga/Qwen3.8-Flash-Next-Basalt",
       "url": "https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt",
+      "author": "jesdga",
       "downloads": 8285995,
       "downloadsAllTime": 11369318,
       "likes": 203,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Model files for Basalt, a local inference engine for the Qwen3.8-Flash-Next mixture-of-experts model. Basalt runs on Linux with any NVIDIA Blackwell GPU (sm_120). A second GPU can serve as a peer expert tier, and experts that do not fit in VRAM stay in system RAM. It has an OpenAI- and Anthropic-compatible API.",
       "tags": [
         "basalt",
         "moe",
@@ -947,16 +1032,18 @@
         "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
         "license:other",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/9658284b0a449e46b4ccbe27.webp"
     },
     {
       "id": "facebook/contriever",
       "url": "https://huggingface.co/facebook/contriever",
-      "downloads": 8221565,
-      "downloadsAllTime": 210344015,
+      "author": "facebook",
+      "downloads": 8241933,
+      "downloadsAllTime": 210364383,
       "likes": 90,
       "pipeline_tag": null,
-      "description": null,
+      "description": "This model has been trained without supervision following the approach described in Towards Unsupervised Dense Information Retrieval with Contrastive Learning. The associated GitHub repository is available here",
       "tags": [
         "transformers",
         "pytorch",
@@ -964,16 +1051,18 @@
         "arxiv:2112.09118",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/7d3e7eb9d58ba5758210ddc5.webp"
     },
     {
       "id": "intfloat/multilingual-e5-large",
       "url": "https://huggingface.co/intfloat/multilingual-e5-large",
-      "downloads": 7955950,
-      "downloadsAllTime": 131396811,
+      "author": "intfloat",
+      "downloads": 7975042,
+      "downloadsAllTime": 131415903,
       "likes": 1270,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "Multilingual E5 Text Embeddings: A Technical Report. Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, Furu Wei, arXiv 2024",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -987,39 +1076,18 @@
         "feature-extraction",
         "multilingual",
         "af"
-      ]
-    },
-    {
-      "id": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
-      "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
-      "downloads": 7538632,
-      "downloadsAllTime": 7538632,
-      "likes": 681,
-      "pipeline_tag": "image-text-to-text",
-      "description": null,
-      "tags": [
-        "gguf",
-        "uncensored",
-        "abliterated",
-        "qwen4",
-        "moe",
-        "llama.cpp",
-        "image-text-to-text",
-        "en",
-        "base_model:OpenUncensored/Qwen4-35B-A3B-Uncensored",
-        "base_model:quantized:OpenUncensored/Qwen4-35B-A3B-Uncensored",
-        "license:apache-2.0",
-        "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/333a69c4a279bd3890eb1826.svg"
     },
     {
       "id": "FacebookAI/xlm-roberta-base",
       "url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
-      "downloads": 7524778,
-      "downloadsAllTime": 749057596,
+      "author": "FacebookAI",
+      "downloads": 7556211,
+      "downloadsAllTime": 749089029,
       "likes": 901,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "XLM-RoBERTa model pre-trained on 2.5TB of filtered CommonCrawl data containing 100 languages. It was introduced in the paper Unsupervised Cross-lingual Representation Learning at Scale by Conneau et al. and first released in this repository.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1033,16 +1101,43 @@
         "multilingual",
         "af",
         "am"
-      ]
+      ],
+      "icon_url": "/app-icons/672c72e083affdfa199b81a0.webp"
+    },
+    {
+      "id": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+      "author": "OpenUncensored",
+      "downloads": 7538632,
+      "downloadsAllTime": 7538632,
+      "likes": 682,
+      "pipeline_tag": "image-text-to-text",
+      "description": "GGUF files of OpenUncensored/Qwen4-35B-A3B-Uncensored, Qwen/Qwen4-35B-A3B with its refusals removed, for llama.cpp. Made with the same recipe as ggml-org's Qwen4 GGUFs, file for file, so they run the same way.",
+      "tags": [
+        "gguf",
+        "uncensored",
+        "abliterated",
+        "qwen4",
+        "moe",
+        "llama.cpp",
+        "image-text-to-text",
+        "en",
+        "base_model:OpenUncensored/Qwen4-35B-A3B-Uncensored",
+        "base_model:quantized:OpenUncensored/Qwen4-35B-A3B-Uncensored",
+        "license:apache-2.0",
+        "endpoints_compatible"
+      ],
+      "icon_url": "/app-icons/2c0ec25880fbb0a7857535c1.webp"
     },
     {
       "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
       "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "author": "SC117",
       "downloads": 7272867,
       "downloadsAllTime": 7272867,
-      "likes": 1433,
+      "likes": 1437,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "SC117 / Qwen4 EN 中文 UD GSQ Strata Basalt Swift UD SC117 ABLITERATED RELEASE Qwen4 35B A3B UD-GGUF UD-GGUF ALL 9 TIERS + P3 LORA LIVE Apache-2.0 Get UD-Q4_K_M All files Methods & data The first shard and required PLE shard are already paired in this tier folder.",
       "tags": [
         "gguf",
         "llama-cpp",
@@ -1056,16 +1151,18 @@
         "mixture-of-experts",
         "qwen4",
         "long-context"
-      ]
+      ],
+      "icon_url": "/app-icons/90f2a1d82c4456b04eec9504.webp"
     },
     {
       "id": "Bingsu/adetailer",
       "url": "https://huggingface.co/Bingsu/adetailer",
-      "downloads": 7191944,
-      "downloadsAllTime": 373404387,
+      "author": "Bingsu",
+      "downloads": 7206249,
+      "downloadsAllTime": 373418692,
       "likes": 760,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Since getattr is classified as a dangerous pickle function, any segmentation model that uses it is classified as unsafe.",
       "tags": [
         "ultralytics",
         "pytorch",
@@ -1074,16 +1171,18 @@
         "doi:10.57967/hf/3633",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/7520687a7624ee1efc498ad2.webp"
     },
     {
       "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
       "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0",
-      "downloads": 7107451,
-      "downloadsAllTime": 27653400,
+      "author": "Snowflake",
+      "downloads": 7091453,
+      "downloadsAllTime": 27882245,
       "likes": 264,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "Snowflake's Arctic-embed-l-v2.0 News | Models | Usage | Evaluation | Contact | FAQ License | Acknowledgement",
       "tags": [
         "sentence-transformers",
         "onnx",
@@ -1097,16 +1196,18 @@
         "transformers.js",
         "af",
         "ar"
-      ]
+      ],
+      "icon_url": "/app-icons/d8e9bdd569c6e4b45e6afb26.webp"
     },
     {
       "id": "Comfy-Org/Wan-2.1",
       "url": "https://huggingface.co/Comfy-Org/Wan-2.1",
+      "author": "Comfy-Org",
       "downloads": 6695268,
       "downloadsAllTime": 73637228,
       "likes": 1058,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -1114,16 +1215,18 @@
         "base_model:finetune:MAGREF-Video/MAGREF",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/27c76782f4fe8b77b4455ea7.webp"
     },
     {
       "id": "laion/clap-htsat-fused",
       "url": "https://huggingface.co/laion/clap-htsat-fused",
-      "downloads": 6648189,
-      "downloadsAllTime": 228814860,
+      "author": "laion",
+      "downloads": 6683086,
+      "downloadsAllTime": 228849757,
       "likes": 117,
       "pipeline_tag": "audio-classification",
-      "description": null,
+      "description": "Model card for CLAP: Contrastive Language-Audio Pretraining",
       "tags": [
         "transformers",
         "pytorch",
@@ -1137,16 +1240,18 @@
         "arxiv:2211.06687",
         "license:apache-2.0",
         "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/5b45ac0127a1859e43458085.webp"
     },
     {
       "id": "Xenova/all-MiniLM-L6-v2",
       "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2",
-      "downloads": 6553145,
-      "downloadsAllTime": 43838541,
+      "author": "Xenova",
+      "downloads": 6585635,
+      "downloadsAllTime": 43871031,
       "likes": 178,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "With ONNX weights to be compatible with Transformers.js.",
       "tags": [
         "transformers.js",
         "onnx",
@@ -1156,16 +1261,18 @@
         "base_model:quantized:sentence-transformers/all-MiniLM-L6-v2",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/603043597453b5cb3d0b14a5.webp"
     },
     {
       "id": "MiniMaxAI/MiniMax-H3",
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "author": "MiniMaxAI",
       "downloads": 6284996,
       "downloadsAllTime": 24682632,
-      "likes": 7418,
+      "likes": 7420,
       "pipeline_tag": "image-text-to-video",
-      "description": null,
+      "description": "Offical skills to improve prompt writing: skills on github.",
       "tags": [
         "minimax-h3",
         "diffusers",
@@ -1179,16 +1286,18 @@
         "image-text-to-audio-video",
         "video-to-audio-video",
         "audio-to-audio-video"
-      ]
+      ],
+      "icon_url": "/app-icons/1f0e60fded5cff012ee3c2fa.webp"
     },
     {
       "id": "Comfy-Org/Krea-2",
       "url": "https://huggingface.co/Comfy-Org/Krea-2",
+      "author": "Comfy-Org",
       "downloads": 6220895,
       "downloadsAllTime": 26377520,
       "likes": 957,
       "pipeline_tag": "text-to-image",
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -1197,16 +1306,18 @@
         "base_model:finetune:krea/Krea-2-Raw",
         "license:other",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/988d3ad04e045b797980399f.webp"
     },
     {
       "id": "unsloth/gemma-4-26B-A4B-it-GGUF",
       "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF",
+      "author": "unsloth",
       "downloads": 6188503,
       "downloadsAllTime": 20029663,
-      "likes": 1414,
+      "likes": 1415,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "See Unsloth Dynamic 2.0 GGUFs for our quantization benchmarks.",
       "tags": [
         "gguf",
         "gemma4",
@@ -1220,16 +1331,18 @@
         "endpoints_compatible",
         "region:us",
         "imatrix"
-      ]
+      ],
+      "icon_url": "/app-icons/d8f929e904bbd5500a534edf.webp"
     },
     {
       "id": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
       "url": "https://huggingface.co/laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
-      "downloads": 6016978,
-      "downloadsAllTime": 132029942,
+      "author": "laion",
+      "downloads": 6028935,
+      "downloadsAllTime": 132041899,
       "likes": 146,
       "pipeline_tag": "zero-shot-image-classification",
-      "description": null,
+      "description": "Model training done by Romain Beaumont on the stability.ai cluster.",
       "tags": [
         "open_clip",
         "pytorch",
@@ -1239,13 +1352,15 @@
         "arxiv:1910.04867",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/b60c5f6419b2f34de4000a24.webp"
     },
     {
       "id": "pyannote/speaker-diarization-3.1",
       "url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
-      "downloads": 5764515,
-      "downloadsAllTime": 366798308,
+      "author": "pyannote",
+      "downloads": 5777953,
+      "downloadsAllTime": 366811746,
       "likes": 6165,
       "pipeline_tag": "automatic-speech-recognition",
       "description": null,
@@ -1262,16 +1377,18 @@
         "voice-activity-detection",
         "overlapped-speech-detection",
         "automatic-speech-recognition"
-      ]
+      ],
+      "icon_url": "/app-icons/1f4838397144c195b5b924ea.webp"
     },
     {
       "id": "microsoft/mdeberta-v3-base",
       "url": "https://huggingface.co/microsoft/mdeberta-v3-base",
-      "downloads": 5691806,
-      "downloadsAllTime": 69598321,
+      "author": "microsoft",
+      "downloads": 5706320,
+      "downloadsAllTime": 69612835,
       "likes": 252,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "DeBERTa improves the BERT and RoBERTa models using disentangled attention and enhanced mask decoder. With those two improvements, DeBERTa out perform RoBERTa on a majority of NLU tasks with 80GB training data.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1285,16 +1402,18 @@
         "en",
         "ar",
         "bg"
-      ]
+      ],
+      "icon_url": "/app-icons/9d7c27cba42abf27f41e0a90.webp"
     },
     {
       "id": "google/vit-base-patch16-224",
       "url": "https://huggingface.co/google/vit-base-patch16-224",
-      "downloads": 5675991,
-      "downloadsAllTime": 218353047,
+      "author": "google",
+      "downloads": 5683564,
+      "downloadsAllTime": 218360620,
       "likes": 1043,
       "pipeline_tag": "image-classification",
-      "description": null,
+      "description": "Vision Transformer (ViT) model pre-trained on ImageNet-21k (14 million images, 21,843 classes) at resolution 224x224, and fine-tuned on ImageNet 2012 (1 million images, 1,000 classes) at resolution 224x224. It was introduced in the paper An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale by Dosovitskiy et al.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1308,34 +1427,18 @@
         "dataset:imagenet-21k",
         "arxiv:2010.11929",
         "arxiv:2006.03677"
-      ]
-    },
-    {
-      "id": "Comfy-Org/MiniMax-H3-Image",
-      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
-      "downloads": 5518188,
-      "downloadsAllTime": 8132973,
-      "likes": 590,
-      "pipeline_tag": "text-to-image",
-      "description": null,
-      "tags": [
-        "diffusion-single-file",
-        "comfyui",
-        "text-to-image",
-        "base_model:MiniMaxAI/MiniMax-H3-Image",
-        "base_model:finetune:MiniMaxAI/MiniMax-H3-Image",
-        "license:other",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/6e29bcf845b7a7acd96c2cc4.webp"
     },
     {
       "id": "openai/whisper-small",
       "url": "https://huggingface.co/openai/whisper-small",
-      "downloads": 5514003,
-      "downloadsAllTime": 148659337,
+      "author": "openai",
+      "downloads": 5524636,
+      "downloadsAllTime": 148669970,
       "likes": 649,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Whisper is a pre-trained model for automatic speech recognition (ASR) and speech translation. Trained on 680k hours of labelled data, Whisper models demonstrate a strong ability to generalise to many datasets and domains without the need for fine-tuning.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1349,16 +1452,38 @@
         "en",
         "zh",
         "de"
-      ]
+      ],
+      "icon_url": "/app-icons/ab31b2be8d736d57c2e4dcae.webp"
+    },
+    {
+      "id": "Comfy-Org/MiniMax-H3-Image",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
+      "author": "Comfy-Org",
+      "downloads": 5518188,
+      "downloadsAllTime": 8132973,
+      "likes": 591,
+      "pipeline_tag": "text-to-image",
+      "description": "Repackaged model files for ComfyUI.",
+      "tags": [
+        "diffusion-single-file",
+        "comfyui",
+        "text-to-image",
+        "base_model:MiniMaxAI/MiniMax-H3-Image",
+        "base_model:finetune:MiniMaxAI/MiniMax-H3-Image",
+        "license:other",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/f8b99a0f63453db11770de2f.webp"
     },
     {
       "id": "facebook/opt-125m",
       "url": "https://huggingface.co/facebook/opt-125m",
-      "downloads": 5455677,
-      "downloadsAllTime": 230044671,
+      "author": "facebook",
+      "downloads": 5467151,
+      "downloadsAllTime": 230056145,
       "likes": 261,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "OPT was first introduced in Open Pre-trained Transformer Language Models and first released in metaseq's repository on May 3rd 2022 by Meta AI.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1372,16 +1497,18 @@
         "license:other",
         "text-generation-inference",
         "deploy:azure"
-      ]
+      ],
+      "icon_url": "/app-icons/b9cc3994b0850b40c2f3e1b2.webp"
     },
     {
       "id": "openai/gpt-oss-20b",
       "url": "https://huggingface.co/openai/gpt-oss-20b",
+      "author": "openai",
       "downloads": 5451914,
       "downloadsAllTime": 115348535,
       "likes": 5344,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "We’re releasing two flavors of these open models.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1395,16 +1522,18 @@
         "endpoints_compatible",
         "8-bit",
         "mxfp4"
-      ]
+      ],
+      "icon_url": "/app-icons/4fb7165743ee42f1a3de35ce.webp"
     },
     {
       "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
       "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "author": "AtomicChat",
       "downloads": 5387618,
       "downloadsAllTime": 5387618,
-      "likes": 1381,
+      "likes": 1383,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Inkling 2 Mini Uncensored for text and images. Choose a GGUF with the adapter already merged or use the separate LoRA with the original model. AD-Q4_K takes 16.53 GB and matched the original BF16 model’s top token 95.6% of the time. Compare builds and review limitations. Atomic Chat provides the model files. Run a merged GGUF or load the adapter.",
       "tags": [
         "gguf",
         "llama.cpp",
@@ -1418,16 +1547,18 @@
         "endpoints_compatible",
         "region:us",
         "imatrix"
-      ]
+      ],
+      "icon_url": "/app-icons/d4687905ee9aa3455e6f239f.webp"
     },
     {
       "id": "Qwen/Qwen3-8B",
       "url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "author": "Qwen",
       "downloads": 5360995,
       "downloadsAllTime": 144283771,
       "likes": 1577,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1441,16 +1572,18 @@
         "license:apache-2.0",
         "eval-results",
         "text-generation-inference"
-      ]
+      ],
+      "icon_url": "/app-icons/3527d355ea6aed6c2be0210e.webp"
     },
     {
       "id": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
       "url": "https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k",
-      "downloads": 5341023,
-      "downloadsAllTime": 23389679,
+      "author": "timm",
+      "downloads": 5356476,
+      "downloadsAllTime": 23405132,
       "likes": 9,
       "pipeline_tag": "image-classification",
-      "description": null,
+      "description": "A EfficientNet-v2 image classification model. Trained on ImageNet-21k and fine-tuned on ImageNet-1k in Tensorflow by paper authors, ported to PyTorch by Ross Wightman.",
       "tags": [
         "timm",
         "pytorch",
@@ -1462,16 +1595,18 @@
         "arxiv:2104.00298",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/5f60eaffc3808127286bba8e.webp"
     },
     {
       "id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "author": "huihui-ai",
       "downloads": 5293060,
       "downloadsAllTime": 15169073,
-      "likes": 2917,
+      "likes": 2918,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "This is an uncensored version of Qwen/Qwen3.8-27B created with abliteration (see remove-refusals-with-transformers to know more about it). This is a crude, proof-of-concept implementation to remove refusals from an LLM model without using TransformerLens.",
       "tags": [
         "transformers",
         "gguf",
@@ -1485,16 +1620,18 @@
         "llama-cpp",
         "cuda",
         "metal"
-      ]
+      ],
+      "icon_url": "/app-icons/6bd2fc30196f91f4ab20ef1e.webp"
     },
     {
       "id": "openai/clip-vit-large-patch14",
       "url": "https://huggingface.co/openai/clip-vit-large-patch14",
-      "downloads": 5265696,
-      "downloadsAllTime": 1212203159,
+      "author": "openai",
+      "downloads": 5279074,
+      "downloadsAllTime": 1212216537,
       "likes": 2061,
       "pipeline_tag": "zero-shot-image-classification",
-      "description": null,
+      "description": "Disclaimer: The model card is taken and modified from the official CLIP repository, it can be found here.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1508,16 +1645,18 @@
         "arxiv:1908.04913",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/8158622cad119bdc8178e28b.webp"
     },
     {
       "id": "intfloat/multilingual-e5-base",
       "url": "https://huggingface.co/intfloat/multilingual-e5-base",
-      "downloads": 5145083,
-      "downloadsAllTime": 81491935,
+      "author": "intfloat",
+      "downloads": 5157328,
+      "downloadsAllTime": 81504180,
       "likes": 407,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "Multilingual E5 Text Embeddings: A Technical Report. Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, Furu Wei, arXiv 2024",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -1531,16 +1670,18 @@
         "multilingual",
         "af",
         "am"
-      ]
+      ],
+      "icon_url": "/app-icons/d073917f94c602f0932639a1.svg"
     },
     {
       "id": "ornith-ai/Ornith-1.5-9B-GGUF",
       "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF",
+      "author": "ornith-ai",
       "downloads": 5073892,
       "downloadsAllTime": 21763187,
       "likes": 3491,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Chirp Chirp! 🐦 We are introducing Ornith-1.5, a major step toward building foundation models through end-to-end self-improvement.",
       "tags": [
         "transformers",
         "gguf",
@@ -1549,16 +1690,18 @@
         "endpoints_compatible",
         "region:us",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/dba04726e825012cedc1cb72.webp"
     },
     {
       "id": "google/gemma-4-31B-it",
       "url": "https://huggingface.co/google/gemma-4-31B-it",
+      "author": "google",
       "downloads": 5065676,
       "downloadsAllTime": 79754480,
-      "likes": 4502,
+      "likes": 4503,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Gemma is a family of open models built by Google DeepMind. Gemma 4 models are multimodal, handling text and image input (with audio supported on E2B, E4B, and 12B) and generating text output. This release includes open-weights models in both pre-trained and instruction-tuned variants.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1572,16 +1715,18 @@
         "eval-results",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
+      ],
+      "icon_url": "/app-icons/ded81031faae28f76a74ced9.webp"
     },
     {
       "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "author": "ISTA-DASLab",
       "downloads": 5044120,
       "downloadsAllTime": 5044120,
-      "likes": 2391,
+      "likes": 2399,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Non-uniform GGUF quantizations of a 35B-parameter, 256-expert hybrid-attention MoE, produced with GSQ and RCO.",
       "tags": [
         "gguf",
         "gsq",
@@ -1595,14 +1740,16 @@
         "arxiv:2604.18556",
         "arxiv:2605.00649",
         "base_model:Qwen/Qwen4-35B-A3B"
-      ]
+      ],
+      "icon_url": "/app-icons/1a0b3b89eb0d40e00004b92f.webp"
     },
     {
       "id": "pyannote/speaker-diarization-community-1",
       "url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+      "author": "pyannote",
       "downloads": 4954627,
       "downloadsAllTime": 44868262,
-      "likes": 5994,
+      "likes": 5995,
       "pipeline_tag": "automatic-speech-recognition",
       "description": null,
       "tags": [
@@ -1618,16 +1765,18 @@
         "voice-activity-detection",
         "overlapped-speech-detection",
         "automatic-speech-recognition"
-      ]
+      ],
+      "icon_url": "/app-icons/e0a1035a21565c125e00dd46.webp"
     },
     {
       "id": "autogluon/chronos-bolt-small",
       "url": "https://huggingface.co/autogluon/chronos-bolt-small",
-      "downloads": 4845204,
-      "downloadsAllTime": 169924180,
+      "author": "autogluon",
+      "downloads": 4849450,
+      "downloadsAllTime": 170104382,
       "likes": 34,
       "pipeline_tag": "time-series-forecasting",
-      "description": null,
+      "description": "🚀 Update Feb 14, 2025: Chronos-Bolt models are now available on Amazon SageMaker JumpStart! Check out the tutorial notebook to learn how to deploy Chronos endpoints for production use in a few lines of code.",
       "tags": [
         "safetensors",
         "t5",
@@ -1641,16 +1790,18 @@
         "arxiv:1910.10683",
         "arxiv:2403.07815",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/a155c52dfa6b3a6b9844b6c2.webp"
     },
     {
       "id": "Qwen/Qwen3-Embedding-0.6B",
       "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+      "author": "Qwen",
       "downloads": 4842288,
       "downloadsAllTime": 109002798,
       "likes": 1327,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. Building upon the dense foundational models of the Qwen3 series, it provides a comprehensive range of text embeddings and reranking models in various sizes (0.6B, 4B, and 8B).",
       "tags": [
         "sentence-transformers",
         "safetensors",
@@ -1664,33 +1815,18 @@
         "base_model:Qwen/Qwen3-0.6B-Base",
         "base_model:finetune:Qwen/Qwen3-0.6B-Base",
         "license:apache-2.0"
-      ]
-    },
-    {
-      "id": "Comfy-Org/MOSS-Image",
-      "url": "https://huggingface.co/Comfy-Org/MOSS-Image",
-      "downloads": 4827362,
-      "downloadsAllTime": 11902499,
-      "likes": 782,
-      "pipeline_tag": null,
-      "description": null,
-      "tags": [
-        "diffusion-single-file",
-        "comfyui",
-        "base_model:OpenMOSS-Team/MOSS-Image-Base",
-        "base_model:finetune:OpenMOSS-Team/MOSS-Image-Base",
-        "license:apache-2.0",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/03b6bda49fb69304929dfcf8.webp"
     },
     {
       "id": "dphn/dolphin-2.9.1-yi-1.5-34b",
       "url": "https://huggingface.co/dphn/dolphin-2.9.1-yi-1.5-34b",
-      "downloads": 4824401,
-      "downloadsAllTime": 92253652,
+      "author": "dphn",
+      "downloads": 4836494,
+      "downloadsAllTime": 92265745,
       "likes": 74,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "This is our most spectacular outcome ever. FFT, all parameters, 16bit. 77.4 MMLU on 34b. And it talks like a dream.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1704,16 +1840,18 @@
         "dataset:m-a-p/CodeFeedback-Filtered-Instruction",
         "dataset:cognitivecomputations/dolphin-coder",
         "dataset:cognitivecomputations/samantha-data"
-      ]
+      ],
+      "icon_url": "/app-icons/07404c19866472be1d3d1cdb.webp"
     },
     {
       "id": "openai/whisper-base",
       "url": "https://huggingface.co/openai/whisper-base",
-      "downloads": 4819138,
-      "downloadsAllTime": 61767630,
+      "author": "openai",
+      "downloads": 4829967,
+      "downloadsAllTime": 61778459,
       "likes": 310,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Whisper is a pre-trained model for automatic speech recognition (ASR) and speech translation. Trained on 680k hours of labelled data, Whisper models demonstrate a strong ability to generalise to many datasets and domains without the need for fine-tuning.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1727,16 +1865,37 @@
         "en",
         "zh",
         "de"
-      ]
+      ],
+      "icon_url": "/app-icons/bf0d655c4528bd8b20bcd9ce.webp"
+    },
+    {
+      "id": "Comfy-Org/MOSS-Image",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image",
+      "author": "Comfy-Org",
+      "downloads": 4827362,
+      "downloadsAllTime": 11902499,
+      "likes": 781,
+      "pipeline_tag": null,
+      "description": "Repackaged model files for ComfyUI.",
+      "tags": [
+        "diffusion-single-file",
+        "comfyui",
+        "base_model:OpenMOSS-Team/MOSS-Image-Base",
+        "base_model:finetune:OpenMOSS-Team/MOSS-Image-Base",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/609f8bcf76a13e90c920641f.webp"
     },
     {
       "id": "stabilityai/stable-diffusion-xl-base-1.0",
       "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-      "downloads": 4758020,
-      "downloadsAllTime": 137703500,
-      "likes": 8471,
+      "author": "stabilityai",
+      "downloads": 4773257,
+      "downloadsAllTime": 137718737,
+      "likes": 8472,
       "pipeline_tag": "text-to-image",
-      "description": null,
+      "description": "SDXL consists of an ensemble of experts pipeline for latent diffusion: In a first step, the base model is used to generate (noisy) latents, which are then further processed with a refinement model (available here: specialized for the final denoising steps. Note that the base model can be used as a standalone module.",
       "tags": [
         "diffusers",
         "onnx",
@@ -1750,16 +1909,18 @@
         "license:openrail++",
         "endpoints_compatible",
         "diffusers:StableDiffusionXLPipeline"
-      ]
+      ],
+      "icon_url": "/app-icons/3c44be280a6c9e15cc578623.webp"
     },
     {
       "id": "pyannote/wespeaker-voxceleb-resnet34-LM",
       "url": "https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM",
-      "downloads": 4736781,
-      "downloadsAllTime": 413079874,
+      "author": "pyannote",
+      "downloads": 4747696,
+      "downloadsAllTime": 413090789,
       "likes": 218,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Using this open-source model in production? Consider switching to pyannoteAI for better and faster options.",
       "tags": [
         "pyannote-audio",
         "pytorch",
@@ -1773,16 +1934,18 @@
         "speaker-recognition",
         "speaker-verification",
         "speaker-identification"
-      ]
+      ],
+      "icon_url": "/app-icons/8ae57c916a6444a518789c19.webp"
     },
     {
       "id": "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF",
       "url": "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF",
+      "author": "synthetic0x",
       "downloads": 4724956,
       "downloadsAllTime": 4724956,
       "likes": 347,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Note: I kindly recommend reading the V2 postmortem in the Discussions tab before downloading — it covers what went wrong in V1, what V2 actually fixes, and the real trade-offs!",
       "tags": [
         "gguf",
         "quantized",
@@ -1796,16 +1959,18 @@
         "base_model:Qwen/Qwen4-35B-A3B",
         "base_model:quantized:Qwen/Qwen4-35B-A3B",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/886a10fac1c6ef22c794e6cc.webp"
     },
     {
       "id": "facebook/dinov2-base",
       "url": "https://huggingface.co/facebook/dinov2-base",
-      "downloads": 4698488,
-      "downloadsAllTime": 114668238,
+      "author": "facebook",
+      "downloads": 4709473,
+      "downloadsAllTime": 114679223,
       "likes": 215,
       "pipeline_tag": "image-feature-extraction",
-      "description": null,
+      "description": "Vision Transformer (ViT) model trained using the DINOv2 method. It was introduced in the paper DINOv2: Learning Robust Visual Features without Supervision by Oquab et al. and first released in this repository.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1817,16 +1982,18 @@
         "arxiv:2304.07193",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3f07f0026dd7afeb319192e3.webp"
     },
     {
       "id": "Qwen/Qwen2.5-7B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
-      "downloads": 4695952,
-      "downloadsAllTime": 200765041,
+      "author": "Qwen",
+      "downloads": 4706879,
+      "downloadsAllTime": 200775968,
       "likes": 1617,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1840,53 +2007,35 @@
         "base_model:Qwen/Qwen2.5-7B",
         "base_model:finetune:Qwen/Qwen2.5-7B",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/f5949308c7ab1f6e20d3c059.webp"
     },
     {
       "id": "coqui/XTTS-v2",
       "url": "https://huggingface.co/coqui/XTTS-v2",
-      "downloads": 4401391,
-      "downloadsAllTime": 139732635,
+      "author": "coqui",
+      "downloads": 4411936,
+      "downloadsAllTime": 139743180,
       "likes": 3923,
       "pipeline_tag": "text-to-speech",
-      "description": null,
+      "description": "ⓍTTS is a Voice generation model that lets you clone voices into different languages by using just a quick 6-second audio clip. There is no need for an excessive amount of training data that spans countless hours.",
       "tags": [
         "coqui",
         "text-to-speech",
         "license:other",
         "region:us"
-      ]
-    },
-    {
-      "id": "Qwen/Qwen3.8-27B-FP8",
-      "url": "https://huggingface.co/Qwen/Qwen3.8-27B-FP8",
-      "downloads": 4392991,
-      "downloadsAllTime": 23971984,
-      "likes": 991,
-      "pipeline_tag": "image-text-to-text",
-      "description": null,
-      "tags": [
-        "transformers",
-        "safetensors",
-        "qwen3_5",
-        "image-text-to-text",
-        "conversational",
-        "base_model:Qwen/Qwen3.8-27B",
-        "base_model:quantized:Qwen/Qwen3.8-27B",
-        "license:apache-2.0",
-        "endpoints_compatible",
-        "fp8",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/234b72118a76113c6c5a13c6.webp"
     },
     {
       "id": "openai/whisper-large-v3-turbo",
       "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
-      "downloads": 4385520,
-      "downloadsAllTime": 133144633,
+      "author": "openai",
+      "downloads": 4395258,
+      "downloadsAllTime": 133330839,
       "likes": 3546,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Whisper is a state-of-the-art model for automatic speech recognition (ASR) and speech translation, proposed in the paper Robust Speech Recognition via Large-Scale Weak Supervision by Alec Radford et al. from OpenAI. Trained on >5M hours of labeled data, Whisper demonstrates a strong ability to generalise to many datasets and domains in a zero-shot setting.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1900,16 +2049,42 @@
         "ru",
         "ko",
         "fr"
-      ]
+      ],
+      "icon_url": "/app-icons/f141654f555ba9973a978942.webp"
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B-FP8",
+      "author": "Qwen",
+      "downloads": 4392991,
+      "downloadsAllTime": 23971984,
+      "likes": 991,
+      "pipeline_tag": "image-text-to-text",
+      "description": "Following the widespread community adoption of the Qwen3.5 and Qwen3.6 series, we are pleased to introduce Qwen3.8, the most capable generation in the Qwen open-model family to date.",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "qwen3_5",
+        "image-text-to-text",
+        "conversational",
+        "base_model:Qwen/Qwen3.8-27B",
+        "base_model:quantized:Qwen/Qwen3.8-27B",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "fp8",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/034c2462b05d2238837f8c8b.webp"
     },
     {
       "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
       "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "author": "Qwen",
       "downloads": 4381025,
       "downloadsAllTime": 30015215,
       "likes": 648,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Qwen3-TTS covers 10 major languages (Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, and Italian) as well as multiple dialectal voice profiles to meet global application needs.",
       "tags": [
         "safetensors",
         "qwen3_tts",
@@ -1917,16 +2092,18 @@
         "license:apache-2.0",
         "deploy:sagemaker",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3c5a5170fdaf0e39bf8dceb6.webp"
     },
     {
       "id": "jesdga/Qwen4-35B-A3B-Basalt",
       "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+      "author": "jesdga",
       "downloads": 4314707,
       "downloadsAllTime": 4314707,
-      "likes": 934,
+      "likes": 935,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Model file for Basalt, a local inference engine for NVIDIA Blackwell GPUs (sm_120) with an OpenAI- and Anthropic-compatible API. Basalt runs Qwen4-35B-A3B on one Blackwell card: every expert on a 32 GB card, and on a 16 GB card the experts that do not fit stay in system RAM. Up to 64 requests run at once.",
       "tags": [
         "basalt",
         "qwen4",
@@ -1935,16 +2112,18 @@
         "base_model:quantized:Qwen/Qwen4-35B-A3B",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/cb0754a303e1f280e8441f0b.webp"
     },
     {
       "id": "Qwen/Qwen3.5-9B",
       "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "author": "Qwen",
       "downloads": 4289804,
       "downloadsAllTime": 81176424,
-      "likes": 2522,
+      "likes": 2523,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Over recent months, we have intensified our focus on developing foundation models that deliver exceptional utility and performance.",
       "tags": [
         "transformers",
         "safetensors",
@@ -1958,16 +2137,18 @@
         "endpoints_compatible",
         "deploy:sagemaker",
         "deploy:azure"
-      ]
+      ],
+      "icon_url": "/app-icons/e0a64484787e93170e51fd2f.webp"
     },
     {
       "id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese",
       "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese",
-      "downloads": 4275271,
-      "downloadsAllTime": 190850698,
+      "author": "jonatasgrosman",
+      "downloads": 4287457,
+      "downloadsAllTime": 190862884,
       "likes": 58,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Fine-tuned facebook/wav2vec2-large-xlsr-53 on Portuguese using the train and validation splits of Common Voice 6.1. When using this model, make sure that your speech input is sampled at 16kHz.",
       "tags": [
         "transformers",
         "pytorch",
@@ -1981,16 +2162,18 @@
         "robust-speech-event",
         "speech",
         "xlsr-fine-tuning-week"
-      ]
+      ],
+      "icon_url": "/app-icons/824099c0325ee8464625014d.webp"
     },
     {
       "id": "ResembleAI/chatterbox",
       "url": "https://huggingface.co/ResembleAI/chatterbox",
+      "author": "ResembleAI",
       "downloads": 4190435,
       "downloadsAllTime": 30460197,
-      "likes": 1975,
+      "likes": 1976,
       "pipeline_tag": "text-to-speech",
-      "description": null,
+      "description": "Chatterbox Multilingual V3 is the latest general-purpose multilingual TTS model in the Chatterbox family. It keeps the same 0.5B model size while improving speaker similarity, reducing hallucinations, and producing more natural, conversational speech across languages.",
       "tags": [
         "chatterbox",
         "text-to-speech",
@@ -2004,16 +2187,18 @@
         "el",
         "en",
         "es"
-      ]
+      ],
+      "icon_url": "/app-icons/38af13def4ce790cd17ccdd8.webp"
     },
     {
       "id": "Qwen/Qwen3-32B",
       "url": "https://huggingface.co/Qwen/Qwen3-32B",
+      "author": "Qwen",
       "downloads": 4188204,
       "downloadsAllTime": 68211984,
       "likes": 770,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2027,13 +2212,15 @@
         "text-generation-inference",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
+      ],
+      "icon_url": "/app-icons/dfbadf618f9612482bbed4be.webp"
     },
     {
       "id": "pyannote/segmentation-3.0",
       "url": "https://huggingface.co/pyannote/segmentation-3.0",
-      "downloads": 4095390,
-      "downloadsAllTime": 412961190,
+      "author": "pyannote",
+      "downloads": 4105757,
+      "downloadsAllTime": 412971557,
       "likes": 3136,
       "pipeline_tag": "voice-activity-detection",
       "description": null,
@@ -2050,16 +2237,18 @@
         "speaker-change-detection",
         "speaker-segmentation",
         "voice-activity-detection"
-      ]
+      ],
+      "icon_url": "/app-icons/a8c296573a7aabdff4babb03.webp"
     },
     {
       "id": "zai-org/GLM-5.3-Flash",
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "author": "zai-org",
       "downloads": 4090457,
       "downloadsAllTime": 20015172,
-      "likes": 3330,
+      "likes": 3331,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "👋 Join our WeChat or Discord community. 📖 Check out the GLM-5.3-Flash blog and GLM-5 Technical report. 📍 Use GLM-5.3-Flash API services on Z.ai API Platform.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2073,16 +2262,18 @@
         "eval-results",
         "endpoints_compatible",
         "fp8"
-      ]
+      ],
+      "icon_url": "/app-icons/5302786105ea2e93f14472d0.webp"
     },
     {
       "id": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
       "url": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+      "author": "ornith-ai",
       "downloads": 4042353,
       "downloadsAllTime": 16747022,
       "likes": 2161,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Chirp Chirp! 🐦 We are introducing Ornith-1.5, a major step toward building foundation models through end-to-end self-improvement.",
       "tags": [
         "transformers",
         "gguf",
@@ -2091,16 +2282,18 @@
         "endpoints_compatible",
         "region:us",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/f118b12cbd5c09fec1e2fc4d.webp"
     },
     {
       "id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
       "url": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "author": "0bserverx",
       "downloads": 4010243,
       "downloadsAllTime": 8484687,
       "likes": 1033,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "RVN is a double-refined abliterated variant of Qwen3.8-27B, built on top of trohrbaugh/Qwen3.8-27B-heretic-ara (an ARA abliteration by Tim Rohrbaugh) and further refined with two additional full-weight ARA passes targeting residual refusals.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2114,16 +2307,18 @@
         "imatrix",
         "text-generation",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/78f03db4a864591ebf0e15e1.webp"
     },
     {
       "id": "FacebookAI/xlm-roberta-large",
       "url": "https://huggingface.co/FacebookAI/xlm-roberta-large",
-      "downloads": 3840910,
-      "downloadsAllTime": 727539412,
+      "author": "FacebookAI",
+      "downloads": 3862947,
+      "downloadsAllTime": 727561449,
       "likes": 540,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "XLM-RoBERTa model pre-trained on 2.5TB of filtered CommonCrawl data containing 100 languages. It was introduced in the paper Unsupervised Cross-lingual Representation Learning at Scale by Conneau et al. and first released in this repository.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2137,16 +2332,18 @@
         "multilingual",
         "af",
         "am"
-      ]
+      ],
+      "icon_url": "/app-icons/9eb73ef2a8bc317b661b171a.webp"
     },
     {
       "id": "handy-computer/Qwen3-ASR-1.7B-gguf",
       "url": "https://huggingface.co/handy-computer/Qwen3-ASR-1.7B-gguf",
+      "author": "handy-computer",
       "downloads": 3833384,
       "downloadsAllTime": 6733155,
       "likes": 17,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "GGUF conversions of Qwen/Qwen3-ASR-1.7B for use with transcribe.cpp.",
       "tags": [
         "transcribe.cpp",
         "gguf",
@@ -2160,16 +2357,18 @@
         "en",
         "yue",
         "ar"
-      ]
+      ],
+      "icon_url": "/app-icons/a244ea925a98a3371dc41fa7.webp"
     },
     {
       "id": "unsloth/MiniMax-H3-GGUF",
       "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+      "author": "unsloth",
       "downloads": 3814214,
       "downloadsAllTime": 10250300,
       "likes": 467,
       "pipeline_tag": "image-text-to-video",
-      "description": null,
+      "description": "Instructions further below. GGUF for MiniMax-H3, compatible on most platforms including stablediffusion.cpp and Unsloth.",
       "tags": [
         "gguf",
         "text-to-video",
@@ -2183,16 +2382,18 @@
         "en",
         "zh",
         "base_model:MiniMaxAI/MiniMax-H3"
-      ]
+      ],
+      "icon_url": "/app-icons/6270c9d2cfdcee660f6da944.webp"
     },
     {
       "id": "baidu/Unlimited-OCR",
       "url": "https://huggingface.co/baidu/Unlimited-OCR",
+      "author": "baidu",
       "downloads": 3783686,
       "downloadsAllTime": 19162985,
       "likes": 4976,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Welcome the Era of One-shot Long-horizon Parsing.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2206,16 +2407,18 @@
         "conversational",
         "multilingual",
         "arxiv:2606.23050"
-      ]
+      ],
+      "icon_url": "/app-icons/b7884da985bf42b8710f5693.webp"
     },
     {
       "id": "microsoft/wavlm-large",
       "url": "https://huggingface.co/microsoft/wavlm-large",
-      "downloads": 3691626,
-      "downloadsAllTime": 25820047,
+      "author": "microsoft",
+      "downloads": 3694516,
+      "downloadsAllTime": 25822937,
       "likes": 126,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "The large model pretrained on 16kHz sampled speech audio. When using the model, make sure that your speech input is also sampled at 16kHz.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2229,16 +2432,18 @@
         "arxiv:2110.13900",
         "deploy:azure",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/29a248e5da92b58a9af9f50c.webp"
     },
     {
       "id": "Comfy-Org/Qwen-Image",
       "url": "https://huggingface.co/Comfy-Org/Qwen-Image",
+      "author": "Comfy-Org",
       "downloads": 3606389,
       "downloadsAllTime": 34609443,
       "likes": 556,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -2246,16 +2451,18 @@
         "base_model:finetune:DiffSynth-Studio/Qwen-Image-Distill-Full",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/2fa99edd6482bd828b9893df.webp"
     },
     {
       "id": "Alibaba-NLP/gte-large-en-v1.5",
       "url": "https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5",
-      "downloads": 3587691,
-      "downloadsAllTime": 64359632,
+      "author": "Alibaba-NLP",
+      "downloads": 3599936,
+      "downloadsAllTime": 64371877,
       "likes": 246,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "We introduce gte-v1.5 series, upgraded gte embeddings that support the context length of up to 8192, while further enhancing model performance. The models are built upon the transformer++ encoder backbone (BERT + RoPE + GLU).",
       "tags": [
         "transformers",
         "onnx",
@@ -2269,39 +2476,18 @@
         "en",
         "dataset:allenai/c4",
         "arxiv:2407.19669"
-      ]
-    },
-    {
-      "id": "k2-fsa/OmniVoice",
-      "url": "https://huggingface.co/k2-fsa/OmniVoice",
-      "downloads": 3574085,
-      "downloadsAllTime": 18100632,
-      "likes": 1821,
-      "pipeline_tag": "text-to-speech",
-      "description": null,
-      "tags": [
-        "omnivoice",
-        "safetensors",
-        "zero-shot",
-        "multilingual",
-        "voice-cloning",
-        "voice-design",
-        "text-to-speech",
-        "aae",
-        "aal",
-        "aao",
-        "ab",
-        "abb"
-      ]
+      ],
+      "icon_url": "/app-icons/1a46f93babf4cfe875bd8b2b.webp"
     },
     {
       "id": "Qwen/Qwen2.5-0.5B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
-      "downloads": 3565545,
-      "downloadsAllTime": 82715769,
+      "author": "Qwen",
+      "downloads": 3576537,
+      "downloadsAllTime": 82726761,
       "likes": 789,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2315,29 +2501,58 @@
         "base_model:finetune:Qwen/Qwen2.5-0.5B",
         "license:apache-2.0",
         "text-generation-inference"
-      ]
+      ],
+      "icon_url": "/app-icons/314f6582ea7745be7ae0acb2.webp"
+    },
+    {
+      "id": "k2-fsa/OmniVoice",
+      "url": "https://huggingface.co/k2-fsa/OmniVoice",
+      "author": "k2-fsa",
+      "downloads": 3574085,
+      "downloadsAllTime": 18100632,
+      "likes": 1821,
+      "pipeline_tag": "text-to-speech",
+      "description": "OmniVoice is a massively multilingual zero-shot text-to-speech (TTS) model supporting over 600 languages. Built on a novel diffusion language model-style architecture, it delivers high-quality speech with superior inference speed, supporting voice cloning and voice design.",
+      "tags": [
+        "omnivoice",
+        "safetensors",
+        "zero-shot",
+        "multilingual",
+        "voice-cloning",
+        "voice-design",
+        "text-to-speech",
+        "aae",
+        "aal",
+        "aao",
+        "ab",
+        "abb"
+      ],
+      "icon_url": "/app-icons/e311188bcf2764cab0440590.webp"
     },
     {
       "id": "charactr/vocos-mel-24khz",
       "url": "https://huggingface.co/charactr/vocos-mel-24khz",
-      "downloads": 3547457,
-      "downloadsAllTime": 61309801,
+      "author": "charactr",
+      "downloads": 3556010,
+      "downloadsAllTime": 61318354,
       "likes": 54,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Vocos is a fast neural vocoder designed to synthesize audio waveforms from acoustic features. Trained using a Generative Adversarial Network (GAN) objective, Vocos can generate waveforms in a single forward pass. Unlike other typical GAN-based vocoders, Vocos does not model audio samples in the time domain.",
       "tags": [
         "pytorch",
         "arxiv:2306.00814",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/a6a174225bb7c5f64f82f298.webp"
     },
     {
       "id": "meta-llama/Llama-3.1-8B-Instruct",
       "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
-      "downloads": 3545715,
-      "downloadsAllTime": 198359914,
-      "likes": 8425,
+      "author": "meta-llama",
+      "downloads": 3554606,
+      "downloadsAllTime": 198368805,
+      "likes": 8427,
       "pipeline_tag": "text-generation",
       "description": null,
       "tags": [
@@ -2353,39 +2568,18 @@
         "en",
         "de",
         "fr"
-      ]
-    },
-    {
-      "id": "handy-computer/parakeet-ultra-gguf",
-      "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf",
-      "downloads": 3529401,
-      "downloadsAllTime": 5496211,
-      "likes": 24,
-      "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
-      "tags": [
-        "transcribe.cpp",
-        "gguf",
-        "asr",
-        "speech-to-text",
-        "parakeet",
-        "conformer",
-        "tdt",
-        "multilingual",
-        "long-form",
-        "automatic-speech-recognition",
-        "en",
-        "de"
-      ]
+      ],
+      "icon_url": "/app-icons/deede0538205756c838ef6e3.webp"
     },
     {
       "id": "Systran/faster-whisper-base",
       "url": "https://huggingface.co/Systran/faster-whisper-base",
-      "downloads": 3518596,
-      "downloadsAllTime": 28218752,
-      "likes": 49,
+      "author": "Systran",
+      "downloads": 3529848,
+      "downloadsAllTime": 28230004,
+      "likes": 50,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "This repository contains the conversion of openai/whisper-base to the CTranslate2 model format.",
       "tags": [
         "ctranslate2",
         "audio",
@@ -2399,39 +2593,43 @@
         "fr",
         "ja",
         "pt"
-      ]
+      ],
+      "icon_url": "/app-icons/611d19610f70f23cf652a229.webp"
     },
     {
-      "id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "downloads": 3502094,
-      "downloadsAllTime": 9524136,
-      "likes": 1113,
-      "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "id": "handy-computer/parakeet-ultra-gguf",
+      "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf",
+      "author": "handy-computer",
+      "downloads": 3529401,
+      "downloadsAllTime": 5496211,
+      "likes": 24,
+      "pipeline_tag": "automatic-speech-recognition",
+      "description": "GGUF conversions of moondream/parakeet-ultra for use with transcribe.cpp.",
       "tags": [
+        "transcribe.cpp",
         "gguf",
-        "llama-cpp",
-        "abliterated",
-        "uncensored",
-        "quantization",
-        "tensor-transplant",
-        "gsq",
-        "rco",
-        "moe",
-        "mixture-of-experts",
-        "qwen3.8",
-        "flash-next"
-      ]
+        "asr",
+        "speech-to-text",
+        "parakeet",
+        "conformer",
+        "tdt",
+        "multilingual",
+        "long-form",
+        "automatic-speech-recognition",
+        "en",
+        "de"
+      ],
+      "icon_url": "/app-icons/b6da9d74010502b253b9940d.webp"
     },
     {
       "id": "w11wo/indonesian-roberta-base-posp-tagger",
       "url": "https://huggingface.co/w11wo/indonesian-roberta-base-posp-tagger",
-      "downloads": 3502004,
-      "downloadsAllTime": 70972488,
+      "author": "w11wo",
+      "downloads": 3509421,
+      "downloadsAllTime": 70979905,
       "likes": 15,
       "pipeline_tag": "token-classification",
-      "description": null,
+      "description": "This model is a fine-tuned version of flax-community/indonesian-roberta-base on the indonlu dataset. It achieves the following results on the evaluation set.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2445,16 +2643,43 @@
         "dataset:indonlu",
         "base_model:flax-community/indonesian-roberta-base",
         "base_model:finetune:flax-community/indonesian-roberta-base"
-      ]
+      ],
+      "icon_url": "/app-icons/19c072f5f32d3e92ed0d6802.webp"
+    },
+    {
+      "id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "author": "SC117",
+      "downloads": 3502094,
+      "downloadsAllTime": 9524136,
+      "likes": 1113,
+      "pipeline_tag": "image-text-to-text",
+      "description": "GSQ-RCO upstream · layout preserved 144 tensors transplanted IQ3_S / IQ3_XXS / IQ2_XS / Q2_0 per-tensor blake2b verified 262K context APACHE-2.0 Qwen3.8-Flash-Next · GSQ-RCO-abliterated The refusal direction removed from an already-quantized GSQ-RCO model — 144 tensors across all 48 layers swapped for ready-made abliterated weights, with every value and…",
+      "tags": [
+        "gguf",
+        "llama-cpp",
+        "abliterated",
+        "uncensored",
+        "quantization",
+        "tensor-transplant",
+        "gsq",
+        "rco",
+        "moe",
+        "mixture-of-experts",
+        "qwen3.8",
+        "flash-next"
+      ],
+      "icon_url": "/app-icons/c070f0700650ad40bd9130d6.webp"
     },
     {
       "id": "Qwen/Qwen3.5-4B",
       "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "author": "Qwen",
       "downloads": 3452885,
       "downloadsAllTime": 61702095,
-      "likes": 1364,
+      "likes": 1365,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Over recent months, we have intensified our focus on developing foundation models that deliver exceptional utility and performance.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2468,39 +2693,18 @@
         "endpoints_compatible",
         "deploy:sagemaker",
         "deploy:azure"
-      ]
-    },
-    {
-      "id": "mlx-community/parakeet-tdt-0.6b-v3",
-      "url": "https://huggingface.co/mlx-community/parakeet-tdt-0.6b-v3",
-      "downloads": 3440606,
-      "downloadsAllTime": 18348896,
-      "likes": 72,
-      "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
-      "tags": [
-        "mlx",
-        "safetensors",
-        "automatic-speech-recognition",
-        "speech",
-        "audio",
-        "FastConformer",
-        "Conformer",
-        "Parakeet",
-        "en",
-        "es",
-        "fr",
-        "de"
-      ]
+      ],
+      "icon_url": "/app-icons/52700cddca5e275298d060bb.webp"
     },
     {
       "id": "distilbert/distilbert-base-uncased",
       "url": "https://huggingface.co/distilbert/distilbert-base-uncased",
-      "downloads": 3429123,
-      "downloadsAllTime": 704039465,
+      "author": "distilbert",
+      "downloads": 3440977,
+      "downloadsAllTime": 704051319,
       "likes": 958,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "This model is a distilled version of the BERT base model. It was introduced in this paper. The code for the distillation process can be found here. This model is uncased: it does not make a difference between english and English.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2514,16 +2718,43 @@
         "en",
         "dataset:bookcorpus",
         "dataset:wikipedia"
-      ]
+      ],
+      "icon_url": "/app-icons/293ede87feebe4b7cac00cff.webp"
+    },
+    {
+      "id": "mlx-community/parakeet-tdt-0.6b-v3",
+      "url": "https://huggingface.co/mlx-community/parakeet-tdt-0.6b-v3",
+      "author": "mlx-community",
+      "downloads": 3440606,
+      "downloadsAllTime": 18348896,
+      "likes": 72,
+      "pipeline_tag": "automatic-speech-recognition",
+      "description": "This model was converted to MLX format from nvidia/parakeet-tdt-0.6b-v3 using the conversion script. Please refer to original model card for more details on the model.",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "automatic-speech-recognition",
+        "speech",
+        "audio",
+        "FastConformer",
+        "Conformer",
+        "Parakeet",
+        "en",
+        "es",
+        "fr",
+        "de"
+      ],
+      "icon_url": "/app-icons/2ccd4cb5bad1ded064efd470.webp"
     },
     {
       "id": "timm/efficientnetv2_rw_s.ra2_in1k",
       "url": "https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k",
-      "downloads": 3419740,
-      "downloadsAllTime": 4293933,
+      "author": "timm",
+      "downloads": 3419790,
+      "downloadsAllTime": 4293983,
       "likes": 5,
       "pipeline_tag": "image-classification",
-      "description": null,
+      "description": "A EfficientNet-v2 image classification model. This is a timm specific variation of the architecture. Trained on ImageNet-1k in timm using recipe template described below.",
       "tags": [
         "timm",
         "pytorch",
@@ -2535,16 +2766,18 @@
         "arxiv:2104.00298",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/2beb937b4f9f23977745f62f.webp"
     },
     {
       "id": "NeoQuasar/Kronos-Tokenizer-base",
       "url": "https://huggingface.co/NeoQuasar/Kronos-Tokenizer-base",
+      "author": "NeoQuasar",
       "downloads": 3411135,
       "downloadsAllTime": 28066535,
       "likes": 102,
       "pipeline_tag": "time-series-forecasting",
-      "description": null,
+      "description": "Kronos is the first open-source foundation model for financial candlesticks (K-lines), trained on data from over 45 global exchanges. It is designed to handle the unique, high-noise characteristics of financial data.",
       "tags": [
         "pytorch",
         "safetensors",
@@ -2555,16 +2788,18 @@
         "arxiv:2508.02739",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/a1043a16b45fd5090b502039.svg"
     },
     {
       "id": "agentionai/Qwen3.8-Flash-Next-Gyro-GGUF",
       "url": "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF",
+      "author": "agentionai",
       "downloads": 3410702,
       "downloadsAllTime": 5492628,
       "likes": 291,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Website &bull; Guide &bull; Marshall coding agent &bull; Signal 2 &bull; Fieldwork Ledger &bull; Custom quants",
       "tags": [
         "gguf",
         "qwen3.8-flash-next",
@@ -2578,16 +2813,18 @@
         "endpoints_compatible",
         "region:us",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/86cfaf4a5962c2b90b819d46.svg"
     },
     {
       "id": "google/gemma-4-E4B-it",
       "url": "https://huggingface.co/google/gemma-4-E4B-it",
+      "author": "google",
       "downloads": 3408280,
       "downloadsAllTime": 43699232,
-      "likes": 2109,
+      "likes": 2111,
       "pipeline_tag": "any-to-any",
-      "description": null,
+      "description": "Gemma is a family of open models built by Google DeepMind. Gemma 4 models are multimodal, handling text and image input (with audio supported on E2B, E4B, and 12B) and generating text output. This release includes open-weights models in both pre-trained and instruction-tuned variants.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2601,16 +2838,18 @@
         "eval-results",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
+      ],
+      "icon_url": "/app-icons/a28feae22f095214c4af11eb.webp"
     },
     {
       "id": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+      "author": "unsloth",
       "downloads": 3396436,
       "downloadsAllTime": 10646897,
       "likes": 1082,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "See Unsloth Dynamic 2.0 GGUFs for our quantization benchmarks. MTP enables 1.5-2x faster inference with no accuracy loss. You can now run Qwen3.6 MTP GGUFs in Unsloth Studio Unsloth Studio auto sets the ideal MTP settings for your hardware (Mac, CPU, GPU).",
       "tags": [
         "transformers",
         "gguf",
@@ -2624,16 +2863,18 @@
         "endpoints_compatible",
         "region:us",
         "imatrix"
-      ]
+      ],
+      "icon_url": "/app-icons/ae060b98346ec35cf5239b2b.webp"
     },
     {
       "id": "Qwen/Qwen3-4B",
       "url": "https://huggingface.co/Qwen/Qwen3-4B",
+      "author": "Qwen",
       "downloads": 3371250,
       "downloadsAllTime": 98732819,
       "likes": 777,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2647,16 +2888,18 @@
         "license:apache-2.0",
         "text-generation-inference",
         "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/6912e3a1fafaa368b0b53a0c.webp"
     },
     {
       "id": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
       "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
-      "downloads": 3362185,
-      "downloadsAllTime": 149404577,
+      "author": "jonatasgrosman",
+      "downloads": 3368858,
+      "downloadsAllTime": 149411250,
       "likes": 78,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Fine-tuned facebook/wav2vec2-large-xlsr-53 on Russian using the train and validation splits of Common Voice 6.1 and CSS10. When using this model, make sure that your speech input is sampled at 16kHz.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2670,16 +2913,18 @@
         "ru",
         "speech",
         "xlsr-fine-tuning-week"
-      ]
+      ],
+      "icon_url": "/app-icons/841e2c8613997d5ff7398e46.webp"
     },
     {
       "id": "Qwen/Qwen2.5-1.5B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
-      "downloads": 3355737,
-      "downloadsAllTime": 232698837,
+      "author": "Qwen",
+      "downloads": 3361800,
+      "downloadsAllTime": 232704900,
       "likes": 918,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2693,27 +2938,31 @@
         "base_model:finetune:Qwen/Qwen2.5-1.5B",
         "license:apache-2.0",
         "text-generation-inference"
-      ]
+      ],
+      "icon_url": "/app-icons/432f51c1994536ddac344cfb.webp"
     },
     {
       "id": "dropbox-dash/faster-whisper-large-v3-turbo",
       "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo",
-      "downloads": 3334058,
-      "downloadsAllTime": 24865534,
+      "author": "dropbox-dash",
+      "downloads": 3355935,
+      "downloadsAllTime": 24998241,
       "likes": 91,
       "pipeline_tag": null,
-      "description": null,
+      "description": "This repository contains the conversion of openai/whisper-large-v3-turbo to the CTranslate2 model format.",
       "tags": [
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/677f4ff768cd1990edd08833.webp"
     },
     {
       "id": "Lightricks/LTX-2.5",
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "author": "Lightricks",
       "downloads": 3327061,
       "downloadsAllTime": 10446204,
-      "likes": 16014,
+      "likes": 16025,
       "pipeline_tag": "image-to-video",
       "description": null,
       "tags": [
@@ -2729,16 +2978,18 @@
         "text-to-audio-video",
         "image-to-audio-video",
         "image-text-to-audio-video"
-      ]
+      ],
+      "icon_url": "/app-icons/92c1824269f45469ee065961.webp"
     },
     {
       "id": "speechbrain/spkrec-ecapa-voxceleb",
       "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb",
-      "downloads": 3309665,
-      "downloadsAllTime": 56989032,
-      "likes": 370,
+      "author": "speechbrain",
+      "downloads": 3318189,
+      "downloadsAllTime": 56997556,
+      "likes": 371,
       "pipeline_tag": null,
-      "description": null,
+      "description": "This repository provides all the necessary tools to perform speaker verification with a pretrained ECAPA-TDNN model using SpeechBrain. The system can be used to extract speaker embeddings as well. It is trained on Voxceleb 1+ Voxceleb2 training data.",
       "tags": [
         "speechbrain",
         "embeddings",
@@ -2752,16 +3003,18 @@
         "dataset:voxceleb",
         "arxiv:2106.04624",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/310240b916892f1e25021101.webp"
     },
     {
       "id": "Qwen/Qwen3.6-35B-A3B",
       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "author": "Qwen",
       "downloads": 3303344,
       "downloadsAllTime": 39104581,
       "likes": 3248,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Following the February release of the Qwen3.5 series, we're pleased to share the first open-weight variant of Qwen3.6. Built on direct feedback from the community, Qwen3.6 prioritizes stability and real-world utility, offering developers a more intuitive, responsive, and genuinely productive coding experience.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2774,16 +3027,18 @@
         "deploy:sagemaker",
         "deploy:azure",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/5cf19ea05a01f822916798ad.webp"
     },
     {
       "id": "unsloth/Qwen3.5-9B-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "author": "unsloth",
       "downloads": 3287493,
       "downloadsAllTime": 15118783,
       "likes": 1197,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "To run Qwen3.5 locally - Read our Guide! Unsloth Dynamic 2.0 achieves superior accuracy & outperforms other leading quants.",
       "tags": [
         "transformers",
         "gguf",
@@ -2795,16 +3050,18 @@
         "endpoints_compatible",
         "region:us",
         "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/46253c15016b67b0c08e8352.webp"
     },
     {
       "id": "Qwen/Qwen3.8-27B",
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "author": "Qwen",
       "downloads": 3226837,
       "downloadsAllTime": 26935693,
-      "likes": 21597,
+      "likes": 21598,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Following the widespread community adoption of the Qwen3.5 and Qwen3.6 series, we are pleased to introduce Qwen3.8, the most capable generation in the Qwen open-model family to date.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2817,16 +3074,18 @@
         "deploy:azure",
         "deploy:sagemaker",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/ca26bca182f697df2bca2ed1.webp"
     },
     {
       "id": "Arunavaonly/Bangla-twoclass-Sentiment-Analyzer",
       "url": "https://huggingface.co/Arunavaonly/Bangla-twoclass-Sentiment-Analyzer",
-      "downloads": 3206203,
-      "downloadsAllTime": 11865799,
+      "author": "Arunavaonly",
+      "downloads": 3212828,
+      "downloadsAllTime": 11872424,
       "likes": 5,
       "pipeline_tag": "text-classification",
-      "description": null,
+      "description": "This model is a fine-tuned version of xlm-roberta-base on the None dataset. It achieves the following results on the evaluation set.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2840,16 +3099,18 @@
         "license:mit",
         "text-embeddings-inference",
         "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/d471dc32df788896a5cc2951.svg"
     },
     {
       "id": "openai/whisper-large-v3",
       "url": "https://huggingface.co/openai/whisper-large-v3",
-      "downloads": 3169822,
-      "downloadsAllTime": 157320270,
-      "likes": 6567,
+      "author": "openai",
+      "downloads": 3175771,
+      "downloadsAllTime": 157326219,
+      "likes": 6568,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "Whisper is a state-of-the-art model for automatic speech recognition (ASR) and speech translation, proposed in the paper Robust Speech Recognition via Large-Scale Weak Supervision by Alec Radford et al. from OpenAI. Trained on >5M hours of labeled data, Whisper demonstrates a strong ability to generalise to many datasets and domains in a zero-shot setting.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2863,16 +3124,18 @@
         "zh",
         "de",
         "es"
-      ]
+      ],
+      "icon_url": "/app-icons/3630fc138d59fae622043ea2.webp"
     },
     {
       "id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
       "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
-      "downloads": 3149682,
-      "downloadsAllTime": 411159890,
+      "author": "distilbert",
+      "downloads": 3157996,
+      "downloadsAllTime": 411168204,
       "likes": 1027,
       "pipeline_tag": "text-classification",
-      "description": null,
+      "description": "Model Description: This model is a fine-tune checkpoint of DistilBERT-base-uncased, fine-tuned on SST-2. This model reaches an accuracy of 91.3 on the dev set (for comparison, Bert bert-base-uncased version reaches an accuracy of 92.7).",
       "tags": [
         "transformers",
         "pytorch",
@@ -2886,16 +3149,18 @@
         "dataset:sst2",
         "dataset:glue",
         "arxiv:1910.01108"
-      ]
+      ],
+      "icon_url": "/app-icons/8b7e67593eb9fb5e6ced050b.webp"
     },
     {
       "id": "facebook/wav2vec2-base",
       "url": "https://huggingface.co/facebook/wav2vec2-base",
-      "downloads": 3129955,
-      "downloadsAllTime": 53283020,
+      "author": "facebook",
+      "downloads": 3138421,
+      "downloadsAllTime": 53291486,
       "likes": 138,
       "pipeline_tag": null,
-      "description": null,
+      "description": "The base model pretrained on 16kHz sampled speech audio. When using the model make sure that your speech input is also sampled at 16Khz.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2908,16 +3173,18 @@
         "license:apache-2.0",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/64f3ce3cf824172ace01bdd4.webp"
     },
     {
       "id": "turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF",
       "url": "https://huggingface.co/turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF",
+      "author": "turintech",
       "downloads": 3115149,
       "downloadsAllTime": 3123934,
       "likes": 16,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Ollama: ollama run turintech/nemotron-3.5-bolt-e4b-artemis --think=false · LM Studio: turintech/nemotron-3.5-bolt-e4b-artemis",
       "tags": [
         "gguf",
         "turintech",
@@ -2931,16 +3198,18 @@
         "base_model:quantized:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF1…",
         "license:other",
         "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/d72e624a3a1f9142dfcf6531.webp"
     },
     {
       "id": "google-bert/bert-base-cased",
       "url": "https://huggingface.co/google-bert/bert-base-cased",
-      "downloads": 3101985,
-      "downloadsAllTime": 338527100,
+      "author": "google-bert",
+      "downloads": 3110540,
+      "downloadsAllTime": 338535655,
       "likes": 396,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "Pretrained model on English language using a masked language modeling (MLM) objective. It was introduced in this paper and first released in this repository. This model is case-sensitive: it makes a difference between english and English.",
       "tags": [
         "transformers",
         "pytorch",
@@ -2954,16 +3223,18 @@
         "dataset:bookcorpus",
         "dataset:wikipedia",
         "arxiv:1810.04805"
-      ]
+      ],
+      "icon_url": "/app-icons/e484deebed1bf32e0bd927f2.webp"
     },
     {
       "id": "google/gemma-4-26B-A4B-it",
       "url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+      "author": "google",
       "downloads": 3100319,
       "downloadsAllTime": 79933926,
-      "likes": 1933,
+      "likes": 1934,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Gemma is a family of open models built by Google DeepMind. Gemma 4 models are multimodal, handling text and image input (with audio supported on E2B, E4B, and 12B) and generating text output. This release includes open-weights models in both pre-trained and instruction-tuned variants.",
       "tags": [
         "transformers",
         "safetensors",
@@ -2977,16 +3248,18 @@
         "eval-results",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
+      ],
+      "icon_url": "/app-icons/240e9c05b4d7a47ee33adac7.webp"
     },
     {
       "id": "Qwen/Qwen3-VL-8B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+      "author": "Qwen",
       "downloads": 3077352,
       "downloadsAllTime": 83971485,
       "likes": 1248,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Meet Qwen3-VL — the most powerful vision-language model in the Qwen series to date.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3000,16 +3273,18 @@
         "license:apache-2.0",
         "eval-results",
         "endpoints_compatible"
-      ]
+      ],
+      "icon_url": "/app-icons/90ae002dbf099d42fabbbdc5.webp"
     },
     {
       "id": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
       "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF",
+      "author": "Qwen",
       "downloads": 3055076,
       "downloadsAllTime": 6816665,
       "likes": 238,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "This repository provides GGUF-format weights for Qwen3-VL-8B-Instruct, split into two components.",
       "tags": [
         "transformers",
         "gguf",
@@ -3023,16 +3298,18 @@
         "license:apache-2.0",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/b88998c58c08439dfd634998.webp"
     },
     {
       "id": "ProsusAI/finbert",
       "url": "https://huggingface.co/ProsusAI/finbert",
-      "downloads": 3048335,
-      "downloadsAllTime": 131031937,
+      "author": "ProsusAI",
+      "downloads": 3054953,
+      "downloadsAllTime": 131038555,
       "likes": 1308,
       "pipeline_tag": "text-classification",
-      "description": null,
+      "description": "FinBERT is a pre-trained NLP model to analyze sentiment of financial text. It is built by further training the BERT language model in the finance domain, using a large financial corpus and thereby fine-tuning it for financial sentiment classification. Financial PhraseBank by Malo et al. (2014) is used for fine-tuning.",
       "tags": [
         "transformers",
         "pytorch",
@@ -3046,16 +3323,18 @@
         "finance",
         "en",
         "arxiv:1908.10063"
-      ]
+      ],
+      "icon_url": "/app-icons/0186efa1bcb5f93ca86238d6.webp"
     },
     {
       "id": "FacebookAI/roberta-large",
       "url": "https://huggingface.co/FacebookAI/roberta-large",
-      "downloads": 3038083,
-      "downloadsAllTime": 672807521,
+      "author": "FacebookAI",
+      "downloads": 3053965,
+      "downloadsAllTime": 672823403,
       "likes": 291,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "Pretrained model on English language using a masked language modeling (MLM) objective. It was introduced in this paper and first released in this repository. This model is case-sensitive: it makes a difference between english and English.",
       "tags": [
         "transformers",
         "pytorch",
@@ -3069,16 +3348,18 @@
         "en",
         "dataset:bookcorpus",
         "dataset:wikipedia"
-      ]
+      ],
+      "icon_url": "/app-icons/22edda8d2cfd5c4578d93e18.webp"
     },
     {
       "id": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "author": "ukisai",
       "downloads": 3026476,
       "downloadsAllTime": 4759727,
       "likes": 310,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Website &bull; Learn more &bull; BF16 model &bull; Standard GGUFs &bull; Evaluation &bull; Enterprise licensing",
       "tags": [
         "gguf",
         "llama.cpp",
@@ -3092,16 +3373,18 @@
         "post-training",
         "image-text-to-text",
         "arxiv:2604.18556"
-      ]
+      ],
+      "icon_url": "/app-icons/596ca2868a4666127311b04e.webp"
     },
     {
       "id": "Efficient-Large-Model/Open-H3-Regenerate-2K",
       "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
+      "author": "Efficient-Large-Model",
       "downloads": 3011745,
       "downloadsAllTime": 4519338,
       "likes": 258,
       "pipeline_tag": "video-to-video",
-      "description": null,
+      "description": "An open replacement for the closed H3-Regenerate-2K API: a three-step MiniMax-H3 refinement pass that regenerates a 768P H3 draft (1344×768, 121 frames) at 2560×1440.",
       "tags": [
         "minimax-h3",
         "diffusers",
@@ -3114,16 +3397,39 @@
         "base_model:adapter:MiniMaxAI/MiniMax-H3",
         "license:other",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/0e2691c4b1901f90bf16ca16.webp"
+    },
+    {
+      "id": "Lightricks/LTX-Video",
+      "url": "https://huggingface.co/Lightricks/LTX-Video",
+      "author": "Lightricks",
+      "downloads": 3010053,
+      "downloadsAllTime": 13439174,
+      "likes": 2453,
+      "pipeline_tag": "image-to-video",
+      "description": "This model card focuses on the model associated with the LTX-Video model, codebase available here.",
+      "tags": [
+        "diffusers",
+        "safetensors",
+        "ltx-video",
+        "image-to-video",
+        "en",
+        "license:other",
+        "diffusers:LTXPipeline",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/3377b81d395d3de71ad960f5.webp"
     },
     {
       "id": "Qwen/Qwen2.5-VL-7B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+      "author": "Qwen",
       "downloads": 2940192,
       "downloadsAllTime": 114105781,
       "likes": 1757,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "In the past five months since Qwen2-VL’s release, numerous developers have built new models on the Qwen2-VL vision-language models, providing us with valuable feedback. During this period, we focused on building more useful vision-language models. Today, we are excited to introduce the latest addition to the Qwen family: Qwen2.5-VL.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3137,16 +3443,18 @@
         "arxiv:2308.12966",
         "license:apache-2.0",
         "eval-results"
-      ]
+      ],
+      "icon_url": "/app-icons/557edb1d63e8fcfdee12f5e5.webp"
     },
     {
       "id": "Systran/faster-whisper-medium",
       "url": "https://huggingface.co/Systran/faster-whisper-medium",
-      "downloads": 2842834,
-      "downloadsAllTime": 16757064,
+      "author": "Systran",
+      "downloads": 2850984,
+      "downloadsAllTime": 16765214,
       "likes": 83,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "This repository contains the conversion of openai/whisper-medium to the CTranslate2 model format.",
       "tags": [
         "ctranslate2",
         "audio",
@@ -3160,16 +3468,18 @@
         "fr",
         "ja",
         "pt"
-      ]
+      ],
+      "icon_url": "/app-icons/6d171a1dbfe947e887c1d1ea.webp"
     },
     {
       "id": "byteshape/Qwen3.8-27B-GGUF",
       "url": "https://huggingface.co/byteshape/Qwen3.8-27B-GGUF",
+      "author": "byteshape",
       "downloads": 2817158,
       "downloadsAllTime": 6709226,
       "likes": 221,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "This is a GGUF-quantized version of Qwen3.8-27B produced with ByteShape's ShapeLearn, which learns the optimal datatype per tensor to maintain high quality even at very low bitlengths.",
       "tags": [
         "transformers",
         "gguf",
@@ -3183,35 +3493,18 @@
         "base_model:Qwen/Qwen3.8-27B",
         "base_model:quantized:Qwen/Qwen3.8-27B",
         "license:apache-2.0"
-      ]
-    },
-    {
-      "id": "bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
-      "url": "https://huggingface.co/bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
-      "downloads": 2799417,
-      "downloadsAllTime": 2935452,
-      "likes": 48,
-      "pipeline_tag": "any-to-any",
-      "description": null,
-      "tags": [
-        "gguf",
-        "any-to-any",
-        "base_model:TheDrummer/Artemis-31B-v1.2",
-        "base_model:quantized:TheDrummer/Artemis-31B-v1.2",
-        "endpoints_compatible",
-        "region:us",
-        "imatrix",
-        "conversational"
-      ]
+      ],
+      "icon_url": "/app-icons/40cf73aac77d40932cff4fde.webp"
     },
     {
       "id": "Qdrant/bge-small-en-v1.5-onnx-Q",
       "url": "https://huggingface.co/Qdrant/bge-small-en-v1.5-onnx-Q",
-      "downloads": 2793117,
-      "downloadsAllTime": 17060551,
+      "author": "Qdrant",
+      "downloads": 2800802,
+      "downloadsAllTime": 17068236,
       "likes": 6,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "Quantized ONNX port of BAAI/bge-small-en-v1.5 for text classification and similarity searches.",
       "tags": [
         "transformers",
         "onnx",
@@ -3222,35 +3515,39 @@
         "text-embeddings-inference",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/baa54327f9eb7733f433de56.webp"
     },
     {
-      "id": "Lightricks/LTX-Video",
-      "url": "https://huggingface.co/Lightricks/LTX-Video",
-      "downloads": 2776329,
-      "downloadsAllTime": 13143480,
-      "likes": 2453,
-      "pipeline_tag": "image-to-video",
-      "description": null,
+      "id": "bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
+      "url": "https://huggingface.co/bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
+      "author": "bartowski",
+      "downloads": 2799417,
+      "downloadsAllTime": 2935452,
+      "likes": 48,
+      "pipeline_tag": "any-to-any",
+      "description": "Using llama.cpp release b11159 for quantization.",
       "tags": [
-        "diffusers",
-        "safetensors",
-        "ltx-video",
-        "image-to-video",
-        "en",
-        "license:other",
-        "diffusers:LTXPipeline",
-        "region:us"
-      ]
+        "gguf",
+        "any-to-any",
+        "base_model:TheDrummer/Artemis-31B-v1.2",
+        "base_model:quantized:TheDrummer/Artemis-31B-v1.2",
+        "endpoints_compatible",
+        "region:us",
+        "imatrix",
+        "conversational"
+      ],
+      "icon_url": "/app-icons/4cd0c64fa1f690331016c17f.webp"
     },
     {
       "id": "Xenova/bge-base-en-v1.5",
       "url": "https://huggingface.co/Xenova/bge-base-en-v1.5",
-      "downloads": 2734251,
-      "downloadsAllTime": 40205286,
+      "author": "Xenova",
+      "downloads": 2742325,
+      "downloadsAllTime": 40213360,
       "likes": 17,
       "pipeline_tag": "feature-extraction",
-      "description": null,
+      "description": "With ONNX weights to be compatible with Transformers.js.",
       "tags": [
         "transformers.js",
         "onnx",
@@ -3260,16 +3557,18 @@
         "base_model:quantized:BAAI/bge-base-en-v1.5",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/78ea932b794c3a276d781c78.webp"
     },
     {
       "id": "turintech/gemma-4-E2B-it-Artemis-GGUF",
       "url": "https://huggingface.co/turintech/gemma-4-E2B-it-Artemis-GGUF",
+      "author": "turintech",
       "downloads": 2712113,
       "downloadsAllTime": 3548807,
       "likes": 24,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Ollama: ollama run turintech/gemma-4-e2b-it-artemis · LM Studio: turintech/gemma-4-e2b-it-artemis",
       "tags": [
         "gguf",
         "turintech",
@@ -3283,16 +3582,18 @@
         "base_model:google/gemma-4-E2B-it-qat-q4_0-unquantized",
         "base_model:quantized:google/gemma-4-E2B-it-qat-q4_0-unquanti…",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/2658ea7e04b4f34f07526a41.webp"
     },
     {
       "id": "prism-ml/Ternary-Bonsai-2-9B-gguf",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "author": "prism-ml",
       "downloads": 2694751,
       "downloadsAllTime": 4309944,
       "likes": 249,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "A 9B-class vision-language model with ternary transformer weights, for llama.cpp (CUDA, Metal, CPU).",
       "tags": [
         "llama.cpp",
         "gguf",
@@ -3306,16 +3607,18 @@
         "vision",
         "prismml",
         "bonsai"
-      ]
+      ],
+      "icon_url": "/app-icons/fdabf0bde16a2907692d0312.webp"
     },
     {
       "id": "Systran/faster-whisper-base.en",
       "url": "https://huggingface.co/Systran/faster-whisper-base.en",
-      "downloads": 2665311,
-      "downloadsAllTime": 10142940,
+      "author": "Systran",
+      "downloads": 2673516,
+      "downloadsAllTime": 10151145,
       "likes": 17,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "This repository contains the conversion of openai/whisper-base.en to the CTranslate2 model format.",
       "tags": [
         "ctranslate2",
         "audio",
@@ -3323,16 +3626,18 @@
         "en",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/747b57adf039246f56e6b903.webp"
     },
     {
       "id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "author": "pnnbao-ump",
       "downloads": 2662342,
       "downloadsAllTime": 7568466,
       "likes": 122,
       "pipeline_tag": "text-to-speech",
-      "description": null,
+      "description": "VieNeu-TTS v3 Turbo is the next generation of Vietnamese TTS — 48 kHz high-fidelity speech, 23 built-in preset voices across three regions (North / Central / South), instant voice cloning, real-time streaming with an OpenAI-compatible API (16 concurrent streams on one RTX 3060), inline emotion cues, and seamless bilingual (En–Vi) code-switching.",
       "tags": [
         "onnx",
         "safetensors",
@@ -3346,16 +3651,18 @@
         "text-to-speech",
         "vi",
         "en"
-      ]
+      ],
+      "icon_url": "/app-icons/6832434b99fecc501e21322e.webp"
     },
     {
       "id": "microsoft/TRELLIS.2-4B",
       "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "author": "microsoft",
       "downloads": 2659859,
       "downloadsAllTime": 15106914,
       "likes": 1653,
       "pipeline_tag": "image-to-3d",
-      "description": null,
+      "description": "TRELLIS.2 is a state-of-the-art large 3D generative model designed for high-fidelity image-to-3D generation. It leverages a novel \"field-free\" sparse voxel structure termed O-Voxel and a large-scale flow-matching transformer (4 Billion parameters).",
       "tags": [
         "trellis2",
         "image-to-3d",
@@ -3363,16 +3670,18 @@
         "arxiv:2512.14692",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/40579db9c7a76e50b0d9b2e5.webp"
     },
     {
       "id": "prism-ml/Ternary-Bonsai-2-2B-gguf",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf",
+      "author": "prism-ml",
       "downloads": 2635155,
       "downloadsAllTime": 4046145,
       "likes": 72,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "A 2B-class vision-language model with ternary transformer weights, for llama.cpp (CUDA, Metal, CPU).",
       "tags": [
         "llama.cpp",
         "gguf",
@@ -3386,16 +3695,18 @@
         "vision",
         "prismml",
         "bonsai"
-      ]
+      ],
+      "icon_url": "/app-icons/70d7bfac88e953227cc5c611.webp"
     },
     {
       "id": "nvidia/bigvgan_v2_44khz_128band_512x",
       "url": "https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x",
-      "downloads": 2622794,
-      "downloadsAllTime": 16908487,
+      "author": "nvidia",
+      "downloads": 2626246,
+      "downloadsAllTime": 16911939,
       "likes": 85,
       "pipeline_tag": "audio-to-audio",
-      "description": null,
+      "description": "You can apply the fast CUDA inference kernel by using a parameter use_cuda_kernel when instantiating BigVGAN.",
       "tags": [
         "PyTorch",
         "neural-vocoder",
@@ -3404,16 +3715,18 @@
         "arxiv:2206.04658",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/82e980d2213d4bfbe9274e30.webp"
     },
     {
       "id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "author": "DavidAU",
       "downloads": 2580709,
       "downloadsAllTime": 7374044,
-      "likes": 3815,
+      "likes": 3816,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Important: This is the first fine tune to exceed 730 \"arc-c\" (\"735\": 144 pts higher than Qwen 3.8 27B) AND 880 ARC-E (The OpenAI, Claude and Gemini \"zone of intelligence\") in 8 bit and over 718 arc-c in 4 bit. This version is called TURBO because it drastically reduces thinking tokens (by 1/2 to as high as 1/10), yet maintains output detail and quality.",
       "tags": [
         "gguf",
         "unsloth",
@@ -3427,16 +3740,18 @@
         "qwen3_8",
         "qwen3_6",
         "qwen3_5"
-      ]
+      ],
+      "icon_url": "/app-icons/73e1243414bd6b3f62ef2cb8.webp"
     },
     {
       "id": "answerdotai/ModernBERT-base",
       "url": "https://huggingface.co/answerdotai/ModernBERT-base",
-      "downloads": 2574377,
-      "downloadsAllTime": 74698950,
+      "author": "answerdotai",
+      "downloads": 2569385,
+      "downloadsAllTime": 74789734,
       "likes": 1142,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "ModernBERT is a modernized bidirectional encoder-only Transformer model (BERT-style) pre-trained on 2 trillion tokens of English and code data with a native context length of up to 8,192 tokens. ModernBERT leverages recent architectural improvements such as.",
       "tags": [
         "transformers",
         "pytorch",
@@ -3450,16 +3765,18 @@
         "arxiv:2412.13663",
         "license:apache-2.0",
         "deploy:azure"
-      ]
+      ],
+      "icon_url": "/app-icons/f4a7aba1011b0827f9a2e427.webp"
     },
     {
       "id": "sentence-transformers/all-MiniLM-L12-v2",
       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2",
-      "downloads": 2553009,
-      "downloadsAllTime": 261714079,
+      "author": "sentence-transformers",
+      "downloads": 2556861,
+      "downloadsAllTime": 261717931,
       "likes": 339,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 384 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -3473,16 +3790,18 @@
         "transformers",
         "en",
         "dataset:s2orc"
-      ]
+      ],
+      "icon_url": "/app-icons/1b9866493850b99757bee324.webp"
     },
     {
       "id": "google/gemma-4-E2B-it",
       "url": "https://huggingface.co/google/gemma-4-E2B-it",
+      "author": "google",
       "downloads": 2550067,
       "downloadsAllTime": 27054706,
-      "likes": 1210,
+      "likes": 1211,
       "pipeline_tag": "any-to-any",
-      "description": null,
+      "description": "Gemma is a family of open models built by Google DeepMind. Gemma 4 models are multimodal, handling text and image input (with audio supported on E2B, E4B, and 12B) and generating text output. This release includes open-weights models in both pre-trained and instruction-tuned variants.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3496,33 +3815,18 @@
         "eval-results",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
-    },
-    {
-      "id": "circlestone-labs/Anima",
-      "url": "https://huggingface.co/circlestone-labs/Anima",
-      "downloads": 2533223,
-      "downloadsAllTime": 11144600,
-      "likes": 2761,
-      "pipeline_tag": null,
-      "description": null,
-      "tags": [
-        "diffusion-single-file",
-        "comfyui",
-        "base_model:nvidia/Cosmos-Predict2-2B-Text2Image",
-        "base_model:finetune:nvidia/Cosmos-Predict2-2B-Text2Image",
-        "license:other",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/f48102b9d638cd3525d0182c.webp"
     },
     {
       "id": "facebook/bart-large-mnli",
       "url": "https://huggingface.co/facebook/bart-large-mnli",
-      "downloads": 2532751,
-      "downloadsAllTime": 170881763,
+      "author": "facebook",
+      "downloads": 2537450,
+      "downloadsAllTime": 170886462,
       "likes": 1641,
       "pipeline_tag": "zero-shot-classification",
-      "description": null,
+      "description": "This is the checkpoint for bart-large after being trained on the MultiNLI (MNLI) dataset.",
       "tags": [
         "transformers",
         "pytorch",
@@ -3536,16 +3840,37 @@
         "arxiv:1910.13461",
         "arxiv:1909.00161",
         "license:mit"
-      ]
+      ],
+      "icon_url": "/app-icons/155a7e0bc1a6a35dbc61ffcd.webp"
+    },
+    {
+      "id": "circlestone-labs/Anima",
+      "url": "https://huggingface.co/circlestone-labs/Anima",
+      "author": "circlestone-labs",
+      "downloads": 2533223,
+      "downloadsAllTime": 11144600,
+      "likes": 2761,
+      "pipeline_tag": null,
+      "description": "Anima is a 2 billion parameter text-to-image model created via a collaboration between CircleStone Labs and Comfy Org. It is focused mainly on anime concepts, characters, and styles, but is also capable of generating a wide variety of other non-photorealistic content.",
+      "tags": [
+        "diffusion-single-file",
+        "comfyui",
+        "base_model:nvidia/Cosmos-Predict2-2B-Text2Image",
+        "base_model:finetune:nvidia/Cosmos-Predict2-2B-Text2Image",
+        "license:other",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/24080bad95320a58b204e0b8.svg"
     },
     {
       "id": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF",
+      "author": "unsloth",
       "downloads": 2530790,
       "downloadsAllTime": 4619625,
-      "likes": 138,
+      "likes": 139,
       "pipeline_tag": "text-to-image",
-      "description": null,
+      "description": "This is a GGUF quantized version of Qwen-Image-2.1-Turbo, the 8-step distilled checkpoint of Qwen-Image-2.1. unsloth/Qwen-Image-2.1-Turbo-GGUF uses Unsloth Dynamic 2.0 methodology for SOTA performance.",
       "tags": [
         "gguf",
         "quantized",
@@ -3559,16 +3884,37 @@
         "base_model:Qwen/Qwen-Image-2.1-Turbo",
         "base_model:quantized:Qwen/Qwen-Image-2.1-Turbo",
         "license:other"
-      ]
+      ],
+      "icon_url": "/app-icons/b44457b128e266f45b364202.webp"
+    },
+    {
+      "id": "Systran/faster-whisper-small.en",
+      "url": "https://huggingface.co/Systran/faster-whisper-small.en",
+      "author": "Systran",
+      "downloads": 2482095,
+      "downloadsAllTime": 9126649,
+      "likes": 19,
+      "pipeline_tag": "automatic-speech-recognition",
+      "description": "This repository contains the conversion of openai/whisper-small.en to the CTranslate2 model format.",
+      "tags": [
+        "ctranslate2",
+        "audio",
+        "automatic-speech-recognition",
+        "en",
+        "license:mit",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/9d9e51e0f00c641ac4f4d87a.webp"
     },
     {
       "id": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
       "url": "https://huggingface.co/peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+      "author": "peasantsmith",
       "downloads": 2474802,
       "downloadsAllTime": 4136314,
       "likes": 149,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Maya-L: 99.2% of the full FP8 model's accuracy on zero-shot tasks (ARC, HellaSwag, WinoGrande, PIQA), in 156 GB. Maya-S: 97.9% in a 96 GB file. Maya-S24: 97.7%, and up to 14% faster decode on 24 GB cards, in 94.7 GB. Maya-M: 97.9%, and closer to the full model token by token, in 116 GB.",
       "tags": [
         "gguf",
         "imatrix",
@@ -3582,33 +3928,18 @@
         "license:mit",
         "endpoints_compatible",
         "region:us"
-      ]
-    },
-    {
-      "id": "Systran/faster-whisper-small.en",
-      "url": "https://huggingface.co/Systran/faster-whisper-small.en",
-      "downloads": 2474736,
-      "downloadsAllTime": 9119290,
-      "likes": 19,
-      "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
-      "tags": [
-        "ctranslate2",
-        "audio",
-        "automatic-speech-recognition",
-        "en",
-        "license:mit",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/8979f0a1b5a5ea97eb9e9112.webp"
     },
     {
       "id": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
       "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+      "author": "mradermacher",
       "downloads": 2469158,
       "downloadsAllTime": 6143000,
       "likes": 313,
       "pipeline_tag": null,
-      "description": null,
+      "description": "For a convenient overview and download list, visit our model page for this model.",
       "tags": [
         "transformers",
         "gguf",
@@ -3622,16 +3953,18 @@
         "base_model:junafinity/Ornith-1.5-9B-uncensored",
         "base_model:quantized:junafinity/Ornith-1.5-9B-uncensored",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/05770390da7c73d353a24c9d.svg"
     },
     {
       "id": "hindsight-ai/hs-rerank-1",
       "url": "https://huggingface.co/hindsight-ai/hs-rerank-1",
+      "author": "hindsight-ai",
       "downloads": 2396633,
       "downloadsAllTime": 4060679,
       "likes": 19,
       "pipeline_tag": "text-ranking",
-      "description": null,
+      "description": "Use the GPU image tag for your GPU: 89-1.9.3 for L4 and other Ada GPUs, 1.9.3 for A100 and H100.",
       "tags": [
         "sentence-transformers",
         "onnx",
@@ -3645,16 +3978,18 @@
         "text-ranking",
         "en",
         "es"
-      ]
+      ],
+      "icon_url": "/app-icons/db34603e72a16ef496ae9406.webp"
     },
     {
       "id": "Qwen/Qwen3.5-2B",
       "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "author": "Qwen",
       "downloads": 2361322,
       "downloadsAllTime": 27379094,
       "likes": 528,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Over recent months, we have intensified our focus on developing foundation models that deliver exceptional utility and performance.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3668,34 +4003,18 @@
         "endpoints_compatible",
         "deploy:sagemaker",
         "deploy:azure"
-      ]
-    },
-    {
-      "id": "city96/umt5-xxl-encoder-gguf",
-      "url": "https://huggingface.co/city96/umt5-xxl-encoder-gguf",
-      "downloads": 2340480,
-      "downloadsAllTime": 5189763,
-      "likes": 200,
-      "pipeline_tag": null,
-      "description": null,
-      "tags": [
-        "gguf",
-        "en",
-        "base_model:google/umt5-xxl",
-        "base_model:quantized:google/umt5-xxl",
-        "license:apache-2.0",
-        "endpoints_compatible",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/eca4f159298bf51079b4a244.webp"
     },
     {
       "id": "MahmoudAshraf/mms-300m-1130-forced-aligner",
       "url": "https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner",
-      "downloads": 2338351,
-      "downloadsAllTime": 84153652,
+      "author": "MahmoudAshraf",
+      "downloads": 2348069,
+      "downloadsAllTime": 84163370,
       "likes": 110,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "This Python package provides an efficient way to perform forced alignment between text and audio using Hugging Face's pretrained models. it also features an improved implementation to use much less memory than TorchAudio forced alignment API.",
       "tags": [
         "transformers",
         "pytorch",
@@ -3709,16 +4028,38 @@
         "forced-alignment",
         "ab",
         "af"
-      ]
+      ],
+      "icon_url": "/app-icons/3582bf0a5d7b5015747c988b.webp"
+    },
+    {
+      "id": "city96/umt5-xxl-encoder-gguf",
+      "url": "https://huggingface.co/city96/umt5-xxl-encoder-gguf",
+      "author": "city96",
+      "downloads": 2340480,
+      "downloadsAllTime": 5189763,
+      "likes": 200,
+      "pipeline_tag": null,
+      "description": "This is a GGUF conversion of Google's UMT5 xxl model, specifically the encoder part.",
+      "tags": [
+        "gguf",
+        "en",
+        "base_model:google/umt5-xxl",
+        "base_model:quantized:google/umt5-xxl",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/853da31756e805dc775904f1.webp"
     },
     {
       "id": "zai-org/GLM-OCR",
       "url": "https://huggingface.co/zai-org/GLM-OCR",
+      "author": "zai-org",
       "downloads": 2313055,
       "downloadsAllTime": 37226350,
       "likes": 2248,
       "pipeline_tag": "image-to-text",
-      "description": null,
+      "description": "GLM-OCR is a multimodal OCR model for complex document understanding, built on the GLM-V encoder–decoder architecture. It introduces Multi-Token Prediction (MTP) loss and stable full-task reinforcement learning to improve training efficiency, recognition accuracy, and generalization.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3732,16 +4073,18 @@
         "es",
         "ru",
         "de"
-      ]
+      ],
+      "icon_url": "/app-icons/79b6ac9c9e4f2a646fd5eb4a.webp"
     },
     {
       "id": "emilyalsentzer/Bio_ClinicalBERT",
       "url": "https://huggingface.co/emilyalsentzer/Bio_ClinicalBERT",
-      "downloads": 2294828,
-      "downloadsAllTime": 169773319,
+      "author": "emilyalsentzer",
+      "downloads": 2300057,
+      "downloadsAllTime": 169778548,
       "likes": 448,
       "pipeline_tag": "fill-mask",
-      "description": null,
+      "description": "The Publicly Available Clinical BERT Embeddings paper contains four unique clinicalBERT models: initialized with BERT-Base (cased_L-12_H-768_A-12) or BioBERT (BioBERT-Base v1.0 + PubMed 200K + PMC 270K) & trained on either all MIMIC notes or only discharge summaries.",
       "tags": [
         "transformers",
         "pytorch",
@@ -3755,16 +4098,18 @@
         "license:mit",
         "endpoints_compatible",
         "deploy:azure"
-      ]
+      ],
+      "icon_url": "/app-icons/18860f3a10cbbc1372cebfd9.webp"
     },
     {
       "id": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
       "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
+      "author": "peculiar-ragdoll",
       "downloads": 2286959,
       "downloadsAllTime": 7955083,
       "likes": 359,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Tiel is the fast coder of the arsenal. At 4-bit quantization and 23 GB it fixes real codebase issues at the rate (and speed, with the right GPU) of Opus 4.6 medium, while holding the best multi-turn conversation of any local model we have measured. It is also cheerfully bad at trivia.",
       "tags": [
         "gguf",
         "llama.cpp",
@@ -3778,16 +4123,18 @@
         "token-efficient",
         "vision",
         "image-text-to-text"
-      ]
+      ],
+      "icon_url": "/app-icons/3459c3f6a6f2a0ac8f128ab8.webp"
     },
     {
       "id": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
       "url": "https://huggingface.co/laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
-      "downloads": 2270568,
-      "downloadsAllTime": 19596210,
+      "author": "laion",
+      "downloads": 2273095,
+      "downloadsAllTime": 19598737,
       "likes": 72,
       "pipeline_tag": "zero-shot-image-classification",
-      "description": null,
+      "description": "Model training ('babysitting') done by Ross Wightman on the JUWELS Booster supercomputer. See acknowledgements below.",
       "tags": [
         "open_clip",
         "pytorch",
@@ -3800,16 +4147,42 @@
         "arxiv:1910.04867",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/76fabfbc72ed2c6f4c385ac4.webp"
+    },
+    {
+      "id": "facebook/dinov2-small",
+      "url": "https://huggingface.co/facebook/dinov2-small",
+      "author": "facebook",
+      "downloads": 2264058,
+      "downloadsAllTime": 65953843,
+      "likes": 94,
+      "pipeline_tag": "image-feature-extraction",
+      "description": "Vision Transformer (ViT) model trained using the DINOv2 method. It was introduced in the paper DINOv2: Learning Robust Visual Features without Supervision by Oquab et al. and first released in this repository.",
+      "tags": [
+        "transformers",
+        "pytorch",
+        "safetensors",
+        "dinov2",
+        "image-feature-extraction",
+        "dino",
+        "vision",
+        "arxiv:2304.07193",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "icon_url": "/app-icons/2cdd0c685937e3044567bfc2.webp"
     },
     {
       "id": "unsloth/Qwen3.6-35B-A3B-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "author": "unsloth",
       "downloads": 2259938,
       "downloadsAllTime": 13440692,
       "likes": 1883,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "See Unsloth Dynamic 2.0 GGUFs for our quantization benchmarks. NEW: Developer Role Support so Qwen3.6 can work in Codex, OpenCode and more! Qwen3.6 can now be run and fine-tuned in Unsloth Studio. Read our guide. Tool calling improvements: Makes parsing nested objects to make tool calling succeed more.",
       "tags": [
         "transformers",
         "gguf",
@@ -3823,38 +4196,37 @@
         "endpoints_compatible",
         "deploy:azure",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/98551910bae43fa993bc4802.webp"
     },
     {
-      "id": "facebook/dinov2-small",
-      "url": "https://huggingface.co/facebook/dinov2-small",
-      "downloads": 2258119,
-      "downloadsAllTime": 65947904,
-      "likes": 94,
-      "pipeline_tag": "image-feature-extraction",
-      "description": null,
+      "id": "microsoft/TRELLIS-image-large",
+      "url": "https://huggingface.co/microsoft/TRELLIS-image-large",
+      "author": "microsoft",
+      "downloads": 2243215,
+      "downloadsAllTime": 46529025,
+      "likes": 721,
+      "pipeline_tag": "image-to-3d",
+      "description": "The image conditioned version of TRELLIS, a large 3D genetive model. It was introduced in the paper Structured 3D Latents for Scalable and Versatile 3D Generation.",
       "tags": [
-        "transformers",
-        "pytorch",
-        "safetensors",
-        "dinov2",
-        "image-feature-extraction",
-        "dino",
-        "vision",
-        "arxiv:2304.07193",
-        "license:apache-2.0",
-        "endpoints_compatible",
+        "trellis",
+        "image-to-3d",
+        "en",
+        "arxiv:2412.01506",
+        "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/b9fc5ab91630e3280f6fd968.webp"
     },
     {
       "id": "NeoQuasar/Kronos-small",
       "url": "https://huggingface.co/NeoQuasar/Kronos-small",
+      "author": "NeoQuasar",
       "downloads": 2237125,
       "downloadsAllTime": 14258437,
       "likes": 59,
       "pipeline_tag": "time-series-forecasting",
-      "description": null,
+      "description": "Kronos is the first open-source foundation model for financial candlesticks (K-lines), trained on data from over 45 global exchanges. It is designed to handle the unique, high-noise characteristics of financial data.",
       "tags": [
         "safetensors",
         "Finance",
@@ -3865,33 +4237,18 @@
         "arxiv:2508.02739",
         "license:mit",
         "region:us"
-      ]
-    },
-    {
-      "id": "microsoft/TRELLIS-image-large",
-      "url": "https://huggingface.co/microsoft/TRELLIS-image-large",
-      "downloads": 2231533,
-      "downloadsAllTime": 46436659,
-      "likes": 721,
-      "pipeline_tag": "image-to-3d",
-      "description": null,
-      "tags": [
-        "trellis",
-        "image-to-3d",
-        "en",
-        "arxiv:2412.01506",
-        "license:mit",
-        "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/427d6b023e0b4a79889eb55a.svg"
     },
     {
       "id": "unsloth/gemma-4-12b-it-GGUF",
       "url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "author": "unsloth",
       "downloads": 2216015,
       "downloadsAllTime": 9767254,
-      "likes": 1009,
+      "likes": 1010,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "See Unsloth Dynamic 2.0 GGUFs for our quantization benchmarks.",
       "tags": [
         "gguf",
         "gemma4",
@@ -3905,16 +4262,18 @@
         "license:apache-2.0",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/7bb265c21c514cb54d851766.webp"
     },
     {
       "id": "Comfy-Org/Qwen-Image-Edit",
       "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit",
+      "author": "Comfy-Org",
       "downloads": 2198750,
       "downloadsAllTime": 17754860,
       "likes": 533,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Repackaged model files for ComfyUI.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
@@ -3922,16 +4281,18 @@
         "base_model:finetune:FireRedTeam/FireRed-Image-Edit-1.0",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/05f8e3e75dd40a89b5e4f3c1.webp"
     },
     {
       "id": "Qwen/Qwen2.5-3B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
-      "downloads": 2170333,
-      "downloadsAllTime": 128273271,
+      "author": "Qwen",
+      "downloads": 2174498,
+      "downloadsAllTime": 128277436,
       "likes": 628,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3945,16 +4306,18 @@
         "base_model:finetune:Qwen/Qwen2.5-3B",
         "license:other",
         "text-generation-inference"
-      ]
+      ],
+      "icon_url": "/app-icons/3502aa56cf7abbb026b4f045.webp"
     },
     {
       "id": "deepseek-ai/DeepSeek-R1",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+      "author": "deepseek-ai",
       "downloads": 2165477,
       "downloadsAllTime": 53930025,
       "likes": 13727,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "We introduce our first-generation reasoning models, DeepSeek-R1-Zero and DeepSeek-R1. DeepSeek-R1-Zero, a model trained via large-scale reinforcement learning (RL) without supervised fine-tuning (SFT) as a preliminary step, demonstrated remarkable performance on reasoning.",
       "tags": [
         "transformers",
         "safetensors",
@@ -3968,16 +4331,18 @@
         "text-generation-inference",
         "endpoints_compatible",
         "fp8"
-      ]
+      ],
+      "icon_url": "/app-icons/3ce63bb1cf5241de43c2cda1.webp"
     },
     {
       "id": "nvidia/Qwen3.6-35B-A3B-NVFP4",
       "url": "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "author": "nvidia",
       "downloads": 2147464,
       "downloadsAllTime": 45356383,
       "likes": 652,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "The NVIDIA Qwen3.6-35B-A3B-NVFP4 model is the quantized version of Alibaba's Qwen3.6-35B-A3B model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Qwen3.6-35B-A3B-NVFP4 model is quantized with Model Optimizer.",
       "tags": [
         "Model Optimizer",
         "safetensors",
@@ -3991,16 +4356,18 @@
         "text-generation",
         "conversational",
         "base_model:Qwen/Qwen3.6-35B-A3B"
-      ]
+      ],
+      "icon_url": "/app-icons/3ac539afca91c7733388c7c3.webp"
     },
     {
       "id": "handy-computer/parakeet-unified-en-0.6b-gguf",
       "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf",
+      "author": "handy-computer",
       "downloads": 2136699,
       "downloadsAllTime": 11103731,
       "likes": 17,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "GGUF conversions of nvidia/parakeet-unified-en-0.6b for use with transcribe.cpp.",
       "tags": [
         "transcribe.cpp",
         "gguf",
@@ -4014,16 +4381,18 @@
         "arxiv:2604.19079",
         "arxiv:2305.05084",
         "arxiv:2304.09325"
-      ]
+      ],
+      "icon_url": "/app-icons/aac89c0a81ae96c20d505def.webp"
     },
     {
       "id": "strata-engine/Qwen4-35B-A3B-Strata",
       "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+      "author": "strata-engine",
       "downloads": 2134126,
       "downloadsAllTime": 2134126,
-      "likes": 1206,
+      "likes": 1209,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Run Qwen4-35B-A3B on your own computer. Three packs to choose from. It starts on a graphics card with 6 GB of memory, or on a Mac with 16 GB. Free and open source. No account needed.",
       "tags": [
         "gguf",
         "strata",
@@ -4037,16 +4406,18 @@
         "base_model:quantized:Qwen/Qwen4-35B-A3B",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3f82bc9938c4e38d7ae70c3f.webp"
     },
     {
       "id": "deepseek-ai/DeepSeek-OCR",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+      "author": "deepseek-ai",
       "downloads": 2121923,
       "downloadsAllTime": 41265646,
       "likes": 3360,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "🌟 Github | 📥 Model Download | 📄 Paper Link | 📄 Arxiv Paper Link | DeepSeek-OCR: Contexts Optical Compression Explore the boundaries of visual-text compression.",
       "tags": [
         "transformers",
         "safetensors",
@@ -4060,16 +4431,18 @@
         "multilingual",
         "arxiv:2510.18234",
         "license:mit"
-      ]
+      ],
+      "icon_url": "/app-icons/195391ba2fa6ce83c1857939.webp"
     },
     {
       "id": "google/timesfm-2.5-200m-pytorch",
       "url": "https://huggingface.co/google/timesfm-2.5-200m-pytorch",
+      "author": "google",
       "downloads": 2117650,
       "downloadsAllTime": 7780947,
       "likes": 280,
       "pipeline_tag": "time-series-forecasting",
-      "description": null,
+      "description": "TimesFM (Time Series Foundation Model) is a pretrained time-series foundation model developed by Google Research for time-series forecasting.",
       "tags": [
         "timesfm",
         "safetensors",
@@ -4077,16 +4450,18 @@
         "arxiv:2310.10688",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/5ce151c2a95f8f8308d87ade.webp"
     },
     {
       "id": "Qwen/Qwen3-ASR-1.7B",
       "url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "author": "Qwen",
       "downloads": 2116391,
       "downloadsAllTime": 20597796,
       "likes": 1279,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "The Qwen3-ASR family includes Qwen3-ASR-1.7B and Qwen3-ASR-0.6B, which support language identification and ASR for 52 languages and dialects. Both leverage large-scale speech training data and the strong audio understanding capability of their foundation model, Qwen3-Omni.",
       "tags": [
         "safetensors",
         "qwen3_asr",
@@ -4097,16 +4472,18 @@
         "deploy:sagemaker",
         "deploy:azure",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/533c8565c67ad4e205e02d57.webp"
     },
     {
       "id": "Systran/faster-whisper-tiny",
       "url": "https://huggingface.co/Systran/faster-whisper-tiny",
-      "downloads": 2108940,
-      "downloadsAllTime": 24688776,
+      "author": "Systran",
+      "downloads": 2113994,
+      "downloadsAllTime": 24693830,
       "likes": 34,
       "pipeline_tag": "automatic-speech-recognition",
-      "description": null,
+      "description": "This repository contains the conversion of openai/whisper-tiny to the CTranslate2 model format.",
       "tags": [
         "ctranslate2",
         "audio",
@@ -4120,16 +4497,18 @@
         "fr",
         "ja",
         "pt"
-      ]
+      ],
+      "icon_url": "/app-icons/d992ab99e007db6efe0e2a90.webp"
     },
     {
       "id": "turintech/gemma-4-E4B-it-Artemis-GGUF",
       "url": "https://huggingface.co/turintech/gemma-4-E4B-it-Artemis-GGUF",
+      "author": "turintech",
       "downloads": 2107336,
       "downloadsAllTime": 2756294,
       "likes": 23,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "Ollama: ollama run turintech/gemma-4-e4b-it-artemis · LM Studio: turintech/gemma-4-e4b-it-artemis",
       "tags": [
         "gguf",
         "turintech",
@@ -4143,16 +4522,18 @@
         "base_model:google/gemma-4-E4B-it-qat-q4_0-unquantized",
         "base_model:quantized:google/gemma-4-E4B-it-qat-q4_0-unquanti…",
         "license:apache-2.0"
-      ]
+      ],
+      "icon_url": "/app-icons/ba3efc6a5aa21af73b9825f0.webp"
     },
     {
       "id": "google/siglip2-giant-opt-patch16-384",
       "url": "https://huggingface.co/google/siglip2-giant-opt-patch16-384",
+      "author": "google",
       "downloads": 2103869,
       "downloadsAllTime": 14719838,
       "likes": 51,
       "pipeline_tag": "zero-shot-image-classification",
-      "description": null,
+      "description": "SigLIP 2 extends the pretraining objective of SigLIP with prior, independently developed techniques into a unified recipe, for improved semantic understanding, localization, and dense features.",
       "tags": [
         "transformers",
         "safetensors",
@@ -4165,16 +4546,18 @@
         "license:apache-2.0",
         "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/43ddc93966d835ac9182a65c.webp"
     },
     {
       "id": "nvidia/bigvgan_v2_22khz_80band_256x",
       "url": "https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x",
-      "downloads": 2086537,
-      "downloadsAllTime": 37132005,
+      "author": "nvidia",
+      "downloads": 2091331,
+      "downloadsAllTime": 37136799,
       "likes": 35,
       "pipeline_tag": "audio-to-audio",
-      "description": null,
+      "description": "You can apply the fast CUDA inference kernel by using a parameter use_cuda_kernel when instantiating BigVGAN.",
       "tags": [
         "PyTorch",
         "neural-vocoder",
@@ -4183,16 +4566,18 @@
         "arxiv:2206.04658",
         "license:mit",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/3de2abbf6716739e1117bf1b.webp"
     },
     {
       "id": "cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF",
       "url": "https://huggingface.co/cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF",
+      "author": "cdiamond",
       "downloads": 2079345,
       "downloadsAllTime": 12567410,
       "likes": 42,
       "pipeline_tag": "image-text-to-text",
-      "description": null,
+      "description": "I built this quant because the ready-made FP4 file answered the wrong question. It was fast, but on my short WikiText-2 control it scored 6.4949 PPL. Plain Q4_0 scored 6.3798. The first higher-quality hybrid went too far the other way: good perplexity, 34.19 tok/s, and no comfortable room for 256K plus vision.",
       "tags": [
         "gguf",
         "qwen",
@@ -4206,32 +4591,36 @@
         "image-text-to-text",
         "base_model:Qwen/Qwen3.8-27B",
         "base_model:quantized:Qwen/Qwen3.8-27B"
-      ]
+      ],
+      "icon_url": "/app-icons/aabcfad088f1ccb6c0b73fc2.webp"
     },
     {
       "id": "Kijai/WanVideo_comfy",
       "url": "https://huggingface.co/Kijai/WanVideo_comfy",
+      "author": "Kijai",
       "downloads": 2068102,
       "downloadsAllTime": 78854322,
       "likes": 2586,
       "pipeline_tag": null,
-      "description": null,
+      "description": "Combined and quantized models for WanVideo, originating from here.",
       "tags": [
         "diffusion-single-file",
         "comfyui",
         "base_model:Wan-AI/Wan2.1-VACE-1.3B",
         "base_model:finetune:Wan-AI/Wan2.1-VACE-1.3B",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/fd4e4753724c850e2d690aca.webp"
     },
     {
       "id": "Qwen/Qwen3-Reranker-4B",
       "url": "https://huggingface.co/Qwen/Qwen3-Reranker-4B",
+      "author": "Qwen",
       "downloads": 2066045,
       "downloadsAllTime": 20035530,
       "likes": 191,
       "pipeline_tag": "text-ranking",
-      "description": null,
+      "description": "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. Building upon the dense foundational models of the Qwen3 series, it provides a comprehensive range of text embeddings and reranking models in various sizes (0.6B, 4B, and 8B).",
       "tags": [
         "transformers",
         "safetensors",
@@ -4245,32 +4634,36 @@
         "license:apache-2.0",
         "endpoints_compatible",
         "deploy:sagemaker"
-      ]
+      ],
+      "icon_url": "/app-icons/6a9281a2d2be1bec4f4511ee.webp"
     },
     {
       "id": "litert-community/gemma-4-E2B-it-litert-lm",
       "url": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm",
+      "author": "litert-community",
       "downloads": 2049399,
       "downloadsAllTime": 10616679,
-      "likes": 590,
+      "likes": 591,
       "pipeline_tag": null,
-      "description": null,
+      "description": "This model card provides the Gemma 4 E2B model in a way that is ready for deployment on Android, iOS, Desktop, IoT and Web.",
       "tags": [
         "litert-lm",
         "base_model:google/gemma-4-E2B-it",
         "base_model:quantized:google/gemma-4-E2B-it",
         "license:apache-2.0",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/b40bcc4cd3ce1fe5fe31cdc2.webp"
     },
     {
       "id": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
       "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+      "author": "JonathanColetti",
       "downloads": 2040056,
       "downloadsAllTime": 10373905,
       "likes": 2121,
       "pipeline_tag": "text-generation",
-      "description": null,
+      "description": "Uncensored Qwen3.8-27B, published as GGUF quantizations with the multi token prediction (MTP) head retained and verified.",
       "tags": [
         "llama.cpp",
         "gguf",
@@ -4284,39 +4677,18 @@
         "en",
         "zh",
         "base_model:Qwen/Qwen3.8-27B"
-      ]
-    },
-    {
-      "id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "downloads": 2023134,
-      "downloadsAllTime": 4773866,
-      "likes": 547,
-      "pipeline_tag": "text-generation",
-      "description": null,
-      "tags": [
-        "gguf",
-        "llama.cpp",
-        "qwen3_8",
-        "gsq",
-        "rco",
-        "reasoning",
-        "efficient-thinking",
-        "token-efficient",
-        "post-training",
-        "text-generation",
-        "arxiv:2604.18556",
-        "arxiv:2605.00649"
-      ]
+      ],
+      "icon_url": "/app-icons/74d511b26275213d8f144269.svg"
     },
     {
       "id": "sentence-transformers/paraphrase-mpnet-base-v2",
       "url": "https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2",
-      "downloads": 2022896,
-      "downloadsAllTime": 54682480,
+      "author": "sentence-transformers",
+      "downloads": 2028991,
+      "downloadsAllTime": 54688575,
       "likes": 54,
       "pipeline_tag": "sentence-similarity",
-      "description": null,
+      "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 768 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
       "tags": [
         "sentence-transformers",
         "pytorch",
@@ -4330,28 +4702,54 @@
         "transformers",
         "text-embeddings-inference",
         "arxiv:1908.10084"
-      ]
+      ],
+      "icon_url": "/app-icons/4061c2d351a54af77d5cda44.webp"
     },
     {
-      "id": "lightx2v/Minimax-h3-Turbo",
-      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo",
-      "downloads": 2019620,
-      "downloadsAllTime": 7353301,
-      "likes": 1245,
-      "pipeline_tag": null,
-      "description": null,
+      "id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+      "author": "ukisai",
+      "downloads": 2023134,
+      "downloadsAllTime": 4773866,
+      "likes": 547,
+      "pipeline_tag": "text-generation",
+      "description": "Website &bull; Learn more &bull; BF16 model &bull; Standard GGUFs &bull; Evaluation &bull; Enterprise licensing",
       "tags": [
-        "minimax-h3",
-        "video-generation",
-        "audio-video-generation",
-        "distillation",
-        "lora",
-        "lightx2v",
-        "base_model:MiniMaxAI/MiniMax-H3",
-        "base_model:adapter:MiniMaxAI/MiniMax-H3",
-        "license:other",
+        "gguf",
+        "llama.cpp",
+        "qwen3_8",
+        "gsq",
+        "rco",
+        "reasoning",
+        "efficient-thinking",
+        "token-efficient",
+        "post-training",
+        "text-generation",
+        "arxiv:2604.18556",
+        "arxiv:2605.00649"
+      ],
+      "icon_url": "/app-icons/46fd0e5045815a932f89939e.webp"
+    },
+    {
+      "id": "facebook/musicgen-medium",
+      "url": "https://huggingface.co/facebook/musicgen-medium",
+      "author": "facebook",
+      "downloads": 2020952,
+      "downloadsAllTime": 37917174,
+      "likes": 180,
+      "pipeline_tag": "text-to-audio",
+      "description": "MusicGen is a text-to-music model capable of genreating high-quality music samples conditioned on text descriptions or audio prompts. It is a single stage auto-regressive Transformer model trained over a 32kHz EnCodec tokenizer with 4 codebooks sampled at 50 Hz.",
+      "tags": [
+        "transformers",
+        "pytorch",
+        "musicgen",
+        "text-to-audio",
+        "arxiv:2306.05284",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
         "region:us"
-      ]
+      ],
+      "icon_url": "/app-icons/ff28d8d28d95af91c22b673e.webp"
     }
   ]
 }
