@@ -130,7 +130,7 @@ export default async function HomePage() {
     const savedModel = matched ? catalogEntityToSavedModel(matched) : null;
     const provider = model.id.includes("/") ? model.id.split("/")[0] : "openrouter";
     const growthLabel = typeof model.growth_percent === "number"
-      ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(model.growth_percent)}%`
+      ? `+${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(model.growth_percent)}% usage`
       : null;
     const contextLabel = formatContextWindow(model.context_length);
     const pricingLabel = formatModelPricing(model.pricing);

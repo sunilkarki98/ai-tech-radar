@@ -6,18 +6,10 @@ import { jsonLdScriptAttributes } from "@/lib/breadcrumb-schema";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const fraunces = localFont({
-  src: "./fonts/fraunces-latin-400-700.woff2",
-  variable: "--font-display",
-  weight: "400 700",
-  display: "swap",
-  fallback: ["Georgia", "Times New Roman", "serif"],
-});
-
-const plexSans = localFont({
-  src: "./fonts/ibm-plex-sans-latin-400-700.woff2",
+const interSans = localFont({
+  src: "./fonts/inter-latin-wght.woff2",
   variable: "--font-body",
-  weight: "400 700",
+  weight: "100 900",
   display: "swap",
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
 });
@@ -143,7 +135,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${interSans.variable} ${plexMono.variable}`}
     >
       <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">

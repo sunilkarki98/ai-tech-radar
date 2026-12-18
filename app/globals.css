@@ -60,48 +60,48 @@
   --glass-border: var(--line);
   --glass-shadow: none;
   --glass-shadow-hover: 0 0 0 1px var(--line-strong);
-  --font-sans: var(--font-body, "IBM Plex Sans"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-body, "Inter"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --sans: var(--font-sans);
-  --serif: var(--font-display, Georgia), Georgia, "Times New Roman", serif;
+  --serif: var(--font-sans);
   --mono: var(--font-mono, "IBM Plex Mono"), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-page: clamp(2.25rem, 3.4vw, 2.5rem);
-  --leading-page: 1.04;
-  --weight-page: 600;
+  --text-page: clamp(1.625rem, 2.4vw, 2rem);
+  --leading-page: 1.2;
+  --weight-page: 700;
 
-  --text-section: clamp(1.4rem, 2vw, 1.75rem);
-  --leading-section: 1.14;
+  --text-section: 19px;
+  --leading-section: 1.3;
   --weight-section: 600;
 
-  --text-item: 17px;
-  --leading-item: 1.35;
+  --text-item: 16.5px;
+  --leading-item: 1.38;
   --weight-item: 600;
 
-  --text-body: 16px;
-  --leading-body: 24px;
+  --text-body: 15.5px;
+  --leading-body: 1.6;
   --weight-body: 400;
 
-  --text-subline: 18px;
-  --leading-subline: 28px;
+  --text-subline: 16px;
+  --leading-subline: 24px;
 
-  --text-nav: 16px;
+  --text-nav: 14.5px;
   --leading-nav: 20px;
-  --weight-nav: 600;
+  --weight-nav: 500;
 
-  --text-label: 16px;
-  --leading-label: 22px;
+  --text-label: 14px;
+  --leading-label: 20px;
   --weight-label: 500;
 
-  --text-meta: 16px;
-  --leading-meta: 22px;
+  --text-meta: 13.5px;
+  --leading-meta: 1.5;
   --weight-meta: 500;
 
-  --text-badge: 14px;
-  --leading-badge: 20px;
-  --weight-badge: 600;
+  --text-badge: 12.5px;
+  --leading-badge: 18px;
+  --weight-badge: 500;
 
-  --text-micro: 14px;
-  --leading-micro: 20px;
+  --text-micro: 13.5px;
+  --leading-micro: 1.5;
   --weight-micro: 500;
 }
 
@@ -131,10 +131,9 @@ body {
 
 h1 {
   color: var(--page-title);
-  font-family: var(--serif);
+  font-family: var(--font-sans);
   font-weight: var(--weight-page);
   letter-spacing: -0.025em;
-  font-optical-sizing: auto;
 }
 
 a {
@@ -4483,8 +4482,8 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: var(--text-badge);
-  line-height: var(--leading-badge);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
 }
 
 .news-article-source {
@@ -4506,8 +4505,8 @@ h3 {
   align-items: center;
   gap: 4px;
   color: var(--ink-muted);
-  font-size: var(--text-micro);
-  line-height: var(--leading-micro);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
   font-weight: 500;
 }
 
@@ -4519,8 +4518,8 @@ h3 {
   gap: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  font-size: var(--text-micro);
-  line-height: var(--leading-micro);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
   font-weight: 500;
 }
 
@@ -4568,15 +4567,13 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 8px 18px;
-  padding: 9px 0;
+  padding: 8px 0;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line);
   font-size: var(--text-micro);
   line-height: var(--leading-micro);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .hero-masthead-headline-row {
@@ -5064,7 +5061,7 @@ body::-webkit-scrollbar {
   margin: 0;
   color: var(--ink-secondary);
   font-size: var(--text-body);
-  line-height: var(--leading-body);
+  line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -5173,7 +5170,7 @@ body::-webkit-scrollbar {
 }
 
 /* ============================================================
-   Field Edition — Editorial Observatory theme
+   Modern light theme
    ============================================================ */
 
 :focus-visible {
@@ -5206,116 +5203,104 @@ body::-webkit-scrollbar {
 .brand-mark {
   width: 30px;
   height: 30px;
-  border-radius: 2px;
+  border-radius: 7px;
   background: var(--accent);
   color: #ffffff;
 }
 
 .brand-name {
-  font-family: var(--serif);
-  font-size: 23px;
+  font-family: var(--font-sans);
+  font-size: 18px;
   line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .brand-name span {
   color: var(--accent);
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .header-nav {
-  gap: 4px 36px;
+  gap: 4px 12px;
 }
 
 .header-nav a {
-  padding: 8px 0;
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border-bottom: 0;
   background: transparent;
-  color: var(--ink-muted);
-  font-family: var(--mono);
-  font-size: 16px;
-  line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-nav);
+  line-height: var(--leading-nav);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
 }
 
 .header-nav a:hover {
-  background: transparent;
+  background: var(--surface-subtle);
   color: var(--ink);
-  border-bottom-color: var(--line-strong);
 }
 
 .header-nav a.is-active {
-  background: transparent;
-  color: var(--ink);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
   font-weight: 600;
-  box-shadow: none;
-  border-bottom-color: var(--signal);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
 }
 
 /* Global controls */
 .button-primary,
 .button-secondary {
   border-radius: 8px;
-  font-family: var(--mono);
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 input,
 select,
 textarea {
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
-/* Home: editorial front page */
+/* Home: front page */
 .landing-hero {
   position: relative;
-  gap: 22px;
-  padding: 34px 0 42px;
+  gap: 20px;
+  padding: 28px 0 42px;
 }
 
 .landing-hero::before {
-  content: "";
-  position: absolute;
-  top: -90px;
-  right: -70px;
-  width: 430px;
-  height: 430px;
-  pointer-events: none;
-  border-radius: 50%;
-  opacity: 0.55;
-  background: repeating-radial-gradient(circle at center, transparent 0 39px, rgb(20 27 22 / 7%) 39px 40px);
-  -webkit-mask-image: radial-gradient(circle at center, #000 0 34%, transparent 70%);
-  mask-image: radial-gradient(circle at center, #000 0 34%, transparent 70%);
+  content: none;
 }
 
 .hero-masthead {
-  gap: 14px;
+  gap: 12px;
   padding-bottom: 18px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .hero-masthead-topline {
-  padding: 0 0 10px;
+  padding: 0 0 8px;
   border-top: 0;
   border-bottom: 0;
-  font-family: var(--mono);
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .hero-masthead-headline-row {
-  gap: 14px;
+  gap: 10px;
 }
 
 .hero-masthead-headline-row h1,
@@ -5324,65 +5309,66 @@ textarea {
 }
 
 .hero-masthead-headline-row h1 {
-  max-width: 980px;
+  max-width: 960px;
   font-size: var(--text-page);
   line-height: var(--leading-page);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   font-weight: var(--weight-page);
 }
 
 .hero-masthead-sub {
-  max-width: 640px;
+  max-width: 700px;
   color: var(--ink-secondary);
   font-size: var(--text-subline);
   line-height: var(--leading-subline);
+  text-wrap: pretty;
 }
 
 /* News */
 .news-shell .news-hero {
-  gap: 20px;
+  gap: 16px;
   padding-bottom: 18px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .news-shell .news-hero-copy h1 {
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .news-edition-meta {
-  font-family: var(--mono);
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .news-edition-meta strong {
-  font-family: var(--mono);
+  font-family: var(--font-sans);
   font-weight: 600;
 }
 
 .news-feed-heading h2 {
-  font-family: var(--serif);
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
 }
 
 .news-story-row h3 {
-  font-family: var(--serif);
-  font-size: 20px;
-  line-height: 1.28;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: var(--text-item);
+  line-height: var(--leading-item);
+  font-weight: var(--weight-item);
+  letter-spacing: -0.01em;
 }
 
 .news-shell .news-category-pills button,
 .workspace-cat-pill {
-  border-radius: 2px;
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .workspace-cat-pill.is-active {
@@ -5403,9 +5389,10 @@ textarea {
 }
 
 .footer-brand {
-  font-family: var(--serif);
-  font-size: 18px;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 @media (max-width: 640px) {
@@ -5414,16 +5401,16 @@ textarea {
   }
 
   .brand-name {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .header-nav {
-    gap: 4px 24px;
+    gap: 4px 8px;
   }
 
   .header-nav a {
-    padding: 5px 0;
-    font-size: 16px;
+    padding: 5px 9px;
+    font-size: 14px;
   }
 
   .hero-masthead-headline-row h1 {

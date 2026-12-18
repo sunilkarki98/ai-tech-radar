@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   RADAR_INTERESTS,
-  ROLE_DEFAULT_INTERESTS,
+  DEFAULT_FOR_YOU_INTERESTS,
   getMatchingInterestLabels,
   matchesRadarInterests,
   matchesToolInterests,
@@ -29,38 +29,25 @@ test("RADAR_INTERESTS preserves legacy 8 topics and adds role-inclusive topics",
   }
 });
 
-test("ROLE_DEFAULT_INTERESTS provides sensible defaults for every audience lens", () => {
-  for (const role of [
-    "all",
-    "developers",
-    "founders",
-    "creators",
-    "researchers",
-    "designers",
-    "marketers",
-  ]) {
-    assert.ok(Array.isArray(ROLE_DEFAULT_INTERESTS[role]), `Expected array for ${role}`);
+test("DEFAULT_FOR_YOU_INTERESTS is one neutral starter set", () => {
+  assert.deepEqual(DEFAULT_FOR_YOU_INTERESTS, ["agents-mcp", "ai-apps", "ai-coding"]);
+  for (const id of DEFAULT_FOR_YOU_INTERESTS) {
+    assert.ok(RADAR_INTERESTS.some((interest) => interest.id === id), `Expected topic ${id}`);
   }
-  assert.ok(ROLE_DEFAULT_INTERESTS.marketers.includes("marketing-growth"));
-  assert.ok(ROLE_DEFAULT_INTERESTS.designers.includes("design-media"));
-  assert.ok(ROLE_DEFAULT_INTERESTS.researchers.includes("research-papers"));
-  assert.ok(ROLE_DEFAULT_INTERESTS.developers.includes("agents-mcp"));
+});
 
+test("resolveEffectiveInterests uses starter topics until preferences are saved", () => {
   assert.deepEqual(
-    resolveEffectiveInterests({
-      preferencesSet: false,
-      savedInterests: [],
-      audience: "marketers",
-    }),
-    ROLE_DEFAULT_INTERESTS.marketers,
+    resolveEffectiveInterests({ preferencesSet: false, savedInterests: [] }),
+    DEFAULT_FOR_YOU_INTERESTS,
   );
   assert.deepEqual(
-    resolveEffectiveInterests({
-      preferencesSet: true,
-      savedInterests: ["ai-security"],
-      audience: "marketers",
-    }),
+    resolveEffectiveInterests({ preferencesSet: true, savedInterests: ["ai-security"] }),
     ["ai-security"],
+  );
+  assert.deepEqual(
+    resolveEffectiveInterests({ preferencesSet: false, savedInterests: ["ai-security"] }),
+    DEFAULT_FOR_YOU_INTERESTS,
   );
 });
 
@@ -114,4 +101,15 @@ test("getMatchingInterestLabels explains which selected topics matched", () => {
     ["AI agents & MCP", "AI coding tools", "Design & visual AI"],
   );
   assert.deepEqual(getMatchingInterestLabels("General language model", ["ai-security"]), []);
+});
+
+test("interest matching respects word boundaries and normalized punctuation", () => {
+  assert.deepEqual(
+    getMatchingInterestLabels("Storage service for build guides", ["rag-search", "design-media"]),
+    [],
+  );
+  assert.deepEqual(
+    getMatchingInterestLabels("A design-tool for interface teams", ["design-media"]),
+    ["Design & visual AI"],
+  );
 });

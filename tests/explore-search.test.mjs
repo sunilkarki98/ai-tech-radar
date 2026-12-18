@@ -44,3 +44,49 @@ test("Explore search matches AI model pipeline tags and ecosystem tags", () => {
   assert.equal(exploreSearch.matchesExploreSearch?.(modelEntry, "onnx"), true);
   assert.equal(exploreSearch.matchesExploreSearch?.(modelEntry, "sentence similarity"), true);
 });
+
+test("Explore search uses tokenized AND matching across hyphens and prefixes", () => {
+  const entry = {
+    title: "Voice Desk",
+    description: "Meeting assistant for local transcription.",
+    category: "AI app",
+    tool: { categories: ["Speech & audio"], signals: { topics: ["diarization", "transcription"] } },
+  };
+
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "local diarization"), true);
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "local unknown-topic"), false);
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "transcri"), true);
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "text-to-image"), false);
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "   "), true);
+
+  const imageEntry = {
+    title: "Canvas",
+    description: "A text-to-image generator.",
+    category: "Generative media",
+  };
+  assert.equal(exploreSearch.matchesExploreSearch?.(imageEntry, "text to image"), true);
+  assert.equal(exploreSearch.matchesExploreSearch?.(imageEntry, "text-to-image"), true);
+});
+
+test("Explore search ranks title matches ahead of description matches", () => {
+  const titleMatch = {
+    title: "Agent toolkit",
+    description: "General utilities.",
+    category: "AI app",
+  };
+  const descriptionMatch = {
+    title: "General utilities",
+    description: "An agent toolkit for teams.",
+    category: "AI app",
+  };
+
+  const ranked = exploreSearch.sortExploreEntriesByRelevance?.(
+    [descriptionMatch, titleMatch],
+    "agent",
+  );
+  assert.deepEqual(ranked, [titleMatch, descriptionMatch]);
+  assert.deepEqual(
+    exploreSearch.sortExploreEntriesByRelevance?.([descriptionMatch, titleMatch], ""),
+    [descriptionMatch, titleMatch],
+  );
+});

@@ -65,3 +65,41 @@ test("matchUserIntent maps natural-language goals with free-first preferences to
     localResult.matchedEntities.some((entry) => entry.entity.slug === "unslothai--unsloth"),
   );
 });
+
+test("classifyEntityTasks avoids substring and modality false positives", () => {
+  const multimodalModel = classifyEntityTasks({
+    title: "google/gemma-vision",
+    description: "A multimodal model supporting text and image input with text output.",
+    category: "image text to text",
+  });
+  assert.equal(multimodalModel.tasks.includes("image-design"), false);
+
+  const reasoningModel = classifyEntityTasks({
+    title: "meta/muse-ember",
+    description: "Designed for complex reasoning execution and agent workflows.",
+    category: "OpenRouter model",
+  });
+  assert.equal(reasoningModel.tasks.includes("image-design"), false);
+
+  const genericGuide = classifyEntityTasks({
+    title: "upstage/solar-mini",
+    description: "Build a guide with a service mesh; storage included.",
+    category: "Emerging AI projects",
+  });
+  assert.equal(genericGuide.tasks.includes("image-design"), false);
+  assert.equal(genericGuide.tasks.includes("research-docs"), false);
+
+  const designTool = classifyEntityTasks({
+    title: "Figma wireframe studio",
+    description: "Figma wireframe and UI component builder with image editing.",
+    category: "Design & UI/UX",
+  });
+  assert.ok(designTool.tasks.includes("image-design"));
+
+  const imageModel = classifyEntityTasks({
+    title: "Qwen-Image",
+    description: "A text-to-image diffusion model.",
+    category: "text to image",
+  });
+  assert.ok(imageModel.tasks.includes("image-design"));
+});
