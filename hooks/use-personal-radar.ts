@@ -13,7 +13,7 @@ import type {
 } from "@/types/radar";
 import {
   RADAR_INTERESTS,
-  ROLE_DEFAULT_INTERESTS,
+  DEFAULT_FOR_YOU_INTERESTS,
   matchesRadarInterests,
   matchesToolInterests,
   resolveEffectiveInterests,
@@ -33,7 +33,7 @@ import {
 
 export {
   RADAR_INTERESTS,
-  ROLE_DEFAULT_INTERESTS,
+  DEFAULT_FOR_YOU_INTERESTS,
   matchesRadarInterests,
   matchesToolInterests,
   resolveEffectiveInterests,
@@ -793,6 +793,14 @@ export function usePersonalRadar(
     }));
   }, []);
 
+  const resetInterests = useCallback(() => {
+    updateProfile((profile) => ({
+      ...profile,
+      preferencesSet: false,
+      interests: [],
+    }));
+  }, []);
+
   const toggleSaved = useCallback((item: RadarItem) => {
     const targetNorm = normalizeWatchlistUrl(item.url);
     updateProfile((profile) => {
@@ -1223,6 +1231,7 @@ export function usePersonalRadar(
     isReady: snapshot.isReady,
     previousVisitAt: snapshot.previousVisitAt,
     saveInterests,
+    resetInterests,
     toggleSaved,
     toggleSavedTool,
     toggleSavedModel,

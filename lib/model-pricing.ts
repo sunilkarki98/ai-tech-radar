@@ -42,7 +42,7 @@ function formatUsd(value: number): string {
   return `$${whole}.${fraction.padEnd(2, "0")}`;
 }
 
-/** Compact price label for row tags, e.g. "Free" or "$0.10 / $0.40 per 1M". */
+/** Compact price label for row tags, e.g. "Free" or "$0.10–$0.40 /1M". */
 export function formatModelPricing(pricing?: ModelTokenPricing | null): string | null {
   if (!hasModelPricing(pricing)) return null;
   if (isFreeModelPricing(pricing)) return "Free";
@@ -50,7 +50,7 @@ export function formatModelPricing(pricing?: ModelTokenPricing | null): string |
   const prompt = pricing.prompt_per_million;
   const completion = pricing.completion_per_million;
   if (typeof prompt === "number" && typeof completion === "number") {
-    return `${formatUsd(prompt)} / ${formatUsd(completion)} per 1M`;
+    return `${formatUsd(prompt)}–${formatUsd(completion)} /1M`;
   }
   if (typeof prompt === "number") return `${formatUsd(prompt)} input / 1M`;
   if (typeof completion === "number") return `${formatUsd(completion)} output / 1M`;

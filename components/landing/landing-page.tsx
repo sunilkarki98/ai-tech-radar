@@ -42,7 +42,7 @@ export function LandingPage({
         <header className="hero-masthead">
           <div className="hero-masthead-topline">
             <span>
-              {updatedLabel ? `Field Edition · ${updatedLabel}` : "Daily Field Edition"} · Public Observatory
+              {updatedLabel ? `Daily Radar · ${updatedLabel}` : "Daily Radar"} · Public Observatory
             </span>
             <span>
               {stats.totalApps} apps · {stats.totalRepos} repos · {stats.totalModels} models · Zero sign-up

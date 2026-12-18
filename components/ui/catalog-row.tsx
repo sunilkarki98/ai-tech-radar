@@ -1,4 +1,4 @@
-import { Fragment, isValidElement, type ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import Link from "next/link";
 import { ExternalLink, Tag } from "lucide-react";
 import { GithubIcon, isGithubUrl } from "./github-icon";
@@ -46,6 +46,8 @@ export interface CatalogRowProps {
   rank?: number;
   rankVariant?: "plain" | "badge";
   headingLevel?: 2 | 3;
+  stackAtTablet?: boolean;
+  stackAtWideTablet?: boolean;
   description: string;
   tags: CatalogRowTag[];
   trailing?: ReactNode;
@@ -64,6 +66,8 @@ export function CatalogRow({
   rank,
   rankVariant = "plain",
   headingLevel = 2,
+  stackAtTablet = false,
+  stackAtWideTablet = false,
   description,
   tags,
   trailing,
@@ -91,7 +95,7 @@ export function CatalogRow({
   );
 
   return (
-    <li className={styles.row}>
+    <li className={`${styles.row}${stackAtTablet ? ` ${styles.rowStackAtTablet}` : ""}${stackAtWideTablet ? ` ${styles.rowStackAtWideTablet}` : ""}`}>
       {external ? (
         <a
           href={href}
@@ -128,17 +132,18 @@ export function CatalogRow({
           <div className={styles.tags}>
             <Tag size={13} className={styles.tagLeadIcon} aria-hidden="true" />
             {visibleTags.map((tag, index) => (
-              <Fragment key={`${tag.label}-${index}`}>
-                {index > 0 && (
+              <span
+                key={`${tag.label}-${index}`}
+                className={`${styles.tagItem}${tag.accent ? ` ${styles.tagAccent}` : ""}`}
+              >
+                {tag.icon}
+                {tag.label}
+                {index < visibleTags.length - 1 && (
                   <span className={styles.tagSep} aria-hidden="true">
                     ·
                   </span>
                 )}
-                <span className={`${styles.tagItem}${tag.accent ? ` ${styles.tagAccent}` : ""}`}>
-                  {tag.icon}
-                  {tag.label}
-                </span>
-              </Fragment>
+              </span>
             ))}
           </div>
         )}

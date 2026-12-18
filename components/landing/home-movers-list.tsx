@@ -8,7 +8,7 @@ import {
   Star,
 } from "lucide-react";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
-import { CatalogRow, catalogRowStyles, type CatalogRowTag } from "@/components/ui/catalog-row";
+import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
@@ -60,24 +60,14 @@ export function HomeMoversList({ spotlights }: { spotlights: HomeSpotlight[] }) 
                   ? <ArrowDownToLine size={12} aria-hidden="true" />
                   : <Activity size={12} aria-hidden="true" />;
 
-          const inlineTags: CatalogRowTag[] = [...item.tags];
-          if (item.metric) {
-            const metricLabel = item.metric.kind === "tokens"
-              ? `${item.metric.value} tokens`
-              : item.metric.kind === "points"
-                ? `${item.metric.value} pts`
-                : item.metric.value;
-            const accentIndex = inlineTags.findIndex((tag) => tag.accent);
-            const metricTag: CatalogRowTag = {
-              icon: metricIcon,
-              label: metricLabel,
-            };
-            if (accentIndex >= 0) {
-              inlineTags.splice(accentIndex, 0, metricTag);
-            } else {
-              inlineTags.push(metricTag);
-            }
-          }
+          const metricTile: CatalogRowTile | null = item.metric
+            ? {
+                key: "metric",
+                icon: metricIcon,
+                label: item.metric.value,
+                title: item.metric.title,
+              }
+            : null;
 
           const isSaved = (() => {
             if (!item.saveTarget) return false;
@@ -135,7 +125,9 @@ export function HomeMoversList({ spotlights }: { spotlights: HomeSpotlight[] }) 
               href={item.profileSlug ? `/tools/${item.profileSlug}` : item.url}
               external={!item.profileSlug}
               description={item.description}
-              tags={inlineTags}
+              tags={item.tags}
+              tiles={metricTile ? [metricTile] : []}
+              stackAtWideTablet
               actionSlot={bookmarkAction}
             />
           );

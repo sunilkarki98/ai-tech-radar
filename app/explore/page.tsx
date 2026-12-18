@@ -4,6 +4,7 @@ import { ExplorePageView } from "@/components/explore/explore-page";
 import { WorkspaceLoading } from "@/components/ui/workspace-loading";
 import { getRadarReport, slimRadarReportForClient } from "@/lib/radar";
 import { getToolsReport } from "@/lib/tool-discovery";
+import type { RouteSearchParams } from "@/lib/route-search-params";
 
 export const revalidate = 300;
 
@@ -21,10 +22,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ExplorePage() {
-  const [radarReport, toolsReport] = await Promise.all([
+type ExplorePageProps = {
+  searchParams: Promise<RouteSearchParams>;
+};
+
+export default async function ExplorePage({ searchParams }: ExplorePageProps) {
+  const [radarReport, toolsReport, resolvedSearchParams] = await Promise.all([
     getRadarReport(),
     getToolsReport(),
+    searchParams,
   ]);
 
   return (
@@ -32,6 +38,7 @@ export default async function ExplorePage() {
       <ExplorePageView
         radarReport={slimRadarReportForClient(radarReport, { includeFullTrends: true })}
         toolsReport={toolsReport}
+        initialSearchParams={resolvedSearchParams}
       />
     </Suspense>
   );

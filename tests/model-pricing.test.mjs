@@ -25,15 +25,15 @@ test("model pricing labels cover free, token, and request pricing", () => {
   assert.equal(formatModelPricing({ prompt_per_million: 0, completion_per_million: 0 }), "Free");
   assert.equal(
     formatModelPricing({ prompt_per_million: 0.1, completion_per_million: 0.4 }),
-    "$0.10 / $0.40 per 1M",
+    "$0.10–$0.40 /1M",
   );
   assert.equal(
     formatModelPricing({ prompt_per_million: 0.029, completion_per_million: 0.175 }),
-    "$0.029 / $0.175 per 1M",
+    "$0.029–$0.175 /1M",
   );
   assert.equal(
     formatModelPricing({ prompt_per_million: 5.5, completion_per_million: 15 }),
-    "$5.50 / $15.00 per 1M",
+    "$5.50–$15.00 /1M",
   );
   assert.equal(formatModelPricing({ prompt_per_million: 0.1 }), "$0.10 input / 1M");
   assert.equal(formatModelPricing({ request: 0.1 }), "$0.10 per request");

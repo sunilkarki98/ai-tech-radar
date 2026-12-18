@@ -25,6 +25,11 @@ const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
     description: "AI apps for creating or editing images, video, audio, and other digital media.",
   },
   {
+    slug: "design-ui-ux",
+    label: "Design & UI/UX",
+    description: "AI products for interface design, wireframes, prototyping, and visual editing workflows.",
+  },
+  {
     slug: "agent-tools-integrations",
     label: "Agent tools & integrations",
     description: "Frameworks, integrations, and skills that let AI agents use tools and complete workflows.",

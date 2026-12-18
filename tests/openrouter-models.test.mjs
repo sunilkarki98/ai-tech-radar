@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { selectOpenRouterModelMetadata } from "../lib/openrouter-models.ts";
+import {
+  buildOpenRouterModelIndex,
+  lookupOpenRouterModelMetadata,
+} from "../lib/openrouter-models.ts";
 
-test("selectOpenRouterModelMetadata matches historical usage slugs through canonical_slug", () => {
-  const selected = selectOpenRouterModelMetadata({
+test("buildOpenRouterModelIndex matches historical usage slugs through canonical_slug", () => {
+  const index = buildOpenRouterModelIndex({
     data: [
       {
         id: "deepseek/deepseek-v4.1-flash-1017:batch",
@@ -18,14 +21,7 @@ test("selectOpenRouterModelMetadata matches historical usage slugs through canon
         name: "DeepSeek: DeepSeek V4.1 Flash 1017",
         description: "A multimodal model built for coding and reasoning.",
         context_length: 1048576,
-        architecture: {
-          input_modalities: ["text", "image"],
-          output_modalities: ["text"],
-        },
         pricing: { prompt: "0.00000015", completion: "0.0000006" },
-        supported_parameters: ["tools", "reasoning"],
-        is_open_weight: true,
-        hugging_face_id: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       },
       {
         id: "unrelated/model",
@@ -33,21 +29,24 @@ test("selectOpenRouterModelMetadata matches historical usage slugs through canon
         name: "Unrelated model",
       },
     ],
-  }, ["deepseek/deepseek-v4.1-flash-20261017"]);
+  });
 
-  assert.equal(selected.length, 1);
-  assert.equal(selected[0].id, "deepseek/deepseek-v4.1-flash-1017");
-  assert.equal(selected[0].canonical_slug, "deepseek/deepseek-v4.1-flash-20261017");
-  assert.equal(selected[0].context_length, 1048576);
-  assert.equal(selected[0].pricing?.prompt, "0.00000015");
-  assert.deepEqual(selected[0].architecture?.input_modalities, ["text", "image"]);
-  assert.equal(selected[0].is_open_weight, true);
+  const dated = lookupOpenRouterModelMetadata(index, "deepseek/deepseek-v4.1-flash-20261017");
+  assert.equal(dated?.description, "A multimodal model built for coding and reasoning.");
+  assert.equal(dated?.context_length, 1048576);
+  assert.deepEqual(dated?.pricing, { prompt_per_million: 0.15, completion_per_million: 0.6 });
+
+  const live = lookupOpenRouterModelMetadata(index, "deepseek/deepseek-v4.1-flash-1017");
+  assert.equal(live?.description, "A multimodal model built for coding and reasoning.");
+
+  const batch = lookupOpenRouterModelMetadata(index, "deepseek/deepseek-v4.1-flash-1017:batch");
+  assert.equal(batch?.description, "Batch model.");
+  assert.deepEqual(batch?.pricing, { prompt_per_million: 0.035, completion_per_million: 0.149 });
+
+  assert.equal(lookupOpenRouterModelMetadata(index, "owner/missing"), undefined);
 });
 
-test("selectOpenRouterModelMetadata ignores malformed and unrelated catalogue entries", () => {
-  assert.deepEqual(
-    selectOpenRouterModelMetadata({ data: [null, {}, { id: "invalid" }] }, ["owner/model"]),
-    [],
-  );
-  assert.deepEqual(selectOpenRouterModelMetadata({ data: "not-an-array" }, ["owner/model"]), []);
+test("buildOpenRouterModelIndex ignores malformed and unrelated catalogue entries", () => {
+  assert.equal(buildOpenRouterModelIndex({ data: [null, {}, { id: "invalid" }] }).size, 0);
+  assert.equal(buildOpenRouterModelIndex({ data: "not-an-array" }).size, 0);
 });

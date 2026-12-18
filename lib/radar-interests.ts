@@ -1,4 +1,5 @@
-import type { AudienceFilter, DiscoveredTool, RadarItem } from "../types/radar.ts";
+import type { DiscoveredTool, RadarItem } from "../types/radar.ts";
+import { compileKeywordPatterns, matchesAnyKeyword, normalizeMatchText } from "./text-match.mjs";
 
 export const RADAR_INTERESTS = [
   {
@@ -59,7 +60,7 @@ export const RADAR_INTERESTS = [
     id: "design-media",
     label: "Design & visual AI",
     description: "Figma, UI builders, prototyping, image/video editing and 3D studios",
-    keywords: ["figma", "wireframe", "design system", "ui builder", "ui/ux", "design-tools", "image editing", "video editor", "3d", "generative media"],
+    keywords: ["figma", "wireframe", "design system", "ui builder", "ui/ux", "design tool", "image editing", "video editor", "3d", "generative media"],
   },
   {
     id: "research-papers",
@@ -77,36 +78,33 @@ export const RADAR_INTERESTS = [
 
 export type RadarInterestId = (typeof RADAR_INTERESTS)[number]["id"];
 
-export const ROLE_DEFAULT_INTERESTS: Record<AudienceFilter, RadarInterestId[]> = {
-  all: ["agents-mcp", "ai-apps", "ai-coding"],
-  developers: ["agents-mcp", "ai-coding", "developer-tools", "ai-security"],
-  founders: ["ai-apps", "automation", "agents-mcp", "marketing-growth"],
-  creators: ["design-media", "ai-apps", "agents-mcp"],
-  researchers: ["research-papers", "models-inference", "rag-search"],
-  designers: ["design-media", "ai-apps"],
-  marketers: ["marketing-growth", "automation", "ai-apps"],
-};
+export const DEFAULT_FOR_YOU_INTERESTS: RadarInterestId[] = [
+  "agents-mcp",
+  "ai-apps",
+  "ai-coding",
+];
 
 export function resolveEffectiveInterests(options: {
   preferencesSet: boolean;
   savedInterests: RadarInterestId[];
-  audience: AudienceFilter;
 }): RadarInterestId[] {
-  if (options.preferencesSet) return options.savedInterests;
-  if (options.audience === "all") return options.savedInterests;
-  return ROLE_DEFAULT_INTERESTS[options.audience] ?? [];
+  return options.preferencesSet ? options.savedInterests : DEFAULT_FOR_YOU_INTERESTS;
 }
+
+const INTEREST_PATTERNS = new Map(
+  RADAR_INTERESTS.map((interest) => [interest.id, compileKeywordPatterns(interest.keywords)]),
+);
 
 export function getMatchingInterestLabels(
   searchable: string,
   interests: RadarInterestId[],
 ): string[] {
   if (interests.length === 0) return [];
-  const normalized = searchable.toLowerCase();
+  const normalized = normalizeMatchText(searchable);
   return RADAR_INTERESTS
     .filter((interest) =>
       interests.includes(interest.id) &&
-      interest.keywords.some((keyword) => normalized.includes(keyword)),
+      matchesAnyKeyword(normalized, INTEREST_PATTERNS.get(interest.id) ?? []),
     )
     .map((interest) => interest.label);
 }
