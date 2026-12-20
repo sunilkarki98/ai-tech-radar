@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T08:05:42.354Z",
-  "as_of": "2026-12-20T08:05:43.080Z",
+  "generated_at": "2026-12-20T12:12:20.795Z",
+  "as_of": "2026-12-20T12:12:21.394Z",
   "errors": [],
   "apps": {
     "day": {
       "start_date": "2026-12-19",
       "end_date": "2026-12-19",
-      "as_of": "2026-12-20T08:05:43.049Z",
+      "as_of": "2026-12-20T12:12:21.253Z",
       "rows": [
         {
           "id": "5638764",
@@ -49,7 +49,7 @@
     "week": {
       "start_date": "2026-12-13",
       "end_date": "2026-12-19",
-      "as_of": "2026-12-20T08:05:42.997Z",
+      "as_of": "2026-12-20T12:12:21.281Z",
       "rows": [
         {
           "id": "2853275",
@@ -199,7 +199,7 @@
     "month": {
       "start_date": "2026-11-20",
       "end_date": "2026-12-19",
-      "as_of": "2026-12-20T08:05:43.023Z",
+      "as_of": "2026-12-20T12:12:21.242Z",
       "rows": [
         {
           "id": "2627404",
@@ -354,7 +354,7 @@
       "end_date": "2026-12-19",
       "comparison_start_date": "2026-12-18",
       "comparison_end_date": "2026-12-18",
-      "as_of": "2026-12-20T08:05:42.674Z",
+      "as_of": "2026-12-20T12:12:21.394Z",
       "rows": [
         {
           "id": "minimax/minimax-m4-20261203",
@@ -427,7 +427,7 @@
       "end_date": "2026-12-13",
       "comparison_start_date": "2026-11-30",
       "comparison_end_date": "2026-12-06",
-      "as_of": "2026-12-20T08:05:42.922Z",
+      "as_of": "2026-12-20T12:12:21.180Z",
       "rows": [
         {
           "id": "upstage/solar-mini-4-5-20261125",
@@ -489,8 +489,8 @@
           "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
           "context_length": 1048576,
           "pricing": {
-            "prompt_per_million": 0.78,
-            "completion_per_million": 2.34
+            "prompt_per_million": 1,
+            "completion_per_million": 3
           }
         },
         {
@@ -596,7 +596,7 @@
       "end_date": "2026-11-30",
       "comparison_start_date": "2026-10-01",
       "comparison_end_date": "2026-10-31",
-      "as_of": "2026-12-20T08:05:43.080Z",
+      "as_of": "2026-12-20T12:12:21.391Z",
       "rows": [
         {
           "id": "moonshotai/kimi-k3.1-pro-20261023",
@@ -761,7 +761,7 @@
       ]
     }
   },
-  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-20T08:05:43.080Z.",
-  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-20T08:05:43.080Z.",
+  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-20T12:12:21.394Z.",
+  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-20T12:12:21.394Z.",
   "status": "available"
 }
