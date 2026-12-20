@@ -1,4 +1,4 @@
-name: Next.js application checks
+name: Checks
 
 on:
   push:
@@ -6,8 +6,10 @@ on:
     paths:
       - "app/**"
       - "components/**"
+      - "data/**"
       - "hooks/**"
       - "lib/**"
+      - "scripts/**"
       - "tests/*.test.mjs"
       - "types/**"
       - "package.json"
@@ -22,8 +24,10 @@ on:
     paths:
       - "app/**"
       - "components/**"
+      - "data/**"
       - "hooks/**"
       - "lib/**"
+      - "scripts/**"
       - "tests/*.test.mjs"
       - "types/**"
       - "package.json"

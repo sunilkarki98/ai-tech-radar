@@ -91,3 +91,14 @@ test("getWatchlistClientKey does not trust spoofable generic forwarding headers"
     "198.51.100.9",
   );
 });
+
+test("rateLimitMaxFromEnv applies the default and honors configured limits", () => {
+  assert.ok(requestModule, "watchlist-request helper should exist");
+  assert.equal(requestModule.rateLimitMaxFromEnv({}), 30);
+  assert.equal(requestModule.rateLimitMaxFromEnv({ WATCHLIST_RATE_LIMIT_MAX: "" }), 30);
+  assert.equal(requestModule.rateLimitMaxFromEnv({ WATCHLIST_RATE_LIMIT_MAX: "10" }), 10);
+  assert.equal(requestModule.rateLimitMaxFromEnv({ WATCHLIST_RATE_LIMIT_MAX: "0" }), 30);
+  assert.equal(requestModule.rateLimitMaxFromEnv({ WATCHLIST_RATE_LIMIT_MAX: "-3" }), 30);
+  assert.equal(requestModule.rateLimitMaxFromEnv({ WATCHLIST_RATE_LIMIT_MAX: "abc" }), 30);
+  assert.equal(requestModule.rateLimitMaxFromEnv({ WATCHLIST_RATE_LIMIT_MAX: "99999" }), 600);
+});

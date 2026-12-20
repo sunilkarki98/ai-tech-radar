@@ -652,11 +652,18 @@ export async function getNewsReport(): Promise<NewsReport | null> {
     return freshestSnapshot;
   }
 
-  try {
-    const live = await collectNews();
-    if (live.items.length > 0) return live;
-  } catch {
-    // Fall back to freshest saved snapshot below.
+  // During `next build`, static generation must not collect live feeds: the
+  // collection can exceed the export worker's 60s budget and makes builds
+  // fail whenever the daily snapshot is more than STALE_SNAPSHOT_MS old.
+  // Serve the freshest saved snapshot instead; the daily collector refreshes
+  // it, and runtime revalidation may still collect live.
+  if (process.env.NEXT_PHASE !== "phase-production-build") {
+    try {
+      const live = await collectNews();
+      if (live.items.length > 0) return live;
+    } catch {
+      // Fall back to freshest saved snapshot below.
+    }
   }
 
   return freshestSnapshot;

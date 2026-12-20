@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   buildRadarDispatch,
   collectNews,
+  getNewsReport,
   mergeNewsAndPapers,
   parseFeedXml,
   validateNewsReport,
@@ -208,4 +209,31 @@ test("mergeNewsAndPapers brings Hugging Face research papers into the News brief
   assert.equal(merged?.items[0].category, "Research Papers");
   assert.equal(merged?.items[0].discussionUrl, "https://github.com/example/paper-code");
   assert.equal(merged?.items[1].category, "AI Labs");
+});
+
+test("getNewsReport never collects live feeds during the production build phase", async () => {
+  // Regression: with a snapshot older than STALE_SNAPSHOT_MS (which is most
+  // of the day between daily collections), `next build` used to run the full
+  // live feed collection inside the static-export worker and time out.
+  const previousPhase = process.env.NEXT_PHASE;
+  const originalFetch = globalThis.fetch;
+  const fetchCalls = [];
+  globalThis.fetch = async (url) => {
+    fetchCalls.push(String(url));
+    return new Response(JSON.stringify({ error: "offline" }), { status: 500 });
+  };
+  process.env.NEXT_PHASE = "phase-production-build";
+  try {
+    const report = await getNewsReport();
+    assert.ok(report, "the saved snapshot must still be served during build");
+    assert.ok(report.items.length > 0, "saved snapshot should contain items");
+    assert.ok(
+      fetchCalls.length <= 1,
+      `only the bounded remote snapshot lookup is allowed during build, saw ${fetchCalls.length} fetches`,
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (previousPhase === undefined) delete process.env.NEXT_PHASE;
+    else process.env.NEXT_PHASE = previousPhase;
+  }
 });

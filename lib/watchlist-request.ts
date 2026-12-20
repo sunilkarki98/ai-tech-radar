@@ -99,6 +99,19 @@ export async function readBoundedRequestBody(
   return new TextDecoder().decode(Buffer.concat(chunks));
 }
 
+/**
+ * Watchlist checks allowed per client per minute. Self-hosted deployments
+ * can tune it with WATCHLIST_RATE_LIMIT_MAX; invalid values fall back to the
+ * default of 30 and the value is clamped to a sane range.
+ */
+export function rateLimitMaxFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): number {
+  const parsed = Number(env.WATCHLIST_RATE_LIMIT_MAX ?? "");
+  if (!Number.isFinite(parsed) || parsed < 1) return 30;
+  return Math.min(600, Math.floor(parsed));
+}
+
 function firstValidIp(value: string | null): string | null {
   if (!value) return null;
   const first = value.split(",")[0]?.trim();

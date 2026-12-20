@@ -28,6 +28,10 @@ coverage/
 .superpowers/
 docs/superpowers/
 
+# Tooling artifacts (design-review screenshots, one-off experiments)
+.taste-skill/
+mobile-reels/
+
 # Logs
 npm-debug.log*
 pnpm-debug.log*

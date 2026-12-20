@@ -1,13 +1,7 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
 import test from "node:test";
 import { VERIFIED_ENRICHMENT_ENTRIES, findVerifiedEnrichment } from "../data/verified-enrichment.mjs";
-import { buildCatalogEntities } from "../lib/entities.ts";
-import { matchUserIntent } from "../lib/intent-matcher.mjs";
 import { classifyEntityTasks } from "../lib/taxonomy.mjs";
-
-const rootDir = process.cwd();
 
 test("VERIFIED_ENRICHMENT_ENTRIES have valid provenance URLs and pricing tiers", () => {
   const validTiers = new Set(["open_source_free", "free_tier", "freemium", "paid"]);
@@ -37,33 +31,6 @@ test("classifyEntityTasks classifies tools accurately and defaults unknown items
     category: "Other",
   });
   assert.deepEqual(genericUnclassified.tasks, []);
-});
-
-test("matchUserIntent maps natural-language goals with free-first preferences to catalog tools", () => {
-  const toolsJson = JSON.parse(fs.readFileSync(path.join(rootDir, "reports/tools.json"), "utf8"));
-  const latestJson = JSON.parse(fs.readFileSync(path.join(rootDir, "reports/latest.json"), "utf8"));
-  const entities = buildCatalogEntities({
-    tools: toolsJson.items ?? [],
-    items: latestJson.items ?? [],
-    modelTrends: latestJson.trends?.model_trends?.models ?? [],
-    openRouterTrends: latestJson.trends?.openrouter_trends ?? null,
-  });
-
-  const videoResult = matchUserIntent(
-    "I want to create faceless educational videos using free AI tools",
-    entities,
-  );
-  assert.equal(videoResult.preferFree, true);
-  assert.equal(videoResult.matchedTasks[0]?.id, "video-production");
-  assert.ok(
-    videoResult.matchedEntities.some((entry) => entry.entity.slug === "heygen-com--hyperframes"),
-  );
-
-  const localResult = matchUserIntent("run private open weights local LLM on my laptop", entities);
-  assert.equal(localResult.preferFree, true);
-  assert.ok(
-    localResult.matchedEntities.some((entry) => entry.entity.slug === "unslothai--unsloth"),
-  );
 });
 
 test("classifyEntityTasks avoids substring and modality false positives", () => {

@@ -57,11 +57,14 @@ export async function fetchReportWithFallback<T>({
 
   // 2. Fetch remote
   try {
+    // Defaults first, then caller overrides (except headers, which merge so
+    // the Accept default survives a caller-supplied header map).
+    const { headers: initHeaders, ...initOverrides } = fetchInit;
     const response = await fetch(remoteUrl, {
       next: { revalidate },
-      headers: { Accept: "application/json", ...fetchInit.headers },
       signal: AbortSignal.timeout(timeoutMs),
-      ...fetchInit,
+      ...initOverrides,
+      headers: { Accept: "application/json", ...(initHeaders ?? {}) },
     });
 
     if (!response.ok) {

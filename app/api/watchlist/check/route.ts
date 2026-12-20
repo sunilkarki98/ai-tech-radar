@@ -1,7 +1,3 @@
-import { request as httpRequest } from "node:http";
-import type { IncomingMessage } from "node:http";
-import { request as httpsRequest } from "node:https";
-import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import type { DiscoveredTool, RadarItem, SavedModel } from "@/types/radar";
 import { isAllowedOrigin } from "@/lib/request-origin";
@@ -11,8 +7,6 @@ import {
   buildRadarItemFromGithubAtom,
   checkHuggingFaceModelUpdate,
   extractWebAppSignal,
-  isPublicIpAddress,
-  isSafePublicHttpUrl,
   parseWatchlistTarget,
   type GithubReleasePayload,
   type GithubRepoPayload,
@@ -20,27 +14,28 @@ import {
   type WatchlistTarget,
 } from "@/lib/watchlist-checker";
 import {
-  BoundedTtlCache,
-  SlidingWindowRateLimiter,
-  buildPinnedRequestTarget,
-  headersForRedirect,
-  resolvePublicAddress,
-} from "@/lib/watchlist-ssrf.server";
-import {
   MAX_BATCH_TARGETS,
   RequestBodyTooLargeError,
   getWatchlistClientKey,
   parseWatchlistRequestBody,
+  rateLimitMaxFromEnv,
   readBoundedRequestBody,
 } from "@/lib/watchlist-request";
+import {
+  REQUEST_TIMEOUT_MS,
+  readBoundedJson,
+  readBoundedText,
+  safeFetch,
+} from "@/lib/watchlist-fetch.server";
+import {
+  BoundedTtlCache,
+  SlidingWindowRateLimiter,
+} from "@/lib/watchlist-ssrf.server";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 500;
 export { MAX_BATCH_TARGETS };
 const CHECK_CONCURRENCY = 4;
-const MAX_BODY_BYTES = 512 * 1024;
-const MAX_JSON_BYTES = 512 * 1024;
-const REQUEST_TIMEOUT_MS = 6000;
 
 export const runtime = "nodejs";
 
@@ -57,7 +52,7 @@ export interface WatchlistCheckEntryResult {
 }
 
 const checkCache = new BoundedTtlCache<WatchlistCheckEntryResult>(MAX_CACHE_ENTRIES, CACHE_TTL_MS);
-const rateLimiter = new SlidingWindowRateLimiter(30, 60_000);
+const rateLimiter = new SlidingWindowRateLimiter(rateLimitMaxFromEnv(), 60_000);
 
 async function mapBounded<T, R>(
   items: readonly T[],
@@ -75,130 +70,6 @@ async function mapBounded<T, R>(
   });
   await Promise.all(workers);
   return results;
-}
-
-function requestPinnedUrl(
-  url: URL,
-  address: { address: string; family: 4 | 6 },
-  init: RequestInit,
-  timeoutMs: number,
-): Promise<Response> {
-  const target = buildPinnedRequestTarget(url.toString(), address, isPublicIpAddress);
-  const headers = Object.fromEntries(new Headers(init.headers).entries());
-  headers.host = target.hostHeader;
-
-  const options = {
-    hostname: target.hostname,
-    family: target.family,
-    port: target.port,
-    path: target.path,
-    method: init.method ?? "GET",
-    headers,
-    agent: false,
-    signal: AbortSignal.timeout(timeoutMs),
-    ...(target.servername ? { servername: target.servername } : {}),
-  };
-
-  return new Promise((resolve, reject) => {
-    const onResponse = (incoming: IncomingMessage) => {
-      const responseHeaders = new Headers();
-      for (const [name, value] of Object.entries(incoming.headers)) {
-        if (value === undefined) continue;
-        if (Array.isArray(value)) {
-          for (const entry of value) responseHeaders.append(name, entry);
-        } else {
-          responseHeaders.set(name, value);
-        }
-      }
-
-      const status = incoming.statusCode ?? 200;
-      const body = status === 204 || status === 205 || status === 304
-        ? null
-        : Readable.toWeb(incoming) as ReadableStream<Uint8Array>;
-      resolve(new Response(body, {
-        status,
-        statusText: incoming.statusMessage,
-        headers: responseHeaders,
-      }));
-    };
-
-    const request = url.protocol === "https:"
-      ? httpsRequest(options, onResponse)
-      : httpRequest(options, onResponse);
-    request.on("error", reject);
-    request.end();
-  });
-}
-
-async function safeFetch(url: string, init: RequestInit = {}): Promise<Response> {
-  let currentUrl = url;
-  let currentInit = init;
-  for (let hop = 0; hop < 3; hop += 1) {
-    if (!isSafePublicHttpUrl(currentUrl)) {
-      throw new Error("Blocked unsafe or private URL target.");
-    }
-    const parsedUrl = new URL(currentUrl);
-    const hopStartedAt = Date.now();
-    const address = await resolvePublicAddress(
-      parsedUrl.hostname,
-      isPublicIpAddress,
-      undefined,
-      REQUEST_TIMEOUT_MS,
-    );
-    const remainingTimeout = REQUEST_TIMEOUT_MS - (Date.now() - hopStartedAt);
-    if (remainingTimeout <= 0) throw new Error("URL check timed out.");
-    const response = await requestPinnedUrl(parsedUrl, address, currentInit, remainingTimeout);
-    if (response.status >= 300 && response.status < 400) {
-      const location = response.headers.get("location");
-      if (!location) return response;
-      const resolved = new URL(location, currentUrl).toString();
-      if (!isSafePublicHttpUrl(resolved)) {
-        await response.body?.cancel().catch(() => undefined);
-        throw new Error("Redirect target is not a public HTTP(S) host.");
-      }
-      if (parsedUrl.protocol === "https:" && new URL(resolved).protocol !== "https:") {
-        await response.body?.cancel().catch(() => undefined);
-        throw new Error("Blocked insecure HTTP downgrade redirect.");
-      }
-      await response.body?.cancel().catch(() => undefined);
-      currentInit = {
-        ...currentInit,
-        headers: headersForRedirect(currentUrl, resolved, currentInit.headers),
-      };
-      currentUrl = resolved;
-      continue;
-    }
-    return response;
-  }
-  throw new Error("Too many redirects while checking URL.");
-}
-
-async function readBoundedText(response: Response, maxBytes = MAX_BODY_BYTES): Promise<string> {
-  if (!response.body) return "";
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (value) {
-      total += value.byteLength;
-      if (total > maxBytes) {
-        chunks.push(value.subarray(0, value.byteLength - (total - maxBytes)));
-        await reader.cancel();
-        break;
-      }
-      chunks.push(value);
-    }
-  }
-
-  return new TextDecoder().decode(Buffer.concat(chunks));
-}
-
-async function readBoundedJson<T>(response: Response): Promise<T> {
-  const raw = await readBoundedText(response, MAX_JSON_BYTES);
-  return JSON.parse(raw) as T;
 }
 
 function githubHeaders(): Record<string, string> {

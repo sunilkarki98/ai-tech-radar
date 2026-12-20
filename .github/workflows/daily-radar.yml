@@ -8,47 +8,22 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
-      - "tests/collect.test.mjs"
-      - "tests/discover-tools.test.mjs"
-      - "tests/build-trends.test.mjs"
-      - ".github/workflows/daily-radar.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "scripts/**"
-      - "tests/collect.test.mjs"
-      - "tests/discover-tools.test.mjs"
-      - "tests/build-trends.test.mjs"
       - ".github/workflows/daily-radar.yml"
 
+# Read-only by default; the collect job elevates to contents: write below.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: daily-radar
   cancel-in-progress: false
 
 jobs:
-  verify-collectors:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Run collector unit tests
-        run: node --experimental-strip-types --test tests/collect.test.mjs tests/discover-tools.test.mjs tests/build-trends.test.mjs
-
   collect:
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -87,6 +62,9 @@ jobs:
       - name: Build historical trends
         run: node --experimental-strip-types scripts/build-trends.ts
 
+      - name: Prune expired report snapshots
+        run: node --experimental-strip-types scripts/prune-reports.ts
+
       - name: Save report and historical trend data
         run: |
           git config user.name "github-actions[bot]"
@@ -96,8 +74,16 @@ jobs:
             echo "No report changes to commit."
           else
             git commit -m "chore: daily AI tech radar report and trend history"
-            # Another workflow or manual commit may update main while collection runs.
-            # Rebase the generated report commit before pushing to avoid a stale-branch rejection.
-            git pull --rebase origin main
-            git push
+            # Another workflow or manual commit may update main while collection
+            # runs. Rebase the generated report commit onto the current tip
+            # before pushing so a stale-branch rejection cannot fail the run.
+            if ! git pull --rebase origin main; then
+              # Conflicting concurrent edits to generated files: keep this
+              # run's freshly generated copy and continue the rebase.
+              git checkout --theirs -- reports/ public/app-icons/ || true
+              git add -A reports/ public/app-icons/
+              GIT_EDITOR=true git rebase --continue
+            fi
+            # One retry covers a push that loses a final race with a new push.
+            git push || { git pull --rebase origin main && git push; }
           fi

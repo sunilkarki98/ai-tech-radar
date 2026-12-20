@@ -20,7 +20,7 @@ The Next.js app lives at the **repository root**. Its visitor pages have distinc
 - `/watchlist` — My Toolkit: saves tools, repositories, and models locally with status notes, collections, and update checks.
 - `/tools/[slug]` — source-linked project intelligence profiles.
 
-There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, and `/tools/discovered/[slug]` URLs redirect to `/explore`.
+There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, `/tools/discovered/[slug]`, `/workflows`, and `/workflows/:slug` URLs redirect to `/explore`, and `/explore?view=trending` redirects to `/trending`.
 
 Explore provides:
 - One source-linked catalog of apps, repositories, and research papers
@@ -37,23 +37,25 @@ Audience evidence is generated from fields returned by the collector. It is not 
 ```text
 .
 ├── app/                         # Next.js App Router: pages, layouts, API routes
-│   ├── api/radar/route.ts        # Public latest-report endpoint
+│   ├── api/radar/               # Public read-only report endpoints
+│   ├── api/watchlist/check/     # Live watchlist update checks (POST)
 │   ├── error.tsx                # Application error boundary
 │   ├── globals.css              # Global design system
-│   ├── layout.tsx                # Root document and metadata
-│   ├── loading.tsx               # Route loading state
-│   └── page.tsx                  # Public landing page (/)
-├── components/
-│   ├── dashboard/                # Dashboard composition and interactions
-│   ├── discoveries/              # Reusable discovery components
-│   └── layout/                   # Shared navigation and shell
-├── lib/                          # Server-side data access and utilities
-├── types/                        # Shared TypeScript data contracts
-├── scripts/                      # TypeScript collection and trends pipeline
-├── tests/                        # Collector and app unit tests
-├── reports/                      # Dated Markdown and JSON reports
-├── .github/workflows/            # Collector, tests, and Next.js checks
-├── package.json                  # Next.js application dependencies
+│   ├── layout.tsx               # Root document and metadata
+│   ├── loading.tsx              # Route loading state
+│   └── page.tsx                 # Public landing page (/)
+├── components/                  # UI grouped by feature (landing, explore, trending, ...)
+├── hooks/                       # Client-side React hooks
+├── lib/                         # Server-side data access and utilities
+├── types/                       # Shared TypeScript data contracts
+├── data/                        # Curated enrichment data (verified-enrichment)
+├── scripts/                     # TypeScript collection, trends, and pruning pipeline
+├── tests/                       # node:test unit tests (collector and app)
+├── reports/                     # Generated dated Markdown/JSON reports and snapshots
+├── public/app-icons/            # Generated cached favicons (self-pruning)
+├── docs/                        # Design/editorial planning notes
+├── .github/workflows/           # Checks workflow + daily collector workflow
+├── package.json                 # Next.js application dependencies
 └── README.md
 ```
 
@@ -84,6 +86,21 @@ pnpm build
 
 Optional report-source override: copy `.env.example` to `.env.local` and set `RADAR_REPORT_URL`. By default, the app reads `reports/latest.json` from this repository's public `main` branch through GitHub Raw. The server caches the report for five minutes.
 
+## Configuration
+
+All settings are optional; the defaults work for a standard deploy.
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Vercel / `.env.local` | Canonical origin for canonicals, sitemap, robots, RSS, badges, and the share image. Default `https://www.aitechradar.dev`. An invalid value logs a warning and falls back to the default. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Vercel | Optional GA4 measurement id (`G-…`). Unset disables GA4; Vercel Web Analytics is separate and enabled in the Vercel dashboard. |
+| `RADAR_REPORT_URL`, `RADAR_TRENDS_URL`, `TOOLS_REPORT_URL`, `NEWS_REPORT_URL` | `.env.local` | Override the report JSON endpoints (defaults: this repository's raw `reports/*.json`). |
+| `GITHUB_TOKEN` | GitHub Actions (automatic) or local env | Raises GitHub API rate limits for the collector and live watchlist checks. Without it the collector still runs at the lower anonymous rate limit and watchlist checks fall back to GitHub Atom feeds. |
+| `OPENROUTER_API_KEY` | GitHub Actions secret | Enables the daily OpenRouter usage-trends step. Without it the step reports `unconfigured` and the rest of the report still publishes. |
+| `WATCHLIST_TRUST_PROXY_HEADERS` | Self-hosted env | Set to `1` only behind a proxy you control to rate-limit watchlist checks by `X-Real-IP`/`X-Forwarded-For`. Vercel and Cloudflare headers are detected automatically. |
+| `WATCHLIST_RATE_LIMIT_MAX` | env | Watchlist checks allowed per client per minute. Default `30`, clamped to 1–600. |
+| `RADAR_REPORT_RETENTION_DAYS` | GitHub Actions env | Days of dated snapshots and report archives to keep. Default `90`; `0` keeps everything. |
+
 ## Discovery pipeline
 
 Public sources:
@@ -100,7 +117,7 @@ GitHub Actions runs the collector daily at **02:17 UTC (08:02 Nepal time)** and 
 - `reports/latest.md`
 - `reports/latest.json`
 
-The dated JSON snapshots preserve daily stars, forks, releases, and metadata so future trend comparisons can be based on observed changes rather than a one-day ranking.
+The dated JSON snapshots preserve daily stars, forks, releases, and metadata so future trend comparisons can be based on observed changes rather than a one-day ranking. To keep the repository fast to clone, the daily workflow prunes dated snapshots and report archives older than `RADAR_REPORT_RETENTION_DAYS` (default 90 days; `0` keeps everything) — `trends.json` retains the derived history. Run `pnpm prune:reports` to apply the same retention locally.
 
 The latest report contains unique discoveries from the configured source queries. A dedicated AI agent ecosystem lane distinguishes reusable agent skills (instructions and workflows), frameworks (orchestration and execution), tools/integrations (actions exposed to agents), MCP servers (protocol-based integrations), memory/retrieval, and evaluation/observability. These categories are separate because they solve different engineering problems. Agent discovery runs multiple focused GitHub searches per category, then validates the repository name and description against the category purpose; topic tags are discovery hints, not sufficient evidence on their own. Security-testing projects that only mention agent memory are excluded from the memory lane. Search results remain discovery leads and should be checked at the original repository. A separate Security & Ethical Hacking lane covers GitHub-hosted tools and research projects for authorized testing, defense and investigation, grouped by practical security workflow. Check each repository's license before adopting it; a missing license is not permission to reuse the code. Tools that perform active scans should only be used on systems you own or have explicit permission to assess. The web application reads the published JSON; the collector remains the source of truth. For leading GitHub repositories, the collector also extracts an opening overview from the repository README. This is maintainer-written source text, not an AI-generated product summary; the GitHub description remains available as a fallback.
 
@@ -111,6 +128,7 @@ pnpm test:unit
 pnpm collect:radar
 pnpm collect:tools
 pnpm collect:trends
+pnpm prune:reports
 ```
 
 ## Audience perspectives
@@ -188,8 +206,8 @@ After the repository is connected, Vercel can build the app when the collector c
 
 ## Reliability and limitations
 
-- Collector tests run independently from the Next.js checks.
-- The Next.js workflow runs TypeScript, ESLint, and a production build.
+- The **Checks** workflow runs TypeScript, ESLint, the full unit-test suite, and a production build on every relevant push and pull request.
+- The **daily collector** workflow re-runs the collector unit tests before publishing, prunes expired snapshots, and rebases onto `main` before pushing so a concurrent commit cannot lose the report.
 - Temporary source failures and malformed API responses are handled by the collector.
 - The feed is a discovery shortlist, not a complete index of technology.
 - Search APIs can change, rate-limit requests, or return incomplete results.

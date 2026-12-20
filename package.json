@@ -2,6 +2,8 @@
   "name": "ai-tech-radar",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "license": "MIT",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -14,7 +16,7 @@
     "collect:radar": "node --experimental-strip-types scripts/collect.ts",
     "collect:tools": "node --experimental-strip-types scripts/discover-tools.ts",
     "collect:trends": "node --experimental-strip-types scripts/build-trends.ts",
-    "test:personal": "node --experimental-strip-types --test tests/personal-radar-updates.test.mjs",
+    "prune:reports": "node --experimental-strip-types scripts/prune-reports.ts",
     "test:unit": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
