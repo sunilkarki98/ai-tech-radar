@@ -1,107 +1,42 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T07:53:14.041Z",
-  "as_of": "2026-12-19T07:53:14.624Z",
+  "generated_at": "2026-12-20T08:05:42.354Z",
+  "as_of": "2026-12-20T08:05:43.080Z",
   "errors": [],
   "apps": {
     "day": {
-      "start_date": "2026-12-18",
-      "end_date": "2026-12-18",
-      "as_of": "2026-12-19T07:53:14.537Z",
+      "start_date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "as_of": "2026-12-20T08:05:43.049Z",
       "rows": [
         {
-          "id": "4706207",
-          "name": "DeepSeek Harness",
-          "url": "https://github.com/deepseek-ai/deepseek-harness",
+          "id": "5638764",
+          "name": "Prime Intellect",
+          "url": "https://app.primeintellect.ai/",
           "rank": 1,
-          "total_tokens": "613582043316",
-          "total_requests": 3916912,
-          "website_url": "https://github.com/deepseek-ai/deepseek-harness",
-          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fgithub.com%2Fdeepseek-ai%2Fdeepseek-harness",
-          "categories": [
-            "cli-agent"
-          ],
-          "description": "DeepSeek Harness: Everything is a Plugin."
+          "total_tokens": "55378670038",
+          "total_requests": 451587,
+          "website_url": "https://app.primeintellect.ai/",
+          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fapp.primeintellect.ai%2F",
+          "description": "Compute, frameworks, and infrastructure for you to train, fine-tune and deploy your own agentic models."
         },
         {
-          "id": "2853275",
-          "name": "pi",
-          "url": "https://pi.dev/",
+          "id": "3660852",
+          "name": "Sekai Agent",
+          "url": "https://local.sekai_agent/",
           "rank": 2,
-          "total_tokens": "2077690710774",
-          "total_requests": 16643735,
-          "description": "There are many coding agents, but this one is yours.",
-          "website_url": "https://pi.dev/",
-          "app_url": "https://openrouter.ai/apps/pi",
-          "categories": [
-            "cli-agent"
-          ]
-        },
-        {
-          "id": "4137556",
-          "name": "Freebuff",
-          "url": "https://freebuff.com/",
-          "rank": 3,
-          "total_tokens": "66553564798",
-          "total_requests": 894545,
-          "description": "Powerful coding models, funded by ads",
-          "website_url": "https://freebuff.com/",
-          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Ffreebuff.com%2F",
-          "categories": [
-            "cli-agent"
-          ]
-        },
-        {
-          "id": "2237546",
-          "name": "Cursor",
-          "url": "https://cursor.com/",
-          "rank": 4,
-          "total_tokens": "53189419497",
-          "total_requests": 309398,
-          "website_url": "https://cursor.com/",
-          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fcursor.com%2F",
-          "categories": [
-            "programming-app",
-            "cli-agent"
-          ],
-          "description": "Built to make you extraordinarily productive, agents turn ideas into code. Accelerate development by handing off tasks to Cursor."
-        },
-        {
-          "id": "3067167",
-          "name": "Hermes Agent",
-          "url": "https://hermes-agent.nousresearch.com/",
-          "rank": 5,
-          "total_tokens": "2217089039852",
-          "total_requests": 19407498,
-          "description": "Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.",
-          "website_url": "https://hermes-agent.nousresearch.com/",
-          "app_url": "https://openrouter.ai/apps/hermes-agent",
-          "categories": [
-            "personal-agent",
-            "cli-agent"
-          ]
-        },
-        {
-          "id": "2938662",
-          "name": "Nous Research API",
-          "url": "https://api.nousresearch.com/",
-          "rank": 6,
-          "total_tokens": "102446576068",
-          "total_requests": 1242659,
-          "description": "Nous Research is an AI research team focused on advancing open-source AI.",
-          "website_url": "https://api.nousresearch.com/",
-          "app_url": "https://openrouter.ai/apps/nous-research-api",
-          "categories": [
-            "general-chat"
-          ]
+          "total_tokens": "46615630947",
+          "total_requests": 17485214,
+          "website_url": "https://local.sekai_agent/",
+          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Flocal.sekai_agent%2F"
         },
         {
           "id": "171054",
           "name": "HackerAI",
           "url": "https://hackerai.co/",
-          "rank": 7,
-          "total_tokens": "78020924008",
-          "total_requests": 613037,
+          "rank": 3,
+          "total_tokens": "78086503133",
+          "total_requests": 594719,
           "description": "A penetration testing agent that helps you find, validate, and report vulnerabilities with AI.",
           "website_url": "https://hackerai.co/",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fhackerai.co%2F",
@@ -112,17 +47,17 @@
       ]
     },
     "week": {
-      "start_date": "2026-12-12",
-      "end_date": "2026-12-18",
-      "as_of": "2026-12-19T07:53:14.343Z",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-19",
+      "as_of": "2026-12-20T08:05:42.997Z",
       "rows": [
         {
           "id": "2853275",
           "name": "pi",
           "url": "https://pi.dev/",
           "rank": 1,
-          "total_tokens": "12212770921949",
-          "total_requests": 112249063,
+          "total_tokens": "13040453606081",
+          "total_requests": 114384462,
           "description": "There are many coding agents, but this one is yours.",
           "website_url": "https://pi.dev/",
           "app_url": "https://openrouter.ai/apps/pi",
@@ -135,8 +70,8 @@
           "name": "Claude Code",
           "url": "https://claude.ai/code",
           "rank": 2,
-          "total_tokens": "18290211075744",
-          "total_requests": 139275085,
+          "total_tokens": "17270539640330",
+          "total_requests": 129167187,
           "description": "Claude Code is Anthropic's agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures, all from natural language prompts.",
           "website_url": "https://claude.ai/code",
           "app_url": "https://openrouter.ai/apps/claude-code",
@@ -149,8 +84,8 @@
           "name": "Strix",
           "url": "https://strix.ai/",
           "rank": 3,
-          "total_tokens": "4898836519468",
-          "total_requests": 45540402,
+          "total_tokens": "4972923694414",
+          "total_requests": 45893725,
           "description": "Open-source AI hackers that find and validate vulnerabilities in your code, APIs, and infrastructure, and open fix PRs.",
           "website_url": "https://strix.ai/",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fstrix.ai%2F",
@@ -165,8 +100,8 @@
           "name": "Hermes Agent",
           "url": "https://hermes-agent.nousresearch.com/",
           "rank": 4,
-          "total_tokens": "14088016133330",
-          "total_requests": 126335601,
+          "total_tokens": "14431365816804",
+          "total_requests": 128466343,
           "description": "Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.",
           "website_url": "https://hermes-agent.nousresearch.com/",
           "app_url": "https://openrouter.ai/apps/hermes-agent",
@@ -180,8 +115,8 @@
           "name": "Codex",
           "url": "https://openai.com/codex/",
           "rank": 5,
-          "total_tokens": "4601264638564",
-          "total_requests": 45001865,
+          "total_tokens": "4490650832355",
+          "total_requests": 45679342,
           "description": "A coding agent that helps you build and ship with AI",
           "website_url": "https://openai.com/codex/",
           "app_url": "https://openrouter.ai/apps/codex",
@@ -194,8 +129,8 @@
           "name": "goose",
           "url": "https://goose-docs.ai/",
           "rank": 6,
-          "total_tokens": "900232755298",
-          "total_requests": 26695413,
+          "total_tokens": "906694097143",
+          "total_requests": 26794953,
           "website_url": "https://goose-docs.ai/",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fgoose-docs.ai%2F",
           "categories": [
@@ -210,8 +145,8 @@
           "name": "DeepSeek Harness",
           "url": "https://github.com/deepseek-ai/deepseek-harness",
           "rank": 7,
-          "total_tokens": "3402989397835",
-          "total_requests": 19496383,
+          "total_tokens": "3415764750994",
+          "total_requests": 19695378,
           "website_url": "https://github.com/deepseek-ai/deepseek-harness",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fgithub.com%2Fdeepseek-ai%2Fdeepseek-harness",
           "categories": [
@@ -224,8 +159,8 @@
           "name": "omp",
           "url": "https://omp.sh/",
           "rank": 8,
-          "total_tokens": "3028791335021",
-          "total_requests": 29385740,
+          "total_tokens": "3039660189066",
+          "total_requests": 29141259,
           "website_url": "https://omp.sh/",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fomp.sh%2F",
           "categories": [
@@ -234,40 +169,45 @@
           "description": "omp is a coding agent for the terminal: subagents, plan mode, LSP, DAP, hindsight memory, hashline edits, and time-traveling rules — with a native Rust engine doing the heavy lifting. Built by Stencil Labs."
         },
         {
-          "id": "5610566",
-          "name": "Project Babel Pillar C Differential Forge",
-          "url": "https://github.com/gke0op/babel",
+          "id": "4580044",
+          "name": "HighLevel",
+          "url": "https://www.gohighlevel.com/",
           "rank": 9,
-          "total_tokens": "474535795360",
-          "total_requests": 31719283,
-          "website_url": "https://github.com/gke0op/babel",
-          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fgithub.com%2Fgke0op%2Fbabel"
+          "total_tokens": "959284504298",
+          "total_requests": 12443099,
+          "website_url": "https://www.gohighlevel.com/",
+          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fwww.gohighlevel.com%2F",
+          "description": "HighLevel is the all-in-one sales & marketing platform that agencies can white-label and resell to their clients!"
         },
         {
-          "id": "2434899",
-          "name": "Toloka MLHub Reasoning Test",
-          "url": "https://toloka.ai/",
+          "id": "2262242",
+          "name": "Kilo Code",
+          "url": "https://kilocode.ai/",
           "rank": 10,
-          "total_tokens": "443471135124",
-          "total_requests": 4410674,
-          "website_url": "https://toloka.ai/",
-          "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Ftoloka.ai%2F",
-          "description": "From agentic skills to coding and AI safety — we build data solutions integrating human expertise and technology to accelerate AI development."
+          "total_tokens": "7814525081618",
+          "total_requests": 78874925,
+          "description": "Kilo Code is an open-source AI coding agent that works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows.",
+          "website_url": "https://kilocode.ai/",
+          "app_url": "https://openrouter.ai/apps/kilo-code",
+          "categories": [
+            "cli-agent",
+            "ide-extension"
+          ]
         }
       ]
     },
     "month": {
-      "start_date": "2026-11-19",
-      "end_date": "2026-12-18",
-      "as_of": "2026-12-19T07:53:14.624Z",
+      "start_date": "2026-11-20",
+      "end_date": "2026-12-19",
+      "as_of": "2026-12-20T08:05:43.023Z",
       "rows": [
         {
           "id": "2627404",
           "name": "Claude Code",
           "url": "https://claude.ai/code",
           "rank": 1,
-          "total_tokens": "64539183937411",
-          "total_requests": 547103913,
+          "total_tokens": "64970944337166",
+          "total_requests": 548299983,
           "description": "Claude Code is Anthropic's agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures, all from natural language prompts.",
           "website_url": "https://claude.ai/code",
           "app_url": "https://openrouter.ai/apps/claude-code",
@@ -280,8 +220,8 @@
           "name": "pi",
           "url": "https://pi.dev/",
           "rank": 2,
-          "total_tokens": "36655186392100",
-          "total_requests": 391904479,
+          "total_tokens": "37687945556125",
+          "total_requests": 395959285,
           "description": "There are many coding agents, but this one is yours.",
           "website_url": "https://pi.dev/",
           "app_url": "https://openrouter.ai/apps/pi",
@@ -294,8 +234,8 @@
           "name": "Kilo Code",
           "url": "https://kilocode.ai/",
           "rank": 3,
-          "total_tokens": "32571760383030",
-          "total_requests": 312213800,
+          "total_tokens": "32430003541647",
+          "total_requests": 311848720,
           "description": "Kilo Code is an open-source AI coding agent that works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows.",
           "website_url": "https://kilocode.ai/",
           "app_url": "https://openrouter.ai/apps/kilo-code",
@@ -309,8 +249,8 @@
           "name": "Strix",
           "url": "https://strix.ai/",
           "rank": 4,
-          "total_tokens": "14263991406652",
-          "total_requests": 145842300,
+          "total_tokens": "13958777271882",
+          "total_requests": 142454632,
           "description": "Open-source AI hackers that find and validate vulnerabilities in your code, APIs, and infrastructure, and open fix PRs.",
           "website_url": "https://strix.ai/",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fstrix.ai%2F",
@@ -321,26 +261,12 @@
           ]
         },
         {
-          "id": "2668297",
-          "name": "Codex",
-          "url": "https://openai.com/codex/",
-          "rank": 5,
-          "total_tokens": "15207922263132",
-          "total_requests": 176472277,
-          "description": "A coding agent that helps you build and ship with AI",
-          "website_url": "https://openai.com/codex/",
-          "app_url": "https://openrouter.ai/apps/codex",
-          "categories": [
-            "cli-agent"
-          ]
-        },
-        {
           "id": "169295",
           "name": "Portkey AI",
           "url": "https://portkey.ai/",
-          "rank": 6,
-          "total_tokens": "7735696683001",
-          "total_requests": 585799368,
+          "rank": 5,
+          "total_tokens": "7596467846573",
+          "total_requests": 587608440,
           "description": "Control panel for AI apps",
           "website_url": "https://portkey.ai/",
           "app_url": "https://openrouter.ai/apps/portkey-ai",
@@ -349,12 +275,26 @@
           ]
         },
         {
+          "id": "2668297",
+          "name": "Codex",
+          "url": "https://openai.com/codex/",
+          "rank": 6,
+          "total_tokens": "15120151571364",
+          "total_requests": 176476296,
+          "description": "A coding agent that helps you build and ship with AI",
+          "website_url": "https://openai.com/codex/",
+          "app_url": "https://openrouter.ai/apps/codex",
+          "categories": [
+            "cli-agent"
+          ]
+        },
+        {
           "id": "4706207",
           "name": "DeepSeek Harness",
           "url": "https://github.com/deepseek-ai/deepseek-harness",
           "rank": 7,
-          "total_tokens": "11712667234161",
-          "total_requests": 75373554,
+          "total_tokens": "11786820272476",
+          "total_requests": 75826813,
           "website_url": "https://github.com/deepseek-ai/deepseek-harness",
           "app_url": "https://openrouter.ai/apps/url/https%3A%2F%2Fgithub.com%2Fdeepseek-ai%2Fdeepseek-harness",
           "categories": [
@@ -363,12 +303,26 @@
           "description": "DeepSeek Harness: Everything is a Plugin."
         },
         {
+          "id": "189563",
+          "name": "OpenHands",
+          "url": "https://docs.all-hands.dev/",
+          "rank": 8,
+          "total_tokens": "4965209804215",
+          "total_requests": 46537741,
+          "description": "AI coding agent that can run commands, browse the web, call APIs",
+          "website_url": "https://docs.all-hands.dev/",
+          "app_url": "https://openrouter.ai/apps/openhands",
+          "categories": [
+            "cli-agent"
+          ]
+        },
+        {
           "id": "3067167",
           "name": "Hermes Agent",
           "url": "https://hermes-agent.nousresearch.com/",
-          "rank": 8,
-          "total_tokens": "55751902623898",
-          "total_requests": 504763414,
+          "rank": 9,
+          "total_tokens": "55482198802035",
+          "total_requests": 503127167,
           "description": "Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.",
           "website_url": "https://hermes-agent.nousresearch.com/",
           "app_url": "https://openrouter.ai/apps/hermes-agent",
@@ -378,26 +332,12 @@
           ]
         },
         {
-          "id": "189563",
-          "name": "OpenHands",
-          "url": "https://docs.all-hands.dev/",
-          "rank": 9,
-          "total_tokens": "4971532751026",
-          "total_requests": 46953651,
-          "description": "AI coding agent that can run commands, browse the web, call APIs",
-          "website_url": "https://docs.all-hands.dev/",
-          "app_url": "https://openrouter.ai/apps/openhands",
-          "categories": [
-            "cli-agent"
-          ]
-        },
-        {
           "id": "2699842",
           "name": "ISEKAI ZERO",
           "url": "https://www.isekai.world/",
           "rank": 10,
-          "total_tokens": "3760456755016",
-          "total_requests": 47757986,
+          "total_tokens": "3773790906022",
+          "total_requests": 47900015,
           "description": "AI adventures. Travel with your favorite characters",
           "website_url": "https://www.isekai.world/",
           "app_url": "https://openrouter.ai/apps/isekai-zero",
@@ -410,21 +350,37 @@
   },
   "models": {
     "day": {
-      "start_date": "2026-12-18",
-      "end_date": "2026-12-18",
-      "comparison_start_date": "2026-12-17",
-      "comparison_end_date": "2026-12-17",
-      "as_of": "2026-12-19T07:53:14.461Z",
+      "start_date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "comparison_start_date": "2026-12-18",
+      "comparison_end_date": "2026-12-18",
+      "as_of": "2026-12-20T08:05:42.674Z",
       "rows": [
+        {
+          "id": "minimax/minimax-m4-20261203",
+          "name": "minimax/minimax-m4-20261203",
+          "url": "https://openrouter.ai/minimax/minimax-m4-20261203",
+          "rank": 1,
+          "total_tokens": "404023053509",
+          "previous_total_tokens": "239346173594",
+          "delta_tokens": "164676879915",
+          "growth_percent": 68.8,
+          "description": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
+          "context_length": 1048576,
+          "pricing": {
+            "prompt_per_million": 0.8,
+            "completion_per_million": 3.1
+          }
+        },
         {
           "id": "typesafe/jev-1.14-20261014",
           "name": "typesafe/jev-1.14-20261014",
           "url": "https://openrouter.ai/typesafe/jev-1.14-20261014",
-          "rank": 1,
-          "total_tokens": "546025589967",
-          "previous_total_tokens": "377196670004",
-          "delta_tokens": "168828919963",
-          "growth_percent": 44.75,
+          "rank": 2,
+          "total_tokens": "587414761175",
+          "previous_total_tokens": "546025589967",
+          "delta_tokens": "41389171208",
+          "growth_percent": 7.58,
           "description": "Jev 1.14 is the latest version of Jev, TypeSafe's structured decision model and the first of its System One models. System One models make fast, structured decisions for software, returning...",
           "context_length": 262144,
           "pricing": {
@@ -433,47 +389,15 @@
           }
         },
         {
-          "id": "openai/gpt-5.6-luna-20260709",
-          "name": "openai/gpt-5.6-luna-20260709",
-          "url": "https://openrouter.ai/openai/gpt-5.6-luna-20260709",
-          "rank": 2,
-          "total_tokens": "160781706162",
-          "previous_total_tokens": "131393846099",
-          "delta_tokens": "29387860063",
-          "growth_percent": 22.36,
-          "description": "GPT-5.6 Luna is a fast, cost-efficient model in OpenAI's GPT-5.6 series. It is suited for high-volume, latency-sensitive tasks such as chat, classification, and lightweight agentic workflows, providing capable reasoning for...",
-          "context_length": 1050000,
-          "pricing": {
-            "prompt_per_million": 0.2,
-            "completion_per_million": 1.2
-          }
-        },
-        {
-          "id": "minimax/minimax-m3.1-flash-20261019",
-          "name": "minimax/minimax-m3.1-flash-20261019",
-          "url": "https://openrouter.ai/minimax/minimax-m3.1-flash-20261019",
+          "id": "nvidia/nemotron-3.5-super-vl-20261015:free",
+          "name": "nvidia/nemotron-3.5-super-vl-20261015:free",
+          "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl-20261015%3Afree",
           "rank": 3,
-          "total_tokens": "574082052301",
-          "previous_total_tokens": "494039957379",
-          "delta_tokens": "80042094922",
-          "growth_percent": 16.2,
-          "description": "MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity. It is built for complex,...",
-          "context_length": 1048576,
-          "pricing": {
-            "prompt_per_million": 0.15,
-            "completion_per_million": 0.6
-          }
-        },
-        {
-          "id": "scaledown/toolcall-20261201:free",
-          "name": "scaledown/toolcall-20261201:free",
-          "url": "https://openrouter.ai/scaledown/toolcall-20261201%3Afree",
-          "rank": 4,
-          "total_tokens": "101757280853",
-          "previous_total_tokens": "87669088221",
-          "delta_tokens": "14088192632",
-          "growth_percent": 16.06,
-          "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+          "total_tokens": "609975482054",
+          "previous_total_tokens": "567253796985",
+          "delta_tokens": "42721685069",
+          "growth_percent": 7.53,
+          "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
           "context_length": 1000000,
           "pricing": {
             "prompt_per_million": 0,
@@ -481,99 +405,19 @@
           }
         },
         {
-          "id": "google/gemini-3-flash-preview-20251217",
-          "name": "google/gemini-3-flash-preview-20251217",
-          "url": "https://openrouter.ai/google/gemini-3-flash-preview-20251217",
-          "rank": 5,
-          "total_tokens": "104755089649",
-          "previous_total_tokens": "92145007751",
-          "delta_tokens": "12610081898",
-          "growth_percent": 13.68,
-          "description": "Gemini 3 Flash Preview is a high speed, high value thinking model designed for agentic workflows, multi turn chat, and coding assistance. It delivers near Pro level reasoning and tool...",
-          "context_length": 1048576,
+          "id": "anthropic/claude-fable-5.2-20261109",
+          "name": "anthropic/claude-fable-5.2-20261109",
+          "url": "https://openrouter.ai/anthropic/claude-fable-5.2-20261109",
+          "rank": 4,
+          "total_tokens": "185181000865",
+          "previous_total_tokens": "174802604818",
+          "delta_tokens": "10378396047",
+          "growth_percent": 5.93,
+          "description": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
+          "context_length": 1000000,
           "pricing": {
-            "prompt_per_million": 0.5,
-            "completion_per_million": 3
-          }
-        },
-        {
-          "id": "typesafe/jev-1.16-20261216",
-          "name": "typesafe/jev-1.16-20261216",
-          "url": "https://openrouter.ai/typesafe/jev-1.16-20261216",
-          "rank": 6,
-          "total_tokens": "170594629297",
-          "previous_total_tokens": "150394213673",
-          "delta_tokens": "20200415624",
-          "growth_percent": 13.43,
-          "description": "Jev 1.16 is a System One decision model from TypeSafe. It answers multiple questions about the same input in parallel, returning probabilities, choices, scores, or bounding boxes. Applications can use...",
-          "context_length": 262144,
-          "pricing": {
-            "prompt_per_million": 0.021,
-            "completion_per_million": 0
-          }
-        },
-        {
-          "id": "tencent/hy4-flash-20261116",
-          "name": "tencent/hy4-flash-20261116",
-          "url": "https://openrouter.ai/tencent/hy4-flash-20261116",
-          "rank": 7,
-          "total_tokens": "1001501436600",
-          "previous_total_tokens": "918716313143",
-          "delta_tokens": "82785123457",
-          "growth_percent": 9.01,
-          "description": "Hy4 flash is a cost-efficient variant of Hy4 from Tencent, served with roughly a quarter of the flagship's parameter count for lower latency and cost. It targets code assistance, agent...",
-          "context_length": 1048576,
-          "pricing": {
-            "prompt_per_million": 0.07,
-            "completion_per_million": 0.281
-          }
-        },
-        {
-          "id": "meta/muse-ember-1.1-20261208",
-          "name": "meta/muse-ember-1.1-20261208",
-          "url": "https://openrouter.ai/meta/muse-ember-1.1-20261208",
-          "rank": 8,
-          "total_tokens": "832296124707",
-          "previous_total_tokens": "780032125092",
-          "delta_tokens": "52263999615",
-          "growth_percent": 6.7,
-          "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to Muse Ember. It is suited for high-volume coding and agent work, such as coding subtasks, document...",
-          "context_length": 1048576,
-          "pricing": {
-            "prompt_per_million": 0.07,
-            "completion_per_million": 0.35
-          }
-        },
-        {
-          "id": "openai/gpt-6.2-sol-20261117",
-          "name": "openai/gpt-6.2-sol-20261117",
-          "url": "https://openrouter.ai/openai/gpt-6.2-sol-20261117",
-          "rank": 9,
-          "total_tokens": "441973520481",
-          "previous_total_tokens": "418243114781",
-          "delta_tokens": "23730405700",
-          "growth_percent": 5.67,
-          "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
-          "context_length": 1050000,
-          "pricing": {
-            "prompt_per_million": 2,
-            "completion_per_million": 10
-          }
-        },
-        {
-          "id": "upstage/solar-mini-4-5-20261125",
-          "name": "upstage/solar-mini-4-5-20261125",
-          "url": "https://openrouter.ai/upstage/solar-mini-4-5-20261125",
-          "rank": 10,
-          "total_tokens": "708196731372",
-          "previous_total_tokens": "673308907384",
-          "delta_tokens": "34887823988",
-          "growth_percent": 5.18,
-          "description": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step...",
-          "context_length": 524288,
-          "pricing": {
-            "prompt_per_million": 0.03,
-            "completion_per_million": 0.12
+            "prompt_per_million": 8,
+            "completion_per_million": 40
           }
         }
       ]
@@ -583,7 +427,7 @@
       "end_date": "2026-12-13",
       "comparison_start_date": "2026-11-30",
       "comparison_end_date": "2026-12-06",
-      "as_of": "2026-12-19T07:53:14.351Z",
+      "as_of": "2026-12-20T08:05:42.922Z",
       "rows": [
         {
           "id": "upstage/solar-mini-4-5-20261125",
@@ -752,7 +596,7 @@
       "end_date": "2026-11-30",
       "comparison_start_date": "2026-10-01",
       "comparison_end_date": "2026-10-31",
-      "as_of": "2026-12-19T07:53:14.584Z",
+      "as_of": "2026-12-20T08:05:43.080Z",
       "rows": [
         {
           "id": "moonshotai/kimi-k3.1-pro-20261023",
@@ -782,8 +626,8 @@
           "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name. V4.1 Flash is a sparse mixture-of-experts model...",
           "context_length": 1048576,
           "pricing": {
-            "prompt_per_million": 0.1,
-            "completion_per_million": 0.4
+            "prompt_per_million": 0.098,
+            "completion_per_million": 0.294
           }
         },
         {
@@ -917,7 +761,7 @@
       ]
     }
   },
-  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-19T07:53:14.624Z.",
-  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-19T07:53:14.624Z.",
+  "app_attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-20T08:05:43.080Z.",
+  "model_attribution": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-20T08:05:43.080Z.",
   "status": "available"
 }
