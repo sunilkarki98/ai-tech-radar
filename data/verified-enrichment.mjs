@@ -51,7 +51,7 @@ export const VERIFIED_ENRICHMENT_ENTRIES = [
     whoShouldNotUse: ["High-volume batch teams needing guaranteed SLAs without self-hosting"],
     hardwareNotes: "Hosted in browser on Hugging Face ZeroGPU/shared queue.",
     limitations: ["Public Space queue limits throughput; check model card for commercial weights license."],
-    taskOverrides: ["image-design", "marketing-content"],
+    taskOverrides: ["image-design", "ui-design", "marketing-content"],
   },
   {
     canonicalKey: "https://huggingface.co/spaces/3d-arena/3d-arena",
@@ -138,7 +138,7 @@ export const VERIFIED_ENRICHMENT_ENTRIES = [
     whoShouldUse: ["Designers and builders shipping landing pages or web UIs with coding agents"],
     whoShouldNotUse: ["Users looking for a standalone visual design SaaS without a coding agent"],
     limitations: ["Skill instruction pack for compatible coding agents; requires an agent/model to execute."],
-    taskOverrides: ["image-design", "app-dev"],
+    taskOverrides: ["ui-design", "app-dev"],
   },
   {
     canonicalKey: "https://github.com/f/prompts.chat",
