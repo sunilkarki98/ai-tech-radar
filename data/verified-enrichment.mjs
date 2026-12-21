@@ -186,7 +186,7 @@ export const VERIFIED_ENRICHMENT_ENTRIES = [
     whoShouldUse: ["Designers and frontend builders bridging visual tweaks and AI code generation"],
     whoShouldNotUse: ["Backend-only or non-web workflows"],
     limitations: ["Check current account/cloud limits directly on the official site."],
-    taskOverrides: ["image-design", "app-dev"],
+    taskOverrides: ["ui-design", "app-dev"],
   },
 ];
 
