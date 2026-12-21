@@ -364,3 +364,122 @@
     margin-inline: -12px;
   }
 }
+
+
+.taskDiscovery {
+  display: grid;
+  gap: 11px;
+  padding-top: 2px;
+}
+
+.taskDiscoveryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.taskDiscoveryHeader h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.taskDiscoveryHeader p {
+  margin: 3px 0 0;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.taskDiscoveryAll {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  color: var(--signal-dark);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.taskDiscoveryAll:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.taskShortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.taskShortcut {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.taskShortcut svg {
+  color: var(--ink-muted);
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.taskShortcut:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--signal-dark);
+}
+
+.taskShortcut:hover svg {
+  color: var(--signal-dark);
+  transform: translate(1px, -1px);
+}
+
+.taskShortcut:focus-visible,
+.taskDiscoveryAll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .taskDiscoveryHeader {
+    align-items: flex-start;
+  }
+
+  .taskDiscoveryHeader p {
+    max-width: 34ch;
+  }
+
+  .taskShortcuts {
+    gap: 7px;
+  }
+
+  .taskShortcut {
+    min-height: 35px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
