@@ -58,10 +58,19 @@ test("classifyEntityTasks avoids substring and modality false positives", () => 
 
   const designTool = classifyEntityTasks({
     title: "Figma wireframe studio",
-    description: "Figma wireframe and UI component builder with image editing.",
+    description: "A UI component builder for wireframes and interface prototyping.",
     category: "Design & UI/UX",
   });
-  assert.ok(designTool.tasks.includes("image-design"));
+  assert.ok(designTool.tasks.includes("ui-design"));
+  assert.equal(designTool.tasks.includes("image-design"), false);
+
+  const graphicDesignTool = classifyEntityTasks({
+    title: "Vector Studio",
+    description: "Create logos, brand identities, posters, and vector graphics.",
+    category: "Graphic design",
+  });
+  assert.ok(graphicDesignTool.tasks.includes("ui-design"));
+  assert.equal(graphicDesignTool.tasks.includes("image-design"), false);
 
   const imageModel = classifyEntityTasks({
     title: "Qwen-Image",
@@ -69,4 +78,5 @@ test("classifyEntityTasks avoids substring and modality false positives", () => 
     category: "text to image",
   });
   assert.ok(imageModel.tasks.includes("image-design"));
+  assert.equal(imageModel.tasks.includes("ui-design"), false);
 });
