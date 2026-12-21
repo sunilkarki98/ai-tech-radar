@@ -11,6 +11,7 @@ import { GithubIcon } from "@/components/ui/github-icon";
 import { HomeMoversList, type HomeSpotlight } from "@/components/landing/home-movers-list";
 import { BurningFlameIcon } from "@/components/ui/burning-flame-icon";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
+import { TASK_DEFINITIONS } from "@/lib/taxonomy";
 import type { NewsArticle } from "@/types/radar";
 import styles from "./home-briefing.module.css";
 
@@ -71,6 +72,31 @@ export function LandingPage({
               Search <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </form>
+
+          <section className={styles.taskDiscovery} aria-labelledby="task-discovery-heading">
+            <div className={styles.taskDiscoveryHeader}>
+              <div>
+                <h2 id="task-discovery-heading">What are you working on?</h2>
+                <p>Choose a task to find relevant apps, models and open-source projects.</p>
+              </div>
+              <Link href="/explore" className={styles.taskDiscoveryAll}>
+                Browse all <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <nav className={styles.taskShortcuts} aria-label="Explore by task">
+              {TASK_DEFINITIONS.map((task) => (
+                <Link
+                  key={task.id}
+                  href={`/explore?task=${task.id}`}
+                  className={styles.taskShortcut}
+                  title={task.description}
+                >
+                  <span>{task.shortLabel}</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+          </section>
         </div>
 
         <div className={styles.columns}>
