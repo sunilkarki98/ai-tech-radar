@@ -3,6 +3,7 @@ import type { DiscoveredTool, RadarItem } from "@/types/radar";
 export type TaskCategoryId =
   | "video-production"
   | "image-design"
+  | "ui-design"
   | "audio-voice"
   | "agents-mcp"
   | "local-ai"
