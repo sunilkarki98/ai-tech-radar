@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>Winter Post</title>
+
+<!-- The winged Christmas parcel, redrawn for the browser tab: 4 units are one pixel at 16 px.
+     The snowflake seal shows only where it is large enough to read. -->
+<style>#seal { display: none } @media (min-width: 64px) { #seal { display: inline } }</style>
+
+<rect width="64" height="64" rx="14" fill="#164d60"/>
+<g id="wing">
+ <path fill="#fff0d6" d="M22 25C14 25 7 21 3 14 1 21 2 27 6 31 5 36 8 40 12 41 13 45 17 47 22 47Z"/>
+ <path fill="none" stroke="#c98f6a" stroke-width="1.3" stroke-linecap="round" d="M6 31C10 34 15 35 20 35M12 41C15 42 17 42 20 42"/>
+</g>
+<use href="#wing" transform="matrix(-1 0 0 1 64 0)"/>
+
+<rect x="20" y="26" width="24" height="30" rx="4" fill="#c92838"/>
+<path fill="#7f0f20" d="M20 32h24v4H20z"/>
+<rect x="16" y="20" width="32" height="12" rx="3.5" fill="#c92838"/>
+<path fill="#e9b64b" d="M28 20h8v36h-8z"/>
+<path fill="#e9b64b" d="M32 22C28 6 15 5 16 13.5 17 20 24 22 32 22ZM32 22C36 6 49 5 48 13.5 47 20 40 22 32 22Z"/>
+<rect x="28" y="17" width="8" height="7" rx="2.5" fill="#e9b64b" stroke="#b98427"/>
+
+<g id="seal">
+ <circle cx="32" cy="43.5" r="8.5" fill="#961020" stroke="#e9b64b" stroke-width="2"/>
+ <g id="flake" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M32 37.5v12M30 38.5l2 2 2-2M30 48.5l2-2 2 2"/></g>
+ <use href="#flake" transform="rotate(60 32 43.5)"/><use href="#flake" transform="rotate(-60 32 43.5)"/>
+</g>
+</svg>
