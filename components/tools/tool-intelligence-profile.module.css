@@ -284,6 +284,33 @@
   font-size: var(--text-meta);
 }
 
+.badgeEmbed {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.badgeSnippet {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badgeSnippet code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle, var(--surface));
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  white-space: nowrap;
+}
+
 @media (max-width: 820px) {
   .intelGrid {
     grid-template-columns: 1fr;

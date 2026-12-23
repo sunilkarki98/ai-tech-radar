@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ExplorePageView } from "@/components/explore/explore-page";
 import { WorkspaceLoading } from "@/components/ui/workspace-loading";
 import { getRadarReport, slimRadarReportForClient } from "@/lib/radar";
+import { buildShareMetadata } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
 import type { RouteSearchParams } from "@/lib/route-search-params";
 
@@ -13,13 +14,12 @@ export const metadata: Metadata = {
   description:
     "Search source-checked AI apps, open-source repositories, and Hugging Face & OpenRouter models — ranked by relevance or all-time popularity.",
   alternates: { canonical: "/explore" },
-  openGraph: {
+  ...buildShareMetadata({
     title: "Search the Radar — AI Apps, Repos & Models — AI Tech Radar",
     description:
       "Search source-checked AI apps, open-source repositories, and Hugging Face & OpenRouter models — ranked by relevance or all-time popularity.",
     url: "/explore",
-    type: "website",
-  },
+  }),
 };
 
 type ExplorePageProps = {

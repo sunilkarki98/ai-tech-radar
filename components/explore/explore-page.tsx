@@ -14,6 +14,7 @@ import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { HuggingFaceIcon, isHuggingFaceUrl } from "@/components/ui/hugging-face-icon";
 import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
+import { ShareButton } from "@/components/ui/share-actions";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import {
@@ -559,6 +560,10 @@ export function ExplorePageView({
             <span className={unavailableSources.length > 0 ? styles.feedWarning : undefined} title={unavailableSources.length > 0 ? unavailableSources.join(", ") : undefined}>
               {sourceStatus}
             </span>
+            <ShareButton
+              title="Search the Radar — AI Apps, Repos & Models — AI Tech Radar"
+              text="Search source-checked AI apps, open-source repositories, and models on AI Tech Radar."
+            />
           </div>
         </header>
 

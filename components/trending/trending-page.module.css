@@ -54,6 +54,12 @@
   line-height: var(--leading-subline);
 }
 
+.headerMeta {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
 .updated {
   color: var(--ink-muted);
   font-family: var(--font-sans);
@@ -324,6 +330,10 @@
   .header {
     align-items: start;
     flex-direction: column;
+  }
+
+  .headerMeta {
+    justify-items: start;
   }
 
   .updated {

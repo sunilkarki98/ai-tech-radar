@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NewsPageView } from "@/components/news/news-page";
 import { getNewsReport, mergeNewsAndPapers } from "@/lib/news";
 import { getRadarReport } from "@/lib/radar";
+import { buildShareMetadata } from "@/lib/sharing";
 
 export const revalidate = 900;
 
@@ -12,13 +13,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/news",
   },
-  openGraph: {
+  ...buildShareMetadata({
     title: "AI Research, Papers, Engineering & Tech News — AI Tech Radar",
     description:
       "The Briefing: AI lab announcements, daily research papers, engineering write-ups, tech reporting, and developer discussions, linked to their original sources.",
     url: "/news",
-    type: "website",
-  },
+  }),
 };
 
 export default async function NewsPage() {

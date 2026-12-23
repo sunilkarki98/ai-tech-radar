@@ -17,12 +17,15 @@ import { CatalogRow, catalogRowStyles, type CatalogRowTile } from "@/components/
 import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
+import { CopyTextButton, ShareButton } from "@/components/ui/share-actions";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { catalogEntityToSavedModel, formatCompactTokens, type CatalogEntity } from "@/lib/entities";
 import { formatCompactCount, formatDisplayDate } from "@/lib/format";
 import { formatContextWindow, formatModelPricingDetail, hasModelPricing, isFreeModelPricing } from "@/lib/model-pricing";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
+import { buildBadgeEmbed } from "@/lib/sharing";
+import { siteUrl } from "@/lib/site-url";
 import { TASK_DEFINITIONS } from "@/lib/taxonomy";
 import styles from "./tool-intelligence-profile.module.css";
 
@@ -38,9 +41,12 @@ function formatHostingModes(modes: CatalogEntity["hostingModes"]): string {
 export function ToolIntelligenceProfile({
   entity,
   alternatives,
+  badgeSlug = null,
 }: {
   entity: CatalogEntity;
   alternatives: CatalogEntity[];
+  /** Set only when the badge endpoint resolves this profile's slug. */
+  badgeSlug?: string | null;
 }) {
   const {
     profile,
@@ -170,6 +176,8 @@ export function ToolIntelligenceProfile({
   const homepageRaw = entity.radarItem?.homepage?.trim() ?? "";
   const homepageHref = /^https?:\/\//i.test(homepageRaw) ? homepageRaw : null;
   const normalizeForCompare = (value?: string | null) => (value ?? "").trim().toLowerCase().replace(/\/+$/, "");
+  const badgeEmbed = badgeSlug ? buildBadgeEmbed({ siteUrl, slug: badgeSlug }) : null;
+
   const showHomepage = Boolean(
     homepageHref &&
       normalizeForCompare(homepageHref) !== normalizeForCompare(entity.sourceHref) &&
@@ -254,6 +262,11 @@ export function ToolIntelligenceProfile({
                   Homepage <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
+              <ShareButton
+                title={`${entity.title} — AI Tech Radar`}
+                text={entity.description}
+                url={`/tools/${entity.slug}`}
+              />
               <WatchlistBookmarkButton
                 itemName={entity.title}
                 visibleLabel={isSaved ? "Saved in Toolkit" : "Save to Toolkit"}
@@ -463,6 +476,32 @@ export function ToolIntelligenceProfile({
             </dl>
           </section>
         </div>
+
+        {badgeSlug && badgeEmbed && (
+          <section className={styles.sectionBlock} aria-label="Featured on AI Tech Radar badge">
+            <div className={styles.sectionHeader}>
+              <h2>Featured on AI Tech Radar</h2>
+              <p>Maintaining this project? Add the live badge to your README.</p>
+            </div>
+            <div className={styles.badgeEmbed}>
+              {/* Plain img: the badge is a dynamic SVG from our own API route. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/api/badge/${encodeURIComponent(badgeSlug)}`}
+                alt={`AI Tech Radar badge for ${entity.title}`}
+                height={20}
+              />
+              <div className={styles.badgeSnippet}>
+                <code>{badgeEmbed.markdown}</code>
+                <CopyTextButton text={badgeEmbed.markdown} label="Copy Markdown" ariaLabel="Copy Markdown badge snippet" />
+              </div>
+              <div className={styles.badgeSnippet}>
+                <code>{badgeEmbed.html}</code>
+                <CopyTextButton text={badgeEmbed.html} label="Copy HTML" ariaLabel="Copy HTML badge snippet" />
+              </div>
+            </div>
+          </section>
+        )}
 
         {alternatives.length > 0 && (
           <section className={styles.sectionBlock} aria-label="Free and similar alternatives">
