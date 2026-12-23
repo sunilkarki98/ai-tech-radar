@@ -23,6 +23,8 @@ export const ANALYTICS_EVENTS = [
   "since_last_visit_view",
   "since_last_visit_click",
   "toolkit_change_click",
+  "task_view",
+  "task_pick_click",
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
