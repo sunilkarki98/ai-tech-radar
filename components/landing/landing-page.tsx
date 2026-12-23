@@ -8,6 +8,8 @@ import {
 import { SiteHeader } from "@/components/layout/site-header";
 import { GithubIcon } from "@/components/ui/github-icon";
 import { HomeMoversList, type HomeSpotlight } from "@/components/landing/home-movers-list";
+import { SinceLastVisitLine } from "@/components/landing/since-last-visit-line";
+
 import { BurningFlameIcon } from "@/components/ui/burning-flame-icon";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import type { NewsArticle } from "@/types/radar";
@@ -26,10 +28,12 @@ export function LandingPage({
   stats,
   spotlights,
   headlines,
+  sinceCandidates = [],
 }: {
   stats: HomeStats;
   spotlights: HomeSpotlight[];
   headlines: NewsArticle[];
+  sinceCandidates?: Array<{ slug: string; firstObserved: string }>;
 }) {
   const updatedLabel = formatDisplayDate(stats.updatedDate);
 
@@ -71,6 +75,7 @@ export function LandingPage({
               Search <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </form>
+          <SinceLastVisitLine candidates={sinceCandidates} />
         </div>
 
         <div className={styles.columns}>

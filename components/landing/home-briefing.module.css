@@ -364,3 +364,31 @@
     margin-inline: -12px;
   }
 }
+
+.sinceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.sinceLineButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sinceLineButton:hover {
+  background: var(--accent);
+  color: #ffffff;
+}

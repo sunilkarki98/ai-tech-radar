@@ -7,6 +7,7 @@ import { getProjectSlug } from "@/lib/project-slug";
 import { getRadarReport } from "@/lib/radar";
 import { getLandingRadarData } from "@/lib/radar-slim";
 import { getToolsReport } from "@/lib/tool-discovery";
+import { buildSinceCandidates } from "@/lib/since-candidates";
 
 export const revalidate = 300;
 
@@ -24,6 +25,13 @@ export default async function HomePage() {
     openRouterTrends: radarReport?.trends?.openrouter_trends,
   });
 
+  const { newCandidates } = buildSinceCandidates(catalogEntities, radarReport?.trends);
+  // Homepage only needs the count: ship slug + date, not full candidates.
+  const sinceCandidates = newCandidates.map((candidate) => ({
+    slug: candidate.slug,
+    firstObserved: candidate.firstObserved,
+  }));
+
   const entityByUrl = new Map(
     catalogEntities.map((entity) => [normalizeWatchlistUrl(entity.sourceHref), entity]),
   );
@@ -34,6 +42,7 @@ export default async function HomePage() {
         stats={{ updatedDate: null, totalApps: 0, totalRepos: 0, totalModels: 0 }}
         spotlights={[]}
         headlines={[]}
+        sinceCandidates={sinceCandidates}
       />
     );
   }
@@ -208,6 +217,7 @@ export default async function HomePage() {
       }}
       spotlights={spotlights}
       headlines={headlines}
+      sinceCandidates={sinceCandidates}
     />
   );
 }
