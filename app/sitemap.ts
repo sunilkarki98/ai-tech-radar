@@ -6,6 +6,7 @@ import { latestValidDate } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { siteUrl } from "@/lib/site-url";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
+import { TASK_GUIDES } from "@/lib/task-recommender";
 
 export const revalidate = 3600;
 
@@ -34,6 +35,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/trending`, lastModified: catalogModified, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/news`, lastModified: radarModified ?? catalogModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/methodology`, changeFrequency: "monthly", priority: 0.6 },
+    ...TASK_GUIDES.map((guide) => ({
+      url: `${siteUrl}/tasks/${guide.id}`,
+      lastModified: catalogModified,
+      changeFrequency: "daily" as const,
+      priority: 0.85,
+    })),
     ...(getEligibleToolSources(toolsReport?.items ?? []).length > 0
       ? [{ url: `${siteUrl}/sources`, lastModified: toolsModified, changeFrequency: "weekly" as const, priority: 0.55 }]
       : []),

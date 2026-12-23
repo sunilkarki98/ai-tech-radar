@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { GithubIcon } from "@/components/ui/github-icon";
 import { HomeMoversList, type HomeSpotlight } from "@/components/landing/home-movers-list";
 import { SinceLastVisitLine } from "@/components/landing/since-last-visit-line";
+import { TASK_GUIDES } from "@/lib/task-recommender";
 
 import { BurningFlameIcon } from "@/components/ui/burning-flame-icon";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
@@ -76,6 +77,14 @@ export function LandingPage({
             </button>
           </form>
           <SinceLastVisitLine candidates={sinceCandidates} />
+          <nav className={styles.taskNav} aria-label="Recommend tools by task">
+            <span className={styles.taskNavLabel}>What do you want to do?</span>
+            {TASK_GUIDES.map((guide) => (
+              <Link key={guide.id} href={`/tasks/${guide.id}`} className={styles.taskButton}>
+                {guide.emoji} {guide.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         <div className={styles.columns}>

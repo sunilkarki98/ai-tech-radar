@@ -392,3 +392,8 @@
   background: var(--accent);
   color: #ffffff;
 }
+
+.taskNav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.taskNavLabel { font-weight: 700; margin-right: 2px; }
+.taskButton { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+.taskButton:hover { border-color: var(--accent); color: var(--accent); }
