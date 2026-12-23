@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolIntelligenceProfile } from "@/components/tools/tool-intelligence-profile";
 import { resolveBadgeModel } from "@/lib/badge";
+import { jsonLdScriptAttributes } from "@/lib/breadcrumb-schema";
 import { buildCatalogEntities, findCatalogEntityBySlug } from "@/lib/entities";
+import {
+  buildProfileJsonLd,
+  buildProfileMetaDescription,
+  buildProfileTitle,
+  selectIndexableProfiles,
+} from "@/lib/profile-seo";
 import { getRadarReport } from "@/lib/radar";
 import { buildShareMetadata } from "@/lib/sharing";
+import { siteUrl } from "@/lib/site-url";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 3600;
@@ -34,11 +42,13 @@ async function loadAllEntities() {
 
 export async function generateStaticParams() {
   const entities = await loadAllEntities();
-  // Pre-render curated enriched profiles plus top 60 catalog entries cleanly at build time;
-  // other catalog slugs render on demand via ISR.
-  const enriched = entities.filter((entity) => Boolean(entity.enrichment));
-  const rest = entities.filter((entity) => !entity.enrichment).slice(0, 60);
-  return [...enriched, ...rest].map((entity) => ({ slug: entity.slug }));
+  // Pre-render every indexable profile (quality gate in lib/profile-seo)
+  // so Google's first crawl gets static HTML; thin profiles that stay
+  // noindex still render on demand via ISR.
+  const indexable = selectIndexableProfiles(entities);
+  return entities
+    .filter((entity) => indexable.has(entity.slug))
+    .map((entity) => ({ slug: entity.slug }));
 }
 
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
@@ -48,13 +58,14 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   if (!entity) return { title: "Tool not found" };
 
   const canonical = `/tools/${entity.slug}`;
-  const description = entity.enrichment?.useCase ?? entity.description;
+  const description = buildProfileMetaDescription(entity);
+  const indexable = selectIndexableProfiles(entities).has(entity.slug);
 
   return {
-    title: `${entity.title} — ${entity.costLabel}`,
+    title: buildProfileTitle(entity),
     description,
     alternates: { canonical },
-    robots: entity.enrichment ? undefined : { index: false, follow: true },
+    robots: indexable ? undefined : { index: false, follow: true },
     ...buildShareMetadata({
       title: `${entity.title} — AI Tech Radar`,
       description,
@@ -92,10 +103,13 @@ export default async function ToolProfilePage({ params }: ToolPageProps) {
     : null;
 
   return (
-    <ToolIntelligenceProfile
-      entity={entity}
-      alternatives={alternatives}
-      badgeSlug={badgeSlug}
-    />
+    <>
+      <script {...jsonLdScriptAttributes(buildProfileJsonLd(entity, siteUrl))} />
+      <ToolIntelligenceProfile
+        entity={entity}
+        alternatives={alternatives}
+        badgeSlug={badgeSlug}
+      />
+    </>
   );
 }

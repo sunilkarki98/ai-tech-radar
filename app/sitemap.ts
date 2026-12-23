@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { buildCatalogEntities } from "@/lib/entities";
+import { selectIndexableProfiles } from "@/lib/profile-seo";
 import { getRadarReport } from "@/lib/radar";
 import { latestValidDate } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
@@ -38,13 +39,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
   ];
 
-  const enrichedToolPages: MetadataRoute.Sitemap = entities
-    .filter((entity) => Boolean(entity.enrichment))
+  // Exactly the profiles the quality gate allows Google to index
+  // (lib/profile-seo) — the same set the profile page uses for its
+  // robots meta, so sitemap and page can never disagree. Verified
+  // profiles rank above gate-passing ones.
+  const indexableProfiles = selectIndexableProfiles(entities);
+  const toolPages: MetadataRoute.Sitemap = entities
+    .filter((entity) => indexableProfiles.has(entity.slug))
     .map((entity) => ({
       url: `${siteUrl}/tools/${entity.slug}`,
       lastModified: latestValidDate([entity.updatedAt]) ?? catalogModified,
       changeFrequency: "weekly",
-      priority: 0.75,
+      priority: entity.enrichment ? 0.75 : 0.65,
     }));
 
   const categoryPages: MetadataRoute.Sitemap = getEligibleToolCategories(toolsReport?.items ?? []).map(
@@ -66,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const seen = new Set<string>();
-  return [...staticPages, ...enrichedToolPages, ...categoryPages, ...sourcePages].filter((entry) => {
+  return [...staticPages, ...toolPages, ...categoryPages, ...sourcePages].filter((entry) => {
     if (seen.has(entry.url)) return false;
     seen.add(entry.url);
     return true;
