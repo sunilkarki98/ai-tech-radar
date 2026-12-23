@@ -1376,7 +1376,10 @@ export function TrendingPageView({
 
         <footer className="dashboard-footer">
           <span>AI Tech Radar — Trending</span>
-          <Link href="/explore"><Flame size={13} aria-hidden="true" /> Explore all discoveries</Link>
+          <div className="marketing-footer-links">
+            <a href="/rss.xml">RSS Feed</a>
+            <Link href="/explore"><Flame size={13} aria-hidden="true" /> Explore all discoveries</Link>
+          </div>
         </footer>
       </div>
     </main>

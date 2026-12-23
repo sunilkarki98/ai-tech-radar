@@ -111,7 +111,9 @@ export default function MethodologyPage() {
         </div>
 
         <footer className={styles.footer}>
-          <a href="mailto:cosmicsoul1998@gmail.com">Report a correction</a>
+          <a href="https://github.com/sunilkarki98/ai-tech-radar/issues" target="_blank" rel="noreferrer">
+            Report a correction on GitHub
+          </a>
           <span>AI Tech Radar methodology</span>
         </footer>
       </article>

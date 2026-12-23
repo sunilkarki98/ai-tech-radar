@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Mail,
   Newspaper,
   Radio,
   Search,
@@ -49,9 +48,10 @@ export function LandingPage({
             </span>
           </div>
           <div className="hero-masthead-headline-row">
-            <h1>Discover AI tools, open-source repos, and models.</h1>
+            <h1>Find AI tools worth using — updated every day.</h1>
             <p className="hero-masthead-sub">
-              Explore tools by task and audience, then save useful discoveries to your personal toolkit.
+              Free discovery of AI apps, open-source repos, and models, ranked by real signals
+              like stars and downloads. No sign-up — search, compare, and save what you like.
             </p>
           </div>
         </header>
@@ -154,9 +154,6 @@ export function LandingPage({
         <div className="marketing-footer-links">
           <Link href="/methodology">Methodology</Link>
           <a href="/rss.xml">RSS Feed</a>
-          <a href="mailto:cosmicsoul1998@gmail.com">
-            <Mail size={14} aria-hidden="true" /> cosmicsoul1998@gmail.com
-          </a>
           <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
             Open-source repository <GithubIcon size={14} />
           </a>

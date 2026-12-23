@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Mail, MessageSquare, Radio, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, MessageSquare, Radio, Search } from "lucide-react";
 import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { SiteHeader } from "@/components/layout/site-header";
 import { formatDisplayDate, formatShortDate } from "@/lib/format";
@@ -232,8 +232,8 @@ export function NewsPageView({
         <footer className="dashboard-footer">
           <span>AI Tech Radar — AI News &amp; Engineering Desk</span>
           <div className="marketing-footer-links">
-            <a href="mailto:cosmicsoul1998@gmail.com">
-              <Mail size={13} aria-hidden="true" /> cosmicsoul1998@gmail.com
+            <a href="/rss.xml">
+              <Radio size={13} aria-hidden="true" /> RSS Feed
             </a>
             <Link href="/methodology">
               How the radar works <ArrowUpRight size={13} aria-hidden="true" />
