@@ -68,6 +68,7 @@ interface TrendingEntry {
   iconUrl?: string;
   metric: TrendMetric;
   change: TrendChange;
+  corroboration?: { forksDelta: number; forksEnd: number };
   series: { date: string; value: number }[];
   showDelta: boolean;
   watchlistItem?: RadarItem;
@@ -225,7 +226,7 @@ function latestObservedDate(records: Array<{ observations: unknown[] }>): string
   return latestDate;
 }
 
-function getDailyChange(observations: unknown, metric: TrendMetric, latestSnapshotDate: string | null): TrendChange | null {
+function getDailyChange(observations: unknown, metric: TrendMetric | "forks", latestSnapshotDate: string | null): TrendChange | null {
   if (!Array.isArray(observations) || !latestSnapshotDate) return null;
   const previousDate = addDays(latestSnapshotDate, -1);
   if (!previousDate) return null;
@@ -271,6 +272,25 @@ function getProjectChange(project: RadarProjectTrend, period: TrendPeriod, lates
     return getDailyChange(project.observations, "stars", latestSnapshotDate);
   }
   return fromWindow(period === "week" ? project.change_7d : project.change_30d, "stars");
+}
+
+/**
+ * Fork movement over the same window as the star change, used by the
+ * ranking's anomalous-growth dampening. Undefined when fork data is
+ * missing — absence never dampens an entry.
+ */
+function getProjectCorroboration(
+  project: RadarProjectTrend,
+  period: TrendPeriod,
+  latestSnapshotDate: string | null,
+): { forksDelta: number; forksEnd: number } | undefined {
+  if (period === "day") {
+    const forks = getDailyChange(project.observations, "forks", latestSnapshotDate);
+    return forks ? { forksDelta: forks.delta, forksEnd: forks.end } : undefined;
+  }
+  const window = period === "week" ? project.change_7d : project.change_30d;
+  const forks = window?.forks;
+  return forks ? { forksDelta: forks.delta, forksEnd: forks.end } : undefined;
 }
 
 function getDemoChange(demo: DemoTrendRecord, period: TrendPeriod, latestSnapshotDate: string | null): TrendChange | null {
@@ -370,6 +390,7 @@ function buildProjectLeaderboard(radarReport: RadarReport | null, period: TrendP
       sourceLabel: "View on GitHub",
       metric: "stars" as const,
       change,
+      corroboration: getProjectCorroboration(project, period, latestSnapshotDate),
       series: extractSeries(project.observations, "stars"),
       showDelta: true,
       watchlistItem: item ?? {

@@ -401,8 +401,10 @@ function catalogTrends(report: RadarReport): RadarTrendsReport | null {
 /**
  * Trending ranks every tracked record client-side across day/week/month
  * tabs, so no records can be dropped without changing counts and rankings.
- * Trim instead what ranking never reads: fork counts, the two unused
- * metrics on each app observation, and history beyond a month.
+ * Trim instead what ranking never reads: the two unused metrics on each
+ * app observation, and history beyond a month. Fork counts stay where
+ * ranking reads them for anomalous-growth dampening (Trust Pack 2):
+ * the change windows, plus the last few observations for the day tab.
  */
 function leaderboardTrends(report: RadarReport): RadarTrendsReport | null {
   const trends = report.trends;
@@ -411,16 +413,19 @@ function leaderboardTrends(report: RadarReport): RadarTrendsReport | null {
     (observations ?? []).slice(-LEADERBOARD_OBSERVATION_LIMIT);
   return {
     ...trends,
-    projects: trends.projects.map((project) => ({
-      ...project,
-      observations: cap(project.observations).map((entry) => ({
-        date: entry.date,
-        stars: entry.stars,
-        forks: null,
-      })),
-      change_7d: project.change_7d ? { ...project.change_7d, forks: null } : null,
-      change_30d: project.change_30d ? { ...project.change_30d, forks: null } : null,
-    })),
+    projects: trends.projects.map((project) => {
+      const observations = cap(project.observations);
+      return {
+        ...project,
+        observations: observations.map((entry, index) => ({
+          date: entry.date,
+          stars: entry.stars,
+          forks: index >= observations.length - 3 ? entry.forks : null,
+        })),
+        change_7d: project.change_7d ?? null,
+        change_30d: project.change_30d ?? null,
+      };
+    }),
     ...(trends.demo_trends
       ? {
           demo_trends: {

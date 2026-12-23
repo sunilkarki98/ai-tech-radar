@@ -236,9 +236,11 @@ test("trendScope leaderboards keeps every record but caps history and unused fie
     assert.equal(record.observations.length, 31);
     assert.equal(record.observations.at(-1).date, "2026-12-10");
   }
-  // Fork counts and non-metric app values never reach the client.
-  assert.ok(slim.trends.projects[0].observations.every((entry) => entry.forks === null));
-  assert.equal(slim.trends.projects[0].change_7d.forks, null);
+  // Fork counts stay only where ranking reads them for anomalous-growth
+  // dampening: change windows and the last few observations.
+  assert.ok(slim.trends.projects[0].observations.slice(0, -3).every((entry) => entry.forks === null));
+  assert.ok(slim.trends.projects[0].observations.slice(-3).every((entry) => typeof entry.forks === "number"));
+  assert.equal(slim.trends.projects[0].change_7d.forks.delta, 7);
   assert.deepEqual(Object.keys(slim.trends.app_trends.apps[0].observations[0]).sort(), ["date", "likes"]);
   assert.equal(slim.trends.app_trends.apps[0].change_7d.points, null);
   assert.equal(slim.trends.app_trends.apps[0].change_7d.likes.delta, 1);

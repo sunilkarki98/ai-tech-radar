@@ -6,8 +6,15 @@
  * A listing is excluded only when it shows resale intent, not merely because
  * it mentions a model or product name. Legitimate tools that integrate with,
  * manage, compare official pricing for, or track a user's own subscription
- * must pass. Signals are intentionally phrase-based so the decision can be
+ * must pass. Signals are phrase- and pattern-based so the decision can be
  * explained and unit-tested.
+ *
+ * Trust Pack 2 adds combination patterns for listings that avoid the
+ * classic phrases: a named AI plan/account together with a price AND an
+ * off-platform contact channel (Telegram/WhatsApp/WeChat handle), or a
+ * shop-like URL selling named plans. Each combination needs all of its
+ * parts, so a Telegram bot, a pricing page, or a contact link alone
+ * never excludes a legitimate tool.
  */
 
 export interface TrustFilterCandidate {
@@ -70,6 +77,27 @@ const SHOP_CONTEXT_PATTERN =
 const SUBSCRIPTION_COMPARISON_PATTERN =
   /(?:订阅|subscriptions?)[^.]{0,40}?(?:比价|price comparison|compare prices|price tracker)|(?:比价|price comparison)[^.]{0,40}?(?:订阅|subscriptions?)/i;
 
+/**
+ * Combination patterns (Trust Pack 2). A resale listing that dodges the
+ * phrases above still usually shows three things together: a named AI
+ * plan/account, a price, and a way to contact the seller off-platform.
+ * Requiring all three keeps legitimate near-misses safe: a Telegram bot
+ * for Claude (no price for an account), an official-pricing comparison
+ * (no seller contact), a support WhatsApp number (no plan for sale).
+ */
+const NAMED_PLAN_PATTERN = new RegExp(
+  `\\b${BRAND_PATTERN}\\b\\s*(?:plus|pro|max|premium|team|business|advanced|ultra)\\b|\\b${BRAND_PATTERN}\\b\\s*${ACCOUNT_PATTERN}\\b|\\b(?:premium|plus|pro) (?:accounts?|subscriptions?|memberships?)\\b`,
+  "i",
+);
+const PRICE_PATTERN =
+  /(?:[$€£¥₹]\s?\d|\d+\s?(?:usd|usdt|dollars?|元|块|rs\.?|npr)\b|\b(?:only|just|from|starting at)\s+[$€£¥₹]?\d|\b\d+\s?\/\s?(?:month|mo|yr|year)\b|\bprice\s*[:：]?\s*[$€£¥₹]?\d)/i;
+/** Seller contact: messaging handle/link, not a generic mention. */
+const SELLER_CONTACT_PATTERN =
+  /(?:t\.me\/|telegram\s*(?:[:：]|@|id\b|group|channel)|whatsapp\s*(?:[:：]|\+?\d|number|chat)|wa\.me\/|wechat\s*(?:[:：]|id\b)|微信\s*[:：]|discord\s*(?:[:：]|@|gg\/)|(?:dm|message|contact|order|buy)\s+(?:me|us|now)?\s*(?:on|via|through)?\s*(?:telegram|whatsapp|wechat|discord)\b)/i;
+/** Shop-like URL/host tokens combined with a named plan in the text. */
+const SHOP_URL_PATTERN =
+  /(?:^|[/._-])(?:shop|store|market|card|acc|account|sell|cheap|discount|topup|top-up|recharge)(?:[/._-]|$)/i;
+
 function candidateText(candidate: TrustFilterCandidate): string {
   const parts = [
     candidate.title,
@@ -102,6 +130,25 @@ export function accountResaleSignals(candidate: TrustFilterCandidate): string[] 
   }
   if (SUBSCRIPTION_COMPARISON_PATTERN.test(text) && SHOP_CONTEXT_PATTERN.test(text)) {
     signals.push("subscription shop price comparison");
+  }
+  if (
+    NAMED_PLAN_PATTERN.test(text) &&
+    PRICE_PATTERN.test(text) &&
+    SELLER_CONTACT_PATTERN.test(text)
+  ) {
+    signals.push("named plan + price + seller contact");
+  }
+  const urlText = [candidate.url, candidate.homepage]
+    .filter((part): part is string => typeof part === "string")
+    .join(" ")
+    .toLowerCase();
+  if (
+    urlText &&
+    SHOP_URL_PATTERN.test(urlText) &&
+    NAMED_PLAN_PATTERN.test(text) &&
+    (PRICE_PATTERN.test(text) || SELLER_CONTACT_PATTERN.test(text))
+  ) {
+    signals.push("shop-like URL selling a named plan");
   }
   return signals;
 }
