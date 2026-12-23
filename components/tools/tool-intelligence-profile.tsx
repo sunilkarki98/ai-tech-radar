@@ -44,11 +44,14 @@ export function ToolIntelligenceProfile({
   entity,
   alternatives,
   badgeSlug = null,
+  matchingTasks = [],
 }: {
   entity: CatalogEntity;
   alternatives: CatalogEntity[];
   /** Set only when the badge endpoint resolves this profile's slug. */
   badgeSlug?: string | null;
+  /** Task guides this tool genuinely matches (profile → task links). */
+  matchingTasks?: Array<{ id: string; label: string }>;
 }) {
   const {
     profile,
@@ -542,6 +545,25 @@ export function ToolIntelligenceProfile({
                 <CopyTextButton text={badgeEmbed.html} label="Copy HTML" ariaLabel="Copy HTML badge snippet" onCopy={() => trackEvent("badge_embed_copy", { slug: badgeSlug, format: "html" })} />
               </div>
             </div>
+          </section>
+        )}
+
+        {matchingTasks.length > 0 && (
+          <section className={styles.sectionBlock} aria-label="Best AI tools by task">
+            <div className={styles.sectionHeader}>
+              <h2>Recommended for</h2>
+              <p>Task guides where this tool is a strong match, ranked by real signals.</p>
+            </div>
+            <p>
+              {matchingTasks.map((task, index) => (
+                <span key={task.id}>
+                  {index > 0 ? " · " : ""}
+                  <Link href={`/tasks/${task.id}`}>
+                    Best AI tools for {task.label.toLowerCase()}
+                  </Link>
+                </span>
+              ))}
+            </p>
           </section>
         )}
 

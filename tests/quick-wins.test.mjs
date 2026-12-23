@@ -46,12 +46,15 @@ test("no personal Gmail address is published in app or components", () => {
 });
 
 test("RSS feed is linked from landing, news, and trending footers", () => {
+  // Footers are the shared SiteFooter since the SEO audit fix; it owns
+  // the RSS link and every page below renders it.
+  assert.ok(read("components/layout/site-footer.tsx").includes('href="/rss.xml"'));
   for (const file of [
     "components/landing/landing-page.tsx",
     "components/news/news-page.tsx",
     "components/trending/trending-page.tsx",
   ]) {
-    assert.ok(read(file).includes('href="/rss.xml"'), `${file} missing RSS link`);
+    assert.ok(read(file).includes("SiteFooter"), `${file} missing shared footer`);
   }
   assert.ok(statSync(join(root, "app/rss.xml/route.ts")).isFile());
 });

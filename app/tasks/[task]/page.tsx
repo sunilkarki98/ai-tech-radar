@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { buildItemList, jsonLdScriptAttributes } from "@/lib/breadcrumb-schema";
 import { TaskGuide, type TaskStepView } from "@/components/tasks/task-guide";
 import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
 import { getRadarReport } from "@/lib/radar";
@@ -21,7 +23,8 @@ export async function generateMetadata({ params }: TaskPageProps): Promise<Metad
   const { task } = await params;
   const guide = getTaskGuide(task);
   if (!guide) return {};
-  const title = `${guide.headline} — AI Tech Radar`;
+  // Layout title template appends "| AI Tech Radar".
+  const title = `${guide.headline} — free & open-source picks`;
   return {
     title,
     description: guide.description,
@@ -63,8 +66,23 @@ export default async function TaskPage({ params }: TaskPageProps) {
     })),
   }));
 
+  const itemList = buildItemList(
+    guide.headline,
+    `/tasks/${guide.id}`,
+    steps.flatMap((step) =>
+      step.picks.map((pick) => ({
+        name: pick.title,
+        href: `/tools/${pick.slug}`,
+        description: `${step.label}: ${pick.label}. ${pick.why}. ${pick.costLabel}.`,
+      })),
+    ),
+    siteUrl,
+    guide.description,
+  );
+
   return (
     <main className="marketing-shell" id="main-content">
+      {itemList && <script {...jsonLdScriptAttributes(itemList)} />}
       <SiteHeader variant="marketing" />
       <TaskGuide
         guideId={guide.id}
@@ -72,6 +90,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
         description={guide.description}
         steps={steps}
       />
+      <SiteFooter variant="marketing" />
     </main>
   );
 }

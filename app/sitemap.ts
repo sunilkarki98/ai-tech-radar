@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { buildCatalogEntities } from "@/lib/entities";
-import { selectIndexableProfiles } from "@/lib/profile-seo";
+import { profileSitemapLastModified, selectIndexableProfiles } from "@/lib/profile-seo";
 import { getRadarReport } from "@/lib/radar";
 import { latestValidDate } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((entity) => indexableProfiles.has(entity.slug))
     .map((entity) => ({
       url: `${siteUrl}/tools/${entity.slug}`,
-      lastModified: latestValidDate([entity.updatedAt]) ?? catalogModified,
+      lastModified: profileSitemapLastModified(entity.updatedAt, catalogModified),
       changeFrequency: "weekly",
       priority: entity.enrichment ? 0.75 : 0.65,
     }));

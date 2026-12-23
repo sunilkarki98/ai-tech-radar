@@ -59,3 +59,62 @@ export function jsonLdScriptAttributes(value: unknown): {
 } {
   return { type: "application/ld+json", children: serializeJsonLd(value) };
 }
+
+export type ItemListEntry = {
+  name: string;
+  href: string;
+  description?: string;
+};
+
+export type ItemList = {
+  "@context": "https://schema.org";
+  "@type": "ItemList";
+  name: string;
+  description?: string;
+  url: string;
+  numberOfItems: number;
+  itemListElement: Array<{
+    "@type": "ListItem";
+    position: number;
+    name: string;
+    url: string;
+    description?: string;
+  }>;
+};
+
+/**
+ * ItemList JSON-LD for ranked list pages (task guides, category hubs).
+ * Entries keep the page's own ranking order; duplicates by URL collapse
+ * to their first (best) position. Returns null for an empty list so
+ * callers never emit schema for a page with nothing to list.
+ */
+export function buildItemList(
+  name: string,
+  pageHref: string,
+  entries: ItemListEntry[],
+  baseUrl: string,
+  description?: string,
+): ItemList | null {
+  const seen = new Set<string>();
+  const unique = entries.filter((entry) => {
+    if (seen.has(entry.href)) return false;
+    seen.add(entry.href);
+    return true;
+  });
+  if (unique.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    ...(description ? { description } : {}),
+    url: new URL(pageHref, baseUrl).toString(),
+    numberOfItems: unique.length,
+    itemListElement: unique.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      url: new URL(entry.href, baseUrl).toString(),
+      ...(entry.description ? { description: entry.description } : {}),
+    })),
+  };
+}

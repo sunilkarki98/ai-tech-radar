@@ -1,6 +1,10 @@
 # AI Tech Radar
 
+**Live site: https://www.aitechradar.dev** — find AI tools worth using, updated every day.
+
 Discover technology worth paying attention to—not just what is popular.
+
+Best AI tools by job: [content creation](https://www.aitechradar.dev/tasks/content-creation) · [coding](https://www.aitechradar.dev/tasks/coding) · [research & study](https://www.aitechradar.dev/tasks/research) · [marketing](https://www.aitechradar.dev/tasks/marketing) · [small business](https://www.aitechradar.dev/tasks/small-business) · [design & images](https://www.aitechradar.dev/tasks/design)
 
 AI Tech Radar is a free discovery system, currently most useful to **developers exploring AI software and agent tools**. It gathers public projects and discussions, then links back to their original sources so visitors can check the evidence.
 
@@ -19,6 +23,7 @@ The Next.js app lives at the **repository root**. Its visitor pages have distinc
 - `/news` — browses the technology briefing.
 - `/watchlist` — My Toolkit: saves tools, repositories, and models locally with status notes, collections, and update checks.
 - `/tools/[slug]` — source-linked project intelligence profiles.
+- `/tasks/[task]` — best free / overall / open-source tools per workflow step for a job (content creation, coding, research, marketing, small business, design).
 
 There is one Next.js application. Legacy `/dashboard`, `/tools`, `/open-source-radar`, `/tools/discovered/[slug]`, `/workflows`, and `/workflows/:slug` URLs redirect to `/explore`, and `/explore?view=trending` redirects to `/trending`.
 
