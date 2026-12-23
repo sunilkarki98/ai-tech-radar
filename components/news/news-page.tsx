@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { ArrowUpRight, BookOpen, MessageSquare, Radio, Search } from "lucide-react";
 import { GithubIcon, isGithubUrl } from "@/components/ui/github-icon";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { formatDisplayDate, formatShortDate } from "@/lib/format";
 import type { NewsCategory, NewsReport } from "@/types/radar";
 
@@ -229,17 +229,7 @@ export function NewsPageView({
           )}
         </section>
 
-        <footer className="dashboard-footer">
-          <span>AI Tech Radar — AI News &amp; Engineering Desk</span>
-          <div className="marketing-footer-links">
-            <a href="/rss.xml">
-              <Radio size={13} aria-hidden="true" /> RSS Feed
-            </a>
-            <Link href="/methodology">
-              How the radar works <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
-          </div>
-        </footer>
+        <SiteFooter label="AI Tech Radar — AI News & Engineering Desk" />
       </div>
     </main>
   );

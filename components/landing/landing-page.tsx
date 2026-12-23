@@ -2,11 +2,10 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Newspaper,
-  Radio,
   Search,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
-import { GithubIcon } from "@/components/ui/github-icon";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { HomeMoversList, type HomeSpotlight } from "@/components/landing/home-movers-list";
 import { SinceLastVisitLine } from "@/components/landing/since-last-visit-line";
 import { TASK_GUIDES } from "@/lib/task-recommender";
@@ -157,22 +156,7 @@ export function LandingPage({
         </div>
       </section>
 
-      <footer className="marketing-footer">
-        <Link className="footer-brand" href="/">
-          <span className="brand-mark" aria-hidden="true">
-            <Radio size={15} />
-          </span>
-          AI Tech Radar
-        </Link>
-        <span>An open observatory for AI tools, repos, and models — every signal linked to its source.</span>
-        <div className="marketing-footer-links">
-          <Link href="/methodology">Methodology</Link>
-          <a href="/rss.xml">RSS Feed</a>
-          <a href="https://github.com/sunilkarki98/ai-tech-radar" target="_blank" rel="noreferrer">
-            Open-source repository <GithubIcon size={14} />
-          </a>
-        </div>
-      </footer>
+      <SiteFooter variant="marketing" />
     </main>
   );
 }

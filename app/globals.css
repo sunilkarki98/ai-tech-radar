@@ -777,7 +777,8 @@ h3 {
   gap: 14px;
 }
 
-.workspace-topbar-title h1 {
+.workspace-topbar-title h1,
+.workspace-loading-title {
   margin: 0 0 4px;
   font-size: var(--text-page);
   line-height: var(--leading-page);
@@ -2458,7 +2459,8 @@ h3 {
     padding: 16px 0 12px;
   }
 
-  .workspace-topbar-title h1 {
+  .workspace-topbar-title h1,
+.workspace-loading-title {
     font-size: var(--text-page);
     line-height: var(--leading-page);
   }

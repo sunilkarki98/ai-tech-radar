@@ -17,7 +17,7 @@ export function WorkspaceLoading({
         <section className="workspace-main" aria-labelledby="workspace-loading-title">
           <div className="workspace-topbar">
             <div className="workspace-topbar-title">
-              <h1 id="workspace-loading-title">{title}</h1>
+              <p className="workspace-loading-title" id="workspace-loading-title">{title}</p>
               <p className="workspace-freshness" role="status">{status}</p>
             </div>
           </div>

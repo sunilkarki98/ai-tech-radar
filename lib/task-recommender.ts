@@ -280,3 +280,22 @@ export function recommendTask<E extends RecommendableEntity>(
 ): StepRecommendation<E>[] {
   return guide.steps.map((step) => recommendStep(entities, step));
 }
+
+/**
+ * Task guides this entity genuinely matches (keyword evidence in at
+ * least one step) — used for profile → task internal links. Ordered
+ * by strongest step match, capped so profiles link to at most 3 tasks.
+ */
+export function matchingTaskGuides(
+  entity: RecommendableEntity,
+  limit = 3,
+): TaskGuideDefinition[] {
+  return TASK_GUIDES.map((guide) => ({
+    guide,
+    best: Math.max(...guide.steps.map((step) => matchScore(entity, step))),
+  }))
+    .filter(({ best }) => best > 0)
+    .sort((a, b) => b.best - a.best)
+    .slice(0, limit)
+    .map(({ guide }) => guide);
+}

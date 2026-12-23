@@ -13,6 +13,7 @@ import {
 import { getRadarReport } from "@/lib/radar";
 import { buildShareMetadata } from "@/lib/sharing";
 import { siteUrl } from "@/lib/site-url";
+import { matchingTaskGuides } from "@/lib/task-recommender";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 3600;
@@ -109,6 +110,10 @@ export default async function ToolProfilePage({ params }: ToolPageProps) {
         entity={entity}
         alternatives={alternatives}
         badgeSlug={badgeSlug}
+        matchingTasks={matchingTaskGuides(entity).map((guide) => ({
+          id: guide.id,
+          label: guide.label,
+        }))}
       />
     </>
   );

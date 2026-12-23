@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { Activity, ArrowBigUp, ArrowDownToLine, ArrowUpRight, Flame, Heart, Star, TrendingUp } from "lucide-react";
+import { Activity, ArrowBigUp, ArrowDownToLine, ArrowUpRight, Heart, Star, TrendingUp } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile } from "@/components/ui/catalog-row";
 import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
 import { OpenRouterIcon } from "@/components/ui/openrouter-icon";
@@ -1395,13 +1395,7 @@ export function TrendingPageView({
           onSourceChange={setSource}
         />
 
-        <footer className="dashboard-footer">
-          <span>AI Tech Radar — Trending</span>
-          <div className="marketing-footer-links">
-            <a href="/rss.xml">RSS Feed</a>
-            <Link href="/explore"><Flame size={13} aria-hidden="true" /> Explore all discoveries</Link>
-          </div>
-        </footer>
+        <SiteFooter label="AI Tech Radar — Trending" />
       </div>
     </main>
   );
