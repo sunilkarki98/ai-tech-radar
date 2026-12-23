@@ -940,13 +940,18 @@ export function ToolkitWorkspace({
                 <Bookmark size={24} aria-hidden="true" />
                 <h2>Your toolkit is empty</h2>
                 <p>
-                  Save apps, repositories, or models from Explore, or start with a verified pick below.
+                  Tap the bookmark on any app, repository, or model to save it here.
+                  Your toolkit lives in this browser — no account needed. Or start with a
+                  verified pick below.
                 </p>
               </div>
 
               <div className={styles.emptyActions}>
                 <Link className={styles.primaryAction} href="/explore">
                   <Sparkles size={15} aria-hidden="true" /> Browse the radar
+                </Link>
+                <Link className={styles.utilityButton} href="/trending">
+                  See what&apos;s trending
                 </Link>
               </div>
 
