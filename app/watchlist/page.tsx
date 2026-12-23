@@ -32,7 +32,7 @@ export default async function WatchlistPage() {
       }
     >
       <ToolkitWorkspace
-        radarReport={slimRadarReportForClient(radarReport, { includeExploreModels: true })}
+        radarReport={slimRadarReportForClient(radarReport, { trendScope: "catalog" })}
         toolsReport={toolsReport}
       />
     </Suspense>

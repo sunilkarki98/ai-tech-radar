@@ -102,7 +102,7 @@ export async function getExploreRadarData(
   const end = start + pageSize;
 
   return {
-    items: report.items.slice(start, end).map(slimItemForClient),
+    items: report.items.slice(start, end).map((item) => slimItemForClient(item)),
     trends: report.trends
       ? {
           ...report.trends,
@@ -167,7 +167,7 @@ export async function getTrendingRadarData(): Promise<TrendingRadarData | null> 
           openrouter_trends: report.trends.openrouter_trends,
         }
       : null,
-    items: report.items.slice(0, 100).map(slimItemForClient), // top 100 for reference
+    items: report.items.slice(0, 100).map((item) => slimItemForClient(item)), // top 100 for reference
     toolsReport,
   };
 }
@@ -194,7 +194,7 @@ export async function getWatchlistRadarData(): Promise<WatchlistRadarData | null
   const openrouter = trends?.openrouter_trends;
 
   return {
-    topDiscoveries: (report.top_discoveries ?? []).slice(0, 20).map(slimItemForClient),
+    topDiscoveries: (report.top_discoveries ?? []).slice(0, 20).map((item) => slimItemForClient(item)),
     toolsReport,
     trends: trends
       ? {
