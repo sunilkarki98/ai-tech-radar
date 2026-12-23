@@ -242,6 +242,21 @@ export function isReviewed(memory: VisitMemory, sinceMs: number | null): boolean
   );
 }
 
+/**
+ * Homepage welcome-back line copy, e.g.
+ * "Welcome back — 5 new tools · 1 Toolkit update".
+ * Either part is omitted when its count is zero; both zero returns "".
+ */
+export function formatWelcomeBackLine(newCount: number, toolkitUpdateCount: number): string {
+  const parts: string[] = [];
+  if (newCount > 0) parts.push(`${newCount} new ${newCount === 1 ? "tool" : "tools"}`);
+  if (toolkitUpdateCount > 0) {
+    parts.push(`${toolkitUpdateCount} Toolkit ${toolkitUpdateCount === 1 ? "update" : "updates"}`);
+  }
+  if (parts.length === 0) return "";
+  return `Welcome back — ${parts.join(" · ")}`;
+}
+
 /** Count candidates first observed after `sinceMs` (homepage line count). */
 export function countSinceLastVisit(
   candidates: Array<{ firstObserved: string }>,

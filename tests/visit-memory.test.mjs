@@ -6,6 +6,7 @@ import {
   MAX_SEEN_SLUGS,
   computeSignalDelta,
   countSinceLastVisit,
+  formatWelcomeBackLine,
   isReviewed,
   markReviewed,
   markSeen,
@@ -201,4 +202,12 @@ test("analytics allowlist includes retention events", () => {
     assert.equal(trackEvent(name, { surface: "home" }, (...args) => calls.push(args)), true);
     assert.equal(calls[0][1], name);
   }
+});
+
+test("welcome-back line copy: both parts, singular/plural, single part, empty", () => {
+  assert.equal(formatWelcomeBackLine(5, 1), "Welcome back — 5 new tools · 1 Toolkit update");
+  assert.equal(formatWelcomeBackLine(1, 3), "Welcome back — 1 new tool · 3 Toolkit updates");
+  assert.equal(formatWelcomeBackLine(5, 0), "Welcome back — 5 new tools");
+  assert.equal(formatWelcomeBackLine(0, 1), "Welcome back — 1 Toolkit update");
+  assert.equal(formatWelcomeBackLine(0, 0), "");
 });

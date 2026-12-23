@@ -10,6 +10,7 @@ import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
 import {
   VISIT_MEMORY_KEY,
   countSinceLastVisit,
+  formatWelcomeBackLine,
   isReviewed,
   parseVisitMemory,
   recordVisit,
@@ -59,19 +60,9 @@ export function SinceLastVisitLine({ candidates }: { candidates: Array<{ slug: s
 
   if (!show) return null;
 
-  const parts: string[] = [];
-  if (newCount && newCount > 0) {
-    parts.push(`${newCount} new ${newCount === 1 ? "tool" : "tools"} since your last visit`);
-  }
-  if (savedChangedCount > 0) {
-    parts.push(
-      `${savedChangedCount} saved ${savedChangedCount === 1 ? "tool" : "tools"} changed`,
-    );
-  }
-
   return (
     <p className={styles.sinceLine}>
-      <span aria-hidden="true">👋</span> {parts.join(" · ")}{" "}
+      <span aria-hidden="true">👋</span> {formatWelcomeBackLine(newCount ?? 0, savedChangedCount)}{" "}
       <Link
         href="/watchlist"
         className={styles.sinceLineButton}
