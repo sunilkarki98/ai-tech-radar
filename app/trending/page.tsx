@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { TrendingPageView } from "@/components/trending/trending-page";
 import { WorkspaceLoading } from "@/components/ui/workspace-loading";
 import { getRadarReport, slimRadarReportForClient } from "@/lib/radar";
+import { buildShareMetadata } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 300;
@@ -12,13 +13,12 @@ export const metadata: Metadata = {
   description:
     "What’s moving now: observed growth and platform usage for AI apps, open-source repositories, and Hugging Face & OpenRouter models.",
   alternates: { canonical: "/trending" },
-  openGraph: {
+  ...buildShareMetadata({
     title: "Trending AI Apps, Repos & Models — AI Tech Radar",
     description:
       "Compare observed growth and platform usage for AI apps, open-source repositories, and Hugging Face & OpenRouter models.",
     url: "/trending",
-    type: "website",
-  },
+  }),
 };
 
 export default async function TrendingPage() {

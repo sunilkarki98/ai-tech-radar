@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolIntelligenceProfile } from "@/components/tools/tool-intelligence-profile";
+import { resolveBadgeModel } from "@/lib/badge";
 import { buildCatalogEntities, findCatalogEntityBySlug } from "@/lib/entities";
 import { getRadarReport } from "@/lib/radar";
+import { buildShareMetadata } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 3600;
@@ -11,17 +13,23 @@ type ToolPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-async function loadAllEntities() {
+async function loadCatalog() {
   const [radarReport, toolsReport] = await Promise.all([
     getRadarReport(),
     getToolsReport(),
   ]);
-  return buildCatalogEntities({
+  const entities = buildCatalogEntities({
     tools: toolsReport?.items ?? [],
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
   });
+  return { entities, radarReport };
+}
+
+async function loadAllEntities() {
+  const { entities } = await loadCatalog();
+  return entities;
 }
 
 export async function generateStaticParams() {
@@ -47,18 +55,18 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     description,
     alternates: { canonical },
     robots: entity.enrichment ? undefined : { index: false, follow: true },
-    openGraph: {
+    ...buildShareMetadata({
       title: `${entity.title} — AI Tech Radar`,
       description,
       type: "article",
       url: canonical,
-    },
+    }),
   };
 }
 
 export default async function ToolProfilePage({ params }: ToolPageProps) {
   const { slug } = await params;
-  const entities = await loadAllEntities();
+  const { entities, radarReport } = await loadCatalog();
   const entity = findCatalogEntityBySlug(entities, slug);
   if (!entity) notFound();
 
@@ -77,10 +85,17 @@ export default async function ToolProfilePage({ params }: ToolPageProps) {
     .slice(0, 4)
     .map((entry) => entry.candidate);
 
+  // Only surface the badge embed when the badge endpoint will actually
+  // resolve this slug; untracked catalog entries would embed a 404 image.
+  const badgeSlug = resolveBadgeModel(entity.slug, radarReport, radarReport?.trends ?? null).found
+    ? entity.slug
+    : null;
+
   return (
     <ToolIntelligenceProfile
       entity={entity}
       alternatives={alternatives}
+      badgeSlug={badgeSlug}
     />
   );
 }

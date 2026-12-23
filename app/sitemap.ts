@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { buildCatalogEntities } from "@/lib/entities";
 import { getRadarReport } from "@/lib/radar";
+import { latestValidDate } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { siteUrl } from "@/lib/site-url";
 import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
@@ -19,13 +20,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     openRouterTrends: radarReport?.trends?.openrouter_trends,
   });
 
+  // The catalog is recollected daily, so report timestamps are the honest
+  // lastModified for pages built from them. Pages with no dated source
+  // (methodology) omit it rather than claiming a fresh edit.
+  const radarModified = latestValidDate([radarReport?.collected_at, radarReport?.date]);
+  const toolsModified = latestValidDate([toolsReport?.generated_at]);
+  const catalogModified = latestValidDate([radarModified, toolsModified]);
+
   const staticPages: MetadataRoute.Sitemap = [
-    { url: siteUrl, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}/explore`, changeFrequency: "daily", priority: 0.95 },
-    { url: `${siteUrl}/news`, changeFrequency: "daily", priority: 0.8 },
+    { url: siteUrl, lastModified: catalogModified, changeFrequency: "daily", priority: 1 },
+    { url: `${siteUrl}/explore`, lastModified: catalogModified, changeFrequency: "daily", priority: 0.95 },
+    { url: `${siteUrl}/trending`, lastModified: catalogModified, changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}/news`, lastModified: radarModified ?? catalogModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/methodology`, changeFrequency: "monthly", priority: 0.6 },
     ...(getEligibleToolSources(toolsReport?.items ?? []).length > 0
-      ? [{ url: `${siteUrl}/sources`, changeFrequency: "weekly" as const, priority: 0.55 }]
+      ? [{ url: `${siteUrl}/sources`, lastModified: toolsModified, changeFrequency: "weekly" as const, priority: 0.55 }]
       : []),
   ];
 
@@ -33,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((entity) => Boolean(entity.enrichment))
     .map((entity) => ({
       url: `${siteUrl}/tools/${entity.slug}`,
+      lastModified: latestValidDate([entity.updatedAt]) ?? catalogModified,
       changeFrequency: "weekly",
       priority: 0.75,
     }));
@@ -40,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categoryPages: MetadataRoute.Sitemap = getEligibleToolCategories(toolsReport?.items ?? []).map(
     (category) => ({
       url: `${siteUrl}/tools/category/${category.slug}`,
+      lastModified: toolsModified,
       changeFrequency: "weekly",
       priority: 0.55,
     }),
@@ -48,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sourcePages: MetadataRoute.Sitemap = getEligibleToolSources(toolsReport?.items ?? []).map(
     (source) => ({
       url: `${siteUrl}/sources/${source.slug}`,
+      lastModified: toolsModified,
       changeFrequency: "weekly",
       priority: 0.5,
     }),

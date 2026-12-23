@@ -8,6 +8,7 @@ import { CatalogRow, catalogRowStyles, type CatalogRowTag, type CatalogRowTile }
 import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-icon";
 import { OpenRouterIcon } from "@/components/ui/openrouter-icon";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
+import { ShareButton } from "@/components/ui/share-actions";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
@@ -1354,7 +1355,13 @@ export function TrendingPageView({
             <h1>What’s moving now.</h1>
             <p>Observed growth and platform usage across AI apps, repositories, and models.</p>
           </div>
-          {formattedDataDate && <span className={styles.updated}>Data through {formattedDataDate}</span>}
+          <div className={styles.headerMeta}>
+            {formattedDataDate && <span className={styles.updated}>Data through {formattedDataDate}</span>}
+            <ShareButton
+              title="Trending AI Apps, Repos & Models — AI Tech Radar"
+              text="What’s moving now: observed growth and platform usage across AI apps, repositories, and models."
+            />
+          </div>
         </header>
 
         <TrendingWorkspaceSection
