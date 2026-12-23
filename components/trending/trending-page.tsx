@@ -21,6 +21,7 @@ import {
   parseSourceAttribution,
 } from "@/lib/trending-format";
 import { buildTrendSparklinePoints, canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
+import { rankTrendingEntries } from "@/lib/trending-rank";
 import type {
   AppTrendRecord,
   DiscoveredTool,
@@ -308,19 +309,9 @@ function normalizeUrl(value: string): string {
 }
 
 function rankEntries(entries: TrendingEntry[], relativeGrowth = false): TrendingEntry[] {
-  return entries
-    .filter((entry) => entry.change.delta > 0)
-    .sort((a, b) => {
-      const aDailyRate = a.change.delta / a.change.elapsedDays;
-      const bDailyRate = b.change.delta / b.change.elapsedDays;
-      const aScore = relativeGrowth ? aDailyRate / Math.max(1, a.change.start) : aDailyRate;
-      const bScore = relativeGrowth ? bDailyRate / Math.max(1, b.change.start) : bDailyRate;
-      if (bScore !== aScore) return bScore - aScore;
-      if (bDailyRate !== aDailyRate) return bDailyRate - aDailyRate;
-      if (b.change.delta !== a.change.delta) return b.change.delta - a.change.delta;
-      return b.change.end - a.change.end;
-    })
-    .slice(0, 10);
+  // Trust Pack rules (dedupe, minimum signal, resale exclusion) live in
+  // lib/trending-rank.ts so they are unit-tested.
+  return rankTrendingEntries(entries, { relativeGrowth, limit: 10 });
 }
 
 function extractSeries(observations: unknown, metric: TrendMetric): { date: string; value: number }[] {
@@ -1238,6 +1229,14 @@ export function TrendingWorkspaceSection({
                     ? "Average daily growth across windows of at least 7 days."
                     : "Average daily growth across windows of at least 30 days."}
           </p>
+          {!(source === "openrouter" && category !== "repos") && (
+            <p className={styles.periodNote}>
+              How this ranking works: duplicates are merged, account-resale listings are
+              excluded, and the top spots require a minimum real gain (+10 likes/points
+              with 25+ total, +25 stars, or +1,000 downloads) — small-base percentage
+              jumps rank below entries with proven signal.
+            </p>
+          )}
           <p className={styles.coverageNote}>{periodCoverage}</p>
         </div>
       </div>

@@ -9,7 +9,10 @@ export async function GET(
 ) {
   const { slug } = await context.params;
   const [report, trends] = await Promise.all([getRadarReport(), getTrendsReport()]);
-  const model = resolveBadgeModel(slug, report, trends);
+  // Prefer the report's trends: they are trust-sanitized with resale URLs
+  // cross-referenced from the radar items (trend project rows alone carry
+  // no description to judge). Standalone trends are the fallback only.
+  const model = resolveBadgeModel(slug, report, report?.trends ?? trends);
   const svg = renderBadgeSvg(model);
 
   return new Response(svg, {
