@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ToolkitWorkspace } from "@/components/toolkit/toolkit-workspace";
 import { WorkspaceLoading } from "@/components/ui/workspace-loading";
+import { buildCatalogEntities } from "@/lib/entities";
 import { getRadarReport, slimRadarReportForClient } from "@/lib/radar";
+import { buildSinceCandidates } from "@/lib/since-candidates";
 import { getToolsReport } from "@/lib/tool-discovery";
 
 export const revalidate = 300;
@@ -21,6 +23,14 @@ export default async function WatchlistPage() {
     getToolsReport(),
   ]);
 
+  const catalogEntities = buildCatalogEntities({
+    tools: toolsReport?.items ?? [],
+    items: radarReport?.items ?? [],
+    modelTrends: radarReport?.trends?.model_trends?.models ?? [],
+    openRouterTrends: radarReport?.trends?.openrouter_trends,
+  });
+  const sinceCandidates = buildSinceCandidates(catalogEntities, radarReport?.trends);
+
   return (
     <Suspense
       fallback={
@@ -34,6 +44,8 @@ export default async function WatchlistPage() {
       <ToolkitWorkspace
         radarReport={slimRadarReportForClient(radarReport, { trendScope: "catalog" })}
         toolsReport={toolsReport}
+        sinceCandidates={sinceCandidates.newCandidates}
+        savedSignals={sinceCandidates.savedSignals}
       />
     </Suspense>
   );

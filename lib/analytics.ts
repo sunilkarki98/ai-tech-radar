@@ -20,6 +20,9 @@ export const ANALYTICS_EVENTS = [
   "badge_embed_copy",
   "compare_add",
   "compare_remove",
+  "since_last_visit_view",
+  "since_last_visit_click",
+  "toolkit_change_click",
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];

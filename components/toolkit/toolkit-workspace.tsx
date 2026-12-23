@@ -33,6 +33,12 @@ import { SourceLinkIcon, hasBrandSourceIcon } from "@/components/ui/source-link-
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import {
+  SinceLastVisitPanel,
+  type SavedChange,
+} from "@/components/toolkit/since-last-visit-panel";
+import type { SavedSignalCandidate } from "@/lib/since-candidates";
+import type { SinceCandidate } from "@/lib/visit-memory";
+import {
   buildCatalogEntities,
   catalogEntityToSavedModel,
   formatCompactTokens,
@@ -136,9 +142,13 @@ type UnifiedToolkitEntry =
 export function ToolkitWorkspace({
   radarReport,
   toolsReport,
+  sinceCandidates = [],
+  savedSignals = [],
 }: {
   radarReport: RadarReport | null;
   toolsReport: ToolDiscoveryReport | null;
+  sinceCandidates?: SinceCandidate[];
+  savedSignals?: SavedSignalCandidate[];
 }) {
   const [activeTab, setActiveTab] = useState<ToolkitTypeFilter>("all");
   const [statusFilter, setStatusFilter] = useState<ToolkitStatusFilter>("all");
@@ -152,6 +162,7 @@ export function ToolkitWorkspace({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [compareUrls, setCompareUrls] = useState<string[]>([]);
+  const [savedChanges, setSavedChanges] = useState<SavedChange[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -856,6 +867,18 @@ export function ToolkitWorkspace({
             </div>
           )}
 
+          <SinceLastVisitPanel
+            candidates={sinceCandidates}
+            savedSignals={savedSignals}
+            savedEntries={allSavedEntries.map((entry) => ({
+              slug: entry.slug,
+              url: entry.sourceHref,
+              title: entry.title,
+            }))}
+            isReady={isReady}
+            onSavedChanges={setSavedChanges}
+          />
+
           {visibleUpdates.length > 0 && (
             <section className={styles.updatesPanel} aria-label="Tracked project updates">
               <div className={styles.updatesHeader}>
@@ -1030,6 +1053,13 @@ export function ToolkitWorkspace({
                     { label: entry.category },
                     ...(dateLabel ? [{ label: `Saved ${dateLabel}` }] : []),
                   ];
+
+                  const changeBadge = savedChanges.find(
+                    (change) => change.slug === resolvedSlug,
+                  );
+                  if (changeBadge) {
+                    tags.push({ label: changeBadge.label, accent: true });
+                  }
 
                   for (const cid of assignedCollections) {
                     const col = collectionMap.get(cid);
