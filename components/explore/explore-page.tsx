@@ -36,6 +36,8 @@ import {
   matchesExploreCostFilter,
   type ExploreCostFilter,
 } from "@/lib/explore-filters";
+import { trackEvent } from "@/lib/analytics";
+import { getProjectSlug } from "@/lib/project-slug";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
 import { buildCatalogEntities, catalogEntityToSavedModel, formatCompactTokens, type CatalogEntity } from "@/lib/entities";
 import {
@@ -316,6 +318,7 @@ export function ExplorePageView({
     window.history.replaceState(null, "", target);
   }, [audience, costFilter, query, sortMode, taskFilter, type, view]);
 
+
   const effectiveInterests = useMemo<RadarInterestId[]>(
     () => resolveEffectiveInterests({
       preferencesSet: profile.preferencesSet,
@@ -476,6 +479,21 @@ export function ExplorePageView({
       .map((item) => ({ entry: item.entry, rank: item.rank, group: type as PopularityGroup }));
   }, [filteredEntries, query, sortMode, type, visibleCount]);
 
+  // Debounced search event: one per settled query, with its result count.
+  const lastTrackedSearchRef = useRef<string | null>(null);
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length < 2 || lastTrackedSearchRef.current === term) return;
+    const timer = window.setTimeout(() => {
+      lastTrackedSearchRef.current = term;
+      trackEvent("search", { search_term: term, result_count: filteredEntries.length });
+    }, 800);
+    return () => window.clearTimeout(timer);
+    // filteredEntries read at fire time via closure of the settled render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query]);
+
+
   const hasActiveFilters =
     type !== "all" ||
     audience !== "all" ||
@@ -495,18 +513,27 @@ export function ExplorePageView({
     : "No reported source failures";
 
   function changeView(nextView: ExploreView) {
+    trackEvent("filter_applied", { facet: "view", value: nextView });
     setView(nextView);
     setVisibleCount(24);
     setIsInterestEditorOpen(false);
   }
 
   function changeSort(nextSort: ExploreSort) {
+    trackEvent("filter_applied", { facet: "sort", value: nextSort });
     setSortMode(nextSort);
     setVisibleCount(24);
   }
 
   function toggleCompared(item: RadarItem) {
     const title = item.title;
+    const isCompared = compareUrls.includes(item.url);
+    if (isCompared || compareUrls.length < MAX_COMPARE_ITEMS) {
+      trackEvent(isCompared ? "compare_remove" : "compare_add", {
+        slug: getProjectSlug(item.title),
+        compare_count: compareUrls.length + (isCompared ? -1 : 1),
+      });
+    }
     setCompareUrls((current) => {
       if (current.includes(item.url)) {
         const next = current.filter((url) => url !== item.url);
@@ -712,6 +739,7 @@ export function ExplorePageView({
                     aria-pressed={type === entry.id}
                     className={type === entry.id ? styles.activeFilter : undefined}
                     onClick={() => {
+                      trackEvent("filter_applied", { facet: "type", value: entry.id });
                       setType(entry.id);
                       setVisibleCount(24);
                     }}
@@ -728,6 +756,7 @@ export function ExplorePageView({
                   onChange={(event) => {
                     const next = event.target.value;
                     if (isExploreAudience(next)) {
+                      trackEvent("filter_applied", { facet: "audience", value: next });
                       setAudience(next);
                       setVisibleCount(24);
                     }
@@ -750,6 +779,7 @@ export function ExplorePageView({
                   onChange={(event) => {
                     const next = event.target.value;
                     if (next === "all" || isExploreTask(next)) {
+                      trackEvent("filter_applied", { facet: "task", value: next });
                       setTaskFilter(next);
                       setVisibleCount(24);
                     }
@@ -771,6 +801,7 @@ export function ExplorePageView({
                   onChange={(event) => {
                     const next = event.target.value;
                     if (isExploreCostFilter(next)) {
+                      trackEvent("filter_applied", { facet: "cost", value: next });
                       setCostFilter(next);
                       setVisibleCount(24);
                     }
