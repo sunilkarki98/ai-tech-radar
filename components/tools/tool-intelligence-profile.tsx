@@ -442,9 +442,13 @@ export function ToolIntelligenceProfile({
                             Source provenance ↗
                           </a>
                         </>
+                      ) : entity.costTier === "unknown" ? (
+                        <span>
+                          {" — "}Paid vs. free tier terms have not been verified yet. Check the official source link above before committing.
+                        </span>
                       ) : (
                         <span>
-                          {" — "}Paid vs. free tier terms have not been manually verified yet. Check the official source link above before committing.
+                          {" — "}From source evidence (license, public Space/model, or published pricing); confirm current terms at the official source.
                         </span>
                       )}
                     </>
@@ -494,6 +498,21 @@ export function ToolIntelligenceProfile({
                 <dd>
                   {signalParts.length > 0 ? signalParts.join(" · ") : "Listed in discovery snapshot"}
                   {updatedLabel ? ` · Last updated ${updatedLabel}` : ""}
+                </dd>
+              </div>
+
+              <div className={styles.factRow}>
+                <dt>Something wrong?</dt>
+                <dd>
+                  <a
+                    className={styles.provenanceLink}
+                    href={`https://github.com/sunilkarki98/ai-tech-radar/issues/new?title=${encodeURIComponent(`Report listing: ${entity.title}`)}&body=${encodeURIComponent(`Listing: ${entity.title}\nProfile: ${siteUrl}/tools/${entity.slug}\nSource: ${entity.sourceHref}\n\nWhat looks wrong (spam, wrong cost/license, fake growth, other)?\n`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Report this listing ↗
+                  </a>{" "}
+                  — spam, wrong cost, or suspicious growth. Reports help keep rankings honest.
                 </dd>
               </div>
             </dl>

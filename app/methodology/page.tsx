@@ -96,6 +96,34 @@ export default function MethodologyPage() {
             </p>
           </section>
 
+          <section aria-labelledby="method-trust">
+            <h2 id="method-trust">Trust rules</h2>
+            <p>
+              Paid placement never changes rank. There are no sponsored listings or affiliate
+              links in the rankings; order comes only from the public signals described above.
+            </p>
+            <p>
+              Stars and downloads can be bought or faked on their home platforms, so anomalous
+              growth is dampened: a large star jump with almost no matching fork growth counts
+              at a fraction of its face value in Trending. Genuine viral projects gain forks
+              alongside stars and are not affected. Account-resale and subscription-shop
+              listings are filtered out of discovery surfaces.
+            </p>
+            <p>
+              Cost labels come only from source evidence — a license, a public Space or model,
+              or published pricing. When cost is not verified, the profile says so instead of
+              guessing. If a listing looks wrong,{" "}
+              <a
+                href="https://github.com/sunilkarki98/ai-tech-radar/issues/new?title=Report%20listing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                report it on GitHub
+              </a>{" "}
+              and it will be checked.
+            </p>
+          </section>
+
           <section aria-labelledby="method-next-steps">
             <h2 id="method-next-steps">Use the source as the final check</h2>
             <p>

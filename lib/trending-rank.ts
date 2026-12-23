@@ -21,6 +21,14 @@ import { isAccountResaleListing } from "./trust-filter.ts";
  * 4. Within a tier, relative-growth boards (apps) use a blended score,
  *    dailyRate / (start + 50), so percentage growth still matters but a
  *    near-zero base no longer dominates; other boards use daily rate.
+ * 5. Anomalous star growth is dampened (Trust Pack 2): stars can be
+ *    bought, so a large star jump with almost no fork corroboration —
+ *    few new forks and a tiny fork-to-star ratio while the total at
+ *    least grows by half — counts at a fraction of its face value for
+ *    ranking. Legit viral repos gain forks alongside stars (real data:
+ *    fork gains are typically 2-15% of star gains), so they are
+ *    unaffected. Nothing is labelled or accused in the UI; only the
+ *    ranking score changes. Missing fork data never dampens.
  */
 
 export type TrendingMetric = "stars" | "likes" | "points" | "downloads";
@@ -39,6 +47,11 @@ export interface TrendingRankEntry {
   href?: string;
   metric?: TrendingMetric;
   change: TrendingRankChange;
+  /**
+   * Corroborating fork movement over the same window (stars board only).
+   * Omit when fork data is unavailable — absence never dampens ranking.
+   */
+  corroboration?: { forksDelta: number; forksEnd: number };
 }
 
 export const TRENDING_MIN_SIGNAL: Record<TrendingMetric, { minDelta: number; minEnd: number }> = {
@@ -56,9 +69,34 @@ export function isQualifiedTrendingEntry(entry: TrendingRankEntry): boolean {
   return entry.change.delta >= floor.minDelta && entry.change.end >= floor.minEnd;
 }
 
+/**
+ * Fraction of a star gain that counts for ranking after anomalous-growth
+ * dampening. 1 = full value. Only large, fast, uncorroborated gains are
+ * dampened; see rule 5 in the header. Thresholds are deliberately
+ * conservative against real collector data (legit fork gains run
+ * 2-15% of star gains; fork totals run 3-25% of star totals).
+ */
+export function growthAnomalyFactor(entry: TrendingRankEntry): number {
+  if ((entry.metric ?? "likes") !== "stars") return 1;
+  const { start, end, delta } = entry.change;
+  const forks = entry.corroboration;
+  if (!forks || delta < 100 || end <= 0) return 1;
+  const growthRatio = delta / Math.max(1, start);
+  const forkDeltaRatio = forks.forksDelta / delta;
+  const forkRatio = forks.forksEnd / end;
+  if (growthRatio >= 1 && forkDeltaRatio < 0.005 && forkRatio < 0.01) return 0.2;
+  if (growthRatio >= 0.5 && forkDeltaRatio < 0.01 && forkRatio < 0.02) return 0.5;
+  return 1;
+}
+
+/** Star gain as counted for ranking (raw gain for other metrics). */
+export function effectiveTrendingDelta(entry: TrendingRankEntry): number {
+  return entry.change.delta * growthAnomalyFactor(entry);
+}
+
 export function trendingEntryScore(entry: TrendingRankEntry, relativeGrowth: boolean): number {
   const elapsed = Math.max(1, entry.change.elapsedDays);
-  const dailyRate = entry.change.delta / elapsed;
+  const dailyRate = effectiveTrendingDelta(entry) / elapsed;
   if (!relativeGrowth) return dailyRate;
   return dailyRate / (Math.max(0, entry.change.start) + TRENDING_RELATIVE_BASE_SMOOTHING);
 }
@@ -117,10 +155,11 @@ function compareEntries(
   const scoreDiff = trendingEntryScore(b, relativeGrowth) - trendingEntryScore(a, relativeGrowth);
   if (scoreDiff !== 0) return scoreDiff;
   const dailyDiff =
-    b.change.delta / Math.max(1, b.change.elapsedDays) -
-    a.change.delta / Math.max(1, a.change.elapsedDays);
+    effectiveTrendingDelta(b) / Math.max(1, b.change.elapsedDays) -
+    effectiveTrendingDelta(a) / Math.max(1, a.change.elapsedDays);
   if (dailyDiff !== 0) return dailyDiff;
-  if (b.change.delta !== a.change.delta) return b.change.delta - a.change.delta;
+  const effectiveDiff = effectiveTrendingDelta(b) - effectiveTrendingDelta(a);
+  if (effectiveDiff !== 0) return effectiveDiff;
   if (b.change.end !== a.change.end) return b.change.end - a.change.end;
   return a.title.localeCompare(b.title);
 }

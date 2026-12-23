@@ -1,6 +1,6 @@
 import { getProjectSlug } from "./project-slug.mjs";
 import { isManagedAppIconUrl } from "./app-icon-url.ts";
-import { isFreeModelPricing } from "./model-pricing.ts";
+import { inferCost } from "./cost-inference.ts";
 import { withInferredSecurity } from "./security-classification.ts";
 import { isAccountResaleListing } from "./trust-filter.ts";
 import {
@@ -26,8 +26,6 @@ import type {
 export type CatalogEntityKind = "apps" | "repos" | "models";
 export type EntityLicenseStatus = "open_source" | "unknown";
 export type EntityHostingMode = "cloud" | "self_hosted" | "api";
-
-const VERIFIED_FOSS_LICENSE_RE = /\b(mit|apache|bsd|isc|mpl|gpl|agpl|lgpl|unlicense|cc0|zlib|boost)\b/i;
 
 export interface CatalogEntity {
   id: string;
@@ -177,18 +175,20 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
     ...(entity.tool?.source_urls ?? []),
   ]);
 
-  let costTier: CostTier = "unknown";
-  if (enrichment) {
-    costTier = enrichment.pricingTier;
-  } else if (entity.modelSource === "openrouter" && entity.pricing) {
-    costTier = isFreeModelPricing(entity.pricing) ? "free_tier" : "paid";
-  } else if (entity.radarItem?.license && VERIFIED_FOSS_LICENSE_RE.test(entity.radarItem.license)) {
-    costTier = "open_source_free";
-  } else if (entity.tool?.discovery_sources.some((src) => src.type === "huggingface")) {
-    costTier = "open_source_free";
-  } else if (entity.modelSource === "huggingface") {
-    costTier = "open_source_free";
-  }
+  // Trust Pack 2: cost tier/label from observed evidence only
+  // (lib/cost-inference.ts) — never an invented price.
+  const inferredCost = inferCost({
+    enrichmentTier: enrichment?.pricingTier ?? null,
+    modelSource: entity.modelSource,
+    pricing: entity.pricing,
+    modelId: entity.modelSource === "openrouter" ? entity.id.replace(/^model:or:/, "") : null,
+    license: entity.radarItem?.license ?? null,
+    sourceHref: entity.sourceHref,
+    repoSourceHref: entity.repoSourceHref ?? null,
+    discoverySourceTypes: entity.tool?.discovery_sources.map((src) => src.type),
+    tags: entity.tags,
+  });
+  const costTier: CostTier = inferredCost.tier;
 
   const classified = classifyEntityTasks({
     title: entity.title,
@@ -206,7 +206,7 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
   return {
     ...entity,
     costTier,
-    costLabel: COST_TIER_LABELS[costTier],
+    costLabel: inferredCost.label,
     tasks: mergedTasks,
     capabilities: classified.capabilities,
     ...(enrichment ? { enrichment } : {}),
