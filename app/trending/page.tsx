@@ -38,7 +38,7 @@ export default async function TrendingPage() {
       }
     >
       <TrendingPageView
-        radarReport={slimRadarReportForClient(radarReport, { includeFullTrends: true })}
+        radarReport={slimRadarReportForClient(radarReport, { trendScope: "leaderboards" })}
         toolsReport={toolsReport}
       />
     </Suspense>

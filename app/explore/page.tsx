@@ -36,7 +36,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   return (
     <Suspense fallback={<WorkspaceLoading title="Search the radar" status="Loading the index…" activePage="explore" />}>
       <ExplorePageView
-        radarReport={slimRadarReportForClient(radarReport, { includeFullTrends: true })}
+        radarReport={slimRadarReportForClient(radarReport, { trendScope: "catalog" })}
         toolsReport={toolsReport}
         initialSearchParams={resolvedSearchParams}
       />
