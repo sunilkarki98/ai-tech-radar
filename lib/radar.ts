@@ -1,5 +1,11 @@
-import type { RadarReport, RadarTrendsReport } from "@/types/radar";
+import type {
+  AppTrendObservation,
+  RadarProjectTrend,
+  RadarReport,
+  RadarTrendsReport,
+} from "@/types/radar";
 import { fetchReportWithFallback } from "./fetch-report.ts";
+import { canonicalGithubUrl } from "./trends.ts";
 
 const REPORT_URL =
   process.env.RADAR_REPORT_URL ??
@@ -111,16 +117,167 @@ const CLIENT_UNUSED_ITEM_FIELDS = [
 
 export function slimItemForClient(
   item: RadarReport["items"][number],
+  extraUnusedFields: readonly string[] = [],
 ): RadarReport["items"][number] {
   let slim: Record<string, unknown> | null = null;
   const source = item as unknown as Record<string, unknown>;
-  for (const field of CLIENT_UNUSED_ITEM_FIELDS) {
+  const extra = Array.isArray(extraUnusedFields) ? extraUnusedFields : [];
+  for (const field of [...CLIENT_UNUSED_ITEM_FIELDS, ...extra]) {
     if (field in source) {
       slim ??= { ...source };
       delete slim[field];
     }
   }
   return (slim ?? item) as RadarReport["items"][number];
+}
+
+/**
+ * Observations shipped to leaderboard pages. Daily change needs the last two
+ * snapshots and the sparkline is a visual summary, so a month of history is
+ * plenty; without a cap this payload grows by one observation per tracked
+ * record every day, forever.
+ */
+const LEADERBOARD_OBSERVATION_LIMIT = 31;
+
+/**
+ * Catalog pages (Explore/Watchlist) only look trend projects up by catalog
+ * item URL for the compare view, whose summary reads the first and latest
+ * numeric star observations (plus change_7d). Keeping just those preserves
+ * the summary exactly while dropping the other ~500 tracked projects and
+ * the middle of each history.
+ */
+function slimCatalogProject(project: RadarProjectTrend): RadarProjectTrend {
+  const observations = project.observations ?? [];
+  const numeric = observations.filter((entry) => typeof entry?.stars === "number");
+  const keep = new Set(
+    [observations[0], numeric[0], numeric[numeric.length - 1], observations[observations.length - 1]]
+      .filter(Boolean),
+  );
+  return {
+    ...project,
+    observations: observations
+      .filter((entry) => keep.has(entry))
+      .map((entry) => ({ date: entry.date, stars: entry.stars, forks: null })),
+    change_7d: project.change_7d ? { ...project.change_7d, forks: null } : null,
+    change_30d: null,
+  };
+}
+
+function catalogTrends(report: RadarReport): RadarTrendsReport | null {
+  const trends = report.trends;
+  if (!trends) return null;
+  const itemUrls = new Set(
+    report.items
+      .map((item) => canonicalGithubUrl(item.url))
+      .filter((url): url is string => Boolean(url)),
+  );
+  return {
+    schema_version: trends.schema_version,
+    generated_at: trends.generated_at,
+    coverage: trends.coverage,
+    minimum_window_days: trends.minimum_window_days,
+    projects: trends.projects
+      .filter((project) => {
+        const key = canonicalGithubUrl(project.url);
+        return key !== null && itemUrls.has(key);
+      })
+      .map(slimCatalogProject),
+    ...(trends.model_trends
+      ? {
+          model_trends: {
+            ...trends.model_trends,
+            // Catalog entities only need the latest observation (all-time
+            // downloads for popularity sorting); change windows are
+            // leaderboard-only data.
+            models: trends.model_trends.models.map((model) => ({
+              ...model,
+              observations: model.observations.slice(-1),
+              change_7d: null,
+              change_30d: null,
+            })),
+          },
+        }
+      : {}),
+    ...(trends.openrouter_trends ? { openrouter_trends: trends.openrouter_trends } : {}),
+  };
+}
+
+/**
+ * Trending ranks every tracked record client-side across day/week/month
+ * tabs, so no records can be dropped without changing counts and rankings.
+ * Trim instead what ranking never reads: fork counts, the two unused
+ * metrics on each app observation, and history beyond a month.
+ */
+function leaderboardTrends(report: RadarReport): RadarTrendsReport | null {
+  const trends = report.trends;
+  if (!trends) return null;
+  const cap = <T,>(observations: T[] | undefined): T[] =>
+    (observations ?? []).slice(-LEADERBOARD_OBSERVATION_LIMIT);
+  return {
+    ...trends,
+    projects: trends.projects.map((project) => ({
+      ...project,
+      observations: cap(project.observations).map((entry) => ({
+        date: entry.date,
+        stars: entry.stars,
+        forks: null,
+      })),
+      change_7d: project.change_7d ? { ...project.change_7d, forks: null } : null,
+      change_30d: project.change_30d ? { ...project.change_30d, forks: null } : null,
+    })),
+    ...(trends.demo_trends
+      ? {
+          demo_trends: {
+            ...trends.demo_trends,
+            demos: trends.demo_trends.demos.map((demo) => ({
+              ...demo,
+              observations: cap(demo.observations),
+            })),
+          },
+        }
+      : {}),
+    ...(trends.app_trends
+      ? {
+          app_trends: {
+            ...trends.app_trends,
+            apps: trends.app_trends.apps.map((app) => ({
+              ...app,
+              observations: cap(app.observations).map(
+                (entry) =>
+                  ({ date: entry.date, [app.metric]: entry[app.metric] }) as unknown as AppTrendObservation,
+              ),
+              change_7d: app.change_7d
+                ? {
+                    ...app.change_7d,
+                    likes: app.metric === "likes" ? app.change_7d.likes : null,
+                    points: app.metric === "points" ? app.change_7d.points : null,
+                    stars: app.metric === "stars" ? app.change_7d.stars : null,
+                  }
+                : null,
+              change_30d: app.change_30d
+                ? {
+                    ...app.change_30d,
+                    likes: app.metric === "likes" ? app.change_30d.likes : null,
+                    points: app.metric === "points" ? app.change_30d.points : null,
+                    stars: app.metric === "stars" ? app.change_30d.stars : null,
+                  }
+                : null,
+            })),
+          },
+        }
+      : {}),
+    ...(trends.model_trends
+      ? {
+          model_trends: {
+            ...trends.model_trends,
+            models: trends.model_trends.models.map((model) => ({
+              ...model,
+              observations: cap(model.observations),
+            })),
+          },
+        }
+      : {}),
+  };
 }
 
 /**
@@ -143,13 +300,25 @@ export function slimRadarReportForClient(
     includeFullTrends?: boolean;
     includeTopDiscoveries?: boolean;
     includeExploreModels?: boolean;
+    /**
+     * Page-scoped trend trimming. "catalog" (Explore/Watchlist) ships only
+     * compare-relevant project rows and latest model observations;
+     * "leaderboards" (Trending) keeps every record but caps history and
+     * drops fields ranking never reads. Prefer this over includeFullTrends,
+     * which serializes the entire trends report into the page.
+     */
+    trendScope?: "catalog" | "leaderboards";
   } = {},
 ): RadarReport | null {
   if (!report) return null;
   const trends = report.trends
-    ? options.includeFullTrends
-      ? report.trends
-      : {
+    ? options.trendScope === "catalog"
+      ? catalogTrends(report)
+      : options.trendScope === "leaderboards"
+        ? leaderboardTrends(report)
+        : options.includeFullTrends
+          ? report.trends
+          : {
           schema_version: report.trends.schema_version,
           generated_at: report.trends.generated_at,
           coverage: report.trends.coverage,
@@ -181,10 +350,18 @@ export function slimRadarReportForClient(
     score_note: report.score_note,
     sources_unavailable: report.sources_unavailable,
     top_discoveries: options.includeTopDiscoveries
-      ? report.top_discoveries.map(slimItemForClient)
+      ? report.top_discoveries.map((item) => slimItemForClient(item))
       : [],
     sections: [],
-    items: report.items.map(slimItemForClient),
+    // Trending never renders audience evidence (Explore/Watchlist cards do);
+    // it is the single heaviest item field, and a tool saved from Trending
+    // gets it backfilled from the catalog on the Watchlist page.
+    items: report.items.map((item) =>
+      slimItemForClient(
+        item,
+        options.trendScope === "leaderboards" ? ["audience_evidence"] : [],
+      ),
+    ),
     trends,
   };
 }
