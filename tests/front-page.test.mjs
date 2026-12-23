@@ -248,3 +248,76 @@ test("selectFrontPageHighlights prioritizes HF Space for HF Spaces URLs", () => 
   const result = mod.selectFrontPageHighlights(report, tools);
   assert.equal(result.trendingApps[0].surfaceLabel, "HF Space");
 });
+test("selectFrontPageHighlights excludes account-resale repos and apps", () => {
+  assert.ok(mod, "module should exist");
+  const resaleDescription =
+    "AI 订阅卡网比价：聚合卡网/发卡站报价，对比 ChatGPT Plus、Claude、Gemini 有货最低价。AI subscription price comparison tracker.";
+  const report = {
+    items: [
+      radarItem({
+        title: "xuliang2024/lowb",
+        url: "https://github.com/xuliang2024/lowb",
+        description: resaleDescription,
+        readme_summary: resaleDescription,
+        score: 100,
+        breakout_score: 100,
+      }),
+      radarItem({ title: "example/legit", url: "https://github.com/example/legit" }),
+    ],
+    top_discoveries: [
+      radarItem({
+        title: "xuliang2024/lowb",
+        url: "https://github.com/xuliang2024/lowb",
+        description: resaleDescription,
+      }),
+    ],
+    trends: { projects: [], coverage: { repositories_tracked: 0, snapshot_days: 7 } },
+    total: 2,
+  };
+  const tools = {
+    items: [
+      tool({ name: "Lowb", description: resaleDescription, url: "https://lowb.cc" }),
+      tool(),
+    ],
+    total: 2,
+  };
+  const result = mod.selectFrontPageHighlights(report, tools);
+  assert.deepEqual(result.trendingRepos.map((repo) => repo.title), ["example/legit"]);
+  assert.deepEqual(result.trendingApps.map((app) => app.name), ["Test App"]);
+  assert.equal(result.featuredRepo?.title, "example/legit");
+});
+
+test("front-page cards without a real description get a fallback and rank lower", () => {
+  assert.ok(mod, "module should exist");
+  assert.equal(mod.hasFrontPageDescription("No description provided."), false);
+  assert.equal(mod.hasFrontPageDescription(""), false);
+  assert.equal(mod.hasFrontPageDescription("A real description of this AI tool."), true);
+
+  const described = radarItem({
+    description: "A described AI repository that does useful things.",
+    readme_summary: "A described AI repository that does useful things.",
+    title: "example/described",
+    url: "https://github.com/example/described",
+    score: 80,
+    breakout_score: 80,
+  });
+  const undescribed = radarItem({
+    title: "example/undescribed",
+    url: "https://github.com/example/undescribed",
+    description: "No description provided.",
+    readme_summary: "",
+    score: 90,
+    breakout_score: 90,
+  });
+  const report = {
+    items: [undescribed, described],
+    trends: { projects: [], coverage: { repositories_tracked: 0, snapshot_days: 7 } },
+    total: 2,
+  };
+  const result = mod.selectFrontPageHighlights(report, { items: [] });
+  assert.equal(result.trendingRepos[0].title, "example/described");
+  const fallbackCard = result.trendingRepos.find((repo) => repo.title === "example/undescribed");
+  assert.ok(fallbackCard);
+  assert.notEqual(fallbackCard.description, "No description provided.");
+  assert.ok(fallbackCard.description.includes("open the repository"));
+});

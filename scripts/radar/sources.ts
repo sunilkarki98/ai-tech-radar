@@ -8,6 +8,7 @@ import {
   type MaintenanceStatus,
 } from "./classifiers.ts";
 import { matchSecurityTypes } from "../../lib/security-classification.ts";
+import { isAccountResaleListing } from "../../lib/trust-filter.ts";
 import { aiRepoRelevanceDecision, repoSignalScore, type ScoreBreakdown } from "./scoring.ts";
 
 export type JsonFetcher = <T = unknown>(url: string) => Promise<T>;
@@ -218,6 +219,20 @@ export async function githubRepos(
 
   for (const item of data.items) {
     if (!item || typeof item !== "object" || !item.full_name || !item.html_url) continue;
+    // Trust Pack: never collect grey-market account/subscription resale listings.
+    if (
+      isAccountResaleListing({
+        title: item.full_name,
+        description: item.description,
+        url: item.html_url,
+        homepage: item.homepage,
+        topics: Array.isArray(item.topics)
+          ? item.topics.filter((t): t is string => typeof t === "string")
+          : [],
+      })
+    ) {
+      continue;
+    }
 
     let relevanceEvidence: string[] = [];
     if (requireAiRelevance) {
@@ -472,6 +487,11 @@ export async function hackerNews(ctx: SourceContext = {}): Promise<RadarCollecto
         const points = safeInt(item.points);
         const comments = safeInt(item.num_comments);
         if (points < 5 && comments < 2) continue;
+        if (
+          isAccountResaleListing({ title: item.title, description: item.story_text, url })
+        ) {
+          continue;
+        }
 
         const key = String(item.objectID || url);
         if (byId.has(key)) continue;
@@ -560,6 +580,17 @@ export async function huggingfaceSpaces(ctx: SourceContext = {}): Promise<RadarC
         cardData.title ||
         item.description ||
         `Recently updated AI Space tagged for ${filterTag}.`;
+
+      if (
+        isAccountResaleListing({
+          title: ident,
+          description,
+          url: `https://huggingface.co/spaces/${ident}`,
+          tags: normalizedTags,
+        })
+      ) {
+        continue;
+      }
 
       const candidate: RadarCollectorItem = {
         title: ident,
@@ -810,7 +841,7 @@ async function githubTrending(ctx: SourceContext = {}): Promise<RadarCollectorIt
         pushed_at: now.toISOString(),
       });
     }
-    return results.slice(0, 12);
+    return results.filter((item) => !isAccountResaleListing(item)).slice(0, 12);
   } catch (error) {
     if (error instanceof HttpStatusError && error.status === 404) {
       return [];
@@ -863,7 +894,7 @@ async function githubTrending(ctx: SourceContext = {}): Promise<RadarCollectorIt
           pushed_at: now.toISOString(),
         });
       }
-      return results.slice(0, 12);
+      return results.filter((item) => !isAccountResaleListing(item)).slice(0, 12);
     } catch {
       return [];
     }

@@ -5,6 +5,7 @@ import type {
 } from "@/types/radar";
 import { fetchReportWithFallback } from "./fetch-report.ts";
 import { isManagedAppIconUrl } from "./app-icon-url.ts";
+import { isAccountResaleListing } from "./trust-filter.ts";
 
 const TOOLS_REPORT_URL =
   process.env.TOOLS_REPORT_URL ??
@@ -105,10 +106,25 @@ export function validateToolsReport(value: unknown): ToolDiscoveryReport {
     throw new Error("Tool discovery report has an unexpected shape.");
   }
 
-  const items = value.items.filter(isDiscoveredTool);
-  if (value.items.length > 0 && items.length === 0) {
+  const validItems = value.items.filter(isDiscoveredTool);
+  if (value.items.length > 0 && validItems.length === 0) {
     throw new Error("Tool discovery report contains no valid entries.");
   }
+
+  // Trust Pack, read-side: already-collected resale listings are dropped at
+  // load so Explore apps, category/source hubs, sitemap and profiles are
+  // clean immediately; the collector also filters new candidates at source.
+  // `total` below is recomputed from the filtered items.
+  const items = validItems.filter(
+    (tool) =>
+      !isAccountResaleListing({
+        name: tool.name,
+        description: tool.description,
+        url: tool.url,
+        topics: tool.signals?.topics,
+        tags: tool.categories,
+      }),
+  );
 
   const sources = Array.isArray(value.sources)
     ? value.sources.filter((source): source is { name: string; status: "available" | "partial" } => {
