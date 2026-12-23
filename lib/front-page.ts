@@ -1,3 +1,4 @@
+import { isAccountResaleListing } from "./trust-filter.ts";
 import type {
   RadarItem,
   RadarProjectTrend,
@@ -207,6 +208,26 @@ function buildTrendDeltaMap(
 
 export const RISING_MAX_STARS = 25_000;
 
+const PLACEHOLDER_DESCRIPTIONS = new Set([
+  "no description provided.",
+  "no description provided",
+  "open-source ai repository.",
+  "open-source ai repository",
+]);
+
+/** True when a card has a real description, not a collector placeholder. */
+export function hasFrontPageDescription(value: string | null | undefined): boolean {
+  const text = (value ?? "").trim();
+  return text.length >= 12 && !PLACEHOLDER_DESCRIPTIONS.has(text.toLowerCase());
+}
+
+export function frontPageDescription(
+  value: string | null | undefined,
+  fallback: string,
+): string {
+  return hasFrontPageDescription(value) ? (value as string).trim() : fallback;
+}
+
 export function isRisingRepoCandidate(item: RadarItem): boolean {
   if (
     item.url.includes("huggingface.co/papers/") ||
@@ -259,6 +280,16 @@ export function selectFrontPageHighlights(
 
   const repoCandidates = items
     .filter((item) => isRisingRepoCandidate(item))
+    .filter(
+      (item) =>
+        !isAccountResaleListing({
+          title: item.title,
+          description: item.description,
+          url: item.url,
+          homepage: item.homepage,
+          topics: item.topics,
+        }),
+    )
     .map((item) => {
       const ghKey = normalizeGithubKey(item.url);
       const trend = ghKey ? deltaByGithub.get(ghKey) : undefined;
@@ -270,10 +301,15 @@ export function selectFrontPageHighlights(
         item,
         deltaStars,
         growthPercent,
+        // Cards without a real description rank below described peers.
         rankValue:
           (isNewOrEmerging ? 25 : 0) +
           risingVelocityScore(item.stars, deltaStars, growthPercent) +
-          (item.breakout_score ?? item.score ?? 0),
+          (item.breakout_score ?? item.score ?? 0) -
+          (hasFrontPageDescription(item.readme_summary) ||
+          hasFrontPageDescription(item.description)
+            ? 0
+            : 40),
       };
     })
     .sort((a, b) => {
@@ -285,7 +321,10 @@ export function selectFrontPageHighlights(
 
   const trendingRepos: FrontPageRepoHighlight[] = repoCandidates.slice(0, limit).map(({ item, deltaStars, growthPercent }) => ({
     title: item.title,
-    description: item.readme_summary || item.description || "Open-source AI repository.",
+    description: frontPageDescription(
+      hasFrontPageDescription(item.readme_summary) ? item.readme_summary : item.description,
+      `${item.agent_type || item.category} project on GitHub — open the repository to see what it does.`,
+    ),
     url: item.url,
     category: item.agent_type || item.category,
     language: item.language && item.language !== "Not listed" ? item.language : undefined,
@@ -297,6 +336,14 @@ export function selectFrontPageHighlights(
   }));
 
   const appCandidates = (toolsReport?.items ?? [])
+    .filter(
+      (tool) =>
+        !isAccountResaleListing({
+          name: tool.name,
+          description: tool.description,
+          url: tool.url,
+        }),
+    )
     .map((tool) => {
       const ghKey = [tool.url, ...(tool.source_urls ?? [])]
         .map((entry) => normalizeGithubKey(entry))
@@ -320,7 +367,8 @@ export function selectFrontPageHighlights(
           : 0;
       const sourceScore =
         platformBoost +
-        breakoutBoost +
+        breakoutBoost -
+        (hasFrontPageDescription(tool.description) ? 0 : 150) +
         (tool.signals?.likes ?? 0) * 3 +
         (tool.signals?.points ?? 0) * 2 +
         Math.min(tool.signals?.stars ?? 0, RISING_MAX_STARS) * 0.005;
@@ -338,7 +386,10 @@ export function selectFrontPageHighlights(
     .slice(0, limit)
     .map(({ tool, sourceTypes, deltaStars }) => ({
       name: tool.name,
-      description: tool.description,
+      description: frontPageDescription(
+        tool.description,
+        `${tool.categories[0] ?? "AI"} app — open it to see what it does.`,
+      ),
       liveUrl: tool.url,
       iconUrl: tool.icon_url,
       category: tool.categories[0] ?? "AI app",
@@ -357,6 +408,18 @@ export function selectFrontPageHighlights(
     trackedTrends: report?.trends?.coverage.repositories_tracked ?? 0,
     trendingRepos,
     trendingApps,
-    featuredRepo: repoCandidates[0]?.item ?? report?.top_discoveries?.[0] ?? items[0] ?? null,
+    featuredRepo:
+      repoCandidates[0]?.item ??
+      [...(report?.top_discoveries ?? []), ...items].find(
+        (item) =>
+          !isAccountResaleListing({
+            title: item.title,
+            description: item.description,
+            url: item.url,
+            homepage: item.homepage,
+            topics: item.topics,
+          }),
+      ) ??
+      null,
   };
 }

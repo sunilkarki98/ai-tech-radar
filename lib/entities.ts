@@ -2,6 +2,7 @@ import { getProjectSlug } from "./project-slug.mjs";
 import { isManagedAppIconUrl } from "./app-icon-url.ts";
 import { isFreeModelPricing } from "./model-pricing.ts";
 import { withInferredSecurity } from "./security-classification.ts";
+import { isAccountResaleListing } from "./trust-filter.ts";
 import {
   COST_TIER_LABELS,
   classifyEntityTasks,
@@ -419,7 +420,33 @@ export function buildCatalogEntities(options: {
     }
   }
 
-  const sorted = [...entries.values()].sort((a, b) => {
+  // Trust Pack: never surface account-resale listings in the catalog, even
+  // when a caller passes already-collected raw data. Judged on the merged
+  // entity (app + repo halves together) so a resale repo cannot hide behind
+  // a clean app listing, or vice versa. This single filter keeps Explore
+  // search/facet counts, tool profiles (resale slug -> not found), sitemap
+  // and toolkit suggestions consistent with each other.
+  const trusted = [...entries.values()].filter(
+    (entity) =>
+      !isAccountResaleListing({
+        title: entity.title,
+        description: [
+          entity.description,
+          entity.tool?.name,
+          entity.tool?.description,
+          entity.radarItem?.title,
+          entity.radarItem?.description,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        url: entity.sourceHref,
+        homepage: entity.radarItem?.homepage ?? entity.repoSourceHref,
+        topics: entity.radarItem?.topics,
+        tags: entity.tags,
+      }),
+  );
+
+  const sorted = trusted.sort((a, b) => {
     const timeDiff = parseIsoMs(b.updatedAt) - parseIsoMs(a.updatedAt);
     if (timeDiff !== 0) return timeDiff;
     if (a.kinds.includes("models") && b.kinds.includes("models")) {

@@ -1,5 +1,6 @@
 import type { RadarReport, RadarTrendsReport } from "@/types/radar";
 import { fetchReportWithFallback } from "./fetch-report.ts";
+import { isAccountResaleListing } from "./trust-filter.ts";
 
 const REPORT_URL =
   process.env.RADAR_REPORT_URL ??
@@ -64,8 +65,200 @@ async function loadTrendsReport(): Promise<RadarTrendsReport | null> {
   });
 }
 
+type RadarItem = RadarReport["items"][number];
+
+function radarItemCandidate(item: RadarItem) {
+  return {
+    title: item.title,
+    description: item.description,
+    url: item.url,
+    homepage: item.homepage,
+    topics: item.topics,
+    tags: item.tags,
+  };
+}
+
+function normalizeUrlForExclusion(value?: string | null): string {
+  if (!value) return "";
+  try {
+    const url = new URL(value.trim());
+    return `${url.hostname.toLowerCase().replace(/^www\./, "")}${url.pathname.replace(/\/+$/, "")}`.toLowerCase();
+  } catch {
+    return value.trim().toLowerCase().replace(/\/+$/, "");
+  }
+}
+
+/** URLs of resale listings present in a raw report, for cross-referencing trends. */
+function resaleItemUrls(report: RadarReport): Set<string> {
+  const urls = new Set<string>();
+  const pool = [
+    ...(report.items ?? []),
+    ...(report.top_discoveries ?? []),
+    ...(report.sections ?? []).flatMap((section) => section.items ?? []),
+  ];
+  for (const item of pool) {
+    if (item && isAccountResaleListing(radarItemCandidate(item))) {
+      urls.add(normalizeUrlForExclusion(item.url));
+      if (item.homepage) urls.add(normalizeUrlForExclusion(item.homepage));
+    }
+  }
+  return urls;
+}
+
+/**
+ * Trust Pack, read-side: drop account-resale listings from an already
+ * collected report so Explore, the public API, RSS, sitemap, profiles and
+ * every other surface are clean immediately on deploy, without waiting for
+ * the next daily collect (the collector filters new data at the source).
+ * Counts are adjusted by the number removed so facets/stats stay consistent.
+ */
+export function sanitizeRadarReport(report: RadarReport): RadarReport {
+  const items = (report.items ?? []).filter(
+    (item) => !isAccountResaleListing(radarItemCandidate(item)),
+  );
+  const removed = (report.items?.length ?? 0) - items.length;
+  return {
+    ...report,
+    total:
+      typeof report.total === "number"
+        ? Math.max(0, report.total - removed)
+        : items.length,
+    top_discoveries: (report.top_discoveries ?? []).filter(
+      (item) => !isAccountResaleListing(radarItemCandidate(item)),
+    ),
+    sections: (report.sections ?? []).map((section) => ({
+      ...section,
+      items: (section.items ?? []).filter(
+        (item) => !isAccountResaleListing(radarItemCandidate(item)),
+      ),
+    })),
+    items,
+  };
+}
+
+/**
+ * Drop resale entries from trend tables. Demo/app/model/OpenRouter rows carry
+ * descriptions and are judged directly; project rows only have title/url, so
+ * they are also cross-referenced against `excludedUrls` (resale listings
+ * found in the radar report) — that is how a description-less trend row for
+ * e.g. xuliang2024/lowb is removed before the collector prunes it.
+ */
+export function sanitizeTrendsReport(
+  trends: RadarTrendsReport,
+  excludedUrls: ReadonlySet<string> = new Set(),
+): RadarTrendsReport {
+  const isExcludedUrl = (url?: string | null) =>
+    excludedUrls.has(normalizeUrlForExclusion(url));
+
+  const projects = (trends.projects ?? []).filter(
+    (project) =>
+      !isExcludedUrl(project.url) &&
+      !isAccountResaleListing({ title: project.title, url: project.url }),
+  );
+  const removedProjects = (trends.projects?.length ?? 0) - projects.length;
+
+  const filterNamed = <T extends { name: string; url: string; description?: string | null; tags?: string[] }>(
+    rows: T[] | undefined,
+  ): { rows: T[]; removed: number } => {
+    const kept = (rows ?? []).filter(
+      (row) =>
+        !isExcludedUrl(row.url) &&
+        !isAccountResaleListing({
+          name: row.name,
+          description: row.description,
+          url: row.url,
+          tags: row.tags,
+        }),
+    );
+    return { rows: kept, removed: (rows?.length ?? 0) - kept.length };
+  };
+
+  const demos = trends.demo_trends ? filterNamed(trends.demo_trends.demos) : null;
+  const apps = trends.app_trends ? filterNamed(trends.app_trends.apps) : null;
+  const models = trends.model_trends ? filterNamed(trends.model_trends.models) : null;
+
+  const openrouter = trends.openrouter_trends
+    ? {
+        ...trends.openrouter_trends,
+        apps: sanitizeOpenRouterPeriods(trends.openrouter_trends.apps, isExcludedUrl),
+        models: sanitizeOpenRouterPeriods(trends.openrouter_trends.models, isExcludedUrl),
+      }
+    : trends.openrouter_trends;
+
+  return {
+    ...trends,
+    coverage: {
+      ...trends.coverage,
+      repositories_tracked: Math.max(
+        0,
+        (trends.coverage?.repositories_tracked ?? projects.length) - removedProjects,
+      ),
+    },
+    projects,
+    ...(trends.demo_trends && demos
+      ? {
+          demo_trends: {
+            ...trends.demo_trends,
+            demos_tracked: Math.max(0, trends.demo_trends.demos_tracked - demos.removed),
+            demos: demos.rows,
+          },
+        }
+      : {}),
+    ...(trends.app_trends && apps
+      ? {
+          app_trends: {
+            ...trends.app_trends,
+            apps_tracked: Math.max(0, trends.app_trends.apps_tracked - apps.removed),
+            apps: apps.rows,
+          },
+        }
+      : {}),
+    ...(trends.model_trends && models
+      ? {
+          model_trends: {
+            ...trends.model_trends,
+            models_tracked: Math.max(0, trends.model_trends.models_tracked - models.removed),
+            models: models.rows,
+          },
+        }
+      : {}),
+    ...(openrouter ? { openrouter_trends: openrouter } : {}),
+  };
+}
+
+function sanitizeOpenRouterPeriods(
+  periods: NonNullable<RadarTrendsReport["openrouter_trends"]>["apps"],
+  isExcludedUrl: (url?: string | null) => boolean,
+) {
+  if (!periods) return periods;
+  const result: Record<string, unknown> = {};
+  for (const [period, data] of Object.entries(periods)) {
+    if (!data) {
+      result[period] = data;
+      continue;
+    }
+    const rows = (data.rows ?? [])
+      .filter(
+        (row) =>
+          !isExcludedUrl(row.url) &&
+          !isExcludedUrl(row.website_url) &&
+          !isAccountResaleListing({
+            name: row.name,
+            description: row.description,
+            url: row.url,
+            homepage: row.website_url,
+            tags: row.categories,
+          }),
+      )
+      .map((row, index) => ({ ...row, rank: index + 1 }));
+    result[period] = { ...data, rows };
+  }
+  return result as typeof periods;
+}
+
 export async function getTrendsReport(): Promise<RadarTrendsReport | null> {
-  return loadTrendsReport();
+  const trends = await loadTrendsReport();
+  return trends ? sanitizeTrendsReport(trends) : null;
 }
 
 /**
@@ -80,7 +273,10 @@ export async function getRadarReport(): Promise<RadarReport | null> {
   ]);
 
   if (!report) return null;
-  return { ...report, trends };
+  return {
+    ...sanitizeRadarReport(report),
+    trends: trends ? sanitizeTrendsReport(trends, resaleItemUrls(report)) : null,
+  };
 }
 
 /**
@@ -95,7 +291,7 @@ export async function getRadarReport(): Promise<RadarReport | null> {
  *   - `created` vs `created_at`, `default_branch`, `is_fork`,
  *     `open_issues_count`, `watchers`, `latest_release_prerelease`:
  *     not declared on `RadarItem` or never read client-side.
- * The full report is still served unchanged by /api/radar and RSS.
+ * The full (trust-sanitized) report is served by /api/radar and RSS.
  */
 const CLIENT_UNUSED_ITEM_FIELDS = [
   "score_breakdown",
@@ -133,9 +329,9 @@ export function slimItemForClient(
  *   - Items are kept even when `score` is null: the 15 null-scored items
  *     are the Hacker News / HF-papers lane, rendered by discovery cards
  *     that only need title/url/description/points.
- *   - `total` is intentionally left as the collector's count (311), even
- *     though no items are dropped here; stats on the landing page count
- *     from `items`, not from `total`.
+ *   - Account-resale listings are dropped here too (defense in depth for
+ *     callers passing a raw report), with `total` adjusted by the number
+ *     removed so Explore counts stay consistent with the items shown.
  */
 export function slimRadarReportForClient(
   report: RadarReport | null,
@@ -146,6 +342,11 @@ export function slimRadarReportForClient(
   } = {},
 ): RadarReport | null {
   if (!report) return null;
+  const excludedUrls = resaleItemUrls(report);
+  report = {
+    ...sanitizeRadarReport(report),
+    trends: report.trends ? sanitizeTrendsReport(report.trends, excludedUrls) : report.trends,
+  };
   const trends = report.trends
     ? options.includeFullTrends
       ? report.trends

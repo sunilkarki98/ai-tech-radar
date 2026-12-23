@@ -1,5 +1,6 @@
 import type { RadarProjectTrend, RadarReport, RadarTrendsReport } from "@/types/radar";
 import { getProjectSlug } from "./project-slug.mjs";
+import { isAccountResaleListing } from "./trust-filter.ts";
 
 export interface BadgeModel {
   found: boolean;
@@ -64,7 +65,22 @@ export function resolveBadgeModel(
   const normalizedSlug = slug.trim().toLowerCase();
   const labelText = "AI Tech Radar";
 
-  const liveItem = (report?.items ?? []).find((item) => getProjectSlug(item.title) === normalizedSlug);
+  const slugItem = (report?.items ?? []).find((item) => getProjectSlug(item.title) === normalizedSlug);
+  // Trust Pack: a resale listing gets no "featured" badge, and must not fall
+  // through to the rotated-trend fallback below.
+  if (
+    slugItem &&
+    isAccountResaleListing({
+      title: slugItem.title,
+      description: slugItem.description,
+      url: slugItem.url,
+      homepage: slugItem.homepage,
+      topics: slugItem.topics,
+    })
+  ) {
+    return { found: false, labelText, valueText: "not tracked" };
+  }
+  const liveItem = slugItem;
   const trendList = trends?.projects ?? report?.trends?.projects ?? [];
 
   if (liveItem) {

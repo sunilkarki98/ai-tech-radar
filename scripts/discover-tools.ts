@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { isCodeRepoUrl } from "../lib/link-label.ts";
+import { isAccountResaleListing } from "../lib/trust-filter.ts";
 import {
   fetchJson,
   fetchPublicJson,
@@ -620,6 +621,17 @@ export async function pypiCandidates(
 export function mergeCandidates(candidates: CandidateRecord[]): CandidateRecord[] {
   const merged = new Map<string, CandidateRecord>();
   for (const candidate of candidates) {
+    // Trust Pack: never collect grey-market account/subscription resale listings.
+    if (
+      isAccountResaleListing({
+        name: candidate.name,
+        description: candidate.description,
+        url: candidate.url,
+        homepage: candidate.source_url,
+      })
+    ) {
+      continue;
+    }
     const url = normalizeUrl(candidate.url);
     if (!url) continue;
     let current = merged.get(url);

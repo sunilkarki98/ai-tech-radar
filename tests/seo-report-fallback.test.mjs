@@ -1,13 +1,24 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { afterEach, test } from "node:test";
-import { getRadarReport, slimRadarReportForClient } from "../lib/radar.ts";
+import { getRadarReport, sanitizeRadarReport, sanitizeTrendsReport, slimRadarReportForClient } from "../lib/radar.ts";
 import { getToolsReport } from "../lib/tool-discovery.ts";
 
 const localRadar = JSON.parse(await readFile(new URL("../reports/latest.json", import.meta.url), "utf8"));
 const localTrends = JSON.parse(await readFile(new URL("../reports/trends.json", import.meta.url), "utf8"));
 const localTools = JSON.parse(await readFile(new URL("../reports/tools.json", import.meta.url), "utf8"));
 const originalFetch = globalThis.fetch;
+// Trust Pack: reports are trust-sanitized at load, so bundled-data counts
+// exclude any already-collected account-resale listings (e.g. lowb).
+const cleanLocalRadar = sanitizeRadarReport(localRadar);
+const cleanLocalTrends = sanitizeTrendsReport(
+  localTrends,
+  new Set(
+    localRadar.items
+      .filter((item) => !cleanLocalRadar.items.includes(item))
+      .map((item) => new URL(item.url).hostname.replace(/^www\./, "") + new URL(item.url).pathname.replace(/\/+$/, "")),
+  ),
+);
 
 function jsonResponse(body) {
   return new Response(JSON.stringify(body), {
@@ -35,7 +46,7 @@ test("uses the bundled radar report when the remote report is empty", async () =
 
   const report = await getRadarReport();
 
-  assert.equal(report?.items.length, localRadar.items.length);
+  assert.equal(report?.items.length, cleanLocalRadar.items.length);
   assert.equal(report?.items[0]?.title, localRadar.items[0]?.title);
 });
 
@@ -84,8 +95,8 @@ test("prefers newer bundled radar and trends reports over stale remote reports",
 
   const report = await getRadarReport();
 
-  assert.equal(report?.items.length, localRadar.items.length);
-  assert.equal(report?.trends?.projects.length, localTrends.projects.length);
+  assert.equal(report?.items.length, cleanLocalRadar.items.length);
+  assert.equal(report?.trends?.projects.length, cleanLocalTrends.projects.length);
 });
 
 test("slimRadarReportForClient strips heavy sections and optional trend tables", () => {
@@ -96,8 +107,8 @@ test("slimRadarReportForClient strips heavy sections and optional trend tables",
   const slim = slimRadarReportForClient(full);
   assert.equal(slim?.sections.length, 0);
   assert.equal(slim?.top_discoveries.length, 0);
-  assert.equal(slim?.items.length, localRadar.items.length);
-  assert.equal(slim?.trends?.projects.length, localTrends.projects.length);
+  assert.equal(slim?.items.length, cleanLocalRadar.items.length);
+  assert.equal(slim?.trends?.projects.length, cleanLocalTrends.projects.length);
   assert.equal(slim?.trends?.app_trends, undefined);
   assert.equal(slim?.trends?.model_trends, undefined);
 
