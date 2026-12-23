@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+import { getProjectSlug } from "@/lib/project-slug";
 import { isManagedAppIconUrl } from "@/lib/app-icon-url";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type {
@@ -803,6 +805,13 @@ export function usePersonalRadar(
 
   const toggleSaved = useCallback((item: RadarItem) => {
     const targetNorm = normalizeWatchlistUrl(item.url);
+    const wasSaved = currentProfile().savedItems.some(
+      (saved) => normalizeWatchlistUrl(saved.url) === targetNorm,
+    );
+    trackEvent(wasSaved ? "watchlist_remove" : "watchlist_save", {
+      slug: getProjectSlug(item.title),
+      item_type: "repo",
+    });
     updateProfile((profile) => {
       const exists = profile.savedItems.some((saved) => normalizeWatchlistUrl(saved.url) === targetNorm);
       const savedItems = exists
@@ -828,6 +837,13 @@ export function usePersonalRadar(
 
   const toggleSavedTool = useCallback((tool: DiscoveredTool) => {
     const targetNorm = normalizeWatchlistUrl(tool.url);
+    const wasSaved = currentProfile().savedTools.some(
+      (saved) => normalizeWatchlistUrl(saved.url) === targetNorm,
+    );
+    trackEvent(wasSaved ? "watchlist_remove" : "watchlist_save", {
+      slug: getProjectSlug(tool.name),
+      item_type: "app",
+    });
     updateProfile((profile) => {
       const exists = profile.savedTools.some((saved) => normalizeWatchlistUrl(saved.url) === targetNorm);
       const savedTools = exists
@@ -853,6 +869,13 @@ export function usePersonalRadar(
 
   const toggleSavedModel = useCallback((model: SavedModel) => {
     const targetNorm = normalizeWatchlistUrl(model.url);
+    const wasSaved = currentProfile().savedModels.some(
+      (saved) => normalizeWatchlistUrl(saved.url) === targetNorm,
+    );
+    trackEvent(wasSaved ? "watchlist_remove" : "watchlist_save", {
+      slug: getProjectSlug(model.name),
+      item_type: "model",
+    });
     updateProfile((profile) => {
       const exists = profile.savedModels.some((saved) => normalizeWatchlistUrl(saved.url) === targetNorm);
       const savedModels = exists

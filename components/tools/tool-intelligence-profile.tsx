@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -24,6 +25,7 @@ import { formatCompactCount, formatDisplayDate } from "@/lib/format";
 import { formatContextWindow, formatModelPricingDetail, hasModelPricing, isFreeModelPricing } from "@/lib/model-pricing";
 import { getSecurityToolRole } from "@/lib/security-tool-role";
 import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
+import { outboundDestinationType, trackEvent } from "@/lib/analytics";
 import { buildBadgeEmbed } from "@/lib/sharing";
 import { siteUrl } from "@/lib/site-url";
 import { TASK_DEFINITIONS } from "@/lib/taxonomy";
@@ -55,6 +57,24 @@ export function ToolIntelligenceProfile({
     toggleSavedTool,
     toggleSavedModel,
   } = usePersonalRadar();
+
+  const viewedSlugRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (viewedSlugRef.current === entity.slug) return;
+    viewedSlugRef.current = entity.slug;
+    trackEvent("tool_profile_view", {
+      slug: entity.slug,
+      item_type: entity.kinds.join("+"),
+    });
+  }, [entity.slug, entity.kinds]);
+
+  function trackOutbound(url: string, linkType: string) {
+    trackEvent("outbound_click", {
+      slug: entity.slug,
+      link_type: linkType,
+      destination_type: outboundDestinationType(url),
+    });
+  }
 
   const kindLabel =
     entity.kinds.includes("apps") && entity.kinds.includes("repos")
@@ -229,6 +249,7 @@ export function ToolIntelligenceProfile({
                 href={entity.sourceHref}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackOutbound(entity.sourceHref, "source")}
               >
                 Open source{" "}
                 {isGithubUrl(entity.sourceHref) ? (
@@ -243,6 +264,7 @@ export function ToolIntelligenceProfile({
                   href={entity.repoSourceHref}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackOutbound(entity.repoSourceHref!, "repository")}
                 >
                   {isGithubUrl(entity.repoSourceHref) ? (
                     <GithubIcon size={15} />
@@ -258,6 +280,7 @@ export function ToolIntelligenceProfile({
                   href={homepageHref}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackOutbound(homepageHref, "homepage")}
                 >
                   Homepage <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
@@ -493,11 +516,11 @@ export function ToolIntelligenceProfile({
               />
               <div className={styles.badgeSnippet}>
                 <code>{badgeEmbed.markdown}</code>
-                <CopyTextButton text={badgeEmbed.markdown} label="Copy Markdown" ariaLabel="Copy Markdown badge snippet" />
+                <CopyTextButton text={badgeEmbed.markdown} label="Copy Markdown" ariaLabel="Copy Markdown badge snippet" onCopy={() => trackEvent("badge_embed_copy", { slug: badgeSlug, format: "markdown" })} />
               </div>
               <div className={styles.badgeSnippet}>
                 <code>{badgeEmbed.html}</code>
-                <CopyTextButton text={badgeEmbed.html} label="Copy HTML" ariaLabel="Copy HTML badge snippet" />
+                <CopyTextButton text={badgeEmbed.html} label="Copy HTML" ariaLabel="Copy HTML badge snippet" onCopy={() => trackEvent("badge_embed_copy", { slug: badgeSlug, format: "html" })} />
               </div>
             </div>
           </section>

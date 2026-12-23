@@ -2,9 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import styles from "./share-actions.module.css";
 
 type CopyState = "idle" | "copied" | "failed";
+
+function currentSurface(): string {
+  const segment = window.location.pathname.split("/").filter(Boolean)[0];
+  if (!segment) return "home";
+  return segment === "tools" ? "tool_profile" : segment;
+}
 
 async function copyToClipboard(text: string): Promise<boolean> {
   try {
@@ -71,6 +78,7 @@ export function ShareButton({
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({ title, text, url: shareUrl });
+        trackEvent("share", { surface: currentSurface(), method: "native" });
         return;
       } catch (error) {
         // Dismissing the share sheet is not a failure; anything else
@@ -78,7 +86,9 @@ export function ShareButton({
         if (error instanceof DOMException && error.name === "AbortError") return;
       }
     }
-    await copy(shareUrl);
+    if (await copy(shareUrl)) {
+      trackEvent("share", { surface: currentSurface(), method: "copy_link" });
+    }
   }
 
   return (
@@ -106,10 +116,13 @@ export function CopyTextButton({
   text,
   label = "Copy",
   ariaLabel,
+  onCopy,
 }: {
   text: string;
   label?: string;
   ariaLabel?: string;
+  /** Fired after a successful copy (e.g. analytics). */
+  onCopy?: () => void;
 }) {
   const [state, copy] = useCopyFeedback();
 
@@ -117,7 +130,7 @@ export function CopyTextButton({
     <button
       type="button"
       className={styles.button}
-      onClick={() => void copy(text)}
+      onClick={() => void copy(text).then((copied) => { if (copied) onCopy?.(); })}
       aria-label={ariaLabel ?? label}
     >
       {state === "copied" ? (
