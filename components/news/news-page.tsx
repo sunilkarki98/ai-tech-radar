@@ -90,7 +90,12 @@ export function NewsPageView({
           </div>
           <div className="news-toolbar">
             <div className="news-category-pills" role="group" aria-label="Filter news by desk">
-              {NEWS_CATEGORIES.map((entry) => {
+              {NEWS_CATEGORIES.filter(
+                (entry) =>
+                  entry.id === "all" ||
+                  category === entry.id ||
+                  (report?.items.some((item) => item.category === entry.id) ?? false),
+              ).map((entry) => {
                 const count =
                   entry.id === "all"
                     ? (report?.items.length ?? 0)

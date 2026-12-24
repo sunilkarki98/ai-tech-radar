@@ -5,7 +5,7 @@ import { getRadarReport } from "@/lib/radar";
 import { latestValidDate } from "@/lib/sharing";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { siteUrl } from "@/lib/site-url";
-import { getEligibleToolCategories, getEligibleToolSources } from "@/lib/seo-hubs";
+import { getEligibleCategories, getEligibleToolSources } from "@/lib/seo-hubs";
 import { TASK_GUIDES } from "@/lib/task-recommender";
 
 export const revalidate = 3600;
@@ -60,12 +60,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: entity.enrichment ? 0.75 : 0.65,
     }));
 
-  const categoryPages: MetadataRoute.Sitemap = getEligibleToolCategories(toolsReport?.items ?? []).map(
+  const categoryPages: MetadataRoute.Sitemap = getEligibleCategories(entities).map(
     (category) => ({
       url: `${siteUrl}/tools/category/${category.slug}`,
-      lastModified: toolsModified,
-      changeFrequency: "weekly",
-      priority: 0.55,
+      lastModified: catalogModified,
+      changeFrequency: "daily",
+      priority: 0.7,
     }),
   );
 

@@ -18,11 +18,12 @@ test("Explore search matches repository topics, tags, and language", () => {
   assert.equal(exploreSearch.matchesExploreSearch?.(entry, "rust"), true);
 });
 
-test("Explore search matches discovered app categories and topics", () => {
+test("Explore search matches visitor categories, synonyms and topics", () => {
   const entry = {
     title: "Voice Desk",
     description: "A meeting assistant.",
-    category: "AI app",
+    category: "Video & audio",
+    categories: ["video-audio"],
     tool: {
       categories: ["Speech & audio"],
       signals: { topics: ["transcription", "diarization"] },
@@ -30,7 +31,8 @@ test("Explore search matches discovered app categories and topics", () => {
   };
 
   assert.equal(exploreSearch.matchesExploreSearch?.(entry, "diarization"), true);
-  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "speech & audio"), true);
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "video & audio"), true);
+  assert.equal(exploreSearch.matchesExploreSearch?.(entry, "voice"), true);
 });
 
 test("Explore search matches AI model pipeline tags and ecosystem tags", () => {

@@ -4,6 +4,11 @@ import { inferCost } from "./cost-inference.ts";
 import { withInferredSecurity } from "./security-classification.ts";
 import { isAccountResaleListing } from "./trust-filter.ts";
 import {
+  assignCategories,
+  primaryCategoryLabel,
+  type CategoryId,
+} from "./categories.ts";
+import {
   COST_TIER_LABELS,
   classifyEntityTasks,
   type CostTier,
@@ -33,7 +38,12 @@ export interface CatalogEntity {
   title: string;
   description: string;
   kinds: CatalogEntityKind[];
+  /** Primary visitor category label (one of the 10 in lib/categories). */
   category: string;
+  /** All visitor categories, strongest first, max 3. Empty = uncategorized. */
+  categories: CategoryId[];
+  /** Internal collector lane / pipeline tag / old app category. Never shown. */
+  sourceCategory?: string;
   sourceHref: string;
   repoSourceHref?: string;
   iconUrl?: string;
@@ -193,10 +203,30 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
   const classified = classifyEntityTasks({
     title: entity.title,
     description: entity.description,
-    category: entity.category,
+    category: entity.sourceCategory ?? entity.category,
     tags: entity.tags,
     tool: entity.tool,
     radarItem: entity.radarItem,
+  });
+
+  const categories = assignCategories({
+    title: entity.title,
+    description: entity.description,
+    tags: [
+      ...(entity.tags ?? []),
+      ...(entity.tool?.signals?.topics ?? []),
+      ...(entity.radarItem?.topics ?? []),
+      ...(entity.radarItem?.tags ?? []),
+    ],
+    internalCategory: entity.sourceCategory,
+    internalCategories: [
+      ...(entity.tool?.categories ?? []),
+      ...(entity.radarItem?.categories ?? []),
+    ],
+    kinds: entity.kinds,
+    pipelineTag: entity.modelSource === "huggingface" ? entity.sourceCategory : null,
+    agentEcosystem: Boolean(entity.radarItem?.agent_ecosystem),
+    securityEcosystem: Boolean(entity.radarItem?.security_ecosystem),
   });
 
   const mergedTasks = enrichment?.taskOverrides
@@ -205,6 +235,8 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
 
   return {
     ...entity,
+    categories,
+    category: primaryCategoryLabel(categories),
     costTier,
     costLabel: inferredCost.label,
     tasks: mergedTasks,
@@ -222,7 +254,9 @@ function appToEntity(tool: DiscoveredTool): CatalogEntity {
     title: tool.name,
     description: tool.description,
     kinds: ["apps"],
-    category: tool.categories[0] ?? "AI app",
+    category: "Uncategorized",
+    categories: [],
+    sourceCategory: tool.categories[0] ?? "AI app",
     sourceHref: tool.url,
     ...(sourceRepo ? { repoSourceHref: sourceRepo } : {}),
     ...(isManagedAppIconUrl(tool.icon_url) ? { iconUrl: tool.icon_url } : {}),
@@ -248,7 +282,9 @@ function repoToEntity(item: RadarItem): CatalogEntity {
     title: item.title,
     description: item.description || item.readme_summary || "Open the original source for details.",
     kinds: ["repos"],
-    category: radarItem.security_ecosystem ? "Security & Ethical Hacking" : item.category,
+    category: "Uncategorized",
+    categories: [],
+    sourceCategory: radarItem.security_ecosystem ? "Security & Ethical Hacking" : item.category,
     sourceHref: item.url,
     updatedAt: item.pushed_at ?? item.latest_release_published_at ?? item.updated ?? "",
     stars: item.stars,
@@ -272,7 +308,9 @@ function openRouterModelToEntity(row: OpenRouterUsageRow, updatedAt: string): Ca
     title: row.name,
     description: row.description || `API model by ${provider} routed on OpenRouter.`,
     kinds: ["models"],
-    category: "OpenRouter model",
+    category: "Uncategorized",
+    categories: [],
+    sourceCategory: "OpenRouter model",
     sourceHref: row.url,
     updatedAt,
     tokens: row.total_tokens,
@@ -312,7 +350,9 @@ function hfModelToEntity(model: ModelTrendRecord): CatalogEntity {
     title: model.name,
     description: model.description || `${taskLabel} model on Hugging Face · ${downloadsLabel}`,
     kinds: ["models"],
-    category: taskLabel,
+    category: "Uncategorized",
+    categories: [],
+    sourceCategory: model.pipeline_tag ?? taskLabel,
     sourceHref: model.url,
     ...(isManagedAppIconUrl(model.icon_url) ? { iconUrl: model.icon_url } : {}),
     updatedAt: model.latest_observed,
@@ -328,6 +368,59 @@ function hfModelToEntity(model: ModelTrendRecord): CatalogEntity {
     tasks: [],
     capabilities: [],
   };
+}
+
+
+function normalizedTitleKey(title: string): string {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function descriptionTokens(description: string): Set<string> {
+  return new Set(
+    description.toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ")
+      .filter((token) => token.length > 2),
+  );
+}
+
+/**
+ * Duplicate app listings (same name, near-identical description, different
+ * URLs — e.g. three "Chotu TTS" Spaces) collapse to the strongest-signal
+ * listing. Same name alone is not enough: descriptions must overlap, so
+ * two different tools that share a generic name both survive.
+ */
+export function dedupeDuplicateApps(entities: CatalogEntity[]): CatalogEntity[] {
+  const byTitle = new Map<string, CatalogEntity[]>();
+  for (const entity of entities) {
+    if (!entity.kinds.includes("apps") || entity.kinds.includes("repos")) continue;
+    const key = normalizedTitleKey(entity.title);
+    if (!key) continue;
+    const group = byTitle.get(key) ?? [];
+    group.push(entity);
+    byTitle.set(key, group);
+  }
+  const removed = new Set<CatalogEntity>();
+  const signal = (e: CatalogEntity) => (e.likes ?? 0) + (e.stars ?? 0) + (e.points ?? 0);
+  for (const group of byTitle.values()) {
+    if (group.length < 2) continue;
+    const sorted = [...group].sort((a, b) => signal(b) - signal(a));
+    const kept: CatalogEntity[] = [];
+    for (const candidate of sorted) {
+      const candidateTokens = descriptionTokens(candidate.description);
+      const isDuplicate = kept.some((existing) => {
+        const existingTokens = descriptionTokens(existing.description);
+        if (candidateTokens.size === 0 || existingTokens.size === 0) return false;
+        const overlap = [...candidateTokens].filter((t) => existingTokens.has(t)).length;
+        if (overlap / Math.min(candidateTokens.size, existingTokens.size) >= 0.4) return true;
+        const candidateTopics = new Set(candidate.tool?.signals?.topics ?? []);
+        const topicOverlap = (existing.tool?.signals?.topics ?? [])
+          .filter((topic) => candidateTopics.has(topic)).length;
+        return topicOverlap >= 3;
+      });
+      if (isDuplicate) removed.add(candidate);
+      else kept.push(candidate);
+    }
+  }
+  return entities.filter((entity) => !removed.has(entity));
 }
 
 /**
@@ -426,7 +519,7 @@ export function buildCatalogEntities(options: {
   // a clean app listing, or vice versa. This single filter keeps Explore
   // search/facet counts, tool profiles (resale slug -> not found), sitemap
   // and toolkit suggestions consistent with each other.
-  const trusted = [...entries.values()].filter(
+  const trusted = dedupeDuplicateApps([...entries.values()]).filter(
     (entity) =>
       !isAccountResaleListing({
         title: entity.title,

@@ -1,4 +1,10 @@
 import { getRadarReport } from "@/lib/radar";
+import {
+  CATEGORIES,
+  assignCategoriesForRadarItem,
+  categoryLabel,
+  primaryCategoryLabel,
+} from "@/lib/categories";
 
 export const revalidate = 300;
 
@@ -22,10 +28,35 @@ export async function GET() {
     );
   }
 
-  return Response.json(report, {
+  // Publish the visitor category vocabulary; the collector lane stays
+  // available as source_lane for transparency.
+  const items = report.items.map((item) => {
+    const categories = assignCategoriesForRadarItem(item);
+    return {
+      ...item,
+      category: primaryCategoryLabel(categories),
+      categories: categories.map(categoryLabel),
+      category_ids: categories,
+      source_lane: item.category,
+    };
+  });
+
+  return Response.json(
+    {
+      ...report,
+      items,
+      category_definitions: CATEGORIES.map(({ id, slug, label, description }) => ({
+        id,
+        slug,
+        label,
+        description,
+      })),
+    },
+    {
     headers: {
       "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
-      "X-Robots-Tag": "noindex, nofollow",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
     },
-  });
+  );
 }

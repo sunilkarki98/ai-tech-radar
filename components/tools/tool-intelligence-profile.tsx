@@ -28,10 +28,9 @@ import { normalizeWatchlistUrl } from "@/lib/personal-radar-updates";
 import { outboundDestinationType, trackEvent } from "@/lib/analytics";
 import { buildBadgeEmbed } from "@/lib/sharing";
 import { siteUrl } from "@/lib/site-url";
-import { TASK_DEFINITIONS } from "@/lib/taxonomy";
+import { CATEGORY_BY_ID } from "@/lib/categories";
 import styles from "./tool-intelligence-profile.module.css";
 
-const TASK_BY_ID = new Map(TASK_DEFINITIONS.map((task) => [task.id, task]));
 
 function formatHostingModes(modes: CatalogEntity["hostingModes"]): string {
   if (modes.length === 0) return "Not yet verified";
@@ -152,7 +151,7 @@ export function ToolIntelligenceProfile({
       name={entity.title}
       url={entity.repoSourceHref ?? entity.sourceHref}
       kind="repository"
-      category={entity.radarItem?.category ?? entity.category}
+      category={entity.category}
       language={entity.radarItem?.language}
       sdk={entity.radarItem?.sdk}
       agentEcosystem={entity.radarItem?.agent_ecosystem}
@@ -165,7 +164,7 @@ export function ToolIntelligenceProfile({
       url={entity.sourceHref}
       iconUrl={entity.iconUrl}
       kind="generic"
-      category={entity.modelSource === "huggingface" ? "Hugging Face model" : entity.category}
+      category={entity.category}
     />
   );
 
@@ -215,7 +214,12 @@ export function ToolIntelligenceProfile({
         <Breadcrumbs
           items={[
             { label: "Explore", href: "/explore" },
-            { label: entity.category, href: `/explore?q=${encodeURIComponent(entity.category)}` },
+            entity.categories.length > 0
+              ? {
+                  label: entity.category,
+                  href: `/tools/category/${CATEGORY_BY_ID.get(entity.categories[0])?.slug}`,
+                }
+              : { label: entity.category, href: "/explore" },
             { label: entity.title },
           ]}
         />
@@ -314,20 +318,24 @@ export function ToolIntelligenceProfile({
               </div>
 
               <div className={styles.factRow}>
-                <dt>Matching tasks</dt>
+                <dt>Categories</dt>
                 <dd className={styles.chipList}>
-                  {entity.tasks.length > 0 ? (
-                    entity.tasks.map((taskId) => {
-                      const task = TASK_BY_ID.get(taskId);
-                      if (!task) return null;
+                  {entity.categories.length > 0 ? (
+                    entity.categories.map((categoryId) => {
+                      const category = CATEGORY_BY_ID.get(categoryId);
+                      if (!category) return null;
                       return (
-                        <Link key={task.id} href={`/explore?task=${task.id}`} className={styles.taskLink}>
-                          {task.label}
+                        <Link
+                          key={category.id}
+                          href={`/tools/category/${category.slug}`}
+                          className={styles.taskLink}
+                        >
+                          {category.label}
                         </Link>
                       );
                     })
                   ) : (
-                    <span>General AI & developer utility (browse Explore to filter by task).</span>
+                    <span>Not categorized yet — browse Explore to find similar tools.</span>
                   )}
                 </dd>
               </div>
@@ -345,18 +353,6 @@ export function ToolIntelligenceProfile({
                 </div>
               )}
 
-              {entity.capabilities.length > 0 && (
-                <div className={styles.factRow}>
-                  <dt>Capabilities</dt>
-                  <dd className={styles.chipList}>
-                    {entity.capabilities.map((cap) => (
-                      <span key={cap} className={styles.capabilityTag}>
-                        {cap}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
 
               {topicTags.length > 0 && (
                 <div className={styles.factRow}>

@@ -12,6 +12,7 @@ import { ShareButton } from "@/components/ui/share-actions";
 import { WatchlistBookmarkButton } from "@/components/tools/watchlist-bookmark-button";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { buildCatalogEntities, catalogEntityToSavedModel } from "@/lib/entities";
+import { assignCategories, primaryCategoryLabel } from "@/lib/categories";
 import { formatCompactCount, formatDisplayDate, formatShortDate } from "@/lib/format";
 import { formatContextWindow, formatModelPricing, isFreeModelPricing } from "@/lib/model-pricing";
 import {
@@ -320,6 +321,11 @@ function isFreshChange(change: TrendChange, latestSnapshotDate: string | null): 
   return ageDays >= 0 && ageDays <= 1;
 }
 
+
+function visitorLabel(input: Parameters<typeof assignCategories>[0]): string {
+  return primaryCategoryLabel(assignCategories(input));
+}
+
 function normalizeUrl(value: string): string {
   try {
     const url = new URL(value);
@@ -373,11 +379,16 @@ function buildProjectLeaderboard(radarReport: RadarReport | null, period: TrendP
       : typeof item?.description === "string" && item.description
         ? item.description
         : "Open-source AI project tracked for star growth.";
-    const category = typeof item?.agent_type === "string" && item.agent_type
-      ? item.agent_type
-      : typeof item?.category === "string" && item.category
-        ? item.category
-        : "Open-source project";
+    const category = visitorLabel({
+      title: item?.title ?? project.title,
+      description,
+      tags: [...(item?.topics ?? []), ...(item?.tags ?? [])],
+      internalCategory: item?.category,
+      internalCategories: item?.categories,
+      kinds: ["repos"],
+      agentEcosystem: Boolean(item?.agent_ecosystem),
+      securityEcosystem: Boolean(item?.security_ecosystem),
+    });
     return [{
       key: `repo:${key ?? project.url}`,
       title: item?.title ?? project.title,
@@ -439,7 +450,14 @@ function buildSpaceAppLeaderboard(radarReport: RadarReport | null, toolsReport: 
       key: `demo:${normalizeUrl(demo.url)}`,
       title: tool?.name ?? demo.name,
       description: (typeof tool?.description === "string" && tool.description) || `${demo.category} app tracked for Hugging Face likes.`,
-      category: tool?.categories[0] ?? demo.category,
+      category: visitorLabel({
+        title: tool?.name ?? demo.name,
+        description: tool?.description ?? "",
+        tags: tool?.signals?.topics ?? [],
+        internalCategory: tool?.categories[0] ?? demo.category,
+        internalCategories: tool?.categories,
+        kinds: ["apps"],
+      }),
       kind: "App",
       href: demo.url,
       externalUrl: demo.url,
@@ -495,7 +513,14 @@ function buildAppLeaderboard(radarReport: RadarReport | null, toolsReport: ToolD
       key: `app:${normalizeUrl(app.url)}`,
       title: tool?.name ?? app.name,
       description: (typeof tool?.description === "string" && tool.description) || app.description || `${app.category} app`,
-      category: tool?.categories[0] ?? app.category,
+      category: visitorLabel({
+        title: tool?.name ?? app.name,
+        description: tool?.description ?? app.description ?? "",
+        tags: tool?.signals?.topics ?? [],
+        internalCategory: tool?.categories[0] ?? app.category,
+        internalCategories: tool?.categories,
+        kinds: ["apps"],
+      }),
       kind: "App",
       href: app.url,
       externalUrl: app.url,
@@ -543,9 +568,13 @@ function buildModelLeaderboard(
   const candidates = currentModels.flatMap((model) => {
     const change = getModelChange(model, period, latestSnapshotDate);
     if (!change) return [];
-    const task = typeof model.pipeline_tag === "string" && model.pipeline_tag.trim()
-      ? model.pipeline_tag.replace(/[-_]+/g, " ")
-      : "AI model";
+    const task = visitorLabel({
+      title: model.name,
+      description: model.description ?? "",
+      tags: model.tags ?? [],
+      kinds: ["models"],
+      pipelineTag: model.pipeline_tag,
+    });
     const recentDownloads = formatCompactCount(model.downloads_30d ?? undefined);
     return [{
       key: `model:${normalizeUrl(model.url)}`,
@@ -945,8 +974,13 @@ function OpenRouterSection({
               { label: "OpenRouter" },
             ];
             if (isApps) {
-              const categoryLabel = row.categories?.[0]?.replace(/-/g, " ");
-              if (categoryLabel) tags.push({ label: categoryLabel });
+              const categoryLabel = visitorLabel({
+                title: row.name,
+                description: row.description ?? "",
+                tags: row.categories ?? [],
+                kinds: isApps ? ["apps"] : ["models"],
+              });
+              if (categoryLabel !== "Uncategorized") tags.push({ label: categoryLabel });
               if (currentRange) tags.push({ label: currentRange });
               if (row.total_requests !== undefined) {
                 tags.push({ label: `${formatCompactCount(row.total_requests)} requests` });
@@ -1004,7 +1038,7 @@ function OpenRouterSection({
                     url={row.url}
                     iconUrl={isApps ? tool?.icon_url : savedModel?.icon_url}
                     kind={isApps ? "app" : "generic"}
-                    category={isApps ? "OpenRouter app" : "OpenRouter model"}
+                    category={isApps ? "App" : "Models"}
                   />
                 )}
                 title={row.name}

@@ -88,7 +88,9 @@ test("withInferredSecurity fills missing security tags without overwriting exist
 
 test("entity catalog restores security category, focus, and role for snapshot-only security repos", () => {
   const [entity] = buildCatalogEntities({ items: [decepticonItem] });
-  assert.equal(entity.category, "Security & Ethical Hacking");
+  assert.equal(entity.category, "Security & safety");
+  assert.ok(entity.categories.includes("security-safety"));
+  assert.equal(entity.sourceCategory, "Security & Ethical Hacking");
   assert.equal(entity.radarItem?.security_ecosystem, true);
   assert.deepEqual(entity.radarItem?.security_types, ["Penetration testing frameworks"]);
   assert.ok(entity.tasks.includes("security-testing"));
