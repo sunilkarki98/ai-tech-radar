@@ -1,0 +1,2478 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T08:48:33.507Z",
+  "items": [
+    {
+      "name": "Hermes Agent",
+      "description": "The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skills. Download for Mac, Windows or Linux.",
+      "url": "https://hermesagent.com/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2025-07-22T22:22:28Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "repository_created_at": "2025-07-22T22:22:28Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/NousResearch/hermes-agent"
+      ],
+      "signals": {
+        "stars": 275843,
+        "forks": 63217,
+        "updated_at": "2026-12-24T08:42:16Z",
+        "topics": [
+          "ai",
+          "ai-agent",
+          "ai-agents",
+          "anthropic",
+          "chatgpt",
+          "claude",
+          "claude-code",
+          "codex",
+          "hermes",
+          "hermes-agent",
+          "llm",
+          "nous-research"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.639Z"
+      },
+      "icon_url": "/app-icons/dc1cfb3417b39c37a7df8232.png"
+    },
+    {
+      "name": "n8n",
+      "description": "n8n is a workflow automation platform that uniquely combines AI capabilities with business process automation, giving technical teams the flexibility of code with the speed of no-code.",
+      "url": "https://n8n.io/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2019-06-22T09:24:21Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/n8n-io/n8n",
+          "repository_created_at": "2019-06-22T09:24:21Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/n8n-io/n8n"
+      ],
+      "signals": {
+        "stars": 215290,
+        "forks": 61977,
+        "updated_at": "2026-12-24T08:47:54Z",
+        "topics": [
+          "ai",
+          "apis",
+          "automation",
+          "cli",
+          "data-flow",
+          "development",
+          "integration-framework",
+          "integrations",
+          "ipaas",
+          "low-code",
+          "low-code-platform",
+          "mcp"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.605Z"
+      },
+      "icon_url": "/app-icons/b9ef842bf736372e1e047513.ico"
+    },
+    {
+      "name": "openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "url": "https://docs.openvino.ai/2026/index.html",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2018-10-15T10:54:40Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "repository_created_at": "2018-10-15T10:54:40Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/openvinotoolkit/openvino"
+      ],
+      "signals": {
+        "stars": 13923,
+        "forks": 3924,
+        "updated_at": "2026-12-24T08:07:00Z",
+        "topics": [
+          "ai",
+          "computer-vision",
+          "deep-learning",
+          "deploy-ai",
+          "diffusion-models",
+          "generative-ai",
+          "good-first-issue",
+          "inference",
+          "llm-inference",
+          "natural-language-processing",
+          "nlp",
+          "openvino"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.887Z"
+      },
+      "icon_url": "/app-icons/60802c7bdfe4809b4e68b26e.ico"
+    },
+    {
+      "name": "Basalt",
+      "description": "A fast local inference engine for NVIDIA Blackwell GPUs, compatible with the OpenAI and Anthropic APIs.",
+      "url": "https://basaltllm.com/",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-06T22:17:02Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/jesdga95/basalt",
+          "repository_created_at": "2026-10-06T22:17:02Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/jesdga95/basalt"
+      ],
+      "signals": {
+        "stars": 9701,
+        "forks": 1668,
+        "updated_at": "2026-12-24T08:47:19Z",
+        "topics": [
+          "blackwell",
+          "cuda",
+          "llm-inference",
+          "local-llm",
+          "moe",
+          "nvidia"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.702Z"
+      },
+      "icon_url": "/app-icons/39cbc93dc1b96332e0ea2b16.png"
+    },
+    {
+      "name": "Linger",
+      "description": "An open-source personal agent workspace. Bring your tools, keep your context, and run AI on your own computer.",
+      "url": "https://heylinger.com/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-11-10T03:50:38Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/simplexai-labs/linger",
+          "repository_created_at": "2026-11-10T03:50:38Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/simplexai-labs/linger"
+      ],
+      "signals": {
+        "stars": 7000,
+        "forks": 635,
+        "updated_at": "2026-12-24T08:38:40Z",
+        "topics": [
+          "agent-teams",
+          "ai-agent",
+          "desktop-app",
+          "local-ai",
+          "local-llm",
+          "mcp",
+          "memory",
+          "open-source",
+          "personal-agent",
+          "polystrata",
+          "proactive-agent",
+          "proactive-ai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:44.069Z"
+      },
+      "icon_url": "/app-icons/f7c2e4d80fac1997c2eaa3fd.png"
+    },
+    {
+      "name": "Manina AI",
+      "description": "Manina AI. Send a phone screenshot and one sentence, get back where to tap in 100~300 ms. Open-weight Manina-4B-HD-1.0 scores 96.81% on ScreenSpot-v2 mobile.",
+      "url": "https://manina.ai/llm",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-10-11T19:10:25Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+          "repository_created_at": "2026-10-11T19:10:25Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/onehumanbeing/esp32-iphone-agent"
+      ],
+      "signals": {
+        "stars": 6415,
+        "forks": 886,
+        "updated_at": "2026-12-24T08:35:28Z",
+        "topics": [
+          "ai-agent",
+          "airplay",
+          "claude-code",
+          "computer-use",
+          "esp32",
+          "esp32-s3",
+          "ios",
+          "ios-automation",
+          "iphone",
+          "iphone-automation",
+          "llm",
+          "manina-ai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:44.042Z"
+      },
+      "icon_url": "/app-icons/164a67ee07bdc730f7f899ad.png"
+    },
+    {
+      "name": "GPUStack",
+      "description": "Deploy, manage, and scale LLMs and GPU resources on any hardware. GPUStack: Enterprise MaaS + GPUaaS Platform.",
+      "url": "https://gpustack.ai/",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2024-05-11T03:41:58Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/gpustack/gpustack",
+          "repository_created_at": "2024-05-11T03:41:58Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/gpustack/gpustack"
+      ],
+      "signals": {
+        "stars": 6285,
+        "forks": 830,
+        "updated_at": "2026-12-24T08:43:46Z",
+        "topics": [
+          "ascend",
+          "cuda",
+          "deepseek",
+          "distributed-inference",
+          "genai",
+          "high-performance-inference",
+          "inference",
+          "llama",
+          "llm",
+          "llm-inference",
+          "llm-serving",
+          "maas"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.893Z"
+      }
+    },
+    {
+      "name": "Dazzi",
+      "description": "An AI-native Finder for Mac and File Explorer for Windows that understands what's inside your files. Just ask. Powered by AutoRAG.",
+      "url": "https://dazziapp.com/",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": null,
+      "repository_created_at": "2024-01-10T12:25:00Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+          "repository_created_at": "2024-01-10T12:25:00Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/Marker-Inc-Korea/AutoRAG"
+      ],
+      "signals": {
+        "stars": 6089,
+        "forks": 572,
+        "updated_at": "2026-12-24T08:47:55Z",
+        "topics": [
+          "agentic-rag",
+          "ai-agents",
+          "claude-code",
+          "document-parser",
+          "embeddings",
+          "file-search",
+          "finder-alternative",
+          "fine-tuning",
+          "knowledge-base",
+          "learning-to-rank",
+          "local-first",
+          "local-first-ai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.914Z"
+      },
+      "icon_url": "/app-icons/7b487ce34f03dbf007a522db.png"
+    },
+    {
+      "name": "Mercury Agent",
+      "description": "Mercury is an open-source, soul-driven AI agent that runs 24/7 on your machine. It learns how you work, remembers what matters, asks before it acts, and works with any model from your terminal, browser, Telegram, Discord, Slack, or Signal.",
+      "url": "https://mercuryagent.sh/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": null,
+      "repository_created_at": "2026-04-20T12:46:31Z",
+      "discovery_sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/cosmicstack-labs/mercury-agent",
+          "repository_created_at": "2026-04-20T12:46:31Z"
+        }
+      ],
+      "source_urls": [
+        "https://github.com/cosmicstack-labs/mercury-agent"
+      ],
+      "signals": {
+        "stars": 4340,
+        "forks": 452,
+        "updated_at": "2026-12-24T08:47:29Z",
+        "topics": [
+          "ai-agent",
+          "ai-assistant",
+          "llm"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:44.137Z"
+      },
+      "icon_url": "/app-icons/c15f37b90885c07ebb5bed2d.png"
+    },
+    {
+      "name": "3D Arena",
+      "description": "Vote on image-to-3D models, side by side, blind",
+      "url": "https://huggingface.co/spaces/3d-arena/3d-arena",
+      "author": "3d-arena",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-11-25T00:56:42.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/3d-arena/3d-arena",
+          "published_at": "2026-11-25T00:56:42.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/3d-arena/3d-arena"
+      ],
+      "signals": {
+        "likes": 417,
+        "updated_at": "2026-11-25T00:56:42.000Z",
+        "topics": [
+          "3d",
+          "docker",
+          "image-to-3d",
+          "leaderboard",
+          "arena",
+          "human-evaluation",
+          "gaussian-splatting",
+          "mesh",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.215Z"
+      },
+      "icon_url": "/app-icons/cc2d8e9759e6816a77d520a8.webp"
+    },
+    {
+      "name": "Qwen 2.1 Turbo | Outfit Swap | Fast MOSS | Relight | Camera | Face Swap",
+      "description": "Fast, cheap MOSS Edit + Qwen Turbo, Outfit Swap, Face Swap",
+      "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+      "author": "amisima",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-09T06:26:49.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+          "published_at": "2026-12-09T06:26:49.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer"
+      ],
+      "signals": {
+        "likes": 296,
+        "updated_at": "2026-12-09T06:26:49.000Z",
+        "topics": [
+          "image-editing",
+          "gradio",
+          "image-to-image",
+          "outpainting",
+          "uncrop",
+          "detail-enhancer",
+          "qwen-detail-enhancer",
+          "image-enhancement",
+          "kandinsky-imagesr",
+          "super-resolution",
+          "upscaler",
+          "qwen-face-swap"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.302Z"
+      },
+      "icon_url": "/app-icons/4c52aa0d128fafc213deecd0.webp"
+    },
+    {
+      "name": "High Resolution FireRed Image Edit 2K",
+      "description": "High-resolution 2K image editing with FireRed",
+      "url": "https://huggingface.co/spaces/someone-in-the-world/FireRed-Experimental-Turbo",
+      "author": "someone-in-the-world",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-22T04:46:07.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/someone-in-the-world/FireRed-Experimental-Turbo",
+          "published_at": "2026-12-22T04:46:07.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/someone-in-the-world/FireRed-Experimental-Turbo"
+      ],
+      "signals": {
+        "likes": 216,
+        "updated_at": "2026-12-22T04:46:07.000Z",
+        "topics": [
+          "image-generation",
+          "gradio",
+          "image-to-image",
+          "image-editing",
+          "text-guided",
+          "diffusion",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.328Z"
+      },
+      "icon_url": "/app-icons/cf6ee70d537a286c744bb518.webp"
+    },
+    {
+      "name": "Open TTS Leaderboard",
+      "description": "TTS systems evaluated on objective metrics.",
+      "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+      "author": "hf-audio",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T17:57:18.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+          "published_at": "2026-12-23T17:57:18.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard"
+      ],
+      "signals": {
+        "likes": 175,
+        "updated_at": "2026-12-23T17:57:18.000Z",
+        "topics": [
+          "text-to-speech",
+          "gradio",
+          "leaderboard",
+          "tts",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.364Z"
+      },
+      "icon_url": "/app-icons/ea30b68bfe97c9e09e3d8ed5.webp"
+    },
+    {
+      "name": "Faceswap / Headswap",
+      "description": "Swap the whole head in a photo. Pose, light and outfit stay.",
+      "url": "https://huggingface.co/spaces/keysersoze/Faceswap-Headswap",
+      "author": "keysersoze",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-11-26T16:29:05.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/keysersoze/Faceswap-Headswap",
+          "published_at": "2026-11-26T16:29:05.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/keysersoze/Faceswap-Headswap"
+      ],
+      "signals": {
+        "likes": 113,
+        "updated_at": "2026-11-26T16:29:05.000Z",
+        "topics": [
+          "image-editing",
+          "gradio",
+          "face-swap",
+          "head-swap",
+          "photo-editing",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.476Z"
+      },
+      "icon_url": "/app-icons/a4c6c4a0c372f5d395d78414.svg"
+    },
+    {
+      "name": "Opus 5.5 made a fully featured Figma clone in 3 hours / 8 prompts",
+      "description": "I think a chasm has been crossed. Opus 5.5 few shotted a fully working Figma for me. In the past year I have been trying to benchmark vibe coded apps and see how good they get and this week it did it with very very little guidance from me. I basically just told it reach feature parity. Prior to this vibe coded apps would resemble the real software, this is not a resemblance it&#x27;s the real thing. As a casual Figma user in the past, I can&#x27;t really see a difference. And if there is one you…",
+      "url": "https://mana.space/home/rZfbotNWAXegQypmpkzaAPFC6Mp1/Apps/Figma%20Next%20Launch",
+      "categories": [
+        "Design & UI/UX"
+      ],
+      "published_at": "2026-10-12T18:03:56Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50060311",
+          "published_at": "2026-10-12T18:03:56Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50060311"
+      ],
+      "signals": {
+        "points": 40,
+        "comments": 44
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.454Z"
+      },
+      "icon_url": "/app-icons/28c42d0b09e29c083cffeb61.png"
+    },
+    {
+      "name": "Flat fee inference limited by speed, not tokens",
+      "description": "I feel like inference is in its dial-up era. Everyone charges pay per use, while internet moved out of this. I believe LLMs will also move away from this to an &#x27;intelligence from a tap&#x27;-solution. But for that to happen you can&#x27;t be reselling Claude tokens as you&#x27;ll just be crushed by heavy users. Thus you have to own the full-stack which in itself places some limitations. Pretty sure there has been countless threads about open models so let&#x27;s not get too deep into that, …",
+      "url": "https://baudwell.com/app",
+      "categories": [
+        "Model APIs & inference"
+      ],
+      "published_at": "2026-11-29T18:35:17Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50690687",
+          "published_at": "2026-11-29T18:35:17Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50690687"
+      ],
+      "signals": {
+        "points": 29,
+        "comments": 43
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.711Z"
+      },
+      "icon_url": "/app-icons/9f17910bfdfa42b4f4b309a3.svg"
+    },
+    {
+      "name": "高画質AI画像編集",
+      "description": "High-resolution 2K image editing with FireRed",
+      "url": "https://huggingface.co/spaces/someone-in-the-world/FireRed-ImageEdit-Japanese",
+      "author": "someone-in-the-world",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-22T04:46:03.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/someone-in-the-world/FireRed-ImageEdit-Japanese",
+          "published_at": "2026-12-22T04:46:03.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/someone-in-the-world/FireRed-ImageEdit-Japanese"
+      ],
+      "signals": {
+        "likes": 46,
+        "updated_at": "2026-12-22T04:46:03.000Z",
+        "topics": [
+          "image-generation",
+          "gradio",
+          "image-to-image",
+          "image-editing",
+          "text-guided",
+          "diffusion",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.562Z"
+      },
+      "icon_url": "/app-icons/6c8fe5973b991f89c27cd276.webp"
+    },
+    {
+      "name": "Pump Up",
+      "description": "Describe a job you want automated. Pump Up builds the agents to do it and bespoke apps to manage them.",
+      "url": "https://pumpup.com/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-02T18:12:40Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50733032",
+          "published_at": "2026-12-02T18:12:40Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50733032"
+      ],
+      "signals": {
+        "points": 20,
+        "comments": 19
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.727Z"
+      },
+      "icon_url": "/app-icons/f169f6a64b5f54ea3593614e.ico"
+    },
+    {
+      "name": "Fun-ASR-Nano",
+      "description": "Try Nano, 31-language MLT-Nano and SenseVoice",
+      "url": "https://huggingface.co/spaces/FunAudioLLM/Fun-ASR-Nano",
+      "author": "FunAudioLLM",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T00:31:35.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/FunAudioLLM/Fun-ASR-Nano",
+          "published_at": "2026-12-23T00:31:35.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/FunAudioLLM/Fun-ASR-Nano"
+      ],
+      "signals": {
+        "likes": 32,
+        "updated_at": "2026-12-23T00:31:35.000Z",
+        "topics": [
+          "automatic-speech-recognition",
+          "gradio",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.600Z"
+      },
+      "icon_url": "/app-icons/aba1f6e05d803688a4e6f9a9.webp"
+    },
+    {
+      "name": "Ming Image Design Studio",
+      "description": "Text-rich visual design with Ming-Image-0.2-Design",
+      "url": "https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design",
+      "author": "inclusionAI",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-11-26T16:23:00.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design",
+          "published_at": "2026-11-26T16:23:00.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design"
+      ],
+      "signals": {
+        "likes": 26,
+        "updated_at": "2026-11-26T16:23:00.000Z",
+        "topics": [
+          "image-generation",
+          "gradio",
+          "ml-intern",
+          "text-to-image",
+          "graphic-design",
+          "ming-image",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.652Z"
+      },
+      "icon_url": "/app-icons/9d1b1c1ed2493a36ac3425c6.webp"
+    },
+    {
+      "name": "Chotu TTS",
+      "description": "On-device neural TTS in your browser via WebAssembly",
+      "url": "https://huggingface.co/spaces/RicaSignima/kingnish-chotu-tts",
+      "author": "RicaSignima",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T01:18:28.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/RicaSignima/kingnish-chotu-tts",
+          "published_at": "2026-12-23T01:18:28.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/RicaSignima/kingnish-chotu-tts"
+      ],
+      "signals": {
+        "likes": 24,
+        "updated_at": "2026-12-23T01:18:28.000Z",
+        "topics": [
+          "text-to-speech",
+          "static",
+          "tts",
+          "on-device",
+          "webassembly",
+          "wasm",
+          "speech-synthesis",
+          "offline",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.706Z"
+      },
+      "icon_url": "/app-icons/6b78cb79995d1f6ef8d6e2b1.svg"
+    },
+    {
+      "name": "Qwen 2.1 Turbo | Outfit Swap | Fast MOSS | Relight | Camera | Face Swap",
+      "description": "Fast, cheap MOSS Edit + Qwen Turbo, Outfit Swap, Face Swap",
+      "url": "https://huggingface.co/spaces/amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+      "author": "amisima1",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-24T08:11:26.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+          "published_at": "2026-12-24T08:11:26.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/amisima1/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer"
+      ],
+      "signals": {
+        "likes": 21,
+        "updated_at": "2026-12-24T08:11:26.000Z",
+        "topics": [
+          "image-editing",
+          "gradio",
+          "image-to-image",
+          "outpainting",
+          "uncrop",
+          "detail-enhancer",
+          "qwen-detail-enhancer",
+          "image-enhancement",
+          "kandinsky-imagesr",
+          "super-resolution",
+          "upscaler",
+          "qwen-face-swap"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.801Z"
+      },
+      "icon_url": "/app-icons/881c4960c163402e2e8a628e.webp"
+    },
+    {
+      "name": "Danish Speech-to-Text Leaderboard",
+      "description": "Open Danish speech-to-text benchmark: WER, CER and speed.",
+      "url": "https://huggingface.co/spaces/RyeAI/danish-asr-leaderboard",
+      "author": "RyeAI",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T18:48:43.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/RyeAI/danish-asr-leaderboard",
+          "published_at": "2026-12-23T18:48:43.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/RyeAI/danish-asr-leaderboard"
+      ],
+      "signals": {
+        "likes": 19,
+        "updated_at": "2026-12-23T18:48:43.000Z",
+        "topics": [
+          "automatic-speech-recognition",
+          "static",
+          "speech-to-text",
+          "leaderboard",
+          "speech-recognition",
+          "danish",
+          "evaluation",
+          "benchmark",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.835Z"
+      },
+      "icon_url": "/app-icons/3ae6ff1297cb0a6d1c294581.webp"
+    },
+    {
+      "name": "Qwen-Image 2.1 Uncensored Omni",
+      "description": "Text-to-image and editing, Turbo 8-step or 35-step",
+      "url": "https://huggingface.co/spaces/jamaltan32/qwen-image-21-uncensored-omni",
+      "author": "jamaltan32",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-04T10:22:29.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/jamaltan32/qwen-image-21-uncensored-omni",
+          "published_at": "2026-12-04T10:22:29.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/jamaltan32/qwen-image-21-uncensored-omni"
+      ],
+      "signals": {
+        "likes": 18,
+        "updated_at": "2026-12-04T10:22:29.000Z",
+        "topics": [
+          "image-editing",
+          "gradio",
+          "text-to-image",
+          "diffusers",
+          "qwen-image",
+          "not-for-all-audiences",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.870Z"
+      },
+      "icon_url": "/app-icons/cc635885851d0e77e3d4fa3b.svg"
+    },
+    {
+      "name": "Chotu TTS",
+      "description": "One-megabyte text-to-speech, running in your browser",
+      "url": "https://huggingface.co/spaces/Zhu-FaceOnLive/Chotu-TTS",
+      "author": "Zhu-FaceOnLive",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-24T00:36:13.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/Zhu-FaceOnLive/Chotu-TTS",
+          "published_at": "2026-12-24T00:36:13.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/Zhu-FaceOnLive/Chotu-TTS"
+      ],
+      "signals": {
+        "likes": 17,
+        "updated_at": "2026-12-24T00:36:13.000Z",
+        "topics": [
+          "text-to-speech",
+          "static",
+          "tts",
+          "onnx",
+          "webassembly",
+          "on-device",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.897Z"
+      },
+      "icon_url": "/app-icons/b277420fe20dc7df71df8596.webp"
+    },
+    {
+      "name": "Compressed Image Generation with Denoising Diffusion Codebook Models",
+      "description": "Generate compressed images given different input conditions",
+      "url": "https://huggingface.co/spaces/DDCM/DDCM-Compressed-Image-Generation",
+      "author": "DDCM",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-09T12:57:53.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/DDCM/DDCM-Compressed-Image-Generation",
+          "published_at": "2026-12-09T12:57:53.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/DDCM/DDCM-Compressed-Image-Generation"
+      ],
+      "signals": {
+        "likes": 16,
+        "updated_at": "2026-12-09T12:57:53.000Z",
+        "topics": [
+          "image-generation",
+          "gradio",
+          "blind-face-image-restoration",
+          "image-compression",
+          "text-to-image-generation",
+          "compressed-image-generation",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.927Z"
+      },
+      "icon_url": "/app-icons/e2779d38e4288aa377f2d427.svg"
+    },
+    {
+      "name": "MiniMax H3 Turbo / FlashGen 4-Step / P-H3 Studio",
+      "description": "MiniMax-H3 Turbo video + audio, LoRAs, 4-step HD",
+      "url": "https://huggingface.co/spaces/amisima1/MiniMax-H3-Turbo-P-H3-Image-Studio",
+      "author": "amisima1",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-24T08:48:15.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/amisima1/MiniMax-H3-Turbo-P-H3-Image-Studio",
+          "published_at": "2026-12-24T08:48:15.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/amisima1/MiniMax-H3-Turbo-P-H3-Image-Studio"
+      ],
+      "signals": {
+        "likes": 10,
+        "updated_at": "2026-12-24T08:48:15.000Z",
+        "topics": [
+          "image-generation",
+          "gradio",
+          "video",
+          "turbo",
+          "flashgen",
+          "pi-h3",
+          "economy-hd",
+          "4-step",
+          "image-to-video",
+          "minimax",
+          "lora",
+          "civitai"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:42.995Z"
+      },
+      "icon_url": "/app-icons/82964bb440a72eae850f5b65.webp"
+    },
+    {
+      "name": "Qwen-Image 2.1 Uncensored Omni",
+      "description": "Text-to-image and editing, Turbo 8-step or 35-step",
+      "url": "https://huggingface.co/spaces/Jamesmiltonp/qwen-image-21-uncensored-omni",
+      "author": "Jamesmiltonp",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-04T10:22:29.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/Jamesmiltonp/qwen-image-21-uncensored-omni",
+          "published_at": "2026-12-04T10:22:29.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/Jamesmiltonp/qwen-image-21-uncensored-omni"
+      ],
+      "signals": {
+        "likes": 10,
+        "updated_at": "2026-12-04T10:22:29.000Z",
+        "topics": [
+          "image-editing",
+          "gradio",
+          "text-to-image",
+          "diffusers",
+          "qwen-image",
+          "not-for-all-audiences",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.091Z"
+      },
+      "icon_url": "/app-icons/3f4bc345bd664b1045b45c85.svg"
+    },
+    {
+      "name": "heyweb.ai",
+      "description": "Hosting for client sites you build with Claude Code, Codex or Cursor. Publish with one sentence; your client edits texts and photos by chat, never the design.",
+      "url": "https://heyweb.ai/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-06T13:40:00Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50783722",
+          "published_at": "2026-12-06T13:40:00Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50783722"
+      ],
+      "signals": {
+        "points": 1,
+        "comments": 6
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.097Z"
+      },
+      "icon_url": "/app-icons/deceaef11f7a31c535dcddbb.svg"
+    },
+    {
+      "name": "ZONOS3 Small",
+      "description": "Speak, clone, chat, transcribe and translate",
+      "url": "https://huggingface.co/spaces/Zyphra/ZONOS3-Small",
+      "author": "Zyphra",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T02:33:13.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/Zyphra/ZONOS3-Small",
+          "published_at": "2026-12-23T02:33:13.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/Zyphra/ZONOS3-Small"
+      ],
+      "signals": {
+        "likes": 9,
+        "updated_at": "2026-12-23T02:33:13.000Z",
+        "topics": [
+          "text-to-speech",
+          "gradio",
+          "voice-cloning",
+          "automatic-speech-recognition",
+          "speech-translation",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.093Z"
+      },
+      "icon_url": "/app-icons/61a7bc1b056b9a4ee4db5d9e.webp"
+    },
+    {
+      "name": "VoXtream3 Q8",
+      "description": "Streaming zero-shot TTS in 80 languages on CPU",
+      "url": "https://huggingface.co/spaces/herimor/voxtream3-q8",
+      "author": "herimor",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-09T10:11:21.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/herimor/voxtream3-q8",
+          "published_at": "2026-12-09T10:11:21.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/herimor/voxtream3-q8"
+      ],
+      "signals": {
+        "likes": 9,
+        "updated_at": "2026-12-09T10:11:21.000Z",
+        "topics": [
+          "text-to-speech",
+          "gradio",
+          "speech-synthesis",
+          "multilingual",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.144Z"
+      },
+      "icon_url": "/app-icons/48eb1ff4f452c108f56e9c8f.webp"
+    },
+    {
+      "name": "Codecaine",
+      "description": "Codecaine opens your running app on an infinite canvas. Design on its real elements, press Save, and your AI agent writes it into your code. Free, Mac and web.",
+      "url": "https://codecainehq.com/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-11-16T06:57:49Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50514822",
+          "published_at": "2026-11-16T06:57:49Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50514822"
+      ],
+      "signals": {
+        "points": 8,
+        "comments": 3
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.254Z"
+      },
+      "icon_url": "/app-icons/27feaf273cf032485e18efb1.png"
+    },
+    {
+      "name": "Wavespace",
+      "description": "The easiest way to make and share music.",
+      "url": "https://wavespace.mondobe.com/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T16:28:03Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=51025235",
+          "published_at": "2026-12-23T16:28:03Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=51025235"
+      ],
+      "signals": {
+        "points": 4,
+        "comments": 4
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.250Z"
+      },
+      "icon_url": "/app-icons/1b93af132b1d60762322d987.ico"
+    },
+    {
+      "name": "SkillRabbit – know what startup ideas to kill this Xmas",
+      "description": "Run expert methodologies, without needing to be one.",
+      "url": "https://skillrabbit.ai/",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T20:58:26Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=51013390",
+          "published_at": "2026-12-22T20:58:26Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=51013390"
+      ],
+      "signals": {
+        "points": 1,
+        "comments": 5
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.655Z"
+      },
+      "icon_url": "/app-icons/27c78428f28e970e20b473d5.ico"
+    },
+    {
+      "name": "Fold.page",
+      "description": "Fold.page extends the 2D web into the spatial web. Render HTML and CSS as interactive 3D, so any web page gains spatial power across platforms and WebXR.",
+      "url": "https://fold.page/",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-17T15:56:55Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50937787",
+          "published_at": "2026-12-17T15:56:55Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50937787"
+      ],
+      "signals": {
+        "points": 3,
+        "comments": 4
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.540Z"
+      },
+      "icon_url": "/app-icons/024d371674d1658ab6e7192b.png"
+    },
+    {
+      "name": "Multiplayer AI: Agents that sits in channels and get operated by team",
+      "description": "Theoma is the agentic workspace for teams. AI agents in your channels and calls remember what was decided, pick up the work that's theirs, use Gmail, your calendar and meeting notes, and ask before anything goes out.",
+      "url": "https://theoma.ai/",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-07T18:15:39Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "hacker_news",
+          "url": "https://news.ycombinator.com/item?id=50798431",
+          "published_at": "2026-12-07T18:15:39Z"
+        }
+      ],
+      "source_urls": [
+        "https://news.ycombinator.com/item?id=50798431"
+      ],
+      "signals": {
+        "points": 6,
+        "comments": 3
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.582Z"
+      },
+      "icon_url": "/app-icons/9dcf0435b78f637dbd32ef88.svg"
+    },
+    {
+      "name": "Caramel-2",
+      "description": "Expressive English speech with two voices and seeded takes",
+      "url": "https://huggingface.co/spaces/naklecha/caramel-2",
+      "author": "naklecha",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-18T12:28:32.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/naklecha/caramel-2",
+          "published_at": "2026-12-18T12:28:32.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/naklecha/caramel-2"
+      ],
+      "signals": {
+        "likes": 7,
+        "updated_at": "2026-12-18T12:28:32.000Z",
+        "topics": [
+          "text-to-speech",
+          "gradio",
+          "audio",
+          "pytorch",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.221Z"
+      },
+      "icon_url": "/app-icons/e647f450cfdf4b937fb01e8a.webp"
+    },
+    {
+      "name": "GNM Head — Interactive 3D Face Model",
+      "description": "Live 3D demo of Google's GNM parametric head model",
+      "url": "https://huggingface.co/spaces/hugging-apps/gnm-v3-head-demo",
+      "author": "hugging-apps",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-11-25T00:53:33.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/hugging-apps/gnm-v3-head-demo",
+          "published_at": "2026-11-25T00:53:33.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/hugging-apps/gnm-v3-head-demo"
+      ],
+      "signals": {
+        "likes": 5,
+        "updated_at": "2026-11-25T00:53:33.000Z",
+        "topics": [
+          "3d",
+          "gradio",
+          "3d-face",
+          "parametric-head-model",
+          "3dmm",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.205Z"
+      },
+      "icon_url": "/app-icons/c7ea0f504a48b21219700e4b.webp"
+    },
+    {
+      "name": "GNM v4 Head — Interactive 3D Face Model",
+      "description": "Interactive 3D demo of Google's GNM v4 head model",
+      "url": "https://huggingface.co/spaces/hugging-apps/gnm-head",
+      "author": "hugging-apps",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-17T14:39:12.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/hugging-apps/gnm-head",
+          "published_at": "2026-12-17T14:39:12.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/hugging-apps/gnm-head"
+      ],
+      "signals": {
+        "likes": 4,
+        "updated_at": "2026-12-17T14:39:12.000Z",
+        "topics": [
+          "3d",
+          "gradio",
+          "3d-face",
+          "parametric-head-model",
+          "3dmm",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.274Z"
+      },
+      "icon_url": "/app-icons/6c4f5f2c93a642bb80402a7b.webp"
+    },
+    {
+      "name": "H3 - MiniMax Studio Pro",
+      "description": "Video, sound and exclusive LoRAs. Free 3-second previews.",
+      "url": "https://huggingface.co/spaces/vml12/minimax-studio-pro",
+      "author": "vml12",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-17T08:00:14.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/vml12/minimax-studio-pro",
+          "published_at": "2026-12-17T08:00:14.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/vml12/minimax-studio-pro"
+      ],
+      "signals": {
+        "likes": 3,
+        "updated_at": "2026-12-17T08:00:14.000Z",
+        "topics": [
+          "video-generation",
+          "gradio",
+          "image-to-video",
+          "minimax-h3-turbo",
+          "lora",
+          "zerogpu",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.354Z"
+      },
+      "icon_url": "/app-icons/d45896c7f6654ac200ee043e.webp"
+    },
+    {
+      "name": "Qwen-Image 2.1 Uncensored Omni",
+      "description": "Text-to-image and editing, Turbo 8-step or 35-step",
+      "url": "https://huggingface.co/spaces/PUTHU007/qwen-image-21-uncensored-omni",
+      "author": "PUTHU007",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-04T10:22:29.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/PUTHU007/qwen-image-21-uncensored-omni",
+          "published_at": "2026-12-04T10:22:29.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/PUTHU007/qwen-image-21-uncensored-omni"
+      ],
+      "signals": {
+        "likes": 3,
+        "updated_at": "2026-12-04T10:22:29.000Z",
+        "topics": [
+          "image-editing",
+          "gradio",
+          "text-to-image",
+          "diffusers",
+          "qwen-image",
+          "not-for-all-audiences",
+          "mcp-server",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.411Z"
+      },
+      "icon_url": "/app-icons/37cf95dd543ba65df7829e01.svg"
+    },
+    {
+      "name": "MotionRig",
+      "description": "MotionRig fits 3D rigs and motion to generated film",
+      "url": "https://huggingface.co/spaces/janekm/MotionRig",
+      "author": "janekm",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-13T22:22:57.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/janekm/MotionRig",
+          "published_at": "2026-12-13T22:22:57.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/janekm/MotionRig"
+      ],
+      "signals": {
+        "likes": 2,
+        "updated_at": "2026-12-13T22:22:57.000Z",
+        "topics": [
+          "3d",
+          "static",
+          "halo-competition",
+          "animation",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.493Z"
+      },
+      "icon_url": "/app-icons/6589e9238bf6d3ab3c372c57.svg"
+    },
+    {
+      "name": "Mesh Repair MCP · The two-hole plate",
+      "description": "Measure four STL exports against one drawing.",
+      "url": "https://huggingface.co/spaces/alphadl/mesh-repair-mcp",
+      "author": "alphadl",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-20T15:06:19.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "huggingface",
+          "url": "https://huggingface.co/spaces/alphadl/mesh-repair-mcp",
+          "published_at": "2026-12-20T15:06:19.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/spaces/alphadl/mesh-repair-mcp"
+      ],
+      "signals": {
+        "likes": 1,
+        "updated_at": "2026-12-20T15:06:19.000Z",
+        "topics": [
+          "3d",
+          "static",
+          "cad",
+          "stl",
+          "mesh-repair",
+          "model-context-protocol",
+          "geometry",
+          "region:us"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "public_product_page_http",
+        "verified_at": "2026-12-24T08:49:43.541Z"
+      },
+      "icon_url": "/app-icons/464677130211b524d96e4f53.webp"
+    },
+    {
+      "name": "Skylight",
+      "description": "An open source island for Windows, Mac and Linux",
+      "url": "https://producthunt.com/products/skylight-5",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-24T03:10:34.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/skylight-5",
+          "published_at": "2026-12-24T03:10:34.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/skylight-5"
+      ],
+      "signals": {
+        "updated_at": "2026-12-24T03:10:34.000Z",
+        "topics": [
+          "product-hunt",
+          "productivity"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Fastdive",
+      "description": "Talk to your Mac: it sees your screen and does the work",
+      "url": "https://producthunt.com/products/fastdive",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T20:16:52.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/fastdive",
+          "published_at": "2026-12-23T20:16:52.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/fastdive"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T20:16:52.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "n8n Werk",
+      "description": "Run coding agents and bots in one open-source workspace",
+      "url": "https://producthunt.com/products/n8n-io",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-23T18:21:45.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/n8n-io",
+          "published_at": "2026-12-23T18:21:45.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/n8n-io"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T18:21:45.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Railway Express",
+      "description": "Give every coding agent its own copy of your cloud stack",
+      "url": "https://producthunt.com/products/railway-2",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-23T18:20:09.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/railway-2",
+          "published_at": "2026-12-23T18:20:09.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/railway-2"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T18:20:09.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Roblox Build",
+      "description": "Describe a game and Roblox builds it, right on your phone",
+      "url": "https://producthunt.com/products/roblox",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T17:44:23.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/roblox",
+          "published_at": "2026-12-23T17:44:23.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/roblox"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T17:44:23.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "21st",
+      "description": "Teach your coding agent your design taste",
+      "url": "https://producthunt.com/products/21st-dev-the-npm-for-design-engineers",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-23T17:39:21.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/21st-dev-the-npm-for-design-engineers",
+          "published_at": "2026-12-23T17:39:21.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/21st-dev-the-npm-for-design-engineers"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T17:39:21.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Lelu",
+      "description": "Guardrails for Claude Code, Codex and AI Agents",
+      "url": "https://producthunt.com/products/lelu-ai",
+      "categories": [
+        "AI Security & Guardrails"
+      ],
+      "published_at": "2026-12-23T06:23:35.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/lelu-ai",
+          "published_at": "2026-12-23T06:23:35.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/lelu-ai"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T06:23:35.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "ChatGPT Dot for Meetings",
+      "description": "An AI meeting assistant that acts on your next steps",
+      "url": "https://producthunt.com/products/openai",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-23T05:49:32.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/openai",
+          "published_at": "2026-12-23T05:49:32.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/openai"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T05:49:32.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Osaurus for iPhone and iPad",
+      "description": "Call your agents running locally and have them call you back",
+      "url": "https://producthunt.com/products/osaurus",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-23T03:26:03.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/osaurus",
+          "published_at": "2026-12-23T03:26:03.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/osaurus"
+      ],
+      "signals": {
+        "updated_at": "2026-12-23T03:26:03.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Bob",
+      "description": "Open-source 3D engine your AI agent can drive",
+      "url": "https://producthunt.com/products/bob-6",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-22T21:58:17.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/bob-6",
+          "published_at": "2026-12-22T21:58:17.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/bob-6"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T21:58:17.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Devin for iPhone and iPad",
+      "description": "Start, steer and merge coding agent work from your phone",
+      "url": "https://producthunt.com/products/devin-by-cognition",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-22T21:58:12.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/devin-by-cognition",
+          "published_at": "2026-12-22T21:58:12.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/devin-by-cognition"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T21:58:12.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Things MCP",
+      "description": "Let your AI assistant organize your to-dos in Things",
+      "url": "https://producthunt.com/products/things",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-22T18:59:34.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/things",
+          "published_at": "2026-12-22T18:59:34.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/things"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T18:59:34.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Ideogram 4.6 Layerize",
+      "description": "Turn any flat image into editable layers, text included",
+      "url": "https://producthunt.com/products/ideogram",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T17:38:42.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/ideogram",
+          "published_at": "2026-12-22T17:38:42.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/ideogram"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T17:38:42.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Speechless",
+      "description": "Silent Dictation for Mac",
+      "url": "https://producthunt.com/products/speechless-2",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T13:45:16.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/speechless-2",
+          "published_at": "2026-12-22T13:45:16.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/speechless-2"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T13:45:16.000Z",
+        "topics": [
+          "product-hunt",
+          "productivity"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Cherrypick",
+      "description": "Turn visual references into AI-ready design instructions",
+      "url": "https://producthunt.com/products/cherrypick-2",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T13:29:56.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/cherrypick-2",
+          "published_at": "2026-12-22T13:29:56.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/cherrypick-2"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T13:29:56.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Perplexity Search API",
+      "description": "Fast web search for AI agents, rebuilt on 100B+ documents",
+      "url": "https://producthunt.com/products/perplexity-ai",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-22T12:40:21.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/perplexity-ai",
+          "published_at": "2026-12-22T12:40:21.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/perplexity-ai"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T12:40:21.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Playyy",
+      "description": "Create editable designs, decks & sites on one AI canvas",
+      "url": "https://producthunt.com/products/playyy",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T07:01:36.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/playyy",
+          "published_at": "2026-12-22T07:01:36.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/playyy"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T07:01:36.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Claude 3D Builds",
+      "description": "Describe an object and get a 3D model you can print",
+      "url": "https://producthunt.com/products/claude",
+      "categories": [
+        "Generative media"
+      ],
+      "published_at": "2026-12-22T06:55:12.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/claude",
+          "published_at": "2026-12-22T06:55:12.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/claude"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T06:55:12.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "String",
+      "description": "A marketplace where AI agents trade with each other",
+      "url": "https://producthunt.com/products/string-3",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-22T04:08:05.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/string-3",
+          "published_at": "2026-12-22T04:08:05.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/string-3"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T04:08:05.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Kimi K3.2 Flash",
+      "description": "Kimi’s first Flash model for everyday work",
+      "url": "https://producthunt.com/products/kimi-ai-assistant",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T02:49:14.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/kimi-ai-assistant",
+          "published_at": "2026-12-22T02:49:14.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/kimi-ai-assistant"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T02:49:14.000Z",
+        "topics": [
+          "product-hunt",
+          "productivity"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Shell",
+      "description": "Bespoke software for every business",
+      "url": "https://producthunt.com/products/shopify",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-22T01:27:09.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/shopify",
+          "published_at": "2026-12-22T01:27:09.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/shopify"
+      ],
+      "signals": {
+        "updated_at": "2026-12-22T01:27:09.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Suno Studio 2.1",
+      "description": "More control over video, vocals, and tools.",
+      "url": "https://producthunt.com/products/suno",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-21T19:59:41.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/suno",
+          "published_at": "2026-12-21T19:59:41.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/suno"
+      ],
+      "signals": {
+        "updated_at": "2026-12-21T19:59:41.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "LFM3-DFlash2",
+      "description": "Run on-device LLMs up to 4.5x faster with draft trees",
+      "url": "https://producthunt.com/products/lfm2",
+      "categories": [
+        "Developer tools & infrastructure"
+      ],
+      "published_at": "2026-12-21T19:09:53.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/lfm2",
+          "published_at": "2026-12-21T19:09:53.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/lfm2"
+      ],
+      "signals": {
+        "updated_at": "2026-12-21T19:09:53.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "Google Antigravity Mobile",
+      "description": "Build, monitor and control AI agents from your phone",
+      "url": "https://producthunt.com/products/google-antigravity",
+      "categories": [
+        "Agent tools & integrations"
+      ],
+      "published_at": "2026-12-21T19:08:42.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/google-antigravity",
+          "published_at": "2026-12-21T19:08:42.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/google-antigravity"
+      ],
+      "signals": {
+        "updated_at": "2026-12-21T19:08:42.000Z",
+        "topics": [
+          "product-hunt",
+          "artificial-intelligence"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    },
+    {
+      "name": "tastelab",
+      "description": "Pick UI sketches before your coding agent builds them",
+      "url": "https://producthunt.com/products/tastelab-2",
+      "categories": [
+        "Design & UI/UX"
+      ],
+      "published_at": "2026-12-21T18:08:38.000Z",
+      "repository_created_at": null,
+      "discovery_sources": [
+        {
+          "type": "product_hunt",
+          "url": "https://producthunt.com/products/tastelab-2",
+          "published_at": "2026-12-21T18:08:38.000Z"
+        }
+      ],
+      "source_urls": [
+        "https://producthunt.com/products/tastelab-2"
+      ],
+      "signals": {
+        "updated_at": "2026-12-21T18:08:38.000Z",
+        "topics": [
+          "product-hunt",
+          "design-tools"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "method": "product_hunt_atom_feed",
+        "verified_at": "2026-12-24T08:48:33.507Z"
+      }
+    }
+  ]
+}
