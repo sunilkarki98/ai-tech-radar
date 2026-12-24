@@ -60,7 +60,7 @@ export function NewsPageView({
   const visibleArticles = filteredArticles.slice(0, visibleLimit);
 
   return (
-    <main className="dashboard-shell news-shell" id="main-content">
+    <main className="dashboard-shell news-shell" id="main-content" tabIndex={-1}>
       <SiteHeader variant="dashboard" activePage="news" />
 
       <div className="news-main">

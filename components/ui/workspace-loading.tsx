@@ -11,7 +11,7 @@ export function WorkspaceLoading({
   activePage?: ActiveSitePage;
 }) {
   return (
-    <main className="dashboard-shell" id="main-content" aria-busy="true">
+    <main className="dashboard-shell" id="main-content" tabIndex={-1} aria-busy="true">
       <SiteHeader variant="dashboard" activePage={activePage} />
       <div className="workspace-layout">
         <section className="workspace-main" aria-labelledby="workspace-loading-title">

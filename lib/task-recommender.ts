@@ -282,6 +282,25 @@ export function recommendTask<E extends RecommendableEntity>(
 }
 
 /**
+ * The same tool can be the best pick in two steps of one guide. Flattening
+ * step picks for "Save all" must dedupe by slug first: toggling a pick
+ * twice would save then unsave it, and the button count would double-count
+ * it. First occurrence wins so step order is preserved.
+ */
+export function dedupePicksBySlug<T extends { slug: string }>(
+  picks: readonly T[],
+): T[] {
+  const seen = new Set<string>();
+  const deduped: T[] = [];
+  for (const pick of picks) {
+    if (seen.has(pick.slug)) continue;
+    seen.add(pick.slug);
+    deduped.push(pick);
+  }
+  return deduped;
+}
+
+/**
  * Task guides this entity genuinely matches (keyword evidence in at
  * least one step) — used for profile → task internal links. Ordered
  * by strongest step match, capped so profiles link to at most 3 tasks.

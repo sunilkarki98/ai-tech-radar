@@ -6,6 +6,7 @@ import { ArrowUpRight, Bookmark, BookmarkCheck } from "lucide-react";
 import { usePersonalRadar } from "@/hooks/use-personal-radar";
 import { trackEvent } from "@/lib/analytics";
 import { ShareButton } from "@/components/ui/share-actions";
+import { dedupePicksBySlug } from "@/lib/task-recommender";
 import type { DiscoveredTool, RadarItem, SavedModel } from "@/types/radar";
 import styles from "./task-guide.module.css";
 
@@ -31,11 +32,14 @@ export interface TaskStepView {
 
 export function TaskGuide({
   guideId,
+  emoji,
   headline,
   description,
   steps,
 }: {
   guideId: string;
+  /** Decorative only; hidden from screen readers in the H1. */
+  emoji?: string;
   headline: string;
   description: string;
   steps: TaskStepView[];
@@ -60,8 +64,14 @@ export function TaskGuide({
     else if (pick.model) toggleSavedModel(pick.model);
   }
 
-  const allPicks = steps.flatMap((step) => step.picks);
-  const unsaved = allPicks.filter((pick) => !isSaved(pick));
+  // The same tool can win two steps; dedupe by slug so "Save all" toggles
+  // each pick once (toggling twice would unsave it) and counts it once.
+  // Picks with no saveable target (e.g. a model that cannot be saved)
+  // are excluded so the count only promises saves that can happen.
+  const allPicks = dedupePicksBySlug(steps.flatMap((step) => step.picks));
+  const unsaved = allPicks.filter(
+    (pick) => (pick.tool || pick.item || pick.model) && !isSaved(pick),
+  );
 
   function saveAll() {
     for (const pick of unsaved) toggle(pick);
@@ -71,7 +81,7 @@ export function TaskGuide({
   return (
     <div className={styles.wrap}>
       <header className={styles.header}>
-        <h1>{headline}</h1>
+        <h1>{emoji ? <span aria-hidden="true">{emoji} </span> : null}{headline}</h1>
         <p>{description}</p>
         <div className={styles.actions}>
           <button type="button" className={styles.saveAll} onClick={saveAll} disabled={!isReady || unsaved.length === 0}>

@@ -27,7 +27,7 @@ export default async function SourcesPage() {
   if (sources.length === 0) notFound();
 
   return (
-    <main className="dashboard-shell" id="main-content">
+    <main className="dashboard-shell" id="main-content" tabIndex={-1}>
       <SiteHeader variant="dashboard" activePage="explore" />
       <div className={styles.main}>
         <div className={styles.breadcrumbs}>

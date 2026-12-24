@@ -38,7 +38,7 @@ export function LandingPage({
   const updatedLabel = formatDisplayDate(stats.updatedDate);
 
   return (
-    <main className="marketing-shell" id="main-content">
+    <main className="marketing-shell" id="main-content" tabIndex={-1}>
       <SiteHeader variant="marketing" />
 
       <section className="landing-hero">
@@ -80,7 +80,7 @@ export function LandingPage({
             <span className={styles.taskNavLabel}>What do you want to do?</span>
             {TASK_GUIDES.map((guide) => (
               <Link key={guide.id} href={`/tasks/${guide.id}`} className={styles.taskButton}>
-                {guide.emoji} {guide.label}
+                <span aria-hidden="true">{guide.emoji}</span> {guide.label}
               </Link>
             ))}
           </nav>

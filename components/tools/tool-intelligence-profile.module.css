@@ -97,11 +97,11 @@
 }
 
 .heroActions > button {
-  height: 38px;
+  min-height: 44px;
 }
 
 .primaryLink {
-  min-height: 38px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -121,7 +121,7 @@
 }
 
 .secondaryLink {
-  min-height: 38px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -211,10 +211,11 @@
 }
 
 .taskLink {
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--accent-border);
   border-radius: 2px;
   background: var(--accent-soft);

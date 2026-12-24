@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function MethodologyPage() {
   return (
-    <main className="dashboard-shell" id="main-content">
+    <main className="dashboard-shell" id="main-content" tabIndex={-1}>
       <SiteHeader variant="dashboard" activePage={null} />
 
       <article className={styles.main}>

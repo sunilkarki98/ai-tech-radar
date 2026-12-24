@@ -192,8 +192,8 @@
 .tile,
 .tileButton {
   min-width: 0;
-  height: 32px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 0 12px;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
@@ -249,9 +249,9 @@
 }
 
 .tileBrandIcon {
-  width: 34px;
-  min-width: 34px;
-  height: 32px;
+  width: 40px;
+  min-width: 40px;
+  min-height: 40px;
   padding: 0;
   border-color: transparent;
   background: transparent;

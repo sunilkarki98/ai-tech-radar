@@ -70,7 +70,7 @@
 }
 
 .utilityButton {
-  min-height: 34px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -130,7 +130,7 @@
 }
 
 .viewFilters button {
-  min-height: 42px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -169,10 +169,12 @@
 }
 
 .exploreLink {
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   margin-bottom: 6px;
+  padding: 8px 2px;
   color: var(--accent-dark);
   font-size: var(--text-meta);
   font-weight: 600;
@@ -222,7 +224,7 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-meta);
+  font-size: 16px;
   outline: none;
 }
 
@@ -231,8 +233,9 @@
 }
 
 .clearBtn {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
   border: 0;
@@ -261,12 +264,23 @@
   font-weight: 600;
 }
 
+.selectWrap:focus-within {
+  border-color: var(--accent);
+}
+
+.selectWrap:has(select:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
 .selectWrap select {
+  min-height: 40px;
   border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-meta);
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   outline: none;
@@ -287,11 +301,11 @@
 }
 
 .collectionChip {
-  min-height: 30px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 4px;
+  padding: 2px 6px 2px 12px;
   border: 1px solid var(--line);
   border-radius: 2px;
   background: var(--surface);
@@ -313,15 +327,41 @@
   color: var(--accent-dark);
 }
 
+.collectionNameBtn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.collectionNameBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .collectionDeleteBtn {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
-  padding: 2px;
+  padding: 0;
   border: 0;
   border-radius: 2px;
   background: transparent;
   color: inherit;
   cursor: pointer;
+}
+
+.collectionDeleteBtn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
 }
 
 .collectionForm {
@@ -331,7 +371,7 @@
 }
 
 .collectionForm input {
-  height: 30px;
+  height: 44px;
   width: 170px;
   padding: 0 10px;
   border: 1px solid var(--line-strong);
@@ -339,7 +379,7 @@
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-micro);
+  font-size: 16px;
 }
 
 .suggestionsBar {
@@ -360,7 +400,7 @@
 }
 
 .suggestionChip {
-  min-height: 30px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -415,7 +455,7 @@
 }
 
 .primaryAction {
-  min-height: 36px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -681,6 +721,10 @@
 }
 
 .footer a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 2px;
   color: var(--accent-dark);
   font-weight: 600;
   text-decoration: none;

@@ -118,7 +118,7 @@
 }
 
 .viewFilters button {
-  min-height: 42px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -141,7 +141,7 @@
 
 .personalizeButton,
 .emptyAction {
-  min-height: 36px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -215,7 +215,7 @@
 }
 
 .modeToggle button {
-  min-height: 34px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -408,9 +408,11 @@
 }
 
 .hubLinks a {
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  padding: 8px 2px;
   color: var(--accent-dark);
   font-weight: 600;
   text-decoration: none;
@@ -469,7 +471,7 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .search input::placeholder {
@@ -508,7 +510,7 @@
 }
 
 .typeFilters button {
-  min-height: 36px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -579,7 +581,7 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -614,7 +616,10 @@
 }
 
 .resetFiltersButton {
-  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 4px;
   border: 0;
   background: transparent;
   color: var(--signal-dark);
@@ -632,7 +637,7 @@
 }
 
 .moreButton {
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
