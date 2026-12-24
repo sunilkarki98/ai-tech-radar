@@ -21,6 +21,7 @@ import {
   formatTrendRange,
   formatTrendRangePair,
   parseSourceAttribution,
+  resolveTrendPeriod,
 } from "@/lib/trending-format";
 import { buildTrendSparklinePoints, canonicalGithubUrl, resolveTrendDestination } from "@/lib/trends";
 import { rankTrendingEntries } from "@/lib/trending-rank";
@@ -714,11 +715,13 @@ function LeaderboardSection({
   toggleSaved,
   toggleSavedTool,
   toggleSavedModel,
+  onPeriodChange,
 }: {
   title: string;
   emptyLabel: string;
   data: LeaderboardData;
   period: TrendPeriod;
+  onPeriodChange: (next: TrendPeriod) => void;
   latestDataDate: string | null;
   isReady: boolean;
   savedItemUrls: ReadonlySet<string>;
@@ -884,6 +887,15 @@ function LeaderboardSection({
       ) : (
         <div className={styles.empty}>
           <p>{emptyMessage(data, period, emptyLabel, latestDataDate)}</p>
+          {period !== "month" && (
+            <button
+              type="button"
+              className={styles.emptyAction}
+              onClick={() => onPeriodChange(period === "day" ? "week" : "month")}
+            >
+              Try the {period === "day" ? "Week" : "Month"} view
+            </button>
+          )}
         </div>
       )}
     </section>
@@ -893,6 +905,8 @@ function LeaderboardSection({
 function OpenRouterSection({
   title,
   category,
+  period,
+  onPeriodChange,
   data,
   tools,
   models,
@@ -904,6 +918,8 @@ function OpenRouterSection({
 }: {
   title: string;
   category: "apps" | "models";
+  period: TrendPeriod;
+  onPeriodChange: (next: TrendPeriod) => void;
   data: OpenRouterLeaderboardData;
   tools: DiscoveredTool[];
   models: SavedModel[];
@@ -1077,6 +1093,15 @@ function OpenRouterSection({
       ) : (
         <div className={styles.empty}>
           <p>{emptyText}</p>
+          {period !== "month" && (
+            <button
+              type="button"
+              className={styles.emptyAction}
+              onClick={() => onPeriodChange(period === "day" ? "week" : "month")}
+            >
+              Try the {period === "day" ? "Week" : "Month"} view
+            </button>
+          )}
         </div>
       )}
 
@@ -1271,30 +1296,6 @@ export function TrendingWorkspaceSection({
             </div>
           )}
         </div>
-        <div className={styles.periodNotes}>
-          <p className={styles.periodNote}>
-            {source === "openrouter" && category !== "repos"
-              ? category === "apps"
-                ? "OpenRouter’s separate view of app traffic routed through its platform."
-                : "Model token growth compares complete periods and only includes models found in both."
-              : category === "apps"
-                ? "Only apps with observed likes, points, or stars are included; totals show the latest snapshot."
-                : period === "day"
-                  ? "Compared with the latest collection and its previous calendar day."
-                  : period === "week"
-                    ? "Average daily growth across windows of at least 7 days."
-                    : "Average daily growth across windows of at least 30 days."}
-          </p>
-          {!(source === "openrouter" && category !== "repos") && (
-            <p className={styles.periodNote}>
-              How this ranking works: duplicates are merged, account-resale listings are
-              excluded, and the top spots require a minimum real gain (+10 likes/points
-              with 25+ total, +25 stars, or +1,000 downloads) — small-base percentage
-              jumps rank below entries with proven signal.
-            </p>
-          )}
-          <p className={styles.coverageNote}>{periodCoverage}</p>
-        </div>
       </div>
 
       <div className={styles.sections} aria-label={`${selectedCategory.label} trending`}>
@@ -1302,6 +1303,8 @@ export function TrendingWorkspaceSection({
           <OpenRouterSection
             title="Apps using OpenRouter"
             category="apps"
+            period={period}
+            onPeriodChange={onPeriodChange}
             data={openRouterApps}
             tools={toolsReport?.items ?? []}
             models={catalogModels}
@@ -1315,6 +1318,8 @@ export function TrendingWorkspaceSection({
           <OpenRouterSection
             title="OpenRouter model usage"
             category="models"
+            period={period}
+            onPeriodChange={onPeriodChange}
             data={openRouterModels}
             tools={toolsReport?.items ?? []}
             models={catalogModels}
@@ -1338,8 +1343,36 @@ export function TrendingWorkspaceSection({
             toggleSaved={toggleSaved}
             toggleSavedTool={toggleSavedTool}
             toggleSavedModel={toggleSavedModel}
+            onPeriodChange={onPeriodChange}
           />
         )}
+      </div>
+
+      {/* Methodology and coverage notes sit below the ranking so results
+          come first; the honesty copy itself is unchanged. */}
+      <div className={styles.periodNotes}>
+        <p className={styles.periodNote}>
+          {source === "openrouter" && category !== "repos"
+            ? category === "apps"
+              ? "OpenRouter’s separate view of app traffic routed through its platform."
+              : "Model token growth compares complete periods and only includes models found in both."
+            : category === "apps"
+              ? "Only apps with observed likes, points, or stars are included; totals show the latest snapshot."
+              : period === "day"
+                ? "Compared with the latest collection and its previous calendar day."
+                : period === "week"
+                  ? "Average daily growth across windows of at least 7 days."
+                  : "Average daily growth across windows of at least 30 days."}
+        </p>
+        {!(source === "openrouter" && category !== "repos") && (
+          <p className={styles.periodNote}>
+            How this ranking works: duplicates are merged, account-resale listings are
+            excluded, and the top spots require a minimum real gain (+10 likes/points
+            with 25+ total, +25 stars, or +1,000 downloads) — small-base percentage
+            jumps rank below entries with proven signal.
+          </p>
+        )}
+        <p className={styles.coverageNote}>{periodCoverage}</p>
       </div>
     </div>
   );
@@ -1359,10 +1392,10 @@ export function TrendingPageView({
     const initial = getRouteSearchParam(searchParams, "category");
     return CATEGORIES.some((entry) => entry.id === initial) ? initial as TrendCategory : "apps";
   });
-  const [period, setPeriod] = useState<TrendPeriod>(() => {
-    const initial = getRouteSearchParam(searchParams, "period");
-    return PERIODS.some((entry) => entry.id === initial) ? initial as TrendPeriod : "day";
-  });
+  const [period, setPeriod] = useState<TrendPeriod>(() =>
+    // Week by default; an explicit ?period=day still opens on Day.
+    resolveTrendPeriod(getRouteSearchParam(searchParams, "period")),
+  );
   const [source, setSource] = useState<TrendSource>(() => getRouteSearchParam(searchParams, "source") === "openrouter" ? "openrouter" : "discovery");
   const urlHydratedRef = useRef(false);
 
@@ -1375,8 +1408,8 @@ export function TrendingPageView({
       if (urlCategory && CATEGORIES.some((entry) => entry.id === urlCategory)) {
         setCategory(urlCategory as TrendCategory);
       }
-      if (urlPeriod && PERIODS.some((entry) => entry.id === urlPeriod)) {
-        setPeriod(urlPeriod as TrendPeriod);
+      if (urlPeriod) {
+        setPeriod(resolveTrendPeriod(urlPeriod));
       }
       if (urlSource === "openrouter" || urlSource === "discovery") {
         setSource(urlSource);
@@ -1400,7 +1433,7 @@ export function TrendingPageView({
   const formattedDataDate = formatDisplayDate(trendsEndDate);
 
   return (
-    <main className={`dashboard-shell ${styles.shell}`} id="main-content">
+    <main className={`dashboard-shell ${styles.shell}`} id="main-content" tabIndex={-1}>
       <SiteHeader variant="dashboard" activePage="trending" />
       <div className={styles.main}>
         <header className={styles.header}>

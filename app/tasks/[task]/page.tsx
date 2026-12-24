@@ -81,12 +81,13 @@ export default async function TaskPage({ params }: TaskPageProps) {
   );
 
   return (
-    <main className="marketing-shell" id="main-content">
+    <main className="marketing-shell" id="main-content" tabIndex={-1}>
       {itemList && <script {...jsonLdScriptAttributes(itemList)} />}
       <SiteHeader variant="marketing" />
       <TaskGuide
         guideId={guide.id}
-        headline={`${guide.emoji} ${guide.headline}`}
+        emoji={guide.emoji}
+        headline={guide.headline}
         description={guide.description}
         steps={steps}
       />

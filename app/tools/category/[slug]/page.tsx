@@ -5,9 +5,11 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { ProjectIdentityIcon } from "@/components/ui/project-identity-icon";
+import { ShareButton } from "@/components/ui/share-actions";
+import { CategoryHubSaveButton } from "@/components/seo/category-hub-save-button";
 import { buildItemList, jsonLdScriptAttributes } from "@/lib/breadcrumb-schema";
 import { CATEGORIES } from "@/lib/categories";
-import { buildCatalogEntities, type CatalogEntity } from "@/lib/entities";
+import { buildCatalogEntities, catalogEntityToSavedModel, type CatalogEntity } from "@/lib/entities";
 import { formatCompactCount } from "@/lib/format";
 import { getRadarReport } from "@/lib/radar";
 import {
@@ -102,6 +104,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const result = await findCategory(slug);
   if (!result) notFound();
   const { hub, members } = result;
+  // Ranked list is capped so the hub stays scannable; the count line says
+  // so honestly when the category is larger than the cap.
+  const visibleMembers = members.slice(0, 50);
 
   const itemList = buildItemList(
     hubTitle(hub.label),
@@ -116,7 +121,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   );
 
   return (
-    <main className="dashboard-shell" id="main-content">
+    <main className="dashboard-shell" id="main-content" tabIndex={-1}>
       <SiteHeader variant="dashboard" activePage="explore" />
       {itemList && <script {...jsonLdScriptAttributes(itemList)} />}
       <div className={styles.main}>
@@ -126,17 +131,30 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <header className={styles.header}>
           <h1>{hubTitle(hub.label)}</h1>
           <p className={styles.description}>{hub.description}</p>
-          <p className={styles.count}>
-            {hub.itemCount} tools · apps, repositories and models · ranked by real signals.
-            Paid never buys position.
-          </p>
+          <div className={styles.headerActions}>
+            <p className={styles.count}>
+              {members.length > visibleMembers.length
+                ? `Showing top ${visibleMembers.length} of ${members.length} tools`
+                : `${members.length} tools`}{" "}
+              · apps, repositories and models · ranked by real signals. Paid never buys
+              position.
+            </p>
+            <ShareButton
+              title={`${hubTitle(hub.label)} — AI Tech Radar`}
+              text={hub.description}
+              url={`/tools/category/${slug}`}
+            />
+          </div>
         </header>
         {members.length > 0 ? (
-          <ul className={styles.list}>
-            {members.map((entity) => {
+          <ol className={styles.list}>
+            {visibleMembers.map((entity, index) => {
               const signal = signalLabel(entity);
               return (
-                <li className={styles.item} key={entity.id}>
+                <li className={`${styles.item} ${styles.itemRanked}`} key={entity.id}>
+                  <span className={styles.rank} aria-hidden="true">
+                    {index + 1}
+                  </span>
                   <ProjectIdentityIcon
                     size={36}
                     name={entity.title}
@@ -156,10 +174,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                       {signal ? ` · ${signal}` : ""}
                     </span>
                   </div>
+                  <div className={styles.save}>
+                    <CategoryHubSaveButton
+                      title={entity.title}
+                      kinds={entity.kinds}
+                      tool={entity.tool}
+                      radarItem={entity.radarItem}
+                      model={catalogEntityToSavedModel(entity)}
+                    />
+                  </div>
                 </li>
               );
             })}
-          </ul>
+          </ol>
         ) : (
           <p className={styles.description}>
             Still watching — no strong {hub.label.toLowerCase()} tools in the catalog yet.

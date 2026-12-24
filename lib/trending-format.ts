@@ -3,6 +3,19 @@ import { formatCompactCount } from "./format.ts";
 export type TrendFormatCategory = "apps" | "repos" | "models";
 export type TrendFormatPeriod = "day" | "week" | "month";
 
+/**
+ * Trending opens on Week: Day is the emptiest view (it needs consecutive
+ * daily snapshots), so it is only shown when explicitly requested, e.g.
+ * /trending?period=day. Missing or invalid values fall back to Week.
+ */
+export const DEFAULT_TREND_PERIOD: TrendFormatPeriod = "week";
+
+export function resolveTrendPeriod(value: unknown): TrendFormatPeriod {
+  return value === "day" || value === "week" || value === "month"
+    ? value
+    : DEFAULT_TREND_PERIOD;
+}
+
 export interface TrendRangeChange {
   start: number;
   end: number;

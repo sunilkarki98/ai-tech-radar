@@ -605,7 +605,7 @@ export function ToolkitWorkspace({
     <div className={`dashboard-shell ${styles.shell}`}>
       <SiteHeader variant="dashboard" activePage="watchlist" />
 
-      <main className={styles.main} id="main-content">
+      <main className={styles.main} id="main-content" tabIndex={-1}>
         <header className={styles.header}>
           <div className={styles.headerIntro}>
             <span className={styles.kicker}>
@@ -756,7 +756,8 @@ export function ToolkitWorkspace({
                   >
                     <button
                       type="button"
-                      style={{ all: "unset", cursor: "pointer" }}
+                      className={styles.collectionNameBtn}
+                      aria-pressed={active}
                       onClick={() => setSelectedCollectionId(collection.id)}
                     >
                       {collection.name} ({count})
@@ -770,7 +771,7 @@ export function ToolkitWorkspace({
                         deleteCollection(collection.id);
                       }}
                     >
-                      <X size={12} aria-hidden="true" />
+                      <X size={14} aria-hidden="true" />
                     </button>
                   </span>
                 );

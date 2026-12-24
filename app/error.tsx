@@ -15,7 +15,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="error-page" id="main-content">
+    <main className="error-page" id="main-content" tabIndex={-1}>
       <div className="error-card" role="alert">
         <span className="error-kicker">Something went wrong</span>
         <h1>The radar could not load this view.</h1>

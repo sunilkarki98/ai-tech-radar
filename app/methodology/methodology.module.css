@@ -125,6 +125,10 @@
 }
 
 .footer a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 2px;
   color: var(--accent-dark);
   font-weight: 600;
 }

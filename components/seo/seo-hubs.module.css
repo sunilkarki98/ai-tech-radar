@@ -32,8 +32,17 @@
   line-height: var(--leading-subline);
 }
 
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
 .count {
-  margin: 10px 0 0;
+  margin: 0;
   color: var(--soft);
   font-size: var(--text-meta);
   line-height: var(--leading-meta);
@@ -68,8 +77,22 @@
 }
 
 .identity h2 a {
+  display: inline-block;
+  padding: 6px 0;
   color: var(--ink);
   text-decoration: none;
+}
+
+.itemRanked {
+  grid-template-columns: 32px 38px minmax(0, 1fr) auto;
+}
+
+.rank {
+  color: var(--soft);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .identity h2 a:hover {
@@ -115,6 +138,10 @@
 }
 
 .index a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 2px;
   color: var(--accent-dark);
   font-weight: 600;
   text-decoration: none;
@@ -150,8 +177,16 @@
     gap: 10px;
   }
 
+  .itemRanked {
+    grid-template-columns: 24px 34px minmax(0, 1fr);
+  }
+
   .save {
     grid-column: 2;
     justify-self: start;
+  }
+
+  .itemRanked .save {
+    grid-column: 3;
   }
 }

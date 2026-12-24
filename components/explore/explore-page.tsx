@@ -373,6 +373,15 @@ export function ExplorePageView({
     setVisibleCount(24);
   }
 
+  function clearFilters() {
+    setType("all");
+    setCategory("all");
+    setCostFilter("all");
+    setQuery("");
+    setVisibleCount(24);
+    searchInputRef.current?.focus();
+  }
+
   function changeSort(nextSort: ExploreSort) {
     trackEvent("filter_applied", { facet: "sort", value: nextSort });
     setSortMode(nextSort);
@@ -423,7 +432,7 @@ export function ExplorePageView({
   }
 
   return (
-    <main className={`dashboard-shell ${styles.shell}`} id="main-content">
+    <main className={`dashboard-shell ${styles.shell}`} id="main-content" tabIndex={-1}>
       <SiteHeader variant="dashboard" activePage="explore" />
       <div className={styles.main}>
         <header className={styles.header}>
@@ -614,14 +623,7 @@ export function ExplorePageView({
               <button
                 type="button"
                 className={styles.resetFiltersButton}
-                onClick={() => {
-                  setType("all");
-                  setCategory("all");
-                  setCostFilter("all");
-                  setQuery("");
-                  setVisibleCount(24);
-                  searchInputRef.current?.focus();
-                }}
+                onClick={clearFilters}
               >
                 Clear filters
               </button>
@@ -912,8 +914,13 @@ export function ExplorePageView({
                     ? "Try again later; the discovery feeds are temporarily unavailable."
                     : view === "new"
                       ? "New apps and repositories will appear here after a future collection."
-: "Try a different search, category, or content type — or use Clear filters above."}
+: "Try a different search, category, or content type — or clear the filters to see everything."}
                 </p>
+                {view === "discover" && !feedsUnavailable && hasActiveFilters && (
+                  <button className={styles.emptyAction} type="button" onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                )}
                 {view !== "discover" && !feedsUnavailable && (
                   <button className={styles.emptyAction} type="button" onClick={() => changeView("discover")}>
                     Browse all discoveries

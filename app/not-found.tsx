@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="error-page" id="main-content">
+    <main className="error-page" id="main-content" tabIndex={-1}>
       <div className="error-card">
         <span className="error-kicker not-found-kicker">
           <Radio size={14} aria-hidden="true" /> 404 — off the radar

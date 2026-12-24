@@ -210,7 +210,7 @@ export function ToolIntelligenceProfile({
     <div className={`dashboard-shell ${styles.shell}`}>
       <SiteHeader variant="dashboard" activePage="explore" />
 
-      <main className={styles.main} id="main-content">
+      <main className={styles.main} id="main-content" tabIndex={-1}>
         <Breadcrumbs
           items={[
             { label: "Explore", href: "/explore" },
