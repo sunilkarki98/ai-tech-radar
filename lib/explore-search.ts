@@ -1,10 +1,12 @@
 import type { DiscoveredTool, RadarItem } from "../types/radar.ts";
 import { normalizeMatchText } from "./text-match.mjs";
+import { categorySearchText, type CategoryId } from "./categories.ts";
 
 export interface ExploreSearchEntry {
   title: string;
   description: string;
   category: string;
+  categories?: CategoryId[];
   tags?: string[];
   tool?: Pick<DiscoveredTool, "categories" | "signals">;
   radarItem?: Pick<
@@ -44,14 +46,12 @@ function compileSearchFields(entry: ExploreSearchEntry): CompiledSearchFields {
 
   const fields: SearchField[] = [];
   addField(fields, [entry.title], 12);
+  // Visitor categories + synonyms ("copywriting" → Writing & marketing).
+  // Internal collector lanes / old app categories are not indexed: they
+  // made breadcrumb searches return the wrong set.
   addField(
     fields,
-    [
-      entry.category,
-      ...(entry.tool?.categories ?? []),
-      entry.radarItem?.category,
-      ...(entry.radarItem?.categories ?? []),
-    ],
+    [entry.category, entry.categories ? categorySearchText(entry.categories) : null],
     6,
   );
   addField(

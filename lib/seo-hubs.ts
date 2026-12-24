@@ -1,3 +1,5 @@
+import { CATEGORIES, CATEGORY_BY_SLUG, type CategoryId } from "./categories.ts";
+import type { CatalogEntity } from "./entities.ts";
 import type { DiscoveredTool, ToolDiscoverySourceType } from "@/types/radar";
 
 export type SeoHubDefinition = {
@@ -7,47 +9,65 @@ export type SeoHubDefinition = {
   itemCount: number;
 };
 
+export type CategoryHubDefinition = SeoHubDefinition & { id: CategoryId };
+
 export type SourceHubDefinition = SeoHubDefinition & {
   sourceType: Exclude<ToolDiscoverySourceType, "web">;
 };
 
-type CategoryDefinition = Omit<SeoHubDefinition, "itemCount">;
-
-const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
-  {
-    slug: "developer-tools-infrastructure",
-    label: "Developer tools & infrastructure",
-    description: "AI developer tools, agent infrastructure, and services for building and operating software.",
-  },
-  {
-    slug: "generative-media",
-    label: "Generative media",
-    description: "AI apps for creating or editing images, video, audio, and other digital media.",
-  },
-  {
-    slug: "design-ui-ux",
-    label: "Design & UI/UX",
-    description: "AI products for interface design, wireframes, prototyping, and visual editing workflows.",
-  },
-  {
-    slug: "agent-tools-integrations",
-    label: "Agent tools & integrations",
-    description: "Frameworks, integrations, and skills that let AI agents use tools and complete workflows.",
-  },
-  {
-    slug: "model-apis-inference",
-    label: "Model APIs & inference",
-    description: "APIs and inference services for accessing and running AI models.",
-  },
-  {
-    slug: "marketing-growth",
-    label: "Marketing & growth",
-    description: "AI products for campaign planning, content creation, audience research, and growth work.",
-  },
-];
-
-const MIN_CATEGORY_TOOLS = 3;
+/** Minimum members for a category hub to enter the sitemap. The page
+ * itself always works (all 10 categories), even when still small. */
+export const MIN_CATEGORY_TOOLS = 3;
 const MIN_SOURCE_TOOLS = 5;
+
+/** Pre-migration hub slugs → new category slug, for redirects. */
+export const LEGACY_CATEGORY_SLUGS: Record<string, string> = {
+  "developer-tools-infrastructure": "coding-developer-tools",
+  "generative-media": "images-design",
+  "design-ui-ux": "images-design",
+  "agent-tools-integrations": "ai-agents-automation",
+  "model-apis-inference": "coding-developer-tools",
+  "marketing-growth": "writing-marketing",
+};
+
+function entitySignal(entity: CatalogEntity): number {
+  return Math.max(
+    entity.stars ?? 0,
+    entity.downloadsAllTime ?? entity.downloads ?? 0,
+    (entity.likes ?? 0) * 10,
+    (entity.points ?? 0) * 10,
+  );
+}
+
+/** All 10 visitor categories with real catalog counts (apps+repos+models). */
+export function getCategoryHubs(entities: readonly CatalogEntity[]): CategoryHubDefinition[] {
+  return CATEGORIES.map((category) => ({
+    id: category.id,
+    slug: category.slug,
+    label: category.label,
+    description: category.description,
+    itemCount: entities.filter((entity) => entity.categories.includes(category.id)).length,
+  }));
+}
+
+/** Category hubs with enough members to index (sitemap / hub directory). */
+export function getEligibleCategories(
+  entities: readonly CatalogEntity[],
+): CategoryHubDefinition[] {
+  return getCategoryHubs(entities).filter((hub) => hub.itemCount >= MIN_CATEGORY_TOOLS);
+}
+
+/** Entities in a category, strongest signal first. Null for unknown slug. */
+export function getCategoryEntities(
+  entities: readonly CatalogEntity[],
+  slug: string,
+): CatalogEntity[] | null {
+  const category = CATEGORY_BY_SLUG.get(slug);
+  if (!category) return null;
+  return entities
+    .filter((entity) => entity.categories.includes(category.id))
+    .sort((a, b) => entitySignal(b) - entitySignal(a));
+}
 
 const SOURCE_DEFINITIONS: Omit<SourceHubDefinition, "itemCount">[] = [
   {
@@ -96,33 +116,6 @@ function uniqueTools(tools: DiscoveredTool[]): DiscoveredTool[] {
     if (!byUrl.has(toolIdentity(tool))) byUrl.set(toolIdentity(tool), tool);
   }
   return [...byUrl.values()];
-}
-
-function toolsForCategory(tools: DiscoveredTool[], category: string): DiscoveredTool[] {
-  return uniqueTools(tools).filter((tool) => tool.categories.includes(category));
-}
-
-export function getEligibleToolCategories(tools: DiscoveredTool[]): SeoHubDefinition[] {
-  return CATEGORY_DEFINITIONS.flatMap((definition) => {
-    const itemCount = toolsForCategory(tools, definition.label).length;
-    if (itemCount < MIN_CATEGORY_TOOLS) return [];
-
-    return [{
-      ...definition,
-      itemCount,
-    }];
-  });
-}
-
-export function getCategoryTools(
-  tools: DiscoveredTool[],
-  slug: string,
-): DiscoveredTool[] | null {
-  const definition = CATEGORY_DEFINITIONS.find((entry) => entry.slug === slug);
-  if (!definition) return null;
-
-  const matches = toolsForCategory(tools, definition.label);
-  return matches.length >= MIN_CATEGORY_TOOLS ? matches : null;
 }
 
 function toolsForSource(tools: DiscoveredTool[], sourceType: ToolDiscoverySourceType): DiscoveredTool[] {

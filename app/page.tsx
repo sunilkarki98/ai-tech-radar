@@ -8,6 +8,7 @@ import { getRadarReport } from "@/lib/radar";
 import { getLandingRadarData } from "@/lib/radar-slim";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { buildSinceCandidates } from "@/lib/since-candidates";
+import { assignCategories, primaryCategoryLabel } from "@/lib/categories";
 
 export const revalidate = 300;
 
@@ -78,11 +79,17 @@ export default async function HomePage() {
       description: repo.description,
       url: repo.url,
       profileSlug: matched?.slug ?? getProjectSlug(repo.title),
-      category: repo.category,
+      category: matched?.category ?? primaryCategoryLabel(assignCategories({
+        title: repo.title, description: repo.description,
+        internalCategory: repo.category, kinds: ["repos"],
+      })),
       language: repo.language,
       tags: [
         { label: "Rising repository" },
-        { label: repo.category },
+        { label: matched?.category ?? primaryCategoryLabel(assignCategories({
+          title: repo.title, description: repo.description,
+          internalCategory: repo.category, kinds: ["repos"],
+        })) },
         ...(typeof repo.deltaStars === "number" && repo.deltaStars > 0
           ? [{ label: `+${formatCompactCount(repo.deltaStars)} gained`, accent: true }]
           : []),
@@ -119,11 +126,17 @@ export default async function HomePage() {
       url: app.liveUrl,
       profileSlug: matched?.slug ?? getProjectSlug(app.name),
       iconUrl: app.iconUrl,
-      category: app.category,
+      category: matched?.category ?? primaryCategoryLabel(assignCategories({
+        title: app.name, description: app.description,
+        internalCategory: app.category, kinds: ["apps"],
+      })),
       sourceTypes: app.sourceTypes,
       tags: [
         { label: app.surfaceLabel },
-        { label: app.category },
+        { label: matched?.category ?? primaryCategoryLabel(assignCategories({
+          title: app.name, description: app.description,
+          internalCategory: app.category, kinds: ["apps"],
+        })) },
         ...(typeof app.deltaStars === "number" && app.deltaStars > 0
           ? [{ label: `+${formatCompactCount(app.deltaStars)} gained`, accent: true }]
           : []),
@@ -150,7 +163,7 @@ export default async function HomePage() {
       url: model.url,
       profileSlug: matched?.slug ?? getProjectSlug(model.name),
       iconUrl: savedModel?.icon_url ?? matched?.iconUrl,
-      category: "OpenRouter model",
+      category: matched?.category ?? "Models",
       tags: [
         { label: "AI model" },
         { label: "OpenRouter" },
@@ -176,7 +189,7 @@ export default async function HomePage() {
       url: model.url,
       profileSlug: matched?.slug ?? getProjectSlug(model.name),
       iconUrl: model.icon_url,
-      category: "Hugging Face model",
+      category: matched?.category ?? "Models",
       sourceTypes: ["huggingface"],
       tags: [
         { label: "AI model" },

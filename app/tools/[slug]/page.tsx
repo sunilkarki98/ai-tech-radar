@@ -82,15 +82,15 @@ export default async function ToolProfilePage({ params }: ToolPageProps) {
   const entity = findCatalogEntityBySlug(entities, slug);
   if (!entity) notFound();
 
-  const entityTasks = new Set(entity.tasks);
+  const entityCategories = new Set(entity.categories);
   const alternatives = entities
     .filter((candidate) => candidate.id !== entity.id)
     .map((candidate) => {
-      const sharedTasks = candidate.tasks.filter((task) => entityTasks.has(task)).length;
-      const sameCategory = candidate.category === entity.category ? 2 : 0;
+      const sharedCategories = candidate.categories.filter((c) => entityCategories.has(c)).length;
+      const sameCategory = sharedCategories * 2;
       const freeBonus =
         candidate.costTier === "open_source_free" ? 2 : candidate.costTier === "free_tier" ? 1 : 0;
-      return { candidate, score: sharedTasks * 3 + sameCategory + freeBonus };
+      return { candidate, score: sameCategory + freeBonus };
     })
     .filter((entry) => entry.score >= 2)
     .sort((a, b) => b.score - a.score)

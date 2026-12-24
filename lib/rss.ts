@@ -1,4 +1,10 @@
 import type { RadarItem, RadarReport } from "@/types/radar";
+import {
+  assignCategoriesForRadarItem,
+  categoriesForSearchTerm,
+  categoryFromLegacyParam,
+  categoryLabel,
+} from "./categories.ts";
 
 export interface RssFeedOptions {
   siteUrl: string;
@@ -44,8 +50,16 @@ function matchesFeedFilter(item: RadarItem, category?: string | null, lane?: str
 
   const normalizedCategory = category?.trim().toLowerCase();
   if (normalizedCategory && normalizedCategory !== "all") {
-    const categories = [item.category, ...(item.categories ?? [])].map((c) => c.toLowerCase());
-    return categories.includes(normalizedCategory);
+    // Visitor category vocabulary: slug, id, label or synonym
+    // (e.g. ?category=writing-marketing, ?category=copywriting).
+    const wanted = new Set([
+      ...(categoryFromLegacyParam(normalizedCategory)
+        ? [categoryFromLegacyParam(normalizedCategory)!]
+        : []),
+      ...categoriesForSearchTerm(normalizedCategory),
+    ]);
+    if (wanted.size === 0) return false;
+    return assignCategoriesForRadarItem(item).some((id) => wanted.has(id));
   }
   return true;
 }
@@ -98,7 +112,7 @@ function buildItemSummary(item: RadarItem): string {
   const summary = stripHtmlMarkup(
     item.readme_summary || item.description || "Explore source details on AI Tech Radar.",
   );
-  const metaParts: string[] = [item.category];
+  const metaParts: string[] = [assignCategoriesForRadarItem(item).map(categoryLabel).join(", ") || "Uncategorized"];
   if (typeof item.stars === "number") metaParts.push(`${item.stars.toLocaleString("en-US")} stars`);
   if (typeof item.score === "number") metaParts.push(`Signal ${item.score}/65`);
   if (item.latest_release_tag) metaParts.push(`Release ${item.latest_release_tag}`);
@@ -134,7 +148,11 @@ export function buildRssFeedXml(report: RadarReport | null, options: RssFeedOpti
         `      <link>${escapeXml(itemLink)}</link>`,
         `      <guid isPermaLink="false">${escapeXml(item.url)}</guid>`,
         `      <pubDate>${escapeXml(pubDate)}</pubDate>`,
-        `      <category>${escapeXml(item.category)}</category>`,
+        ...(assignCategoriesForRadarItem(item).length > 0
+          ? assignCategoriesForRadarItem(item).map(
+              (id) => `      <category>${escapeXml(categoryLabel(id))}</category>`,
+            )
+          : [`      <category>Uncategorized</category>`]),
         `      <description>${escapeXml(description)}</description>`,
         "    </item>",
       ].join("\n");

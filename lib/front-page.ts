@@ -1,4 +1,5 @@
 import { isAccountResaleListing } from "./trust-filter.ts";
+import { assignCategories, primaryCategoryLabel } from "./categories.ts";
 import type {
   RadarItem,
   RadarProjectTrend,
@@ -70,17 +71,10 @@ function compactMetricCount(value: number): string {
   return String(value);
 }
 
-function shortCarouselCategory(category: string): string {
-  const lower = category.toLowerCase();
-  if (lower.includes("established")) return "Established";
-  if (lower.includes("emerging")) return "Emerging";
-  if (lower.includes("new ai")) return "New AI";
-  if (lower.includes("recently active")) return "Active";
-  if (lower.includes("security")) return "Security";
-  if (lower.includes("agent tools & integrations")) return "Agent tools";
-  if (lower.includes("hugging face") && lower.includes("paper")) return "AI paper";
-  if (lower.includes("hugging face")) return "HF Space";
-  return category;
+function visitorCategoryLabel(title: string, description: string, internal: string, kinds: string[]): string {
+  return primaryCategoryLabel(
+    assignCategories({ title, description, internalCategory: internal, kinds }),
+  );
 }
 
 export function mapAppsToCarouselItems(apps: FrontPageAppHighlight[]): MappedCarouselItem[] {
@@ -113,10 +107,10 @@ export function mapAppsToCarouselItems(apps: FrontPageAppHighlight[]): MappedCar
       tone,
       velocityText,
       secondaryMetric,
-      metaText: app.category,
+      metaText: visitorCategoryLabel(app.name, app.description, app.category, ["apps"]),
       iconProps: {
         iconUrl: app.iconUrl,
-        toolCategory: app.category,
+        toolCategory: visitorCategoryLabel(app.name, app.description, app.category, ["apps"]),
         sourceTypes: app.sourceTypes,
       },
     };
@@ -144,12 +138,12 @@ export function mapReposToCarouselItems(repos: FrontPageRepoHighlight[]): Mapped
       description: repo.description,
       externalUrl: repo.url,
       externalLabel: "GitHub",
-      badge: shortCarouselCategory(repo.category),
+      badge: visitorCategoryLabel(repo.title, repo.description, repo.category, ["repos"]),
       velocityText,
       secondaryMetric,
       metaText: metaParts.join(" · ") || null,
       iconProps: {
-        category: repo.category,
+        category: visitorCategoryLabel(repo.title, repo.description, repo.category, ["repos"]),
         language: repo.language,
       },
     };

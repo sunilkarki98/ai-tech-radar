@@ -176,7 +176,7 @@ test("mapReposToCarouselItems maps correctly", () => {
   const result = mod.mapReposToCarouselItems(repos);
   assert.equal(result.length, 1);
   assert.equal(result[0].title, "Test Repo");
-  assert.equal(result[0].badge, "New AI");
+  assert.equal(result[0].badge, "Uncategorized");
   assert.ok(result[0].velocityText?.includes("+100"));
   assert.ok(result[0].velocityText?.includes("+50%"));
   assert.equal(result[0].secondaryMetric, "1.0k stars");
@@ -184,27 +184,17 @@ test("mapReposToCarouselItems maps correctly", () => {
   assert.ok(result[0].metaText?.includes("MIT"));
 });
 
-test("shortCarouselCategory maps categories correctly", () => {
+test("carousel badge shows visitor category, not collector lane", () => {
   assert.ok(mod, "module should exist");
   const repos = [
-    { ...radarItem(), category: "Established AI", stars: 100 },
-    { ...radarItem(), category: "Emerging AI", stars: 100 },
-    { ...radarItem(), category: "New AI", stars: 100 },
-    { ...radarItem(), category: "Recently Active", stars: 100 },
-    { ...radarItem(), category: "Security", stars: 100 },
-    { ...radarItem(), category: "Agent Tools & Integrations", stars: 100 },
-    { ...radarItem(), category: "Hugging Face Paper", stars: 100 },
-    { ...radarItem(), category: "Hugging Face", stars: 100 },
+    { ...radarItem(), title: "acme/voice", description: "Text-to-speech voice cloning.", category: "Generative media & audio", stars: 100 },
+    { ...radarItem(), title: "acme/agents", description: "AI agent framework with MCP server support.", category: "AI agent ecosystem", stars: 100 },
+    { ...radarItem(), title: "acme/mystery", description: "Desc", category: "Established AI projects", stars: 100 },
   ];
   const result = mod.mapReposToCarouselItems(repos);
-  assert.equal(result[0].badge, "Established");
-  assert.equal(result[1].badge, "Emerging");
-  assert.equal(result[2].badge, "New AI");
-  assert.equal(result[3].badge, "Active");
-  assert.equal(result[4].badge, "Security");
-  assert.equal(result[5].badge, "Agent tools");
-  assert.equal(result[6].badge, "AI paper");
-  assert.equal(result[7].badge, "HF Space");
+  assert.equal(result[0].badge, "Video & audio");
+  assert.equal(result[1].badge, "AI agents & automation");
+  assert.equal(result[2].badge, "Uncategorized");
 });
 
 test("selectFrontPageHighlights degrades safely with null reports", () => {
