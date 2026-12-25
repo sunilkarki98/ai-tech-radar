@@ -29,11 +29,13 @@ export function LandingPage({
   spotlights,
   headlines,
   sinceCandidates = [],
+  risingToday,
 }: {
   stats: HomeStats;
   spotlights: HomeSpotlight[];
   headlines: NewsArticle[];
   sinceCandidates?: Array<{ slug: string; firstObserved: string }>;
+  risingToday?: { title: string; slug: string; label: string };
 }) {
   const updatedLabel = formatDisplayDate(stats.updatedDate);
 
@@ -76,6 +78,13 @@ export function LandingPage({
             </button>
           </form>
           <SinceLastVisitLine candidates={sinceCandidates} />
+          {risingToday ? (
+            <p className={styles.risingLine}>
+              🔥 Rising today:{" "}
+              <Link href={`/tools/${risingToday.slug}`}>{risingToday.title}</Link>
+              {" — "}{risingToday.label.replace(/^🔥 Rising /, "")}
+            </p>
+          ) : null}
           <nav className={styles.taskNav} aria-label="Recommend tools by task">
             <span className={styles.taskNavLabel}>What do you want to do?</span>
             {TASK_GUIDES.map((guide) => (

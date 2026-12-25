@@ -19,3 +19,7 @@
 .watching { color: var(--ink-muted); font-style: italic; }
 .note { color: var(--ink-muted); border-top: 1px solid var(--line-strong); padding-top: 20px; margin-top: 32px; }
 @media (max-width: 560px) { .pick { flex-direction: column; } .save { align-self: stretch; justify-content: center; } }
+
+.rising { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+.allTime { color: var(--ink-muted); font-size: 14px; margin: 10px 0 0; }
+.allTime a { color: inherit; font-weight: 600; }

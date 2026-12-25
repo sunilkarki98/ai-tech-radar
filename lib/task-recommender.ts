@@ -6,6 +6,8 @@
  * placement never buys position — there is no paid input to this module.
  */
 
+import { risingLabel, risingScore, type RisingSignal } from "./rising.ts";
+
 export interface RecommendableEntity {
   slug: string;
   title: string;
@@ -25,6 +27,7 @@ export interface RecommendableEntity {
   points?: number;
   tokens?: string;
   growthPercent?: number;
+  rising?: RisingSignal;
 }
 
 export interface TaskStepDefinition {
@@ -37,6 +40,8 @@ export interface TaskStepDefinition {
   keywords: string[];
   /** Allow raw models as picks (image/video/voice/research steps). */
   allowModels?: boolean;
+  /** Title/description phrases that disqualify a match for this step. */
+  excludeKeywords?: string[];
 }
 
 export interface TaskGuideDefinition {
@@ -60,7 +65,7 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
       { id: "video", label: "Make & edit video", hint: "Generate clips, edit footage, render shorts", taxonomyTasks: ["video-production"], keywords: ["video", "shorts", "faceless", "remotion", "storyboard"], allowModels: true },
       { id: "voice", label: "Voice & captions", hint: "Voiceover, dubbing, transcription, subtitles", taxonomyTasks: ["audio-voice"], keywords: ["text-to-speech", "tts", "voiceover", "voice clone", "transcription", "subtitle", "dubbing", "speech", "voice"], allowModels: true },
       { id: "visuals", label: "Images & thumbnails", hint: "Thumbnails, covers, social visuals", taxonomyTasks: ["image-design"], keywords: ["image generation", "text-to-image", "thumbnail", "image editing", "graphic design", "poster", "diffusion"], allowModels: true },
-      { id: "writing", label: "Ideas & scripts", hint: "Hooks, scripts, titles, descriptions", taxonomyTasks: ["marketing-content"], keywords: ["script", "screenplay", "storyboard", "copywriting", "content creation", "prompt library", "prompts", "writing assistant"] },
+      { id: "writing", label: "Ideas & scripts", hint: "Hooks, scripts, titles, descriptions", taxonomyTasks: ["marketing-content"], keywords: ["script", "screenplay", "storyboard", "copywriting", "content creation", "prompt library", "prompts", "writing assistant"], excludeKeywords: ["model router", "llm router", "router scores", "voice cloning"] },
       { id: "music", label: "Music & sound", hint: "Background music and audio for videos", taxonomyTasks: ["audio-voice"], keywords: ["music generation", "text-to-music", "song", "sound effect", "audio generation"], allowModels: true },
     ],
   },
@@ -72,7 +77,7 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
     description:
       "Coding assistants, agents, local models and deployment tools — ranked by real signals, free options first. Paid never buys position.",
     steps: [
-      { id: "assistant", label: "Coding assistant", hint: "Write and edit code with AI help", taxonomyTasks: ["app-dev"], keywords: ["coding", "code agent", "code completion", "pair programming", "claude code", "cursor", "developer tool"] },
+      { id: "assistant", label: "Coding assistant", hint: "Write and edit code with AI help", taxonomyTasks: ["app-dev"], keywords: ["coding", "code agent", "code completion", "pair programming", "claude code", "cursor", "developer tool"], excludeKeywords: ["interactive diagram", "diagram types", "architecture diagram"] },
       { id: "agents", label: "Agents & MCP", hint: "Multi-step agents and tool integrations", taxonomyTasks: ["agents-mcp"], keywords: ["mcp", "agent framework", "multi-agent", "tool calling", "agent orchestration"] },
       { id: "local-models", label: "Local coding models", hint: "Run models privately on your machine", taxonomyTasks: ["local-ai"], keywords: ["ollama", "llama.cpp", "gguf", "local llm", "self-host", "quantization"], allowModels: true },
       { id: "ship", label: "Build & ship apps", hint: "Websites, hosting, SDKs, deployment", taxonomyTasks: ["app-dev"], keywords: ["hosting", "deploy", "website builder", "app builder", "build apps", "web app"] },
@@ -90,7 +95,7 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
       { id: "papers", label: "Find & read papers", hint: "Track new research and synthesize it", taxonomyTasks: ["research-docs"], keywords: ["paper", "arxiv", "literature", "zotero", "citation", "research agent", "research assistant"] },
       { id: "pdf-rag", label: "Ask your documents", hint: "Chat with PDFs, RAG, knowledge bases", taxonomyTasks: ["research-docs", "local-ai"], keywords: ["rag", "pdf", "knowledge graph", "document", "retrieval", "vector database"] },
       { id: "search-models", label: "Search & embeddings", hint: "Embedding and reranking models for search", taxonomyTasks: ["research-docs"], keywords: ["embedding", "reranker", "sentence-transformers", "semantic search"], allowModels: true },
-      { id: "summarize", label: "Summarize & notes", hint: "Turn long material into clear notes", taxonomyTasks: ["research-docs", "marketing-content"], keywords: ["summariz", "meeting notes", "note taking", "transcription"] },
+      { id: "summarize", label: "Summarize & notes", hint: "Turn long material into clear notes", taxonomyTasks: ["research-docs", "marketing-content"], keywords: ["summariz", "meeting notes", "note taking"], excludeKeywords: ["voice cloning"] },
       { id: "private", label: "Private local research", hint: "Keep documents on your own machine", taxonomyTasks: ["local-ai"], keywords: ["local llm", "self-host", "ollama", "offline ai", "private ai", "run locally"], allowModels: true },
     ],
   },
@@ -118,8 +123,8 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
       "Automation, assistants, websites and content tools for running a business — ranked by real signals, free options first. Paid never buys position.",
     steps: [
       { id: "automation", label: "Automate busywork", hint: "Connect apps, automate repetitive tasks", taxonomyTasks: ["automation"], keywords: ["workflow automation", "automation", "n8n", "integration", "browser automation"] },
-      { id: "agents", label: "AI agents for tasks", hint: "Agents that do multi-step jobs", taxonomyTasks: ["agents-mcp"], keywords: ["ai agent", "chatbot", "customer support", "virtual assistant", "ai assistant"] },
-      { id: "website", label: "Website & online presence", hint: "Build and host your business site", taxonomyTasks: ["app-dev", "image-design"], keywords: ["website", "hosting", "landing page", "ui builder", "site builder"] },
+      { id: "agents", label: "AI agents for tasks", hint: "Agents that do multi-step jobs", taxonomyTasks: ["agents-mcp"], keywords: ["ai agent", "chatbot", "customer support", "virtual assistant", "ai assistant"], excludeKeywords: ["面试", "interview guide", "tutorial"] },
+      { id: "website", label: "Website & online presence", hint: "Build and host your business site", taxonomyTasks: ["app-dev", "image-design"], keywords: ["website", "hosting", "landing page", "ui builder", "site builder"], excludeKeywords: ["daily digest", "safety news"] },
       { id: "content", label: "Content & marketing", hint: "Posts, copy and visuals that sell", taxonomyTasks: ["marketing-content", "image-design"], keywords: ["marketing", "social media", "copywriting", "content creation", "image generation", "newsletter"] },
       { id: "private", label: "Private & self-hosted", hint: "Keep business data under your control", taxonomyTasks: ["local-ai"], keywords: ["self-host", "self hosted", "run locally", "private ai", "local llm"], allowModels: true },
     ],
@@ -179,6 +184,7 @@ export function matchScore(entity: RecommendableEntity, step: TaskStepDefinition
   const isModelOnly = entity.kinds.length === 1 && entity.kinds[0] === "models";
   if (isModelOnly && !step.allowModels) return -1;
   const text = haystack(entity);
+  if (step.excludeKeywords?.some((keyword) => text.includes(keyword))) return -1;
   const titleText = entity.title.toLowerCase();
   let score = 0;
   let keywordHits = 0;
@@ -223,12 +229,19 @@ export interface TaskPick<E extends RecommendableEntity = RecommendableEntity> {
   label: PickLabel;
   entity: E;
   why: string;
+  /** "🔥 Rising this week +X stars" when an observed gain exists. */
+  risingLabel?: string;
 }
 
 export interface StepRecommendation<E extends RecommendableEntity = RecommendableEntity> {
   step: TaskStepDefinition;
   picks: TaskPick<E>[];
   matchCount: number;
+  /**
+   * Biggest all-time name for the step when it is not already a pick —
+   * shown small/second so giants stay visible without winning daily.
+   */
+  allTimePopular?: { entity: E; why: string };
 }
 
 const FREE_TIERS = new Set(["open_source_free", "free_tier", "freemium"]);
@@ -242,9 +255,15 @@ export function recommendStep<E extends RecommendableEntity>(
     .map((entity) => ({ entity, match: matchScore(entity, step) }))
     .filter(({ match }) => match > 0)
     .sort((a, b) => {
-      const scoreA = a.match * 3 + signalScore(a.entity) - (signalScore(a.entity) < 1 ? 3 : 0);
-      const scoreB = b.match * 3 + signalScore(b.entity) - (signalScore(b.entity) < 1 ? 3 : 0);
-      return scoreB - scoreA;
+      // Recent growth leads so picks can change daily; total size is a
+      // secondary quality signal, not the ranking. Match strength still
+      // gates relevance first.
+      const score = (entry: { entity: E; match: number }) =>
+        entry.match * 3 +
+        risingScore(entry.entity.rising) +
+        signalScore(entry.entity) * 0.35 -
+        (signalScore(entry.entity) < 1 ? 3 : 0);
+      return score(b) - score(a);
     })
     .filter(({ entity }) => {
       const key = entity.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -259,7 +278,12 @@ export function recommendStep<E extends RecommendableEntity>(
     const found = ranked.find(({ entity }) => !used.has(entity.slug) && predicate(entity));
     if (found) {
       used.add(found.entity.slug);
-      picks.push({ label, entity: found.entity, why: whyLine(found.entity) });
+      picks.push({
+        label,
+        entity: found.entity,
+        why: whyLine(found.entity),
+        ...(found.entity.rising ? { risingLabel: risingLabel(found.entity.rising) } : {}),
+      });
     }
   };
 
@@ -271,7 +295,16 @@ export function recommendStep<E extends RecommendableEntity>(
   const order: PickLabel[] = ["Best free", "Best overall", "Open-source"];
   picks.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
 
-  return { step, picks, matchCount: ranked.length };
+  const maxPickSignal = Math.max(0, ...picks.map((pick) => signalScore(pick.entity)));
+  const giant = [...ranked]
+    .filter(({ entity, match }) => !used.has(entity.slug) && match >= 4)
+    .sort((a, b) => signalScore(b.entity) - signalScore(a.entity))[0];
+  const allTimePopular =
+    giant && signalScore(giant.entity) >= 4 && signalScore(giant.entity) > maxPickSignal + 0.5
+      ? { entity: giant.entity, why: whyLine(giant.entity) }
+      : undefined;
+
+  return { step, picks, matchCount: ranked.length, ...(allTimePopular ? { allTimePopular } : {}) };
 }
 
 export function recommendTask<E extends RecommendableEntity>(
