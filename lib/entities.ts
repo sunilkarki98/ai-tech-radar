@@ -3,6 +3,7 @@ import { isManagedAppIconUrl } from "./app-icon-url.ts";
 import { inferCost } from "./cost-inference.ts";
 import { withInferredSecurity } from "./security-classification.ts";
 import { isAccountResaleListing } from "./trust-filter.ts";
+import { risingFromTrend, risingScore, type RisingSignal } from "./rising.ts";
 import {
   assignCategories,
   primaryCategoryLabel,
@@ -25,6 +26,7 @@ import type {
   OpenRouterUsageRow,
   ModelTokenPricing,
   RadarItem,
+  RadarTrendsReport,
   SavedModel,
 } from "../types/radar.ts";
 
@@ -56,6 +58,8 @@ export interface CatalogEntity {
   points?: number;
   tokens?: string;
   growthPercent?: number;
+  /** Observed recent gain from collector trend history, when positive. */
+  rising?: RisingSignal;
   tags?: string[];
   modelSource?: "huggingface" | "openrouter";
   contextLength?: number;
@@ -427,11 +431,66 @@ export function dedupeDuplicateApps(entities: CatalogEntity[]): CatalogEntity[] 
  * Normalizes apps, GitHub repositories, Hugging Face models, and OpenRouter models into one
  * canonical entity catalog, deduplicating App+Repo overlaps and assigning collision-safe slugs.
  */
+/**
+ * Attach observed recent-growth signals from collector trend history.
+ * Matched by canonical GitHub repo (stars), app/demo URL (likes/points/
+ * stars) and Hugging Face model URL (downloads). Only positive observed
+ * deltas attach — no signal means no "+X" anywhere downstream.
+ */
+function attachRisingSignals(
+  entities: CatalogEntity[],
+  trends: RadarTrendsReport | null | undefined,
+): CatalogEntity[] {
+  if (!trends) return entities;
+  const byGithub = new Map<string, RisingSignal>();
+  for (const project of trends.projects ?? []) {
+    const key = canonicalGithubUrl(project.url);
+    const signal = risingFromTrend(project, "stars");
+    if (key && signal) byGithub.set(key, signal);
+  }
+  const byUrl = new Map<string, RisingSignal>();
+  const addUrl = (url: string, signal: RisingSignal | null) => {
+    if (!signal) return;
+    const key = compactUrl(url);
+    const existing = byUrl.get(key);
+    if (!existing || risingScore(signal) > risingScore(existing)) byUrl.set(key, signal);
+  };
+  for (const app of trends.app_trends?.apps ?? []) {
+    addUrl(app.url, risingFromTrend(app, app.metric));
+  }
+  for (const demo of trends.demo_trends?.demos ?? []) {
+    addUrl(demo.url, risingFromTrend(demo, "likes"));
+  }
+  for (const model of trends.model_trends?.models ?? []) {
+    addUrl(model.url, risingFromTrend(model, "downloads"));
+  }
+
+  for (const entity of entities) {
+    const candidates: RisingSignal[] = [];
+    const githubKeys = [
+      canonicalGithubUrl(entity.repoSourceHref),
+      canonicalGithubUrl(entity.sourceHref),
+      ...(entity.tool?.source_urls ?? []).map(canonicalGithubUrl),
+    ];
+    for (const key of githubKeys) {
+      const signal = key ? byGithub.get(key) : undefined;
+      if (signal) candidates.push(signal);
+    }
+    const urlSignal = byUrl.get(compactUrl(entity.sourceHref));
+    if (urlSignal) candidates.push(urlSignal);
+    if (candidates.length > 0) {
+      entity.rising = candidates.sort((a, b) => risingScore(b) - risingScore(a))[0];
+    }
+  }
+  return entities;
+}
+
 export function buildCatalogEntities(options: {
   tools?: DiscoveredTool[];
   items?: RadarItem[];
   modelTrends?: ModelTrendRecord[];
   openRouterTrends?: OpenRouterTrendsReport | null;
+  trends?: RadarTrendsReport | null;
 }): CatalogEntity[] {
   const tools = options.tools ?? [];
   const items = options.items ?? [];
@@ -548,7 +607,10 @@ export function buildCatalogEntities(options: {
     return 0;
   });
 
-  return assignCanonicalSlugs(sorted).map(enrichEntityIntelligence);
+  return attachRisingSignals(
+    assignCanonicalSlugs(sorted).map(enrichEntityIntelligence),
+    options.trends,
+  );
 }
 
 /** Convert a validated model catalog entity into the compact local toolkit record. */

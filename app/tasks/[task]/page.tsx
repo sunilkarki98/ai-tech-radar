@@ -44,20 +44,25 @@ export default async function TaskPage({ params }: TaskPageProps) {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    trends: radarReport?.trends,
   });
 
-  const steps: TaskStepView[] = recommendTask(entities, guide).map(({ step, picks, matchCount }) => ({
+  const steps: TaskStepView[] = recommendTask(entities, guide).map(({ step, picks, matchCount, allTimePopular }) => ({
     id: step.id,
     label: step.label,
     hint: step.hint,
     matchCount,
-    picks: picks.map(({ label, entity, why }) => ({
+    ...(allTimePopular
+      ? { allTimePopular: { slug: allTimePopular.entity.slug, title: allTimePopular.entity.title, why: allTimePopular.why } }
+      : {}),
+    picks: picks.map(({ label, entity, why, risingLabel }) => ({
       label,
       slug: entity.slug,
       title: entity.title,
       description: entity.description,
       costLabel: entity.costLabel,
       why,
+      ...(risingLabel ? { risingLabel } : {}),
       ...(entity.tool ? { tool: entity.tool } : {}),
       ...(!entity.tool && entity.radarItem ? { item: entity.radarItem } : {}),
       ...(!entity.tool && !entity.radarItem
@@ -73,7 +78,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
       step.picks.map((pick) => ({
         name: pick.title,
         href: `/tools/${pick.slug}`,
-        description: `${step.label}: ${pick.label}. ${pick.why}. ${pick.costLabel}.`,
+        description: `${step.label}: ${pick.label}. ${pick.risingLabel ? `${pick.risingLabel}. ` : ""}${pick.why}. ${pick.costLabel}.`,
       })),
     ),
     siteUrl,

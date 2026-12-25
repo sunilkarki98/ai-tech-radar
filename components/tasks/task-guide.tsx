@@ -17,6 +17,7 @@ export interface TaskPickView {
   description: string;
   costLabel: string;
   why: string;
+  risingLabel?: string;
   tool?: DiscoveredTool;
   item?: RadarItem;
   model?: SavedModel;
@@ -28,6 +29,7 @@ export interface TaskStepView {
   hint: string;
   matchCount: number;
   picks: TaskPickView[];
+  allTimePopular?: { slug: string; title: string; why: string };
 }
 
 export function TaskGuide({
@@ -123,6 +125,9 @@ export function TaskGuide({
                       {pick.title} <ArrowUpRight size={14} aria-hidden="true" />
                     </Link>
                     <p className={styles.desc}>{pick.description}</p>
+                    {pick.risingLabel ? (
+                      <p className={styles.rising}>{pick.risingLabel}</p>
+                    ) : null}
                     <p className={styles.why}>
                       Why: {pick.why} · {pick.costLabel}
                     </p>
@@ -142,6 +147,13 @@ export function TaskGuide({
               ))}
             </ul>
           )}
+          {step.allTimePopular ? (
+            <p className={styles.allTime}>
+              All-time popular:{" "}
+              <Link href={`/tools/${step.allTimePopular.slug}`}>{step.allTimePopular.title}</Link>
+              {" · "}{step.allTimePopular.why}
+            </p>
+          ) : null}
           {step.picks.length > 0 && step.matchCount <= 2 ? (
             <p className={styles.watching}>Few matches in today&apos;s catalog — still watching this step.</p>
           ) : null}
@@ -149,7 +161,7 @@ export function TaskGuide({
       ))}
 
       <p className={styles.note}>
-        Picks update daily from real signals (stars, downloads, likes, usage). Paid never buys
+        Picks rank by recent growth first (stars/downloads gained), then total signals — so they can change daily. Paid never buys
         position. Cost labels come from source evidence; unknown stays unknown.
       </p>
     </div>

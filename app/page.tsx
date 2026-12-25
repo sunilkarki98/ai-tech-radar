@@ -8,6 +8,7 @@ import { getRadarReport } from "@/lib/radar";
 import { getLandingRadarData } from "@/lib/radar-slim";
 import { getToolsReport } from "@/lib/tool-discovery";
 import { buildSinceCandidates } from "@/lib/since-candidates";
+import { risingLabel, topRising } from "@/lib/rising";
 import { assignCategories, primaryCategoryLabel } from "@/lib/categories";
 
 export const revalidate = 300;
@@ -24,7 +25,13 @@ export default async function HomePage() {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    trends: radarReport?.trends,
   });
+
+  const risingEntity = topRising(catalogEntities);
+  const risingToday = risingEntity?.rising
+    ? { title: risingEntity.title, slug: risingEntity.slug, label: risingLabel(risingEntity.rising) }
+    : undefined;
 
   const { newCandidates } = buildSinceCandidates(catalogEntities, radarReport?.trends);
   // Homepage only needs the count: ship slug + date, not full candidates.
@@ -44,6 +51,7 @@ export default async function HomePage() {
         spotlights={[]}
         headlines={[]}
         sinceCandidates={sinceCandidates}
+        risingToday={risingToday}
       />
     );
   }
@@ -231,6 +239,7 @@ export default async function HomePage() {
       spotlights={spotlights}
       headlines={headlines}
       sinceCandidates={sinceCandidates}
+      risingToday={risingToday}
     />
   );
 }
