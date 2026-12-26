@@ -35,3 +35,23 @@ export function matchesExploreCostFilter(
   }
   return entry.costTier === "paid";
 }
+
+export type ExploreEasyEntry = Pick<CatalogEntity, "kinds" | "usability" | "curatedSteps">;
+
+export function isEasyToUse(entry: ExploreEasyEntry): boolean {
+  return entry.usability === "ready_web" || entry.usability === "ready_app" || entry.kinds.includes("apps");
+}
+
+/** Ready apps first, then other apps, repos, models; stable within groups. */
+export function sortExploreAppsFirst<T extends ExploreEasyEntry>(entries: readonly T[]): T[] {
+  const rank = (entry: T) =>
+    entry.curatedSteps?.length ? 0 : isEasyToUse(entry) ? 1 : entry.kinds.includes("repos") ? 2 : 3;
+  return [...entries].sort((a, b) => rank(a) - rank(b));
+}
+
+export function plainKindLabel(entry: ExploreEasyEntry): string {
+  if (entry.kinds.includes("apps") && entry.kinds.includes("repos")) return "App · Open source";
+  if (entry.kinds.includes("apps")) return "App — easy to use";
+  if (entry.kinds.includes("repos")) return "Open-source project — needs setup";
+  return "Model — for developers";
+}

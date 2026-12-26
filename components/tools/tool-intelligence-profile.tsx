@@ -229,7 +229,12 @@ export function ToolIntelligenceProfile({
             {icon}
             <div className={styles.identityBody}>
               <div className={styles.badgeRow}>
-                {entity.enrichment ? (
+                {entity.pricingVerifiedAt ? (
+                  <span className={styles.badgeVerified}>
+                    <CheckCircle2 size={13} aria-hidden="true" />
+                    Easy to use — no code · Price checked {entity.pricingVerifiedAt}
+                  </span>
+                ) : entity.enrichment ? (
                   <span className={styles.badgeVerified}>
                     <CheckCircle2 size={13} aria-hidden="true" />
                     Verified profile · {entity.enrichment.verifiedAt}
@@ -428,7 +433,17 @@ export function ToolIntelligenceProfile({
                   ) : (
                     <>
                       <strong>{entity.costLabel}</strong>
-                      {entity.enrichment ? (
+                      {entity.pricingVerifiedAt && entity.pricingNote ? (
+                        <>
+                          {" — "}
+                          {entity.pricingNote}
+                          {entity.freeLimitNote ? ` Free limit: ${entity.freeLimitNote}.` : ""}
+                          {entity.cardRequiredToTry === false ? " No card needed to try." : entity.cardRequiredToTry === true ? " Card needed to try." : ""}{" "}
+                          <a className={styles.provenanceLink} href={entity.pricingUrl} target="_blank" rel="noreferrer">
+                            Official pricing ↗
+                          </a>
+                        </>
+                      ) : entity.enrichment ? (
                         <>
                           {" — "}
                           {entity.enrichment.pricingNote}{" "}

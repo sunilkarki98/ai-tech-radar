@@ -32,6 +32,7 @@ async function loadCatalog() {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    includeCuratedApps: true,
   });
   return { entities, radarReport };
 }

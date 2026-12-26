@@ -24,7 +24,10 @@ import { matchesExploreSearch, sortExploreEntriesByRelevance } from "@/lib/explo
 import {
   EXPLORE_COST_FILTERS,
   isExploreCostFilter,
+  isEasyToUse,
   matchesExploreCostFilter,
+  plainKindLabel,
+  sortExploreAppsFirst,
   type ExploreCostFilter,
 } from "@/lib/explore-filters";
 import { trackEvent } from "@/lib/analytics";
@@ -84,6 +87,7 @@ type ExploreFilterState = {
   type: ExploreType;
   category: CategoryId | "all";
   costFilter: ExploreCostFilter;
+  easyOnly: boolean;
   query: string;
 };
 
@@ -105,6 +109,7 @@ function entryMatchesExploreFilters(
     return false;
   }
   if (omit !== "costFilter" && !matchesExploreCostFilter(entry, filters.costFilter)) return false;
+  if (filters.easyOnly && !isEasyToUse(entry)) return false;
   if (!matchesExploreSearch(entry, filters.query)) return false;
   return true;
 }
@@ -115,6 +120,7 @@ type ExploreUrlState = {
   view: ExploreView;
   sortMode: ExploreSort;
   costFilter: ExploreCostFilter;
+  easyOnly: boolean;
   query: string;
 };
 
@@ -127,6 +133,7 @@ function parseExploreParams(getParam: (key: string) => string | null): ExploreUr
   const rawSort = getParam("sort");
   const rawCost = getParam("cost");
   const rawQuery = getParam("q") ?? "";
+  const easyOnly = getParam("easy") === "1";
 
   return {
     type: (EXPLORE_TYPES.some((entry) => entry.id === rawType) ? rawType : "all") as ExploreType,
@@ -134,6 +141,7 @@ function parseExploreParams(getParam: (key: string) => string | null): ExploreUr
     view: (isExploreView(rawView) ? rawView : "discover") as ExploreView,
     sortMode: (rawSort === "popular" ? "popular" : "relevance") as ExploreSort,
     costFilter: (isExploreCostFilter(rawCost) ? rawCost : "all") as ExploreCostFilter,
+    easyOnly,
     query: rawQuery.trim(),
   };
 }
@@ -145,6 +153,7 @@ function buildExploreSearchString(state: ExploreUrlState): string {
   if (state.sortMode === "popular") next.set("sort", "popular");
   if (state.category !== "all") next.set("category", state.category);
   if (state.costFilter !== "all") next.set("cost", state.costFilter);
+  if (state.easyOnly) next.set("easy", "1");
   const trimmedQuery = state.query.trim();
   if (trimmedQuery) next.set("q", trimmedQuery);
   return next.toString();
@@ -166,6 +175,7 @@ export function ExplorePageView({
   const [view, setView] = useState<ExploreView>(initialUrlState.view);
   const [sortMode, setSortMode] = useState<ExploreSort>(initialUrlState.sortMode);
     const [costFilter, setCostFilter] = useState<ExploreCostFilter>(initialUrlState.costFilter);
+  const [easyOnly, setEasyOnly] = useState(initialUrlState.easyOnly);
   const [query, setQuery] = useState(initialUrlState.query);
   const [visibleCount, setVisibleCount] = useState(24);
   const [compareUrls, setCompareUrls] = useState<string[]>([]);
@@ -179,13 +189,14 @@ export function ExplorePageView({
     const routeParams = new URLSearchParams(routeSearchKey);
     const next = parseExploreParams((key) => routeParams.get(key));
     const isSelfWrite = routeSearchKey === buildExploreSearchString({
-      type, category, view, sortMode, costFilter, query,
+      type, category, view, sortMode, costFilter, easyOnly, query,
     });
     setType((prev) => (prev === next.type ? prev : next.type));
     setCategory((prev) => (prev === next.category ? prev : next.category));
     setView((prev) => (prev === next.view ? prev : next.view));
     setSortMode((prev) => (prev === next.sortMode ? prev : next.sortMode));
     setCostFilter((prev) => (prev === next.costFilter ? prev : next.costFilter));
+    setEasyOnly((prev) => (prev === next.easyOnly ? prev : next.easyOnly));
     // Preserve trailing whitespace while a user is typing a multi-word query;
     // own URL writes trim the query without replacing the input value.
     if (!isSelfWrite) setQuery((prev) => (prev === next.query ? prev : next.query));
@@ -197,6 +208,7 @@ export function ExplorePageView({
         items: radarReport?.items ?? [],
         modelTrends: radarReport?.trends?.model_trends?.models ?? [],
         openRouterTrends: radarReport?.trends?.openrouter_trends,
+        includeCuratedApps: true,
       }),
     [radarReport, toolsReport],
   );
@@ -225,12 +237,12 @@ export function ExplorePageView({
   );
 
   useEffect(() => {
-    const search = buildExploreSearchString({ type, category, view, sortMode, costFilter, query });
+    const search = buildExploreSearchString({ type, category, view, sortMode, costFilter, easyOnly, query });
     const target = `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (target === current) return;
     window.history.replaceState(null, "", target);
-  }, [category, costFilter, query, sortMode, type, view]);
+  }, [category, costFilter, easyOnly, query, sortMode, type, view]);
 
 
   const newEntries = useMemo(() => {
@@ -247,8 +259,8 @@ export function ExplorePageView({
   }, [allEntries, profile.newItems, profile.newTools, profile.newModels]);
   const viewEntries = view === "new" ? newEntries : allEntries;
   const exploreFilters = useMemo<ExploreFilterState>(
-    () => ({ type, category, costFilter, query }),
-    [category, costFilter, query, type],
+    () => ({ type, category, costFilter, easyOnly, query }),
+    [category, costFilter, easyOnly, query, type],
   );
   const typeFacetEntries = useMemo(
     () => viewEntries.filter((entry) => entryMatchesExploreFilters(entry, exploreFilters, "type")),
@@ -320,7 +332,7 @@ export function ExplorePageView({
     if (sortMode !== "popular") {
       const ordered = query.trim()
         ? sortExploreEntriesByRelevance(filteredEntries, query)
-        : filteredEntries;
+        : sortExploreAppsFirst(filteredEntries);
       return ordered.slice(0, visibleCount).map((entry) => ({
         entry,
         rank: null as number | null,
@@ -354,6 +366,7 @@ export function ExplorePageView({
     type !== "all" ||
     category !== "all" ||
     costFilter !== "all" ||
+    easyOnly ||
     Boolean(query.trim());
 
   const repoCollectionDate = formatDisplayDate(radarReport?.collected_at);
@@ -377,6 +390,7 @@ export function ExplorePageView({
     setType("all");
     setCategory("all");
     setCostFilter("all");
+    setEasyOnly(false);
     setQuery("");
     setVisibleCount(24);
     searchInputRef.current?.focus();
@@ -607,6 +621,18 @@ export function ExplorePageView({
                   ))}
                 </select>
               </label>
+              <button
+                type="button"
+                aria-pressed={easyOnly}
+                className={easyOnly ? styles.activeFilter : undefined}
+                onClick={() => {
+                  trackEvent("filter_applied", { facet: "easy", value: easyOnly ? "off" : "on" });
+                  setEasyOnly(!easyOnly);
+                  setVisibleCount(24);
+                }}
+              >
+                Easy to use — no code
+              </button>
             </div>
           </div>
 
@@ -634,13 +660,7 @@ export function ExplorePageView({
             <>
               <ul className={catalogRowStyles.list}>
                 {rankedEntries.map(({ entry, rank, group }, index) => {
-                  const kindLabel = entry.kinds.includes("apps") && entry.kinds.includes("repos")
-                    ? "App · Open source"
-                    : entry.kinds[0] === "apps"
-                      ? "App"
-                      : entry.kinds[0] === "repos"
-                        ? "Repository"
-                        : "Model";
+                  const kindLabel = plainKindLabel(entry);
                   const dateLabel = formatShortDate(entry.updatedAt);
                   const contextLabel = entry.kinds.includes("models") ? formatContextWindow(entry.contextLength) : null;
                   const pricingLabel = entry.kinds.includes("models") ? formatModelPricing(entry.pricing) : null;

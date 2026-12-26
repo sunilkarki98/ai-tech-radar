@@ -56,8 +56,7 @@ export function LandingPage({
           <div className="hero-masthead-headline-row">
             <h1>Find AI tools worth using — updated every day.</h1>
             <p className="hero-masthead-sub">
-              Free discovery of AI apps, open-source repos, and models, ranked by real signals
-              like stars and downloads. No sign-up — search, compare, and save what you like.
+              Ready-to-use AI apps for normal people, plus open-source repos and models for developers. Free options first, prices checked. No sign-up.
             </p>
           </div>
         </header>
@@ -89,7 +88,7 @@ export function LandingPage({
             <span className={styles.taskNavLabel}>What do you want to do?</span>
             {TASK_GUIDES.map((guide) => (
               <Link key={guide.id} href={`/tasks/${guide.id}`} className={styles.taskButton}>
-                <span aria-hidden="true">{guide.emoji}</span> {guide.label}
+                <span aria-hidden="true">{guide.emoji}</span> {guide.plainLabel}
               </Link>
             ))}
           </nav>
