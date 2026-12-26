@@ -28,6 +28,14 @@ export interface RecommendableEntity {
   tokens?: string;
   growthPercent?: number;
   rising?: RisingSignal;
+  usability?: "ready_web" | "ready_app" | "needs_setup" | "code_required";
+  curatedSteps?: string[];
+  pricingVerifiedAt?: string;
+  pricingNote?: string;
+  freeLimitNote?: string;
+  signupRequired?: boolean;
+  cardRequiredToTry?: boolean | null;
+  sourceHref?: string;
 }
 
 export interface TaskStepDefinition {
@@ -47,6 +55,7 @@ export interface TaskStepDefinition {
 export interface TaskGuideDefinition {
   id: string;
   label: string;
+  plainLabel: string;
   emoji: string;
   headline: string;
   description: string;
@@ -57,10 +66,11 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
   {
     id: "content-creation",
     label: "Content creation",
+    plainLabel: "I make videos",
     emoji: "🎬",
     headline: "Best AI tools for content creation",
     description:
-      "Video, voice, images and writing tools for creators — ranked by real signals, free options first. Paid never buys position.",
+      "Tools normal people can open and use for video, voice, images and scripts — free options first. Paid never buys position. Prices checked on the official site.",
     steps: [
       { id: "video", label: "Make & edit video", hint: "Generate clips, edit footage, render shorts", taxonomyTasks: ["video-production"], keywords: ["video", "shorts", "faceless", "remotion", "storyboard"], allowModels: true },
       { id: "voice", label: "Voice & captions", hint: "Voiceover, dubbing, transcription, subtitles", taxonomyTasks: ["audio-voice"], keywords: ["text-to-speech", "tts", "voiceover", "voice clone", "transcription", "subtitle", "dubbing", "speech", "voice"], allowModels: true },
@@ -72,6 +82,7 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
   {
     id: "coding",
     label: "Coding",
+    plainLabel: "I code",
     emoji: "💻",
     headline: "Best AI tools for coding",
     description:
@@ -87,6 +98,7 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
   {
     id: "research",
     label: "Research & study",
+    plainLabel: "I study",
     emoji: "🔬",
     headline: "Best AI tools for research & study",
     description:
@@ -94,7 +106,7 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
     steps: [
       { id: "papers", label: "Find & read papers", hint: "Track new research and synthesize it", taxonomyTasks: ["research-docs"], keywords: ["paper", "arxiv", "literature", "zotero", "citation", "research agent", "research assistant"] },
       { id: "pdf-rag", label: "Ask your documents", hint: "Chat with PDFs, RAG, knowledge bases", taxonomyTasks: ["research-docs", "local-ai"], keywords: ["rag", "pdf", "knowledge graph", "document", "retrieval", "vector database"] },
-      { id: "search-models", label: "Search & embeddings", hint: "Embedding and reranking models for search", taxonomyTasks: ["research-docs"], keywords: ["embedding", "reranker", "sentence-transformers", "semantic search"], allowModels: true },
+      { id: "search-models", label: "Study help", hint: "Flashcards, quizzes and simple explanations", taxonomyTasks: ["research-docs"], keywords: ["flashcard", "quiz", "study", "homework", "tutor", "explain", "embedding", "semantic search"] },
       { id: "summarize", label: "Summarize & notes", hint: "Turn long material into clear notes", taxonomyTasks: ["research-docs", "marketing-content"], keywords: ["summariz", "meeting notes", "note taking"], excludeKeywords: ["voice cloning"] },
       { id: "private", label: "Private local research", hint: "Keep documents on your own machine", taxonomyTasks: ["local-ai"], keywords: ["local llm", "self-host", "ollama", "offline ai", "private ai", "run locally"], allowModels: true },
     ],
@@ -102,10 +114,11 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
   {
     id: "marketing",
     label: "Marketing",
+    plainLabel: "I sell products",
     emoji: "📣",
     headline: "Best AI tools for marketing",
     description:
-      "Copy, social content, campaign visuals and automation — ranked by real signals, free options first. Paid never buys position.",
+      "Tools normal people can open and use — free options first. Paid never buys position. Prices checked on the official site.",
     steps: [
       { id: "copy", label: "Copy & SEO", hint: "Ads, landing pages, blog and SEO content", taxonomyTasks: ["marketing-content"], keywords: ["copywriting", "seo", "landing page", "marketing", "campaign", "newsletter", "ad copy"] },
       { id: "social", label: "Social content", hint: "Posts, shorts and social workflows", taxonomyTasks: ["marketing-content", "video-production"], keywords: ["social media", "shorts", "content creation", "faceless", "instagram", "tiktok", "youtube"] },
@@ -117,21 +130,23 @@ export const TASK_GUIDES: TaskGuideDefinition[] = [
   {
     id: "small-business",
     label: "Small business",
+    plainLabel: "I run a small business",
     emoji: "🏢",
     headline: "Best AI tools for small business",
     description:
-      "Automation, assistants, websites and content tools for running a business — ranked by real signals, free options first. Paid never buys position.",
+      "Tools normal people can open and use for websites, customer chat, content and bookings — free options first. Paid never buys position. Prices checked on the official site.",
     steps: [
       { id: "automation", label: "Automate busywork", hint: "Connect apps, automate repetitive tasks", taxonomyTasks: ["automation"], keywords: ["workflow automation", "automation", "n8n", "integration", "browser automation"] },
-      { id: "agents", label: "AI agents for tasks", hint: "Agents that do multi-step jobs", taxonomyTasks: ["agents-mcp"], keywords: ["ai agent", "chatbot", "customer support", "virtual assistant", "ai assistant"], excludeKeywords: ["面试", "interview guide", "tutorial"] },
+      { id: "agents", label: "Customer chat & support", hint: "Answer customer questions on chat and your website", taxonomyTasks: ["agents-mcp", "automation"], keywords: ["chatbot", "customer support", "customer chat", "live chat", "help desk", "virtual assistant", "ai assistant", "support agent"], excludeKeywords: ["面试", "interview guide", "tutorial"] },
       { id: "website", label: "Website & online presence", hint: "Build and host your business site", taxonomyTasks: ["app-dev", "image-design"], keywords: ["website", "hosting", "landing page", "ui builder", "site builder"], excludeKeywords: ["daily digest", "safety news"] },
       { id: "content", label: "Content & marketing", hint: "Posts, copy and visuals that sell", taxonomyTasks: ["marketing-content", "image-design"], keywords: ["marketing", "social media", "copywriting", "content creation", "image generation", "newsletter"] },
-      { id: "private", label: "Private & self-hosted", hint: "Keep business data under your control", taxonomyTasks: ["local-ai"], keywords: ["self-host", "self hosted", "run locally", "private ai", "local llm"], allowModels: true },
+      { id: "private", label: "Documents, invoices & bookings", hint: "Invoices, bookings, forms and everyday documents", taxonomyTasks: ["automation", "research-docs"], keywords: ["invoice", "booking", "appointment", "document", "pdf", "form", "contract", "scheduling", "receipt"] },
     ],
   },
   {
     id: "design",
     label: "Design & images",
+    plainLabel: "I design",
     emoji: "🎨",
     headline: "Best AI tools for design & images",
     description:
@@ -179,12 +194,17 @@ export function signalScore(entity: RecommendableEntity): number {
   return score;
 }
 
-export function matchScore(entity: RecommendableEntity, step: TaskStepDefinition): number {
+export function matchScore(entity: RecommendableEntity, step: TaskStepDefinition, guideId?: string): number {
   if (EXCLUDED_TITLE.test(entity.title)) return -1;
   const isModelOnly = entity.kinds.length === 1 && entity.kinds[0] === "models";
   if (isModelOnly && !step.allowModels) return -1;
   const text = haystack(entity);
   if (step.excludeKeywords?.some((keyword) => text.includes(keyword))) return -1;
+  if (guideId && entity.curatedSteps?.includes(`${guideId}/${step.id}`)) {
+    const hits = step.keywords.filter((keyword) => text.includes(keyword)).length;
+    const specialist = Math.max(0, 3 - Math.min(entity.curatedSteps.length, 3)) * 0.4;
+    return 10 + hits + specialist;
+  }
   const titleText = entity.title.toLowerCase();
   let score = 0;
   let keywordHits = 0;
@@ -210,6 +230,15 @@ function compact(value: number): string {
 }
 
 export function whyLine(entity: RecommendableEntity): string {
+  if (entity.pricingVerifiedAt) {
+    const bits: string[] = [];
+    if (entity.freeLimitNote) bits.push(entity.freeLimitNote);
+    else if (entity.pricingNote) bits.push(entity.pricingNote);
+    if (entity.cardRequiredToTry === false) bits.push("No card needed to try");
+    if (entity.cardRequiredToTry === true) bits.push("Card needed to try");
+    bits.push(`Price checked ${entity.pricingVerifiedAt}`);
+    return bits.join(" · ");
+  }
   const bits: string[] = [];
   if (entity.stars) bits.push(`${compact(entity.stars)} GitHub stars`);
   const downloads = entity.downloadsAllTime ?? entity.downloads;
@@ -223,7 +252,7 @@ export function whyLine(entity: RecommendableEntity): string {
   return bits.slice(0, 2).join(" · ");
 }
 
-export type PickLabel = "Best free" | "Best overall" | "Open-source";
+export type PickLabel = "Best free" | "Best overall" | "Open-source" | "Easiest to start";
 
 export interface TaskPick<E extends RecommendableEntity = RecommendableEntity> {
   label: PickLabel;
@@ -242,27 +271,43 @@ export interface StepRecommendation<E extends RecommendableEntity = Recommendabl
    * shown small/second so giants stay visible without winning daily.
    */
   allTimePopular?: { entity: E; why: string };
+  advanced?: Array<{ entity: E; why: string }>;
+  readyMatchCount: number;
+  verifiedFreeCount: number;
 }
 
-const FREE_TIERS = new Set(["open_source_free", "free_tier", "freemium"]);
+export function isReadyApp(entity: RecommendableEntity): boolean {
+  return entity.usability === "ready_web" || entity.usability === "ready_app" || entity.kinds.includes("apps");
+}
+function isDemoApp(entity: RecommendableEntity): boolean {
+  return Boolean(entity.sourceHref && /huggingface\.co\/spaces\//i.test(entity.sourceHref));
+}
+
+// Best free = verified free plan / open-source free. Freemium (trial-led)
+// and unknown never qualify.
+const FREE_TIERS = new Set(["open_source_free", "free_tier"]);
 
 export function recommendStep<E extends RecommendableEntity>(
   entities: readonly E[],
   step: TaskStepDefinition,
+  guideId?: string,
 ): StepRecommendation<E> {
+  const gated = Boolean(guideId && guideId !== "coding");
   const seenTitles = new Set<string>();
   const ranked = entities
-    .map((entity) => ({ entity, match: matchScore(entity, step) }))
+    .map((entity) => ({ entity, match: matchScore(entity, step, guideId) }))
     .filter(({ match }) => match > 0)
     .sort((a, b) => {
-      // Recent growth leads so picks can change daily; total size is a
-      // secondary quality signal, not the ranking. Match strength still
-      // gates relevance first.
-      const score = (entry: { entity: E; match: number }) =>
-        entry.match * 3 +
-        risingScore(entry.entity.rising) +
-        signalScore(entry.entity) * 0.35 -
-        (signalScore(entry.entity) < 1 ? 3 : 0);
+      const score = (entry: { entity: E; match: number }) => {
+        const curated = entry.entity.curatedSteps?.length ? 4 : 0;
+        const verified = entry.entity.pricingVerifiedAt ? 1.5 : 0;
+        const free = FREE_TIERS.has(entry.entity.costTier) ? 1 : 0;
+        const easy = (entry.entity.cardRequiredToTry === false ? 0.5 : 0) +
+          (entry.entity.signupRequired === false ? 0.5 : 0);
+        const lowSignalPenalty = signalScore(entry.entity) < 1 && !entry.entity.curatedSteps?.length ? 3 : 0;
+        return entry.match * 3 + curated + verified + (gated ? free + easy : 0) +
+          risingScore(entry.entity.rising) + signalScore(entry.entity) * (gated ? 0.2 : 0.35) - lowSignalPenalty;
+      };
       return score(b) - score(a);
     })
     .filter(({ entity }) => {
@@ -272,12 +317,16 @@ export function recommendStep<E extends RecommendableEntity>(
       return true;
     });
 
+  const readyRanked = gated ? ranked.filter(({ entity }) => isReadyApp(entity)) : ranked;
   const picks: TaskPick<E>[] = [];
   const used = new Set<string>();
+  let demoUsed = 0;
   const take = (label: PickLabel, predicate: (entity: E) => boolean) => {
-    const found = ranked.find(({ entity }) => !used.has(entity.slug) && predicate(entity));
+    const found = readyRanked.find(({ entity }) =>
+      !used.has(entity.slug) && predicate(entity) && (!gated || !isDemoApp(entity) || demoUsed < 1));
     if (found) {
       used.add(found.entity.slug);
+      if (isDemoApp(found.entity)) demoUsed += 1;
       picks.push({
         label,
         entity: found.entity,
@@ -288,30 +337,53 @@ export function recommendStep<E extends RecommendableEntity>(
   };
 
   take("Best overall", () => true);
+  // Unknown cost can never be Best free: FREE_TIERS excludes "unknown".
   take("Best free", (entity) => FREE_TIERS.has(entity.costTier));
-  take("Open-source", (entity) => entity.licenseStatus === "open_source" && entity.costTier === "open_source_free");
-
-  // Present free first (Sunil's flow), then overall, then open-source.
-  const order: PickLabel[] = ["Best free", "Best overall", "Open-source"];
+  if (gated) {
+    take("Easiest to start", (entity) =>
+      entity.cardRequiredToTry === false && FREE_TIERS.has(entity.costTier));
+    if (picks.length < 3) take("Easiest to start", (entity) =>
+      entity.cardRequiredToTry !== true && FREE_TIERS.has(entity.costTier));
+    if (picks.length < 3) take("Easiest to start", () => true);
+  } else {
+    take("Open-source", (entity) => entity.licenseStatus === "open_source" && entity.costTier === "open_source_free");
+  }
+  const order: PickLabel[] = gated
+    ? ["Best free", "Easiest to start", "Best overall"]
+    : ["Best free", "Best overall", "Open-source"];
   picks.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
 
+  const advanced = gated
+    ? ranked.filter(({ entity }) => !isReadyApp(entity) && !used.has(entity.slug))
+        .slice(0, 2)
+        .map(({ entity }) => ({ entity, why: "needs setup" }))
+    : [];
+  const advancedSlugs = new Set(advanced.map((entry) => entry.entity.slug));
   const maxPickSignal = Math.max(0, ...picks.map((pick) => signalScore(pick.entity)));
   const giant = [...ranked]
-    .filter(({ entity, match }) => !used.has(entity.slug) && match >= 4)
+    .filter(({ entity, match }) => !used.has(entity.slug) && !advancedSlugs.has(entity.slug) && match >= 4)
     .sort((a, b) => signalScore(b.entity) - signalScore(a.entity))[0];
   const allTimePopular =
     giant && signalScore(giant.entity) >= 4 && signalScore(giant.entity) > maxPickSignal + 0.5
       ? { entity: giant.entity, why: whyLine(giant.entity) }
       : undefined;
 
-  return { step, picks, matchCount: ranked.length, ...(allTimePopular ? { allTimePopular } : {}) };
+  return {
+    step,
+    picks,
+    matchCount: ranked.length,
+    readyMatchCount: readyRanked.length,
+    verifiedFreeCount: readyRanked.filter(({ entity }) => FREE_TIERS.has(entity.costTier)).length,
+    ...(advanced.length ? { advanced } : {}),
+    ...(allTimePopular ? { allTimePopular } : {}),
+  };
 }
 
 export function recommendTask<E extends RecommendableEntity>(
   entities: readonly E[],
   guide: TaskGuideDefinition,
 ): StepRecommendation<E>[] {
-  return guide.steps.map((step) => recommendStep(entities, step));
+  return guide.steps.map((step) => recommendStep(entities, step, guide.id));
 }
 
 /**
@@ -344,7 +416,7 @@ export function matchingTaskGuides(
 ): TaskGuideDefinition[] {
   return TASK_GUIDES.map((guide) => ({
     guide,
-    best: Math.max(...guide.steps.map((step) => matchScore(entity, step))),
+    best: Math.max(...guide.steps.map((step) => matchScore(entity, step, guide.id))),
   }))
     .filter(({ best }) => best > 0)
     .sort((a, b) => b.best - a.best)

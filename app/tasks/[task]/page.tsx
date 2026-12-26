@@ -44,10 +44,11 @@ export default async function TaskPage({ params }: TaskPageProps) {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    includeCuratedApps: true,
     trends: radarReport?.trends,
   });
 
-  const steps: TaskStepView[] = recommendTask(entities, guide).map(({ step, picks, matchCount, allTimePopular }) => ({
+  const steps: TaskStepView[] = recommendTask(entities, guide).map(({ step, picks, matchCount, allTimePopular, advanced }) => ({
     id: step.id,
     label: step.label,
     hint: step.hint,
@@ -55,12 +56,16 @@ export default async function TaskPage({ params }: TaskPageProps) {
     ...(allTimePopular
       ? { allTimePopular: { slug: allTimePopular.entity.slug, title: allTimePopular.entity.title, why: allTimePopular.why } }
       : {}),
+    ...(advanced?.length
+      ? { advanced: advanced.map(({ entity, why }) => ({ slug: entity.slug, title: entity.title, why })) }
+      : {}),
     picks: picks.map(({ label, entity, why, risingLabel }) => ({
       label,
       slug: entity.slug,
       title: entity.title,
       description: entity.description,
       costLabel: entity.costLabel,
+      sourceHref: entity.sourceHref,
       why,
       ...(risingLabel ? { risingLabel } : {}),
       ...(entity.tool ? { tool: entity.tool } : {}),

@@ -16,6 +16,7 @@ export interface TaskPickView {
   title: string;
   description: string;
   costLabel: string;
+  sourceHref?: string;
   why: string;
   risingLabel?: string;
   tool?: DiscoveredTool;
@@ -30,6 +31,7 @@ export interface TaskStepView {
   matchCount: number;
   picks: TaskPickView[];
   allTimePopular?: { slug: string; title: string; why: string };
+  advanced?: Array<{ slug: string; title: string; why: string }>;
 }
 
 export function TaskGuide({
@@ -129,7 +131,10 @@ export function TaskGuide({
                       <p className={styles.rising}>{pick.risingLabel}</p>
                     ) : null}
                     <p className={styles.why}>
-                      Why: {pick.why} · {pick.costLabel}
+                      {pick.why} · {pick.costLabel}
+                      {pick.sourceHref ? (
+                        <> · <a href={pick.sourceHref} target="_blank" rel="noreferrer">Try it ↗</a></>
+                      ) : null}
                     </p>
                   </div>
                   <button
@@ -147,6 +152,17 @@ export function TaskGuide({
               ))}
             </ul>
           )}
+          {step.advanced?.length ? (
+            <p className={styles.allTime}>
+              Advanced / open-source:{" "}
+              {step.advanced.map((entry, i) => (
+                <span key={entry.slug}>
+                  {i > 0 ? " · " : ""}
+                  <Link href={`/tools/${entry.slug}`}>{entry.title}</Link> — {entry.why}
+                </span>
+              ))}
+            </p>
+          ) : null}
           {step.allTimePopular ? (
             <p className={styles.allTime}>
               All-time popular:{" "}
@@ -161,8 +177,7 @@ export function TaskGuide({
       ))}
 
       <p className={styles.note}>
-        Picks rank by recent growth first (stars/downloads gained), then total signals — so they can change daily. Paid never buys
-        position. Cost labels come from source evidence; unknown stays unknown.
+        Main picks are ready-to-use apps on non-coding tasks; repos and models that need setup sit in the Advanced line. Paid never buys position. Prices are checked on the official site; unknown cost stays unknown and is never labelled Best free.
       </p>
     </div>
   );

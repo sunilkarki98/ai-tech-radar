@@ -19,6 +19,7 @@ import {
   findVerifiedEnrichment,
   type VerifiedEntityEnrichment,
 } from "../data/verified-enrichment.mjs";
+import { CURATED_APPS, type CuratedApp } from "../data/curated-apps.mjs";
 import type {
   DiscoveredTool,
   ModelTrendRecord,
@@ -70,6 +71,14 @@ export interface CatalogEntity {
   costLabel: string;
   tasks: TaskCategoryId[];
   capabilities: string[];
+  usability?: "ready_web" | "ready_app" | "needs_setup" | "code_required";
+  curatedSteps?: string[];
+  pricingVerifiedAt?: string;
+  pricingUrl?: string;
+  pricingNote?: string;
+  freeLimitNote?: string;
+  signupRequired?: boolean;
+  cardRequiredToTry?: boolean | null;
   enrichment?: VerifiedEntityEnrichment;
   tool?: DiscoveredTool;
   radarItem?: RadarItem;
@@ -202,7 +211,9 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
     discoverySourceTypes: entity.tool?.discovery_sources.map((src) => src.type),
     tags: entity.tags,
   });
-  const costTier: CostTier = inferredCost.tier;
+  const costTier: CostTier = entity.pricingVerifiedAt && entity.pricingNote
+    ? (entity.costTier as CostTier)
+    : inferredCost.tier;
 
   const classified = classifyEntityTasks({
     title: entity.title,
@@ -233,18 +244,21 @@ function enrichEntityIntelligence(entity: CatalogEntity): CatalogEntity {
     securityEcosystem: Boolean(entity.radarItem?.security_ecosystem),
   });
 
-  const mergedTasks = enrichment?.taskOverrides
-    ? [...new Set([...enrichment.taskOverrides, ...classified.tasks])]
-    : classified.tasks;
+  const mergedTasks = [...new Set([
+    ...(enrichment?.taskOverrides ?? []),
+    ...(entity.curatedSteps ? entity.tasks : []),
+    ...classified.tasks,
+  ])];
 
   return {
     ...entity,
     categories,
     category: primaryCategoryLabel(categories),
     costTier,
-    costLabel: inferredCost.label,
+    costLabel: entity.pricingVerifiedAt ? COST_TIER_LABELS[costTier] : inferredCost.label,
     tasks: mergedTasks,
     capabilities: classified.capabilities,
+    usability: entity.usability ?? (entity.kinds.includes("apps") ? "ready_web" : entity.kinds.includes("repos") ? "code_required" : "needs_setup"),
     ...(enrichment ? { enrichment } : {}),
   };
 }
@@ -427,6 +441,74 @@ export function dedupeDuplicateApps(entities: CatalogEntity[]): CatalogEntity[] 
   return entities.filter((entity) => !removed.has(entity));
 }
 
+
+const CURATED_STEP_TASKS: Record<string, TaskCategoryId[]> = {
+  "marketing/copy": ["marketing-content"],
+  "marketing/social": ["marketing-content"],
+  "marketing/visuals": ["image-design", "marketing-content"],
+  "marketing/video": ["video-production", "marketing-content"],
+  "marketing/automation": ["automation", "marketing-content"],
+  "small-business/website": ["app-dev", "image-design"],
+  "small-business/content": ["marketing-content", "image-design"],
+  "small-business/automation": ["automation"],
+  "small-business/agents": ["agents-mcp", "automation"],
+  "small-business/private": ["automation", "research-docs"],
+  "content-creation/video": ["video-production"],
+  "content-creation/voice": ["audio-voice"],
+  "content-creation/visuals": ["image-design"],
+  "content-creation/writing": ["marketing-content"],
+  "content-creation/music": ["audio-voice"],
+};
+function curatedDomain(url: string): string {
+  // Host + path: Adobe Express and Adobe Firefly share a domain but are
+  // different products; title matching below catches true duplicates.
+  try {
+    const parsed = new URL(url);
+    return `${parsed.hostname.toLowerCase().replace(/^www\./, "")}${parsed.pathname.replace(/\/+$/, "")}`.toLowerCase();
+  } catch { return url.toLowerCase(); }
+}
+function curatedToEntity(app: CuratedApp): CatalogEntity {
+  const tasks = [...new Set(app.steps.flatMap((step) => CURATED_STEP_TASKS[step] ?? []))];
+  const tool: DiscoveredTool = {
+    name: app.name,
+    description: app.description,
+    url: app.url,
+    categories: ["Ready app"],
+    discovery_sources: [{ type: "web", url: app.pricingUrl }],
+    source_urls: [app.url, app.pricingUrl],
+    signals: { updated_at: app.pricingVerifiedAt, topics: app.steps },
+    verification: { status: "verified", method: "curated official-site pricing check", verified_at: app.pricingVerifiedAt },
+  };
+  return {
+    id: `curated:${app.url}`,
+    slug: "",
+    title: app.name,
+    description: app.description,
+    kinds: ["apps"],
+    category: "Uncategorized",
+    categories: [],
+    sourceCategory: "Ready app",
+    sourceHref: app.url,
+    updatedAt: app.pricingVerifiedAt,
+    tags: [...app.steps, app.audience, "easy to use", "no code"],
+    licenseStatus: "unknown",
+    hostingModes: ["cloud"],
+    costTier: app.pricingTier,
+    costLabel: COST_TIER_LABELS[app.pricingTier],
+    tasks,
+    capabilities: [],
+    usability: app.usability,
+    curatedSteps: app.steps,
+    pricingVerifiedAt: app.pricingVerifiedAt,
+    pricingUrl: app.pricingUrl,
+    pricingNote: app.pricingNote,
+    ...(app.freeLimitNote ? { freeLimitNote: app.freeLimitNote } : {}),
+    signupRequired: app.signupRequired,
+    cardRequiredToTry: app.cardRequiredToTry,
+    tool,
+  };
+}
+
 /**
  * Normalizes apps, GitHub repositories, Hugging Face models, and OpenRouter models into one
  * canonical entity catalog, deduplicating App+Repo overlaps and assigning collision-safe slugs.
@@ -491,6 +573,7 @@ export function buildCatalogEntities(options: {
   modelTrends?: ModelTrendRecord[];
   openRouterTrends?: OpenRouterTrendsReport | null;
   trends?: RadarTrendsReport | null;
+  includeCuratedApps?: boolean;
 }): CatalogEntity[] {
   const tools = options.tools ?? [];
   const items = options.items ?? [];
@@ -569,6 +652,41 @@ export function buildCatalogEntities(options: {
     const entity = hfModelToEntity(model);
     if (!entries.has(entity.id)) {
       entries.set(entity.id, entity);
+    }
+  }
+
+  if (options.includeCuratedApps) {
+    const existingDomains = new Set([...entries.values()].map((e) => curatedDomain(e.sourceHref)));
+    const existingTitles = new Set([...entries.values()].map((e) => normalizedTitleKey(e.title)));
+    for (const app of CURATED_APPS) {
+      const domain = curatedDomain(app.url);
+      const titleKey = normalizedTitleKey(app.name);
+      if (existingDomains.has(domain) || existingTitles.has(titleKey)) {
+        // Domain/title dedupe: enrich the existing listing instead of duplicating.
+        const existing = [...entries.values()].find(
+          (e) => curatedDomain(e.sourceHref) === domain || normalizedTitleKey(e.title) === titleKey,
+        );
+        if (existing && !existing.curatedSteps) {
+          const curated = curatedToEntity(app);
+          existing.usability = curated.usability;
+          existing.curatedSteps = curated.curatedSteps;
+          existing.pricingVerifiedAt = curated.pricingVerifiedAt;
+          existing.pricingUrl = curated.pricingUrl;
+          existing.pricingNote = curated.pricingNote;
+          existing.freeLimitNote = curated.freeLimitNote;
+          existing.signupRequired = curated.signupRequired;
+          existing.cardRequiredToTry = curated.cardRequiredToTry;
+          existing.costTier = curated.costTier;
+          existing.costLabel = curated.costLabel;
+          if (!existing.kinds.includes("apps")) existing.kinds = ["apps", ...existing.kinds];
+          existing.description = curated.description;
+          existing.tool ??= curated.tool;
+        }
+        continue;
+      }
+      existingDomains.add(domain);
+      existingTitles.add(titleKey);
+      entries.set(`curated:${app.url}`, curatedToEntity(app));
     }
   }
 

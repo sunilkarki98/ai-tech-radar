@@ -25,6 +25,7 @@ export default async function HomePage() {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    includeCuratedApps: true,
     trends: radarReport?.trends,
   });
 
@@ -232,7 +233,7 @@ export default async function HomePage() {
     <LandingPage
       stats={{
         updatedDate: highlights.updatedDate,
-        totalApps: highlights.totalApps,
+        totalApps: catalogEntities.filter((entity) => entity.kinds.includes("apps")).length,
         totalRepos,
         totalModels,
       }}

@@ -28,6 +28,7 @@ export default async function WatchlistPage() {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    includeCuratedApps: true,
   });
   const sinceCandidates = buildSinceCandidates(catalogEntities, radarReport?.trends);
 

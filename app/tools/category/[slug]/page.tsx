@@ -41,6 +41,7 @@ async function loadCatalog(): Promise<CatalogEntity[]> {
     items: radarReport?.items ?? [],
     modelTrends: radarReport?.trends?.model_trends?.models ?? [],
     openRouterTrends: radarReport?.trends?.openrouter_trends,
+    includeCuratedApps: true,
   });
 }
 

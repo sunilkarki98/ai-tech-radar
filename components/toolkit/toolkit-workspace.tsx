@@ -173,6 +173,7 @@ export function ToolkitWorkspace({
         items: radarReport?.items ?? [],
         modelTrends: radarReport?.trends?.model_trends?.models ?? [],
         openRouterTrends: radarReport?.trends?.openrouter_trends,
+        includeCuratedApps: true,
       }),
     [radarReport, toolsReport],
   );
