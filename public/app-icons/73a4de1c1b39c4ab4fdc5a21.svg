@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The green is Compiler Explorer's. The eyes and mouth are the O, O and o of "OoO". -->
+  <path d="M11.5 1.5v29M20.5 1.5v29M1.5 11.5h29M1.5 20.5h29" stroke="#e0b040" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="3.5" y="3.5" width="25" height="25" rx="5.5" fill="#67c52a"/>
+  <g fill="#f4f8ff" stroke="#0b0e14" stroke-width="2.4">
+    <circle cx="10.4" cy="12.8" r="4"/>
+    <circle cx="21.6" cy="12.8" r="4"/>
+  </g>
+  <ellipse cx="16" cy="22.8" rx="2.6" ry="3" fill="#0b0e14"/>
+</svg>
